@@ -1,0 +1,12 @@
+import { createEdition } from './edition.js';
+import { b5 as catalogue, bJ as validateSite, bL as buildSite, bN as defaultForm } from '../index-BIh05mbW.js';
+
+// Keep the same shared catalogue entries for demos, the editor and project creation.
+const replacements = new Map(createEdition(buildSite, defaultForm, validateSite).map(template => [template.id, template]));
+const releaseSlots = catalogue.filter(template => template.id.startsWith('catalogue-five-'));
+if (releaseSlots.length !== replacements.size || releaseSlots.some(template => !replacements.has(template.id))) {
+  throw new Error('The catalogue release slots do not match this edition.');
+}
+for (const template of releaseSlots) {
+  Object.assign(template, replacements.get(template.id));
+}
