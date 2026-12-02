@@ -1,3 +1,4 @@
+import { addMeridianToNext } from '../meridian/next-export.js';
 import { addFlagshipsToNext } from '../flagship/next-export.js';
 import { makeAetherRenderer } from './render.js';
 import { aetherCSS } from './styles.js';
@@ -11,9 +12,9 @@ const clientPath='public/site.js';
 export function addAetherToNext(files, site) {
   const hasAether = [site.layout.header,site.layout.footer,...site.pages.flatMap(page=>page.sections)]
     .some(section=>section?.variant==='aether');
-  if(!hasAether) { addFlagshipsToNext(files,site); return; }
-
   addFlagshipsToNext(files,site);
+  addMeridianToNext(files,site);
+  if(!hasAether) return;
   const library=files.get(libraryPath);
   const hook='  if (s.hidden) return null;';
   if(typeof library!=='string'||!library.includes(hook)) throw new Error('The Next.js renderer is incompatible with AETHER.');
