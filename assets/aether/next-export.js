@@ -1,3 +1,4 @@
+import { addCommerceToNext } from '../commerce/next-export.js';
 import { addMeridianToNext } from '../meridian/next-export.js';
 import { addFlagshipsToNext } from '../flagship/next-export.js';
 import { makeAetherRenderer } from './render.js';
@@ -14,6 +15,7 @@ export function addAetherToNext(files, site) {
     .some(section=>section?.variant==='aether');
   addFlagshipsToNext(files,site);
   addMeridianToNext(files,site);
+  addCommerceToNext(files,site);
   if(!hasAether) return;
   const library=files.get(libraryPath);
   const hook='  if (s.hidden) return null;';

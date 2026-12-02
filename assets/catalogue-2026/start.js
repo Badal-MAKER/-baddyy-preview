@@ -1,3 +1,4 @@
+import { registerCommerce } from '../commerce/template.js';
 import { registerMeridian } from '../meridian/template.js';
 import { registerFlagships } from '../flagship/template.js';
 import { createEdition } from './edition.js';
@@ -20,3 +21,5 @@ registerAether(app);
 registerFlagships(app);
 
 registerMeridian(app);
+
+registerCommerce(app);
