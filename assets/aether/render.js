@@ -68,7 +68,7 @@ export function makeAetherRenderer(h, raw, css, script) {
     const titleTag = ctx.h1Used?'h2':'h1';
     ctx.h1Used = true;
     const day = t('days','дн.');
-    return [h('section',{...attrs,'data-ae-roles':JSON.stringify({lines,types}),'data-ae-days':day,'data-ae-locale':t('en-US','ru-RU')},
+    return [h('section',{...attrs,'data-ae-roles':JSON.stringify({lines,types}),'data-ae-days':day,'data-ae-locale':t('en-US','ru-RU'),'data-ae-host':ctx.site.meta.baseUrl||''},
       el('div','ae-shell',
         el('div','ae-intro',
           el('div','ae-heading',
@@ -93,7 +93,12 @@ export function makeAetherRenderer(h, raw, css, script) {
             el('div','ae-calc-end',
               el('div',null,el('span',null,t('Estimated freight','Оценка фрахта')),h('strong',{'data-ae-cost':'',class:'ae-green'},'$45,900')),
               el('div',null,el('span',null,t('Transit','В пути')),h('strong',{'data-ae-transit':''},'21 '+day)),
-              a(p.primaryCta?.label ? ctx.str(p.primaryCta.label) : quote,quoteHref,'ae-primary',{'data-ae-quote':'',...field('primaryCta.label')}))),
+              a(p.primaryCta?.label ? ctx.str(p.primaryCta.label) : quote,quoteHref,'ae-primary',{'data-ae-quote':'',...field('primaryCta.label')})),
+            el('div','ae-compare-tools',b(t('Save route for comparison','Сохранить для сравнения'),'ae-link',{'data-ae-compare':''}),
+              b(t('Share route','Поделиться маршрутом'),'ae-link',{'data-ae-share':''})),
+            h('section',{hidden:true,'aria-live':'polite','data-ae-compare-output':'',class:'ae-compare-output'}),
+            h('input',{type:'text',hidden:true,readonly:true,'aria-label':t('Route link','Ссылка на маршрут'),'data-ae-share-url':''}),
+            h('p',{hidden:true,role:'status',class:'ae-compare-output','data-ae-notice':''})),
           card('ae-warehouse',cardHead('⊞',t('Warehouse Capacity','Загрузка складов')),
             el('div','ae-capacity',el('div',null,el('strong',null,'92',el('em',null,'%')),el('small',null,t('Global utilisation','Общая загрузка'))),h('div',{class:'ae-ring','aria-hidden':true})),
             el('div','ae-depots',[[t('Asia Pacific','АТР'),89],[t('Europe','Европа'),96],[t('Americas','Америка'),91]].map(([region,value])=>el('div',null,el('span',null,region),h('meter',{value,max:100,'aria-label':region},value+'%'),el('b',null,value+'%'))))),

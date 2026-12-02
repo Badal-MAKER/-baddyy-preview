@@ -1,3 +1,4 @@
+import { registerFlagships } from '../flagship/template.js';
 import { createEdition } from './edition.js';
 import { registerAether } from '../aether/template.js';
 import * as app from '../index-BIh05mbW.js';
@@ -14,3 +15,5 @@ for (const template of releaseSlots) {
 }
 
 registerAether(app);
+
+registerFlagships(app);

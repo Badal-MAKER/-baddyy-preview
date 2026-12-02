@@ -1,3 +1,4 @@
+import { addFlagshipsToNext } from '../flagship/next-export.js';
 import { makeAetherRenderer } from './render.js';
 import { aetherCSS } from './styles.js';
 import { runAether } from './browser.js';
@@ -10,13 +11,14 @@ const clientPath='public/site.js';
 export function addAetherToNext(files, site) {
   const hasAether = [site.layout.header,site.layout.footer,...site.pages.flatMap(page=>page.sections)]
     .some(section=>section?.variant==='aether');
-  if(!hasAether) return;
+  if(!hasAether) { addFlagshipsToNext(files,site); return; }
 
+  addFlagshipsToNext(files,site);
   const library=files.get(libraryPath);
-  const hook='  if (s.hidden) return null;\n  const r = VARIANT_RENDERERS';
+  const hook='  if (s.hidden) return null;';
   if(typeof library!=='string'||!library.includes(hook)) throw new Error('The Next.js renderer is incompatible with AETHER.');
   files.set(libraryPath,"import { renderAether } from './aether.mjs';\n"+library.replace(hook,
-    "  if (s.hidden) return null;\n  if (s.variant === 'aether' && (s.type === 'header' || s.type === 'hero' || s.type === 'footer')) return renderAether(s, ctx);\n  const r = VARIANT_RENDERERS"));
+    "  if (s.hidden) return null;\n  if (s.variant === 'aether' && (s.type === 'header' || s.type === 'hero' || s.type === 'footer')) return renderAether(s, ctx);"));
   files.set('lib/core/sections/aether.mjs',
     "import { h, raw } from '../render/vnode';\n"+makeAetherRenderer.toString()+"\nexport const renderAether = makeAetherRenderer(h, raw, '', '');\n");
   files.set('lib/core/sections/aether.d.mts',
