@@ -1,4 +1,6 @@
 import { createEdition } from './edition.js';
+import { registerAether } from '../aether/template.js';
+import * as app from '../index-BIh05mbW.js';
 import { b5 as catalogue, bJ as validateSite, bL as buildSite, bN as defaultForm } from '../index-BIh05mbW.js';
 
 // Keep the same shared catalogue entries for demos, the editor and project creation.
@@ -10,3 +12,5 @@ if (releaseSlots.length !== replacements.size || releaseSlots.some(template => !
 for (const template of releaseSlots) {
   Object.assign(template, replacements.get(template.id));
 }
+
+registerAether(app);
