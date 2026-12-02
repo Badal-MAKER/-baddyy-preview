@@ -4,8 +4,8 @@ export function makeFlagshipRenderer(h, raw, css, script) {
     const ru=ctx.locale==='ru';
     const t=(en,translated)=>ru?translated:en;
     const p=section.props;
-    const mode=['sandbox','basket','compare','select','booking','search','schedule','links','config','course'].includes(p.mode)?p.mode:'select';
-    const look=['console','product','architecture','studio','cover','editorial','poster','gallery','profile','clinic','launch','syllabus'].includes(p.look)?p.look:'product';
+    const mode=['sandbox','basket','compare','select','booking','search','schedule','links','config','course','estimate','stay','library'].includes(p.mode)?p.mode:'select';
+    const look=['console','product','architecture','studio','cover','editorial','poster','gallery','profile','clinic','launch','syllabus','foundry','blueprint','ledger','retreat','zine'].includes(p.look)?p.look:'product';
     const el=(tag,cls,...children)=>h(tag,cls?{class:cls}:null,...children);
     const field=key=>ctx.field(section,key);
     const text=(key,fallback)=>p[key]?ctx.text(section,key,p[key]):fallback;
@@ -18,21 +18,22 @@ export function makeFlagshipRenderer(h, raw, css, script) {
     const link=(label,path,cls,attrs={})=>h('a',{class:cls,href:href(path),...attrs},label);
     const image=p.image?.src && typeof p.image.src==='string' && /^(?:\/(?![\/\\])|https?:\/\/)/i.test(p.image.src)
       ? h('img',{src:ctx.asset(p.image.src),alt:ctx.str(p.image.alt),width:p.image.width,height:p.image.height}) : null;
-    const rows=(Array.isArray(p.items)?p.items:[]).filter(row=>row&&typeof row.id==='string'&&/^[a-z0-9-]+$/.test(row.id));
+    const rows=(Array.isArray(p.items)?p.items:[]).map((row,index)=>({row,index})).filter(({row})=>row&&typeof row.id==='string'&&/^[a-z0-9-]+$/.test(row.id));
     const label=t('Choose','Выбрать');
-    const action={sandbox:t('Assign','Назначить'),basket:t('Add','Добавить'),compare:t('Compare','Сравнить'),select:t('Save','Сохранить'),
+    const action={estimate:label,stay:label,library:t('Save','Сохранить'),sandbox:t('Assign','Назначить'),basket:t('Add','Добавить'),compare:t('Compare','Сравнить'),select:t('Save','Сохранить'),
       booking:label,search:'',schedule:t('Save','Сохранить'),links:'',config:label,course:t('Read exercise','Читать задание')}[mode];
-    const groups=[...new Set(rows.map(row=>ctx.str(row.group)).filter(Boolean))];
+    const groups=[...new Set(rows.map(({row})=>ctx.str(row.group)).filter(Boolean))];
     const nav=[t('All','Все'),...groups];
-    const search=['search','compare'].includes(mode);
+    const search=['search','compare','library'].includes(mode);
     const hasGroup=groups.length>1 && !['booking','config','course','links'].includes(mode);
-    const isTerre=look==='cover';
-    const showShare=!['booking','search','links','course'].includes(mode);
+    const isTableBooking=look==='cover'&&mode==='booking';
+    const showShare=!p.privateSelection&&!['booking','search','links','course','stay','estimate'].includes(mode);
     const formPath=p.primaryCta?.href||'/request';
     const primary=p.primaryCta?.label?ctx.str(p.primaryCta.label):t('Continue','Продолжить');
     function card(row,index) {
       const prefix='items.'+index+'.';
-      const path='/entry-'+row.id;
+      const slug='entry-'+row.id;
+      const path=ctx.site.pages.some(page=>page.slug===slug)?'/'+slug:formPath;
       return h('li',{class:'fl-row','data-fl-id':row.id,'data-fl-group':ctx.str(row.group),'data-fl-amount':String(row.amount??'0'),
         'data-fl-value':String(row.value??'0'),'data-fl-start':row.start||'','data-fl-end':row.end||''},
         el('div','fl-row-text',h('small',field(prefix+'group'),ctx.text(section,prefix+'group',row.group)),
@@ -44,9 +45,14 @@ export function makeFlagshipRenderer(h, raw, css, script) {
     const controls=[
       search?h('label',{class:'fl-search'},t('Search','Поиск'),h('input',{type:'search',placeholder:t('Search titles and topics','Поиск по названию и теме'),'data-fl-search':''})):null,
       hasGroup?h('div',{class:'fl-chips','aria-label':t('Filter','Фильтр')},nav.map((item,i)=>button(item,{'data-fl-filter':i===0?'':item,'aria-pressed':String(i===0)}))):null,
-      isTerre?el('div','fl-booking',
+      isTableBooking?el('div','fl-booking',
         h('label',null,t('Date','Дата'),h('input',{type:'date','data-fl-date':''})),
         h('label',null,t('Guests','Гости'),h('select',{'data-fl-guests':''},[1,2,3,4,5,6].map(n=>h('option',{value:n},n))))):null,
+      mode==='estimate'?el('label','fl-search',ctx.str(p.unitLabel)||t('Quantity','Количество'),
+        h('input',{type:'number',min:1,max:500,step:1,value:10,'data-fl-quantity':''})):null,
+      mode==='stay'?el('div','fl-booking',
+        h('label',null,t('Check in','Заезд'),h('input',{type:'date','data-fl-date':''})),
+        h('label',null,t('Check out','Выезд'),h('input',{type:'date','data-fl-depart':''}))):null,
       mode==='sandbox'?el('div','fl-booking',
         h('label',null,t('Assign to','Назначить'),h('select',{'data-fl-owner':''},
           [t('Incoming shift','Следующая смена'),t('Duty engineer','Дежурный инженер'),t('Warehouse lead','Менеджер склада')].map(v=>h('option',{value:v},v)))),
@@ -55,9 +61,9 @@ export function makeFlagshipRenderer(h, raw, css, script) {
     const widget=h('section',{class:'fl-widget','aria-label':ctx.str(p.widgetTitle)||t('Interactive preview','Интерактивное демо')},
       el('div','fl-widget-head',h('h2',field('widgetTitle'),text('widgetTitle',t('Explore options','Изучить варианты'))),
         el('span','fl-tag',t('DEMO','ДЕМО'))),...controls,
-      el('ul','fl-list',rows.map(card)),
+      el('ul','fl-list',rows.map(({row,index})=>card(row,index))),
       h('p',{class:'fl-empty','data-fl-empty':'',hidden:true},t('No matching options. Change the filter or the date.','Нет подходящих вариантов. Измените фильтр или дату.')),
-      isTerre?link(t('Request the waiting list','Запросить лист ожидания'),formPath,'fl-plain',{hidden:true,'data-fl-waitlist':''}):null,
+      isTableBooking?link(t('Request the waiting list','Запросить лист ожидания'),formPath,'fl-plain',{hidden:true,'data-fl-waitlist':''}):null,
       h('section',{class:'fl-summary','data-fl-summary':'','aria-live':'polite',hidden:true}),
       el('div','fl-actions',
         link(primary,formPath,'fl-cta',{'data-fl-request':'',...field('primaryCta.label')}),
@@ -75,7 +81,7 @@ export function makeFlagshipRenderer(h, raw, css, script) {
       image?el('figure','fl-photo',image):null);
     const root=h('section',{class:'fl-hero fl-'+look+(invert?' fl-dark':''),id:section.attrs.id,'data-wb-section':ctx.editable?section.id:undefined,
       'data-fl-mode':mode,'data-fl-key':String(ctx.site.meta.templateId||section.id),'data-fl-ru':ru?'1':'0',
-      'data-fl-host':ctx.site.meta.baseUrl||'','data-fl-terre':isTerre?'1':'0'},
+      'data-fl-host':ctx.site.meta.baseUrl||'','data-fl-private':p.privateSelection?'1':'0','data-fl-compare-label':ctx.str(p.comparisonLabel)||''},
       el('div','fl-shell',el('div','fl-stage',prose,widget),
         h('div',{class:'fl-evidence',...field('evidence')},text('evidence',''))));
     const colors=palette.length===7?'.fl-hero[data-fl-key="'+String(ctx.site.meta.templateId||section.id).replace(/[^a-z0-9_-]/gi,'')+'"]{'

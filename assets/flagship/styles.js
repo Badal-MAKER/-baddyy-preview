@@ -90,4 +90,32 @@ export const flagshipCSS = `
  .fl-cover .fl-widget,.fl-poster .fl-widget,.fl-launch .fl-widget{margin:0}
  .fl-evidence{margin-top:12px}
 }
+
+.fl-foundry{--fl-radius:0}
+.fl-foundry .fl-stage{grid-template-columns:1fr .82fr;align-items:end}
+.fl-foundry .fl-brand{color:var(--fl-accent)}
+.fl-foundry .fl-photo{height:clamp(200px,27vw,390px)}
+.fl-foundry .fl-widget{border-left:5px solid var(--fl-accent)}
+.fl-blueprint .fl-stage{grid-template-columns:1fr 1fr;align-items:stretch}
+.fl-blueprint .fl-widget{align-self:center}
+.fl-blueprint .fl-story{padding-left:17px;border-left:2px solid var(--fl-detail)}
+.fl-blueprint .fl-photo{height:clamp(155px,16vw,245px);border-radius:2px}
+.fl-ledger .fl-stage{grid-template-columns:.86fr 1.14fr;align-items:center}
+.fl-ledger .fl-story .fl-photo{height:155px}
+.fl-ledger .fl-widget{border-top:4px solid var(--fl-accent)}
+.fl-ledger .fl-summary :is(strong,p){font-variant-numeric:tabular-nums}
+.fl-retreat{--fl-title:Georgia,serif}
+.fl-retreat .fl-stage{grid-template-columns:1.18fr .82fr;gap:clamp(18px,3vw,48px)}
+.fl-retreat .fl-story{display:flex;flex-direction:column}
+.fl-retreat .fl-photo{order:-1;height:clamp(190px,23vw,360px);margin:0 0 20px!important}
+.fl-retreat .fl-title{font-weight:500}
+.fl-zine .fl-stage{grid-template-columns:.78fr 1.22fr}
+.fl-zine .fl-story{border:1px solid var(--fl-detail);padding:20px;transform:rotate(-1deg)}
+.fl-zine .fl-photo{height:140px;margin-top:13px!important}
+.fl-zine .fl-title{font-family:Georgia,serif;font-size:clamp(35px,5vw,78px);font-weight:500}
+@media(max-width:700px){
+ .fl-hero:is(.fl-foundry,.fl-blueprint,.fl-ledger,.fl-retreat,.fl-zine) .fl-stage{grid-template-columns:1fr}
+ .fl-zine .fl-story{transform:none;padding:12px}
+ .fl-blueprint .fl-story{padding-left:10px}
+}
 `;

@@ -1,11 +1,13 @@
 import { briefs, rows } from './content.js';
+import { duos } from './duos/index.js';
 import reelData from './photos/showreel.js';
+import structureReel from './duos/showreel.js';
 import { makeFlagshipRenderer } from './render.js';
 import { flagshipCSS } from './styles.js';
 import { runFlagship } from './client.js';
 
 const variant='flagship';
-const reelPath='/assets/img/frame-showreel.webm';
+const reels={frame:{path:'/assets/img/frame-showreel.webm',data:reelData},'soft-structure':{path:'/assets/img/soft-structure.webm',data:structureReel}};
 const script='('+runFlagship.toString()+')();';
 const textField=(key,ru,en,max=120,kind='text')=>({key,label:{ru,en},kind,max});
 export function registerFlagships(core) {
@@ -22,11 +24,14 @@ export function registerFlagships(core) {
       textField('id','Идентификатор страницы','Page identifier',65),
       textField('title','Заголовок','Title',70),textField('group','Группа','Group',60),
       textField('detail','Параметры','Details',100),textField('body','Описание','Description',450,'textarea'),
-      textField('amount','Цена или вместимость','Price or capacity',18),textField('start','Начало (ISO 8601)','Start (ISO 8601)',36),
+      textField('amount','Цена или вместимость','Price or capacity',18),
+      textField('value','Базовая ставка (для расчёта)','Base fee (for estimate)',18),
+      textField('start','Начало (ISO 8601)','Start (ISO 8601)',36),
       textField('end','Окончание (ISO 8601)','End (ISO 8601)',36),
     ]},
   );
-  const additions=briefs.map(brief=>{
+  const duoIds=new Set(duos.map(brief=>'flagship-'+brief.key));
+  const additions=[...briefs,...duos].map(brief=>{
     const id='flagship-'+brief.key;
     const path='/assets/img/'+id+'.webp';
     return {
@@ -35,22 +40,26 @@ export function registerFlagships(core) {
       build(settings) {
         const site=build(t=>makeDraft(t,brief,id,path,defaultForm),settings);
         site.assets.push({path,mime:'image/webp',data:brief.image.base64});
-        if(brief.key==='frame') site.assets.push({path:reelPath,mime:'video/webm',data:reelData});
+        const reel=reels[brief.key];
+        if(reel)site.assets.push({...reel,mime:'video/webm'});
         return validate(site);
       },
     };
   });
   for(const entry of additions) {
     templates.unshift(entry);
-    const displayIndex=catalogue.findIndex(existing=>existing.category===entry.category);
+    const displayIndex=catalogue.findIndex(existing=>existing.category===entry.category&&!duoIds.has(existing.id));
     catalogue.splice(displayIndex===-1?catalogue.length:displayIndex,0,entry);
   }
 }
 function makeDraft(t,brief,id,path,defaultForm) {
   const options=rows(brief);
   const [background,surface,text,muted,primary,secondary,accent]=brief.colors;
-  const dark=['console','cover','poster','launch'].includes(brief.look);
-  const headingFont=['product','architecture','editorial','cover','profile','gallery'].includes(brief.look)?'system-serif':'geometric';
+  const brightness = background.slice(1).match(/../g).reduce((sum,byte)=>sum+parseInt(byte,16),0)/3;
+  const dark=brightness<116;
+  const privateSelection=brief.category==='medical';
+  const units={alloy:['Units in the run','Деталей в партии'],meterline:['Team members','Участников команды'],'window-warmth':['Windows','Количество окон']};
+  const headingFont=['product','architecture','editorial','cover','profile','gallery','retreat','zine'].includes(brief.look)?'system-serif':'geometric';
   const photo={src:path,alt:t(...brief.alt),width:brief.image.width,height:brief.image.height};
   const localizedLink=(pair,href)=>({label:t(...pair),href});
   const request=localizedLink(brief.action,'/request');
@@ -65,10 +74,10 @@ function makeDraft(t,brief,id,path,defaultForm) {
   const form={
     ...defaultForm(t),id:'request',
     fields:[
-      ...(brief.key==='aura'?[]:[field('selection',['Selected options','Выбранные варианты'])]),
+      ...(privateSelection?[]:[field('selection',['Selected options','Выбранные варианты'])]),
       field('name',['Name','Имя'],'text',true,120),
       field('email',['Email','Электронная почта'],'email',true,200),
-      ...(brief.key==='aura'?[field('time',['Good time to call','Подходящее время звонка'],'text',false,80)]:
+      ...(privateSelection?[field('time',['Good time to call','Подходящее время звонка'],'text',false,80)]:
         [field('message',['What should we know?','Что нужно уточнить?'],'textarea',false,1000)]),
       field('consent',['I agree to the processing of my contact details','Согласен на обработку контактных данных'],'checkbox',true,10),
     ],
@@ -77,7 +86,7 @@ function makeDraft(t,brief,id,path,defaultForm) {
   };
   const itemFields=options.map(row=>({id:row.id,title:t(...row.title),group:t(...row.group),detail:t(...row.detail),
     body:t(...row.body),amount:String(row.amount),value:String(row.value),start:row.start,end:row.end}));
-  const requestCopy=brief.key==='aura'?
+  const requestCopy=privateSelection?
     ['Leave a contact and a convenient time. Use the clinic’s official channel for any health information.','Оставьте контакт и удобное время. Медицинские сведения передавайте через официальный канал клиники.']:
     ['Share your contact details and what you would like to confirm. Sample prices and available options are illustrative.','Оставьте контакт и уточните, что нужно подтвердить. Цены и наличие в демо приведены для примера.'];
   return {
@@ -90,20 +99,22 @@ function makeDraft(t,brief,id,path,defaultForm) {
       page('',brief.heading.map(value=>(brief.name+' — '+value).slice(0,60)),brief.intro,[['hero',{variant,props:{
         eyebrow:t(brief.name),heading:t(...brief.heading),subheading:t(...brief.intro),widgetTitle:t(...brief.section),
         primaryCta:request,secondaryCta:undefined,evidence:t(...brief.evidence),image:photo,look:brief.look,
-        palette:brief.colors,dark,mode:brief.mode,items:itemFields,
+        palette:brief.colors,dark,mode:brief.mode,items:itemFields,privateSelection,
+        unitLabel:units[brief.key]?t(...units[brief.key]):undefined,
+        comparisonLabel:brief.category==='b2b'?t('Handling option','Формат перевозки'):undefined,
       }}]]),
       ...options.map(row=>page('entry-'+row.id,row.title,row.body,[
         hero(row.title,row.detail),
         ['about',{variant:'image-right',props:{heading:t(...row.group),body:t(...row.body),image:photo,
           eyebrow:undefined,cta:undefined,video:undefined}}],
         ['cta',{variant:'card',props:{heading:t(...brief.action),
-          cta:localizedLink(brief.action,brief.key==='aura'?'/request':'/request?selection='+encodeURIComponent(row.id)),
+          cta:localizedLink(brief.action,privateSelection?'/request':'/request?selection='+encodeURIComponent(row.id)),
           secondaryCta:localizedLink(['Back to options','К вариантам'],'/')}}],
       ])),
       ...brief.extra.map(([slug,en,ru,textEn,textRu])=>page(slug,[en,ru],[textEn,textRu],[
         hero([en,ru],[textEn,textRu]),
-        ...(brief.key==='frame'&&slug==='reel'?[['about',{variant:'editorial',props:{
-          heading:t('Selected architecture frames','Избранные кадры архитектуры'),eyebrow:undefined,cta:undefined,image:photo,video:t(reelPath),
+        ...(reels[brief.key]&&slug==='reel'?[['about',{variant:'editorial',props:{
+          heading:t('Selected architecture frames','Избранные кадры архитектуры'),eyebrow:undefined,cta:undefined,image:photo,video:t(reels[brief.key].path),
           body:t('A silent sample reel assembled from illustrative photography. Replace it with your own licensed work and credits.','Демонстрационный шоурил без звука из иллюстративных фотографий. Замените его своими работами с указанием авторства.'),
         }}]]:[]),
         ['services',{variant:'list',props:{heading:t(...brief.section),intro:undefined,

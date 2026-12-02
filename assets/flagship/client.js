@@ -7,6 +7,7 @@ export function runFlagship() {
   const clean=value=>String(value??'').replace(/[\r\n]/g,' ');
   const day=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   const normal=value=>value.trim().toLocaleLowerCase();
+  const nextDay=value=>new Date(Date.parse(value)+86400000).toISOString().slice(0,10);
 
   function initialise(root){
     if(contexts.has(root))return contexts.get(root);
@@ -15,14 +16,16 @@ export function runFlagship() {
     const rows=new Map(list(root,'[data-fl-id]').map(row=>{
       const id=row.dataset.flId;
       return [id,{id,row,title:query(row,'.fl-item-title').textContent,detail:query(row,'[data-fl-detail]').textContent,
-        group:row.dataset.flGroup,amount:Number(row.dataset.flAmount)||0,value:Number(row.dataset.flValue)||0,
+        group:row.dataset.flGroup,amount:Math.max(0,Math.min(1e12,Number(row.dataset.flAmount)||0)),value:Math.max(0,Math.min(1e12,Number(row.dataset.flValue)||0)),
         start:Date.parse(row.dataset.flStart),end:Date.parse(row.dataset.flEnd)}];
     }));
     const state={root,t,mode,rows,chosen:new Map(),group:'',completed:new Set()};
     contexts.set(root,state);
     const date=query(root,'[data-fl-date]');
     if(date){date.min=day();date.value=day();}
-    if(['basket','compare','select','schedule','config'].includes(mode)){
+    const depart=query(root,'[data-fl-depart]');
+    if(depart){depart.min=nextDay(date.value);depart.value=depart.min;}
+    if(['basket','compare','select','schedule','config','library'].includes(mode)&&root.dataset.flPrivate!=='1'){
       const params=new URLSearchParams(location.search);
       for(const part of (params.get('pick')||'').split(',')){
         const [id,count]=part.split(':');
@@ -62,11 +65,11 @@ export function runFlagship() {
   function conflict(picks){
     return picks.some((a,i)=>picks.slice(i+1).some(b=>a.start<b.end&&a.end>b.start));
   }
-  function table(summary,picks,t) {
+  function table(summary,picks,t,customLabel) {
     const tab=add(summary,'table','');
     const row=add(add(tab,'thead',''),'tr','');
-    add(row,'th',t('Property','Объект')).scope='col';
-    add(row,'th',t('Area and price','Площадь и цена')).scope='col';
+    add(row,'th',(customLabel||t('Property','Объект'))).scope='col';
+    add(row,'th',customLabel?t('Conditions','Условия'):t('Area and price','Площадь и цена')).scope='col';
     const group=add(tab,'tbody','');
     for(const p of picks){
       const line=add(group,'tr','');
@@ -102,8 +105,35 @@ export function runFlagship() {
         add(box,'p',t('Items ','Товары ')+fmt(subtotal)+' · '+t('Delivery ','Доставка ')+fmt(350));
         add(box,'strong',t('Total ','Итого ')+fmt(subtotal+350));
         recap=picks.map(x=>x.title+' × '+x.selection).join(' · ');
+      }else if(mode==='estimate'){
+        const quantityField=query(root,'[data-fl-quantity]');
+        const quantity=Number(quantityField.valueAsNumber);
+        if(!Number.isInteger(quantity)||quantity<1||quantity>500) {
+          add(box,'p',t('Enter a whole quantity between 1 and 500.','Введите целое число от 1 до 500.'));
+          recap='';
+        }else{
+          const option=picks[0];
+          const total=option.value+quantity*option.amount;
+          add(box,'strong',option.title+' · '+fmt(total));
+          add(box,'p',t('Base ','База ')+fmt(option.value)+' + '+quantity+' × '+fmt(option.amount));
+          recap=option.title+' · '+quantity+' · '+fmt(total);
+        }
+      }else if(mode==='stay'){
+        const arrival=query(root,'[data-fl-date]').value;
+        const departure=query(root,'[data-fl-depart]').value;
+        const nights=(Date.parse(departure)-Date.parse(arrival))/86400000;
+        if(!Number.isInteger(nights)||nights<1||nights>60) {
+          add(box,'p',t('Select an arrival and departure for a stay of 1–60 nights.','Выберите даты на срок от 1 до 60 ночей.'));
+          recap='';
+        }else{
+          const option=picks[0];
+          const total=fmt(option.amount*nights);
+          add(box,'strong',option.title+' · '+total);
+          add(box,'p',String(nights)+' '+t('nights × ','ноч. × ')+fmt(option.amount));
+          recap=option.title+' · '+arrival+' — '+departure+' · '+total;
+        }
       }else if(mode==='compare'){
-        table(box,picks,t);
+        table(box,picks,t,root.dataset.flCompareLabel);
       }else if(mode==='sandbox'){
         add(box,'strong',t('Handoff log','Журнал передачи'));
         for(const p of picks)add(box,'p',p.title+' → '+p.selection);
@@ -125,8 +155,8 @@ export function runFlagship() {
     }
     const date=query(root,'[data-fl-date]');
     const guests=query(root,'[data-fl-guests]');
-    if(mode==='booking'&&!date)recap='';
-    if(date&&recap) recap+=' · '+date.value+' · '+guests.value+' '+t('guests','гост.');
+    if(root.dataset.flPrivate==='1'||(mode==='booking'&&!date))recap='';
+    if(date&&guests&&recap) recap+=' · '+date.value+' · '+guests.value+' '+t('guests','гост.');
     // Only public catalogue details are passed to the form through the URL.
     quoteParams(query(root,'[data-fl-request]'),recap);
     const waitlist=query(root,'[data-fl-waitlist]');
@@ -147,7 +177,7 @@ export function runFlagship() {
     }else if(mode==='sandbox'){
       chosen.set(id,query(root,'[data-fl-owner]').value);
       say(state,t('Handoff recorded in the demo log.','Передача записана в демо-журнал.'));
-    }else if(['config','booking','course'].includes(mode)){
+    }else if(['config','booking','course','stay','estimate'].includes(mode)){
       chosen.clear();chosen.set(id,true);
     }else if(previous){
       chosen.delete(id);
@@ -221,8 +251,13 @@ export function runFlagship() {
   });
   function refresh(event){
     const root=event.target.closest('[data-fl-mode]');
-    if(!root||!event.target.matches('[data-fl-search],[data-fl-date],[data-fl-guests]'))return;
+    if(!root||!event.target.matches('[data-fl-search],[data-fl-date],[data-fl-guests],[data-fl-depart],[data-fl-quantity]'))return;
     const state=initialise(root);
+    const depart=query(root,'[data-fl-depart]');
+    if(event.target.matches('[data-fl-date]')&&depart&&event.target.value){
+      depart.min=nextDay(event.target.value);
+      if(depart.value<depart.min)depart.value=depart.min;
+    }
     for(const p of selected(state))if(!matches(state,p)&&state.mode==='booking')state.chosen.delete(p.id);
     update(state);
   }
