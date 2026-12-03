@@ -89,6 +89,15 @@ try {
   assert.equal(await page.locator('#templates img').count(), 4);
   assert.equal(await page.locator('iframe').count(), 0);
   assert.ok(previews.size <= 4);
+  const logoHome = page.getByRole('banner').getByRole('link', { name:'webstudio Baddyy' });
+  await page.goto(app.url + '/?view=templates&niche=b2b&page=2');
+  await logoHome.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(url => !url.searchParams.has('view') && !url.searchParams.has('niche'));
+  await page.locator('#start-title').waitFor();
+  await page.waitForFunction(() => scrollY === 0);
+
+
 
   await page.getByRole('button', { name: /^Choose a template/ }).click();
   const search = page.getByRole('searchbox', { name: 'Search', exact: true });

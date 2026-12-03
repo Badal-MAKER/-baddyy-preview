@@ -29,3 +29,10 @@
   #root header:has(>h1) .baddyy-logo img { width:29px; height:29px; }
   #root header:has(>h1) .baddyy-wordmark b { font-size:23px; }
 }
+
+#root header .baddyy-logo:focus-visible { outline:2px solid var(--blue); outline-offset:4px; border-radius:6px; }
+@media (min-width: 760px) and (max-height: 820px) {
+  #root main > section.bg-gradient-to-br { padding-block: clamp(28px,6vh,48px) 28px; margin-bottom:12px; }
+  #root main > section.bg-gradient-to-br > h2 { font-size:clamp(38px,5vw,62px); margin-bottom:14px; }
+  #root main > section.bg-gradient-to-br > .grid { margin-top:16px; }
+}

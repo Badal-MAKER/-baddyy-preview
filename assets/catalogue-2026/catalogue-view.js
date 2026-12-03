@@ -69,6 +69,29 @@ export function useCatalogueRoute(React, templates) {
     setHref(next.href);
   }
 
+  function goHome() {
+    const params = { view: '', niche: '', q: '', page: '', demo: '' };
+    if (localUrl(params).href !== location.href) navigate(params);
+    pending.current = null;
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      const heading = document.getElementById('start-title');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+    });
+  }
+
+  React.useEffect(() => {
+    function followLogo(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey || !event.target.closest('[data-baddyy-home]')) return;
+      event.preventDefault();
+      goHome();
+    }
+    document.addEventListener('click', followLogo);
+    return () => document.removeEventListener('click', followLogo);
+  }, []);
+
   function openDemo(template, event) {
     const origin = { id: event.currentTarget.id, y: window.scrollY };
     history.replaceState({ ...history.state, baddyyReturn: origin }, '');
@@ -86,7 +109,7 @@ export function useCatalogueRoute(React, templates) {
   return {
     catalogue, page, demo, q: param('q'), niche: param('niche'), openDemo, closeDemo,
     openCatalogue: () => navigate({ view: 'templates', demo: '' }, { target: 'templates-title' }),
-    home: () => navigate({ view: '', niche: '', q: '', page: '', demo: '' }, { target: 'start-title' }),
+    home: goHome,
     search: q => navigate({ q, page: '' }, { replace: true, state: null }),
     select: niche => navigate({ niche, page: '' }),
     paginate: page => navigate({ page: page === 1 ? '' : page }, { target: 'results-title' }),
