@@ -3,7 +3,7 @@ from pathlib import Path
 
 path = Path("assets/index-BIh05mbW.js")
 source = path.read_text()
-if source.startswith("import { BaddyyCatalogue, useCatalogueRoute }"):
+if any(line.startswith("import { BaddyyCatalogue, useCatalogueRoute }") for line in source.splitlines()[:5]):
     raise SystemExit(0)
 
 def replace(old, new):

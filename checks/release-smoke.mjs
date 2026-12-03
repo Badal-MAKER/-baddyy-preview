@@ -60,6 +60,84 @@ async function checkShell(page, url) {
   await dialog.getByRole('button', { name: 'Close' }).click();
 }
 
+async function checkRemoval(browser, url) {
+  const context = await browser.newContext({
+    locale:'en-US',viewport:{width:390,height:844},hasTouch:true,isMobile:true,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(url,{waitUntil:'domcontentloaded'});
+    await openHomeTools(page);
+    await page.getByRole('button',{name:'Starter skeleton',exact:true}).tap();
+    await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).tap();
+    const heading=page.getByRole('heading',{name:'My projects (1/2)',exact:true});
+    await heading.waitFor();
+    await page.getByRole('button',{name:'Copy',exact:true}).tap();
+    await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).tap();
+    const two = page.getByRole('heading',{name:'My projects (2/2)',exact:true});
+    await two.waitFor();
+    const copy = page.getByRole('listitem').filter({has:page.getByRole('button',{name:/\(copy\)/})});
+    const remove = copy.getByRole('button',{name:'Delete',exact:true});
+    const dialog = page.getByRole('dialog',{name:'Delete project?',exact:true});
+    const confirm = dialog.getByRole('button',{name:'Delete',exact:true});
+    const data = await page.evaluate(async () => {
+      const {g:getState}=await import('/assets/index-BIh05mbW.js');
+      const {projects,platform}=getState();
+      const {id}=projects.find(project=>project.name.endsWith(' (copy)'));
+      await platform.storage.set('snapshots-'+id,'[]');
+      const body=await platform.storage.get('project-'+id);
+      return {id,body};
+    });
+    await remove.tap();
+    await dialog.getByRole('button',{name:'Cancel',exact:true}).tap();
+    await dialog.waitFor({state:'hidden'});
+    await two.waitFor();
+
+    await page.evaluate(() => {
+      const original = IDBObjectStore.prototype.delete;
+      IDBObjectStore.prototype.delete = function(key) {
+        if (String(key).startsWith('snapshots-')) throw new Error('Simulated transaction failure');
+        return original.call(this,key);
+      };
+      window.restoreDelete = () => { IDBObjectStore.prototype.delete = original; };
+    });
+    await remove.tap();
+    await confirm.tap();
+    await dialog.getByRole('alert').getByText('Could not delete the project. Try again.').waitFor();
+    assert.deepEqual(await page.evaluate(async ({id,body}) => {
+      const {g:getState}=await import('/assets/index-BIh05mbW.js');
+      const {storage}=getState().platform;
+      return [
+        (await storage.get('project-'+id))===body,
+        await storage.get('snapshots-'+id),
+        (await storage.listProjects()).some(project=>project.id===id)
+      ];
+    },data),[true,'[]',true]);
+    await page.evaluate(() => window.restoreDelete());
+
+    const other=await context.newPage();
+    await other.goto(url,{waitUntil:'domcontentloaded'});
+    const otherHeading=other.getByRole('heading',{name:'My projects (2/2)',exact:true});
+    await otherHeading.waitFor();
+    await confirm.tap();
+    await dialog.waitFor({state:'hidden'});
+    await heading.waitFor();
+    await otherHeading.waitFor({state:'hidden'});
+    await other.getByRole('heading',{name:'My projects (1/2)',exact:true}).waitFor();
+    assert.deepEqual(await page.evaluate(async ({id,body}) => {
+      const {g:getState}=await import('/assets/index-BIh05mbW.js');
+      const {storage}=getState().platform;
+      const stale=await storage.saveProject(id,{body,record:{name:'Stale edit'}});
+      return [stale.status,await storage.get('project-'+id),await storage.get('snapshots-'+id)];
+    },data),['missing',null,null]);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await heading.waitFor();
+    assert.equal(await copy.count(),0);
+  } finally {
+    await context.close();
+  }
+}
+
 const scratch = await mkdtemp(join(tmpdir(), 'baddyy-smoke-'));
 const servers = [];
 const browsers = [];
@@ -75,6 +153,8 @@ try {
     await compact.close();
   }
   console.log('Mobile and desktop shell, four featured templates, logo and plans verified');
+  await checkRemoval(browser, app.url);
+  console.log('Project deletion, cancellation, transaction rollback, retry and stale-tab protection verified');
 
   let page = await browser.newPage({ locale: 'en-US', viewport: { width: 390, height: 780 }, acceptDownloads: true });
   const previews = new Set();
@@ -228,12 +308,9 @@ try {
   await page.evaluate(async () => {
     const { g: getState } = await import('/assets/index-BIh05mbW.js');
     const storage = getState().platform.storage;
-    const original = storage.set;
-    storage.set = async (key, value) => {
-      if (key.startsWith('project-') && key !== 'projects-index') throw new Error('Simulated storage failure');
-      return original.call(storage, key, value);
-    };
-    window.reviewRestoreStorage = () => { storage.set = original; };
+    const original = storage.saveProject;
+    storage.saveProject = async () => { throw new Error('Simulated storage failure'); };
+    window.reviewRestoreStorage = () => { storage.saveProject = original; };
   });
   await descriptionField.fill(description);
   const retry = editorHeader.getByRole('button', { name: 'Not saved — retry', exact: true });
