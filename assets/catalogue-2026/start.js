@@ -1,4 +1,4 @@
-import './project-guidance.js?release=entry-flow';
+import './project-guidance.js?release=demo-return';
 import './project-archive-ui.js?release=entry-flow';
 import { registerHoreca } from '../horeca/template.js';
 import { registerProperty } from '../property/template.js';

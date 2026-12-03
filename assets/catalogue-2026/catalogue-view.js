@@ -58,9 +58,19 @@ export function useCatalogueRoute(React, templates) {
     const target = pending.current;
     pending.current = null;
     const match = document.getElementById(target.id);
+    if (typeof target.y === 'number') {
+      window.scrollTo(0, target.y);
+      // WebKit finishes its history restoration after the React commit.
+      const hrefOnReturn = location.href;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (location.href !== hrefOnReturn || !match?.isConnected) return;
+        match.focus({ preventScroll: true });
+        window.scrollTo(0, target.y);
+      }));
+      return;
+    }
     match?.focus({ preventScroll: true });
-    if (typeof target.y === 'number') window.scrollTo(0, target.y);
-    else match?.scrollIntoView({ block: 'start' });
+    match?.scrollIntoView({ block: 'start' });
   }, [href, demo]);
 
   function navigate(params, { replace = false, state = null, target } = {}) {

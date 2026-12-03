@@ -110,6 +110,7 @@ function syncHome(root, language) {
     preview.dataset.baddyyPreview = 'commerce-pace';
     preview.dataset.demoPage = 'kit';
     preview.id = 'home-template-demo';
+    preview.tabIndex = 0;
 
     const image = document.createElement('img');
     image.src = './assets/catalogue-2026/thumbnails/commerce-pace.webp';
