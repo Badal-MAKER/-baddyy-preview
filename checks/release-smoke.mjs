@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { extname, join, resolve, sep } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { chromium, webkit } from 'playwright';
+
+const types = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript',
+  '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2'
+};
+async function serve(root) {
+  const directory = resolve(root);
+  const server = createServer(async (req, res) => {
+    try {
+      const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+      let file = resolve(directory, '.' + pathname);
+      if (file !== directory && !file.startsWith(directory + sep)) {
+        res.writeHead(404).end();
+        return;
+      }
+      if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+      const body = await readFile(file);
+      res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  return { url: 'http://127.0.0.1:' + server.address().port, close: () => server.close() };
+}
+
+async function checkShell(page, url) {
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'All 297', exact: true }).waitFor({ timeout: 30000 });
+  assert.equal(await page.getByRole('button', { name: /^Use template:/ }).count(), 297);
+  assert.equal(await page.locator('header .baddyy-logo img').evaluate(img => img.complete && img.naturalWidth > 0), true);
+  assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).flexWrap), 'nowrap');
+  assert.equal(await page.locator('header').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
+  assert.equal(await page.locator('.baddyy-ws').isVisible(), false);
+  await page.getByRole('banner').getByRole('button', { name: 'Plans', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: /plans/i });
+  await dialog.waitFor();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+}
+
+const scratch = await mkdtemp(join(tmpdir(), 'baddyy-smoke-'));
+const servers = [];
+const browsers = [];
+try {
+  const app = await serve('.');
+  servers.push(app);
+  const engine = process.env.BADDYY_BROWSER === 'webkit' ? webkit : chromium;
+  const browser = await engine.launch();
+  browsers.push(browser);
+  const compact = await browser.newPage({ locale: 'en-US', viewport: { width: 360, height: 780 } });
+  await checkShell(compact, app.url);
+  await compact.close();
+  console.log('Mobile shell, 297 catalogue cards, logo and plans verified');
+
+  const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  await page.goto(app.url, { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: /^View demo:/ }).first().click();
+  const demo = page.getByRole('dialog', { name: /^Demo:/ });
+  await demo.locator('iframe').waitFor();
+  await demo.getByLabel('Close', { exact: true }).click();
+  await page.getByRole('button', { name: 'Starter skeleton', exact: true }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
+  assert.equal(await page.getByText('Export passport', { exact: true }).count(), 3);
+  page.once('dialog', dialog => dialog.accept());
+  const downloading = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export ZIP', exact: true }).click();
+  const archive = join(scratch, 'site.zip');
+  await (await downloading).saveAs(archive);
+  execFileSync('unzip', ['-tq', archive]);
+  execFileSync('unzip', ['-q', archive, '-d', scratch]);
+
+  const entries = await readdir(scratch, { withFileTypes: true });
+  const dirs = entries.filter(entry => entry.isDirectory());
+  assert.equal(dirs.length, 1);
+  const exported = join(scratch, dirs[0].name);
+  const passport = JSON.parse(await readFile(join(exported, 'export-report.json'), 'utf8'));
+  const paths = execFileSync('unzip', ['-Z1', archive], { encoding: 'utf8' }).trim().split('\n')
+    .filter(path => !path.endsWith('/')).map(path => path.slice(dirs[0].name.length + 1)).sort();
+  assert.equal(passport.target, 'html');
+  assert.equal(passport.projectFile, 'src/site.json');
+  assert.deepEqual(passport.files, paths);
+
+  const host = await serve(exported);
+  servers.push(host);
+  for (const path of ['/', '/ru/', '/assets/site.css', '/assets/site.js']) {
+    const response = await page.request.get(host.url + path);
+    assert.equal(response.status(), 200, path);
+    assert.ok((await response.body()).length > 0, path);
+  }
+
+  await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).click();
+  const projectList = page.getByRole('heading', { name: 'My projects (1/2)', exact: true });
+  await projectList.waitFor();
+  const wrong = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Import ZIP', exact: true }).click();
+  await (await wrong).setFiles({ name: 'broken.zip', mimeType: 'application/zip', buffer: Buffer.from('broken') });
+  await page.getByText(/Could not read the ZIP/).waitFor();
+  assert.equal(await projectList.isVisible(), true);
+
+  const choosing = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Import ZIP', exact: true }).click();
+  await (await choosing).setFiles(archive);
+  await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).waitFor({ timeout: 20000 });
+  await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).click();
+  await page.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
+  console.log('HTML ZIP, manifest, static hosting, rejected ZIP, imported copy and persistence verified');
+} finally {
+  await Promise.all(browsers.map(browser => browser.close()));
+  servers.forEach(server => server.close());
+  await rm(scratch, { recursive: true, force: true });
+}
