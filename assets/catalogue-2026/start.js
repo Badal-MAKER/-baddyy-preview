@@ -1,3 +1,4 @@
+import { registerLinkBioStudios } from '../linkbio-studios/template.js';
 import { registerRealtyStudios } from '../realty-studios/template.js';
 import { registerAgency } from '../agency/template.js';
 import './project-guidance.js?release=storage-recovery';
@@ -40,3 +41,5 @@ registerHoreca(app);
 registerAgency(app);
 
 registerRealtyStudios(app);
+
+registerLinkBioStudios(app);
