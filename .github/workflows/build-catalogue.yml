@@ -1,0 +1,36 @@
+name: Build Baddyy catalogue
+on:
+  push:
+    branches: [build/catalogue-navigation]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b4615fac79dc02df1ce84d08aa010bbedb52a0b
+          path: .legacy-baddyy
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1 sharp@0.34.5
+      - run: npx playwright install --with-deps chromium webkit
+      - run: python3 checks/patch-catalogue.py
+      - run: node checks/capture-catalogue.mjs
+      - run: node checks/release-smoke.mjs
+      - run: BADDYY_BROWSER=webkit node checks/release-smoke.mjs
+      - name: Save verified output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/index-BIh05mbW.js assets/catalogue-2026/preview-metadata.js assets/catalogue-2026/thumbnails
+          git commit -m "Build Baddyy catalogue runtime and static previews"
+          git push origin HEAD:build/catalogue-navigation

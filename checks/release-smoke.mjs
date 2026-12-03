@@ -10,7 +10,7 @@ import { chromium, webkit } from 'playwright';
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2'
+  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2'
 };
 async function serve(root) {
   const directory = resolve(root);
@@ -36,15 +36,17 @@ async function serve(root) {
 
 async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'All 297', exact: true }).waitFor({ timeout: 30000 });
-  assert.equal(await page.getByRole('button', { name: /^Use template:/ }).count(), 297);
+  await page.getByRole('button', { name: 'All 297 templates', exact: true }).waitFor({ timeout: 30000 });
+  assert.equal(await page.getByRole('button', { name: /^Use template:/ }).count(), 4);
   await page.waitForFunction(() => {
     const img = document.querySelector('header .baddyy-logo img');
     return img?.complete && img.naturalWidth > 0;
   });
   assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).flexWrap), 'nowrap');
   assert.equal(await page.locator('header').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
-  assert.equal(await page.locator('.baddyy-ws').isVisible(), false);
+  assert.equal(await page.locator('.baddyy-ws').isVisible(), (page.viewportSize()?.width ?? 0) > 370);
+  assert.equal(await page.locator('.baddyy-wordmark b').textContent(), 'baddyy');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   const exportPlans = page.getByRole('list', { name: 'Minimum export plan' });
   assert.deepEqual(await exportPlans.getByRole('listitem').allTextContents(), [
     'HTML + Tailwind · Free', 'PHP/SQLite · Pro', 'Next.js · Studio'
@@ -64,44 +66,77 @@ try {
   const engine = process.env.BADDYY_BROWSER === 'webkit' ? webkit : chromium;
   const browser = await engine.launch();
   browsers.push(browser);
-  const compact = await browser.newPage({ locale: 'en-US', viewport: { width: 360, height: 780 } });
-  await checkShell(compact, app.url);
-  await compact.close();
-  console.log('Mobile shell, 297 catalogue cards, logo and plans verified');
+  for (const width of [320, 360, 390, 430, 768, 1280]) {
+    const compact = await browser.newPage({ locale: 'en-US', viewport: { width, height: 780 } });
+    await checkShell(compact, app.url);
+    await compact.close();
+  }
+  console.log('Mobile and desktop shell, four featured templates, logo and plans verified');
 
-  let page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  let page = await browser.newPage({ locale: 'en-US', viewport: { width: 390, height: 780 }, acceptDownloads: true });
+  const previews = new Set();
+  page.on('request', request => {
+    if (request.url().includes('/thumbnails/')) previews.add(request.url());
+  });
   await page.goto(app.url, { waitUntil: 'domcontentloaded' });
-  const picks = page.locator('.baddyy-task-picks');
-  await picks.getByRole('heading', { name: 'Start with a task' }).waitFor();
-  assert.equal(await picks.locator('a[data-catalogue-demo]').count(), 13);
-  const exampleLink = picks.getByRole('link', { name: 'HTML export example', exact: true });
+  const exampleLink = page.getByRole('link', { name: 'See an example ZIP', exact: true });
   const proofPage = await page.request.get(new URL(await exampleLink.getAttribute('href'), app.url).href);
   assert.equal(proofPage.status(), 200);
   assert.match(await proofPage.text(), /baddyy-html-example\.zip/);
   const exampleZip = await page.request.get(app.url + '/examples/baddyy-html-example.zip');
   assert.equal(exampleZip.status(), 200);
   assert.equal((await exampleZip.body()).subarray(0, 4).toString('hex'), '504b0304');
-  await page.getByRole('button', { name: 'Medical 24', exact: true }).click();
-  const reservation = picks.getByRole('link', { name: /Show a menu and reservation enquiry/ });
-  const shareUrl = await reservation.getAttribute('href');
-  await reservation.click();
-  const bookingDemo = page.getByRole('dialog', { name: 'Demo: ATELIER TABLE', exact: true });
-  await bookingDemo.waitFor();
-  await bookingDemo.getByLabel('Close', { exact: true }).click();
-  await page.waitForURL(url => !url.searchParams.has('demo'));
+  assert.equal(await page.locator('#templates img').count(), 4);
+  assert.equal(await page.locator('iframe').count(), 0);
+  assert.ok(previews.size <= 4);
+
+  await page.getByRole('button', { name: /^Choose a template/ }).click();
+  const search = page.getByRole('searchbox', { name: 'Search', exact: true });
+  const niches = page.getByRole('combobox', { name: 'Niches', exact: true });
+  await search.waitFor();
+  assert.equal(await niches.locator('option').count(), 14);
+  assert.equal(await page.locator('#templates li').count(), 6);
+  await page.getByText('1–6 of 297', {exact:true}).waitFor();
+  await niches.selectOption('b2b');
+  await page.getByText('1–6 of 25', {exact:true}).waitFor();
+  await page.getByRole('button', {name:'Next', exact:true}).click();
+  await page.getByText('7–12 of 25', {exact:true}).waitFor();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.getByText('7–12 of 25', {exact:true}).waitFor();
+  await search.fill('ALLOY DESK');
+  const alloy = page.getByRole('button', {name:'View demo: ALLOY DESK', exact:true});
+  await alloy.waitFor();
+  await alloy.click();
+  const demo = page.getByRole('dialog', { name: 'Demo: ALLOY DESK', exact:true });
+  await demo.locator('iframe').waitFor();
+  await demo.getByRole('button', {name:/^Phone/}).click();
+  assert.equal(await demo.getByRole('button', {name:/^Phone/}).getAttribute('aria-pressed'), 'true');
+  await demo.getByLabel('Close', {exact:true}).click();
+  await demo.waitFor({state:'hidden'});
+  assert.equal(await search.inputValue(), 'ALLOY DESK');
+  assert.equal(await niches.inputValue(), 'b2b');
+  await alloy.click();
+  await demo.waitFor();
+  await page.goBack();
+  await demo.waitFor({state:'hidden'});
+  await search.fill('definitely-no-such-template');
+  await page.getByText('No templates found', {exact:true}).waitFor();
+  await page.getByRole('button', {name:'Clear search and niche'}).click();
+  const language = page.getByRole('button', {name:'Language', exact:true});
+  await language.click();
+  const ruSearch = page.getByRole('searchbox', {name:'Поиск', exact:true});
+  for (const query of ['калькулятор','запись','логистика']) {
+    await ruSearch.fill(query);
+    assert.ok(await page.locator('#templates li').count() > 0, query);
+  }
   const shared = await browser.newPage({ locale: 'en-US' });
-  await shared.goto(shareUrl, { waitUntil: 'domcontentloaded' });
+  await shared.goto(app.url + '/?demo=horeca#templates', { waitUntil: 'domcontentloaded' });
   const sharedDemo = shared.getByRole('dialog', { name: 'Demo: ATELIER TABLE', exact: true });
   await sharedDemo.waitFor();
   await sharedDemo.getByLabel('Close', { exact: true }).click();
-  await shared.waitForURL(url => !url.searchParams.has('demo'));
+  await shared.waitForURL(url => !url.searchParams.has('demo') && url.searchParams.get('niche') === 'horeca');
   await shared.close();
-  assert.equal(await page.getByRole('button', { name: /^Use template:/ }).count(), 297);
-  console.log('All 13 task routes displayed; niche switch, shareable demo and cleared link on close verified');
-  await page.getByRole('button', { name: /^View demo:/ }).first().click();
-  const demo = page.getByRole('dialog', { name: /^Demo:/ });
-  await demo.locator('iframe').waitFor();
-  await demo.getByLabel('Close', { exact: true }).click();
+  console.log('Search, niche selection, pagination, old demo links and return from demo verified');
   await page.close();
   const editorContext = await browser.newContext({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   page = await editorContext.newPage();
@@ -151,7 +186,7 @@ try {
   await editorHeader.getByRole('status').getByText('saved', { exact: true }).waitFor();
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'My projects (1/2)', exact: true }).waitFor();
-  await page.getByRole('button', { name: 'Open', exact: true }).click();
+  await page.getByRole('button', { name: /^Continue editing ·/ }).click();
   await pageButtons.nth(initialPages).waitFor();
   assert.equal(await pageButtons.count(), initialPages + 1);
   await theme.click();
