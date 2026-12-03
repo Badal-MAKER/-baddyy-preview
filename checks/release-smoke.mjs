@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -277,6 +277,9 @@ try {
   assert.notEqual(zipId, jsonId);
   await migration.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
   console.log('Legacy ZIP and JSON imported as distinct editable copies; invalid project archive rejected');
+  if (process.env.BADDYY_BROWSER === 'chromium') {
+    await copyFile(archive, 'baddyy-html-example.zip');
+  }
 
 } finally {
   await Promise.all(browsers.map(browser => browser.close()));
