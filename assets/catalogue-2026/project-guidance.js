@@ -1,0 +1,100 @@
+import { g as getState } from '../index-BIh05mbW.js';
+
+const copy = {
+  ru: {
+    licenseTitle: 'Активация лицензии',
+    licenseIntro: 'Для Free ключ не нужен. Если у вас уже есть ключ Pro или Studio, введите его ниже.',
+    keyFormat: 'Формат ключа не распознан. Вставьте ключ целиком, включая все части после WSB1.',
+    checkout: 'Онлайн-оплата пока недоступна. Если у вас уже есть ключ, его можно активировать здесь.',
+    limit: (count, max) => `Занято ${count} из ${max} мест. Для нового проекта или импорта освободите место или смените тариф.`,
+    projects: 'К моим проектам'
+  },
+  en: {
+    licenseTitle: 'Licence activation',
+    licenseIntro: 'Free does not require a key. If you already have a Pro or Studio key, enter it below.',
+    keyFormat: 'Key format not recognised. Paste the complete key, including every part after WSB1.',
+    checkout: 'Online checkout is currently unavailable. If you already have a key, you can activate it here.',
+    limit: (count, max) => `${count} of ${max} project slots used. Free a slot or change plans to create or import a project.`,
+    projects: 'Go to my projects'
+  }
+};
+
+const legacyLicenseTitles = ['Активация лицензии (Windows)', 'Licence activation (Windows)'];
+const licenseTitles = [...legacyLicenseTitles, ...Object.values(copy).map(value => value.licenseTitle)];
+const planTitles = ['Тарифы webstudio Baddyy', 'webstudio Baddyy plans'];
+const legacyKeyErrors = [
+  'Это не похоже на ключ webstudio Baddyy (он начинается с WSB1.).',
+  'This does not look like a webstudio Baddyy key (it starts with WSB1.).'
+];
+function replaceText(element, text) {
+  if (element && element.textContent !== text) element.textContent = text;
+}
+function noteBefore(anchor, kind, text) {
+  if (!anchor) return;
+  let note = anchor.previousElementSibling;
+  if (note?.dataset.projectGuidance !== kind) {
+    note = document.createElement('p');
+    note.dataset.projectGuidance = kind;
+    note.className = 'mb-3 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-300';
+    anchor.before(note);
+  }
+  replaceText(note, text);
+}
+function syncDialogs(root, labels) {
+  for (const dialog of root.querySelectorAll('[role="dialog"]')) {
+    const title = dialog.getAttribute('aria-label');
+    if (licenseTitles.includes(title)) {
+      const heading = dialog.querySelector('h2');
+      if (title !== labels.licenseTitle) dialog.setAttribute('aria-label', labels.licenseTitle);
+      replaceText(heading, labels.licenseTitle);
+      const input = dialog.querySelector('input[placeholder^="WSB1."]');
+      const field = input?.closest('label') ?? input?.parentElement;
+      noteBefore(field, 'license', labels.licenseIntro);
+      const alert = dialog.querySelector('[role="alert"]');
+      if (legacyKeyErrors.includes(alert?.textContent)) replaceText(alert, labels.keyFormat);
+    }
+    if (planTitles.includes(title)) {
+      noteBefore(dialog.querySelector('[data-testid="plan-status"]'), 'checkout', labels.checkout);
+    }
+  }
+}
+
+function syncLimit(root, state, labels) {
+  const plans = root.querySelector('#start-title')?.closest('section');
+  if (!plans) return;
+  const count = state.projects.length;
+  const max = state.ent.limits.projects;
+  let notice = plans.querySelector('[data-project-guidance="limit"]');
+  if (!Number.isFinite(max) || count < max) {
+    notice?.remove();
+    return;
+  }
+  const projectSection = plans.nextElementSibling;
+  if (!projectSection?.matches('section')) return;
+  if (!projectSection.id) projectSection.id = 'baddyy-projects';
+  if (!notice) {
+    notice = document.createElement('p');
+    notice.dataset.projectGuidance = 'limit';
+    notice.className = 'mt-4 rounded-lg border border-slate-700 bg-white px-3 py-2 text-sm';
+    notice.append(document.createElement('span'), document.createTextNode(' '), document.createElement('a'));
+    notice.lastElementChild.className = 'font-semibold underline underline-offset-2';
+    plans.append(notice);
+  }
+  replaceText(notice.firstElementChild, labels.limit(count, max));
+  const link = notice.lastElementChild;
+  link.href = '#' + projectSection.id;
+  replaceText(link, labels.projects);
+}
+
+const root = document.getElementById('root');
+if (root) {
+  function sync() {
+    const state = getState();
+    if (!state.ready) return;
+    const labels = copy[state.lang === 'ru' ? 'ru' : 'en'];
+    syncDialogs(root, labels);
+    syncLimit(root, state, labels);
+  }
+  new MutationObserver(sync).observe(root, { childList: true, subtree: true, characterData: true });
+  sync();
+}

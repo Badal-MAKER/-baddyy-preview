@@ -118,7 +118,18 @@ try {
   await page.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
-  console.log('HTML ZIP, manifest, static hosting, rejected ZIP, imported copy and persistence verified');
+  await page.getByText('2 of 2 project slots used.', { exact: false }).waitFor();
+  await page.getByRole('link', { name: 'Go to my projects' }).waitFor();
+  await page.getByRole('banner').getByRole('button', { name: 'Key', exact: true }).click();
+  const license = page.getByRole('dialog', { name: 'Licence activation', exact: true });
+  await license.getByText(/Free does not require a key/).waitFor();
+  await license.getByRole('textbox', { name: 'Licence key' }).fill('WSB1.invalid.invalid');
+  await license.getByRole('alert').getByText(/Paste the complete key/).waitFor();
+  assert.equal(await license.getByRole('button', { name: 'Activate', exact: true }).isEnabled(), false);
+  await license.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'Plans', exact: true }).click();
+  await page.getByText(/Online checkout is currently unavailable/).waitFor();
+  console.log('HTML ZIP, static hosting, import round trip, persistence, licence copy and Free limit verified');
 } finally {
   await Promise.all(browsers.map(browser => browser.close()));
   servers.forEach(server => server.close());
