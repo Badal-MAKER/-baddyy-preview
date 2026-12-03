@@ -290,7 +290,15 @@ try {
       en: 'An editable, bilingual static website exported by webstudio Baddyy.',
       ru: 'Редактируемый двуязычный статический сайт, экспортированный из webstudio Baddyy.'
     };
-    homePage.sections = homePage.sections.filter(section => section.type !== 'contact');
+    example.pages = [homePage];
+    example.navigation = example.navigation.filter(link => link.href === '/');
+    homePage.sections = homePage.sections.filter(section => ['hero', 'features'].includes(section.type));
+    if (example.layout.header) delete example.layout.header.props.cta;
+    if (example.layout.footer) {
+      example.layout.footer.props.columns = example.layout.footer.props.columns
+        .map(column => ({ ...column, links: column.links.filter(link => link.href === '/') }))
+        .filter(column => column.links.length);
+    }
     const hero = homePage.sections.find(section => section.type === 'hero');
     hero.props.eyebrow = { en: 'webstudio Baddyy', ru: 'webstudio Baddyy' };
     hero.props.heading = homePage.title;
@@ -314,6 +322,23 @@ try {
     const index = contents.find(path => path.split('/').length === 2 && path.endsWith('/index.html'));
     assert.ok(index);
     assert.match(execFileSync('unzip', ['-p', file, index], { encoding: 'utf8' }), /Baddyy HTML Example/);
+    const verified = join(scratch, 'verified-example');
+    await mkdir(verified);
+    execFileSync('unzip', ['-q', file, '-d', verified]);
+    const exampleDirectory = join(verified, index.split('/')[0]);
+    const proofHost = await serve(exampleDirectory);
+    servers.push(proofHost);
+    const localUrls = new Set(['/', '/ru/']);
+    for (const route of ['/', '/ru/']) {
+      const response = await sample.request.get(proofHost.url + route);
+      assert.equal(response.status(), 200, route);
+      for (const [, url] of (await response.text()).matchAll(/(?:href|src)="(\/(?!\/)[^"]*)"/g)) localUrls.add(url);
+    }
+    for (const url of localUrls) {
+      const response = await sample.request.get(proofHost.url + url);
+      assert.equal(response.status(), 200, url);
+    }
+    console.log('Public example ZIP verified at the web root: ' + localUrls.size + ' routes and resources');
     await sample.close();
   }
 
