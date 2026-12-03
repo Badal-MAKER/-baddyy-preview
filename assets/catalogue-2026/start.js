@@ -1,3 +1,4 @@
+import { registerHoreca } from '../horeca/template.js';
 import { registerProperty } from '../property/template.js';
 import { registerMedical } from '../medical/template.js';
 import { registerCommerce } from '../commerce/template.js';
@@ -29,3 +30,5 @@ registerCommerce(app);
 registerMedical(app);
 
 registerProperty(app);
+
+registerHoreca(app);
