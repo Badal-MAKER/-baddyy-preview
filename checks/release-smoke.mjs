@@ -65,7 +65,7 @@ try {
   await compact.close();
   console.log('Mobile shell, 297 catalogue cards, logo and plans verified');
 
-  const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  let page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   await page.goto(app.url, { waitUntil: 'domcontentloaded' });
   const picks = page.locator('.baddyy-task-picks');
   await picks.getByRole('heading', { name: 'Start with a task' }).waitFor();
@@ -91,6 +91,10 @@ try {
   const demo = page.getByRole('dialog', { name: /^Demo:/ });
   await demo.locator('iframe').waitFor();
   await demo.getByLabel('Close', { exact: true }).click();
+  await page.close();
+  const editorContext = await browser.newContext({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  page = await editorContext.newPage();
+  await page.goto(app.url, { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Starter skeleton', exact: true }).click();
   const editorHeader = page.getByRole('banner');
   const theme = page.getByRole('button', { name: 'Theme', exact: true });
@@ -196,7 +200,9 @@ try {
   await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).waitFor({ timeout: 20000 });
   await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).click();
   await page.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
-  await page.goto(app.url + '/?check=restore-after-import', { waitUntil: 'commit' });
+  await page.close();
+  page = await editorContext.newPage();
+  await page.goto(app.url, { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
   await page.getByText('2 of 2 project slots used.', { exact: false }).waitFor();
   await page.getByRole('link', { name: 'Go to my projects' }).waitFor();
