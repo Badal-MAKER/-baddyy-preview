@@ -1,5 +1,4 @@
 import { g as getState, b5 as templates } from '../index-BIh05mbW.js';
-import { passportCopy } from '../export-passport.js';
 
 const copy = {
   ru: {
@@ -66,16 +65,50 @@ function syncHome(root, language) {
   if (intro?.tagName !== 'P') return;
   const hero = title.closest('section');
   const ru = language === 'ru';
+  const proof = hero.querySelector('.baddyy-zip-example');
+  if (proof?.getAttribute('href') !== './example-pace.html') proof?.setAttribute('href', './example-pace.html');
+  replaceText(proof, ru ? 'Посмотреть пример ZIP' : 'See an example ZIP');
   hero.classList.add('baddyy-home-hero');
   replaceText(title, ru ? 'Соберите сайт.\nЗаберите исходники.' : 'Build a site.\nKeep the code.');
   replaceText(intro, ru ? `${templates.length} шаблонов с живыми демо. Скачайте готовый сайт в ZIP для своего хостинга.` :
     `${templates.length} templates with live demos. Download your site as a ZIP for your own hosting.`);
+  const tools = hero.querySelector(':scope > .flex');
+  let toggle = hero.querySelector('.baddyy-home-tools');
+  if (tools && !toggle) {
+    toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'baddyy-home-tools';
+    toggle.setAttribute('aria-expanded', 'false');
+    tools.id = 'home-tools';
+    tools.hidden = true;
+    toggle.setAttribute('aria-controls', tools.id);
+    toggle.addEventListener('click', () => {
+      tools.hidden = !tools.hidden;
+      toggle.setAttribute('aria-expanded', String(!tools.hidden));
+    });
+    tools.before(toggle);
+  }
+  replaceText(toggle, ru ? 'Другие способы' : 'Other ways to start');
+
+  const existing = root.querySelector('.baddyy-continue button');
+  let recent = hero.querySelector('.baddyy-home-recent');
+  if (existing && !recent) {
+    recent = document.createElement('button');
+    recent.type = 'button';
+    recent.className = 'baddyy-home-recent';
+    recent.addEventListener('click', () => root.querySelector('.baddyy-continue button')?.click());
+    hero.append(recent);
+  }
+  if (existing) replaceText(recent, existing.textContent);
+  else recent?.remove();
+
   let preview = hero.querySelector('.baddyy-home-preview');
   if (!preview) {
     preview = document.createElement('a');
     preview.className = 'baddyy-home-preview';
-    preview.href = './?demo=template%3Acommerce-pace';
+    preview.href = './?demo=template%3Acommerce-pace&demoPage=kit';
     preview.dataset.baddyyPreview = 'commerce-pace';
+    preview.dataset.demoPage = 'kit';
     preview.id = 'home-template-demo';
 
     const image = document.createElement('img');
@@ -94,8 +127,14 @@ function syncHome(root, language) {
     hero.append(preview);
   }
   const caption = preview.lastElementChild;
-  replaceText(caption.firstElementChild, 'PACE DISTRICT');
-  replaceText(caption.lastElementChild, ru ? 'Смотреть демо →' : 'View demo →');
+  replaceText(caption.firstElementChild, ru ? 'PACE DISTRICT · Магазин' : 'PACE DISTRICT · Store');
+  replaceText(caption.lastElementChild, ru ? 'Подобрать экипировку →' : 'Find your kit →');
+  // Match the keyboard order to the visual order of the start actions.
+  if (toggle && preview.nextElementSibling !== toggle) toggle.before(preview);
+  if (recent && recent.nextElementSibling !== preview) preview.before(recent);
+  const afterProof = recent || preview;
+  if (proof && proof.nextElementSibling !== afterProof) afterProof.before(proof);
+
   let local = hero.querySelector('.baddyy-home-local');
   if (!local) {
     local = document.createElement('p');
@@ -103,26 +142,6 @@ function syncHome(root, language) {
     hero.append(local);
   }
   replaceText(local, ru ? 'Проекты хранятся на этом устройстве.' : 'Projects stay on this device.');
-}
-
-function syncExportPlans(root, language) {
-  const intro = root.querySelector('#start-title')?.nextElementSibling;
-  if (intro?.tagName !== 'P') return;
-  let list = intro.nextElementSibling;
-  if (list?.dataset.projectGuidance !== 'export-plans') {
-    list = document.createElement('ul');
-    list.dataset.projectGuidance = 'export-plans';
-    list.className = 'mx-auto mt-3 flex w-fit flex-wrap justify-center gap-2';
-    for (const [target, format] of [['html', 'HTML + Tailwind'], ['php', 'PHP/SQLite'], ['next', 'Next.js']]) {
-      const item = document.createElement('li');
-      item.className = 'rounded-full border border-slate-700 bg-white px-3 py-1 text-sm';
-      item.textContent = format + ' · ' + passportCopy(target, language).plan;
-      list.append(item);
-    }
-    intro.after(list);
-  }
-  const label = language === 'ru' ? 'Минимальный тариф для экспорта' : 'Minimum export plan';
-  if (list.getAttribute('aria-label') !== label) list.setAttribute('aria-label', label);
 }
 
 function syncLimit(root, state, labels) {
@@ -160,7 +179,6 @@ if (root) {
     const labels = copy[state.lang === 'ru' ? 'ru' : 'en'];
     syncDialogs(root, labels);
     syncHome(root, state.lang);
-    syncExportPlans(root, state.lang);
     syncLimit(root, state, labels);
   }
   new MutationObserver(sync).observe(root, { childList: true, subtree: true, characterData: true });

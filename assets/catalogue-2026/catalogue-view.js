@@ -23,6 +23,7 @@ function localUrl(params) {
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }
+  if (params.demo === '') url.searchParams.delete('demoPage');
   if (url.hash === '#templates') url.hash = '';
   return url;
 }
@@ -104,7 +105,7 @@ export function useCatalogueRoute(React, templates) {
   function openDemo(template, source) {
     const origin = { id: source.id, y: window.scrollY };
     history.replaceState({ ...history.state, baddyyReturn: origin }, '');
-    navigate({ demo: 'template:' + template.id }, { state: { baddyyDemo: true, origin } });
+    navigate({ demo: 'template:' + template.id, demoPage: source.dataset.demoPage || '' }, { state: { baddyyDemo: true, origin } });
   }
   function closeDemo() {
     if (history.state?.baddyyDemo) {
@@ -116,7 +117,7 @@ export function useCatalogueRoute(React, templates) {
       { replace: true, target: 'templates-title' });
   }
   return {
-    catalogue, page, demo, q: param('q'), niche: param('niche'), openDemo, closeDemo,
+    catalogue, page, demo, demoPage: param('demoPage'), q: param('q'), niche: param('niche'), openDemo, closeDemo,
     openCatalogue: () => navigate({ view: 'templates', demo: '' }, { target: 'templates-title' }),
     nicheLink: niche => localUrl({ view: 'templates', niche, demo: '', q: '', page: '' }),
     openNiche: (event, niche) => {
@@ -153,6 +154,15 @@ function matches(templates, niches, query, niche, lang) {
 
 export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, projects, openProject, createProject, Demo }) {
   const { jsx: h, jsxs: hs, Fragment } = jsx;
+  runtime.useEffect(() => {
+    if (route.demo?.id !== 'commerce-pace' || route.demoPage !== 'kit') return;
+    const label = lang === 'ru' ? 'Страница демо' : 'Demo page';
+    const title = lang === 'ru' ? 'Подобрать экипировку' : 'Find your kit';
+    const buttons = document.querySelectorAll(`[role="dialog"] [role="group"][aria-label="${label}"] button`);
+    const kit = [...buttons].find(button => button.textContent.trim() === title);
+    if (kit?.getAttribute('aria-pressed') === 'false') kit.click();
+  }, [route.demo, route.demoPage, lang]);
+
   const t = (ru, en) => lang === 'ru' ? ru : en;
   const validNiche = niches.some(({id}) => id === route.niche) ? route.niche : '';
   const featured = examples.map(([niche, title]) =>

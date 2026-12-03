@@ -75,12 +75,6 @@
 }
 #root main > section.baddyy-home-hero > .flex > span { display:none; }
 #root main > section.baddyy-home-hero > .flex > button { min-height:44px; padding-inline:0; font-size:13px; text-align:left; }
-#root main > section.baddyy-home-hero > [data-project-guidance=export-plans] {
-  order:6; gap:5px 10px; justify-content:flex-start; margin:0;
-}
-#root main > section.baddyy-home-hero > [data-project-guidance=export-plans] > li {
-  border:0; padding:0; background:transparent; font-size:12px; color:var(--muted);
-}
 #root main > section.baddyy-home-hero > .baddyy-zip-example {
   order:5; align-self:flex-start; margin:0; font-size:14px; font-weight:600; color:var(--blue-hover);
 }
@@ -119,4 +113,31 @@
   #root main > section.baddyy-home-hero > .grid { display:flex; flex-wrap:wrap; justify-content:flex-start; }
   #root main > section.baddyy-home-hero > .grid > button { padding-inline:16px; }
   .baddyy-card-grid.baddyy-home-featured { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+
+#root header:has(.baddyy-logo) > button:nth-of-type(2):not(:last-of-type) { display:none; }
+#root main > section.baddyy-home-hero { gap:9px; }
+#root main > section.baddyy-home-hero > .baddyy-zip-example {
+  order:3; display:inline-flex; align-items:center; min-height:44px;
+}
+#root main > section.baddyy-home-hero > .baddyy-home-recent {
+  order:4; align-self:flex-start; min-height:44px; color:var(--blue-hover); font-size:14px; font-weight:600; text-align:left;
+}
+#root main > section.baddyy-home-hero:has(.baddyy-home-recent) ~ .baddyy-continue { display:none; }
+#root main > section.baddyy-home-hero > .baddyy-home-preview { order:5; }
+#root main > section.baddyy-home-hero > .baddyy-home-tools {
+  order:6; align-self:flex-start; min-height:44px; color:var(--muted); font-size:13px; font-weight:600;
+}
+.baddyy-home-tools::after {
+  content:''; display:inline-block; width:6px; height:6px; margin:0 0 3px 8px;
+  border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg);
+}
+.baddyy-home-tools[aria-expanded=true]::after { transform:rotate(225deg); }
+#root main > section.baddyy-home-hero > .flex { order:7; }
+#root main > section.baddyy-home-hero > .flex[hidden],
+#root main > section.baddyy-home-hero > .flex > [hidden] { display:none; }
+#root main > section.baddyy-home-hero > .baddyy-home-local { order:8; }
+#root main > section.baddyy-home-hero > [data-project-guidance=limit] { order:9; }
+@media (min-width:820px) {
+  #root main > section.baddyy-home-hero > .baddyy-home-preview { grid-row:1 / span 9; }
 }

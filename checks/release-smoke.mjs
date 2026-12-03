@@ -34,6 +34,12 @@ async function serve(root) {
   return { url: 'http://127.0.0.1:' + server.address().port, close: () => server.close() };
 }
 
+async function openHomeTools(page) {
+  const toggle = page.getByRole('button', {name:'Other ways to start', exact:true});
+  await toggle.waitFor();
+  if (await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
+}
+
 async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'All 297 templates', exact: true }).waitFor({ timeout: 30000 });
@@ -47,10 +53,6 @@ async function checkShell(page, url) {
   assert.equal(await page.locator('.baddyy-ws').isVisible(), (page.viewportSize()?.width ?? 0) > 370);
   assert.equal(await page.locator('.baddyy-wordmark b').textContent(), 'baddyy');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  const exportPlans = page.getByRole('list', { name: 'Minimum export plan' });
-  assert.deepEqual(await exportPlans.getByRole('listitem').allTextContents(), [
-    'HTML + Tailwind · Free', 'PHP/SQLite · Pro', 'Next.js · Studio'
-  ]);
   await page.getByRole('banner').getByRole('button', { name: 'Plans', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: /plans/i });
   await dialog.waitFor();
@@ -82,7 +84,7 @@ try {
   const exampleLink = page.getByRole('link', { name: 'See an example ZIP', exact: true });
   const proofPage = await page.request.get(new URL(await exampleLink.getAttribute('href'), app.url).href);
   assert.equal(proofPage.status(), 200);
-  assert.match(await proofPage.text(), /baddyy-html-example\.zip/);
+  assert.match(await proofPage.text(), /baddyy-pace-district\.zip/);
   const exampleZip = await page.request.get(app.url + '/examples/baddyy-html-example.zip');
   assert.equal(exampleZip.status(), 200);
   assert.equal((await exampleZip.body()).subarray(0, 4).toString('hex'), '504b0304');
@@ -93,6 +95,7 @@ try {
   assert.match(await heroDemo.locator('img').getAttribute('src'), /commerce-pace\.webp$/);
   await heroDemo.click();
   const heroDialog = page.getByRole('dialog', {name:'Demo: PACE DISTRICT', exact:true});
+  await heroDialog.frameLocator('iframe').getByRole('heading', {name:'Find your kit', exact:true}).waitFor();
   await heroDialog.getByLabel('Close', {exact:true}).click();
   await heroDialog.waitFor({state:'hidden'});
   assert.equal(await heroDemo.evaluate(link => document.activeElement === link), true);
@@ -180,6 +183,7 @@ try {
   const editorContext = await browser.newContext({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   page = await editorContext.newPage();
   await page.goto(app.url, { waitUntil: 'domcontentloaded' });
+  await openHomeTools(page);
   await page.getByRole('button', { name: 'Starter skeleton', exact: true }).click();
   const editorHeader = page.getByRole('banner');
   const theme = page.getByRole('button', { name: 'Theme', exact: true });
@@ -274,13 +278,15 @@ try {
   const projectList = page.getByRole('heading', { name: 'My projects (1/2)', exact: true });
   await projectList.waitFor();
   const wrong = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import ZIP', exact: true }).click();
+  await openHomeTools(page);
+  await page.getByRole('button', { name: 'Import project', exact: true }).click();
   await (await wrong).setFiles({ name: 'broken.zip', mimeType: 'application/zip', buffer: Buffer.from('broken') });
   await page.getByText(/Could not read the ZIP/).waitFor();
   assert.equal(await projectList.isVisible(), true);
 
   const choosing = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import ZIP', exact: true }).click();
+  await openHomeTools(page);
+  await page.getByRole('button', { name: 'Import project', exact: true }).click();
   await (await choosing).setFiles(archive);
   await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).waitFor({ timeout: 20000 });
   await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).click();
@@ -291,14 +297,14 @@ try {
   await page.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
   await page.getByText('2 of 2 project slots used.', { exact: false }).waitFor();
   await page.getByRole('link', { name: 'Go to my projects' }).waitFor();
-  await page.getByRole('banner').getByRole('button', { name: 'Key', exact: true }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'Plans', exact: true }).click();
+  await page.getByRole('button', { name: 'Enter a licence key', exact: true }).click();
   const license = page.getByRole('dialog', { name: 'Licence activation', exact: true });
   await license.getByText(/Free does not require a key/).waitFor();
   await license.getByRole('textbox', { name: 'Licence key' }).fill('WSB1.invalid.invalid');
   await license.getByRole('alert').getByText(/Paste the complete key/).waitFor();
   assert.equal(await license.getByRole('button', { name: 'Activate', exact: true }).isEnabled(), false);
   await license.getByRole('button', { name: 'Close' }).click();
-  await page.getByRole('banner').getByRole('button', { name: 'Plans', exact: true }).click();
   await page.getByText(/Online checkout is currently unavailable/).waitFor();
   console.log('HTML ZIP, static hosting, import round trip, persistence, licence copy and Free limit verified');
   // Produce a real legacy archive in the old editor, before export passports existed.
@@ -323,9 +329,10 @@ try {
 
   const migration = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   await migration.goto(app.url, { waitUntil: 'domcontentloaded' });
-  async function chooseFile(name, file) {
+  async function chooseFile(file) {
+    await openHomeTools(migration);
     const event = migration.waitForEvent('filechooser');
-    await migration.getByRole('button', { name, exact: true }).click();
+    await migration.getByRole('button', { name:'Import project', exact: true }).click();
     await (await event).setFiles(file);
   }
 
@@ -335,7 +342,7 @@ try {
   await mkdir(join(fixture, 'src'), { recursive: true });
   await writeFile(join(fixture, 'src/site.json'), 'null');
   execFileSync('zip', ['-q', broken, 'src/site.json'], { cwd: fixture });
-  await chooseFile('Import ZIP', broken);
+  await chooseFile(broken);
   await migration.getByRole('status').filter({ hasText: /expected|received|object/i }).waitFor();
   assert.equal(await migration.getByRole('heading', { name: /My projects/ }).count(), 0);
 
@@ -354,10 +361,10 @@ try {
     return imported.id;
   }
 
-  await chooseFile('Import ZIP', oldArchive);
+  await chooseFile(oldArchive);
   const zipId = await checkImportedCopy(oldProject);
   await migration.getByRole('heading', { name: 'My projects (1/2)', exact: true }).waitFor();
-  await chooseFile('Import site.json', { name: 'legacy.site.json', mimeType: 'application/json', buffer: oldJson });
+  await chooseFile({ name: 'legacy.site.json', mimeType: 'application/json', buffer: oldJson });
   const jsonId = await checkImportedCopy(oldProject);
   assert.notEqual(zipId, jsonId);
   await migration.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
@@ -405,7 +412,8 @@ try {
     const sample = await browser.newPage({ locale: 'en-US', acceptDownloads: true });
     await sample.goto(app.url, { waitUntil: 'domcontentloaded' });
     const picker = sample.waitForEvent('filechooser');
-    await sample.getByRole('button', { name: 'Import site.json', exact: true }).click();
+    await openHomeTools(sample);
+    await sample.getByRole('button', { name: 'Import project', exact: true }).click();
     await (await picker).setFiles({ name: 'example.site.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(example)) });
     await sample.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
     sample.once('dialog', dialog => dialog.accept());

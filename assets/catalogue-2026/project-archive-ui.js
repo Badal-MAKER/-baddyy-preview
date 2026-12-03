@@ -3,7 +3,7 @@ import { ProjectArchiveError, readProjectArchive } from './project-archive.js';
 
 const messages = {
   ru: {
-    button: 'Импорт ZIP', working: 'Читаем ZIP…',
+    button: 'Импорт проекта', working: 'Читаем файл…',
     invalid: 'Не удалось прочитать ZIP. Проверьте, что это целый архив Baddyy.',
     missing: 'В архиве нет редактируемого site.json.',
     ambiguous: 'В архиве несколько файлов проекта. Импортируйте нужный site.json отдельно.',
@@ -11,7 +11,7 @@ const messages = {
     browser: 'Браузер не умеет распаковать этот ZIP. Извлеките site.json и импортируйте его отдельно.'
   },
   en: {
-    button: 'Import ZIP', working: 'Reading ZIP…',
+    button: 'Import project', working: 'Reading file…',
     invalid: 'Could not read the ZIP. Check that it is a complete Baddyy archive.',
     missing: 'No editable site.json was found in the archive.',
     ambiguous: 'The ZIP contains several project files. Import the intended site.json separately.',
@@ -47,6 +47,11 @@ function handOffToJsonImport(root, source) {
   return consumed;
 }
 
+async function readProjectFile(file) {
+  if (file.size > 8 * 1024 * 1024) throw new ProjectArchiveError('size');
+  return file.text();
+}
+
 export function installProjectArchiveImport() {
   const root = document.getElementById('root');
   if (!root) return;
@@ -70,6 +75,7 @@ export function installProjectArchiveImport() {
     if (button.previousElementSibling !== existing) {
       button.className = existing.className;
       existing.after(button);
+      existing.hidden = true;
     }
     updateButton();
   }
@@ -82,7 +88,9 @@ export function installProjectArchiveImport() {
     updateButton();
     try {
       if (file.size > 64 * 1024 * 1024) throw new ProjectArchiveError('size');
-      const source = await readProjectArchive(new Uint8Array(await file.arrayBuffer()));
+      const source = /\.json$/i.test(file.name)
+        ? await readProjectFile(file)
+        : await readProjectArchive(new Uint8Array(await file.arrayBuffer()));
       if (!handOffToJsonImport(root, source)) notify(copy().invalid);
     } catch (error) {
       const message = error instanceof ProjectArchiveError ? copy()[error.code] : null;

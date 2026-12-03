@@ -33,6 +33,7 @@ let server;
 try {
   const page = await browser.newPage({ locale: 'en-US' });
   await page.goto('http://127.0.0.1:' + app.address().port);
+  await page.getByRole('button', { name: 'Other ways to start', exact: true }).click();
   await page.getByRole('button', { name: 'Starter skeleton', exact: true }).click();
   await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).waitFor();
   const bytes = await page.evaluate(async ({ target, entry }) => {

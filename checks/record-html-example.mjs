@@ -30,7 +30,8 @@ try {
 
   await page.getByRole('link', { name: 'webstudio Baddyy', exact: true }).click();
   const picking = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Импорт ZIP', exact: true }).click();
+  await page.getByRole('button', { name: 'Другие способы', exact: true }).click();
+  await page.getByRole('button', { name: 'Импорт проекта', exact: true }).click();
   await (await picking).setFiles(download);
   await page.getByRole('banner').getByRole('button', { name: 'Экспорт', exact: true }).click();
   const passport = page.locator('details').filter({ hasText: 'Паспорт экспорта' }).first();
