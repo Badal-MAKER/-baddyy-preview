@@ -1,7 +1,8 @@
 import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
 import { previewMetadata as agencyPreviews } from '../agency/preview-metadata.js';
+import { previewMetadata as realtyPreviews } from '../realty-studios/preview-metadata.js';
 
-const previewMetadata = {...cataloguePreviews, ...agencyPreviews};
+const previewMetadata = {...cataloguePreviews, ...agencyPreviews, ...realtyPreviews};
 
 const pageSize = 6;
 const examples = [

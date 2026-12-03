@@ -1,3 +1,4 @@
+import { registerRealtyStudios } from '../realty-studios/template.js';
 import { registerAgency } from '../agency/template.js';
 import './project-guidance.js?release=demo-return';
 import './project-archive-ui.js?release=entry-flow';
@@ -37,3 +38,5 @@ registerProperty(app);
 registerHoreca(app);
 
 registerAgency(app);
+
+registerRealtyStudios(app);

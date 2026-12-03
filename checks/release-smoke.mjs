@@ -43,7 +43,7 @@ async function openHomeTools(page) {
 
 async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'All 229 templates', exact: true }).waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'All 234 templates', exact: true }).waitFor({ timeout: 30000 });
   assert.equal(await page.locator('.baddyy-home-featured').getByRole('button', { name: /^View demo:/ }).count(), 4);
   await page.waitForFunction(() => {
     const img = document.querySelector('header .baddyy-logo img');
@@ -105,18 +105,18 @@ try {
   const categoryLinks = categories.getByRole('link');
   assert.equal(await categoryLinks.count(), 13);
   const counts = await categories.locator('.baddyy-niche-count').allTextContents();
-  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 229);
+  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 234);
   const inventory = await page.evaluate(async () => {
     const { b5: templates } = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id).sort();
   });
-  assert.equal(new Set(inventory).size, 229);
+  assert.equal(new Set(inventory).size, 234);
   const fingerprint = createHash('sha256').update(inventory.join('\n')).digest('hex');
-  assert.equal(fingerprint, 'ec5dd4358a08623ba0f541be172d02a06bae85a027cd2e9a7e7ff5e75ed5d96b');
+  assert.equal(fingerprint, '0e847fe633f50db80f670531283d2cceb3077b7e595a95928fbcfac0a882bab1');
   assert.equal((await page.request.get(app.url + '/assets/catalogue-2026/thumbnails/clinic.webp')).status(), 404);
   const retiredDemo = await browser.newPage({locale:'en-US'});
   await retiredDemo.goto(app.url + '/?demo=template%3Aclinic', {waitUntil:'domcontentloaded'});
-  await retiredDemo.getByRole('button', {name:'All 229 templates', exact:true}).waitFor();
+  await retiredDemo.getByRole('button', {name:'All 234 templates', exact:true}).waitFor();
   assert.equal(await retiredDemo.getByRole('dialog').count(), 0);
   await retiredDemo.close();
 
@@ -125,6 +125,11 @@ try {
   await agencyLink.click();
   await page.getByText('1–6 of 21', {exact:true}).waitFor();
   for (const name of ['Imprint Office','Flow Frame','Signal Metric','Index Office','Variant Lab']) {
+    await page.getByRole('button', {name:'View demo: ' + name, exact:true}).waitFor();
+  }
+  await page.goBack();
+  await categories.locator('a[href*="niche=realestate"]').click();
+  for (const name of ['COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM','DOCKFIELD']) {
     await page.getByRole('button', {name:'View demo: ' + name, exact:true}).waitFor();
   }
   await page.goBack();
@@ -153,7 +158,7 @@ try {
   await search.waitFor();
   assert.equal(await niches.locator('option').count(), 14);
   assert.equal(await page.locator('#templates li').count(), 6);
-  await page.getByText('1–6 of 229', {exact:true}).waitFor();
+  await page.getByText('1–6 of 234', {exact:true}).waitFor();
   await niches.selectOption('b2b');
   await page.getByText('1–6 of 17', {exact:true}).waitFor();
   await page.getByRole('button', {name:'Next', exact:true}).click();
@@ -343,7 +348,7 @@ try {
   assert.equal(retiredProject.meta.templateId, 'clinic');
   const restored = await browser.newPage({locale:'en-US'});
   await restored.goto(app.url, {waitUntil:'domcontentloaded'});
-  await restored.getByRole('button', {name:'All 229 templates', exact:true}).waitFor();
+  await restored.getByRole('button', {name:'All 234 templates', exact:true}).waitFor();
   await restored.evaluate(async project => {
     const { g: getState } = await import('/assets/index-BIh05mbW.js');
     const storage = getState().platform.storage;
