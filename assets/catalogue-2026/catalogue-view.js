@@ -33,7 +33,9 @@ export function useCatalogueRoute(React, templates) {
   const url = new URL(href);
   const param = name => url.searchParams.get(name) || '';
   const demoId = param('demo');
-  const demo = templates.find(template => template.id === demoId) || titled(templates, Object.hasOwn(legacyTitles, demoId) && legacyTitles[demoId]);
+  const legacyTitle = Object.hasOwn(legacyTitles, demoId) ? legacyTitles[demoId] : null;
+  const templateId = demoId.replace(/^template:/, '');
+  const demo = titled(templates, legacyTitle) || templates.find(template => template.id === templateId);
   const catalogue = param('view') === 'templates' || Boolean(param('niche')) || url.hash === '#templates' || Boolean(demo && !history.state?.baddyyDemo);
   const page = Math.max(1, Number.parseInt(param('page'), 10) || 1);
 
@@ -70,7 +72,7 @@ export function useCatalogueRoute(React, templates) {
   function openDemo(template, event) {
     const origin = { id: event.currentTarget.id, y: window.scrollY };
     history.replaceState({ ...history.state, baddyyReturn: origin }, '');
-    navigate({ demo: template.id }, { state: { baddyyDemo: true, origin } });
+    navigate({ demo: 'template:' + template.id }, { state: { baddyyDemo: true, origin } });
   }
   function closeDemo() {
     if (history.state?.baddyyDemo) {

@@ -130,6 +130,8 @@ try {
     await page.locator('#templates li').first().waitFor();
   }
   const shared = await browser.newPage({ locale: 'en-US' });
+  await shared.goto(app.url + '/?demo=agency#templates', { waitUntil: 'domcontentloaded' });
+  await shared.getByRole('dialog', { name: 'Demo: WAYWORD', exact:true }).waitFor();
   await shared.goto(app.url + '/?demo=horeca#templates', { waitUntil: 'domcontentloaded' });
   const sharedDemo = shared.getByRole('dialog', { name: 'Demo: ATELIER TABLE', exact: true });
   await sharedDemo.waitFor();
