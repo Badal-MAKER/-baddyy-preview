@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -278,7 +278,43 @@ try {
   await migration.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
   console.log('Legacy ZIP and JSON imported as distinct editable copies; invalid project archive rejected');
   if (process.env.BADDYY_BROWSER === 'chromium') {
-    await copyFile(archive, 'baddyy-html-example.zip');
+    const example = structuredClone(oldProject);
+    example.meta.name = 'Baddyy HTML Example';
+    example.seo.organization.name = example.meta.name;
+    example.seo.organization.email = '';
+    example.seo.organization.phone = '';
+    example.forms = [];
+    const homePage = example.pages.find(page => page.slug === '');
+    homePage.title = { en: 'Baddyy HTML Example', ru: 'Пример HTML из Baddyy' };
+    homePage.description = {
+      en: 'An editable, bilingual static website exported by webstudio Baddyy.',
+      ru: 'Редактируемый двуязычный статический сайт, экспортированный из webstudio Baddyy.'
+    };
+    homePage.sections = homePage.sections.filter(section => section.type !== 'contact');
+    const hero = homePage.sections.find(section => section.type === 'hero');
+    hero.props.eyebrow = { en: 'webstudio Baddyy', ru: 'webstudio Baddyy' };
+    hero.props.heading = homePage.title;
+    hero.props.subheading = homePage.description;
+    if (example.layout.header) example.layout.header.props.logoText = { en: 'Baddyy Example', ru: 'Пример Baddyy' };
+
+    const sample = await browser.newPage({ locale: 'en-US', acceptDownloads: true });
+    await sample.goto(app.url, { waitUntil: 'domcontentloaded' });
+    const picker = sample.waitForEvent('filechooser');
+    await sample.getByRole('button', { name: 'Import site.json', exact: true }).click();
+    await (await picker).setFiles({ name: 'example.site.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(example)) });
+    await sample.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
+    sample.once('dialog', dialog => dialog.accept());
+    const download = sample.waitForEvent('download');
+    await sample.getByRole('button', { name: 'Export ZIP', exact: true }).click();
+    const file = 'baddyy-html-example.zip';
+    await (await download).saveAs(file);
+    execFileSync('unzip', ['-tq', file]);
+    const contents = execFileSync('unzip', ['-Z1', file], { encoding: 'utf8' }).trim().split('\n');
+    assert.ok(contents.some(path => path.endsWith('/export-report.json')));
+    const index = contents.find(path => path.split('/').length === 2 && path.endsWith('/index.html'));
+    assert.ok(index);
+    assert.match(execFileSync('unzip', ['-p', file, index], { encoding: 'utf8' }), /Baddyy HTML Example/);
+    await sample.close();
   }
 
 } finally {
