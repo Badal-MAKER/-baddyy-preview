@@ -196,7 +196,7 @@ try {
   await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).waitFor({ timeout: 20000 });
   await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).click();
   await page.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
-  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.goto(app.url + '/?check=restore-after-import', { waitUntil: 'commit' });
   await page.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
   await page.getByText('2 of 2 project slots used.', { exact: false }).waitFor();
   await page.getByRole('link', { name: 'Go to my projects' }).waitFor();
