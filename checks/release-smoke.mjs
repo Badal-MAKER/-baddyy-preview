@@ -67,6 +67,21 @@ try {
 
   const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   await page.goto(app.url, { waitUntil: 'domcontentloaded' });
+  const picks = page.locator('.baddyy-task-picks');
+  await picks.getByRole('heading', { name: 'Start with a task' }).waitFor();
+  assert.equal(await picks.locator('a[data-catalogue-demo]').count(), 13);
+  await page.getByRole('button', { name: 'Medical 24', exact: true }).click();
+  const reservation = picks.getByRole('link', { name: /Show a menu and reservation enquiry/ });
+  const shareUrl = await reservation.getAttribute('href');
+  await reservation.click();
+  const bookingDemo = page.getByRole('dialog', { name: 'Demo: ATELIER TABLE', exact: true });
+  await bookingDemo.waitFor();
+  await bookingDemo.getByLabel('Close', { exact: true }).click();
+  await page.goto(shareUrl, { waitUntil: 'domcontentloaded' });
+  await bookingDemo.waitFor();
+  await bookingDemo.getByLabel('Close', { exact: true }).click();
+  assert.equal(await page.getByRole('button', { name: /^Use template:/ }).count(), 297);
+  console.log('All 13 task routes displayed; niche switch and shareable demo verified');
   await page.getByRole('button', { name: /^View demo:/ }).first().click();
   const demo = page.getByRole('dialog', { name: /^Demo:/ });
   await demo.locator('iframe').waitFor();
