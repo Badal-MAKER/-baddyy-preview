@@ -1,4 +1,5 @@
 import { g as getState } from '../index-BIh05mbW.js';
+import { passportCopy } from '../export-passport.js';
 
 const copy = {
   ru: {
@@ -59,6 +60,26 @@ function syncDialogs(root, labels) {
   }
 }
 
+function syncExportPlans(root, language) {
+  const intro = root.querySelector('#start-title')?.nextElementSibling;
+  if (intro?.tagName !== 'P') return;
+  let list = intro.nextElementSibling;
+  if (list?.dataset.projectGuidance !== 'export-plans') {
+    list = document.createElement('ul');
+    list.dataset.projectGuidance = 'export-plans';
+    list.className = 'mx-auto mt-3 flex w-fit flex-wrap justify-center gap-2';
+    for (const [target, format] of [['html', 'HTML + Tailwind'], ['php', 'PHP/SQLite'], ['next', 'Next.js']]) {
+      const item = document.createElement('li');
+      item.className = 'rounded-full border border-slate-700 bg-white px-3 py-1 text-sm';
+      item.textContent = format + ' · ' + passportCopy(target, language).plan;
+      list.append(item);
+    }
+    intro.after(list);
+  }
+  const label = language === 'ru' ? 'Минимальный тариф для экспорта' : 'Minimum export plan';
+  if (list.getAttribute('aria-label') !== label) list.setAttribute('aria-label', label);
+}
+
 function syncLimit(root, state, labels) {
   const plans = root.querySelector('#start-title')?.closest('section');
   if (!plans) return;
@@ -93,6 +114,7 @@ if (root) {
     if (!state.ready) return;
     const labels = copy[state.lang === 'ru' ? 'ru' : 'en'];
     syncDialogs(root, labels);
+    syncExportPlans(root, state.lang);
     syncLimit(root, state, labels);
   }
   new MutationObserver(sync).observe(root, { childList: true, subtree: true, characterData: true });

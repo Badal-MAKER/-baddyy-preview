@@ -1,5 +1,5 @@
 import './catalogue-tasks.js?release=html-proof';
-import './project-guidance.js?release=licence-copy';
+import './project-guidance.js?release=export-plans';
 import './project-archive-ui.js?release=import-handoff';
 import { registerHoreca } from '../horeca/template.js';
 import { registerProperty } from '../property/template.js';

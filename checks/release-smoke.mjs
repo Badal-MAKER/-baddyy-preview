@@ -45,6 +45,10 @@ async function checkShell(page, url) {
   assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).flexWrap), 'nowrap');
   assert.equal(await page.locator('header').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
   assert.equal(await page.locator('.baddyy-ws').isVisible(), false);
+  const exportPlans = page.getByRole('list', { name: 'Minimum export plan' });
+  assert.deepEqual(await exportPlans.getByRole('listitem').allTextContents(), [
+    'HTML + Tailwind · Free', 'PHP/SQLite · Pro', 'Next.js · Studio'
+  ]);
   await page.getByRole('banner').getByRole('button', { name: 'Plans', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: /plans/i });
   await dialog.waitFor();
