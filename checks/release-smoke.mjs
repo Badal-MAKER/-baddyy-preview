@@ -107,6 +107,9 @@ try {
   await page.waitForURL(url => !url.searchParams.has('view') && !url.searchParams.has('niche'));
   await page.locator('#start-title').waitFor();
   await page.waitForFunction(() => scrollY === 0);
+  await page.waitForFunction(() => document.activeElement?.id === 'start-title');
+  assert.equal(await page.locator('#start-title').evaluate(heading => getComputedStyle(heading).outlineStyle), 'none');
+
 
 
 
