@@ -38,7 +38,10 @@ async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'All 297', exact: true }).waitFor({ timeout: 30000 });
   assert.equal(await page.getByRole('button', { name: /^Use template:/ }).count(), 297);
-  assert.equal(await page.locator('header .baddyy-logo img').evaluate(img => img.complete && img.naturalWidth > 0), true);
+  await page.waitForFunction(() => {
+    const img = document.querySelector('header .baddyy-logo img');
+    return img?.complete && img.naturalWidth > 0;
+  });
   assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).flexWrap), 'nowrap');
   assert.equal(await page.locator('header').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
   assert.equal(await page.locator('.baddyy-ws').isVisible(), false);
