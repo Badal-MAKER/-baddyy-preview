@@ -48,7 +48,7 @@ try {
     window.captureCatalogue = (await import('/assets/index-BIh05mbW.js')).captureCatalogue;
   });
   const templates = await tab.evaluate(() => window.captureCatalogue());
-  assert.equal(new Set(templates.map(template => template.id)).size, 297);
+  assert.equal(new Set(templates.map(template => template.id)).size, 224);
   assert.equal(new Set(templates.map(template => template.category)).size, 13);
   await mkdir(folder + '/thumbnails', {recursive:true});
   const metadata = {};
