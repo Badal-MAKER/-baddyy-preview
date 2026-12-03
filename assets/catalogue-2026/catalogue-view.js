@@ -104,6 +104,7 @@ export function useCatalogueRoute(React, templates) {
 
   function openDemo(template, source) {
     const origin = { id: source.id, y: window.scrollY };
+    source.focus({ preventScroll: true });
     history.replaceState({ ...history.state, baddyyReturn: origin }, '');
     navigate({ demo: 'template:' + template.id, demoPage: source.dataset.demoPage || '' }, { state: { baddyyDemo: true, origin } });
   }

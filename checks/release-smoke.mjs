@@ -98,7 +98,7 @@ try {
   await heroDialog.frameLocator('iframe').getByRole('heading', {name:'Find your kit', exact:true}).waitFor();
   await heroDialog.getByLabel('Close', {exact:true}).click();
   await heroDialog.waitFor({state:'hidden'});
-  assert.equal(await heroDemo.evaluate(link => document.activeElement === link), true);
+  await page.waitForFunction(() => document.activeElement?.id === 'home-template-demo');
 
   const categories = page.getByRole('navigation', {name:'Template categories'});
   const categoryLinks = categories.getByRole('link');
