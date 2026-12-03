@@ -63,8 +63,8 @@ export function useCatalogueRoute(React, templates) {
       // WebKit finishes its history restoration after the React commit.
       const hrefOnReturn = location.href;
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (location.href !== hrefOnReturn || !match?.isConnected) return;
-        match.focus({ preventScroll: true });
+        if (location.href !== hrefOnReturn) return;
+        document.getElementById(target.id)?.focus({ preventScroll: true });
         window.scrollTo(0, target.y);
       }));
       return;
