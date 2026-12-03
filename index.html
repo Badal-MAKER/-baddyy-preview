@@ -6,9 +6,12 @@
     <meta name="description" content="webstudio Baddyy — студия создания, проверки и экспорта сайтов." />
     <meta name="application-name" content="webstudio Baddyy" />
     <meta name="apple-mobile-web-app-title" content="webstudio Baddyy" />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0B0D14" />
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <title>webstudio Baddyy</title>
     <script type="module" crossorigin src="./assets/catalogue-2026/start.js?release=horeca"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CRGL_5FF.css">
@@ -33,10 +36,6 @@ body.bg-slate-950{background:var(--paper);color:var(--ink);font-family:Onest,sys
  border-bottom:1px solid var(--line);backdrop-filter:none
 }
 #root header:has(>h1)>img{display:none}
-#root header:has(>h1)::before{
- content:"<B>";display:grid;place-items:center;flex:0 0 34px;height:34px;
- border-radius:10px;background:#000;color:#fff;font-size:13px;font-weight:700
-}
 #root header:has(>h1)>h1{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:19px}
 #root header:has(>h1)>button{
  flex:none;min-height:44px;padding:0 10px;border-radius:999px;
@@ -86,16 +85,49 @@ body.bg-slate-950{background:var(--paper);color:var(--ink);font-family:Onest,sys
  #root header:has(>h1)>h1{font-size:15px}
  #root header:has(>h1)>button{padding-inline:5px;font-size:14px}
  #root header:has(>h1)>button:nth-of-type(2){padding-inline:11px}
- #root header:has(>h1)::before{flex-basis:30px;height:30px}
  #root main>section.bg-gradient-to-br>.grid>button{flex:1 0 100%}
 }
 
 #root header:has(>h1)>button:nth-of-type(3){order:1}
 #root header:has(>h1)>button:nth-of-type(1){order:2}
 #root header:has(>h1)>button:nth-of-type(2){order:3}
+#root header:has(>h1) .baddyy-logo{
+ display:inline-flex;align-items:center;vertical-align:middle;gap:10px;white-space:nowrap;
+ font-family:Onest,system-ui,sans-serif
+}
+#root header:has(>h1) .baddyy-logo img{flex:none;width:36px;height:36px}
+.baddyy-wordmark{display:flex;flex-direction:column;line-height:1}
+.baddyy-ws{font-size:11px;font-weight:500;color:#4a4e63;margin-bottom:2px}
+.baddyy-wordmark b{font-size:26px;font-weight:700;letter-spacing:-.04em;color:#000}
+@media(max-width:370px){.baddyy-ws{display:none}}
     </style>
   </head>
   <body class="bg-slate-950">
     <div id="root"></div>
+    <template id="baddyy-logo">
+      <span class="baddyy-logo">
+        <img src="./baddyy-mark.svg" width="36" height="36" alt="">
+        <span class="baddyy-wordmark">
+          <small class="baddyy-ws">webstudio</small>
+          <b>baddyy</b>
+        </span>
+      </span>
+    </template>
+    <script>
+      (() => {
+        const root = document.getElementById('root');
+        const logo = document.getElementById('baddyy-logo');
+        function mountLogo() {
+          const heading = root.querySelector('header > h1');
+          if (heading && !heading.querySelector('.baddyy-logo') &&
+              heading.textContent.trim() === 'webstudio Baddyy') {
+            heading.setAttribute('aria-label', 'webstudio Baddyy');
+            heading.replaceChildren(logo.content.cloneNode(true));
+          }
+        }
+        new MutationObserver(mountLogo).observe(root, { childList: true, subtree: true });
+        mountLogo();
+      })();
+    </script>
   </body>
 </html>
