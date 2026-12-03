@@ -60,6 +60,72 @@ async function checkShell(page, url) {
   await dialog.getByRole('button', { name: 'Close' }).click();
 }
 
+async function checkStorageStalls(browser, url) {
+  const context = await browser.newContext({
+    locale:'en-US',viewport:{width:390,height:844},hasTouch:true,isMobile:true,
+  });
+  await context.route(/^https:/, route => route.abort());
+  try {
+    const page = await context.newPage();
+    await page.route('**/assets/catalogue-2026/start.js*', route => route.abort());
+    await page.goto(url, {waitUntil:'domcontentloaded'});
+    const startup = page.locator('#baddyy-startup');
+    await startup.getByText('Opening Baddyy…', {exact:true}).waitFor();
+    assert.equal(await page.locator('body').evaluate(body=>getComputedStyle(body).backgroundColor),'rgb(255, 255, 255)');
+    await startup.getByRole('link',{name:/Retry/}).waitFor({timeout:10000});
+    await page.unroute('**/assets/catalogue-2026/start.js*');
+
+    await page.addInitScript(() => {
+      const open = IDBFactory.prototype.open;
+      IDBFactory.prototype.open = () => ({});
+      window.restoreDatabaseOpen = () => { IDBFactory.prototype.open = open; };
+    });
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.getByText(/Could not read projects on this device/).waitFor({timeout:10000});
+    await page.getByRole('heading',{level:2}).first().waitFor();
+    await page.evaluate(() => window.restoreDatabaseOpen());
+    await page.getByRole('button',{name:'Retry loading projects',exact:true}).tap();
+    await page.getByRole('button',{name:'Retry loading projects',exact:true}).waitFor({state:'hidden'});
+    await openHomeTools(page);
+    await page.getByRole('button',{name:'Starter skeleton',exact:true}).tap();
+    await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).tap();
+    const projectList = page.getByRole('heading',{name:'My projects (1/2)',exact:true});
+    await projectList.waitFor();
+
+    await page.evaluate(() => {
+      const transaction = IDBDatabase.prototype.transaction;
+      IDBDatabase.prototype.transaction = function(store, mode) {
+        if (mode !== 'readwrite') return transaction.apply(this,arguments);
+        return {
+          objectStore: () => ({get: () => ({})}),
+          abort() { window.stalledTransactionAborted = true; },
+        };
+      };
+      window.restoreProjectRead = () => { IDBDatabase.prototype.transaction = transaction; };
+    });
+    const remove = page.getByRole('button',{name:'Delete',exact:true});
+    await remove.tap();
+    const dialog = page.getByRole('dialog',{name:'Delete project?',exact:true});
+    const confirm = dialog.getByRole('button',{name:'Delete',exact:true});
+    await confirm.tap();
+    await dialog.getByRole('button',{name:'Close',exact:true}).filter({hasText:'Close'}).tap();
+    await dialog.waitFor({state:'hidden'});
+    await remove.tap();
+    await dialog.getByRole('alert').getByText(/Browser storage did not respond/).waitFor({timeout:10000});
+    await projectList.waitFor();
+    assert.equal(await page.evaluate(() => window.stalledTransactionAborted),true);
+    await page.evaluate(() => window.restoreProjectRead());
+    await dialog.getByRole('button',{name:'Retry deletion',exact:true}).tap();
+    await dialog.waitFor({state:'hidden'});
+    await projectList.waitFor({state:'hidden'});
+    assert.equal(await page.locator('.baddyy-home-recent').count(),0);
+    await page.getByRole('button',{name:/^Choose a template/}).tap();
+    await page.getByRole('searchbox',{name:'Search',exact:true}).waitFor();
+  } finally {
+    await context.close();
+  }
+}
+
 async function checkRemoval(browser, url) {
   const context = await browser.newContext({
     locale:'en-US',viewport:{width:390,height:844},hasTouch:true,isMobile:true,
@@ -153,6 +219,8 @@ try {
     await compact.close();
   }
   console.log('Mobile and desktop shell, four featured templates, logo and plans verified');
+  await checkStorageStalls(browser, app.url);
+  console.log('Startup fallback and recovery from stalled database open and project deletion verified');
   await checkRemoval(browser, app.url);
   console.log('Project deletion, cancellation, transaction rollback, retry and stale-tab protection verified');
 

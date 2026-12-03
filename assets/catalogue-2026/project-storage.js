@@ -2,26 +2,84 @@ const indexKey = 'projects-index';
 const projectKey = id => 'project-' + id;
 const snapshotsKey = id => 'snapshots-' + id;
 
+const STORAGE_TIMEOUT_MS = 4000;
+
+function storageTimeout() {
+  return new DOMException('Browser storage did not respond in time', 'TimeoutError');
+}
+
 export function createProjectStorage() {
-  const database = new Promise((resolve, reject) => {
-    const request = indexedDB.open('webstudio-baddyy', 1);
-    request.onupgradeneeded = () => request.result.createObjectStore('kv');
-    request.onerror = () => reject(request.error);
-    request.onsuccess = () => {
-      const db = request.result;
-      db.onversionchange = () => db.close();
-      resolve(db);
-    };
-  });
+  let connection;
+
+  function open() {
+    if (connection) return connection;
+    let timer;
+    const opening = new Promise((resolve, reject) => {
+      const request = indexedDB.open('webstudio-baddyy', 1);
+      let expired = false;
+      timer = setTimeout(() => {
+        expired = true;
+        reject(storageTimeout());
+      }, STORAGE_TIMEOUT_MS);
+      request.onupgradeneeded = () => {
+        if (expired) request.transaction.abort();
+        else request.result.createObjectStore('kv');
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        if (expired) {
+          db.close();
+          return;
+        }
+        const forget = () => {
+          if (connection === opening) connection = undefined;
+        };
+        db.onclose = forget;
+        db.onversionchange = () => {
+          forget();
+          db.close();
+        };
+        resolve(db);
+      };
+    });
+    connection = opening;
+    opening.then(
+      () => clearTimeout(timer),
+      () => {
+        clearTimeout(timer);
+        if (connection === opening) connection = undefined;
+      },
+    );
+    return opening;
+  }
 
   async function transaction(mode, run) {
-    const db = await database;
+    const opening = open();
+    const db = await opening;
     return new Promise((resolve, reject) => {
       const tx = db.transaction('kv', mode);
       let result;
       let failure;
-      tx.oncomplete = () => resolve(result);
-      tx.onabort = () => reject(failure ?? tx.error ?? new Error('Project storage transaction aborted'));
+      const timer = setTimeout(() => {
+        const error = storageTimeout();
+        if (connection === opening) connection = undefined;
+        try {
+          tx.abort();
+        } catch {
+          // The transaction may have finished before its event reached this tab.
+        }
+        db.close();
+        reject(error);
+      }, STORAGE_TIMEOUT_MS);
+      tx.oncomplete = () => {
+        clearTimeout(timer);
+        resolve(result);
+      };
+      tx.onabort = () => {
+        clearTimeout(timer);
+        reject(failure ?? tx.error ?? new Error('Project storage transaction aborted'));
+      };
       const store = tx.objectStore('kv');
       const finish = value => { result = value; };
       const read = (request, callback) => {

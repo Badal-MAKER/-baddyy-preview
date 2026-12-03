@@ -100,7 +100,10 @@ function syncHome(root, language) {
     hero.append(recent);
   }
   if (existing) replaceText(recent, existing.textContent);
-  else recent?.remove();
+  else {
+    recent?.remove();
+    recent = null;
+  }
 
   let preview = hero.querySelector('.baddyy-home-preview');
   if (!preview) {

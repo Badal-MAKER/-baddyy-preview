@@ -1,6 +1,6 @@
 import { registerRealtyStudios } from '../realty-studios/template.js';
 import { registerAgency } from '../agency/template.js';
-import './project-guidance.js?release=demo-return';
+import './project-guidance.js?release=storage-recovery';
 import './project-archive-ui.js?release=entry-flow';
 import { registerHoreca } from '../horeca/template.js';
 import { registerProperty } from '../property/template.js';

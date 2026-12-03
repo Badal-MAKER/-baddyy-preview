@@ -14,12 +14,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <title>webstudio Baddyy</title>
     <script type="importmap">
-      {"imports":{"./assets/catalogue-2026/catalogue-view.js":"./assets/catalogue-2026/catalogue-view.js?release=realty-studios","./assets/index-BIh05mbW.js":"./assets/index-BIh05mbW.js?release=project-removal","./assets/Editor-DXPfCzpz.js":"./assets/Editor-DXPfCzpz.js?release=c73db8e"}}
+      {"imports":{"./assets/catalogue-2026/catalogue-view.js":"./assets/catalogue-2026/catalogue-view.js?release=realty-studios","./assets/index-BIh05mbW.js":"./assets/index-BIh05mbW.js?release=storage-recovery","./assets/Editor-DXPfCzpz.js":"./assets/Editor-DXPfCzpz.js?release=c73db8e"}}
     </script>
-    <script type="module" crossorigin src="./assets/catalogue-2026/start.js?release=realty-studios"></script>
+    <script type="module" crossorigin src="./assets/catalogue-2026/start.js?release=storage-recovery"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CRGL_5FF.css">
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <style>
+#baddyy-startup{display:grid;justify-content:center;align-content:center;min-height:100dvh;padding:24px;text-align:center;font:16px/1.5 system-ui,sans-serif}
+#baddyy-startup img{display:block;margin:0 auto 12px}
+#baddyy-startup a{color:#174dcc}
+#root:not(:empty) ~ #baddyy-startup{display:none}
+#root [role=dialog]:has([data-project-delete]) button{touch-action:manipulation}
+#root [role=dialog]:has([data-project-delete]) .sticky{background:#fff;backdrop-filter:none}
+#root [role=dialog]:has([data-project-delete]) .bg-rose-700{background:#a4153e;color:#fff}
 :root{color-scheme:light;--paper:#fff;--ink:#000624;--muted:#4a4e63;--blue:#1a5cff;--blue-hover:#0f47d6;--line:#e3e6ec;--soft:#eef3fa}
 body.bg-slate-950{background:var(--paper);color:var(--ink);font-family:Onest,system-ui,sans-serif}
 #root .text-white,#root .text-slate-100,#root .text-slate-200{color:var(--ink)}
@@ -109,6 +116,24 @@ body.bg-slate-950{background:var(--paper);color:var(--ink);font-family:Onest,sys
   </head>
   <body class="bg-slate-950">
     <div id="root"></div>
+    <main id="baddyy-startup">
+      <img src="./baddyy-mark.svg" width="44" height="44" alt="">
+      <strong>webstudio Baddyy</strong>
+      <p id="baddyy-startup-status" role="status">Открываем Baddyy…</p>
+      <p id="baddyy-startup-retry" hidden><a href="./">Повторить загрузку / Retry</a></p>
+    </main>
+    <script>
+      (() => {
+        const en = !/^(ru|uk|be|kk)/i.test(navigator.language);
+        const status = document.getElementById('baddyy-startup-status');
+        if (en) status.textContent = 'Opening Baddyy…';
+        setTimeout(() => {
+          if (document.getElementById('root').hasChildNodes()) return;
+          status.textContent = en ? 'Baddyy is taking longer to open.' : 'Baddyy открывается дольше обычного.';
+          document.getElementById('baddyy-startup-retry').hidden = false;
+        }, 6000);
+      })();
+    </script>
     <template id="baddyy-logo">
       <a class="baddyy-logo" href="./" data-baddyy-home aria-label="webstudio Baddyy">
         <img src="./baddyy-mark.svg" width="36" height="36" alt="">

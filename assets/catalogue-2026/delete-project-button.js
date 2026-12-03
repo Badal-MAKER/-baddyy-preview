@@ -5,9 +5,7 @@ export function DeleteProjectButton({runtime, jsx, Button, Dialog, project, lang
   const text = (ru, en) => lang === 'ru' ? ru : en;
   const label = text('Удалить', 'Delete');
 
-  const close = () => {
-    if (!pending.current) setOpen(false);
-  };
+  const close = () => setOpen(false);
 
   async function confirmDelete() {
     if (pending.current) return;
@@ -20,8 +18,8 @@ export function DeleteProjectButton({runtime, jsx, Button, Dialog, project, lang
         (document.getElementById('baddyy-projects-heading') ||
           document.getElementById('start-title'))?.focus({preventScroll:true});
       });
-    } catch {
-      setStatus('error');
+    } catch (error) {
+      setStatus(error?.name === 'TimeoutError' ? 'timeout' : 'error');
     } finally {
       pending.current = false;
     }
@@ -30,9 +28,9 @@ export function DeleteProjectButton({runtime, jsx, Button, Dialog, project, lang
   return jsx.jsxs(jsx.Fragment, {
     children: [
       jsx.jsx(Button, {
-        size:'sm', variant:'ghost', className:'min-h-11',
+        size:'sm', variant:'ghost', className:'min-h-11', style:{touchAction:'manipulation'},
         onClick:() => {
-          setStatus('idle');
+          if (!pending.current) setStatus('idle');
           setOpen(true);
         },
         children:label,
@@ -42,26 +40,30 @@ export function DeleteProjectButton({runtime, jsx, Button, Dialog, project, lang
         onClose:close,
         children:[
           jsx.jsx('p', {
-            className:'break-words text-sm',
+            className:'break-words text-sm', 'data-project-delete':true,
             children:text(
               `Проект «${project.name}» и его сохранённые версии будут удалены с этого устройства.`,
               `“${project.name}” and its saved versions will be deleted from this device.`,
             ),
           }),
-          status === 'error' && jsx.jsx('p', {
+          (status === 'error' || status === 'timeout') && jsx.jsx('p', {
             role:'alert', className:'mt-3 text-sm font-semibold',
-            children:text('Не удалось удалить проект. Попробуйте ещё раз.', 'Could not delete the project. Try again.'),
+            children:status === 'timeout'
+              ? text('Хранилище браузера не ответило. Проверьте список проектов или попробуйте ещё раз.',
+                'Browser storage did not respond. Check your project list or try again.')
+              : text('Не удалось удалить проект. Попробуйте ещё раз.', 'Could not delete the project. Try again.'),
           }),
           jsx.jsxs('div', {
             className:'mt-5 flex flex-wrap gap-2',
             children:[
               jsx.jsx(Button, {
-                variant:'secondary', disabled:status === 'pending', onClick:close,
-                children:text('Отмена', 'Cancel'),
+                variant:'secondary', onClick:close,
+                children:status === 'pending' ? text('Закрыть', 'Close') : text('Отмена', 'Cancel'),
               }),
               jsx.jsx(Button, {
                 variant:'danger', disabled:status === 'pending', onClick:confirmDelete,
-                children:status === 'pending' ? text('Удаляем…', 'Deleting…') : label,
+                children:status === 'pending' ? text('Удаляем…', 'Deleting…')
+                  : status === 'timeout' ? text('Повторить удаление', 'Retry deletion') : label,
               }),
             ],
           }),
