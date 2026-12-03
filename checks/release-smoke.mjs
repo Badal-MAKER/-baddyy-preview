@@ -37,7 +37,7 @@ async function serve(root) {
 async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'All 297 templates', exact: true }).waitFor({ timeout: 30000 });
-  assert.equal(await page.getByRole('button', { name: /^Use template:/ }).count(), 4);
+  assert.equal(await page.locator('.baddyy-home-featured').getByRole('button', { name: /^View demo:/ }).count(), 4);
   await page.waitForFunction(() => {
     const img = document.querySelector('header .baddyy-logo img');
     return img?.complete && img.naturalWidth > 0;
@@ -89,6 +89,13 @@ try {
   assert.equal(await page.locator('#templates img').count(), 4);
   assert.equal(await page.locator('iframe').count(), 0);
   assert.ok(previews.size <= 4);
+  const heroDemo = page.locator('#home-template-demo');
+  await heroDemo.click();
+  const heroDialog = page.getByRole('dialog', {name:'Demo: IVA CLINIC', exact:true});
+  await heroDialog.getByLabel('Close', {exact:true}).click();
+  await heroDialog.waitFor({state:'hidden'});
+  assert.equal(await heroDemo.evaluate(link => document.activeElement === link), true);
+
   const categories = page.getByRole('navigation', {name:'Template categories'});
   const categoryLinks = categories.getByRole('link');
   assert.equal(await categoryLinks.count(), 13);

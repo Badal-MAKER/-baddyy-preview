@@ -1,4 +1,4 @@
-import { g as getState } from '../index-BIh05mbW.js';
+import { g as getState, b5 as templates } from '../index-BIh05mbW.js';
 import { passportCopy } from '../export-passport.js';
 
 const copy = {
@@ -60,6 +60,51 @@ function syncDialogs(root, labels) {
   }
 }
 
+function syncHome(root, language) {
+  const title = root.querySelector('#start-title');
+  const intro = title?.nextElementSibling;
+  if (intro?.tagName !== 'P') return;
+  const hero = title.closest('section');
+  const ru = language === 'ru';
+  hero.classList.add('baddyy-home-hero');
+  replaceText(title, ru ? 'Соберите сайт. Заберите исходники.' : 'Build a site. Keep the code.');
+  replaceText(intro, ru ? `${templates.length} шаблонов с живыми демо. Скачайте готовый сайт в ZIP для своего хостинга.` :
+    `${templates.length} templates with live demos. Download your site as a ZIP for your own hosting.`);
+  let preview = hero.querySelector('.baddyy-home-preview');
+  if (!preview) {
+    preview = document.createElement('a');
+    preview.className = 'baddyy-home-preview';
+    preview.href = './?demo=medical#templates';
+    preview.dataset.baddyyPreview = 'medical-iva';
+    preview.id = 'home-template-demo';
+
+    const image = document.createElement('img');
+    image.src = './assets/catalogue-2026/thumbnails/medical-iva.webp';
+    image.alt = '';
+    image.width = 640;
+    image.height = 320;
+    image.decoding = 'async';
+
+    const caption = document.createElement('span');
+    caption.className = 'baddyy-home-preview-caption';
+    const label = document.createElement('strong');
+    const demo = document.createElement('span');
+    caption.append(label, demo);
+    preview.append(image, caption);
+    hero.append(preview);
+  }
+  const caption = preview.lastElementChild;
+  replaceText(caption.firstElementChild, 'IVA CLINIC');
+  replaceText(caption.lastElementChild, ru ? 'Смотреть демо →' : 'View demo →');
+  let local = hero.querySelector('.baddyy-home-local');
+  if (!local) {
+    local = document.createElement('p');
+    local.className = 'baddyy-home-local';
+    hero.append(local);
+  }
+  replaceText(local, ru ? 'Проекты хранятся на этом устройстве.' : 'Projects stay on this device.');
+}
+
 function syncExportPlans(root, language) {
   const intro = root.querySelector('#start-title')?.nextElementSibling;
   if (intro?.tagName !== 'P') return;
@@ -114,6 +159,7 @@ if (root) {
     if (!state.ready) return;
     const labels = copy[state.lang === 'ru' ? 'ru' : 'en'];
     syncDialogs(root, labels);
+    syncHome(root, state.lang);
     syncExportPlans(root, state.lang);
     syncLimit(root, state, labels);
   }

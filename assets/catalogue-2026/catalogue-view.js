@@ -82,18 +82,27 @@ export function useCatalogueRoute(React, templates) {
   }
 
   React.useEffect(() => {
-    function followLogo(event) {
+    function followHomeLink(event) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-          event.shiftKey || event.altKey || !event.target.closest('[data-baddyy-home]')) return;
+          event.shiftKey || event.altKey) return;
+      const link = event.target.closest('[data-baddyy-home], [data-baddyy-preview]');
+      if (!link) return;
+      if (link.hasAttribute('data-baddyy-home')) {
+        event.preventDefault();
+        goHome();
+        return;
+      }
+      const template = templates.find(item => item.id === link.dataset.baddyyPreview);
+      if (!template) return;
       event.preventDefault();
-      goHome();
+      openDemo(template, link);
     }
-    document.addEventListener('click', followLogo);
-    return () => document.removeEventListener('click', followLogo);
+    document.addEventListener('click', followHomeLink);
+    return () => document.removeEventListener('click', followHomeLink);
   }, []);
 
-  function openDemo(template, event) {
-    const origin = { id: event.currentTarget.id, y: window.scrollY };
+  function openDemo(template, source) {
+    const origin = { id: source.id, y: window.scrollY };
     history.replaceState({ ...history.state, baddyyReturn: origin }, '');
     navigate({ demo: 'template:' + template.id }, { state: { baddyyDemo: true, origin } });
   }
@@ -169,7 +178,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
     hs('section', { id: 'templates', className: 'baddyy-catalogue', 'aria-labelledby':'templates-title', children: [
       route.catalogue && action(t('На главную', 'Back to home'), route.home, {className:'baddyy-catalogue-back'}),
       h('h2', {id:'templates-title', tabIndex:-1, children: route.catalogue ?
-        t('Каталог шаблонов', 'Template catalogue') : t('Шаблоны для разных задач', 'Templates for different needs')}),
+        t('Каталог шаблонов', 'Template catalogue') : t('Шаблоны по категориям', 'Browse by category')}),
       !route.catalogue && h('nav', {'aria-label':t('Категории шаблонов','Template categories'),
         children:h('ul', {className:'baddyy-home-niches', children:niches.map(niche =>
           h('li', {children:hs('a', {
@@ -194,7 +203,8 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
       route.catalogue && h('p', {id:'results-title', tabIndex:-1, role:'status', children:filtered.length ?
         t(`${offset + 1}–${Math.min(offset + pageSize, filtered.length)} из ${filtered.length}`, `${offset + 1}–${Math.min(offset + pageSize, filtered.length)} of ${filtered.length}`) :
         t('Шаблоны не найдены', 'No templates found')}),
-      h('ul', {className:'baddyy-card-grid', children:shown.map(template => {
+      !route.catalogue && h('h3', {className:'baddyy-home-featured-title', children:t('Избранные шаблоны','Featured templates')}),
+      h('ul', {className:route.catalogue ? 'baddyy-card-grid' : 'baddyy-card-grid baddyy-home-featured', children:shown.map(template => {
         const name = template.name[lang];
         const metadata = previewMetadata[template.id];
         const description = template.description[lang];
@@ -203,14 +213,14 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
             alt:'', width:640, height:320, decoding:'async', loading:'lazy'}),
           hs('div', {className:'baddyy-card-body', children:[
             h('h3', {children:name}),
-            h('p', {children:description}),
-            metadata && h('p', {className:'baddyy-card-count', children:t(
+            route.catalogue && h('p', {children:description}),
+            route.catalogue && metadata && h('p', {className:'baddyy-card-count', children:t(
               new Intl.NumberFormat('ru').format(metadata.pages) + ' ' + ({one:'страница',few:'страницы',many:'страниц'}[new Intl.PluralRules('ru').select(metadata.pages)] || 'страниц'),
               metadata.pages + (metadata.pages === 1 ? ' page' : ' pages'))}),
             hs('div', {className:'baddyy-card-actions', children:[
-              action(t('Смотреть демо', 'View demo'), event => route.openDemo(template, event), {id:'demo-' + template.id,
+              action(route.catalogue ? t('Смотреть демо', 'View demo') : t('Демо →', 'Demo →'), event => route.openDemo(template, event.currentTarget), {id:'demo-' + template.id,
                 className:'baddyy-demo-button', 'aria-label':t('Смотреть демо: ', 'View demo: ') + name}),
-              action(t('В редактор', 'Use template'), () => useTemplate(template),
+              route.catalogue && action(t('В редактор', 'Use template'), () => useTemplate(template),
                 {'aria-label':t('Использовать шаблон: ', 'Use template: ') + name})
             ]})
           ]})
