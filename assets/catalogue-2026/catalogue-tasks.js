@@ -23,6 +23,8 @@ panel.className = 'baddyy-task-picks';
 
 let shownLanguage;
 let selectedTask = queryTask();
+let activeTask;
+let demoWasOpen = false;
 function queryTask() {
   const id = new URL(location.href).searchParams.get('demo');
   return byId.has(id) ? id : null;
@@ -70,14 +72,36 @@ function openSelectedTask(catalogue) {
     return label === 'View demo: ' + title || label === 'Смотреть демо: ' + title;
   });
   if (demo) {
+    activeTask = selectedTask;
     selectedTask = null;
+    demoWasOpen = false;
     demo.click();
     return;
   }
   const all = catalogue.querySelector('[role="group"] button[aria-pressed]');
   if (all?.getAttribute('aria-pressed') === 'false') all.click();
 }
+function clearClosedDemoLink() {
+  if (!activeTask) return;
+  const [, title] = byId.get(activeTask);
+  const open = [...root.querySelectorAll('[role="dialog"]')].some(dialog => {
+    const label = dialog.getAttribute('aria-label');
+    return label === 'Demo: ' + title || label === 'Демо: ' + title;
+  });
+  if (open) {
+    demoWasOpen = true;
+  } else if (demoWasOpen) {
+    if (queryTask() === activeTask) {
+      const url = new URL(location.href);
+      url.searchParams.delete('demo');
+      history.replaceState(history.state, '', url);
+    }
+    activeTask = null;
+    demoWasOpen = false;
+  }
+}
 function sync() {
+  clearClosedDemoLink();
   const catalogue = root.querySelector('#templates');
   const heading = catalogue?.querySelector('h2');
   if (!heading) return;

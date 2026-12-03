@@ -80,8 +80,9 @@ try {
   await page.goto(shareUrl, { waitUntil: 'domcontentloaded' });
   await bookingDemo.waitFor();
   await bookingDemo.getByLabel('Close', { exact: true }).click();
+  await page.waitForURL(url => !url.searchParams.has('demo'));
   assert.equal(await page.getByRole('button', { name: /^Use template:/ }).count(), 297);
-  console.log('All 13 task routes displayed; niche switch and shareable demo verified');
+  console.log('All 13 task routes displayed; niche switch, shareable demo and cleared link on close verified');
   await page.getByRole('button', { name: /^View demo:/ }).first().click();
   const demo = page.getByRole('dialog', { name: /^Demo:/ });
   await demo.locator('iframe').waitFor();
