@@ -77,10 +77,14 @@ try {
   const bookingDemo = page.getByRole('dialog', { name: 'Demo: ATELIER TABLE', exact: true });
   await bookingDemo.waitFor();
   await bookingDemo.getByLabel('Close', { exact: true }).click();
-  await page.goto(shareUrl, { waitUntil: 'domcontentloaded' });
-  await bookingDemo.waitFor();
-  await bookingDemo.getByLabel('Close', { exact: true }).click();
   await page.waitForURL(url => !url.searchParams.has('demo'));
+  const shared = await browser.newPage({ locale: 'en-US' });
+  await shared.goto(shareUrl, { waitUntil: 'domcontentloaded' });
+  const sharedDemo = shared.getByRole('dialog', { name: 'Demo: ATELIER TABLE', exact: true });
+  await sharedDemo.waitFor();
+  await sharedDemo.getByLabel('Close', { exact: true }).click();
+  await shared.waitForURL(url => !url.searchParams.has('demo'));
+  await shared.close();
   assert.equal(await page.getByRole('button', { name: /^Use template:/ }).count(), 297);
   console.log('All 13 task routes displayed; niche switch, shareable demo and cleared link on close verified');
   await page.getByRole('button', { name: /^View demo:/ }).first().click();
