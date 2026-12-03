@@ -2,7 +2,8 @@ import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
 import { previewMetadata as agencyPreviews } from '../agency/preview-metadata.js';
 import { previewMetadata as realtyPreviews } from '../realty-studios/preview-metadata.js';
 import { previewMetadata as linkBioPreviews } from '../linkbio-studios/preview-metadata.js';
-const previewMetadata = {...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews};
+import { previewMetadata as educationPreviews } from '../education-studios/preview-metadata.js';
+const previewMetadata = {...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews};
 
 const pageSize = 6;
 const examples = [

@@ -1,3 +1,4 @@
+import { registerEducationStudios } from '../education-studios/template.js';
 import { registerLinkBioStudios } from '../linkbio-studios/template.js';
 import { registerRealtyStudios } from '../realty-studios/template.js';
 import { registerAgency } from '../agency/template.js';
@@ -43,3 +44,5 @@ registerAgency(app);
 registerRealtyStudios(app);
 
 registerLinkBioStudios(app);
+
+registerEducationStudios(app);
