@@ -74,12 +74,12 @@ function syncHome(root, language) {
   if (!preview) {
     preview = document.createElement('a');
     preview.className = 'baddyy-home-preview';
-    preview.href = './?demo=medical#templates';
-    preview.dataset.baddyyPreview = 'medical-iva';
+    preview.href = './?demo=template%3Acommerce-pace';
+    preview.dataset.baddyyPreview = 'commerce-pace';
     preview.id = 'home-template-demo';
 
     const image = document.createElement('img');
-    image.src = './assets/catalogue-2026/thumbnails/medical-iva.webp';
+    image.src = './assets/catalogue-2026/thumbnails/commerce-pace.webp';
     image.alt = '';
     image.width = 640;
     image.height = 320;
@@ -94,7 +94,7 @@ function syncHome(root, language) {
     hero.append(preview);
   }
   const caption = preview.lastElementChild;
-  replaceText(caption.firstElementChild, 'IVA CLINIC');
+  replaceText(caption.firstElementChild, 'PACE DISTRICT');
   replaceText(caption.lastElementChild, ru ? 'Смотреть демо →' : 'View demo →');
   let local = hero.querySelector('.baddyy-home-local');
   if (!local) {

@@ -88,10 +88,11 @@ try {
   assert.equal((await exampleZip.body()).subarray(0, 4).toString('hex'), '504b0304');
   assert.equal(await page.locator('#templates img').count(), 4);
   assert.equal(await page.locator('iframe').count(), 0);
-  assert.ok(previews.size <= 4);
+  assert.ok(previews.size <= 5);
   const heroDemo = page.locator('#home-template-demo');
+  assert.match(await heroDemo.locator('img').getAttribute('src'), /commerce-pace\.webp$/);
   await heroDemo.click();
-  const heroDialog = page.getByRole('dialog', {name:'Demo: IVA CLINIC', exact:true});
+  const heroDialog = page.getByRole('dialog', {name:'Demo: PACE DISTRICT', exact:true});
   await heroDialog.getByLabel('Close', {exact:true}).click();
   await heroDialog.waitFor({state:'hidden'});
   assert.equal(await heroDemo.evaluate(link => document.activeElement === link), true);
