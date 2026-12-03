@@ -127,7 +127,7 @@ try {
   const ruSearch = page.getByRole('searchbox', {name:'Поиск', exact:true});
   for (const query of ['калькулятор','запись','логистика']) {
     await ruSearch.fill(query);
-    assert.ok(await page.locator('#templates li').count() > 0, query);
+    await page.locator('#templates li').first().waitFor();
   }
   const shared = await browser.newPage({ locale: 'en-US' });
   await shared.goto(app.url + '/?demo=horeca#templates', { waitUntil: 'domcontentloaded' });
@@ -135,6 +135,12 @@ try {
   await sharedDemo.waitFor();
   await sharedDemo.getByLabel('Close', { exact: true }).click();
   await shared.waitForURL(url => !url.searchParams.has('demo') && url.searchParams.get('niche') === 'horeca');
+  await shared.getByRole('button', {name:/^View demo:/}).first().click();
+  const selectedDemo = shared.getByRole('dialog', {name:/^Demo:/});
+  await selectedDemo.getByRole('button', {name:'Use template', exact:true}).click();
+  const projectsButton = shared.getByRole('banner').getByRole('button', {name:'Projects', exact:true});
+  await projectsButton.click();
+  await shared.getByRole('button', {name:/^Continue editing ·/}).waitFor();
   await shared.close();
   console.log('Search, niche selection, pagination, old demo links and return from demo verified');
   await page.close();

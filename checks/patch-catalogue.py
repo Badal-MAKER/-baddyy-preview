@@ -3,6 +3,8 @@ from pathlib import Path
 
 path = Path("assets/index-BIh05mbW.js")
 source = path.read_text()
+if source.startswith("import { BaddyyCatalogue, useCatalogueRoute }"):
+    raise SystemExit(0)
 
 def replace(old, new):
     global source

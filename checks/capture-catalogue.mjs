@@ -6,6 +6,8 @@ import { once } from 'node:events';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 
+process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = "1";
+
 const root = process.cwd();
 const folder = 'assets/catalogue-2026';
 const bundlePath = 'assets/index-BIh05mbW.js';
@@ -60,13 +62,14 @@ try {
         assert.match(id, /^[a-z0-9-]+$/i);
         const {html, pages, terms} = await tab.evaluate(index => window.captureCatalogue(index), index);
         assert.ok(pages > 0, id);
-        await preview.setContent(html, {waitUntil:'load', timeout:20000});
+        await preview.setContent(html, {waitUntil:'domcontentloaded', timeout:20000});
         await preview.evaluate(async () => {
-          await document.fonts.ready;
-          await Promise.all(Array.from(document.images).filter(img => img.getBoundingClientRect().top < 640)
-            .map(img => img.decode().catch(() => {})));
+          const ready = Promise.all([document.fonts.ready,
+            ...Array.from(document.images).filter(img => img.getBoundingClientRect().top < 640)
+              .map(img => img.decode().catch(() => {}))]);
+          await Promise.race([ready, new Promise(resolve => setTimeout(resolve, 1500))]);
         });
-        await sharp(await preview.screenshot({animations:'disabled'})).resize(640,320)
+        await sharp(await preview.screenshot({animations:'disabled', timeout:10000})).resize(640,320)
           .webp({quality:72}).toFile(folder + '/thumbnails/' + id + '.webp');
         metadata[id] = { pages, terms };
       }

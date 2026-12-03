@@ -89,7 +89,7 @@ export function useCatalogueRoute(React, templates) {
     select: niche => navigate({ niche, page: '' }),
     paginate: page => navigate({ page: page === 1 ? '' : page }, { target: 'results-title' }),
     clear: () => navigate({ niche: '', q: '', page: '' }, { target: 'templates-title' }),
-    finishDemo: () => navigate({ demo: '' }, { replace: true })
+    finishCreation: () => navigate({ view: '', niche: '', q: '', page: '', demo: '' }, { replace: true })
   };
 }
 
@@ -126,6 +126,10 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
   const tip = route.demo && examples.find(([, title]) => titled([route.demo], title));
   const counts = new Map(niches.map(({id}) => [id, templates.filter(template => template.category === id).length]));
   const action = (label, click, props = {}) => h('button', { type: 'button', onClick: click, ...props, children: label });
+
+  const useTemplate = async template => {
+    if (await createProject(template.id)) route.finishCreation();
+  };
 
   return hs(Fragment, {children: [
     !route.catalogue && recent && h('section', {className:'baddyy-continue', children:
@@ -164,7 +168,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
             hs('div', {className:'baddyy-card-actions', children:[
               action(t('Смотреть демо', 'View demo'), event => route.openDemo(template, event), {id:'demo-' + template.id,
                 className:'baddyy-demo-button', 'aria-label':t('Смотреть демо: ', 'View demo: ') + name}),
-              action(t('В редактор', 'Use template'), () => createProject(template.id),
+              action(t('В редактор', 'Use template'), () => useTemplate(template),
                 {'aria-label':t('Использовать шаблон: ', 'Use template: ') + name})
             ]})
           ]})
@@ -180,6 +184,6 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
       !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
     ]}),
     route.demo && h(Demo, {tpl:route.demo, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
-      onUse:async () => { if (await createProject(route.demo.id)) route.finishDemo(); }}, route.demo.id)
+      onUse:() => useTemplate(route.demo)}, route.demo.id)
   ]});
 }
