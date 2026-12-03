@@ -44,8 +44,8 @@ try {
   await page.getByRole('link', { name: 'ru', exact: true }).click();
   await page.getByRole('heading', { name: 'Пример HTML из Baddyy', exact: true }).waitFor();
   await hold(2000);
-} finally {
   await context.close();
+  await captured.saveAs(resolve(out, 'baddyy-html-walkthrough.webm'));
+} finally {
   await browser.close();
 }
-await captured.saveAs(resolve(out, 'baddyy-html-walkthrough.webm'));
