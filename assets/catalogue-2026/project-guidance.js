@@ -47,7 +47,7 @@ function syncDialogs(root, labels) {
       const heading = dialog.querySelector('h2');
       if (title !== labels.licenseTitle) dialog.setAttribute('aria-label', labels.licenseTitle);
       replaceText(heading, labels.licenseTitle);
-      const input = dialog.querySelector('input[placeholder^="WSB1."]');
+      const input = dialog.querySelector('[placeholder^="WSB1."]');
       const field = input?.closest('label') ?? input?.parentElement;
       noteBefore(field, 'license', labels.licenseIntro);
       const alert = dialog.querySelector('[role="alert"]');
