@@ -332,7 +332,9 @@ try {
     for (const route of ['/', '/ru/']) {
       const response = await sample.request.get(proofHost.url + route);
       assert.equal(response.status(), 200, route);
-      for (const [, url] of (await response.text()).matchAll(/(?:href|src)="(\/(?!\/)[^"]*)"/g)) localUrls.add(url);
+      for (const [, url] of (await response.text()).matchAll(/(?:href|src)="([^"]*)"/g)) {
+        if (url.startsWith('/') && !url.startsWith('//')) localUrls.add(url);
+      }
     }
     for (const url of localUrls) {
       const response = await sample.request.get(proofHost.url + url);
