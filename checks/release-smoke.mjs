@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -190,6 +190,68 @@ try {
   await page.getByRole('banner').getByRole('button', { name: 'Plans', exact: true }).click();
   await page.getByText(/Online checkout is currently unavailable/).waitFor();
   console.log('HTML ZIP, static hosting, import round trip, persistence, licence copy and Free limit verified');
+  // Produce a real legacy archive in the old editor, before export passports existed.
+  const oldApp = await serve('.legacy-baddyy');
+  servers.push(oldApp);
+  const oldPage = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  await oldPage.goto(oldApp.url, { waitUntil: 'domcontentloaded' });
+  await oldPage.getByRole('button', { name: 'Starter skeleton', exact: true }).click();
+  await oldPage.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
+  oldPage.once('dialog', dialog => dialog.accept());
+  const oldDownload = oldPage.waitForEvent('download');
+  await oldPage.getByRole('button', { name: 'Export ZIP', exact: true }).click();
+  const oldArchive = join(scratch, 'baddyy-legacy.zip');
+  await (await oldDownload).saveAs(oldArchive);
+  await oldPage.close();
+  const oldFiles = execFileSync('unzip', ['-Z1', oldArchive], { encoding: 'utf8' }).trim().split('\n');
+  assert.equal(oldFiles.some(path => path.endsWith('/export-report.json')), false);
+  const oldProjectPath = oldFiles.find(path => path.endsWith('/src/site.json'));
+  assert.ok(oldProjectPath);
+  const oldJson = execFileSync('unzip', ['-p', oldArchive, oldProjectPath]);
+  const oldProject = JSON.parse(oldJson);
+
+  const migration = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  await migration.goto(app.url, { waitUntil: 'domcontentloaded' });
+  async function chooseFile(name, file) {
+    const event = migration.waitForEvent('filechooser');
+    await migration.getByRole('button', { name, exact: true }).click();
+    await (await event).setFiles(file);
+  }
+
+  // A valid ZIP container with an invalid editable project must not add a project.
+  const broken = join(scratch, 'schema-error.zip');
+  const fixture = join(scratch, 'invalid-archive');
+  await mkdir(join(fixture, 'src'), { recursive: true });
+  await writeFile(join(fixture, 'src/site.json'), 'null');
+  execFileSync('zip', ['-q', broken, 'src/site.json'], { cwd: fixture });
+  await chooseFile('Import ZIP', broken);
+  await migration.getByRole('status').filter({ hasText: /expected|received|object/i }).waitFor();
+  assert.equal(await migration.getByRole('heading', { name: /My projects/ }).count(), 0);
+
+  async function checkImportedCopy(original) {
+    await migration.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
+    const saving = migration.waitForEvent('download');
+    await migration.getByRole('button', { name: 'Save site.json', exact: true }).click();
+    const file = await (await saving).path();
+    const imported = JSON.parse(await readFile(file, 'utf8'));
+    assert.notEqual(imported.id, original.id);
+    assert.equal(imported.meta.name, original.meta.name);
+    assert.deepEqual(imported.pages, original.pages);
+    assert.deepEqual(imported.theme, original.theme);
+    assert.deepEqual(imported.navigation, original.navigation);
+    await migration.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).click();
+    return imported.id;
+  }
+
+  await chooseFile('Import ZIP', oldArchive);
+  const zipId = await checkImportedCopy(oldProject);
+  await migration.getByRole('heading', { name: 'My projects (1/2)', exact: true }).waitFor();
+  await chooseFile('Import site.json', { name: 'legacy.site.json', mimeType: 'application/json', buffer: oldJson });
+  const jsonId = await checkImportedCopy(oldProject);
+  assert.notEqual(zipId, jsonId);
+  await migration.getByRole('heading', { name: 'My projects (2/2)', exact: true }).waitFor();
+  console.log('Legacy ZIP and JSON imported as distinct editable copies; invalid project archive rejected');
+
 } finally {
   await Promise.all(browsers.map(browser => browser.close()));
   servers.forEach(server => server.close());

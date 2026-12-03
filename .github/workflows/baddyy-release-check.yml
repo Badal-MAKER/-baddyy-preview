@@ -19,6 +19,11 @@ jobs:
         browser: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b4615fac79dc02df1ce84d08aa010bbedb52a0b
+          path: .legacy-baddyy
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
