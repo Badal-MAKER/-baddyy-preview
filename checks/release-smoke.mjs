@@ -70,6 +70,13 @@ try {
   const picks = page.locator('.baddyy-task-picks');
   await picks.getByRole('heading', { name: 'Start with a task' }).waitFor();
   assert.equal(await picks.locator('a[data-catalogue-demo]').count(), 13);
+  const exampleLink = picks.getByRole('link', { name: 'HTML export example', exact: true });
+  const proofPage = await page.request.get(new URL(await exampleLink.getAttribute('href'), app.url).href);
+  assert.equal(proofPage.status(), 200);
+  assert.match(await proofPage.text(), /baddyy-html-example\.zip/);
+  const exampleZip = await page.request.get(app.url + '/examples/baddyy-html-example.zip');
+  assert.equal(exampleZip.status(), 200);
+  assert.equal((await exampleZip.body()).subarray(0, 4).toString('hex'), '504b0304');
   await page.getByRole('button', { name: 'Medical 24', exact: true }).click();
   const reservation = picks.getByRole('link', { name: /Show a menu and reservation enquiry/ });
   const shareUrl = await reservation.getAttribute('href');

@@ -61,7 +61,11 @@ function renderTasks(language) {
   const summary = document.createElement('summary');
   summary.textContent = ru ? 'Ещё 10 задач' : '10 more tasks';
   more.append(summary, taskList(tasks.slice(3), ru));
-  panel.replaceChildren(heading, taskList(tasks.slice(0, 3), ru), more);
+  const example = document.createElement('a');
+  example.href = './example-html.html';
+  example.className = 'mt-3 inline-flex font-semibold underline underline-offset-2';
+  example.textContent = ru ? 'Пример HTML-экспорта' : 'HTML export example';
+  panel.replaceChildren(heading, taskList(tasks.slice(0, 3), ru), more, example);
 }
 function openSelectedTask(catalogue) {
   if (!selectedTask) return;
