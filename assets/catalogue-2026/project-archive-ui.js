@@ -1,4 +1,4 @@
-import { g as getState, aE as importSite, aq as notify } from '../index-BIh05mbW.js';
+import { g as getState, aq as notify } from '../index-BIh05mbW.js';
 import { ProjectArchiveError, readProjectArchive } from './project-archive.js';
 
 const messages = {
@@ -21,6 +21,32 @@ const messages = {
 };
 const copy = () => messages[getState().lang === 'ru' ? 'ru' : 'en'];
 
+function jsonImportButton(root) {
+  const start = root.querySelector('#start-title')?.closest('section');
+  return [...(start?.querySelectorAll('button') ?? [])]
+    .find(control => ['Импорт site.json', 'Import site.json'].includes(control.textContent.trim()));
+}
+
+function handOffToJsonImport(root, source) {
+  const control = jsonImportButton(root);
+  const platform = getState().platform;
+  if (!control || !platform || typeof platform.pickFile !== 'function') return false;
+  const pickFile = platform.pickFile;
+  let consumed = false;
+  platform.pickFile = accept => {
+    if (consumed || !accept.includes('application/json')) return pickFile.call(platform, accept);
+    consumed = true;
+    const bytes = new TextEncoder().encode(source);
+    return Promise.resolve({ name: 'site.json', bytes });
+  };
+  try {
+    control.click();
+  } finally {
+    platform.pickFile = pickFile;
+  }
+  return consumed;
+}
+
 export function installProjectArchiveImport() {
   const root = document.getElementById('root');
   if (!root) return;
@@ -39,9 +65,7 @@ export function installProjectArchiveImport() {
     button.disabled = busy;
   }
   function mount() {
-    const start = root.querySelector('#start-title')?.closest('section');
-    const existing = [...(start?.querySelectorAll('button') ?? [])]
-      .find(control => ['Импорт site.json', 'Import site.json'].includes(control.textContent.trim()));
+    const existing = jsonImportButton(root);
     if (!existing) return;
     if (button.previousElementSibling !== existing) {
       button.className = existing.className;
@@ -59,8 +83,7 @@ export function installProjectArchiveImport() {
     try {
       if (file.size > 64 * 1024 * 1024) throw new ProjectArchiveError('size');
       const source = await readProjectArchive(new Uint8Array(await file.arrayBuffer()));
-      const error = await importSite(source);
-      if (error) notify(error);
+      if (!handOffToJsonImport(root, source)) notify(copy().invalid);
     } catch (error) {
       const message = error instanceof ProjectArchiveError ? copy()[error.code] : null;
       notify(message || copy().invalid);
