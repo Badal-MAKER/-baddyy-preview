@@ -89,6 +89,17 @@ try {
   assert.equal(await page.locator('#templates img').count(), 4);
   assert.equal(await page.locator('iframe').count(), 0);
   assert.ok(previews.size <= 4);
+  const categories = page.getByRole('navigation', {name:'Template categories'});
+  const categoryLinks = categories.getByRole('link');
+  assert.equal(await categoryLinks.count(), 13);
+  const counts = await categories.locator('.baddyy-niche-count').allTextContents();
+  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 297);
+  await categories.getByRole('link', {name:'B2B 25', exact:true}).click();
+  await page.waitForURL(url => url.searchParams.get('niche') === 'b2b');
+  await page.getByText('1–6 of 25', {exact:true}).waitFor();
+  await page.goBack();
+  await categories.waitFor();
+
   const logoHome = page.getByRole('banner').getByRole('link', { name:'webstudio Baddyy' });
   await page.goto(app.url + '/?view=templates&niche=b2b&page=2');
   await logoHome.focus();

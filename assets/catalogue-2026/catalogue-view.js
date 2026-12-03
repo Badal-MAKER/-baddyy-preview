@@ -109,6 +109,13 @@ export function useCatalogueRoute(React, templates) {
   return {
     catalogue, page, demo, q: param('q'), niche: param('niche'), openDemo, closeDemo,
     openCatalogue: () => navigate({ view: 'templates', demo: '' }, { target: 'templates-title' }),
+    nicheLink: niche => localUrl({ view: 'templates', niche, demo: '', q: '', page: '' }),
+    openNiche: (event, niche) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate({ view: 'templates', niche, demo: '', q: '', page: '' }, { target: 'templates-title' });
+    },
     home: goHome,
     search: q => navigate({ q, page: '' }, { replace: true, state: null }),
     select: niche => navigate({ niche, page: '' }),
@@ -163,6 +170,16 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
       route.catalogue && action(t('На главную', 'Back to home'), route.home, {className:'baddyy-catalogue-back'}),
       h('h2', {id:'templates-title', tabIndex:-1, children: route.catalogue ?
         t('Каталог шаблонов', 'Template catalogue') : t('Шаблоны для разных задач', 'Templates for different needs')}),
+      !route.catalogue && h('nav', {'aria-label':t('Категории шаблонов','Template categories'),
+        children:h('ul', {className:'baddyy-home-niches', children:niches.map(niche =>
+          h('li', {children:hs('a', {
+            href:route.nicheLink(niche.id).href,
+            onClick:event => route.openNiche(event, niche.id),
+            children:[h('span',{children:niche[lang]}),
+              h('span',{className:'baddyy-niche-count',children:counts.get(niche.id)})]
+          })}, niche.id))
+        })
+      }),
       route.catalogue && hs('div', {className:'baddyy-filters', children:[
         hs('label', {children:[t('Поиск', 'Search'), h('input', {
           type:'search', value:route.q, placeholder:t('Например, логистика','For example, logistics'),
