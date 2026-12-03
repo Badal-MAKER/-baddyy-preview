@@ -303,6 +303,18 @@ try {
     hero.props.eyebrow = { en: 'webstudio Baddyy', ru: 'webstudio Baddyy' };
     hero.props.heading = homePage.title;
     hero.props.subheading = homePage.description;
+    delete hero.props.primaryCta;
+    delete hero.props.secondaryCta;
+    const features = homePage.sections.find(section => section.type === 'features');
+    if (features) {
+      features.props.heading = { en: 'What this export contains', ru: 'Что входит в экспорт' };
+      features.props.intro = { en: 'This sample runs as static HTML. It has no submission form.', ru: 'Этот пример работает как статический HTML. Формы для заявок нет.' };
+      features.props.items = [
+        { icon: 'shield', title: { en: 'Site files', ru: 'Файлы сайта' }, text: { en: 'HTML, CSS, JavaScript and the illustrations used on this page.', ru: 'HTML, CSS, JavaScript и иллюстрации с этой страницы.' } },
+        { icon: 'bolt', title: { en: 'Two languages', ru: 'Два языка' }, text: { en: 'English and Russian pages are included in the same ZIP.', ru: 'Русская и английская версии входят в один ZIP.' } },
+        { icon: 'users', title: { en: 'Editable project', ru: 'Редактируемый проект' }, text: { en: 'Import the ZIP back into Baddyy to edit the site.', ru: 'Импортируйте ZIP обратно в Baddyy, чтобы изменить сайт.' } }
+      ];
+    }
     if (example.layout.header) example.layout.header.props.logoText = { en: 'Baddyy Example', ru: 'Пример Baddyy' };
 
     const sample = await browser.newPage({ locale: 'en-US', acceptDownloads: true });
