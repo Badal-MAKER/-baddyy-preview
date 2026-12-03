@@ -1,3 +1,4 @@
+import { addMedicalToNext } from '../medical/next-export.js';
 import { addCommerceToNext } from '../commerce/next-export.js';
 import { addMeridianToNext } from '../meridian/next-export.js';
 import { addFlagshipsToNext } from '../flagship/next-export.js';
@@ -16,6 +17,7 @@ export function addAetherToNext(files, site) {
   addFlagshipsToNext(files,site);
   addMeridianToNext(files,site);
   addCommerceToNext(files,site);
+  addMedicalToNext(files,site);
   if(!hasAether) return;
   const library=files.get(libraryPath);
   const hook='  if (s.hidden) return null;';

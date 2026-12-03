@@ -1,3 +1,4 @@
+import { registerMedical } from '../medical/template.js';
 import { registerCommerce } from '../commerce/template.js';
 import { registerMeridian } from '../meridian/template.js';
 import { registerFlagships } from '../flagship/template.js';
@@ -23,3 +24,5 @@ registerFlagships(app);
 registerMeridian(app);
 
 registerCommerce(app);
+
+registerMedical(app);
