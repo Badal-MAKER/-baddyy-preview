@@ -23,6 +23,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y ffmpeg
       - run: node checks/record-html-example.mjs
       - run: ffmpeg -hide_banner -loglevel error -y -i recording/baddyy-html-walkthrough.webm -map 0:v:0 -an -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart baddyy-html-walkthrough.mp4
       - uses: actions/upload-artifact@v4
