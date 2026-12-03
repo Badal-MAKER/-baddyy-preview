@@ -54,8 +54,8 @@
   background:linear-gradient(145deg,#f8faff 16%,#edf3ff 100%); box-shadow:none;
 }
 #root main > section.baddyy-home-hero > #start-title {
-  order:0; margin:0; max-width:20ch; font-size:clamp(31px,7.5vw,54px); line-height:1.04; letter-spacing:-.045em;
-  text-wrap:balance; color:var(--ink);
+  order:0; margin:0; max-width:none; font-size:clamp(31px,4vw,50px); line-height:1.04; letter-spacing:-.045em;
+  white-space:pre-line; color:var(--ink);
 }
 #root main > section.baddyy-home-hero > #start-title + p {
   order:1; margin:0; max-width:42ch; font-size:clamp(15px,2vw,17px); line-height:1.48; color:var(--muted);
@@ -116,7 +116,7 @@
   }
   #root main > section.baddyy-home-hero > :not(.baddyy-home-preview) { grid-column:1; }
   #root main > section.baddyy-home-hero > .baddyy-home-preview { grid-column:2; grid-row:1 / span 7; align-self:center; }
-  #root main > section.baddyy-home-hero > .grid { display:flex; flex-wrap:wrap; }
+  #root main > section.baddyy-home-hero > .grid { display:flex; flex-wrap:wrap; justify-content:flex-start; }
   #root main > section.baddyy-home-hero > .grid > button { padding-inline:16px; }
   .baddyy-card-grid.baddyy-home-featured { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }

@@ -67,7 +67,7 @@ function syncHome(root, language) {
   const hero = title.closest('section');
   const ru = language === 'ru';
   hero.classList.add('baddyy-home-hero');
-  replaceText(title, ru ? 'Соберите сайт. Заберите исходники.' : 'Build a site. Keep the code.');
+  replaceText(title, ru ? 'Соберите сайт.\nЗаберите исходники.' : 'Build a site.\nKeep the code.');
   replaceText(intro, ru ? `${templates.length} шаблонов с живыми демо. Скачайте готовый сайт в ZIP для своего хостинга.` :
     `${templates.length} templates with live demos. Download your site as a ZIP for your own hosting.`);
   let preview = hero.querySelector('.baddyy-home-preview');

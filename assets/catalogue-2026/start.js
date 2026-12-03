@@ -1,4 +1,4 @@
-import './project-guidance.js?release=studio-entry';
+import './project-guidance.js?release=studio-type';
 import './project-archive-ui.js?release=import-handoff';
 import { registerHoreca } from '../horeca/template.js';
 import { registerProperty } from '../property/template.js';
