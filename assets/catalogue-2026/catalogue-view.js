@@ -177,15 +177,6 @@ function matches(templates, niches, query, niche, lang) {
 
 export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, projects, openProject, createProject, Demo }) {
   const { jsx: h, jsxs: hs, Fragment } = jsx;
-  runtime.useEffect(() => {
-    if (route.demo?.id !== 'commerce-pace' || route.demoPage !== 'kit') return;
-    const label = lang === 'ru' ? 'Страница демо' : 'Demo page';
-    const title = lang === 'ru' ? 'Подобрать экипировку' : 'Find your kit';
-    const buttons = document.querySelectorAll(`[role="dialog"] [role="group"][aria-label="${label}"] button`);
-    const kit = [...buttons].find(button => button.textContent.trim() === title);
-    if (kit?.getAttribute('aria-pressed') === 'false') kit.click();
-  }, [route.demo, route.demoPage, lang]);
-
   const t = (ru, en) => lang === 'ru' ? ru : en;
   const validNiche = niches.some(({id}) => id === route.niche) ? route.niche : '';
   const featured = examples.map(([niche, title]) =>
@@ -285,7 +276,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         ]}),
       !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
     ]}),
-    route.demo && h(Demo, {tpl:route.demo, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
+    route.demo && h(Demo, {tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
       onUse:() => useTemplate(route.demo)}, route.demo.id),
     selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
       onClose:() => selectTemplate(null), onChoose:selectMode}, selectedTemplate.id)
