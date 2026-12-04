@@ -1,3 +1,4 @@
+import { addSprintToNext } from '../sprint/next-export.js';
 import { addOrbitToNext } from '../orbit-pulse/next-export.js';
 import { addPopArcadeToNext } from '../pop-arcade/next-export.js';
 import { addVortexToNext } from '../vortex/next-export.js';
@@ -9,6 +10,7 @@ import {propertyCSS} from './styles.js';
 import {propertyScript} from './template.js';
 
 export function addPropertyToNext(files,site) {
+  addSprintToNext(files,site);
   addLandingsToNext(files,site);
   addApprovedToNext(files,site);
   addPhaseLimeToNext(files,site);

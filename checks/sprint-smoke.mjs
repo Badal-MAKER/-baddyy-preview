@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+
+export async function checkSprint(browser, url) {
+  const context = await browser.newContext({locale:'en-US',viewport:{width:390,height:844}});
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    const errors = [];
+    page.on('pageerror',error => errors.push(error.message));
+    await page.goto(url + '/?view=templates&niche=ecommerce');
+    await page.getByRole('button',{name:'View demo: SPRINT',exact:true}).click();
+    const demo = page.getByRole('dialog',{name:'Demo: SPRINT',exact:true});
+    const frame = demo.frameLocator('iframe');
+    await demo.getByRole('button',{name:'Phone 390',exact:true}).click();
+    await verifyShop(frame);
+    await demo.getByRole('button',{name:'Use template',exact:true}).click();
+    await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();
+    await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).waitFor();
+    const html = await page.evaluate(async () => {
+      const app = await import('/assets/index-BIh05mbW.js');
+      const {prepareProjectHTML} = await import('/assets/catalogue-2026/workspace-export.js');
+      const site = app.g().site;
+      if (site.meta.templateId !== 'sprint') throw new Error('Wrong editor template');
+      const items = site.collections.find(collection => collection.id === 'products').items;
+      items.find(item => item.slug === 'coffee').data.stock = 0;
+      return prepareProjectHTML(site,'en','pro');
+    });
+    const exported = await context.newPage();
+    exported.on('pageerror',error => errors.push(error.message));
+    const requests = [];
+    exported.on('request',request => requests.push(request.url()));
+    await context.setOffline(true);
+    await exported.setContent(html);
+    const shop = await exported.locator('iframe[title="Website"]').count()
+      ? exported.frameLocator('iframe[title="Website"]') : exported;
+    await verifyShop(shop);
+    await shop.locator('[data-product="coffee"]').getByText('Unavailable').waitFor();
+    assert.deepEqual(requests.filter(url => /^https?:/.test(url)),[]);
+    assert.deepEqual(errors,[]);
+  } finally {
+    await context.close();
+  }
+}
+
+async function verifyShop(view) {
+  await view.locator('[data-sprint][data-ready]').waitFor();
+  const layout = await view.locator('html').evaluate(html => ({
+    viewport:html.clientWidth, width:html.scrollWidth
+  }));
+  assert.equal(layout.viewport,390);
+  assert.ok(layout.width <= layout.viewport + 1,JSON.stringify(layout));
+  const image = view.locator('.sprint-banner img');
+  assert.equal(await image.evaluate(async img => { await img.decode(); return img.naturalWidth; }),1536);
+
+  const search = view.getByRole('searchbox',{name:'Search products'});
+  const items = view.locator('[data-product]:visible');
+  await view.getByRole('button',{name:'Personal care',exact:true}).click();
+  assert.equal(await items.count(),1);
+  await search.fill('orange');
+  await view.getByText('No products match your search.').waitFor();
+  await view.getByRole('button',{name:'All products',exact:true}).click();
+  assert.equal(await items.count(),1);
+  await view.getByRole('button',{name:'Add Blood Oranges',exact:true}).click();
+  await search.clear();
+  await view.getByRole('button',{name:'Add Extra Virgin Olive Oil',exact:true}).click();
+  await view.getByRole('button',{name:/View basket/}).click();
+  assert.equal(await view.locator('html').evaluate(() => document.activeElement.id),'sprint-basket');
+  assert.equal(await view.locator('[data-total]').textContent(),'$14.80');
+  await view.getByRole('button',{name:'Remove Blood Oranges',exact:true}).click();
+  assert.equal(await view.locator('[data-total]').textContent(),'$9.90');
+  await view.getByLabel('Delivery window').selectOption('1');
+  await view.getByRole('button',{name:'Place demo order'}).click();
+  await view.getByRole('status').getByText(/Demo order confirmed.*20:00/).waitFor();
+  assert.equal(await view.locator('[data-count]').textContent(),'0');
+  await view.getByRole('button',{name:'Add last order'}).click();
+  assert.equal(await view.locator('[data-total]').textContent(),'$9.90');
+}
