@@ -1,7 +1,28 @@
 {
  "source": "main 7b96e1e (Editor-DXPfCzpz.js Gr/Jr)",
- "count": 257,
+ "count": 260,
  "templates": [
+  {
+   "id": "mendeleev-trade",
+   "exports": {
+    "html": {
+     "files": 24,
+     "sha256": "ae8a59ab6addd9e76e083a8922add1dc8284c1dfee8341678484462fc2805c3f"
+    },
+    "php": {
+     "files": 35,
+     "sha256": "249807eda7a88aeefb6f5fa005a73ae444841a72fb19dd0d571d79f30b2acb4d"
+    },
+    "next": {
+     "files": 51,
+     "sha256": "ad42899d2efa37d8cdd29a240763e4833198adb5b0b2733ff66b1d21525f4107"
+    },
+    "php-update": {
+     "files": 34,
+     "sha256": "841e9b4e5653bacb6f0963bc2b0762b90bb4c939a2888bd78830d6fe5273bb2d"
+    }
+   }
+  },
   {
    "id": "b2b-meridian-commodities",
    "exports": {
@@ -1620,6 +1641,27 @@
    }
   },
   {
+   "id": "clarity-clinic",
+   "exports": {
+    "html": {
+     "files": 62,
+     "sha256": "9ce8ab72abac5e77b4c3db48972effd3c3d702fa59ee37ea523983315e431c5b"
+    },
+    "php": {
+     "files": 73,
+     "sha256": "eed79dbee53f16e082300d4280e1e0db798173314d12e851196ef7edc4b433fd"
+    },
+    "next": {
+     "files": 51,
+     "sha256": "88e54a924eb90ae52e6cc1e953442dc3f8018c3704985cbeed19e1da4519e541"
+    },
+    "php-update": {
+     "files": 72,
+     "sha256": "fce915393c00e94cc897841fc19c4734a9a3305614cae2f60e7ac76d7cd0b56a"
+    }
+   }
+  },
+  {
    "id": "medical-iva",
    "exports": {
     "html": {
@@ -2099,6 +2141,27 @@
     "php-update": {
      "files": 37,
      "sha256": "ed1053c424a9dc8586ee0d0ce5bc0e2b559434f93d0db9b899a4dbb221e5fc8b"
+    }
+   }
+  },
+  {
+   "id": "learnify",
+   "exports": {
+    "html": {
+     "files": 30,
+     "sha256": "a332c912b68ac5bcb8e77c6722b1b5e6e6d24308636f60603c9f0fb30b209106"
+    },
+    "php": {
+     "files": 41,
+     "sha256": "2e37e19fcdd651283339454d64f62b93d9cd75390e7aafb873d9fa262f05018f"
+    },
+    "next": {
+     "files": 51,
+     "sha256": "d691ebeaf2a55f77286e2f3964e967079a8231dcac8b51c43e0b3574c270dc75"
+    },
+    "php-update": {
+     "files": 40,
+     "sha256": "be1fb12e547d17708c00bc133fc16b25c139b07357f63d199cd5a71da3c4930f"
     }
    }
   },

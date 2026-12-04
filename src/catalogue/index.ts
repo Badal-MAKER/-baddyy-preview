@@ -46,7 +46,13 @@ export function installCatalogue(): void {
   registerClarity();
   registerLearnify();
   registerTrade();
-  TEMPLATES.splice(0, TEMPLATES.length, ...buildCatalogue(), clarityClinic, learnify, tradeDesk);
+  const list = buildCatalogue();
+  // Как в main (assets/*/template.js): каждый новый шаблон встаёт первым в своей категории.
+  for (const t of [clarityClinic, learnify, tradeDesk]) {
+    const first = list.findIndex((x) => x.category === t.category);
+    list.splice(first < 0 ? list.length : first, 0, t);
+  }
+  TEMPLATES.splice(0, TEMPLATES.length, ...list);
 }
 
 installCatalogue();

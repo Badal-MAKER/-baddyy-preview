@@ -1,8 +1,73 @@
 {
  "source": "main 7b96e1e (index-BIh05mbW.js + assets/* packs)",
- "count": 257,
- "documents": 3430,
+ "count": 260,
+ "documents": 3504,
  "templates": [
+  {
+   "id": "mendeleev-trade",
+   "documents": [
+    {
+     "path": "/",
+     "locale": "ru",
+     "sha256": "c68408b62783f4617c13389c5440164ad38134bd8a83155f8eacb35362cd19f4",
+     "bytes": 21110
+    },
+    {
+     "path": "/",
+     "locale": "en",
+     "sha256": "9b5ddd7ff3c766213ac0fa5d8be0779cad9f38e95d9945cf68ac27f007843260",
+     "bytes": 21093
+    },
+    {
+     "path": "/settlements",
+     "locale": "ru",
+     "sha256": "6f6163e78341d5623cadc249c02b63e5f0b1b8201e841062862c6370607740e4",
+     "bytes": 17549
+    },
+    {
+     "path": "/settlements",
+     "locale": "en",
+     "sha256": "49b8d7e86b6cdb87e72c53066c44c5bab909d73740d5e399874ce479f979a203",
+     "bytes": 17560
+    },
+    {
+     "path": "/inspections",
+     "locale": "ru",
+     "sha256": "0056ecb7ea5ed226b230951d9536b263ea3a15a4bfed82382d551c5c5cf09f90",
+     "bytes": 16998
+    },
+    {
+     "path": "/inspections",
+     "locale": "en",
+     "sha256": "7f5592b521b58548cbb7b75fb2b567eba97681d8a795d15e1513487853dc93cd",
+     "bytes": 16963
+    },
+    {
+     "path": "/corridors",
+     "locale": "ru",
+     "sha256": "13e6db70764a69952b90ca9e872c80c97b9b14c99739115137211bd0f4584d71",
+     "bytes": 19798
+    },
+    {
+     "path": "/corridors",
+     "locale": "en",
+     "sha256": "8bfd11ef5d8f475354bf5e92c154a18e2a93b8d2cd3a4add571a154fa7ab8b44",
+     "bytes": 19793
+    },
+    {
+     "path": "/start-deal",
+     "locale": "ru",
+     "sha256": "da3b0ad6db6abfe7ffbf0ba835f3c51806e1e1808ac28e3b667086420892fcd6",
+     "bytes": 18435
+    },
+    {
+     "path": "/start-deal",
+     "locale": "en",
+     "sha256": "0034110668a48d49e9a0f04b4bbe1f7394cc1d0e57da4d2dee68655c55b2e88b",
+     "bytes": 18470
+    }
+   ]
+  },
   {
    "id": "b2b-meridian-commodities",
    "documents": [
@@ -7757,6 +7822,299 @@
    ]
   },
   {
+   "id": "clarity-clinic",
+   "documents": [
+    {
+     "path": "/",
+     "locale": "ru",
+     "sha256": "690ab9d991eb1ba965dcab2be6e5d641c5c34c1bea64633b725b52658f1264be",
+     "bytes": 21575
+    },
+    {
+     "path": "/",
+     "locale": "en",
+     "sha256": "9a75ce8168df79b8a1124f3ac584358e023dfe7bedf7278967f2baa39f381cb7",
+     "bytes": 21688
+    },
+    {
+     "path": "/specialties",
+     "locale": "ru",
+     "sha256": "fc99a903601021b54dea10ad52632b109ccc55c93909fb0c91893d7afed99f1e",
+     "bytes": 20899
+    },
+    {
+     "path": "/specialties",
+     "locale": "en",
+     "sha256": "b0b69531c7d7ab284de4642aa2ed4eb217c6bd5f4ced891dde1fb7f0ee39296e",
+     "bytes": 20959
+    },
+    {
+     "path": "/check-ups",
+     "locale": "ru",
+     "sha256": "7d8dfe20f88e8b85f7716fc04b05bde754fff6a4db60e24e60776ed6f1a113a9",
+     "bytes": 21835
+    },
+    {
+     "path": "/check-ups",
+     "locale": "en",
+     "sha256": "91fbdc4080d63f4254bc4ceb049d36758ed893bc8c83638569c6e0ad143e8a7c",
+     "bytes": 21926
+    },
+    {
+     "path": "/locations",
+     "locale": "ru",
+     "sha256": "1ae076bdac35636dd20e7555df22ca410a44a91576d135fe7f5475c2779e3cc3",
+     "bytes": 21683
+    },
+    {
+     "path": "/locations",
+     "locale": "en",
+     "sha256": "2f172b8cd5d37d6f59e404e7cdab8f29a2e44a78d4ff518316be20c8b166b569",
+     "bytes": 21759
+    },
+    {
+     "path": "/patients",
+     "locale": "ru",
+     "sha256": "6008daf48c5a279d563e182eb61fba18995ec6b88115ac5e62a755360a43d80c",
+     "bytes": 22399
+    },
+    {
+     "path": "/patients",
+     "locale": "en",
+     "sha256": "0994fb2360fe7d1c0b9312e2049c93e0b62cea979f734251741153d09b0eb270",
+     "bytes": 22609
+    },
+    {
+     "path": "/prices",
+     "locale": "ru",
+     "sha256": "24736fa45947a330749ca772ae9d1f2926b91b8b2eb319ca6c5224388f91edda",
+     "bytes": 21432
+    },
+    {
+     "path": "/prices",
+     "locale": "en",
+     "sha256": "394d44e5ddcfcb28dae246bd36160f176d0ee51be63ff1582f7db51d065e8a26",
+     "bytes": 21468
+    },
+    {
+     "path": "/find-a-doctor",
+     "locale": "ru",
+     "sha256": "1dca53211ea03a7dd9689e526ee459db1a80af4a9f2e6d9e9d3b7e76c6c07fc6",
+     "bytes": 21150
+    },
+    {
+     "path": "/find-a-doctor",
+     "locale": "en",
+     "sha256": "05dba97403fb2dcd6d4a8c3291ea29efdaf97a926bd1d224b4c3942d9c3660c7",
+     "bytes": 21272
+    },
+    {
+     "path": "/location-downtown",
+     "locale": "ru",
+     "sha256": "ac4f145f8acfc7afb314a17f7f7049456beaeb772472ac966ff6c4735ba613c2",
+     "bytes": 21035
+    },
+    {
+     "path": "/location-downtown",
+     "locale": "en",
+     "sha256": "db107ee042cd352d8d2284519695c7d2ed4b94c43624303abd07bf9ca9a18519",
+     "bytes": 21140
+    },
+    {
+     "path": "/location-riverside",
+     "locale": "ru",
+     "sha256": "4efd5201a7263faa792f393c30cbdb1669922d6ed49e4717855e7b0cd34a807f",
+     "bytes": 21091
+    },
+    {
+     "path": "/location-riverside",
+     "locale": "en",
+     "sha256": "10b69836203a310cd1d8cb6dd468ea3a631a8986d18442ef9919d6261ede142f",
+     "bytes": 21175
+    },
+    {
+     "path": "/location-north",
+     "locale": "ru",
+     "sha256": "a65a8b53588b70b246e8ff2adc87691ee07f18c5463eda8cdd239110203f5342",
+     "bytes": 21040
+    },
+    {
+     "path": "/location-north",
+     "locale": "en",
+     "sha256": "a732df4271174712c8b4b74b2de92ea2883bf2d9d256220cade4f977d2d38898",
+     "bytes": 21112
+    },
+    {
+     "path": "/billing",
+     "locale": "ru",
+     "sha256": "9f82e90fcc8a9286d8ed66e811937799cc9b652c717dd1c7aaea35aa680c5a69",
+     "bytes": 21207
+    },
+    {
+     "path": "/billing",
+     "locale": "en",
+     "sha256": "69b231a9c8458775791e82167de2907200474100b4ac3c6620f8353a7306efdc",
+     "bytes": 21360
+    },
+    {
+     "path": "/patient-portal",
+     "locale": "ru",
+     "sha256": "14e9f2635ea7e249f1892600965fc84a1d34b109ff3a4f44d579b4256b2cceb8",
+     "bytes": 21472
+    },
+    {
+     "path": "/patient-portal",
+     "locale": "en",
+     "sha256": "8dc6e676bc34a3f6a1ce40ea5db77abea2883c6defbde146b1b23dec9c17f9ae",
+     "bytes": 21609
+    },
+    {
+     "path": "/careers",
+     "locale": "ru",
+     "sha256": "5a38c53f3282be0ece2bf44650511acab939159593c31684faba0bdcc43f6494",
+     "bytes": 21299
+    },
+    {
+     "path": "/careers",
+     "locale": "en",
+     "sha256": "48d76ff1e6d714e2cf6ac75d2307c0b6579560bf36fbfbe4f22290238fe17c5a",
+     "bytes": 21415
+    },
+    {
+     "path": "/referrals",
+     "locale": "ru",
+     "sha256": "6fdc091cf93ccb196d5f12bc4231b40a01eab65519c95089e4c715eb0e16d060",
+     "bytes": 21555
+    },
+    {
+     "path": "/referrals",
+     "locale": "en",
+     "sha256": "e32e271b5722fbd173bec6df12f09c2346ac70cc457548721a518d5be7b7b2ab",
+     "bytes": 21643
+    },
+    {
+     "path": "/care-elena-downtown",
+     "locale": "ru",
+     "sha256": "4e7bc85f9c140a4772fc92139729eca2117df3e16da8643f3fa63a8963978deb",
+     "bytes": 20829
+    },
+    {
+     "path": "/care-elena-downtown",
+     "locale": "en",
+     "sha256": "efc631dc9c33088d6fe92e77a89e864b54f8cb25be42b9515560fb8542d2f963",
+     "bytes": 20900
+    },
+    {
+     "path": "/care-maya-riverside",
+     "locale": "ru",
+     "sha256": "95bc2945b5ca25262552232eae915368ccb3c685db26aaa026d9cfe1c6474355",
+     "bytes": 20822
+    },
+    {
+     "path": "/care-maya-riverside",
+     "locale": "en",
+     "sha256": "10fb85df205f387886f4f2335876eff9365eb70002628a200727dc3674c1d1f4",
+     "bytes": 20903
+    },
+    {
+     "path": "/care-sam-north",
+     "locale": "ru",
+     "sha256": "f631f2060185b2a9a20a32dc3ce5b5a73d78eab031c75fe63e05dd94896d1934",
+     "bytes": 20814
+    },
+    {
+     "path": "/care-sam-north",
+     "locale": "en",
+     "sha256": "6557f6fc2c023369660c85cb0756edcecdbc64d79e667a6386076df1e1954a90",
+     "bytes": 20883
+    },
+    {
+     "path": "/care-mri-downtown",
+     "locale": "ru",
+     "sha256": "37fd9169a6774d7fad9ca1d77df574b9fe25670776468d619f1e3bf73a164a41",
+     "bytes": 20841
+    },
+    {
+     "path": "/care-mri-downtown",
+     "locale": "en",
+     "sha256": "51dc8481623fd819ed89f2e4eec1a4d9170bbf075ad699f1a8f6153316a65af6",
+     "bytes": 20876
+    },
+    {
+     "path": "/care-imani-riverside",
+     "locale": "ru",
+     "sha256": "fba0151471034780c344b08c1f88ec99ea89972246e8632e6c05f06231871d57",
+     "bytes": 20846
+    },
+    {
+     "path": "/care-imani-riverside",
+     "locale": "en",
+     "sha256": "6e12c46ae25bbd2a03fca618a3314e2f9989df4440bfba7df73351407bff5d89",
+     "bytes": 20942
+    },
+    {
+     "path": "/specialty-elena",
+     "locale": "ru",
+     "sha256": "dde847a7c697c4462f0868353c0a137ba9bbd126fe47844ab71a812e7f837281",
+     "bytes": 20866
+    },
+    {
+     "path": "/specialty-elena",
+     "locale": "en",
+     "sha256": "0e0ca2039ca99849f284821182a0258680741132e8aa6d05a888557f18d76b66",
+     "bytes": 20899
+    },
+    {
+     "path": "/specialty-maya",
+     "locale": "ru",
+     "sha256": "fc5e5ac46608e4c6949979962272c32d7da83dfbca1867f8a66ce469b87d6e46",
+     "bytes": 20837
+    },
+    {
+     "path": "/specialty-maya",
+     "locale": "en",
+     "sha256": "ac409e0f7c26987f82d9caa14f6d73b5deef295ccd1c2ef2d2a5fc9a45c59772",
+     "bytes": 20904
+    },
+    {
+     "path": "/specialty-sam",
+     "locale": "ru",
+     "sha256": "4d3f44d1deea3108281e485ac840d4cb40316c4b7375b047ba3f63b3656050b9",
+     "bytes": 20852
+    },
+    {
+     "path": "/specialty-sam",
+     "locale": "en",
+     "sha256": "16c8e1bec6dc1da1e4353be2a62e08265ebc508b0304cc146805cbbae61f4e6a",
+     "bytes": 20891
+    },
+    {
+     "path": "/specialty-mri",
+     "locale": "ru",
+     "sha256": "9d2ed6f4610ee1a529aef7963c15ccdbea3824fe05042de676587bf8edd3ac1f",
+     "bytes": 20816
+    },
+    {
+     "path": "/specialty-mri",
+     "locale": "en",
+     "sha256": "2edb0ff2c751d8be6fa634678dedbd75fd5c5124e2e2c6746e4968ff964d22aa",
+     "bytes": 20881
+    },
+    {
+     "path": "/specialty-imani",
+     "locale": "ru",
+     "sha256": "c2684470aba84739d1193aab7d50406831d4cd371c80a2344843995625f052b1",
+     "bytes": 20844
+    },
+    {
+     "path": "/specialty-imani",
+     "locale": "en",
+     "sha256": "aab497ecfb13cdf3ba819215c4edcb95677096d056f9c9ae47ba3828e1ce491a",
+     "bytes": 20935
+    }
+   ]
+  },
+  {
    "id": "medical-iva",
    "documents": [
     {
@@ -9368,6 +9726,107 @@
      "locale": "en",
      "sha256": "b542f8a915f217cd161c3498f51b985eaf6b70e8a701ec3b199bae60614cacb3",
      "bytes": 6498
+    }
+   ]
+  },
+  {
+   "id": "learnify",
+   "documents": [
+    {
+     "path": "/",
+     "locale": "ru",
+     "sha256": "d96ec097a06a114efe74266c523a9322a61d29cda298dba90428317714057a40",
+     "bytes": 35622
+    },
+    {
+     "path": "/",
+     "locale": "en",
+     "sha256": "9bac2b6df5ed5e0722d93e6360db09b91db995d9785e6cdf80d515f15a8e5cbe",
+     "bytes": 35700
+    },
+    {
+     "path": "/tracks",
+     "locale": "ru",
+     "sha256": "6fd90cb5ee569d5168d76912533ba6bea20a324b259e49155f184f8022986cc3",
+     "bytes": 36556
+    },
+    {
+     "path": "/tracks",
+     "locale": "en",
+     "sha256": "6ae8cd4422c1b02e8017e38d635ceecc4881689b240b3d20c54e1df325f21a61",
+     "bytes": 36659
+    },
+    {
+     "path": "/mentors",
+     "locale": "ru",
+     "sha256": "bf509dd4cd97cb3b34dfcead1d68be407b4639b50eb517fb2b7fe7c4a3b2509b",
+     "bytes": 35499
+    },
+    {
+     "path": "/mentors",
+     "locale": "en",
+     "sha256": "396dfd8bd0776acacf227a91f924aab33df87ef8303003598242340b554b7195",
+     "bytes": 35508
+    },
+    {
+     "path": "/enterprise",
+     "locale": "ru",
+     "sha256": "1abd342555995dc7dc8a89c2c178281e479738ba7b625f49dff1dcbc1328ad13",
+     "bytes": 36478
+    },
+    {
+     "path": "/enterprise",
+     "locale": "en",
+     "sha256": "6e715a3ffdf87d4659dfb3aef9e425237425bde6dd5f33c4e38d00247af8b2c3",
+     "bytes": 36501
+    },
+    {
+     "path": "/login",
+     "locale": "ru",
+     "sha256": "367e29a63aadfec618cc009f9d4efda36f2e2545d3338eaa061d4fec48837f8c",
+     "bytes": 34939
+    },
+    {
+     "path": "/login",
+     "locale": "en",
+     "sha256": "edf811be3b14e2edc334637d4f879b1ccaf18c8ef93a5a05fec7fb24f23d0b71",
+     "bytes": 35064
+    },
+    {
+     "path": "/track-story",
+     "locale": "ru",
+     "sha256": "35fe01acd07cb54dc647fd192c526b7cb8263065ec86717c33f19a77f3d7a2ec",
+     "bytes": 36456
+    },
+    {
+     "path": "/track-story",
+     "locale": "en",
+     "sha256": "651f137cceca67e4f1ced71643274c1f10194e3c1454e609ce916b929b73e7a6",
+     "bytes": 36455
+    },
+    {
+     "path": "/track-trade",
+     "locale": "ru",
+     "sha256": "e239b4893aaea01087803b50f75eb6289ebd5ff0c8dda3273be774d18d65b1b4",
+     "bytes": 36441
+    },
+    {
+     "path": "/track-trade",
+     "locale": "en",
+     "sha256": "a169d50780f1fc12a21669febc52430e2e6f55d2f0b6deee87ffc64788e3eed4",
+     "bytes": 36492
+    },
+    {
+     "path": "/student",
+     "locale": "ru",
+     "sha256": "c09593976efb588f166ac72bb047008e28896f2f9f4403a3a0a2beee8337accf",
+     "bytes": 36495
+    },
+    {
+     "path": "/student",
+     "locale": "en",
+     "sha256": "5dd0faf18b94a6caac116d862c4160ab0271c522a444bc700a7ceb5c212241d9",
+     "bytes": 36578
     }
    ]
   },

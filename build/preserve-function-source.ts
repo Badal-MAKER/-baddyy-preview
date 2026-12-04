@@ -15,10 +15,11 @@ import type { Plugin } from 'vite';
 
 type Node = { type: string; start: number; end: number; [k: string]: unknown };
 
-function listJs(dir: string): string[] {
+/** Модули каталога (.js и .ts): `toString()` вызывается и из пакетов, и из index.ts новых шаблонов. */
+function listModules(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = join(dir, e.name);
-    return e.isDirectory() ? listJs(p) : e.name.endsWith('.js') ? [p] : [];
+    return e.isDirectory() ? listModules(p) : /\.(js|ts)$/.test(e.name) && !e.name.endsWith('.d.ts') ? [p] : [];
   });
 }
 
@@ -27,7 +28,7 @@ export function preserveFunctionSource(catalogueDir: string): Plugin {
   let targets: Set<string> | null = null;
   const collect = () => {
     targets = new Set();
-    for (const f of listJs(catalogueDir)) for (const m of readFileSync(f, 'utf8').matchAll(/([A-Za-z_$][\w$]*)\.toString\(\)/g)) targets.add(m[1]!);
+    for (const f of listModules(catalogueDir)) for (const m of readFileSync(f, 'utf8').matchAll(/([A-Za-z_$][\w$]*)\.toString\(\)/g)) targets.add(m[1]!);
     return targets;
   };
   return {

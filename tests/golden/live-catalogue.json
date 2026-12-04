@@ -1,8 +1,25 @@
 {
  "source": "main 7b96e1e (index-BIh05mbW.js + assets/* packs)",
- "generated": "2026-12-04T17:12:47.341Z",
- "count": 257,
+ "generated": "2026-12-04T21:23:54.514Z",
+ "count": 260,
  "templates": [
+  {
+   "id": "mendeleev-trade",
+   "category": "b2b",
+   "name": {
+    "en": "Mendeleev Trade",
+    "ru": "Mendeleev Trade"
+   },
+   "pages": 5,
+   "sections": 5,
+   "sectionTypes": [
+    "hero:mendeleev-trade"
+   ],
+   "collections": 1,
+   "forms": 0,
+   "sha256": "0328f5715e7058a0c69f5e205a071957bbbb6d48be57fd7004dee7b5fb8e1bb3",
+   "bytes": 7534
+  },
   {
    "id": "b2b-meridian-commodities",
    "category": "b2b",
@@ -1696,6 +1713,23 @@
    "bytes": 117764
   },
   {
+   "id": "clarity-clinic",
+   "category": "medical",
+   "name": {
+    "en": "Clarity Clinic",
+    "ru": "Clarity Clinic"
+   },
+   "pages": 24,
+   "sections": 24,
+   "sectionTypes": [
+    "hero:clarity-clinic"
+   ],
+   "collections": 1,
+   "forms": 0,
+   "sha256": "c440c8c20237e365271063cdc36496264c1c6524b2cbf2a20906d0617d9227e3",
+   "bytes": 22328
+  },
+  {
    "id": "medical-iva",
    "category": "medical",
    "name": {
@@ -2189,6 +2223,23 @@
    "forms": 1,
    "sha256": "2d2d1a12ae805a6224d3ac34301a4f68223113aaafe9b16f8daf759a7288cabb",
    "bytes": 48657
+  },
+  {
+   "id": "learnify",
+   "category": "education",
+   "name": {
+    "en": "Learnify",
+    "ru": "Learnify"
+   },
+   "pages": 8,
+   "sections": 8,
+   "sectionTypes": [
+    "hero:learnify"
+   ],
+   "collections": 2,
+   "forms": 0,
+   "sha256": "af5acce89368f76c4d35c75f7275b7f999f7781cebb0016e28b1e5bcfc925699",
+   "bytes": 11880
   },
   {
    "id": "kiln-school",

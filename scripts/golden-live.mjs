@@ -1,7 +1,9 @@
 // Снимок эталона: для каждого шаблона опубликованной сборки (ветка main) строит site.json
 // (ru+en), нормализует id и даты и записывает sha256. Запуск: node scripts/golden-live.mjs <папка main> tests/golden/live-catalogue.json
 import { createServer } from 'node:http';import { readFile, stat, writeFile } from 'node:fs/promises';import { extname, join, resolve } from 'node:path';import { once } from 'node:events';import { createHash } from 'node:crypto';
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+// Playwright — из проекта или глобальной установки (NODE_PATH): require учитывает NODE_PATH, import — нет.
+const { chromium } = createRequire(import.meta.url)('playwright');
 const root=resolve(process.argv[2]);const out=process.argv[3];const T={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json'};
 const s=createServer(async(q,r)=>{try{let f=resolve(root,'.'+decodeURIComponent(new URL(q.url,'http://x').pathname));if((await stat(f)).isDirectory())f=join(f,'index.html');r.writeHead(200,{'Content-Type':T[extname(f)]||'application/octet-stream'}).end(await readFile(f))}catch{r.writeHead(404).end()}});
 s.listen(0,'127.0.0.1');await once(s,'listening');const b=await chromium.launch();const p=await b.newPage();
