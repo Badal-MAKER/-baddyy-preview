@@ -71,6 +71,8 @@ jobs:
             args: php --json
           - label: PHP SPRINT
             args: php --sprint
+          - label: Next.js SPRINT
+            args: next --sprint
     name: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v4
@@ -78,6 +80,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install PHP CLI and storage extensions
+        if: startsWith(matrix.args, 'php')
         run: sudo apt-get update && sudo apt-get install -y php8.3-cli php8.3-mbstring php8.3-sqlite3
       - run: npm ci --ignore-scripts
       - run: npm install --prefix .e2e/playwright --no-package-lock playwright@1.56.1

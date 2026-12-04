@@ -75,4 +75,3 @@ export function fromSite(site, inherited) {
   })).filter(block => block.title || block.body).slice(0,200);
   return normalizeContent({name:site.meta.name,color:site.theme?.colors?.primary,language:locale,blocks});
 }
-

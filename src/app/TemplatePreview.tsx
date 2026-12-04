@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { pagePath, renderDocument, t, type Site, type TemplateInfo } from '../core';
 import { SITE_JS, siteCss } from '../export/files';
-import { createFromTemplate, useApp } from './store';
+import { useApp } from './store';
 import { Button, Modal, cls } from './ui';
 
 const cache = new Map<string, Site>();
@@ -22,7 +22,11 @@ const DEMO_JS = `document.addEventListener('click',function(e){var a=e.target.cl
 
 function pageDoc(site: Site, pageIndex: number, withScript: boolean): string {
   const page = site.pages[pageIndex] ?? site.pages[0]!;
-  const html = renderDocument(site, page, { target: 'preview', locale: site.meta.defaultLocale, editable: false, inlineCss: siteCss(site) });
+  const assetUrl = (path: string) => {
+    const asset = site.assets.find(item => item.path === path);
+    return asset ? 'data:' + asset.mime + ';base64,' + asset.data : path;
+  };
+  const html = renderDocument(site, page, { target: 'preview', locale: site.meta.defaultLocale, editable: false, inlineCss: siteCss(site), assetUrl });
   // The site script runs in the demo too (quiz, search, schedule filter, shop builder); storage is unavailable in the
   // sandboxed frame, so it works in memory. DEMO_JS keeps links and submits inside the demo.
   return withScript ? html.replace('</body>', `<script>${DEMO_JS}</script><script>${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
@@ -64,13 +68,16 @@ export function TemplateCover({ tpl, lang }: { tpl: TemplateInfo; lang: 'ru' | '
 const DEVICES = [[390, 'Телефон', 'Phone'], [768, 'Планшет', 'Tablet'], [1280, 'Компьютер', 'Desktop']] as const;
 
 /** Full demo before creating a project: every page, three widths, then "Use template". */
-export function TemplateDemo({ tpl, onClose }: { tpl: TemplateInfo; onClose: () => void }) {
+export function TemplateDemo({ tpl, initialPage, onClose, onUse }: {
+  tpl: TemplateInfo; initialPage: string; onClose: () => void; onUse: () => void;
+}) {
   const lang = useApp((s) => s.lang);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const site = templateSite(tpl, lang);
-  const [pageIndex, setPageIndex] = useState(0);
+  const [pageIndex, setPageIndex] = useState(() => Math.max(0, site.pages.findIndex(page => page.slug === initialPage.replace(/^\/|\/$/g, ''))));
   const [device, setDevice] = useState<number>(1280);
   const wrap = useRef<HTMLDivElement>(null);
+  const iframe = useRef<HTMLIFrameElement>(null);
   const [w, setW] = useState(0);
   useEffect(() => {
     const el = wrap.current;
@@ -82,7 +89,7 @@ export function TemplateDemo({ tpl, onClose }: { tpl: TemplateInfo; onClose: () 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       const d = e.data as { wbDemo?: number; href?: string } | null;
-      if (!d?.wbDemo || !d.href) return;
+      if (e.source !== iframe.current?.contentWindow || e.origin !== 'null' || !d?.wbDemo || !d.href) return;
       const path = d.href.split('#')[0]!.replace(/\/$/, '') || '/';
       const i = site.pages.findIndex((p) => pagePath(site, p.slug, site.meta.defaultLocale, 'preview').replace(/\/$/, '') === path || `/${p.slug}` === path);
       if (i >= 0) setPageIndex(i);
@@ -109,12 +116,12 @@ export function TemplateDemo({ tpl, onClose }: { tpl: TemplateInfo; onClose: () 
       </div>
       <div ref={wrap} className="mt-3 h-[60vh] overflow-hidden rounded-lg bg-slate-950 ring-1 ring-slate-800">
         <div className="mx-auto h-full" style={{ width: device * scale }}>
-          <iframe title={T('Демо шаблона', 'Template demo')} sandbox="allow-scripts" srcDoc={doc} className="origin-top-left border-0 bg-white" style={{ width: device, height: `calc(60vh / ${scale})`, transform: `scale(${scale})` }} />
+          <iframe key={pageIndex} ref={iframe} title={T('Демо шаблона', 'Template demo')} sandbox="allow-scripts" srcDoc={doc} className="origin-top-left border-0 bg-white" style={{ width: device, height: `calc(60vh / ${scale})`, transform: `scale(${scale})` }} />
         </div>
       </div>
       <div className="mt-4 flex flex-wrap justify-end gap-2">
         <Button variant="ghost" onClick={onClose}>{T('Закрыть', 'Close')}</Button>
-        <Button onClick={() => { onClose(); void createFromTemplate(tpl.id); }}>{T('Использовать шаблон', 'Use template')}</Button>
+        <Button onClick={onUse}>{T('Использовать шаблон', 'Use template')}</Button>
       </div>
     </Modal>
   );

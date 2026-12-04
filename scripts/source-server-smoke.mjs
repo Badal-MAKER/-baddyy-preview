@@ -65,7 +65,8 @@ try {
   if (target === 'php') execFileSync('php', [...phpOptions,'-r',
     'exit(extension_loaded("pdo_sqlite") === '+(json ? 'false' : 'true')+' && extension_loaded("mbstring") ? 0 : 1);']);
   else {
-    execFileSync('npm', ['install', '--no-audit', '--no-fund'], { cwd, env, stdio: 'inherit' });
+    execFileSync('npm', ['install', '--include=dev', '--no-audit', '--no-fund'], { cwd, env, stdio: 'inherit' });
+    env.NODE_ENV = 'production';
     execFileSync('npm', ['run', 'build'], { cwd, env, stdio: 'inherit' });
     // Loopback-only HTTP test; the generated app still uses secure cookies in production by default.
     env.WB_INSECURE_COOKIES = '1';

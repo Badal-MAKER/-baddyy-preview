@@ -7,11 +7,13 @@ import { blankTemplate, emptyCanvas, isRetiredTemplate, TEMPLATES, type Template
 import { createFromTemplate, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, refreshProjects, requireFeature, saveSettings, toast, useApp } from './store';
 import { isProjectTransfer } from './project-transfer';
 import { maxBytes as maxTransferBytes } from './project-transfer-format.js';
-import { Badge, Button, Field, Modal, Textarea, cls } from './ui';
+import { Badge, Button, Field, Input, Modal, Textarea, cls } from './ui';
 import { TemplateCover, TemplateDemo, templateSite } from './TemplatePreview';
+import { useCatalogueRoute, type CatalogueRoute } from './catalogue-route';
 
 export function Projects() {
   const projects = useApp((s) => s.projects);
+  const route = useCatalogueRoute();
   const lang = useApp((s) => s.lang);
   const storageUnavailable = useApp((s) => s.storageUnavailable);
   const ent = useApp((s) => s.ent);
@@ -53,7 +55,7 @@ export function Projects() {
           <h2 id="start-title" className="text-2xl font-bold text-white sm:text-3xl">{T('Соберите сайт и скачайте исходники для своего хостинга', 'Build a website and download the source code for your own hosting')}</h2>
           <p className="mt-2 max-w-3xl text-slate-300">{T('Готовый ZIP: HTML + Tailwind, PHP/SQLite или Next.js — сайт работает на вашем хостинге без нас. Проекты хранятся на этом устройстве.', 'A ready ZIP: HTML + Tailwind, PHP/SQLite or Next.js — the site runs on your hosting without us. Projects are stored on this device.')}</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <button type="button" onClick={() => { const el = document.getElementById('templates'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus({ preventScroll: true }); }} className="rounded-xl bg-indigo-600 p-4 text-left text-white shadow-lg transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300">
+            <button type="button" onClick={() => { route.openCatalogue(); const el = document.getElementById('templates'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus({ preventScroll: true }); }} className="rounded-xl bg-indigo-600 p-4 text-left text-white shadow-lg transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300">
               <span className="block text-lg font-semibold">{T('Выбрать шаблон', 'Choose a template')}</span>
               <span className="mt-1 block text-sm text-indigo-100">{T(`${TEMPLATES.length} шаблонов в 13 нишах, демо до создания проекта`, `${TEMPLATES.length} templates in 13 niches, demo before you start`)}</span>
             </button>
@@ -99,7 +101,7 @@ export function Projects() {
 
         <section id="templates" tabIndex={-1} aria-labelledby="templates-title" className="scroll-mt-20 focus:outline-none">
           <h2 id="templates-title" className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-400">{T('Шаблоны', 'Templates')}</h2>
-          <TemplateCatalog />
+          <TemplateCatalog route={route} />
         </section>
       </main>
       {aiOpen ? <AiBrief onClose={() => setAiOpen(false)} /> : null}
@@ -123,14 +125,28 @@ const NICHES: { id: TemplateInfo['category']; ru: string; en: string }[] = [
 ];
 
 /** Template catalogue grouped by niche: filter chips on top, all variants of a niche side by side. */
-function TemplateCatalog() {
+function TemplateCatalog({ route }: { route: CatalogueRoute }) {
   const lang = useApp((s) => s.lang);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
-  const [niche, setNiche] = useState<'all' | TemplateInfo['category']>('all');
-  const [demo, setDemo] = useState<TemplateInfo | null>(null);
-  const groups = NICHES.map((n) => ({ ...n, list: TEMPLATES.filter((t) => t.category === n.id) })).filter((g) => g.list.length && (niche === 'all' || g.id === niche));
-  const chip = (id: 'all' | TemplateInfo['category'], label: string, count: number) => (
-    <button key={id} type="button" onClick={() => setNiche(id)} aria-pressed={niche === id}
+  const niche = NICHES.find(n => n.id === route.niche)?.id ?? '';
+  const normalize = (value: string) => value.toLowerCase().normalize('NFKC').replaceAll('ё', 'е').trim();
+  const terms = normalize(route.query).split(/\s+/).filter(Boolean);
+  const filtered = TEMPLATES.filter(template => {
+    if (niche && template.category !== niche) return false;
+    const category = NICHES.find(n => n.id === template.category);
+    const searchable = normalize([template.id, ...Object.values(template.name), ...Object.values(template.description), category?.ru, category?.en].join(' '));
+    return terms.every(term => searchable.includes(term));
+  });
+  const pageSize = 6;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const page = Math.min(route.page, totalPages);
+  const visible = route.catalogue ? filtered.slice((page - 1) * pageSize, page * pageSize) : filtered;
+  const groups = NICHES.map(n => ({ ...n, list: visible.filter(t => t.category === n.id) })).filter(g => g.list.length);
+  async function createFromCard(template: TemplateInfo) {
+    if (await createFromTemplate(template.id)) route.finishCreation();
+  }
+  const chip = (id: '' | TemplateInfo['category'], label: string, count: number) => (
+    <button key={id} type="button" onClick={() => route.select(id)} aria-pressed={niche === id}
       className={cls('min-h-10 shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition', niche === id ? 'bg-indigo-600 text-white ring-indigo-500' : 'text-slate-300 ring-slate-700 hover:ring-slate-500')}>
       {label} <span className="opacity-70">{count}</span>
     </button>
@@ -139,9 +155,13 @@ function TemplateCatalog() {
     <div>
       <p className="mb-2 text-sm text-slate-400">{T(`Шаблоны: ${TEMPLATES.length}, по нишам — выберите нишу и один из вариантов.`, `${TEMPLATES.length} templates by niche — pick a niche, then one of its variants.`)}</p>
       <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={T('Ниши', 'Niches')}>
-        {chip('all', T('Все', 'All'), TEMPLATES.length)}
+        {chip('', T('Все', 'All'), TEMPLATES.length)}
         {NICHES.map((n) => chip(n.id, n[lang], TEMPLATES.filter((t) => t.category === n.id).length))}
       </div>
+      <div className="mb-4">
+        <Input type="search" aria-label={T('Поиск', 'Search')} value={route.query} onChange={e => route.search(e.target.value)} />
+      </div>
+      {filtered.length === 0 ? <p role="status">{T('Шаблоны не найдены', 'No matching templates')}</p> : null}
       <div className="space-y-8">
         {groups.map((g) => (
           <section key={g.id} aria-labelledby={`niche-${g.id}`}>
@@ -149,7 +169,7 @@ function TemplateCatalog() {
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.list.map((t, i) => (
                 <li key={t.id} className="flex flex-col overflow-hidden rounded-xl bg-slate-900 ring-1 ring-slate-800">
-                  <button type="button" onClick={() => setDemo(t)} className="relative block text-left" aria-label={`${T('Смотреть демо', 'View demo')}: ${t.name[lang]}`}>
+                  <button type="button" onClick={event => route.openDemo(t, event.currentTarget)} className="relative block text-left" aria-label={`${T('Смотреть демо', 'View demo')}: ${t.name[lang]}`}>
                     <TemplateCover tpl={t} lang={lang} />
                   </button>
                   <div className="flex flex-1 flex-col p-3">
@@ -158,8 +178,8 @@ function TemplateCatalog() {
                     <p className="mt-0.5 text-xs leading-snug text-slate-400">{t.description[lang]}</p>
                     <p className="mt-1 flex-1 text-[11px] leading-snug text-slate-500">{T('Страницы', 'Pages')}: {pageNames(t, lang).join(' · ')}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <Button size="sm" variant="secondary" onClick={() => setDemo(t)}>{T('Смотреть демо', 'View demo')}</Button>
-                      <Button size="sm" onClick={() => createFromTemplate(t.id)} aria-label={`${T('Использовать шаблон', 'Use template')}: ${t.name[lang]}`}>{T('Использовать шаблон', 'Use template')}</Button>
+                      <Button size="sm" variant="secondary" onClick={event => route.openDemo(t, event.currentTarget)}>{T('Смотреть демо', 'View demo')}</Button>
+                      <Button size="sm" onClick={() => void createFromCard(t)} aria-label={`${T('Использовать шаблон', 'Use template')}: ${t.name[lang]}`}>{T('Использовать шаблон', 'Use template')}</Button>
                     </div>
                   </div>
                 </li>
@@ -168,7 +188,15 @@ function TemplateCatalog() {
           </section>
         ))}
       </div>
-      {demo ? <TemplateDemo tpl={demo} onClose={() => setDemo(null)} /> : null}
+      {route.catalogue && totalPages > 1 ? (
+        <nav className="mt-4 flex items-center gap-3" aria-label={T('Страницы каталога', 'Catalogue pages')}>
+          <Button size="sm" disabled={page === 1} onClick={() => route.paginate(page - 1)}>{T('Назад', 'Previous')}</Button>
+          <span role="status">{page} / {totalPages}</span>
+          <Button size="sm" disabled={page === totalPages} onClick={() => route.paginate(page + 1)}>{T('Далее', 'Next')}</Button>
+        </nav>
+      ) : null}
+      {route.demo ? <TemplateDemo key={route.demo.id} tpl={route.demo} initialPage={route.demoPage}
+        onClose={route.closeDemo} onUse={() => void createFromCard(route.demo!)} /> : null}
     </div>
   );
 }

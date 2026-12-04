@@ -14,7 +14,9 @@ const maxMediaBytes = 8 * 1024 * 1024;
 const maxMediaTotal = 12 * 1024 * 1024;
 const assetTypes = {
   svg:'image/svg+xml', webp:'image/webp', png:'image/png', jpg:'image/jpeg',
-  jpeg:'image/jpeg', gif:'image/gif', avif:'image/avif', woff2:'font/woff2'
+  jpeg:'image/jpeg', gif:'image/gif', avif:'image/avif',
+  mp4:'video/mp4', webm:'video/webm', mp3:'audio/mpeg', ogg:'audio/ogg',
+  wav:'audio/wav', woff:'font/woff', woff2:'font/woff2', ttf:'font/ttf', otf:'font/otf'
 };
 
 function navigate(pages, token, embeddedMedia) {
