@@ -5733,6 +5733,8 @@ Keep data/config.php, the database or JSON store, and backups on the server.
 The update replaces data/build-config.php with the settings of the new build.
 On older installs this file takes precedence over the generated settings in
 data/config.php. Credentials and live overrides stay on the server.
+Reload the PHP workers (for example, PHP-FPM or Apache with mod_php) after
+extraction to clear OPcache and load the new build.
 This updates generated pages, assets and form definitions. Live collection items
 and content overrides remain in the existing store. It does not migrate them or
 remove files for deleted or renamed pages. Review those routes separately.

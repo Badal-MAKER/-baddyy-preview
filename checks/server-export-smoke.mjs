@@ -74,14 +74,17 @@ try {
   const command = target === 'php'
     ? ['php', '-S', '127.0.0.1:8176']
     : [process.execPath, './node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '8176'];
-  server = spawn(command[0], command.slice(1), { cwd, env, stdio: 'inherit' });
-  let ready = false;
-  for (let i = 0; i < 80 && !ready; i++) {
-    try { ready = (await fetch(address, { signal: AbortSignal.timeout(1000) })).ok; }
-    catch { /* The dedicated test process may still be starting. */ }
-    if (!ready) await new Promise(resolve => setTimeout(resolve, 250));
+  async function startServer() {
+    server = spawn(command[0], command.slice(1), { cwd, env, stdio: 'inherit' });
+    for (let i = 0; i < 80; i++) {
+      try {
+        if ((await fetch(address, { signal: AbortSignal.timeout(1000) })).ok) return;
+      } catch { /* The dedicated test process may still be starting. */ }
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    assert.fail(target + ' server did not start');
   }
-  assert.ok(ready, target + ' server did not start');
+  await startServer();
   const client = await browser.newPage();
   for (const path of ['/', '/ru/', '/contact/']) {
     const response = await client.goto(address + path);
@@ -146,6 +149,9 @@ try {
     const legacy = readRuntime();
     assert.equal(legacy.locale, fresh.locale);
     assert.equal(legacy.route, '/articles/example/');
+    const oldSitemap = await client.request.get(address + '/sitemap.php');
+    assert.equal(oldSitemap.status(), 200);
+    assert.match(await oldSitemap.text(), /<loc>[^<]*\/ru\/contact\/<\/loc>/);
 
     const updateZip = join(temp, 'update.zip');
     const staging = join(temp, 'update');
@@ -162,6 +168,12 @@ try {
     assert.equal(await readFile(config, 'utf8'), legacyConfig);
     assert.deepEqual(await readFile(store), dbBefore);
     assert.deepEqual(await readFile(backupPath), backupBefore);
+
+    // Follow the deployment instructions so cached PHP scripts and settings are reloaded.
+    const stopped = once(server, 'exit');
+    server.kill();
+    await stopped;
+    await startServer();
     const updated = readRuntime();
     assert.deepEqual(updated, {
       ...legacy, locale: 'ru', baseUrl: 'https://updated.example.test',
