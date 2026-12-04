@@ -255,7 +255,7 @@ function portablePage(content){
   const section=doc.createElement('section');
   section.className='portable-block';
   section.dataset.kind=block.kind;
-  section.append(element('h2',block.title||' '),element('p',block.body||' '));
+  section.append(element('h2',block.title),element('p',block.body));
   main.append(section);
  }
  doc.body.append(main);
