@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  applyPreset, createCtx, parseSite, renderSection, SECTION_TYPES, SECTIONS, serializeSite, RETIRED_TEMPLATES, selectableVariants, TEMPLATES, templateById, THEME_PRESETS, themeContrastIssues, toHtml,
+  applyPreset, createCtx, parseSite, renderSection, SECTION_TYPES, serializeSite, RETIRED_TEMPLATES, selectableVariants, TEMPLATES, templateById, THEME_PRESETS, themeContrastIssues, toHtml,
   type Section, type Site,
 } from '../src/core';
 import { exportSite } from '../src/export';
