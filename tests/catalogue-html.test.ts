@@ -43,7 +43,7 @@ export function renderTemplate(id: string) {
 
 const H = (x: string) => createHash('sha256').update(x).digest('hex');
 
-const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['clarity-clinic','learnify'].includes(template.id));
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['clarity-clinic','learnify','mendeleev-trade'].includes(template.id));
 
 describe('HTML каталога = опубликованная сборка', () => {
   it('эталон покрывает весь каталог', () => {

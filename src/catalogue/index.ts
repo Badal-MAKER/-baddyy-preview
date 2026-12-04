@@ -3,6 +3,7 @@
 // в сжатой сборке (b5, bx, S, bn, bX, cd, bL, bJ, bN), поэтому их файлы перенесены без изменений.
 import { assertSite, BOUND_VARIANTS, buildTemplate, contactForm, h, raw, RENDERERS, SECTION_TYPES, SECTIONS, TEMPLATES, type TemplateInfo } from '../core';
 import { editionTemplates, registerPacks, type LegacyCore } from './legacy/register.js';
+import { registerTrade, tradeDesk } from './trade';
 import { learnify, registerLearnify } from './learnify';
 import { clarityClinic, registerClarity } from './clarity';
 import { CATALOGUE_ORDER } from './order';
@@ -44,7 +45,8 @@ export function installCatalogue(): void {
   installed = true;
   registerClarity();
   registerLearnify();
-  TEMPLATES.splice(0, TEMPLATES.length, ...buildCatalogue(), clarityClinic, learnify);
+  registerTrade();
+  TEMPLATES.splice(0, TEMPLATES.length, ...buildCatalogue(), clarityClinic, learnify, tradeDesk);
 }
 
 installCatalogue();

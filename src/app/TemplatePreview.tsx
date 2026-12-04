@@ -20,7 +20,7 @@ export function templateSite(tpl: TemplateInfo, lang: 'ru' | 'en'): Site {
 /** Links inside the demo switch pages (same site) and never navigate the frame. */
 const DEMO_JS = `document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();parent.postMessage({wbDemo:1,href:a.getAttribute('href')},'*');},true);document.addEventListener('submit',function(e){e.preventDefault();},true);`;
 
-function pageDoc(site: Site, pageIndex: number, withScript: boolean): string {
+function pageDoc(site: Site, pageIndex: number, withScript: boolean, search = ''): string {
   const page = site.pages[pageIndex] ?? site.pages[0]!;
   const assetUrl = (path: string) => {
     const asset = site.assets.find(item => item.path === path);
@@ -29,7 +29,7 @@ function pageDoc(site: Site, pageIndex: number, withScript: boolean): string {
   const html = renderDocument(site, page, { target: 'preview', locale: site.meta.defaultLocale, editable: false, inlineCss: siteCss(site), assetUrl });
   // The site script runs in the demo too (quiz, search, schedule filter, shop builder); storage is unavailable in the
   // sandboxed frame, so it works in memory. DEMO_JS keeps links and submits inside the demo.
-  return withScript ? html.replace('</body>', `<script>${DEMO_JS}</script><script>${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
+  return withScript ? html.replace('</body>', `<script>${DEMO_JS}</script><script data-demo-search="${encodeURIComponent(search)}">${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
 }
 
 /** Card cover: the real home page at desktop width, scaled to the card; rendered when scrolled into view. */
@@ -74,6 +74,7 @@ export function TemplateDemo({ tpl, initialPage, onClose, onUse }: {
   const lang = useApp((s) => s.lang);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const site = templateSite(tpl, lang);
+  const [demoSearch, setDemoSearch] = useState('');
   const [pageIndex, setPageIndex] = useState(() => Math.max(0, site.pages.findIndex(page => page.slug === initialPage.replace(/^\/|\/$/g, ''))));
   const [device, setDevice] = useState<number>(1280);
   const wrap = useRef<HTMLDivElement>(null);
@@ -90,14 +91,17 @@ export function TemplateDemo({ tpl, initialPage, onClose, onUse }: {
     const onMsg = (e: MessageEvent) => {
       const d = e.data as { wbDemo?: number; href?: string } | null;
       if (e.source !== iframe.current?.contentWindow || e.origin !== 'null' || !d?.wbDemo || !d.href) return;
-      const path = d.href.split('#')[0]!.replace(/\/$/, '') || '/';
+      if (!d.href.startsWith('/') || d.href.startsWith('//')) return;
+      const destination = new URL(d.href, location.origin);
+      if (destination.origin !== location.origin) return;
+      const path = destination.pathname.replace(/\/$/, '') || '/';
       const i = site.pages.findIndex((p) => pagePath(site, p.slug, site.meta.defaultLocale, 'preview').replace(/\/$/, '') === path || `/${p.slug}` === path);
-      if (i >= 0) setPageIndex(i);
+      if (i >= 0) { setDemoSearch(destination.search); setPageIndex(i); }
     };
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
   }, [site]);
-  const doc = useMemo(() => pageDoc(site, pageIndex, true), [site, pageIndex]);
+  const doc = useMemo(() => pageDoc(site, pageIndex, true, demoSearch), [site, pageIndex, demoSearch]);
   const scale = w ? Math.min(1, w / device) : 1;
   return (
     <Modal title={`${T('Демо', 'Demo')}: ${tpl.name[lang]}`} onClose={onClose} wide>
@@ -106,7 +110,7 @@ export function TemplateDemo({ tpl, initialPage, onClose, onUse }: {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <div className="flex flex-wrap gap-1" role="group" aria-label={T('Страница демо', 'Demo page')}>
           {site.pages.map((p, i) => (
-            <button key={p.id} type="button" onClick={() => setPageIndex(i)} aria-pressed={pageIndex === i} className={cls('min-h-9 rounded-md px-2.5 text-xs font-medium ring-1', pageIndex === i ? 'bg-indigo-600 text-white ring-indigo-500' : 'text-slate-300 ring-slate-700')}>/{p.slug}</button>
+            <button key={p.id} type="button" onClick={() => { setDemoSearch(''); setPageIndex(i); }} aria-pressed={pageIndex === i} className={cls('min-h-9 rounded-md px-2.5 text-xs font-medium ring-1', pageIndex === i ? 'bg-indigo-600 text-white ring-indigo-500' : 'text-slate-300 ring-slate-700')}>/{p.slug}</button>
           ))}
         </div>
         <span className="flex-1" />
@@ -116,7 +120,7 @@ export function TemplateDemo({ tpl, initialPage, onClose, onUse }: {
       </div>
       <div ref={wrap} className="mt-3 h-[60vh] overflow-hidden rounded-lg bg-slate-950 ring-1 ring-slate-800">
         <div className="mx-auto h-full" style={{ width: device * scale }}>
-          <iframe key={pageIndex} ref={iframe} title={T('Демо шаблона', 'Template demo')} sandbox="allow-scripts" srcDoc={doc} className="origin-top-left border-0 bg-white" style={{ width: device, height: `calc(60vh / ${scale})`, transform: `scale(${scale})` }} />
+          <iframe key={pageIndex + demoSearch} ref={iframe} title={T('Демо шаблона', 'Template demo')} sandbox="allow-scripts" srcDoc={doc} className="origin-top-left border-0 bg-white" style={{ width: device, height: `calc(60vh / ${scale})`, transform: `scale(${scale})` }} />
         </div>
       </div>
       <div className="mt-4 flex flex-wrap justify-end gap-2">
