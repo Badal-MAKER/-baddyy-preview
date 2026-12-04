@@ -1,0 +1,101 @@
+# Publishes the source build as the GitHub Pages site. Manual only: nothing here runs on push.
+#   target = site-preview (default): the assembled site goes to the `site-preview` branch; the live site is untouched.
+#   target = main: switches the live site. Requires confirm = "PUBLISH MAIN" and the `production` environment
+#   (give it required reviewers in Settings → Environments so a person approves every switch).
+# Before publishing: the whole "Baddyy source build" workflow (unit tests, transfer/niche/lazy-photo smokes, main's
+# checks on the source build) must pass for this commit, then main's release-smoke runs on the assembled tree.
+# Licence keys: the build embeds the repository variable VITE_LICENSE_PUBLIC_KEY (public part only, from
+# `npm run license keygen`). The private key is never stored in this repository or its secrets.
+name: Publish site
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to publish
+        type: choice
+        options: [site-preview, main]
+        default: site-preview
+      confirm:
+        description: 'For target main type: PUBLISH MAIN'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check branch and confirmation
+        env:
+          TARGET: ${{ inputs.target }}
+          CONFIRM: ${{ inputs.confirm }}
+          KEY: ${{ vars.VITE_LICENSE_PUBLIC_KEY }}
+        run: |
+          [ "$GITHUB_REF" = refs/heads/source ] || { echo "::error::Publish only from the source branch"; exit 1; }
+          if [ "$TARGET" = main ]; then
+            [ "$CONFIRM" = "PUBLISH MAIN" ] || { echo "::error::Type PUBLISH MAIN to switch the live site"; exit 1; }
+            [ -n "$KEY" ] || { echo "::error::Set the VITE_LICENSE_PUBLIC_KEY repository variable (npm run license keygen)"; exit 1; }
+          fi
+  checks:
+    needs: guard
+    uses: ./.github/workflows/source-build.yml
+  publish:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: ${{ inputs.target == 'main' && 'production' || 'site-preview' }}
+    permissions:
+      contents: write
+    env:
+      VITE_LICENSE_PUBLIC_KEY: ${{ vars.VITE_LICENSE_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: .site
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b4615fac79dc02df1ce84d08aa010bbedb52a0b
+          path: .site/.legacy-baddyy
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Release build
+        run: npm run build
+      - name: Assemble the site over main
+        run: |
+          if [ -n "$VITE_LICENSE_PUBLIC_KEY" ]; then node scripts/assemble-publish.mjs .site --key "$VITE_LICENSE_PUBLIC_KEY"
+          else echo "::warning::No VITE_LICENSE_PUBLIC_KEY: preview built with the development licence key"; node scripts/assemble-publish.mjs .site; fi
+      - name: main release-smoke on the assembled site
+        working-directory: .site
+        run: |
+          npm install --no-save --no-package-lock --prefix ../.e2e/playwright playwright@1.56.1
+          ../.e2e/playwright/node_modules/.bin/playwright install --with-deps chromium
+          mkdir -p node_modules && ln -s "$GITHUB_WORKSPACE/.e2e/playwright/node_modules/playwright" node_modules/playwright
+          node checks/release-smoke.mjs
+          rm -rf "${PWD:?}/node_modules" "${PWD:?}/.legacy-baddyy"
+      - name: Commit and push
+        working-directory: .site
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "Publish source ${GITHUB_SHA::7}" -m "Built from ${GITHUB_REPOSITORY}@${GITHUB_SHA} by the Publish site workflow (run ${GITHUB_RUN_ID})."
+          if [ "$TARGET" = main ]; then git push origin HEAD:main
+          else git push --force origin HEAD:refs/heads/site-preview; fi
+          echo "Published ${GITHUB_SHA::7} to $TARGET" >> "$GITHUB_STEP_SUMMARY"

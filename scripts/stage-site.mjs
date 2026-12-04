@@ -1,0 +1,50 @@
+/**
+ * Lays the source build out the way main (the published GitHub Pages site) is laid out, so main's own
+ * checks/*.mjs and workflows run on it unchanged. Shared by run-main-checks.mjs (staging folder for CI) and
+ * assemble-publish.mjs (overlay onto a checkout of main for the publish workflow).
+ *
+ * - dist/ is copied over `out`;
+ * - `assets/index-BIh05mbW.js` and `assets/Editor-DXPfCzpz.js` (main's minified export names) become shims over the
+ *   source entry `assets/core-*.js` (src/workspace/core.ts);
+ * - `assets/catalogue-2026/{workspace-export,project-archive,project-state,start}.js` re-export the source chunks;
+ * - main's checks/ are copied with the one request pattern that differs (the app entry) rewritten.
+ */
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export function stageSite({ root, main, out, clean = true }) {
+  const dist = join(root, 'dist');
+  const core = readdirSync(join(dist, 'assets')).find((name) => /^core-[\w-]+\.js$/.test(name));
+  if (!core) throw new Error('dist/assets/core-*.js not found: run npm run build');
+  const entry = /src="\.\/assets\/(index-[\w-]+\.js)"/.exec(readFileSync(join(dist, 'index.html'), 'utf8'))?.[1];
+  if (!entry) throw new Error('entry script not found in dist/index.html');
+  // Read main's checks before anything is written: `out` may be the main checkout itself.
+  const checksDir = join(main, 'checks');
+  const checks = readdirSync(checksDir).map((name) => [name, readFileSync(join(checksDir, name))]);
+
+  if (clean) rmSync(out, { recursive: true, force: true });
+  cpSync(dist, out, { recursive: true });
+  // main's bundle carries every photo; here photos load on demand (photo-loader), so the shim waits for all of them
+  // before the checks call template.build() directly.
+  writeFileSync(join(out, 'assets/index-BIh05mbW.js'), `export * from './${core}';\nimport { ensurePhotos } from './${core}';\nawait ensurePhotos();\n`);
+  writeFileSync(join(out, 'assets/Editor-DXPfCzpz.js'), `import { archiveForTest as Gr, updateForTest as Jr } from './${core}';\n`);
+  for (const name of ['workspace-export', 'project-archive', 'project-state']) {
+    const chunk = readdirSync(join(dist, 'assets')).find((file) => new RegExp(`^${name}-[\\w-]+\\.js$`).test(file));
+    if (!chunk) throw new Error(`dist/assets/${name}-*.js not found`);
+    writeFileSync(join(out, 'assets/catalogue-2026', name + '.js'), `export * from '../${chunk}';\n`);
+  }
+  // Some checks `import('/assets/catalogue-2026/start.js')` to wait for the app module: it is the app entry here.
+  writeFileSync(join(out, 'assets/catalogue-2026/start.js'), `import '../${entry}';\n`);
+  mkdirSync(join(out, 'checks'), { recursive: true });
+  for (const [name, bytes] of checks) {
+    const file = join(out, 'checks', name);
+    if (!name.endsWith('.mjs')) { writeFileSync(file, bytes); continue; }
+    // main loads the app from assets/catalogue-2026/start.js; the source app module is the hashed Vite entry.
+    // Only this request pattern differs (release-smoke aborts it to test the startup fallback).
+    let code = bytes.toString('utf8').replaceAll('**/assets/catalogue-2026/start.js*', `**/assets/${entry}`);
+    // build-offline-catalogue appends captureCatalogue written against main's minified names; core exports it here.
+    if (name === 'build-offline-catalogue.mjs') code = code.replace(/const captureExport = `[\s\S]*?`;/, "const captureExport = '';");
+    writeFileSync(file, code);
+  }
+  return { core, entry };
+}

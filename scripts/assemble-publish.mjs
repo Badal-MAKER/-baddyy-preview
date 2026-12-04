@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+/**
+ * Builds the tree that the publish workflow commits to the site branch: a checkout of main with the source build
+ * laid over it by stage-site.mjs. main's .github, docs, README, offline/ and its checks (adapted) stay, so main's own
+ * workflows run on the published commit. Older hashed assets stay too: a browser holding a cached index.html can
+ * still load them.
+ *
+ *   node scripts/assemble-publish.mjs <checkout of main> [--key <public key b64>]
+ *
+ * With --key the build must carry that licence public key (VITE_LICENSE_PUBLIC_KEY), and it must not be the
+ * development key from src/billing/license.ts. Run `npm run build` (with VITE_LICENSE_PUBLIC_KEY set) first.
+ */
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { webcrypto as crypto } from 'node:crypto';
+import { stageSite } from './stage-site.mjs';
+
+const argv = process.argv.slice(2);
+const keyAt = argv.indexOf('--key');
+const key = keyAt >= 0 ? argv[keyAt + 1]?.trim() : undefined;
+const target = argv.find((arg, i) => !arg.startsWith('--') && i !== keyAt + 1);
+if (!target) { console.error('usage: node scripts/assemble-publish.mjs <checkout of main> [--key <public key b64>]'); process.exit(2); }
+const root = resolve(import.meta.dirname, '..');
+const main = resolve(target);
+
+if (keyAt >= 0) {
+  if (!key) throw new Error('--key is empty: set the VITE_LICENSE_PUBLIC_KEY repository variable');
+  const dev = /DEV_LICENSE_PUBLIC_KEY_B64 = '([^']+)'/.exec(readFileSync(join(root, 'src/billing/license.ts'), 'utf8'))?.[1];
+  if (key === dev) throw new Error('VITE_LICENSE_PUBLIC_KEY is the development key; generate the owner key with `npm run license keygen`');
+  await crypto.subtle.importKey('spki', Buffer.from(key, 'base64'), { name: 'Ed25519' }, false, ['verify'])
+    .catch(() => { throw new Error('VITE_LICENSE_PUBLIC_KEY is not an Ed25519 public key (base64 SPKI)'); });
+  const assets = join(root, 'dist/assets');
+  if (!readdirSync(assets).some((name) => name.endsWith('.js') && readFileSync(join(assets, name), 'utf8').includes(key)))
+    throw new Error('dist was built without this VITE_LICENSE_PUBLIC_KEY');
+}
+
+const { core, entry } = stageSite({ root, main, out: main, clean: false });
+// .nojekyll keeps GitHub Pages from skipping files that start with an underscore.
+if (!existsSync(join(main, '.nojekyll'))) writeFileSync(join(main, '.nojekyll'), '');
+console.log(`Assembled source build over ${main} (entry ${entry}, core ${core})${key ? ', owner licence key verified' : ''}`);
