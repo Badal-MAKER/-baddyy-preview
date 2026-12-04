@@ -32,7 +32,7 @@ function normalise(site: unknown): unknown {
   return walk(site);
 }
 
-const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => template.id !== 'clarity-clinic');
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['clarity-clinic','learnify'].includes(template.id));
 
 describe('каталог 2026', () => {
   it('не содержит шаблонов, снятых с публикации', () => {

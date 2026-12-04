@@ -36,7 +36,7 @@ function normalise(site: unknown): Site {
   return walk(site) as Site;
 }
 
-const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => template.id !== 'clarity-clinic');
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['clarity-clinic','learnify'].includes(template.id));
 
 describe('ZIP exports against the published catalogue', () => {
   it('compares all four file sets for each published template', () => {
