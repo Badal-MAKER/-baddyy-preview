@@ -43,8 +43,8 @@ async function openHomeTools(page) {
 
 async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'All 255 templates', exact: true }).waitFor({ timeout: 30000 });
-  assert.equal(await page.locator('.baddyy-home-featured').getByRole('button', { name: /^View demo:/ }).count(), 4);
+  await page.getByRole('button', { name: 'All 256 templates', exact: true }).waitFor({ timeout: 30000 });
+  assert.equal(await page.locator('.baddyy-home-featured').getByRole('button', { name: /^View demo:/ }).count(), 5);
   await page.waitForFunction(() => {
     const img = document.querySelector('header .baddyy-logo img');
     return img?.complete && img.naturalWidth > 0;
@@ -218,7 +218,7 @@ try {
     await checkShell(compact, app.url);
     await compact.close();
   }
-  console.log('Mobile and desktop shell, four featured templates, logo and plans verified');
+  console.log('Mobile and desktop shell, five featured templates, logo and plans verified');
   await checkStorageStalls(browser, app.url);
   console.log('Startup fallback and recovery from stalled database open and project deletion verified');
   await checkRemoval(browser, app.url);
@@ -237,9 +237,9 @@ try {
   const exampleZip = await page.request.get(app.url + '/examples/baddyy-html-example.zip');
   assert.equal(exampleZip.status(), 200);
   assert.equal((await exampleZip.body()).subarray(0, 4).toString('hex'), '504b0304');
-  assert.equal(await page.locator('#templates img').count(), 4);
+  assert.equal(await page.locator('#templates img').count(), 5);
   assert.equal(await page.locator('iframe').count(), 0);
-  assert.ok(previews.size <= 5);
+  assert.ok(previews.size <= 6);
   const heroDemo = page.locator('#home-template-demo');
   assert.match(await heroDemo.locator('img').getAttribute('src'), /commerce-pace\.webp$/);
   await heroDemo.click();
@@ -253,18 +253,18 @@ try {
   const categoryLinks = categories.getByRole('link');
   assert.equal(await categoryLinks.count(), 13);
   const counts = await categories.locator('.baddyy-niche-count').allTextContents();
-  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 255);
+  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 256);
   const inventory = await page.evaluate(async () => {
     const { b5: templates } = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id).sort();
   });
-  assert.equal(new Set(inventory).size, 255);
+  assert.equal(new Set(inventory).size, 256);
   const fingerprint = createHash('sha256').update(inventory.join('\n')).digest('hex');
-  assert.equal(fingerprint, '2c1d83715273617293dc0e6f1ac8e08e037d2b8a26ee545cc9e02f3703c98bac');
+  assert.equal(fingerprint, '9123ba54a482a0f70c8316ecfbef21f5b9d428b200310b9a228599f0ae96c864');
   assert.equal((await page.request.get(app.url + '/assets/catalogue-2026/thumbnails/clinic.webp')).status(), 404);
   const retiredDemo = await browser.newPage({locale:'en-US'});
   await retiredDemo.goto(app.url + '/?demo=template%3Aclinic', {waitUntil:'domcontentloaded'});
-  await retiredDemo.getByRole('button', {name:'All 255 templates', exact:true}).waitFor();
+  await retiredDemo.getByRole('button', {name:'All 256 templates', exact:true}).waitFor();
   assert.equal(await retiredDemo.getByRole('dialog').count(), 0);
   await retiredDemo.close();
 
@@ -354,7 +354,7 @@ try {
   await search.waitFor();
   assert.equal(await niches.locator('option').count(), 14);
   assert.equal(await page.locator('#templates li').count(), 6);
-  await page.getByText('1–6 of 255', {exact:true}).waitFor();
+  await page.getByText('1–6 of 256', {exact:true}).waitFor();
   await niches.selectOption('b2b');
   await page.getByText('1–6 of 17', {exact:true}).waitFor();
   await page.getByRole('button', {name:'Next', exact:true}).click();
@@ -541,7 +541,7 @@ try {
   assert.equal(retiredProject.meta.templateId, 'clinic');
   const restored = await browser.newPage({locale:'en-US'});
   await restored.goto(app.url, {waitUntil:'domcontentloaded'});
-  await restored.getByRole('button', {name:'All 255 templates', exact:true}).waitFor();
+  await restored.getByRole('button', {name:'All 256 templates', exact:true}).waitFor();
   await restored.evaluate(async project => {
     const { g: getState } = await import('/assets/index-BIh05mbW.js');
     const storage = getState().platform.storage;

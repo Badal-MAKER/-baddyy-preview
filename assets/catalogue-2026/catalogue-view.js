@@ -5,10 +5,11 @@ import { previewMetadata as linkBioPreviews } from '../linkbio-studios/preview-m
 import { previewMetadata as educationPreviews } from '../education-studios/preview-metadata.js';
 import { previewMetadata as landingPreviews } from '../landing-studios/preview-metadata.js';
 import { previewMetadata as approvedPreviews } from '../approved-studios/preview-metadata.js';
-const previewMetadata = {'pop-arcade-studio':{pages:1,terms:['комикс','аркада','мини-игра','студия','кейсы','comic','arcade']},'vortex-labs':{pages:1,terms:['стайлер','фен','укладка','конфигуратор','hair dryer','styler']},...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews, 'phase-shift':{pages:1,terms:['Сдвиг фазы','конференция','воркшоп','регистрация','workshop']}, 'lime-current':{pages:1,terms:['уход','косметика','сыворотка','корзина','skincare']}};
+const previewMetadata = {'orbit-pulse-explorer':{pages:1,terms:['глобус','атлас','аудио','география','globe','atlas']},'pop-arcade-studio':{pages:1,terms:['комикс','аркада','мини-игра','студия','кейсы','comic','arcade']},'vortex-labs':{pages:1,terms:['стайлер','фен','укладка','конфигуратор','hair dryer','styler']},...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews, 'phase-shift':{pages:1,terms:['Сдвиг фазы','конференция','воркшоп','регистрация','workshop']}, 'lime-current':{pages:1,terms:['уход','косметика','сыворотка','корзина','skincare']}};
 
 const pageSize = 6;
 const examples = [
+  ['media', 'ORBIT PULSE EXPLORER', 'Найдите Jakarta Hub или нажмите RANDOM BEACON.', 'Find Jakarta Hub or press RANDOM BEACON.'],
   ['b2b', 'ALLOY DESK', 'Измените объём партии в калькуляторе.', 'Change the batch size in the calculator.'],
   ['medical', 'IVA CLINIC', 'Посмотрите, как устроена запись в клинику.', 'Explore the clinic booking flow.'],
   ['ecommerce', 'SIGNAL FORM', 'Попробуйте собрать комплект.', 'Try configuring a bundle.'],
@@ -160,9 +161,10 @@ function matches(templates, niches, query, niche, lang) {
     if (niche && template.category !== niche) return [];
     if (!terms.length) return [{ template, score: 0 }];
     const category = localized.get(template.category);
+    const secondary = localized.get(template.secondaryCategory);
     const names = Object.values(template.name).map(normalize);
     const searchable = normalize([...names, ...Object.values(template.description),
-      category?.ru, category?.en, ...(previewMetadata[template.id]?.terms || [])].join(' '));
+      category?.ru, category?.en, secondary?.ru, secondary?.en, ...(previewMetadata[template.id]?.terms || [])].join(' '));
     if (!terms.every(term => searchable.includes(term))) return [];
     const value = normalize(query);
     return [{ template, score: normalize(template.name[lang]) === value ? 3 :
@@ -240,6 +242,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
           metadata && h('img', {src:`./assets/catalogue-2026/thumbnails/${encodeURIComponent(template.id)}.webp`,
             alt:'', width:640, height:320, decoding:'async', loading:'lazy'}),
           hs('div', {className:'baddyy-card-body', children:[
+            template.badge && h('p', {className:'baddyy-card-count', children:template.badge[lang]}),
             h('h3', {children:name}),
             route.catalogue && h('p', {children:description}),
             route.catalogue && metadata && h('p', {className:'baddyy-card-count', children:t(

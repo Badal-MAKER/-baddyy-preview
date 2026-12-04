@@ -1,3 +1,4 @@
+import { registerOrbitPulse } from '../orbit-pulse/template.js';
 import { registerPopArcade } from '../pop-arcade/template.js';
 import { registerVortex } from '../vortex/template.js';
 import { registerPhaseLime } from '../phase-lime/template.js';
@@ -61,3 +62,5 @@ registerPhaseLime(app);
 registerVortex(app);
 
 registerPopArcade(app);
+
+registerOrbitPulse(app);
