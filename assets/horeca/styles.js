@@ -33,8 +33,10 @@ export const horecaCSS=`
   color:var(--wb-text);background:var(--wb-surface);font:inherit;font-weight:700;cursor:pointer}
 .bd-food .bd-food-cta,.bd-food button[aria-pressed=true]{background:var(--wb-primary);color:var(--wb-on-primary);border-color:transparent;text-decoration:none}
 .bd-food-express .bd-food-card-actions button{background:var(--wb-accent);color:#141C18;border-color:transparent}
-.bd-food label{display:grid;gap:.35rem;min-width:0;flex:1 1 9rem}
-.bd-food input,.bd-food select{background:var(--wb-background);color:var(--wb-text);font:inherit;border:1px solid var(--fd-line);border-radius:var(--wb-radius);min-height:44px;padding:.45rem .6rem;width:100%}
+.bd-food label{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;min-width:0;flex:1 1 9rem}
+.bd-food input,.bd-food select{background:var(--wb-background);color:var(--wb-text);font:inherit;border:1px solid var(--fd-line);border-radius:var(--wb-radius);min-height:44px;min-width:0;max-width:100%;padding:.45rem .6rem;width:100%}
+.bd-food-booking label{overflow:hidden}.bd-food-booking label :focus-visible{outline-offset:-3px}
+.bd-food input[type="date"]::-webkit-date-and-time-value{min-width:0;text-align:start}
 .bd-food-service-note{font-size:.9rem;color:var(--wb-muted)}
 .bd-food-switch,.bd-food-fulfil,.bd-food-times,.bd-food-price,.bd-food-card-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .bd-food-express .bd-food-stage{padding-bottom:0}
