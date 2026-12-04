@@ -1,3 +1,4 @@
+import { registerTrade } from '../trade/template.js';
 import { registerLearnify } from '../learnify/template.js';
 import { mountWorkspace } from "./workspace.js";
 import { registerOrbitPulse } from '../orbit-pulse/template.js';
@@ -73,5 +74,6 @@ registerSprint(app);
 
 registerClarity(app);
 registerLearnify(app);
+registerTrade(app);
 
 mountWorkspace();
