@@ -1,7 +1,7 @@
 /** Section inspector. Beginner: content fields. Pro: + layout, grid, spacing, attributes and raw JSON. */
 import { useState } from 'react';
 import {
-  findSection, ICONS, touch, isBuiltinArt, isObj, moveSection, duplicateSection, removeSection, Section as SectionSchema, SECTIONS, setPath,
+  findSection, ICONS, touch, isBuiltinArt, isObj, moveSection, duplicateSection, removeSection, Section as SectionSchema, SECTIONS, selectableVariants, setPath,
   slugify, updateSection, type FieldDef, type Section, type Site,
   addBlock, addColumn, BLOCK_KINDS, MAX_COLUMNS, moveBlockInColumn, moveBlockToColumn, readColumns, removeBlock, removeColumn, type Block, type BlockKind,
   confirmDemo, isDemo,
@@ -210,6 +210,7 @@ export function Inspector() {
   if (!found) return <p className="p-4 text-sm text-slate-400">{lang === 'ru' ? 'Выберите секцию на холсте или в списке слева. Кликните по тексту на холсте, чтобы изменить его.' : 'Select a section on the canvas or in the list. Click any text on the canvas to edit it.'}</p>;
   const s = found.section;
   const meta = SECTIONS[s.type];
+  const layouts = selectableVariants(s.type, s.variant);
   const set = (patch: Partial<Section>) => update(updateSection(getState().site!, s.id, patch));
   const setProp = (key: string, v: unknown) => update(setSectionProp(getState().site!, s.id, key, v));
   const myNotes = notes.filter((n) => n.path.includes(s.id) || (found.loc.where === 'page' && n.path.startsWith(`pages.${found.loc.pageIndex}.sections.${found.loc.index}`)));
@@ -235,7 +236,7 @@ export function Inspector() {
       ) : null}
       {myNotes.length ? <div className="space-y-1 border-b border-slate-800 px-4 py-3">{myNotes.slice(0, 6).map((n, i) => <p key={i} className={cls('text-[11px]', n.level === 'fixed' ? 'text-emerald-300' : 'text-amber-300')}>{n.level === 'fixed' ? '✓' : '!'} {n.message}</p>)}</div> : null}
       <Group title={lang === 'ru' ? 'Содержимое' : 'Content'}>
-        {meta.variants.length > 1 ? <Field label={lang === 'ru' ? 'Вариант раскладки' : 'Layout variant'}>{(id) => <Select id={id} value={s.variant} onChange={(e) => set({ variant: e.target.value })}>{meta.variants.map((v) => <option key={v}>{v}</option>)}</Select>}</Field> : null}
+        {layouts.length > 1 ? <Field label={lang === 'ru' ? 'Вариант раскладки' : 'Layout variant'}>{(id) => <Select id={id} value={s.variant} onChange={(e) => set({ variant: e.target.value })}>{layouts.map((v) => <option key={v}>{v}</option>)}</Select>}</Field> : null}
         {meta.fields.map((f) => <FieldEditor key={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
       </Group>
       <Group title={lang === 'ru' ? 'Оформление' : 'Style'}>

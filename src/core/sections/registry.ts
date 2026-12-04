@@ -270,6 +270,19 @@ export const SECTIONS: Record<SectionType, SectionMeta> = {
 
 export const SECTION_TYPES = Object.keys(SECTIONS) as SectionType[];
 
+/**
+ * Раскладки, привязанные к своим шаблонам (их добавляют пакеты каталога 2026: hero «aether», «flagship» и т. п.).
+ * Они рисуются только с данными своего шаблона, поэтому в выборе раскладки показываются лишь секции,
+ * которые уже в ней. Схема и guardrails по-прежнему принимают их как допустимые значения.
+ */
+export const BOUND_VARIANTS: Partial<Record<SectionType, Set<string>>> = {};
+
+/** Раскладки, которые можно предложить секции в редакторе. */
+export function selectableVariants(type: SectionType, current: string): string[] {
+  const bound = BOUND_VARIANTS[type];
+  return SECTIONS[type].variants.filter((v) => !bound?.has(v) || v === current);
+}
+
 /** Build an LText factory for a site's locales from en/ru seeds (other locales get the English text). */
 export function lFactory(locales: string[]) {
   return (en: string, ru?: string): LText => Object.fromEntries(locales.map((l) => [l, l === 'ru' ? (ru ?? en) : en]));

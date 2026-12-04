@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  applyPreset, createCtx, parseSite, renderSection, SECTION_TYPES, SECTIONS, serializeSite, RETIRED_TEMPLATES, TEMPLATES, templateById, THEME_PRESETS, themeContrastIssues, toHtml,
+  applyPreset, createCtx, parseSite, renderSection, SECTION_TYPES, SECTIONS, serializeSite, RETIRED_TEMPLATES, selectableVariants, TEMPLATES, templateById, THEME_PRESETS, themeContrastIssues, toHtml,
   type Section, type Site,
 } from '../src/core';
 import { exportSite } from '../src/export';
@@ -72,11 +72,14 @@ function propTexts(v: unknown, out: string[] = []): string[] {
 
 describe('every layout of every section type, in a fitting template', () => {
   for (const type of SECTION_TYPES) {
-    it(`${type}: all ${SECTIONS[type].variants.length} layouts keep texts, links, images and form fields after switch → reopen → export`, () => {
+    it(`${type}: every layout offered in the editor keeps texts, links, images and form fields after switch → reopen → export`, () => {
       const h = host(type);
       const base = facts(sectionHtml(h.site, h.pageIndex, h.sectionId));
       const texts = propTexts(findSec(h.site, h.sectionId).props).filter((t) => t.length > 2 && !t.includes('\n'));
-      for (const variant of SECTIONS[type].variants) {
+      // Только раскладки, которые редактор предлагает этой секции (привязанные к шаблонам пакетов скрыты).
+      const offered = selectableVariants(type, findSec(h.site, h.sectionId).variant);
+      expect(offered.length).toBeGreaterThan(0);
+      for (const variant of offered) {
         const switched = reopen(withVariant(h.site, h.sectionId, variant));
         const f = facts(sectionHtml(switched, h.pageIndex, h.sectionId));
         const where = `${type}/${variant} in ${h.id}`;

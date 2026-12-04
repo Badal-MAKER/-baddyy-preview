@@ -56,3 +56,13 @@ describe('каталог 2026', () => {
     expect(hash).toBe(goldenById.get(id)?.sha256);
   });
 });
+
+describe('раскладки пакетов шаблонов', () => {
+  it('не предлагаются обычным секциям, но остаются у своих', async () => {
+    const { BOUND_VARIANTS, selectableVariants } = await import('../src/core');
+    const heroBound = [...(BOUND_VARIANTS.hero ?? [])];
+    expect(heroBound.length).toBeGreaterThan(0);
+    expect(selectableVariants('hero', 'split').some((v) => heroBound.includes(v))).toBe(false);
+    expect(selectableVariants('hero', heroBound[0]!)).toContain(heroBound[0]);
+  });
+});
