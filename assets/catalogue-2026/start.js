@@ -1,3 +1,4 @@
+import { registerVortex } from '../vortex/template.js';
 import { registerPhaseLime } from '../phase-lime/template.js';
 import { registerApprovedStudios } from '../approved-studios/template.js';
 import { registerLandingStudios } from '../landing-studios/template.js';
@@ -55,3 +56,5 @@ registerLandingStudios(app);
 registerApprovedStudios(app);
 
 registerPhaseLime(app);
+
+registerVortex(app);

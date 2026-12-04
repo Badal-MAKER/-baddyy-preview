@@ -1,3 +1,4 @@
+import { addVortexToNext } from '../vortex/next-export.js';
 import { addPhaseLimeToNext } from '../phase-lime/next-export.js';
 import { addApprovedToNext } from '../approved-studios/next-export.js';
 import { addLandingsToNext } from '../landing-studios/next-export.js';
@@ -9,6 +10,7 @@ export function addPropertyToNext(files,site) {
   addLandingsToNext(files,site);
   addApprovedToNext(files,site);
   addPhaseLimeToNext(files,site);
+  addVortexToNext(files,site);
   if (!site.pages.some(page=>page.sections.some(section=>section.type==='hero' && section.variant==='property-showcase'))) return;
   const path='lib/core/sections/library.ts';
   const library=files.get(path);
