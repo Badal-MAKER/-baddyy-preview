@@ -72,7 +72,7 @@ try {
   const php = (code, ...args) => execFileSync('php', ['-r', code, ...args], { cwd, env, encoding: 'utf8' });
   const address = 'http://127.0.0.1:8176';
   const command = target === 'php'
-    ? ['php', '-S', '127.0.0.1:8176']
+    ? ['php', '-d', 'opcache.enable_cli=0', '-S', '127.0.0.1:8176']
     : [process.execPath, './node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '8176'];
   async function startServer() {
     server = spawn(command[0], command.slice(1), { cwd, env, stdio: 'inherit' });

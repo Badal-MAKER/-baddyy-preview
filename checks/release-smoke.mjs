@@ -385,8 +385,11 @@ try {
   await alloy.click();
   await demo.waitFor();
   await page.goBack();
+  await page.waitForURL(url => !url.searchParams.has('demo') && url.searchParams.get('q') === 'ALLOY DESK');
   await demo.waitFor({state:'hidden'});
-  await search.fill('definitely-no-such-template');
+  await page.waitForFunction(() => document.querySelector('input[type="search"]')?.value === 'ALLOY DESK');
+  await search.selectText();
+  await search.pressSequentially('definitely-no-such-template');
   await page.getByText('No templates found', {exact:true}).waitFor();
   await page.getByRole('button', {name:'Clear search and niche'}).click();
   const language = page.getByRole('button', {name:'Language', exact:true});

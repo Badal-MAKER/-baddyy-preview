@@ -5114,14 +5114,15 @@ declare(strict_types=1);
 if (!defined('WB_ROOT')) define('WB_ROOT', dirname(__DIR__));
 define('WB_DATA', WB_ROOT . '/data');
 
-$WB_INSTALL_CONFIG = require WB_DATA . '/config.php';
-$WB_BUILD_CONFIG = WB_DATA . '/build-config.php';
-$WB_CONFIG = is_file($WB_BUILD_CONFIG)
-  ? array_replace($WB_INSTALL_CONFIG, require $WB_BUILD_CONFIG)
-  : $WB_INSTALL_CONFIG;
-unset($WB_INSTALL_CONFIG, $WB_BUILD_CONFIG);
-
-function wb_config(string $k, $default = null) { global $WB_CONFIG; return $WB_CONFIG[$k] ?? $default; }
+function wb_config(string $k, $default = null) {
+  static $config = null;
+  if ($config === null) {
+    $config = require WB_DATA . '/config.php';
+    $build = WB_DATA . '/build-config.php';
+    if (is_file($build)) $config = array_replace($config, require $build);
+  }
+  return $config[$k] ?? $default;
+}
 
 function wb_e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8'); }
 
