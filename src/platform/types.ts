@@ -11,6 +11,16 @@ import type { BillingProvider } from '../billing/providers/types';
 export type PlatformId = 'web' | 'windows' | 'macos' | 'linux' | 'ios' | 'android';
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
+export interface ProjectMeta { id: string; name: string; templateId: string; updatedAt: string }
+export interface ProjectWriteResult { status: 'saved' | 'missing' | 'conflict' | 'limit'; projects: ProjectMeta[] }
+export interface ProjectStore {
+  listProjects(): Promise<ProjectMeta[]>;
+  createProject(id: string, changes: {body:string; record:ProjectMeta; limit:number}): Promise<ProjectWriteResult>;
+  saveProject(id: string, changes: {body:string; expectedBody:string; record:Partial<ProjectMeta>; snapshots?:string}): Promise<ProjectWriteResult>;
+  deleteProject(id: string): Promise<ProjectWriteResult>;
+  saveSnapshots(id: string, snapshots: string): Promise<ProjectWriteResult>;
+}
+
 export interface KeyValueStore {
   get(key: string): Promise<string | null>;
   set(key: string, value: string): Promise<void>;
@@ -31,6 +41,8 @@ export interface Platform {
   shell: 'web' | 'tauri' | 'capacitor';
   /** Persistent app storage (projects, settings, snapshots). */
   storage: KeyValueStore;
+  projectStore?: ProjectStore;
+  watchProjects?(refresh: () => void): () => void;
   /** HTTP transport for local AI and the domain wizard. */
   http: FetchLike;
   /** True when `http` is not subject to browser CORS (Tauri plugin-http, CapacitorHttp). */

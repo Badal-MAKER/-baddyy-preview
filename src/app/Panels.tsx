@@ -9,13 +9,14 @@ import {
   updatePage, updateSection, type AdminPreset, type FontId, type Site,
 } from '../core';
 import { exportZip, passportCopy, type ExportTarget } from '../export';
+import { checkSiteJSON, verifyProjectExport } from '../export/archive-validation.js';
 import { checkDomain, checkHttps, dnsPlan, HOSTING_TARGETS, isIPv4, publishGuide, verifyDnsPlan, type HostingId, type RecordStatus } from '../publish';
 import { autoFix, runQaCycle, audit, type CycleResult, type Report } from '../qa';
 import { responsiveCheck } from './Canvas';
 import { LegalDoc } from './Legal';
 import { UrlDialog } from './PageDialogs';
 import { auditOptionsFor, exportOptionsFor, FeatureLockedError, LimitError } from './gates';
-import { billing, getState, openLicense, openPaywall, requireFeature, rollback, saveSettings, select, setPage, snapshotNow, toast, update, useApp, setLocale } from './store';
+import { billing, captureSavedExport, getState, openLicense, openPaywall, requireFeature, rollback, saveSettings, select, setPage, snapshotNow, toast, update, useApp, setLocale } from './store';
 import { Badge, Button, copyText, Field, Gate, Input, Section, Select, Textarea, cls } from './ui';
 
 const ru = () => getState().lang === 'ru';
@@ -471,7 +472,7 @@ export function ExportPanel() {
   const lang = useApp((s) => s.lang);
   const ent = useApp((s) => s.ent);
   const platform = useApp((s) => s.platform)!;
-  const [busy, setBusy] = useState<ExportTarget | null>(null);
+  const [busy, setBusy] = useState<ExportTarget | 'project' | null>(null);
   const [secrets, setSecrets] = useState<{ label: string; value: string }[]>([]);
   const [lastQa, setLastQa] = useState<Report | null>(null);
   const targets: { id: ExportTarget; feature: 'export.html' | 'export.php' | 'export.next'; title: string; desc: string }[] = [
@@ -482,23 +483,37 @@ export function ExportPanel() {
   const withdrawn = findWithdrawn(site);
   async function run(id: ExportTarget, feature: 'export.html' | 'export.php' | 'export.next', update = false) {
     if (withdrawn.length) { toast(T('Сначала замените материалы снятого шаблона (см. выше)', 'Replace the withdrawn template material first (see above)')); return; }
-    if (!requireFeature(feature)) return;
+    if (busy || !requireFeature(feature)) return;
     setBusy(id);
     try {
+      const saved = await captureSavedExport();
       let opts;
-      try { opts = exportOptionsFor(site, ent, id); } catch (e) {
+      try { opts = exportOptionsFor(saved.site, getState().ent, id); } catch (e) {
         if (e instanceof LimitError) { openPaywall(); toast(T(`Тариф позволяет языков: ${e.limit}. Удалите лишние языки или смените тариф.`, `Your plan allows ${e.limit} languages. Remove some or upgrade.`)); return; }
         if (e instanceof FeatureLockedError) { openPaywall(e.feature); return; }
         throw e;
       }
-      const qa = audit(site, id, opts);
+      const qa = audit(saved.site, id, opts);
       setLastQa(qa);
       if (qa.errors > 0 && !confirm(T(`QA нашёл ошибок: ${qa.errors}. Экспортировать всё равно? (Рекомендуем сначала «Проверка» → Auto-Fix.)`, `QA found ${qa.errors} errors. Export anyway? (We recommend QA → Auto-Fix first.)`))) return;
-      const z = exportZip(site, id, opts, { language: lang, qaErrors: qa.errors, update });
+      const z = exportZip(saved.site, id, opts, { language: lang, qaErrors: qa.errors, update });
+      await verifyProjectExport(z.zip, { target: id, update });
+      await saved.verify();
       const r = await platform.saveFile(z.fileName, z.zip, 'application/zip');
       setSecrets(z.secrets);
-      await snapshotNow(`export-${id}`);
+      if (r.how !== 'cancelled' && getState().site === saved.site) await snapshotNow(`export-${id}`);
       toast(r.how === 'cancelled' ? T('Отменено', 'Cancelled') : r.how === 'share' ? T('ZIP передан в окно «Поделиться»', 'ZIP handed to the share sheet') : r.how === 'file' ? `${T('Сохранено', 'Saved')}: ${r.path}` : T('ZIP скачан', 'ZIP downloaded'));
+    } catch (e) { toast((e as Error).message); } finally { setBusy(null); }
+  }
+  async function saveProjectJSON() {
+    if (busy) return;
+    setBusy('project');
+    try {
+      const saved = await captureSavedExport();
+      const json = serializeSite(saved.site);
+      checkSiteJSON(json);
+      await saved.verify();
+      await platform.saveFile(`${saved.site.meta.name.replace(/[^\w.-]+/g, '-')}.site.json`, new TextEncoder().encode(json), 'application/json');
     } catch (e) { toast((e as Error).message); } finally { setBusy(null); }
   }
   return (
@@ -531,7 +546,7 @@ export function ExportPanel() {
           <p className="text-[11px] text-slate-500">{T('Код нужен для первого входа в /admin. Мы его не храним.', 'Needed for the first /admin login. We do not store it.')}</p>
         </Section>
       ) : null}
-      <Section title="site.json"><Button size="sm" variant="secondary" onClick={() => platform.saveFile(`${site.meta.name.replace(/[^\w.-]+/g, '-')}.site.json`, new TextEncoder().encode(serializeSite(site)), 'application/json')}>{T('Сохранить site.json', 'Save site.json')}</Button></Section>
+      <Section title="site.json"><Button size="sm" variant="secondary" disabled={!!busy} onClick={saveProjectJSON}>{T('Сохранить site.json', 'Save site.json')}</Button></Section>
     </div>
   );
 }

@@ -6,13 +6,14 @@ import { useSyncExternalStore } from 'react';
 import { AI_PRESETS, type AiConfig } from '../ai';
 import { BillingService, entitlementsFor, FREE_STATE, requiredTier, type Entitlements, type Feature } from '../billing';
 import {
-  addSnapshot, applyGuardrails, blankTemplate, History, parseSite, restoreSnapshot, serializeSite, templateById, uid,
+  addSnapshot, applyGuardrails, blankTemplate, History, restoreSnapshot, serializeSite, templateById, uid,
   type GuardNote, type Mode, type Site, type Snapshot,
 } from '../core';
-import { createPlatform, type Platform } from '../platform';
+import { createPlatform, type Platform, type ProjectMeta } from '../platform';
 import { detectLang, type UiLang } from './i18n';
+import { readProjectRecord } from './project-record';
 
-export interface ProjectMeta { id: string; name: string; templateId: string; updatedAt: string }
+export type { ProjectMeta } from '../platform';
 export type Panel = 'inspector' | 'theme' | 'seo' | 'data' | 'ai' | 'qa' | 'export' | 'publish' | 'settings';
 
 export interface AppState {
@@ -21,6 +22,7 @@ export interface AppState {
   lang: UiLang;
   screen: 'projects' | 'editor';
   projects: ProjectMeta[];
+  storageUnavailable: boolean;
   site: Site | null;
   mode: Mode;
   pageId: string;
@@ -39,7 +41,7 @@ export interface AppState {
 }
 
 let state: AppState = {
-  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], site: null, mode: 'beginner',
+  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], storageUnavailable: false, site: null, mode: 'beginner',
   pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle',
   ent: entitlementsFor(FREE_STATE), paywall: { open: false }, licenseOpen: false,
   ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null,
@@ -47,6 +49,20 @@ let state: AppState = {
 const listeners = new Set<() => void>();
 let history: History | null = null;
 export let billing: BillingService | null = null;
+let notifyProjects = () => {};
+let projectSession: {id: string; body: string} | null = null;
+let pendingWrites = Promise.resolve(false);
+
+export async function refreshProjects(platform = state.platform) {
+  if (!platform) return;
+  try {
+    const projects = platform.projectStore ? await platform.projectStore.listProjects()
+      : JSON.parse(await platform.storage.get(KEY.index) ?? '[]') as ProjectMeta[];
+    set({ projects, storageUnavailable: false });
+  } catch {
+    set({ storageUnavailable: true });
+  }
+}
 
 function set(patch: Partial<AppState>) {
   state = { ...state, ...patch };
@@ -69,7 +85,9 @@ export function toast(msg: string) {
 export async function boot(): Promise<void> {
   const platform = await createPlatform();
   const s = platform.storage;
-  const [index, settings] = await Promise.all([s.get(KEY.index), s.get(KEY.settings)]);
+  const settings = await s.get(KEY.settings);
+  await refreshProjects(platform);
+  notifyProjects = platform.watchProjects?.(() => void refreshProjects(platform)) ?? (() => {});
   const parsedSettings = settings ? (JSON.parse(settings) as Partial<Pick<AppState, 'lang' | 'ai' | 'mode'>>) : {};
   const providers = platform.billingProviders();
   billing = new BillingService(providers[0]!, { load: () => s.get(KEY.billing), save: (v) => s.set(KEY.billing, v) }, providers.slice(1));
@@ -80,7 +98,6 @@ export async function boot(): Promise<void> {
   const ent = await billing.init();
   set({
     ready: true, platform, ent,
-    projects: index ? (JSON.parse(index) as ProjectMeta[]) : [],
     lang: parsedSettings.lang ?? state.lang,
     ai: { ...state.ai, baseUrl: platform.aiHint, ...(parsedSettings.ai ?? {}) },
     mode: parsedSettings.mode === 'pro' && ent.can('mode.pro') ? 'pro' : 'beginner',
@@ -109,8 +126,8 @@ export { requiredTier };
 // ------------------------------------------------------------------ projects
 
 async function writeIndex(projects: ProjectMeta[]) {
-  set({ projects });
   await state.platform!.storage.set(KEY.index, JSON.stringify(projects));
+  set({ projects });
 }
 
 export async function createProject(site: Site): Promise<boolean> {
@@ -119,8 +136,17 @@ export async function createProject(site: Site): Promise<boolean> {
   if (site.meta.locales.length > state.ent.limits.locales) { openPaywall(); toast(state.lang === 'ru' ? `Тариф позволяет языков в проекте: ${state.ent.limits.locales}` : `Your plan allows ${state.ent.limits.locales} languages per project`); return false; }
   const s = { ...site, id: uid('prj') };
   try {
-    await state.platform!.storage.set(KEY.project(s.id), serializeSite(s));
-    await writeIndex([{ id: s.id, name: s.meta.name, templateId: s.meta.templateId, updatedAt: s.meta.updatedAt }, ...state.projects]);
+    const platform = state.platform!;
+    const record = { id:s.id, name:s.meta.name, templateId:s.meta.templateId, updatedAt:s.meta.updatedAt };
+    if (platform.projectStore) {
+      const result = await platform.projectStore.createProject(s.id,{body:serializeSite(s),record,limit:state.ent.limits.projects});
+      set({projects:result.projects,storageUnavailable:false});
+      if (result.status === 'limit') { openPaywall(); return false; }
+      notifyProjects();
+    } else {
+      await platform.storage.set(KEY.project(s.id),serializeSite(s));
+      await writeIndex([record,...state.projects]);
+    }
   } catch {
     toast(state.lang === 'ru' ? 'Не удалось сохранить новый проект на устройстве (хранилище браузера недоступно или переполнено). Освободите место и попробуйте ещё раз.' : 'Could not save the new project on this device (browser storage unavailable or full). Free some space and try again.');
     return false;
@@ -137,40 +163,62 @@ export async function createFromTemplate(templateId: string, name?: string) {
 
 export async function importProject(json: string): Promise<string | null> {
   try {
-    const r = parseSite(JSON.parse(json));
+    const r = readProjectRecord(json);
     if (!r.ok) return r.issues.slice(0, 3).map((i) => `${i.path}: ${i.message}`).join('\n');
-    await createProject(r.site);
-    return null;
+    return await createProject(r.site) ? null : 'Project could not be imported';
   } catch (e) {
     return (e as Error).message;
   }
 }
 
 export async function openProject(id: string) {
-  const raw = await state.platform!.storage.get(KEY.project(id));
-  if (!raw) { toast('Project not found'); return; }
-  const r = parseSite(JSON.parse(raw));
-  if (!r.ok) { toast(`Invalid project: ${r.issues[0]?.message}`); return; }
-  const snaps = await state.platform!.storage.get(KEY.snaps(id));
-  history = new History(r.site);
-  set({ site: r.site, screen: 'editor', pageId: r.site.pages[0]!.id, sectionId: null, locale: r.site.meta.defaultLocale, snapshots: snaps ? (JSON.parse(snaps) as Snapshot[]) : [], notes: [], saving: 'saved' });
+  await pendingWrites;
+  try {
+    const raw = await state.platform!.storage.get(KEY.project(id));
+    if (!raw) { toast('Project not found'); return; }
+    const r = readProjectRecord(raw, id);
+    if (!r.ok) { toast(`Invalid project: ${r.issues[0]?.message}`); return; }
+    const snaps = await state.platform!.storage.get(KEY.snaps(id));
+    lastSnapshot = 0;
+    projectSession = {id,body:raw};
+    history = new History(r.site);
+    set({ site: r.site, screen: 'editor', pageId: r.site.pages[0]!.id, sectionId: null, locale: r.site.meta.defaultLocale, snapshots: snaps ? (JSON.parse(snaps) as Snapshot[]) : [], notes: [], saving: 'saved' });
+  } catch (e) { toast((e as Error).message); }
 }
 
 export async function deleteProject(id: string) {
-  await state.platform!.storage.remove(KEY.project(id));
-  await state.platform!.storage.remove(KEY.snaps(id));
-  await writeIndex(state.projects.filter((p) => p.id !== id));
+  const platform = state.platform!;
+  try {
+    await pendingWrites;
+    if (platform.projectStore) {
+      const result = await platform.projectStore.deleteProject(id);
+      set({projects:result.projects,storageUnavailable:false});
+      notifyProjects();
+    } else {
+      await platform.storage.remove(KEY.project(id));
+      await platform.storage.remove(KEY.snaps(id));
+      await writeIndex(state.projects.filter((p) => p.id !== id));
+    }
+  } catch {
+    toast(state.lang === 'ru' ? 'Не удалось удалить проект. Повторите попытку.' : 'Project deletion failed. Try again.');
+  }
 }
 
 export async function duplicateProject(id: string) {
-  const raw = await state.platform!.storage.get(KEY.project(id));
-  if (!raw) return;
-  const r = parseSite(JSON.parse(raw));
-  if (r.ok) await createProject({ ...r.site, meta: { ...r.site.meta, name: `${r.site.meta.name} (copy)` } });
+  try {
+    const raw = await state.platform!.storage.get(KEY.project(id));
+    if (!raw) return;
+    const result = readProjectRecord(raw, id);
+    if (!result.ok) throw new Error(result.issues[0]?.message ?? 'Invalid project');
+    await createProject({ ...result.site, meta: { ...result.site.meta, name: `${result.site.meta.name} (copy)` } });
+  } catch (e) { toast((e as Error).message); }
 }
 
-export function closeProject() {
-  void flushSave();
+export async function closeProject() {
+  if (state.site && !await flushSave() && !window.confirm(state.lang === 'ru'
+    ? 'Запись не подтверждена. Выйти без сохранения последних изменений?'
+    : 'The write was not confirmed. Leave without saving the latest changes?')) return;
+  projectSession = null;
   history = null;
   set({ screen: 'projects', site: null, sectionId: null });
 }
@@ -180,29 +228,75 @@ export function closeProject() {
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 let lastSnapshot = 0;
 
-async function persist(site: Site) {
-  const p = state.platform!;
+function persist(site: Site): Promise<boolean> {
+  const platform = state.platform!;
+  const session = projectSession;
+  if (!session || session.id !== site.id || state.site !== site) return Promise.resolve(false);
+  const current = () => projectSession === session && state.site === site;
   set({ saving: 'saving' });
-  try {
-    await p.storage.set(KEY.project(site.id), serializeSite(site));
-    if (Date.now() - lastSnapshot > 5 * 60_000) { // auto-backup every 5 minutes of editing
-      lastSnapshot = Date.now();
-      const snapshots = addSnapshot(state.snapshots, site, 'auto', 30);
-      set({ snapshots });
-      await p.storage.set(KEY.snaps(site.id), JSON.stringify(snapshots)).catch(() => undefined); // backup copy only; the project itself was saved above
+  pendingWrites = pendingWrites.then(async () => {
+    if (!current()) return false;
+    try {
+      const body = serializeSite(site);
+      const now = Date.now();
+      const snapshots = current() && now - lastSnapshot > 5 * 60_000 ? addSnapshot(state.snapshots, site, 'auto', 30) : undefined;
+      if (platform.projectStore) {
+        const result = await platform.projectStore.saveProject(site.id,{
+          body,expectedBody:session.body,record:{name:site.meta.name,updatedAt:site.meta.updatedAt},
+          snapshots:snapshots ? JSON.stringify(snapshots) : undefined,
+        });
+        set({projects:result.projects,storageUnavailable:false});
+        if (result.status === 'missing') {
+          if (projectSession === session) {
+            projectSession = null; history = null;
+            set({screen:'projects',site:null,sectionId:null,notes:[],snapshots:[],saving:'idle'});
+            toast(state.lang === 'ru' ? 'Этот проект уже удалён.' : 'This project has already been deleted.');
+          }
+          return false;
+        }
+        if (result.status === 'conflict') throw new Error(state.lang === 'ru'
+          ? 'Проект изменён в другой вкладке. Откройте его заново.' : 'Project changed in another tab. Reopen it.');
+        if (result.status !== 'saved') throw new Error('Project save failed');
+        notifyProjects();
+      } else {
+        if (await platform.storage.get(KEY.project(site.id)) !== session.body) throw new Error('Project changed on disk');
+        await platform.storage.set(KEY.project(site.id),body);
+        session.body = body;
+        if (snapshots) await platform.storage.set(KEY.snaps(site.id),JSON.stringify(snapshots)).catch(() => undefined);
+        await writeIndex(state.projects.map(x => x.id === site.id ? {...x,name:site.meta.name,updatedAt:site.meta.updatedAt} : x));
+      }
+      session.body = body;
+      if (!current()) return false;
+      if (snapshots) { lastSnapshot = now; set({snapshots}); }
+      set({saving:'saved'});
+      return true;
+    } catch (error) {
+      if (current()) {
+        set({saving:'error'});
+        toast(error instanceof Error ? error.message : 'Project save failed');
+      }
+      return false;
     }
-    await writeIndex(state.projects.map((x) => (x.id === site.id ? { ...x, name: site.meta.name, updatedAt: site.meta.updatedAt } : x)));
-    set({ saving: 'saved' });
-  } catch {
-    // The edit stays in memory (editor and undo history); the header offers "retry".
-    if (state.saving !== 'error') toast(state.lang === 'ru' ? 'Не удалось сохранить проект на устройстве. Изменения в редакторе сохранены — нажмите «повторить».' : 'Could not save the project on this device. Your changes are still in the editor — press "retry".');
-    set({ saving: 'error' });
-  }
+  });
+  return pendingWrites;
 }
 
-export async function flushSave() {
+export async function flushSave(): Promise<boolean> {
   if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
-  if (state.site) await persist(state.site);
+  return state.site ? persist(state.site) : false;
+}
+
+export async function captureSavedExport() {
+  const {site,platform,lang} = state;
+  const session = projectSession;
+  const changed = () => state.site !== site || projectSession !== session || state.saving !== 'saved';
+  const invalid = () => new Error(lang === 'ru' ? 'Экспорт остановлен. Сохраните актуальную версию проекта и повторите.'
+    : 'Export stopped. Save the current project and try again.');
+  if (!site || !platform || !session || !await flushSave() || changed()) throw invalid();
+  const body = session.body;
+  return {site, async verify() {
+    if (changed() || await platform.storage.get(KEY.project(site.id)) !== body || changed()) throw invalid();
+  }};
 }
 
 /**
@@ -234,7 +328,11 @@ export async function snapshotNow(label: string) {
   if (!state.site) return;
   const snapshots = addSnapshot(state.snapshots, state.site, label, 30);
   set({ snapshots });
-  await state.platform!.storage.set(KEY.snaps(state.site.id), JSON.stringify(snapshots)).catch(() => undefined); // snapshots are a convenience
+  const { platform, site } = state;
+  const body = JSON.stringify(snapshots);
+  await (platform!.projectStore
+    ? platform!.projectStore.saveSnapshots(site!.id, body)
+    : platform!.storage.set(KEY.snaps(site!.id), body)).catch(() => undefined);
 }
 
 export function rollback(id: string) {

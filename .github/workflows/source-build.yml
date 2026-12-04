@@ -35,3 +35,26 @@ jobs:
           name: baddyy-web-dist
           path: dist
           retention-days: 14
+  transfer-smoke:
+    runs-on: ubuntu-24.04
+    needs: build
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: baddyy-web-dist
+          path: dist
+      - run: npm ci --ignore-scripts
+      - run: npm install --prefix .e2e/playwright --no-package-lock playwright@1.56.1
+      - run: .e2e/playwright/node_modules/.bin/playwright install --with-deps ${{ matrix.browser }}
+      - run: node scripts/source-transfer-smoke.mjs ${{ matrix.browser }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules

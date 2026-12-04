@@ -2,18 +2,35 @@
 import { useState } from 'react';
 import { AiClient, AiError, generateSiteFromBrief } from '../ai';
 import { PLANS } from '../billing';
+import { checkSiteJSON, readProjectArchive } from '../export/archive-validation.js';
 import { blankTemplate, emptyCanvas, isRetiredTemplate, TEMPLATES, type TemplateInfo } from '../core';
-import { createFromTemplate, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, requireFeature, saveSettings, toast, useApp } from './store';
+import { createFromTemplate, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, refreshProjects, requireFeature, saveSettings, toast, useApp } from './store';
 import { Badge, Button, Field, Modal, Textarea, cls } from './ui';
 import { TemplateCover, TemplateDemo, templateSite } from './TemplatePreview';
 
 export function Projects() {
   const projects = useApp((s) => s.projects);
   const lang = useApp((s) => s.lang);
+  const storageUnavailable = useApp((s) => s.storageUnavailable);
   const ent = useApp((s) => s.ent);
   const platform = useApp((s) => s.platform);
   const [aiOpen, setAiOpen] = useState(false);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  async function importFile() {
+    try {
+      const file = await platform!.pickFile(['.json', '.zip', 'application/json', 'application/zip']);
+      if (!file) return;
+      const isZip = /\.zip$/i.test(file.name) || (file.bytes[0] === 0x50 && file.bytes[1] === 0x4b);
+      if (!isZip && file.bytes.length > 8 * 1024 * 1024) throw new Error('site.json exceeds the 8 MiB project import limit');
+      const json = isZip ? await readProjectArchive(file.bytes) : new TextDecoder('utf-8', { fatal: true }).decode(file.bytes);
+      const parsed = JSON.parse(json);
+      if (parsed?.projectStateVersion === undefined) checkSiteJSON(json);
+      const error = await importProject(json);
+      if (error) toast(error);
+    } catch (error) {
+      toast(T('Не удалось импортировать проект', 'Could not import project') + '. ' + (error as Error).message);
+    }
+  }
   return (
     <div className="min-h-dvh bg-slate-950 text-slate-100">
       <header className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur sm:gap-3 sm:px-8" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}>
@@ -43,11 +60,17 @@ export function Projects() {
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-slate-400">{T('Другие способы:', 'Other ways:')}</span>
             <Button size="sm" variant="ghost" onClick={() => createProject(blankTemplate(lang === 'ru' ? ['ru', 'en'] : ['en', 'ru']))}>{T('Мини-каркас', 'Starter skeleton')}</Button>
-            <Button size="sm" variant="ghost" onClick={async () => { const f = await platform!.pickFile(['.json', 'application/json']); if (!f) return; const err = await importProject(new TextDecoder().decode(f.bytes)); if (err) toast(err); }}>{T('Импорт site.json', 'Import site.json')}</Button>
+            <Button size="sm" variant="ghost" onClick={importFile}>{T('Импорт site.json или ZIP', 'Import site.json or ZIP')}</Button>
             <Button size="sm" variant="ghost" onClick={() => { if (requireFeature('ai.advanced')) setAiOpen(true); }}>✨ {T('По описанию (ИИ)', 'From a description (AI)')}</Button>
           </div>
         </section>
 
+        {storageUnavailable ? (
+          <div role="alert" className="mb-5 flex items-center gap-3 text-amber-300">
+            <p>{T('Хранилище проектов недоступно.', 'Project storage is unavailable.')}</p>
+            <Button size="sm" variant="secondary" onClick={() => void refreshProjects()}>{T('Повторить', 'Retry')}</Button>
+          </div>
+        ) : null}
         {projects.length ? (
           <section className="mb-10">
             <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-400">{T('Мои проекты', 'My projects')} <span className="text-slate-600">({projects.length}/{ent.limits.projects === Infinity ? '∞' : ent.limits.projects})</span></h2>
