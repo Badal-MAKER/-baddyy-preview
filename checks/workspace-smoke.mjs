@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
-import {readFile} from 'node:fs/promises';
-import {extname, resolve, sep} from 'node:path';
+import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {extname, join, resolve, sep} from 'node:path';
+import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {chromium, webkit, devices} from 'playwright';
 
@@ -22,6 +23,7 @@ const server = createServer(async (request, response) => {
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const url = 'http://127.0.0.1:' + server.address().port;
+const scratch = await mkdtemp(join(tmpdir(),'baddyy-workspace-'));
 try {
   const engine = process.env.BADDYY_WEBKIT ? webkit : chromium;
   const browser = await engine.launch({executablePath:process.env.BADDYY_WEBKIT_EXECUTABLE || undefined});
@@ -250,10 +252,17 @@ try {
       link.addEventListener('focus',()=>{clearTimeout(timer);resolve()},{once:true});
     }));
     await hosted.close();
-    await context.setOffline(true);
     const destination = await context.newPage();
     destination.on('pageerror',error => errors.push(error.message));
-    await destination.setContent(booking);
+    if (process.env.BADDYY_EXPORT_FILE) {
+      await destination.route(/^https?:/,route=>route.abort());
+      const filename=join(scratch,'booking.html');
+      await writeFile(filename,booking);
+      await destination.goto(pathToFileURL(filename).href);
+    } else {
+      await context.setOffline(true);
+      await destination.setContent(booking);
+    }
     const frame = destination.frameLocator('iframe[title="Website"]');
     const controls = frame.locator('.bd-food-booking select');
     const time = await controls.nth(0).locator('option').nth(1).getAttribute('value');
@@ -310,4 +319,5 @@ try {
   }
 } finally {
   server.close();
+  await rm(scratch,{recursive:true,force:true});
 }

@@ -14,7 +14,8 @@ const assetTypes = {
 
 function navigate(pages, token, embeddedMedia) {
   const origin = 'https://export.invalid';
-  const parentOrigin = location.origin;
+  // Window.origin describes the sender's security origin, including opaque file URLs.
+  const parentOrigin = globalThis.origin;
   const byPath = new Map(pages.map(page => [page.path, page]));
   const returnPoints = new Map();
   const mediaRef = new RegExp('baddyy-embedded://' + token + '/(\\d+)/', 'g');
