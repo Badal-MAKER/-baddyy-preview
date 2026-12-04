@@ -2,7 +2,11 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { verifyShop } from './lib/verify-sprint.mjs';
 
 const { chromium, webkit } = createRequire(import.meta.url)('playwright');
 const engine = process.argv[2] === 'webkit' ? webkit : chromium;
@@ -10,6 +14,7 @@ const port = Number(process.env.BADDYY_SMOKE_PORT ?? 4319);
 const base = `http://127.0.0.1:${port}/`;
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], { stdio: 'inherit' });
 let browser;
+let scratch;
 
 async function download(page, action) {
   const [file] = await Promise.all([page.waitForEvent('download'), action()]);
@@ -50,12 +55,20 @@ try {
   await page.getByText('Export stopped.', { exact: false }).waitFor();
   await saveJSON.click();
   await page.getByRole('button', { name: 'Not saved — retry' }).waitFor();
+  const saveTransfer = page.getByRole('button', { name: 'Download .baddyy.json' });
+  await saveTransfer.click();
+  await page.getByRole('button', { name: 'Not saved — retry' }).waitFor();
+  await page.getByRole('button', { name: 'Download HTML' }).click();
+  await page.getByRole('button', { name: 'Not saved — retry' }).waitFor();
   assert.deepEqual(unexpected, []);
   page.off('download', observe);
 
   await page.evaluate(() => { window.rejectProjectWrites = false; });
   const json = await download(page, () => saveJSON.click());
   const original = JSON.parse(json.bytes);
+  const transfer = await download(page, () => saveTransfer.click());
+  assert.match(transfer.name, /[.]baddyy[.]json$/);
+  assert.deepEqual(JSON.parse(transfer.bytes).snapshots.main.data.pages, original.pages);
   assert.ok(original.pages.length);
   const zip = await download(page, () => saveZIP.click());
   assert.equal(zip.bytes.readUInt32LE(), 0x04034b50);
@@ -64,7 +77,7 @@ try {
   await page.getByRole('heading', { name: 'My projects', exact: false }).waitFor();
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import site.json or ZIP' }).click();
+  await page.getByRole('button', { name: 'Import site.json, ZIP, or .baddyy.json' }).click();
   await (await chooser).setFiles({ name: zip.name, mimeType: 'application/zip', buffer: zip.bytes });
   await page.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
   const imported = await download(page, () => page.getByRole('button', { name: 'Save site.json' }).click());
@@ -84,8 +97,35 @@ try {
   await otherTab.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
   const newest = await download(otherTab, () => otherTab.getByRole('button', { name: 'Save site.json' }).click());
   assert.equal(JSON.parse(newest.bytes).meta.name, 'Saved in the second tab');
+  const templateContext = await browser.newContext({ locale: 'en-US', viewport: { width: 390, height: 844 }, acceptDownloads: true });
+  const templatePage = await templateContext.newPage();
+  await templatePage.goto(base);
+  await templatePage.getByRole('button', {name: 'Use template: SPRINT', exact: true}).click();
+  await templatePage.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
+  const html = await download(templatePage, () => templatePage.getByRole('button', { name: 'Download HTML' }).click());
+  assert.equal(html.name, 'SPRINT.html');
+  assert.match(html.bytes.toString('utf8'), /^<!doctype html>/);
+  scratch = await mkdtemp(join(tmpdir(), 'source-sprint-'));
+  const location = join(scratch, html.name);
+  await writeFile(location, html.bytes);
+  const exported = await templateContext.newPage();
+  const failures = [];
+  const onlineRequests = [];
+  exported.on('pageerror', error => failures.push(error.message));
+  exported.on('request', request => {
+    if (/^https?:/.test(request.url())) onlineRequests.push(request.url());
+  });
+  await exported.route(/^https?:/, route => route.abort());
+  await exported.goto(pathToFileURL(location).href);
+  const shop = await exported.locator('iframe[title="Website"]').count()
+    ? exported.frameLocator('iframe[title="Website"]') : exported;
+  await verifyShop(shop);
+  assert.deepEqual(onlineRequests, []);
+  assert.deepEqual(failures, []);
+  console.log('PASS: SPRINT downloaded through the editor and opened from file:// with working checkout');
   console.log('PASS: storage failure blocks ZIP and JSON, retry downloads both, ZIP import restores pages, and a stale tab cannot overwrite the saved project');
 } finally {
   await browser?.close();
   server.kill();
+  if (scratch) await rm(scratch, { recursive: true, force: true });
 }

@@ -12,6 +12,7 @@ import {
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
 import { detectLang, type UiLang } from './i18n';
 import { readProjectRecord } from './project-record';
+import { isProjectTransfer, readProjectTransfer, type EditableSite } from './project-transfer';
 
 export type { ProjectMeta } from '../platform';
 export type Panel = 'inspector' | 'theme' | 'seo' | 'data' | 'ai' | 'qa' | 'export' | 'publish' | 'settings';
@@ -23,7 +24,7 @@ export interface AppState {
   screen: 'projects' | 'editor';
   projects: ProjectMeta[];
   storageUnavailable: boolean;
-  site: Site | null;
+  site: EditableSite | null;
   mode: Mode;
   pageId: string;
   sectionId: string | null;
@@ -163,7 +164,8 @@ export async function createFromTemplate(templateId: string, name?: string) {
 
 export async function importProject(json: string): Promise<string | null> {
   try {
-    const r = readProjectRecord(json);
+    const value: unknown = JSON.parse(json);
+    const r = isProjectTransfer(value) ? readProjectTransfer(value) : readProjectRecord(value);
     if (!r.ok) return r.issues.slice(0, 3).map((i) => `${i.path}: ${i.message}`).join('\n');
     return await createProject(r.site) ? null : 'Project could not be imported';
   } catch (e) {
@@ -176,7 +178,7 @@ export async function openProject(id: string) {
   try {
     const raw = await state.platform!.storage.get(KEY.project(id));
     if (!raw) { toast('Project not found'); return; }
-    const r = readProjectRecord(raw, id);
+    const r = readProjectRecord(JSON.parse(raw), id);
     if (!r.ok) { toast(`Invalid project: ${r.issues[0]?.message}`); return; }
     const snaps = await state.platform!.storage.get(KEY.snaps(id));
     lastSnapshot = 0;
@@ -208,7 +210,7 @@ export async function duplicateProject(id: string) {
   try {
     const raw = await state.platform!.storage.get(KEY.project(id));
     if (!raw) return;
-    const result = readProjectRecord(raw, id);
+    const result = readProjectRecord(JSON.parse(raw), id);
     if (!result.ok) throw new Error(result.issues[0]?.message ?? 'Invalid project');
     await createProject({ ...result.site, meta: { ...result.site.meta, name: `${result.site.meta.name} (copy)` } });
   } catch (e) { toast((e as Error).message); }
@@ -306,13 +308,14 @@ export async function captureSavedExport() {
  * `transient` edits (typing) do not create an undo step.
  */
 export function update(next: Site, opts: { transient?: boolean; guard?: boolean } = {}) {
-  let site = next;
+  let site: EditableSite = next;
   let notes = state.notes;
   if (opts.guard !== false && !opts.transient) {
     const g = applyGuardrails(next, state.mode, { policy: 'safe' });
     site = g.site;
     notes = g.notes;
   }
+  if (state.site?.portableTransfer !== undefined) site = { ...site, portableTransfer: state.site.portableTransfer };
   if (history) { if (opts.transient) history.replace(site); else history.push(site); }
   set({ site, notes, saving: state.saving === 'error' ? 'error' : 'saving' }); // pending until the debounced write
   if (saveTimer) clearTimeout(saveTimer);

@@ -5,6 +5,8 @@ import { PLANS } from '../billing';
 import { checkSiteJSON, readProjectArchive } from '../export/archive-validation.js';
 import { blankTemplate, emptyCanvas, isRetiredTemplate, TEMPLATES, type TemplateInfo } from '../core';
 import { createFromTemplate, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, refreshProjects, requireFeature, saveSettings, toast, useApp } from './store';
+import { isProjectTransfer } from './project-transfer';
+import { maxBytes as maxTransferBytes } from './project-transfer-format.js';
 import { Badge, Button, Field, Modal, Textarea, cls } from './ui';
 import { TemplateCover, TemplateDemo, templateSite } from './TemplatePreview';
 
@@ -21,10 +23,13 @@ export function Projects() {
       const file = await platform!.pickFile(['.json', '.zip', 'application/json', 'application/zip']);
       if (!file) return;
       const isZip = /\.zip$/i.test(file.name) || (file.bytes[0] === 0x50 && file.bytes[1] === 0x4b);
-      if (!isZip && file.bytes.length > 8 * 1024 * 1024) throw new Error('site.json exceeds the 8 MiB project import limit');
+      if (!isZip && file.bytes.length > maxTransferBytes) throw new Error('Project transfer exceeds 24 MiB');
       const json = isZip ? await readProjectArchive(file.bytes) : new TextDecoder('utf-8', { fatal: true }).decode(file.bytes);
       const parsed = JSON.parse(json);
-      if (parsed?.projectStateVersion === undefined) checkSiteJSON(json);
+      if (!isProjectTransfer(parsed)) {
+        if (file.bytes.length > 8 * 1024 * 1024 && !isZip) throw new Error('site.json exceeds the 8 MiB project import limit');
+        if (parsed?.projectStateVersion === undefined) checkSiteJSON(json);
+      }
       const error = await importProject(json);
       if (error) toast(error);
     } catch (error) {
@@ -60,7 +65,7 @@ export function Projects() {
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-slate-400">{T('Другие способы:', 'Other ways:')}</span>
             <Button size="sm" variant="ghost" onClick={() => createProject(blankTemplate(lang === 'ru' ? ['ru', 'en'] : ['en', 'ru']))}>{T('Мини-каркас', 'Starter skeleton')}</Button>
-            <Button size="sm" variant="ghost" onClick={importFile}>{T('Импорт site.json или ZIP', 'Import site.json or ZIP')}</Button>
+            <Button size="sm" variant="ghost" onClick={importFile}>{T('Импорт site.json, ZIP или .baddyy.json', 'Import site.json, ZIP, or .baddyy.json')}</Button>
             <Button size="sm" variant="ghost" onClick={() => { if (requireFeature('ai.advanced')) setAiOpen(true); }}>✨ {T('По описанию (ИИ)', 'From a description (AI)')}</Button>
           </div>
         </section>

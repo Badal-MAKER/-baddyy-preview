@@ -1,13 +1,13 @@
 import { parseSite } from '../core';
+import { retainTransfer } from './project-transfer';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-export function readProjectRecord(json: string, id?: string) {
-  const record: unknown = JSON.parse(json);
+export function readProjectRecord(record: unknown, id?: string) {
   if (!isRecord(record)) throw new Error('Expected a project object');
-  if (!Object.hasOwn(record, 'projectStateVersion')) return parseSite(id ? { ...record, id } : record);
+  if (!Object.hasOwn(record, 'projectStateVersion')) return retainTransfer(parseSite(id ? { ...record, id } : record), record.portableTransfer);
   if (record.projectStateVersion !== 1) throw new Error('Unsupported project state version');
   const state = record.projectState;
   if (!isRecord(state) || !isRecord(state.contentData) || !isRecord(state.layoutOverrides)) {
@@ -41,5 +41,5 @@ export function readProjectRecord(json: string, id?: string) {
       if (contentData.layout[key] != null) restore(contentData.layout[key]);
     }
   }
-  return parseSite({ ...contentData, id: id ?? contentData.id, theme: layoutOverrides.theme });
+  return retainTransfer(parseSite({ ...contentData, id: id ?? contentData.id, theme: layoutOverrides.theme }), contentData.portableTransfer);
 }

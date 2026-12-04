@@ -10,9 +10,11 @@ import {
 } from '../core';
 import { exportZip, passportCopy, type ExportTarget } from '../export';
 import { checkSiteJSON, verifyProjectExport } from '../export/archive-validation.js';
+import { prepareProjectHTMLFile } from '../export/standalone-html.js';
 import { checkDomain, checkHttps, dnsPlan, HOSTING_TARGETS, isIPv4, publishGuide, verifyDnsPlan, type HostingId, type RecordStatus } from '../publish';
 import { autoFix, runQaCycle, audit, type CycleResult, type Report } from '../qa';
 import { responsiveCheck } from './Canvas';
+import { buildProjectTransfer } from './project-transfer';
 import { LegalDoc } from './Legal';
 import { UrlDialog } from './PageDialogs';
 import { auditOptionsFor, exportOptionsFor, FeatureLockedError, LimitError } from './gates';
@@ -472,7 +474,7 @@ export function ExportPanel() {
   const lang = useApp((s) => s.lang);
   const ent = useApp((s) => s.ent);
   const platform = useApp((s) => s.platform)!;
-  const [busy, setBusy] = useState<ExportTarget | 'project' | null>(null);
+  const [busy, setBusy] = useState<ExportTarget | 'project' | 'standalone' | null>(null);
   const [secrets, setSecrets] = useState<{ label: string; value: string }[]>([]);
   const [lastQa, setLastQa] = useState<Report | null>(null);
   const targets: { id: ExportTarget; feature: 'export.html' | 'export.php' | 'export.next'; title: string; desc: string }[] = [
@@ -505,15 +507,33 @@ export function ExportPanel() {
       toast(r.how === 'cancelled' ? T('Отменено', 'Cancelled') : r.how === 'share' ? T('ZIP передан в окно «Поделиться»', 'ZIP handed to the share sheet') : r.how === 'file' ? `${T('Сохранено', 'Saved')}: ${r.path}` : T('ZIP скачан', 'ZIP downloaded'));
     } catch (e) { toast((e as Error).message); } finally { setBusy(null); }
   }
-  async function saveProjectJSON() {
+  async function saveStandaloneHTML() {
+    if (busy || !requireFeature('export.html')) return;
+    setBusy('standalone');
+    try {
+      const saved = await captureSavedExport();
+      const options = exportOptionsFor(saved.site, getState().ent, 'html');
+      const file = await prepareProjectHTMLFile(saved.site, lang, options.badge);
+      await saved.verify();
+      await platform.saveFile(file.name, file.bytes, 'text/html;charset=utf-8');
+    } catch (e) { toast((e as Error).message); } finally { setBusy(null); }
+  }
+  async function saveProjectJSON(transfer = false) {
     if (busy) return;
     setBusy('project');
     try {
       const saved = await captureSavedExport();
-      const json = serializeSite(saved.site);
-      checkSiteJSON(json);
+      let file;
+      if (transfer) {
+        file = buildProjectTransfer(saved.site);
+      } else {
+        const { portableTransfer: _transfer, ...native } = saved.site;
+        const json = serializeSite(native);
+        checkSiteJSON(json);
+        file = { name: `${saved.site.meta.name.replace(/[^\w.-]+/g, '-')}.site.json`, bytes: new TextEncoder().encode(json) };
+      }
       await saved.verify();
-      await platform.saveFile(`${saved.site.meta.name.replace(/[^\w.-]+/g, '-')}.site.json`, new TextEncoder().encode(json), 'application/json');
+      await platform.saveFile(file.name, file.bytes, 'application/json');
     } catch (e) { toast((e as Error).message); } finally { setBusy(null); }
   }
   return (
@@ -546,7 +566,11 @@ export function ExportPanel() {
           <p className="text-[11px] text-slate-500">{T('Код нужен для первого входа в /admin. Мы его не храним.', 'Needed for the first /admin login. We do not store it.')}</p>
         </Section>
       ) : null}
-      <Section title="site.json"><Button size="sm" variant="secondary" disabled={!!busy} onClick={saveProjectJSON}>{T('Сохранить site.json', 'Save site.json')}</Button></Section>
+      <Section title={T('Автономный HTML', 'Standalone HTML')}>
+        <Button size="sm" variant="secondary" disabled={!!busy || withdrawn.length > 0} onClick={saveStandaloneHTML}>{T('Скачать HTML', 'Download HTML')}</Button>
+      </Section>
+      <Section title={T('Перенос проекта', 'Project transfer')}><Button size="sm" variant="secondary" disabled={!!busy} onClick={() => saveProjectJSON(true)}>{T('Скачать .baddyy.json', 'Download .baddyy.json')}</Button></Section>
+      <Section title="site.json"><Button size="sm" variant="secondary" disabled={!!busy} onClick={() => saveProjectJSON()}>{T('Сохранить site.json', 'Save site.json')}</Button></Section>
     </div>
   );
 }

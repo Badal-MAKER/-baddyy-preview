@@ -21,10 +21,11 @@ export function exportSite(site: Site, target: ExportTarget, opts: ExportOptions
   // Withdrawn catalogue material never leaves the app, whichever caller asks (UI, CLI, tests).
   const withdrawn = findWithdrawn(site);
   if (withdrawn.length) throw new WithdrawnMaterialError(withdrawn);
+  const { portableTransfer: _transfer, ...publicSite } = site as Site & { portableTransfer?: unknown };
   switch (target) {
-    case 'html': return { files: exportHtml(site, opts), secrets: [], notes: [] };
-    case 'php': return exportPhp(site, opts);
-    case 'next': return exportNext(site, opts);
+    case 'html': return { files: exportHtml(publicSite, opts), secrets: [], notes: [] };
+    case 'php': return exportPhp(publicSite, opts);
+    case 'next': return exportNext(publicSite, opts);
   }
 }
 

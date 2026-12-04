@@ -3,6 +3,7 @@ import { blankTemplate, serializeSite } from '../src/core';
 import { exportZip, unzipToMap, zipFiles } from '../src/export';
 import { readProjectArchive, verifyProjectExport } from '../src/export/archive-validation.js';
 import { readProjectRecord } from '../src/app/project-record';
+import { buildProjectTransfer, readProjectTransfer } from '../src/app/project-transfer';
 
 describe('transfer archives', () => {
   const site = blankTemplate(['en']);
@@ -12,7 +13,7 @@ describe('transfer archives', () => {
   ] as const)('validates and reimports %s (update=%s)', async (target, update) => {
     const { zip } = exportZip(site, target, opts, { language: 'en', qaErrors: 0, update });
     await expect(verifyProjectExport(zip, { target, update })).resolves.toBeUndefined();
-    const imported = readProjectRecord(await readProjectArchive(zip));
+    const imported = readProjectRecord(JSON.parse(await readProjectArchive(zip)));
     expect(imported).toMatchObject({ ok: true, site: { id: site.id } });
   });
 
@@ -31,9 +32,29 @@ describe('transfer archives', () => {
       templateId: site.meta.templateId, mode: 'simple', contentData,
       layoutOverrides: { theme, sections: { [section.id]: { style } } },
     } });
-    const restored = readProjectRecord(raw, 'stored-id');
+    const restored = readProjectRecord(JSON.parse(raw), 'stored-id');
     if (!restored.ok) throw new Error(JSON.stringify(restored.issues));
     expect(restored.site.id).toBe('stored-id');
     expect(restored.site.pages[0]!.sections[0]!.style).toMatchObject(style);
   });
+  it('preserves main and legacy snapshots in .baddyy.json and omits them from deployable ZIPs', async () => {
+    const content = { name: 'Legacy example', color: '#1A5CFF', language: 'en', blocks: [
+      { title: 'Hello', body: 'Welcome to our site.', kind: 'hero' },
+    ] };
+    const transfer = {
+      format: 'webstudio-baddyy/project', version: 1, source: 'legacy', content,
+      snapshots: { legacy: { data: { name: content.name, secs: [], privateMedia: 'legacy-only' }, projection: content } },
+    };
+    const result = readProjectTransfer(transfer);
+    if (!result.ok) throw new Error(JSON.stringify(result.issues));
+    const roundTrip = JSON.parse(new TextDecoder().decode(buildProjectTransfer(result.site).bytes));
+    expect(roundTrip.snapshots.legacy.data).toEqual(transfer.snapshots.legacy.data);
+    expect(roundTrip.snapshots.main.data.pages[0].sections[0].props.heading.en).toBe('Hello');
+    const reopened = readProjectTransfer(roundTrip);
+    if (!reopened.ok) throw new Error(JSON.stringify(reopened.issues));
+    expect(reopened.site.pages).toEqual(result.site.pages);
+    const { zip } = exportZip(reopened.site, 'html', opts);
+    expect(JSON.parse(await readProjectArchive(zip))).not.toHaveProperty('portableTransfer');
+  });
+
 });
