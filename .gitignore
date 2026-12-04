@@ -22,3 +22,5 @@ vite.config.js
 vitest.config.js
 capacitor.config.js
 !src/catalogue/legacy/**/*.js
+!src/catalogue/*/template.js
+!src/catalogue/*/photos.js
