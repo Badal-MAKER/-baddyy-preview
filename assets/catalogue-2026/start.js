@@ -1,3 +1,4 @@
+import { registerPopArcade } from '../pop-arcade/template.js';
 import { registerVortex } from '../vortex/template.js';
 import { registerPhaseLime } from '../phase-lime/template.js';
 import { registerApprovedStudios } from '../approved-studios/template.js';
@@ -58,3 +59,5 @@ registerApprovedStudios(app);
 registerPhaseLime(app);
 
 registerVortex(app);
+
+registerPopArcade(app);

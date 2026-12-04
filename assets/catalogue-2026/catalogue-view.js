@@ -5,7 +5,7 @@ import { previewMetadata as linkBioPreviews } from '../linkbio-studios/preview-m
 import { previewMetadata as educationPreviews } from '../education-studios/preview-metadata.js';
 import { previewMetadata as landingPreviews } from '../landing-studios/preview-metadata.js';
 import { previewMetadata as approvedPreviews } from '../approved-studios/preview-metadata.js';
-const previewMetadata = {'vortex-labs':{pages:1,terms:['стайлер','фен','укладка','конфигуратор','hair dryer','styler']},...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews, 'phase-shift':{pages:1,terms:['Сдвиг фазы','конференция','воркшоп','регистрация','workshop']}, 'lime-current':{pages:1,terms:['уход','косметика','сыворотка','корзина','skincare']}};
+const previewMetadata = {'pop-arcade-studio':{pages:1,terms:['комикс','аркада','мини-игра','студия','кейсы','comic','arcade']},'vortex-labs':{pages:1,terms:['стайлер','фен','укладка','конфигуратор','hair dryer','styler']},...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews, 'phase-shift':{pages:1,terms:['Сдвиг фазы','конференция','воркшоп','регистрация','workshop']}, 'lime-current':{pages:1,terms:['уход','косметика','сыворотка','корзина','skincare']}};
 
 const pageSize = 6;
 const examples = [
