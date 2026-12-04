@@ -4,7 +4,7 @@ import {
 } from '../core';
 import { TAILWIND_CSS } from './generated/tailwind-css';
 import SITE_JS from './assets/site.js?raw';
-import TAILWIND_INPUT from './assets/tailwind.input.css?raw';
+import TAILWIND_INPUT from './assets/tailwind.input.css.txt?raw';
 import THIRD_PARTY_NOTICES from '../../THIRD_PARTY_NOTICES.txt?raw';
 
 export type FileContent = string | Uint8Array;

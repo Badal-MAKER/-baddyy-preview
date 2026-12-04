@@ -42,6 +42,10 @@ foreach ($form['fields'] as $f) {
   $v = is_string($v) ? trim($v) : '';
   if (mb_strlen($v) > (int)($f['maxLength'] ?? 2000)) wb_reply(422, ['ok' => false, 'error' => 'too_long', 'field' => $name]);
   if (!empty($f['required']) && $v === '') wb_reply(422, ['ok' => false, 'error' => 'required', 'field' => $name]);
+  if ($f['type'] === 'date' && $v !== '') {
+    $date = DateTimeImmutable::createFromFormat('!Y-m-d', $v);
+    if (!$date || $date->format('Y-m-d') !== $v) wb_reply(422, ['ok' => false, 'error' => 'date', 'field' => $name]);
+  }
   if ($f['type'] === 'email' && $v !== '' && !filter_var($v, FILTER_VALIDATE_EMAIL)) wb_reply(422, ['ok' => false, 'error' => 'email', 'field' => $name]);
   if ($f['type'] === 'select' && $v !== '' && !in_array($v, $f['options'] ?? [], true)) wb_reply(422, ['ok' => false, 'error' => 'option', 'field' => $name]);
   $data[$name] = $v;

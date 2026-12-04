@@ -94,6 +94,11 @@ export function shell(s: Section, ctx: RenderCtx, children: VNode, opts: { tag?:
       'aria-label': opts.label,
       'data-wb-section': ctx.editable ? s.id : undefined,
       ...data,
+      'data-wb-pad-phone': s.style.responsive?.phone?.paddingY,
+      'data-wb-pad-tablet': s.style.responsive?.tablet?.paddingY,
+      'data-wb-hide-phone': s.style.responsive?.phone?.hidden || undefined,
+      'data-wb-hide-tablet': s.style.responsive?.tablet?.hidden || undefined,
+      'data-wb-entrance': !ctx.editable ? s.style.entrance : undefined,
     },
     h('div', { class: CONTAINER }, children),
   );
@@ -145,11 +150,6 @@ export function sectionIntro(s: Section, ctx: RenderCtx, extra: { eyebrow?: bool
   return h('div', { class: cx('mb-10 max-w-3xl', center && 'mx-auto text-center') }, eyebrow, head, intro);
 }
 
-/** `/assets/….csv|vcf` links download the file under its own name (price lists, contact cards). */
-export function downloadAttr(href: string): { download?: string } {
-  return /^\/assets\/[\w./-]+\.(?:csv|vcf)$/i.test(href) ? { download: href.slice(href.lastIndexOf('/') + 1) } : {};
-}
-
 export function button(s: Section, ctx: RenderCtx, path: string, variant: 'primary' | 'secondary' = 'primary'): VNode {
   const link = asLink(s.props[path]);
   if (!link || !ctx.str(link.label)) return null;
@@ -164,7 +164,7 @@ export function button(s: Section, ctx: RenderCtx, path: string, variant: 'prima
         : 'wb-btn inline-flex min-h-11 items-center justify-center gap-2 rounded-(--wb-button-radius) px-6 py-3 font-semibold text-primary ring-1 ring-primary transition hover:bg-primary/5';
   return h(
     'a',
-    { class: cls, href: ctx.href(link.href), ...downloadAttr(link.href), ...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ...ctx.field(s, `${path}.label`) },
+    { class: cls, href: ctx.href(link.href), ...downloadAttrs(link.href), ...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ...ctx.field(s, `${path}.label`) },
     ctx.text(s, `${path}.label`, link.label),
   );
 }
@@ -277,4 +277,8 @@ export function collectionLoop(ctx: RenderCtx, col: Collection | undefined, limi
     };
     return card(acc);
   });
+}
+
+export function downloadAttrs(href: string): { download?: string } {
+  return /^\/assets\/[\w./-]+\.(?:csv|vcf)$/i.test(href) ? { download: href.slice(href.lastIndexOf('/') + 1) } : {};
 }

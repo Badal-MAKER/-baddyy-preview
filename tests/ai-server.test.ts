@@ -12,7 +12,16 @@ import { emptyCanvas, parseSite, templateById, addSection } from '../src/core';
 let server: Server;
 let port = 0;
 const calls: string[] = [];
-const lan = Object.values(networkInterfaces()).flat().find((i) => i && i.family === 'IPv4' && !i.internal)?.address;
+function lanAddress() {
+  try {
+    return Object.values(networkInterfaces()).flat().find((i) => i && i.family === 'IPv4' && !i.internal)?.address;
+  } catch (error) {
+    if (error instanceof Error && 'info' in error &&
+        (error.info as { syscall?: string })?.syscall === 'uv_interface_addresses') return undefined;
+    throw error;
+  }
+}
+const lan = lanAddress();
 
 function reply(prompt: string): unknown {
   if (prompt.includes('Design a website')) return { name: 'Brightwell Dental', templateId: 'clinic', pages: [

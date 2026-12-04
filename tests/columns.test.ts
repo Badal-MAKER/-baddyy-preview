@@ -57,7 +57,8 @@ describe('columns & blocks', () => {
         expect(errs, `${v}/${kind}`).toEqual([]);
       }
     }
-    expect(new Set(htmls).size).toBe(3);
+    expect(new Set(htmls).size).toBe(SECTIONS.columns.variants.length);
+    expect(htmls[SECTIONS.columns.variants.indexOf('freeform')]).toContain('data-wb-columns="12"');
     // Block order follows the columns: the image block is rendered inside column 2.
     const col2 = htmls[0]!.split('data-wb-column="2"')[1]!;
     expect(col2).toContain('<img');

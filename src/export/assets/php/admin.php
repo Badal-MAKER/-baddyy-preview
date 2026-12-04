@@ -24,7 +24,7 @@ $I18N = [
 ];
 function tr(string $k): string { global $I18N, $L; return $I18N[$L][$k] ?? $I18N['en'][$k] ?? $k; }
 
-$STATUSES = ['new' => ['New', 'Новая'], 'in_progress' => ['In progress', 'В работе'], 'paid' => ['Paid', 'Оплачен'], 'shipped' => ['Shipped', 'Отправлен'], 'done' => ['Done', 'Выполнена'], 'cancelled' => ['Cancelled', 'Отменена']];
+$STATUSES = ['new' => ['New', 'Новая'], 'in_progress' => ['In progress', 'В работе'], 'confirmed' => ['Confirmed', 'Подтверждена'], 'paid' => ['Paid', 'Оплачен'], 'shipped' => ['Shipped', 'Отправлен'], 'done' => ['Done', 'Выполнена'], 'cancelled' => ['Cancelled', 'Отменена']];
 $statusLabel = fn(string $s) => $STATUSES[$s][$L === 'ru' ? 1 : 0] ?? $s;
 
 // Section order and naming follow the preset chosen for the site type.
@@ -243,7 +243,40 @@ function layout_start(string $title): void {
   if ($flash) echo '<p class="flash" role="status">' . wb_e($flash) . '</p>';
   echo '<h1>' . wb_e($title) . '</h1>';
 }
-function layout_end(): void { global $user; echo '</main>' . ($user ? '</div>' : '') . '</body></html>'; }
+function layout_end(): void {
+    global $user;
+    echo '</main>' . ($user ? '</div>' : '');
+    ?>
+    <dialog id="admin-confirm"><form method="dialog">
+      <p id="admin-confirm-text"></p>
+      <button value="cancel">Cancel</button>
+      <button value="proceed">Continue</button>
+    </form></dialog>
+    <script>
+    (() => {
+      const dialog = document.getElementById('admin-confirm');
+      let pending;
+      let approved;
+      document.addEventListener('submit', event => {
+        const source = event.submitter?.hasAttribute('data-baddyy-confirm') ? event.submitter : event.target;
+        if (!source.hasAttribute('data-baddyy-confirm') || approved === source) return;
+        event.preventDefault();
+        pending = {form:event.target, submitter:event.submitter, source};
+        document.getElementById('admin-confirm-text').textContent = source.getAttribute('data-baddyy-confirm');
+        dialog.returnValue = '';
+        dialog.showModal();
+      });
+      dialog.addEventListener('close', () => {
+        if (!pending || dialog.returnValue !== 'proceed') { pending = null; return; }
+        const {form,submitter,source} = pending;
+        pending = null;
+        approved = source;
+        try { form.requestSubmit(submitter || undefined); } finally { approved = null; }
+      });
+    })();
+    </script></body></html>
+    <?php
+}
 
 const ADMIN_CSS = 'body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#F5F6FA;color:#111827}a{color:#4338CA}.top{display:flex;gap:1rem;align-items:center;padding:.75rem 1.25rem;background:#111827;color:#fff}.top .muted{color:#C7CBD6}.top form{margin-left:auto}.wrap{display:flex;min-height:calc(100vh - 52px)}.side{width:220px;flex-shrink:0;background:#fff;border-right:1px solid #E5E7EB;padding:1rem .5rem;display:flex;flex-direction:column;gap:2px}.side a{padding:.55rem .75rem;border-radius:8px;text-decoration:none;color:#111827}.side a[aria-current]{background:#EEF2FF;color:#3730A3;font-weight:600}main{flex:1;padding:1.5rem;max-width:1100px}main.narrow{max-width:420px;margin:8vh auto;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.08)}h1{font-size:1.5rem;margin:0 0 1rem}h2{font-size:1.1rem;margin:1.5rem 0 .5rem}.card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}label{display:block;font-weight:600;font-size:.85rem;margin:.75rem 0 .25rem}input,textarea,select{width:100%;box-sizing:border-box;padding:.55rem .7rem;border:1px solid #D1D5DB;border-radius:8px;font:inherit;background:#fff}textarea{min-height:5rem}button,.btn{display:inline-block;margin-top:1rem;padding:.6rem 1.1rem;border:0;border-radius:8px;background:#4338CA;color:#fff;font:600 14px system-ui;cursor:pointer;text-decoration:none}button.danger{background:#B42318}button.link{background:none;color:#C7CBD6;padding:0;margin:0;text-decoration:underline}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid #F0F1F4;vertical-align:top;font-size:.9rem}th{background:#F9FAFB;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#4B5563}.muted{color:#6B7280;font-size:.85rem}.flash{background:#ECFDF3;color:#067647;padding:.6rem 1rem;border-radius:8px}.err{background:#FEF3F2;color:#B42318;padding:.6rem 1rem;border-radius:8px}.inline{display:inline}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}.stat{font-size:2rem;font-weight:700}.pill{display:inline-block;padding:.1rem .55rem;border-radius:99px;background:#EEF2FF;color:#3730A3;font-size:.75rem;font-weight:600}.pill.draft{background:#FEF0C7;color:#93370D}@media(max-width:760px){.wrap{flex-direction:column}.side{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #E5E7EB}}';
 
@@ -326,7 +359,7 @@ switch ($page) {
       echo '<a class="btn" href="?p=collections&c=' . rawurlencode($cid) . '&edit=">+ ' . tr('new') . '</a>';
       echo '<table style="margin-top:1rem"><tr><th>Title</th>' . ($hasCategory ? '<th>Category</th>' : '') . (array_filter($col['fields'], fn($f) => $f['key'] === 'price') ? '<th>Price</th>' : '') . '<th>' . tr('status') . '</th><th>Date</th><th></th></tr>';
       foreach ($items as $x) {
-        echo '<tr><td><a href="?p=collections&c=' . rawurlencode($cid) . '&edit=' . rawurlencode($x['id']) . '">' . wb_e(wb_l($x['data']['title'] ?? $x['slug'])) . '</a><div class="muted">/' . wb_e($cid . '/' . $x['slug']) . '/</div></td>' . ($hasCategory ? '<td>' . wb_e((string)($x['data']['category'] ?? '')) . '</td>' : '') . (array_filter($col['fields'], fn($f) => $f['key'] === 'price') ? '<td>' . wb_e((string)($x['data']['price'] ?? '')) . '</td>' : '') . '<td><span class="pill' . (!empty($x['draft']) ? ' draft' : '') . '">' . (!empty($x['draft']) ? tr('draft') : tr('published')) . '</span></td><td>' . wb_e(substr((string)$x['publishedAt'], 0, 10)) . '</td><td><form method="post" action="?p=item_delete" class="inline" onsubmit="return confirm(\'Delete?\')">' . csrf_field() . '<input type="hidden" name="collection" value="' . wb_e($cid) . '"><input type="hidden" name="id" value="' . wb_e($x['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form></td></tr>';
+        echo '<tr><td><a href="?p=collections&c=' . rawurlencode($cid) . '&edit=' . rawurlencode($x['id']) . '">' . wb_e(wb_l($x['data']['title'] ?? $x['slug'])) . '</a><div class="muted">/' . wb_e($cid . '/' . $x['slug']) . '/</div></td>' . ($hasCategory ? '<td>' . wb_e((string)($x['data']['category'] ?? '')) . '</td>' : '') . (array_filter($col['fields'], fn($f) => $f['key'] === 'price') ? '<td>' . wb_e((string)($x['data']['price'] ?? '')) . '</td>' : '') . '<td><span class="pill' . (!empty($x['draft']) ? ' draft' : '') . '">' . (!empty($x['draft']) ? tr('draft') : tr('published')) . '</span></td><td>' . wb_e(substr((string)$x['publishedAt'], 0, 10)) . '</td><td><form method="post" action="?p=item_delete" class="inline" data-baddyy-confirm="Delete?">' . csrf_field() . '<input type="hidden" name="collection" value="' . wb_e($cid) . '"><input type="hidden" name="id" value="' . wb_e($x['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form></td></tr>';
       }
       echo '</table>';
       if ($hasCategory) echo '<form class="card" style="margin-top:1rem" method="post" action="?p=categories">' . csrf_field() . '<input type="hidden" name="collection" value="' . wb_e($cid) . '"><label for="cats">' . tr('categories') . ' (one per line)</label><textarea id="cats" name="categories">' . wb_e(implode("\n", $cats)) . '</textarea><button>' . tr('save') . '</button></form>';
@@ -346,7 +379,7 @@ switch ($page) {
       foreach ($l['data'] as $k => $v) echo '<div><span class="muted">' . wb_e($k) . ':</span> ' . nl2br(wb_e($v), false) . '</div>';
       echo '</td><td><form method="post" action="?p=lead_status" class="inline">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><select name="status" aria-label="' . tr('status') . '" onchange="this.form.submit()">';
       foreach ($STATUSES as $k => $_) echo '<option value="' . $k . '"' . (($l['status'] ?? 'new') === $k ? ' selected' : '') . '>' . wb_e($statusLabel($k)) . '</option>';
-      echo '</select></form></td><td>' . ($isAdmin ? '<form method="post" action="?p=lead_delete" class="inline" onsubmit="return confirm(\'Delete?\')">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form>' : '') . '</td></tr>';
+      echo '</select></form></td><td>' . ($isAdmin ? '<form method="post" action="?p=lead_delete" class="inline" data-baddyy-confirm="Delete?">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form>' : '') . '</td></tr>';
     }
     echo '</table>';
     layout_end(); break;
@@ -365,7 +398,7 @@ switch ($page) {
     layout_start(tr('users'));
     echo '<table><tr><th>' . tr('user') . '</th><th>' . tr('role') . '</th><th>Created</th><th></th></tr>';
     foreach (wb_users() as $u) {
-      echo '<tr><td>' . wb_e($u['login']) . '</td><td>' . wb_e($u['role']) . '</td><td>' . wb_e(substr($u['created'] ?? '', 0, 10)) . '</td><td><form method="post" action="?p=users" class="inline">' . csrf_field() . '<input type="hidden" name="login" value="' . wb_e($u['login']) . '"><input type="password" name="password" aria-label="New password" placeholder="New password (12+)" minlength="12" style="width:200px" autocomplete="new-password"> <button name="action" value="password" style="margin:0">Set password</button>' . ($u['login'] !== $user['login'] ? ' <button class="danger" name="action" value="delete" style="margin:0" onclick="return confirm(\'Delete user?\')">' . tr('delete') . '</button>' : '') . '</form></td></tr>';
+      echo '<tr><td>' . wb_e($u['login']) . '</td><td>' . wb_e($u['role']) . '</td><td>' . wb_e(substr($u['created'] ?? '', 0, 10)) . '</td><td><form method="post" action="?p=users" class="inline">' . csrf_field() . '<input type="hidden" name="login" value="' . wb_e($u['login']) . '"><input type="password" name="password" aria-label="New password" placeholder="New password (12+)" minlength="12" style="width:200px" autocomplete="new-password"> <button name="action" value="password" style="margin:0">Set password</button>' . ($u['login'] !== $user['login'] ? ' <button class="danger" name="action" value="delete" style="margin:0" data-baddyy-confirm="Delete user?">' . tr('delete') . '</button>' : '') . '</form></td></tr>';
     }
     echo '</table><form class="card" style="margin-top:1rem" method="post" action="?p=users">' . csrf_field() . '<input type="hidden" name="action" value="add"><h2>Add user</h2><label for="nl">' . tr('user') . '</label><input id="nl" name="login" required pattern="[A-Za-z0-9._-]{3,40}"><label for="np">' . tr('password') . ' (12+)</label><input id="np" name="password" type="password" minlength="12" required autocomplete="new-password"><label for="nr">' . tr('role') . '</label><select id="nr" name="role"><option value="editor">Editor — texts, content, SEO, leads</option><option value="admin">Admin — everything</option></select><button>' . tr('new') . '</button></form>';
     layout_end(); break;
@@ -373,7 +406,7 @@ switch ($page) {
   case 'backups':
     layout_start(tr('backups'));
     echo '<form method="post" action="?p=backups">' . csrf_field() . '<button name="action" value="create">' . tr('create_backup') . '</button></form><p class="muted">A backup is made automatically before every change; the newest ' . (int)wb_config('backupsKeep', 20) . ' are kept.</p><table><tr><th>File</th><th></th></tr>';
-    foreach (wb_backups() as $b) echo '<tr><td>' . wb_e($b) . '</td><td><form method="post" action="?p=backups" class="inline" onsubmit="return confirm(\'Restore this backup?\')">' . csrf_field() . '<input type="hidden" name="name" value="' . wb_e($b) . '"><button name="action" value="restore" style="margin:0">' . tr('restore') . '</button></form></td></tr>';
+    foreach (wb_backups() as $b) echo '<tr><td>' . wb_e($b) . '</td><td><form method="post" action="?p=backups" class="inline" data-baddyy-confirm="Restore this backup?">' . csrf_field() . '<input type="hidden" name="name" value="' . wb_e($b) . '"><button name="action" value="restore" style="margin:0">' . tr('restore') . '</button></form></td></tr>';
     echo '</table>';
     layout_end(); break;
 

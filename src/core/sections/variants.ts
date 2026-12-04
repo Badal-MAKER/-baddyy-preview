@@ -113,15 +113,17 @@ const statsBand: Renderer = (s, ctx) =>
 
 const aboutEditorial: Renderer = (s, ctx) => {
   const img = asImg(s.props.image);
-  // Optional short clip from the project's own assets (/assets/….webm); the image becomes its poster.
   const video = ctx.str(asL(s.props.video));
+  const playable = /^\/assets\/[\w/-]+\.webm$/i.test(video);
   return shell(s, ctx, [
     h('div', { class: 'mx-auto max-w-4xl text-center' },
       para(s, ctx, 'eyebrow', EYEBROW_CLS),
       heading(s, ctx, 'heading', { className: 'sm:text-5xl' })),
-    /^\/assets\/[\w/-]+\.webm$/i.test(video)
-      ? h('video', { class: 'mx-auto mt-10 w-full max-w-3xl rounded-(--wb-radius)', src: ctx.asset(video), poster: img ? ctx.asset(img.src) : undefined, controls: true, playsinline: true, preload: 'metadata', 'aria-label': ctx.str(asL(s.props.heading)) })
-      : img ? h('div', { class: 'mt-12' }, image(ctx, s, img, 'image', 'aspect-[21/9] h-auto w-full rounded-(--wb-radius) object-cover', '(min-width: 1280px) 1200px, 100vw')) : null,
+    playable ? h('video', {
+      class: 'mx-auto mt-10 w-full max-w-3xl rounded-(--wb-radius)', src: ctx.asset(video),
+      poster: img ? ctx.asset(img.src) : undefined, controls: true, playsinline: true, preload: 'metadata',
+      'aria-label': ctx.str(asL(s.props.heading)),
+    }) : img ? h('div', { class: 'mt-12' }, image(ctx, s, img, 'image', 'aspect-[21/9] h-auto w-full rounded-(--wb-radius) object-cover', '(min-width: 1280px) 1200px, 100vw')) : null,
     paragraphs(s, ctx, 'body', cx('mx-auto mt-12 max-w-5xl gap-12 space-y-4 text-lg leading-relaxed lg:columns-2', mutedCls(s))),
     has(ctx, (s.props.cta as { label?: unknown } | undefined)?.label) ? h('div', { class: 'mt-10 text-center' }, button(s, ctx, 'cta', 'secondary')) : null,
   ]);

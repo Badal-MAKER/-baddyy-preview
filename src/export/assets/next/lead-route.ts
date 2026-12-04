@@ -42,6 +42,10 @@ export async function POST(req: NextRequest) {
     if (f.type === 'checkbox') v = v ? 'yes' : '';
     if (v.length > f.maxLength) return fail(422, `too_long:${f.name}`);
     if (f.required && !v) return fail(422, `required:${f.name}`);
+    if (f.type === 'date' && v) {
+      const date = new Date(v + 'T00:00:00Z');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== v) return fail(422, `date:${f.name}`);
+    }
     if (f.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return fail(422, `email:${f.name}`);
     if (f.type === 'select' && v && !(f.options ?? []).includes(v)) return fail(422, `option:${f.name}`);
     data[f.name] = v;

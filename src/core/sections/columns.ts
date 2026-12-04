@@ -11,10 +11,20 @@ import { asArr, asImg, asL, asLink, has, heading, image, isDarkBg, isObj, mutedC
 
 export type BlockKind = 'heading' | 'text' | 'image' | 'button' | 'link' | 'list';
 export const BLOCK_KINDS: BlockKind[] = ['heading', 'text', 'image', 'button', 'link', 'list'];
-export interface Block { kind: BlockKind; text?: Record<string, string>; image?: Record<string, unknown>; link?: { label: Record<string, string>; href: string } }
+export interface GridPosition { column: number; row: number; width: number }
+export interface Block { position?: GridPosition; kind: BlockKind; text?: Record<string, string>; image?: Record<string, unknown>; link?: { label: Record<string, string>; href: string } }
 export interface Column { blocks: Block[] }
 
 export const MAX_COLUMNS = 4;
+
+export function readGridPosition(value: unknown): GridPosition | undefined {
+  if (!isObj(value)) return undefined;
+  const { column, row, width } = value;
+  if (typeof column !== 'number' || !Number.isInteger(column) || column < 1 || column > 12
+    || typeof row !== 'number' || !Number.isInteger(row) || row < 1 || row > 48
+    || typeof width !== 'number' || !Number.isInteger(width) || width < 1 || width > 13 - column) return undefined;
+  return { column, row, width };
+}
 
 /** Columns as stored in props (tolerates partial / old data). */
 export function readColumns(props: Record<string, unknown>): Column[] {
@@ -121,7 +131,15 @@ export function columnsSection(s: Section, ctx: RenderCtx): VNode {
     head || has(ctx, s.props.intro) || has(ctx, s.props.eyebrow)
       ? h('div', { class: cx('mb-10 max-w-3xl', center && 'mx-auto text-center') }, para(s, ctx, 'eyebrow', 'mb-3 text-sm font-semibold uppercase tracking-widest text-accent'), head, para(s, ctx, 'intro', cx('mt-4 text-lg leading-relaxed', mutedCls(s))))
       : null,
-    h('div', { class: grid, 'data-wb-columns': String(n) },
+    s.variant === 'freeform' ? h('div', { class: 'wb-freeform', 'data-wb-columns': '12' },
+      cols.slice(0, n).flatMap((column, i) => asArr(column.blocks).map((block, j) => {
+        const position = readGridPosition(block.position);
+        const content = renderBlock(s, ctx, block, `cols.${i}.blocks.${j}`, hLevel);
+        if (!content) return null;
+        return h('div', { class: 'wb-freeform-block', 'data-wb-column': String(i + 1), style: position
+          ? `--wb-grid-column:${position.column};--wb-grid-row:${position.row};--wb-grid-width:${position.width}`
+          : undefined }, content);
+      }))) : h('div', { class: grid, 'data-wb-columns': String(n) },
       cols.slice(0, n).map((c, i) =>
         h('div', { class: cx('flex flex-col gap-5', i === spanAt && (n === 2 ? 'md:col-span-2' : 'lg:col-span-2')), 'data-wb-column': String(i + 1) },
           asArr(isObj(c) ? c.blocks : []).map((b, j) => renderBlock(s, ctx, b, `cols.${i}.blocks.${j}`, hLevel))))),

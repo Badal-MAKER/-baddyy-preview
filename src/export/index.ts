@@ -5,11 +5,13 @@
 import { findWithdrawn, WithdrawnMaterialError, type Site } from '../core';
 import { exportHtml } from './html';
 import { exportNext } from './next';
-import { exportPhp } from './php';
+import { addPhpDeployment, exportPhp, phpUpdateFiles } from './php';
+import { addExportPassport, type ExportPassportOptions } from './passport';
 import { sanitizeFileName, type ExportOptions, type ExportResult, type ExportTarget } from './files';
 import { zipFiles } from './zip';
 
 export * from './files';
+export { passportCopy } from './passport';
 export { exportHtml } from './html';
 export { exportPhp, sha256 } from './php';
 export { exportNext, NEXT_VERSIONS } from './next';
@@ -28,8 +30,26 @@ export function exportSite(site: Site, target: ExportTarget, opts: ExportOptions
 
 export interface ZipExport extends ExportResult { zip: Uint8Array; fileName: string }
 
-export function exportZip(site: Site, target: ExportTarget, opts: ExportOptions): ZipExport {
+export type ZipExportOptions = Omit<ExportPassportOptions, 'target'>;
+
+export function prepareExportFiles(
+  site: Site, target: ExportTarget, opts: ExportOptions, passport: ZipExportOptions = { language: 'en', qaErrors: 0 },
+): ExportResult {
+  if (passport.update && target !== 'php') throw new Error('Only PHP has an update archive');
   const r = exportSite(site, target, opts);
-  const base = `${sanitizeFileName(site.meta.name)}-${target}`;
+  if (passport.update) {
+    phpUpdateFiles(r.files);
+    r.secrets = [];
+  }
+  if (target === 'php') addPhpDeployment(r.files, site);
+  addExportPassport(r.files, { ...passport, target });
+  return r;
+}
+
+export function exportZip(
+  site: Site, target: ExportTarget, opts: ExportOptions, passport: ZipExportOptions = { language: 'en', qaErrors: 0 },
+): ZipExport {
+  const r = prepareExportFiles(site, target, opts, passport);
+  const base = `${sanitizeFileName(site.meta.name)}-${passport.update ? 'php-update' : target}`;
   return { ...r, zip: zipFiles(r.files, base), fileName: `${base}.zip` };
 }

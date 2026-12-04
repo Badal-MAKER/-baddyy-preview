@@ -20,6 +20,7 @@ export interface FieldDef {
   maxItems?: number;
   /** Shown only in Pro mode. */
   pro?: boolean;
+  variants?: readonly string[];
 }
 
 export interface SectionMeta {
@@ -55,7 +56,7 @@ export const SECTIONS: Record<SectionType, SectionMeta> = {
     type: 'hero', label: { ru: 'Первый экран', en: 'Hero' }, category: 'intro', variants: ['split', 'centered', 'image-bg', 'editorial', 'tabs', 'photo-panel'], columns: [1, 1], single: true,
     fields: [EYEBROW, f('heading', 'Главный заголовок (H1)', 'Main heading (H1)', 'text', { max: 80 }), f('subheading', 'Подзаголовок', 'Subheading', 'textarea', { max: 220 }), linkF('primaryCta', 'Основная кнопка', 'Primary button'), linkF('secondaryCta', 'Вторая кнопка', 'Secondary button'), f('image', 'Изображение', 'Image', 'image'),
       // Variant "tabs": up to four tabs, each switching the photo, description, link and photo annotations.
-      f('tabs', 'Вкладки (вариант «tabs»)', 'Tabs (variant “tabs”)', 'list', { maxItems: 4, item: [f('label', 'Вкладка', 'Tab', 'text', { max: 30 }), f('title', 'Заголовок', 'Title', 'text', { max: 80 }), f('text', 'Описание', 'Description', 'textarea', { max: 280 }), f('image', 'Фото', 'Photo', 'image'), linkF('link', 'Ссылка', 'Link'), f('notes', 'Аннотации на фото', 'Photo annotations', 'list', { maxItems: 4, item: [f('label', 'Подпись', 'Label', 'text', { max: 30 }), f('value', 'Значение', 'Value', 'text', { max: 40 })] })] })],
+      f('tabs', 'Вкладки (вариант «tabs»)', 'Tabs (variant “tabs”)', 'list', { variants: ['tabs'], maxItems: 4, item: [f('label', 'Вкладка', 'Tab', 'text', { max: 30 }), f('title', 'Заголовок', 'Title', 'text', { max: 80 }), f('text', 'Описание', 'Description', 'textarea', { max: 280 }), f('image', 'Фото', 'Photo', 'image'), linkF('link', 'Ссылка', 'Link'), f('notes', 'Аннотации на фото', 'Photo annotations', 'list', { maxItems: 4, item: [f('label', 'Подпись', 'Label', 'text', { max: 30 }), f('value', 'Значение', 'Value', 'text', { max: 40 })] })] })],
     defaults: (L) => ({
       variant: 'split',
       props: {
@@ -95,7 +96,7 @@ export const SECTIONS: Record<SectionType, SectionMeta> = {
   },
   about: {
     type: 'about', label: { ru: 'О компании', en: 'About' }, category: 'content', variants: ['image-right', 'image-left', 'editorial'], columns: [1, 1],
-    fields: [EYEBROW, HEAD, f('body', 'Текст (абзацы через пустую строку)', 'Body (blank line = new paragraph)', 'textarea', { max: 2400 }), f('image', 'Изображение', 'Image', 'image'), linkF('cta', 'Кнопка', 'Button')],
+    fields: [EYEBROW, HEAD, f('body', 'Текст (абзацы через пустую строку)', 'Body (blank line = new paragraph)', 'textarea', { max: 2400 }), f('image', 'Изображение', 'Image', 'image'), f('video', 'Видео WebM (путь к ресурсу)', 'WebM video asset path', 'text'), linkF('cta', 'Кнопка', 'Button')],
     defaults: (L) => ({ variant: 'image-right', props: { eyebrow: L('About us', 'О нас'), heading: L('Our story', 'Наша история'), body: L('Tell your story in two or three short paragraphs.\n\nFocus on facts: who you are, where you work and what you are proud of.', 'Расскажите свою историю в двух-трёх коротких абзацах.\n\nОпирайтесь на факты: кто вы, где работаете и чем гордитесь.'), image: IMG(2, L('Team at work', 'Команда за работой')) } }),
   },
   services: {
@@ -167,7 +168,7 @@ export const SECTIONS: Record<SectionType, SectionMeta> = {
   },
   schedule: {
     type: 'schedule', label: { ru: 'Расписание', en: 'Schedule' }, category: 'data', variants: ['list', 'cards', 'timeline'], columns: [1, 1],
-    fields: [EYEBROW, HEAD, INTRO, f('allLabel', 'Кнопка «Все залы»', '"All halls" chip', 'text', { max: 20 }), f('days', 'Дни', 'Days', 'list', { maxItems: 10, item: [f('label', 'День', 'Day', 'text', { max: 60 }), f('sessions', 'Сессии', 'Sessions', 'list', { maxItems: 30, item: [f('time', 'Время', 'Time', 'text', { max: 20 }), f('title', 'Тема', 'Title', 'text', { max: 120 }), f('speaker', 'Спикер', 'Speaker', 'text', { max: 80 }), f('room', 'Зал', 'Hall', 'text', { max: 40 })] })] })],
+    fields: [EYEBROW, HEAD, INTRO, linkF('booking', 'Ссылка на бронирование или заявку', 'Booking or request link'), f('allLabel', 'Кнопка «Все залы»', '"All halls" chip', 'text', { max: 20 }), f('days', 'Дни', 'Days', 'list', { maxItems: 10, item: [f('label', 'День', 'Day', 'text', { max: 60 }), f('sessions', 'Сессии', 'Sessions', 'list', { maxItems: 30, item: [f('time', 'Время', 'Time', 'text', { max: 20 }), f('title', 'Тема', 'Title', 'text', { max: 120 }), f('speaker', 'Спикер', 'Speaker', 'text', { max: 80 }), f('room', 'Зал', 'Hall', 'text', { max: 40 })] })] })],
     defaults: (L) => ({ props: { heading: L('Schedule', 'Расписание'), allLabel: L('All halls', 'Все залы'), days: [{ label: L('Day 1', 'День 1'), sessions: [{ time: L('10:00'), title: L('Opening keynote', 'Открытие'), speaker: L('Host', 'Ведущий'), room: L('Main hall', 'Главный зал') }] }] } }),
   },
   links: {
@@ -218,9 +219,14 @@ export const SECTIONS: Record<SectionType, SectionMeta> = {
     }),
   },
   selection: {
-    type: 'selection', label: { ru: 'Карточки с выбором', en: 'Selectable cards' }, category: 'conversion', variants: ['single', 'multiple', 'compact'], columns: [1, 1],
-    fields: [HEAD, INTRO, f('groupLabel', 'Первый фильтр', 'First filter', 'text'), f('attributeLabel', 'Второй фильтр', 'Second filter', 'text'), f('selectionKey', 'Общий ключ выбора', 'Shared selection key', 'text', { pro: true }), f('pickLabel', 'Кнопка выбора', 'Select button', 'text'), f('selectionTitle', 'Заголовок выбора', 'Selection heading', 'text'), linkF('action', 'Продолжить', 'Continue'),
-      f('items', 'Карточки', 'Cards', 'list', { maxItems: 12, item: [f('key', 'Идентификатор (уникальный)', 'Unique identifier', 'text'), f('title', 'Название', 'Title', 'text'), f('spec', 'Характеристики', 'Specification', 'textarea'), f('group', 'Первая группа', 'First filter value', 'text'), f('attribute', 'Вторая группа', 'Second filter value', 'text'), f('image', 'Фотография', 'Photo', 'image'), linkF('detail', 'Подробнее', 'Details')] })],
+    type: 'selection', label: { ru: 'Карточки с выбором', en: 'Selectable cards' }, category: 'conversion',
+    variants: ['single', 'multiple', 'compact'], columns: [1, 1],
+    fields: [HEAD, INTRO, f('groupLabel', 'Первый фильтр', 'First filter', 'text'), f('attributeLabel', 'Второй фильтр', 'Second filter', 'text'),
+      f('selectionKey', 'Общий ключ выбора', 'Shared selection key', 'text', { pro: true }), f('pickLabel', 'Кнопка выбора', 'Select button', 'text'), f('selectionTitle', 'Заголовок выбора', 'Selection heading', 'text'), linkF('action', 'Продолжить', 'Continue'),
+      f('items', 'Карточки', 'Cards', 'list', { maxItems: 12, item: [
+        f('key', 'Идентификатор (уникальный)', 'Unique identifier', 'text'), f('title', 'Название', 'Title', 'text'), f('spec', 'Характеристики', 'Specification', 'textarea'),
+        f('group', 'Первая группа', 'First filter value', 'text'), f('attribute', 'Вторая группа', 'Second filter value', 'text'), f('image', 'Фотография', 'Photo', 'image'), linkF('detail', 'Подробнее', 'Details'),
+      ] })],
     defaults: (L) => ({ variant: 'multiple', props: { heading: L('Explore options', 'Посмотрите варианты'), groupLabel: L('Type', 'Тип'), attributeLabel: L('Size', 'Размер'), pickLabel: L('Select', 'Выбрать'), selectionTitle: L('Your selection', 'Ваш выбор'), items: [] } }),
   },
   shop: {
@@ -252,7 +258,7 @@ export const SECTIONS: Record<SectionType, SectionMeta> = {
     }),
   },
   columns: {
-    type: 'columns', label: { ru: 'Колонки с блоками', en: 'Columns & blocks' }, category: 'content', variants: ['equal', 'wide-left', 'wide-right'], columns: [1, 4],
+    type: 'columns', label: { ru: 'Колонки с блоками', en: 'Columns & blocks' }, category: 'content', variants: ['equal', 'wide-left', 'wide-right', 'freeform'], columns: [1, 4],
     fields: [EYEBROW, HEAD, INTRO, f('cols', 'Колонки и блоки', 'Columns & blocks', 'blocks')],
     defaults: (L) => ({ variant: 'equal', props: { cols: [
       { blocks: [
@@ -269,19 +275,6 @@ export const SECTIONS: Record<SectionType, SectionMeta> = {
 };
 
 export const SECTION_TYPES = Object.keys(SECTIONS) as SectionType[];
-
-/**
- * Раскладки, привязанные к своим шаблонам (их добавляют пакеты каталога 2026: hero «aether», «flagship» и т. п.).
- * Они рисуются только с данными своего шаблона, поэтому в выборе раскладки показываются лишь секции,
- * которые уже в ней. Схема и guardrails по-прежнему принимают их как допустимые значения.
- */
-export const BOUND_VARIANTS: Partial<Record<SectionType, Set<string>>> = {};
-
-/** Раскладки, которые можно предложить секции в редакторе. */
-export function selectableVariants(type: SectionType, current: string): string[] {
-  const bound = BOUND_VARIANTS[type];
-  return SECTIONS[type].variants.filter((v) => !bound?.has(v) || v === current);
-}
 
 /** Build an LText factory for a site's locales from en/ru seeds (other locales get the English text). */
 export function lFactory(locales: string[]) {

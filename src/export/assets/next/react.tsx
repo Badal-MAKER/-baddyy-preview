@@ -3,6 +3,7 @@ import { createElement, Fragment, type ReactNode } from 'react';
 import { isElement, isRaw, type VNode } from './core/render/vnode';
 
 const ATTR: Record<string, string> = {
+  playsinline: "playsInline",
   class: 'className', for: 'htmlFor', tabindex: 'tabIndex', maxlength: 'maxLength', minlength: 'minLength', autocomplete: 'autoComplete',
   fetchpriority: 'fetchPriority', datetime: 'dateTime', hreflang: 'hrefLang', novalidate: 'noValidate', readonly: 'readOnly',
   'stroke-width': 'strokeWidth', 'stroke-linecap': 'strokeLinecap', 'stroke-linejoin': 'strokeLinejoin', viewbox: 'viewBox', srcset: 'srcSet', crossorigin: 'crossOrigin', colspan: 'colSpan', rowspan: 'rowSpan',

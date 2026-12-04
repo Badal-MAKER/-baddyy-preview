@@ -1,0 +1,3 @@
+@import "./tailwind.input.css.txt";
+/* Series utility strings used by static HTML/PHP exports. */
+@source "../../catalogue/industrial/template.js";

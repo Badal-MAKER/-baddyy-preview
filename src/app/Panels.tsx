@@ -8,7 +8,7 @@ import {
   addLocale, applyPreset, contrast, findSection, findWithdrawn, replaceWithdrawn, type WithdrawnHit, FONT_STACKS, removeLocale, serializeSite, seoTitle, setTheme, t, THEME_PRESETS, themeContrastIssues,
   updatePage, updateSection, type AdminPreset, type FontId, type Site,
 } from '../core';
-import { exportZip, type ExportTarget } from '../export';
+import { exportZip, passportCopy, type ExportTarget } from '../export';
 import { checkDomain, checkHttps, dnsPlan, HOSTING_TARGETS, isIPv4, publishGuide, verifyDnsPlan, type HostingId, type RecordStatus } from '../publish';
 import { autoFix, runQaCycle, audit, type CycleResult, type Report } from '../qa';
 import { responsiveCheck } from './Canvas';
@@ -468,6 +468,7 @@ export function WithdrawnNotice({ hits }: { hits: WithdrawnHit[] }) {
 
 export function ExportPanel() {
   const site = useApp((s) => s.site)!;
+  const lang = useApp((s) => s.lang);
   const ent = useApp((s) => s.ent);
   const platform = useApp((s) => s.platform)!;
   const [busy, setBusy] = useState<ExportTarget | null>(null);
@@ -479,7 +480,7 @@ export function ExportPanel() {
     { id: 'next', feature: 'export.next', title: 'Next.js (App Router + TS)', desc: T('Роутинг, Metadata API, /admin, Docker.', 'Routing, Metadata API, /admin, Docker.') },
   ];
   const withdrawn = findWithdrawn(site);
-  async function run(id: ExportTarget, feature: 'export.html' | 'export.php' | 'export.next') {
+  async function run(id: ExportTarget, feature: 'export.html' | 'export.php' | 'export.next', update = false) {
     if (withdrawn.length) { toast(T('Сначала замените материалы снятого шаблона (см. выше)', 'Replace the withdrawn template material first (see above)')); return; }
     if (!requireFeature(feature)) return;
     setBusy(id);
@@ -493,7 +494,7 @@ export function ExportPanel() {
       const qa = audit(site, id, opts);
       setLastQa(qa);
       if (qa.errors > 0 && !confirm(T(`QA нашёл ошибок: ${qa.errors}. Экспортировать всё равно? (Рекомендуем сначала «Проверка» → Auto-Fix.)`, `QA found ${qa.errors} errors. Export anyway? (We recommend QA → Auto-Fix first.)`))) return;
-      const z = exportZip(site, id, opts);
+      const z = exportZip(site, id, opts, { language: lang, qaErrors: qa.errors, update });
       const r = await platform.saveFile(z.fileName, z.zip, 'application/zip');
       setSecrets(z.secrets);
       await snapshotNow(`export-${id}`);
@@ -505,13 +506,20 @@ export function ExportPanel() {
       <Section title={T('Мульти-экспорт в ZIP', 'Multi-export to ZIP')}>
         {withdrawn.length ? <WithdrawnNotice hits={withdrawn} /> : null}
         <div className="space-y-3">
-          {targets.map((x) => (
+          {targets.map((x) => { const passport = passportCopy(x.id, lang); return (
             <div key={x.id} className="rounded-xl bg-slate-950/60 p-3 ring-1 ring-slate-800">
               <div className="flex items-center justify-between gap-2"><p className="text-sm font-semibold text-white">{x.title}</p>{ent.can(x.feature) ? <Badge tone="green">✓</Badge> : <Badge tone="indigo">{x.id === 'next' ? 'Studio' : 'Pro'}</Badge>}</div>
               <p className="mt-1 text-xs text-slate-400">{x.desc}</p>
               <Button size="sm" className="mt-2" disabled={!!busy || withdrawn.length > 0} onClick={() => run(x.id, x.feature)}>{busy === x.id ? '…' : ent.can(x.feature) ? T('Экспортировать ZIP', 'Export ZIP') : `🔒 ${T('Открыть', 'Unlock')}`}</Button>
+              {x.id === 'php' && ent.can(x.feature) ? <Button size="sm" variant="secondary" className="mt-2" disabled={!!busy || withdrawn.length > 0} onClick={() => run(x.id, x.feature, true)}>{T('ZIP для обновления PHP', 'PHP update ZIP')}</Button> : null}
+              <details className="mt-2 text-xs text-slate-400">
+                <summary>{T('Паспорт экспорта', 'Export passport')}</summary>
+                <p>{passport.requirements}</p>
+                <p>{passport.forms}</p>
+                <p><code>export-report.json</code></p>
+              </details>
             </div>
-          ))}
+          ); })}
         </div>
         {!ent.can('branding.remove') ? <p className="mt-3 text-[11px] text-slate-500">{T('Бесплатный тариф добавляет пометку «Made with webstudio Baddyy». Pro и выше — без пометки.', 'The free plan adds a "Made with webstudio Baddyy" badge. Pro and above remove it.')}</p> : null}
         {site.admin.enabled && !ent.can('admin') ? <p className="mt-1 text-[11px] text-amber-300">{T('/admin включится в экспорт после перехода на Studio.', '/admin is included once you are on Studio.')}</p> : null}

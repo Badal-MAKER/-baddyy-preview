@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const input = resolve(root, 'src/export/assets/tailwind.input.css');
+const input = resolve(root, 'src/export/assets/tailwind.build.css');
 const outCss = resolve(root, 'node_modules/.tmp/export.css');
 mkdirSync(dirname(outCss), { recursive: true });
 execFileSync(process.execPath, [resolve(root, 'node_modules/@tailwindcss/cli/dist/index.mjs'), '-i', input, '-o', outCss, '--minify'], { stdio: 'inherit', cwd: root });

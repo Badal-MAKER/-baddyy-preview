@@ -8,9 +8,15 @@ declare(strict_types=1);
 if (!defined('WB_ROOT')) define('WB_ROOT', dirname(__DIR__));
 define('WB_DATA', WB_ROOT . '/data');
 
-$WB_CONFIG = require WB_DATA . '/config.php';
-
-function wb_config(string $k, $default = null) { global $WB_CONFIG; return $WB_CONFIG[$k] ?? $default; }
+function wb_config(string $k, $default = null) {
+  static $config = null;
+  if ($config === null) {
+    $config = require WB_DATA . '/config.php';
+    $build = WB_DATA . '/build-config.php';
+    if (is_file($build)) $config = array_replace($config, require $build);
+  }
+  return $config[$k] ?? $default;
+}
 
 function wb_e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8'); }
 
@@ -107,39 +113,105 @@ final class WbSqliteStore implements WbStore {
 }
 
 final class WbJsonStore implements WbStore {
-  private array $d;
-  public function __construct(private string $path) {
-    $this->d = is_file($path) ? (json_decode((string)file_get_contents($path), true) ?: []) : [];
-    $this->d += ['kv' => [], 'items' => [], 'leads' => [], 'hits' => []];
-  }
+  public function __construct(private string $path) {}
   public function file(): string { return $this->path; }
-  private function save(): void {
-    $tmp = $this->path . '.tmp';
-    file_put_contents($tmp, json_encode($this->d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
-    rename($tmp, $this->path);
+  private function decode(string $raw): array {
+    $data = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+    if (!is_array($data)) throw new RuntimeException('Invalid JSON store');
+    $data += ['kv' => [], 'items' => [], 'leads' => [], 'hits' => []];
+    foreach (['kv', 'items', 'leads', 'hits'] as $key) {
+      if (!is_array($data[$key])) throw new RuntimeException('Invalid JSON store section');
+    }
+    return $data;
   }
-  public function get(string $key): ?string { return isset($this->d['kv'][$key]) ? (string)$this->d['kv'][$key] : null; }
-  public function set(string $key, ?string $value): void { if ($value === null) unset($this->d['kv'][$key]); else $this->d['kv'][$key] = $value; $this->save(); }
-  public function overrides(): array { return $this->d['kv']; }
+  private function read(): array {
+    clearstatcache(true, $this->path);
+    if (!is_file($this->path)) return $this->decode('{}');
+    $raw = file_get_contents($this->path);
+    if ($raw === false) throw new RuntimeException('Could not read JSON store');
+    return $this->decode($raw);
+  }
+  private function change(callable $operation) {
+    // The sidecar inode is stable while successful writes replace the data inode.
+    $lock = fopen($this->path . '.lock', 'c');
+    if ($lock === false) throw new RuntimeException('Could not open JSON store lock');
+    $tmp = false;
+    try {
+      if (!flock($lock, LOCK_EX)) throw new RuntimeException('Could not lock JSON store');
+      $data = $this->read();
+      $result = $operation($data);
+      $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+      $tmp = tempnam(dirname($this->path), '.store-');
+      if ($tmp === false || file_put_contents($tmp, $json) !== strlen($json) || !rename($tmp, $this->path)) {
+        throw new RuntimeException('Could not commit JSON store');
+      }
+      return $result;
+    } finally {
+      if ($tmp !== false && is_file($tmp)) unlink($tmp);
+      fclose($lock);
+    }
+  }
+  public function replaceFromBackup(string $path): void {
+    $raw = file_get_contents($path);
+    if ($raw === false) throw new RuntimeException('Could not read JSON backup');
+    $snapshot = $this->decode($raw);
+    $this->change(function (array &$data) use ($snapshot) { $data = $snapshot; });
+  }
+  public function seed(array $items): void {
+    $this->change(function (array &$data) use ($items) {
+      if (!empty($data['seeded'])) return;
+      foreach ($items as $item) {
+        $key = $item['collection'] . ':' . $item['id'];
+        $data['items'][$key] ??= $item;
+      }
+      $data['seeded'] = true;
+    });
+  }
+  public function get(string $key): ?string { return $this->read()['kv'][$key] ?? null; }
+  public function updateKey(string $key, callable $replace): void {
+    $this->change(function (array &$d) use ($key, $replace) {
+      $value = $replace($d['kv'][$key] ?? null);
+      if ($value === null) unset($d['kv'][$key]); else $d['kv'][$key] = $value;
+    });
+  }
+  public function set(string $key, ?string $value): void { $this->updateKey($key, fn() => $value); }
+  public function overrides(): array { return $this->read()['kv']; }
   public function items(string $collection): array {
-    $list = array_values(array_filter($this->d['items'], fn($i) => $i['collection'] === $collection));
+    $list = array_values(array_filter($this->read()['items'], fn($i) => $i['collection'] === $collection));
     usort($list, fn($a, $b) => strcmp((string)($b['publishedAt'] ?? ''), (string)($a['publishedAt'] ?? '')));
     return $list;
   }
-  public function saveItem(array $it): void { $this->d['items'][$it['collection'] . ':' . $it['id']] = $it; $this->save(); }
-  public function deleteItem(string $collection, string $id): void { unset($this->d['items'][$collection . ':' . $id]); $this->save(); }
-  public function addLead(string $form, array $data): void { array_unshift($this->d['leads'], ['id' => bin2hex(random_bytes(8)), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c'), 'status' => 'new']); $this->save(); }
-  public function setLeadStatus(string $id, string $status): void { foreach ($this->d['leads'] as &$l) if ($l['id'] === $id) $l['status'] = $status; unset($l); $this->save(); }
-  public function leads(): array { return $this->d['leads']; }
-  public function deleteLead(string $id): void { $this->d['leads'] = array_values(array_filter($this->d['leads'], fn($l) => $l['id'] !== $id)); $this->save(); }
+  public function saveItem(array $it): void {
+    $this->change(function (array &$d) use ($it) { $d['items'][$it['collection'] . ':' . $it['id']] = $it; });
+  }
+  public function deleteItem(string $collection, string $id): void {
+    $this->change(function (array &$d) use ($collection, $id) { unset($d['items'][$collection . ':' . $id]); });
+  }
+  public function addLead(string $form, array $data): void {
+    $this->change(function (array &$d) use ($form, $data) {
+      array_unshift($d['leads'], ['id' => bin2hex(random_bytes(8)), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c'), 'status' => 'new']);
+    });
+  }
+  public function setLeadStatus(string $id, string $status): void {
+    $this->change(function (array &$d) use ($id, $status) {
+      foreach ($d['leads'] as &$lead) if ($lead['id'] === $id) $lead['status'] = $status;
+    });
+  }
+  public function leads(): array { return $this->read()['leads']; }
+  public function deleteLead(string $id): void {
+    $this->change(function (array &$d) use ($id) {
+      $d['leads'] = array_values(array_filter($d['leads'], fn($lead) => $lead['id'] !== $id));
+    });
+  }
   public function hit(string $bucket, int $windowSec, int $max): bool {
-    $now = time();
-    $this->d['hits'] = array_values(array_filter($this->d['hits'], fn($h) => $h['at'] >= $now - 86400));
-    $n = count(array_filter($this->d['hits'], fn($h) => $h['bucket'] === $bucket && $h['at'] >= $now - $windowSec));
-    if ($n >= $max) return false;
-    $this->d['hits'][] = ['bucket' => $bucket, 'at' => $now];
-    $this->save();
-    return true;
+    return $this->change(function (array &$d) use ($bucket, $windowSec, $max) {
+      $now = time();
+      $d['hits'] = array_values(array_filter($d['hits'], fn($h) => $h['at'] >= $now - 86400));
+      $count = count(array_filter($d['hits'], fn($h) => $h['bucket'] === $bucket && $h['at'] >= $now - $windowSec));
+      if ($count >= $max) return false;
+      $d['hits'][] = ['bucket' => $bucket, 'at' => $now];
+      return true;
+    });
   }
 }
 
@@ -148,11 +220,15 @@ function wb_store(): WbStore {
   if ($store) return $store;
   if (!is_dir(WB_DATA . '/backups')) @mkdir(WB_DATA . '/backups', 0750, true);
   $fresh = false;
-  if (extension_loaded('pdo_sqlite')) {
-    $fresh = !is_file(WB_DATA . '/site.sqlite');
+  $sqlite = is_file(WB_DATA . '/site.sqlite');
+  $json = is_file(WB_DATA . '/store.json');
+  if ($sqlite && $json) throw new RuntimeException('Both storage backends exist');
+  if ($sqlite && !extension_loaded('pdo_sqlite')) throw new RuntimeException('Existing SQLite installation requires PDO SQLite');
+  if (!$json && extension_loaded('pdo_sqlite')) {
+    $fresh = !$sqlite;
     $store = new WbSqliteStore(WB_DATA . '/site.sqlite');
   } else {
-    $fresh = !is_file(WB_DATA . '/store.json');
+    $fresh = !$json;
     $store = new WbJsonStore(WB_DATA . '/store.json');
   }
   if ($fresh) wb_seed($store);
@@ -161,9 +237,12 @@ function wb_store(): WbStore {
 
 /** First run: copy collection items from the export into the store. */
 function wb_seed(WbStore $s): void {
+  $items = [];
   foreach ((wb_json('collections.json') ?? []) as $c) {
-    foreach ($c['items'] as $it) $s->saveItem(['id' => $it['id'], 'collection' => $c['id'], 'slug' => $it['slug'], 'data' => $it['data'], 'publishedAt' => $it['publishedAt'] ?? null, 'draft' => $it['draft'] ?? false]);
+    foreach ($c['items'] as $it) $items[] = ['id' => $it['id'], 'collection' => $c['id'], 'slug' => $it['slug'], 'data' => $it['data'], 'publishedAt' => $it['publishedAt'] ?? null, 'draft' => $it['draft'] ?? false];
   }
+  if ($s instanceof WbJsonStore) $s->seed($items);
+  else foreach ($items as $item) $s->saveItem($item);
 }
 
 // ------------------------------------------------------------------ backups (auto-backup + rollback)
@@ -186,7 +265,12 @@ function wb_backups(): array {
 function wb_restore(string $name): bool {
   if (!preg_match('/^[\w.-]+\.bak$/', $name) || !is_file(WB_DATA . '/backups/' . $name)) return false;
   wb_backup('before-restore');
-  return copy(WB_DATA . '/backups/' . $name, wb_store()->file());
+  $store = wb_store();
+  if ($store instanceof WbJsonStore) {
+    $store->replaceFromBackup(WB_DATA . '/backups/' . $name);
+    return true;
+  }
+  return copy(WB_DATA . '/backups/' . $name, $store->file());
 }
 
 // ------------------------------------------------------------------ rendering helpers used by pages
@@ -273,14 +357,19 @@ function wb_save_users(array $users): void { wb_kv_set_json('sys.users', array_v
 function wb_find_user(string $login): ?array { foreach (wb_users() as $u) if (hash_equals($u['login'], $login)) return $u; return null; }
 
 function wb_log(string $user, string $action, string $detail = ''): void {
-  $log = wb_kv_json('sys.log', []);
-  array_unshift($log, ['at' => gmdate('c'), 'user' => $user, 'action' => $action, 'detail' => mb_substr($detail, 0, 300)]);
-  wb_kv_set_json('sys.log', array_slice($log, 0, 500));
+  $add = function (?string $raw) use ($user, $action, $detail): string {
+    $log = $raw === null ? [] : (json_decode($raw, true) ?: []);
+    array_unshift($log, ['at' => gmdate('c'), 'user' => $user, 'action' => $action, 'detail' => mb_substr($detail, 0, 300)]);
+    return json_encode(array_slice($log,0,500), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+  };
+  $store = wb_store();
+  if ($store instanceof WbJsonStore) $store->updateKey('sys.log', $add);
+  else $store->set('sys.log', $add($store->get('sys.log')));
 }
 
 // ------------------------------------------------------------------ integrations & analytics
 
-/** Exported defaults (site.json → config.php) overridden in /admin → Integrations. */
+/** Exported defaults (build-config.php) overridden in /admin → Integrations. */
 function wb_integrations(): array {
   $saved = wb_kv_json('sys.integrations', []);
   return array_merge(['gaId' => (string)wb_config('gaId', ''), 'gtmId' => (string)wb_config('gtmId', ''), 'webhookUrl' => (string)wb_config('webhookUrl', ''), 'telegramToken' => '', 'telegramChat' => ''], is_array($saved) ? $saved : []);

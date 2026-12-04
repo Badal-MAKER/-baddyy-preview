@@ -6,7 +6,7 @@
 import type { Section } from '../schema';
 import type { RenderCtx } from '../render/context';
 import { cx, h, raw, type VNode } from '../render/vnode';
-import { asArr, asImg, asL, asLink, button, cardCls, downloadAttr, has, heading, headingLevel, icon, image, isDarkBg, mutedCls, para, sectionIntro, shell } from './kit';
+import { asArr, asImg, asL, asLink, button, cardCls, downloadAttrs, has, heading, headingLevel, icon, image, isDarkBg, mutedCls, para, sectionIntro, shell } from './kit';
 import { formAction } from './form-action';
 
 type Renderer = (s: Section, ctx: RenderCtx) => VNode;
@@ -193,7 +193,7 @@ export const schedule: Renderer = (s, ctx) => {
 export const links: Renderer = (s, ctx) => {
   const avatar = asImg(s.props.avatar);
   const items = asArr(s.props.items);
-  const target = (l: NonNullable<ReturnType<typeof asLink>>) => ({ href: ctx.href(l.href), ...downloadAttr(l.href), ...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) });
+  const target = (l: NonNullable<ReturnType<typeof asLink>>) => ({ href: ctx.href(l.href), ...downloadAttrs(l.href), ...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) });
   if (s.variant === 'grid') {
     // Two-column tiles with the icon on top: fits 6–8 destinations on one phone screen.
     return shell(s, ctx,

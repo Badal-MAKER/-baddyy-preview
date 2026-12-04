@@ -12,9 +12,9 @@ import {
 import { formAction } from './form-action';
 import { curriculum, links, quiz, schedule, search, shop, statusBoard } from './library2';
 import { processNumbered, VARIANT_RENDERERS } from './variants';
+import { selection } from './selection';
 import { columnsSection } from './columns';
 import { DEMO_LABEL, isDemo } from '../demo';
-import { selection } from './selection';
 
 export { formAction };
 

@@ -3,6 +3,7 @@
  * lead API and an optional /admin. The site is rendered by the SAME core renderer the studio uses
  * (its sources are copied into lib/core), so admin edits of content/site.json render identically.
  */
+import { addAetherToNext } from '../catalogue/legacy/aether/next-export.js';
 import { serializeSite, type Site } from '../core';
 import ADMIN_ACTIONS from './assets/next/admin-actions.ts?raw';
 import ADMIN_CSV from './assets/next/admin-csv.ts?raw';
@@ -99,6 +100,7 @@ export function exportNext(site: Site, opts: ExportOptions): ExportResult {
   files.set('public/favicon.svg', faviconSvg(site));
   files.set('public/manifest.webmanifest', webManifest(site));
   for (const [k, v] of assetFiles(site)) files.set(`public/${k}`, v);
+  addAetherToNext(files, site);
 
   files.set('package.json', JSON.stringify({
     name: site.meta.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site',

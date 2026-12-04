@@ -50,7 +50,6 @@ export const Theme = z.object({
   colors: ColorTokens,
   fonts: z.object({ heading: FontId, body: FontId }),
   radius: z.enum(['none', 'sm', 'md', 'lg', 'full']).default('md'),
-  /** Shape of the main buttons; absent = same as `radius`. */
   buttonRadius: z.enum(['none', 'sm', 'md', 'lg', 'full']).optional(),
   spacing: z.enum(['compact', 'comfortable', 'spacious']).default('comfortable'),
   container: z.number().int().min(960).max(1440).default(1200),
@@ -67,11 +66,21 @@ export type SectionType = z.infer<typeof SectionType>;
 export const BgToken = z.enum(['background', 'surface', 'primary', 'secondary', 'dark']);
 export const Space = z.enum(['none', 'sm', 'md', 'lg', 'xl']);
 
+const ResponsiveSectionStyle = z.object({
+  paddingY: Space.optional(),
+  hidden: z.boolean().optional(),
+});
+
 export const SectionStyle = z.object({
   background: BgToken.default('background'),
   paddingY: Space.default('lg'),
   columns: z.number().int().min(1).max(6).default(3),
   align: z.enum(['left', 'center']).default('left'),
+  responsive: z.object({
+    phone: ResponsiveSectionStyle.optional(),
+    tablet: ResponsiveSectionStyle.optional(),
+  }).optional(),
+  entrance: z.enum(['fade', 'rise']).optional(),
   /** Pro mode: semantic heading level of the section title (H1 is reserved for the page hero). */
   headingLevel: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
 });

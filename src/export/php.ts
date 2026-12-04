@@ -3,6 +3,7 @@ import { escapeHtml, phpString, renderDocument, seoTitle, serializeSite, t, type
 import { SECTIONS } from '../core';
 import ADMIN_PHP from './assets/php/admin.php?raw';
 import BOOTSTRAP_PHP from './assets/php/bootstrap.php?raw';
+import PREFLIGHT_PHP from './assets/php/preflight.php?raw';
 import FORM_PHP from './assets/php/form.php?raw';
 import SITEMAP_PHP from './assets/php/sitemap.php?raw';
 import {
@@ -143,8 +144,6 @@ export function exportPhp(site: Site, opts: ExportOptions): ExportResult {
     baseUrl: site.meta.baseUrl,
     locales: site.meta.locales,
     defaultLocale: site.meta.defaultLocale,
-    secret: random(32),
-    setupTokenHash: sha256hex,
     backupsKeep: site.admin.backupsKeep,
     adminPreset: site.admin.preset,
     adminBrand: opts.adminBrand || 'webstudio Baddyy',
@@ -153,7 +152,8 @@ export function exportPhp(site: Site, opts: ExportOptions): ExportResult {
     gtmId: site.integrations.gtmId,
     webhookUrl: site.integrations.webhookUrl,
   };
-  files.set('data/config.php', `<?php\n// webstudio Baddyy — generated configuration. Keep this file private.\nreturn ${phpArray(cfg)};\n`);
+  files.set('data/build-config.php', `<?php\n// Generated settings. Replaced with each site build.\nreturn ${phpArray(cfg)};\n`);
+  files.set('data/config.php', `<?php\n// Installation credentials. Keep this file private and preserve it on update.\nreturn ${phpArray({ secret: random(32), setupTokenHash: sha256hex })};\n`);
   files.set('data/.htaccess', DENY);
   files.set('data/texts.json', JSON.stringify([...texts.values()], null, 1));
   files.set('data/pages.json', JSON.stringify(site.pages.map((p) => ({ id: p.id, slug: p.slug, title: p.title, description: p.description, noindex: p.noindex })), null, 1));
@@ -170,6 +170,39 @@ export function exportPhp(site: Site, opts: ExportOptions): ExportResult {
     secrets: opts.admin ? [{ label: '/admin setup token', value: setupToken }] : [],
     notes: opts.admin ? [] : ['Admin panel not included (enable it in project settings — Studio plan).'],
   };
+}
+
+export function addPhpDeployment(files: FileMap, site: Site): void {
+  const path = 'data/deployment.json';
+  files.set('inc/preflight.php', PREFLIGHT_PHP);
+  files.set(path, JSON.stringify({
+    schema: 1, projectId: site.id,
+    files: [...files.keys(), path].filter((name) => name !== 'data/config.php').sort(),
+  }, null, 2));
+}
+
+export function phpUpdateFiles(files: FileMap): void {
+  files.delete('data/config.php');
+  files.set('README.md', `# PHP site update
+
+Apply only to an existing Baddyy PHP site generated from this same project.
+Extract to staging and run php inc/preflight.php /path/to/live.
+Stop on a project, schema or storage mismatch. Pause writes, back up the site,
+and apply the update to a copy. Review obsoleteGeneratedFiles and quarantine
+obsolete generated files on that copy. Review old routes and admin files
+manually if the live installation predates the deployment inventory.
+Validate the staged tree before switching the document root.
+Keep data/config.php, the database or JSON store, and backups on the server.
+The update replaces data/build-config.php with the settings of the new build.
+On older installs this file takes precedence over the generated settings in
+data/config.php. Credentials and live overrides stay on the server.
+Reload the PHP workers (for example, PHP-FPM or Apache with mod_php) after
+extraction to clear OPcache and load the new build.
+This updates generated pages, assets and form definitions. Live collection items
+and content overrides remain in the existing store. Perform schema and backend
+migrations separately from a verified backup. Enable the included Apache
+access rules or the nginx/PHP-FPM deny rules from the Publish wizard.
+`);
 }
 
 function phpArray(v: unknown, indent = '  '): string {
