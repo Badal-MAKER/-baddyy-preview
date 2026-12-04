@@ -58,3 +58,30 @@ jobs:
       - run: node scripts/source-transfer-smoke.mjs ${{ matrix.browser }}
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+  server-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: PHP SQLite and update
+            args: php
+          - label: PHP JSON and update
+            args: php --json
+          - label: PHP SPRINT
+            args: php --sprint
+    name: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PHP CLI and storage extensions
+        run: sudo apt-get update && sudo apt-get install -y php8.3-cli php8.3-mbstring php8.3-sqlite3
+      - run: npm ci --ignore-scripts
+      - run: npm install --prefix .e2e/playwright --no-package-lock playwright@1.56.1
+      - run: .e2e/playwright/node_modules/.bin/playwright install --with-deps chromium
+      - run: node scripts/source-server-smoke.mjs ${{ matrix.args }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules

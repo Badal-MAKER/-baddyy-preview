@@ -36,7 +36,9 @@ describe('catalogue coverage: create → render → export ×3 → QA → materi
         qaErrors[kind] = r.errors;
       }
       expect(qaErrors).toEqual({ html: 0, php: 0, next: 0 });
-      const json = JSON.stringify(site);
+      // Generated identifiers are structural keys, so random IDs can contain words on the copy stop list.
+      const json = JSON.stringify(site, (key, value) =>
+        key === 'id' && typeof value === 'string' && /^(prj|pg|sec|itm)_[a-z0-9]+$/.test(value) ? undefined : value);
       const deny = json.match(DENY)?.[0] ?? '';
       expect(deny, 'stop list').toBe('');
       expect(findWithdrawn(site)).toEqual([]);
