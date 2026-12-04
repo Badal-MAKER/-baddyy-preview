@@ -1,3 +1,4 @@
+import { addApprovedToNext } from '../approved-studios/next-export.js';
 import { addLandingsToNext } from '../landing-studios/next-export.js';
 import {makePropertyRenderer} from './render.js';
 import {propertyCSS} from './styles.js';
@@ -5,6 +6,7 @@ import {propertyScript} from './template.js';
 
 export function addPropertyToNext(files,site) {
   addLandingsToNext(files,site);
+  addApprovedToNext(files,site);
   if (!site.pages.some(page=>page.sections.some(section=>section.type==='hero' && section.variant==='property-showcase'))) return;
   const path='lib/core/sections/library.ts';
   const library=files.get(path);

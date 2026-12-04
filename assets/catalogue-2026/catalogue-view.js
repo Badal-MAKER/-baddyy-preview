@@ -4,7 +4,8 @@ import { previewMetadata as realtyPreviews } from '../realty-studios/preview-met
 import { previewMetadata as linkBioPreviews } from '../linkbio-studios/preview-metadata.js';
 import { previewMetadata as educationPreviews } from '../education-studios/preview-metadata.js';
 import { previewMetadata as landingPreviews } from '../landing-studios/preview-metadata.js';
-const previewMetadata = {...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews};
+import { previewMetadata as approvedPreviews } from '../approved-studios/preview-metadata.js';
+const previewMetadata = {...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews};
 
 const pageSize = 6;
 const examples = [

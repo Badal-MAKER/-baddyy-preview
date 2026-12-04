@@ -43,7 +43,7 @@ async function openHomeTools(page) {
 
 async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'All 249 templates', exact: true }).waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'All 251 templates', exact: true }).waitFor({ timeout: 30000 });
   assert.equal(await page.locator('.baddyy-home-featured').getByRole('button', { name: /^View demo:/ }).count(), 4);
   await page.waitForFunction(() => {
     const img = document.querySelector('header .baddyy-logo img');
@@ -253,20 +253,52 @@ try {
   const categoryLinks = categories.getByRole('link');
   assert.equal(await categoryLinks.count(), 13);
   const counts = await categories.locator('.baddyy-niche-count').allTextContents();
-  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 249);
+  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 251);
   const inventory = await page.evaluate(async () => {
     const { b5: templates } = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id).sort();
   });
-  assert.equal(new Set(inventory).size, 249);
+  assert.equal(new Set(inventory).size, 251);
   const fingerprint = createHash('sha256').update(inventory.join('\n')).digest('hex');
-  assert.equal(fingerprint, '2d201fcc0376b12b324c609a72dc1d5ad001143482945847bb790b6a60c7c2ca');
+  assert.equal(fingerprint, '20347ed72df8949162f285c362d6e6d4a962c9057195513b4c4ec19b97ea62ee');
   assert.equal((await page.request.get(app.url + '/assets/catalogue-2026/thumbnails/clinic.webp')).status(), 404);
   const retiredDemo = await browser.newPage({locale:'en-US'});
   await retiredDemo.goto(app.url + '/?demo=template%3Aclinic', {waitUntil:'domcontentloaded'});
-  await retiredDemo.getByRole('button', {name:'All 249 templates', exact:true}).waitFor();
+  await retiredDemo.getByRole('button', {name:'All 251 templates', exact:true}).waitFor();
   assert.equal(await retiredDemo.getByRole('dialog').count(), 0);
   await retiredDemo.close();
+
+  const approved = await browser.newPage({locale:'en-US', viewport:{width:390,height:844}});
+  for (const [name,niche] of [['CURRENTS / 27','events'],['VESPER LAB','ecommerce']]) {
+    await approved.goto(app.url + '/?view=templates&niche=' + niche);
+    await approved.getByRole('button',{name:'View demo: '+name,exact:true}).click();
+    const demo = approved.getByRole('dialog');
+    await demo.getByRole('button',{name:'Phone 390',exact:true}).click();
+    const frame = demo.frameLocator('iframe');
+    const art = frame.locator('.bd-approved-art');
+    await art.waitFor({state:'attached'});
+    assert.ok(await art.evaluate(async image => { await image.decode(); return image.naturalWidth > 0; }));
+    assert.equal(await frame.locator('html').evaluate(html => html.scrollWidth <= html.clientWidth),true);
+    if (niche === 'events') {
+      await frame.getByRole('button',{name:'19 JUN',exact:true}).click();
+      await frame.getByText(/Real-time payment networks/).waitFor();
+      await frame.locator('.bd-current-agenda').getByRole('link',{name:'Get a pass'}).click();
+      assert.equal(await frame.locator('html').evaluate(() => location.hash),'#request');
+    } else {
+      await frame.getByRole('button',{name:'Morning',exact:true}).click();
+      await frame.getByRole('heading',{name:'Daylight Emulsion'}).waitFor();
+      await frame.getByRole('button',{name:'Add to bag'}).click();
+      assert.match(await frame.locator('[data-bag-total]').textContent(),/36/);
+      await frame.getByRole('button',{name:'Remove one'}).click();
+      await frame.getByText('Your bag is empty.').waitFor();
+    }
+    await demo.getByRole('button',{name:'Use template',exact:true}).click();
+    await approved.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).waitFor();
+    const id = await approved.evaluate(async () => (await import('/assets/index-BIh05mbW.js')).g().site.meta.templateId);
+    assert.equal(id, niche === 'events' ? 'currents-27' : 'vesper-lab');
+  }
+  await approved.close();
+
 
 
   await categories.locator('a[href*="niche=landing"]').click();
@@ -321,7 +353,7 @@ try {
   await search.waitFor();
   assert.equal(await niches.locator('option').count(), 14);
   assert.equal(await page.locator('#templates li').count(), 6);
-  await page.getByText('1–6 of 249', {exact:true}).waitFor();
+  await page.getByText('1–6 of 251', {exact:true}).waitFor();
   await niches.selectOption('b2b');
   await page.getByText('1–6 of 17', {exact:true}).waitFor();
   await page.getByRole('button', {name:'Next', exact:true}).click();
@@ -508,7 +540,7 @@ try {
   assert.equal(retiredProject.meta.templateId, 'clinic');
   const restored = await browser.newPage({locale:'en-US'});
   await restored.goto(app.url, {waitUntil:'domcontentloaded'});
-  await restored.getByRole('button', {name:'All 249 templates', exact:true}).waitFor();
+  await restored.getByRole('button', {name:'All 251 templates', exact:true}).waitFor();
   await restored.evaluate(async project => {
     const { g: getState } = await import('/assets/index-BIh05mbW.js');
     const storage = getState().platform.storage;
