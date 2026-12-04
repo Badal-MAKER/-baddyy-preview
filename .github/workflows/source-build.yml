@@ -20,13 +20,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Typecheck
         run: npm run typecheck
-        continue-on-error: true
       - name: Lint
         run: npm run lint
-        continue-on-error: true
       - name: Unit tests
         run: npm test
-        continue-on-error: true
       - name: Web build
         run: npm run build
       - name: Bundle report
