@@ -5,19 +5,21 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  applyPreset, createCtx, parseSite, renderSection, SECTION_TYPES, SECTIONS, serializeSite, RETIRED_TEMPLATES, THEME_PRESETS, themeContrastIssues, toHtml,
+  applyPreset, createCtx, parseSite, renderSection, SECTION_TYPES, SECTIONS, serializeSite, RETIRED_TEMPLATES, TEMPLATES, templateById, THEME_PRESETS, themeContrastIssues, toHtml,
   type Section, type Site,
 } from '../src/core';
 import { exportSite } from '../src/export';
 import { audit } from '../src/qa';
+import '../src/catalogue';
 
-const build = (id: string) => { const s = RETIRED_TEMPLATES.find((t) => t.id === id)!.build({ locales: ['en', 'ru'] }); s.meta.baseUrl = 'https://www.example.com'; s.seo.organization.email = 'hello@my-company.eu'; return s; };
+const build = (id: string) => { const s = templateById(id)!.build({ locales: ['en', 'ru'] }); s.meta.baseUrl = 'https://www.example.com'; s.seo.organization.email = 'hello@my-company.eu'; return s; };
 const reopen = (s: Site): Site => { const r = parseSite(JSON.parse(serializeSite(s))); if (!r.ok) throw new Error('schema'); return r.site; };
 const decode = (h: string) => h.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
-/** Where each section type naturally occurs: first catalogue template that has it (page sections or layout). */
+/** Where each section type naturally occurs: first template that has it (page sections or layout).
+ *  Сначала образцы первой версии (как раньше), затем каталог 2026 — для секций, которые есть только в нём (selection). */
 function host(type: Section['type']): { id: string; site: Site; pageIndex: number; sectionId: string } {
-  for (const t of RETIRED_TEMPLATES) {
+  for (const t of [...RETIRED_TEMPLATES, ...TEMPLATES]) {
     const site = build(t.id);
     if (type === 'header' || type === 'footer') { const l = site.layout[type]; if (l) return { id: t.id, site, pageIndex: 0, sectionId: l.id }; continue; }
     for (const [pageIndex, p] of site.pages.entries()) {
