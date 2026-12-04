@@ -6,7 +6,7 @@
 import type { Section } from '../schema';
 import type { RenderCtx } from '../render/context';
 import { cx, h, raw, type VNode } from '../render/vnode';
-import { asArr, asImg, asL, asLink, button, cardCls, has, heading, headingLevel, icon, image, isDarkBg, mutedCls, para, sectionIntro, shell } from './kit';
+import { asArr, asImg, asL, asLink, button, cardCls, downloadAttr, has, heading, headingLevel, icon, image, isDarkBg, mutedCls, para, sectionIntro, shell } from './kit';
 import { formAction } from './form-action';
 
 type Renderer = (s: Section, ctx: RenderCtx) => VNode;
@@ -151,6 +151,7 @@ export const schedule: Renderer = (s, ctx) => {
   const rooms = [...new Set(days.flatMap((d) => asArr(d.sessions).map((x) => ctx.str(asL(x.room)))).filter(Boolean))];
   return shell(s, ctx, [
     sectionIntro(s, ctx, { eyebrow: true }),
+    asLink(s.props.booking)?.href ? h('div', { class: 'mb-8' }, button(s, ctx, 'booking')) : null,
     rooms.length > 1
       ? h('div', { class: 'wb-filter mb-8 flex flex-wrap gap-2', role: 'group', 'aria-label': ctx.str(asL(s.props.filterLabel)) || 'Hall' },
           h('button', { type: 'button', class: 'wb-chip min-h-11 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-current', 'data-filter': '', 'aria-pressed': 'true' }, ctx.str(asL(s.props.allLabel)) || 'All'),
@@ -192,7 +193,7 @@ export const schedule: Renderer = (s, ctx) => {
 export const links: Renderer = (s, ctx) => {
   const avatar = asImg(s.props.avatar);
   const items = asArr(s.props.items);
-  const target = (l: NonNullable<ReturnType<typeof asLink>>) => ({ href: ctx.href(l.href), ...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) });
+  const target = (l: NonNullable<ReturnType<typeof asLink>>) => ({ href: ctx.href(l.href), ...downloadAttr(l.href), ...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) });
   if (s.variant === 'grid') {
     // Two-column tiles with the icon on top: fits 6–8 destinations on one phone screen.
     return shell(s, ctx,
@@ -240,8 +241,7 @@ export const links: Renderer = (s, ctx) => {
           if (!l) return null;
           return h('li', null, h('a', {
             class: cx('flex min-h-14 w-full items-center gap-3 rounded-(--wb-radius) px-5 py-3 text-left font-semibold shadow-sm transition hover:-translate-y-0.5', isDarkBg(s) ? 'bg-background text-text' : 'bg-primary text-on-primary'),
-            href: ctx.href(l.href),
-            ...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+            ...target(l),
             ...ctx.field(s, `items.${i}.label`),
           }, icon(it.icon, 'h-5 w-5 shrink-0'), h('span', { class: 'flex-1' }, ctx.text(s, `items.${i}.label`, l.label)), h('span', { 'aria-hidden': 'true' }, '→')));
         }))));

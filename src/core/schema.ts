@@ -50,6 +50,8 @@ export const Theme = z.object({
   colors: ColorTokens,
   fonts: z.object({ heading: FontId, body: FontId }),
   radius: z.enum(['none', 'sm', 'md', 'lg', 'full']).default('md'),
+  /** Shape of the main buttons; absent = same as `radius`. */
+  buttonRadius: z.enum(['none', 'sm', 'md', 'lg', 'full']).optional(),
   spacing: z.enum(['compact', 'comfortable', 'spacious']).default('comfortable'),
   container: z.number().int().min(960).max(1440).default(1200),
 });

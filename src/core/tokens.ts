@@ -115,6 +115,7 @@ export function themeCssVars(theme: Theme): Record<string, string> {
     '--wb-dark': luminance(c.background) > 0.5 ? '#0B0F19' : shade(c.background, 0.08),
     '--wb-on-dark': '#F5F7FB',
     '--wb-radius': RADIUS[theme.radius],
+    '--wb-button-radius': RADIUS[theme.buttonRadius ?? theme.radius],
     '--wb-container': `${theme.container}px`,
     '--wb-font-heading': FONT_STACKS[theme.fonts.heading],
     '--wb-font-body': FONT_STACKS[theme.fonts.body],

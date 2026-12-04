@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { preserveFunctionSource } from './build/preserve-function-source';
 
 /**
  * One codebase, three bundles. The platform implementation is chosen at build time so the
@@ -13,7 +14,7 @@ import tailwindcss from '@tailwindcss/vite';
 const IMPL: Record<string, string> = { windows: 'tauri', mobile: 'capacitor' };
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss()],
+  plugins: [preserveFunctionSource(fileURLToPath(new URL('./src/catalogue', import.meta.url))), react(), tailwindcss()],
   base: './',
   clearScreen: false,
   resolve: {

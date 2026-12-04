@@ -97,8 +97,8 @@ function renderBlock(s: Section, ctx: RenderCtx, b: Record<string, unknown>, pat
       if (!l || !ctx.str(l.label)) return null;
       const cls = b.kind === 'button'
         ? isDarkBg(s)
-          ? 'inline-flex min-h-11 items-center justify-center rounded-(--wb-radius) bg-background px-6 py-3 font-semibold text-text shadow-sm transition hover:opacity-90'
-          : 'inline-flex min-h-11 items-center justify-center rounded-(--wb-radius) bg-primary px-6 py-3 font-semibold text-on-primary shadow-sm transition hover:brightness-110'
+          ? 'inline-flex min-h-11 items-center justify-center rounded-(--wb-button-radius) bg-background px-6 py-3 font-semibold text-text shadow-sm transition hover:opacity-90'
+          : 'inline-flex min-h-11 items-center justify-center rounded-(--wb-button-radius) bg-primary px-6 py-3 font-semibold text-on-primary shadow-sm transition hover:brightness-110'
         : 'inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline';
       return h('div', null, h('a', { class: cls, href: ctx.href(l.href), ...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ...ctx.field(s, `${path}.link.label`) }, ctx.text(s, `${path}.link.label`, l.label)));
     }
