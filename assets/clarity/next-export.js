@@ -1,6 +1,6 @@
-import { createClarityRenderer } from './render.js';
-import { runClarity } from './browser.js';
-import { css } from './styles.js';
+import { createClarityRenderer } from './render.js?release=portal';
+import { runClarity } from './browser.js?release=portal';
+import { css } from './styles.js?release=portal';
 const id = 'clarity-clinic';
 const clarityScript = '(' + runClarity.toString() + ')();';
 export function addClarityToNext(files, site) {

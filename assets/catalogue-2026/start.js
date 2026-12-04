@@ -2,7 +2,7 @@ import { mountWorkspace } from "./workspace.js";
 import { registerOrbitPulse } from '../orbit-pulse/template.js';
 import { registerPopArcade } from '../pop-arcade/template.js';
 import { registerVortex } from '../vortex/template.js';
-import { registerClarity } from '../clarity/template.js';
+import { registerClarity } from '../clarity/template.js?release=portal';
 import { registerSprint } from '../sprint/template.js';
 import { registerPhaseLime } from '../phase-lime/template.js';
 import { registerApprovedStudios } from '../approved-studios/template.js';

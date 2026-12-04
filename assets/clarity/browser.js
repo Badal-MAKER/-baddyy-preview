@@ -34,6 +34,10 @@ export function runClarity() {
       const matches = options.filter(option =>
         (mode === 'video' ? option.dataset.video === 'true' : !location.value || option.dataset.location === location.value) &&
         words.every(word => option.dataset.search.toLowerCase().includes(word)));
+      const visible = new Set(matches.map(option => option.value));
+      root.querySelectorAll('[data-directory-item]').forEach(card => {
+        card.hidden = !visible.has(card.dataset.directoryItem);
+      });
       doctor.replaceChildren(doctor.options[0], ...matches);
       doctor.value = matches.some(option => option.value === selected) ? selected : (matches[0]?.value || '');
       get('search-result').textContent = matches.length
@@ -79,6 +83,11 @@ export function runClarity() {
       get('confirm').disabled = !time || !chosen;
       get('confirm').textContent = time ? t('Confirm ', 'Подтвердить ') + dateFormat.format(dates[date]) + ', ' + time : t('Select a time', 'Выберите время');
     }
+    root.querySelectorAll('a[href="#clarity-book"]').forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      root.querySelector('#clarity-book').scrollIntoView({block:'start'});
+      if (!doctor.disabled) doctor.focus({preventScroll:true});
+    }));
     query.addEventListener('input', filter);
     location.addEventListener('change', filter);
     doctor.addEventListener('change', reset);
@@ -102,6 +111,12 @@ export function runClarity() {
       const panel = get('chat');
       panel.hidden = !panel.hidden;
       get('nurse').setAttribute('aria-expanded', String(!panel.hidden));
+    });
+    const coverageTable = get('table-coverage');
+    coverageTable?.addEventListener('change', () => {
+      root.querySelectorAll('[data-table-price]').forEach(cell => {
+        cell.textContent = '$' + (coverageTable.value === 'insurance' ? '0' : cell.dataset.tablePrice);
+      });
     });
     const replies = {
       format:t('Choose In-clinic visit or Video visit to compare the demo options.','Выберите приём в клинике или видеовизит, чтобы сравнить демо-варианты.'),

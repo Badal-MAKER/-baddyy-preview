@@ -1,7 +1,7 @@
-// Clarity Clinic source commit 75e7b69, adapted to the published catalogue runtime.
-import { createClarityRenderer } from './render.js';
-import { runClarity } from './browser.js';
-import { css } from './styles.js';
+// Clarity Clinic module, adapted to the published catalogue runtime.
+import { createClarityRenderer } from './render.js?release=portal';
+import { runClarity } from './browser.js?release=portal';
+import { css } from './styles.js?release=portal';
 
 export function registerClarity(core) {
   const { b5: catalogue, bx: templates, S: sections, bn: renderers, bX: h, cd: raw,
@@ -22,6 +22,14 @@ export function registerClarity(core) {
       ['locations', 'Clinic locations', 'Филиалы клиники', 'Browse the Downtown, Riverside and North Park demo locations.', 'Посмотрите демо-филиалы в Центре, Речном районе и Северном парке.'],
       ['patients', 'Patients & visitors', 'Пациентам и посетителям', 'Preview the patient portal, bill payment, careers and physician referral entry points.', 'Посмотрите разделы личного кабинета, оплаты, вакансий и направлений.'],
       ['prices', 'Visit prices', 'Цены на визиты', 'Compare sample consultation prices for insurance and self-pay.', 'Сравните тестовые цены консультаций по страховке и при самооплате.'],
+      ['find-a-doctor', 'Find a doctor', 'Найти врача', 'Search and compare clinicians by specialty, service and location.', 'Найдите специалиста по услуге, направлению и району.'],
+      ['location-downtown', 'Downtown clinic', 'Клиника в центре', 'View the cardiology and imaging teams at the example Downtown branch.', 'Кардиология и диагностика в демонстрационном филиале в центре.'],
+      ['location-riverside', 'Riverside clinic', 'Клиника в Речном районе', 'Explore dermatology and preventive appointments at the sample Riverside branch.', 'Дерматология и профилактика в демонстрационном филиале в Речном районе.'],
+      ['location-north', 'North Park clinic', 'Клиника в Северном парке', 'Meet the paediatrics team at the sample North Park branch.', 'Педиатрия в демонстрационном филиале в Северном парке.'],
+      ['billing', 'Billing and payments', 'Счета и оплата', 'Review a demonstration statement and the billing workflow.', 'Посмотрите пример счёта и процесс оплаты.'],
+      ['patient-portal', 'Patient portal', 'Личный кабинет', 'Preview visits, statements and other patient portal sections.', 'Посмотрите разделы кабинета: визиты, счета и выписки.'],
+      ['careers', 'Careers at Clarity', 'Вакансии в Clarity', 'Explore example clinical and operations roles at Clarity Clinic.', 'Познакомьтесь с примерами вакансий клиники Clarity.'],
+      ['referrals', 'For referring physicians', 'Направляющим врачам', 'Explore the referral workflow and the Clarity specialty directory.', 'Посмотрите процесс направления и каталог специальностей Clarity.'],
   ];
   const clarityScript = '(' + runClarity.toString() + ')();';
   const clarityClinic = {
@@ -29,7 +37,7 @@ export function registerClarity(core) {
       description: { en: 'Medical portal with clinician search, six-day availability and clear visit pricing.', ru: 'Медицинский портал с поиском врачей, календарём и прозрачными ценами.' },
       build(settings) {
           return assertSite(buildTemplate(L => ({
-              id, name: 'Clarity Clinic', preset: 'paper', noHeader: true, nav: pages.map(([slug, en, ru]) => ['/' + slug, en, ru]), forms: [],
+              id, name: 'Clarity Clinic', preset: 'paper', noHeader: true, nav: pages.slice(0, 6).map(([slug, en, ru]) => ['/' + slug, en, ru]), forms: [],
               org: { email: '', phone: '' },
               themePatch: { colors: { background: '#f1f6fc', surface: '#ffffff', text: '#0d1d36', primary: '#1651ed', muted: '#52647b', secondary: '#e3edff', accent: '#913650' } },
               collections: [{
@@ -54,16 +62,22 @@ export function registerClarity(core) {
                                   } }]],
                   }, ...pages.map(([slug, en, ru, description, descriptionRu]) => ({
                       slug, title: [en, ru], description: [description, descriptionRu],
-                      sections: [['hero', { variant: 'centered', props: { heading: L(en, ru), subheading: L(description, descriptionRu),
-                                      primaryCta: { href: '/#clarity-book', label: L('Open demo booking', 'Открыть демо-запись') },
+                      sections: [['hero', { variant: id, props: { portalPage: slug, heading: L(en, ru), subheading: L(description, descriptionRu),
                                   } }]],
                   })), ...people.map(([key, , en, ru, specialty, specialtyRu, , , , , area]) => ({
                       slug: `care-${key}-${area}`,
                       title: [`${en} — ${specialty}, ${area}`, `${ru} — ${specialtyRu}`],
                       description: [`Explore ${specialty.toLowerCase()} and sample appointment options with ${en} in ${area}.`,
                           `${specialtyRu}: демо-профиль «${ru}», форматы визита и тестовое расписание.`],
-                      sections: [['hero', { variant: 'centered', props: { heading: L(en, ru), subheading: L(specialty, specialtyRu),
-                                      primaryCta: { href: '/#clarity-book', label: L('See demo availability', 'Посмотреть демо-слоты') },
+                      sections: [['hero', { variant: id, props: { portalPage: `care-${key}-${area}`, provider: key, heading: L(en, ru), subheading: L(specialty, specialtyRu),
+                                  } }]],
+                  })), ...people.map(([key, , name, , en, ru, , , , , area]) => ({
+                      slug: `specialty-${key}`,
+                      title: [`${en} — services and booking`, `${ru} — услуги и запись`],
+                      description: [`Compare ${en.toLowerCase()} appointment options with ${name} in ${area}.`,
+                          `${ru}: форматы визита и доступные варианты записи в демо-клинике.`],
+                      sections: [['hero', { variant: id, props: { portalPage: `specialty-${key}`, specialtyProvider: key,
+                                      heading: L(en, ru), subheading: L('Meet the care team and compare appointment options.', 'Познакомьтесь с командой и сравните варианты приёма.'),
                                   } }]],
                   }))],
           }), settings));

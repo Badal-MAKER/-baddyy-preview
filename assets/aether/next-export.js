@@ -1,4 +1,4 @@
-import { addClarityToNext } from '../clarity/next-export.js';
+import { addClarityToNext } from '../clarity/next-export.js?release=portal';
 import { addHorecaToNext } from '../horeca/next-export.js';
 import { addPropertyToNext } from '../property/next-export.js';
 import { addMedicalToNext } from '../medical/next-export.js';
