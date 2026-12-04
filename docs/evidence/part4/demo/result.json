@@ -1,0 +1,53 @@
+{
+  "finishedAt": "2026-11-29T11:13:55.557Z",
+  "steps": [
+    {
+      "group": "Демоданные",
+      "step": "Демо шаблона в каталоге: вымышленные цифры, отзывы и клиенты подписаны",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 метки (логотипы, цифры, отзывы)",
+      "actual": "⚑ Demo client names — fictional, replace with real ones | ⚑ Demo figures — replace with your own | ⚑ Demo reviews — fictional, replace with real ones",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Демоданные",
+      "step": "Холст: метки видны; в «Структуре» секции помечены «⚑ demo»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 метки, 3 пометки",
+      "actual": "метки: 3; пометки: 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Демоданные",
+      "step": "QA: предупреждение по каждой демо-секции (не ошибка, экспорт не блокирует)",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 предупреждения demo-content",
+      "actual": "3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Демоданные",
+      "step": "«Это мои данные» снимает пометку только с выбранной секции",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 метки и 2 пометки",
+      "actual": "метки: 2; пометки: 2",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Демоданные",
+      "step": "HTML-экспорт: меток демоданных нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 файлов с меткой",
+      "actual": "0 из 17",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Редактор",
+      "step": "Нет ошибок JS за весь сценарий",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    }
+  ]
+}

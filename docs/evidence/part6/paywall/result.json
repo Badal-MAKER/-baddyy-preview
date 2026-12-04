@@ -1,0 +1,165 @@
+{
+  "finishedAt": "2026-11-29T13:24:14.133Z",
+  "steps": [
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Нет панели SANDBOX и цен «(test)»",
+      "status": "ПРОЙДЕНО",
+      "expected": "ни одного упоминания",
+      "actual": "нет",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Free: «бесплатно, без ограничения по времени», без текста о ключе",
+      "status": "ПРОЙДЕНО",
+      "expected": "одна строка без ключа",
+      "actual": "строк: 1",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Подписки описаны как ключи на срок без автопродления, Lifetime — бессрочный ключ; без упоминаний магазинов приложений",
+      "status": "ПРОЙДЕНО",
+      "expected": "тексты ключей, без App Store / Google Play",
+      "actual": "ок",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Текущий тариф: «Free plan»",
+      "status": "ПРОЙДЕНО",
+      "expected": "Free plan",
+      "actual": "Current plan: Free Free plan",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "«Terms of Use» открывается из экрана тарифов и закрывается",
+      "status": "ПРОЙДЕНО",
+      "expected": "текст документа",
+      "actual": "2086 символов",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "«Privacy Policy» открывается из экрана тарифов и закрывается",
+      "status": "ПРОЙДЕНО",
+      "expected": "текст документа",
+      "actual": "2697 символов",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Free: экспорт PHP и Next закрыт (кнопка «Unlock»), HTML доступен",
+      "status": "ПРОЙДЕНО",
+      "expected": "HTML — Export ZIP; PHP, Next — Unlock",
+      "actual": "Export ZIP | 🔒 Unlock | 🔒 Unlock",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Нажатие на закрытый экспорт открывает тарифы с названием функции",
+      "status": "ПРОЙДЕНО",
+      "expected": "To unlock: …",
+      "actual": "",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Просроченный ключ отклоняется с понятной причиной",
+      "status": "ПРОЙДЕНО",
+      "expected": "The key has expired…",
+      "actual": "The key has expired. Renew your licence on the website.",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Ключ Pro на месяц активирован без сети; статус: дата окончания и «ключ не продлевается»",
+      "status": "ПРОЙДЕНО",
+      "expected": "Pro is active until … The key does not renew automatically.",
+      "actual": "Current plan: Pro — monthly Pro is active until 29 December 2026 at 13:23. The key does not renew automatically.",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Без сети: PHP-экспорт открыт и выполняется (ZIP скачан)",
+      "status": "ПРОЙДЕНО",
+      "expected": "ZIP PHP",
+      "actual": "Corvane-Trading-php.zip",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "После окончания ключа: Free («Free plan»), проекты на месте (3 из лимита 2)",
+      "status": "ПРОЙДЕНО",
+      "expected": "Free, «My projects (3/2)»",
+      "actual": "Current plan: Free Free plan · MY PROJECTS (3/2)",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "На Free проект сверх лимита открывается, правится и экспортируется в HTML; PHP и Next снова закрыты",
+      "status": "ПРОЙДЕНО",
+      "expected": "правка, HTML-ZIP, PHP — Unlock",
+      "actual": "Edited on Free after expiry · Export ZIP | 🔒 Unlock | 🔒 Unlock",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Релизная сборка (ключи)",
+      "step": "Новый (четвёртый) проект на Free не создаётся — открываются тарифы с причиной",
+      "status": "ПРОЙДЕНО",
+      "expected": "окно тарифов",
+      "actual": "true",
+      "env": "Chromium (Playwright) 1440×900; релизная веб-сборка без тестовых флагов, VITE_LICENSE_PUBLIC_KEY = одноразовая тестовая пара (значение не раскрывается)"
+    },
+    {
+      "group": "Тестовая сборка (адаптер)",
+      "step": "Тестовая сборка явно помечена: «покупки только имитируются», цены «(test)»",
+      "status": "ПРОЙДЕНО",
+      "expected": "пометки есть",
+      "actual": "",
+      "env": "Chromium (Playwright) 1440×900; тестовая сборка VITE_BILLING_SANDBOX=1 (тестовый адаптер)"
+    },
+    {
+      "group": "Тестовая сборка (адаптер)",
+      "step": "Тестовая покупка Pro: «активен, следующее продление …»",
+      "status": "ПРОЙДЕНО",
+      "expected": "renews on …",
+      "actual": "Current plan: Pro — monthly Pro is active, renews on 29 December 2026 at 13:24.",
+      "env": "Chromium (Playwright) 1440×900; тестовая сборка VITE_BILLING_SANDBOX=1 (тестовый адаптер)"
+    },
+    {
+      "group": "Тестовая сборка (адаптер)",
+      "step": "Автопродление отключено: «Pro активен до [дата]. Автопродление отключено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "Pro is active until … Auto-renew is off.",
+      "actual": "Current plan: Pro — monthly Pro is active until 29 December 2026 at 13:24. Auto-renew is off.",
+      "env": "Chromium (Playwright) 1440×900; тестовая сборка VITE_BILLING_SANDBOX=1 (тестовый адаптер)"
+    },
+    {
+      "group": "Тестовая сборка (адаптер)",
+      "step": "До окончания периода платный экспорт доступен",
+      "status": "ПРОЙДЕНО",
+      "expected": "PHP — Export ZIP",
+      "actual": "Export ZIP | Export ZIP | 🔒 Unlock",
+      "env": "Chromium (Playwright) 1440×900; тестовая сборка VITE_BILLING_SANDBOX=1 (тестовый адаптер)"
+    },
+    {
+      "group": "Тестовая сборка (адаптер)",
+      "step": "Истечение: Free, платный экспорт закрыт, проект открыт",
+      "status": "ПРОЙДЕНО",
+      "expected": "has ended — Free applies; PHP — Unlock",
+      "actual": "Current plan: Free Your subscription has ended — Free applies. Your projects and data are kept. · Export ZIP | 🔒 Unlock | 🔒 Unlock",
+      "env": "Chromium (Playwright) 1440×900; тестовая сборка VITE_BILLING_SANDBOX=1 (тестовый адаптер)"
+    },
+    {
+      "group": "Приложение",
+      "step": "Нет ошибок JS в обеих сборках",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "обе сборки"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "category": "b2b",
+ "rows": [
+  {
+   "id": "b2b-specialty-chemicals",
+   "name": "B2B · Chemicals distributor",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  }
+ ]
+}

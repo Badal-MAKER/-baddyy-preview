@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  webstudio Baddyy: plain HTTP is needed only to reach the user's OWN AI server (Ollama / LM Studio)
+  on a private LAN address such as http://192.168.1.10:11434. Android cannot whitelist IP ranges,
+  so cleartext is allowed at base level; every public request the app makes (DNS-over-HTTPS,
+  HTTPS checks, store billing) uses TLS. Declared in store/google-play/listing.json.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors><certificates src="system" /></trust-anchors>
+    </base-config>
+</network-security-config>

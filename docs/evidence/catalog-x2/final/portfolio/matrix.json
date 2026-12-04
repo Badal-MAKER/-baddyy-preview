@@ -1,0 +1,41 @@
+{
+ "category": "portfolio",
+ "rows": [
+  {
+   "id": "portfolio",
+   "name": "Expert portfolio",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "portfolio-photographer",
+   "name": "Portfolio · Photographer",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "portfolio-product-designer",
+   "name": "Portfolio · Product designer (CV)",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  }
+ ]
+}

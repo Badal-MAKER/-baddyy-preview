@@ -1,0 +1,77 @@
+{
+ "category": "education",
+ "rows": [
+  {
+   "id": "online-school",
+   "name": "Online school · Courses",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "education-language",
+   "name": "Education · Language school",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "education-executive",
+   "name": "Education · Executive programme",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "education-kids-stem",
+   "name": "Education · Kids’ STEM club",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "education-driving-school",
+   "name": "Education · Driving school",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "education-craft-course",
+   "name": "Education · Online craft course",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /tmp/claude-0/-home-user-millennium-global-trade/fa34b3cc-de55-5d5c-b688-db9b572b4214/scratchpad/clean/webstudio-baddyy
+
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  17:57:14
+   Duration  844ms (transform 557ms, setup 0ms, import 668ms, tests 86ms, environment 0ms)
+

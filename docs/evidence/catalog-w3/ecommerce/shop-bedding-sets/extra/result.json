@@ -1,0 +1,389 @@
+{
+  "finishedAt": "2026-11-30T02:58:53.498Z",
+  "steps": [
+    {
+      "group": "Студия",
+      "step": "Демо до создания проекта: сборка пересчитывает состав и демо-сумму",
+      "status": "ПРОЙДЕНО",
+      "expected": "Demo total: €256 (лён, кинг, 1+1+2)",
+      "actual": "Demo total: €256",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Студия",
+      "step": "Проект из демо, /admin, e-mail сайта, экспорт HTML / PHP / Next.js",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "токены: php, next",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Карточка ткани «Linen» → сборка с выбранной тканью",
+      "status": "ПРОЙДЕНО",
+      "expected": "fabric = linen",
+      "actual": "fabric = linen; /build-set/?fabric=linen",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Размер «King» + цвет → перечень с размерами в см и демо-суммой",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 позиции с см, €256",
+      "actual": "Fitted sheet × 1 — 160 × 200 × 35 cm — €69 | Duvet cover × 1 — 200 × 220 cm — €129 | Pillowcases × 2 — 50 × 70 cm — €58; Demo total: €256",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Изменение состава пересчитывает сумму",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 наволочки → €314",
+      "actual": "Demo total: €314",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Недоступные сочетания объясняются до добавления и не добавляются",
+      "status": "ПРОЙДЕНО",
+      "expected": "лён + super king + пододеяльник → блок; без пододеяльника → можно; сатин + single → блок; корзина не изменилась",
+      "actual": "linen/superking: блок «Linen duvet covers for super king are ou…»; без пододеяльника: можно; sateen/single: блок; корзина та же: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Гид по размерам (матрас, борт простыни, пододеяльник, наволочки) → обратно в сборку: выбор сохранён",
+      "status": "ПРОЙДЕНО",
+      "expected": "king / linen / Oat",
+      "actual": "king / linen / Oat",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Корзина: комплект целиком (ткань, цвет, размер, кол-во каждого изделия); после перезагрузки на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 комплект, 3 позиции",
+      "actual": "Linen, Oat — King Fitted sheet — Linen, Oat — 160 × 200 × 35 cm — 1 pcs — €69 Duvet cover — Linen, Oat — 200 × 220 cm — 1 pcs — €129 Pillowcases — Lin…; после перезагрузки: 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Правка комплекта из корзины: «Update set in cart», без дубликата",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 комплект, 4 наволочки",
+      "actual": "кнопка: Update set in cart; комплектов: 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Второй комплект добавляется отдельно; «Remove» удаляет комплект",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 → 1",
+      "actual": "2 → 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Каталог: фильтр по ткани и типу; пустое состояние для сочетания без позиций",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 → лён 2 → лён+пододеяльник 0 (пусто) → перкаль+пододеяльник 1",
+      "actual": "6 → 2 → 0 (пусто) → 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Комплект из перкаля: подробная карточка → «Build this set» ведёт в сборку с перкалем",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 + /build-set?fabric=percale",
+      "actual": "Percale bedding set; /build-set/?fabric=percale",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Заявка: поле «Sets from your cart» заполнено всем составом (только чтение)",
+      "status": "ПРОЙДЕНО",
+      "expected": "комплект и позиции",
+      "actual": "1) Linen, Oat — King | · Fitted sheet × 1 pcs — 160 × 200 × 35 cm — €69 | · Duvet cover × 1 pcs — 200 × 220 cm — €129 | · Pillowcases × 4 pcs — 50 × 70 cm — €11",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Получатель (письмо на e-mail сайта): все позиции, город и контакт; корзина не очищена без подтверждения",
+      "status": "ПРОЙДЕНО",
+      "expected": "всё в письме",
+      "actual": "cart: 1) Linen, Oat — King | · Fitted sheet × 1 pcs — 160 × 200 × 35 cm — €69 | · Duvet cover × 1 pcs — 200 × 220 cm — €129 | · Pillowcases × 4 pcs — 50 × 70 cm — €116 | Demo total: €314 | name: W3 Ti",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Телефон 390: панель с заголовком под фото, карточки в один столбец, меню в шапке, без горизонтальной прокрутки",
+      "status": "ПРОЙДЕНО",
+      "expected": "всё да",
+      "actual": "{\"panelBelow\":true,\"oneColumn\":true,\"overflow\":false,\"menu\":true}",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Карточка ткани «Linen» → сборка с выбранной тканью",
+      "status": "ПРОЙДЕНО",
+      "expected": "fabric = linen",
+      "actual": "fabric = linen; /build-set/?fabric=linen",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Размер «King» + цвет → перечень с размерами в см и демо-суммой",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 позиции с см, €256",
+      "actual": "Fitted sheet × 1 — 160 × 200 × 35 cm — €69 | Duvet cover × 1 — 200 × 220 cm — €129 | Pillowcases × 2 — 50 × 70 cm — €58; Demo total: €256",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Изменение состава пересчитывает сумму",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 наволочки → €314",
+      "actual": "Demo total: €314",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Недоступные сочетания объясняются до добавления и не добавляются",
+      "status": "ПРОЙДЕНО",
+      "expected": "лён + super king + пододеяльник → блок; без пододеяльника → можно; сатин + single → блок; корзина не изменилась",
+      "actual": "linen/superking: блок «Linen duvet covers for super king are ou…»; без пододеяльника: можно; sateen/single: блок; корзина та же: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Гид по размерам (матрас, борт простыни, пододеяльник, наволочки) → обратно в сборку: выбор сохранён",
+      "status": "ПРОЙДЕНО",
+      "expected": "king / linen / Oat",
+      "actual": "king / linen / Oat",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Корзина: комплект целиком (ткань, цвет, размер, кол-во каждого изделия); после перезагрузки на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 комплект, 3 позиции",
+      "actual": "Linen, Oat — King Fitted sheet — Linen, Oat — 160 × 200 × 35 cm — 1 pcs — €69 Duvet cover — Linen, Oat — 200 × 220 cm — 1 pcs — €129 Pillowcases — Lin…; после перезагрузки: 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Правка комплекта из корзины: «Update set in cart», без дубликата",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 комплект, 4 наволочки",
+      "actual": "кнопка: Update set in cart; комплектов: 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Второй комплект добавляется отдельно; «Remove» удаляет комплект",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 → 1",
+      "actual": "2 → 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Каталог: фильтр по ткани и типу; пустое состояние для сочетания без позиций",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 → лён 2 → лён+пододеяльник 0 (пусто) → перкаль+пододеяльник 1",
+      "actual": "6 → 2 → 0 (пусто) → 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Комплект из перкаля: подробная карточка → «Build this set» ведёт в сборку с перкалем",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 + /build-set?fabric=percale",
+      "actual": "Percale bedding set; /build-set/?fabric=percale",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Заявка: поле «Sets from your cart» заполнено всем составом (только чтение)",
+      "status": "ПРОЙДЕНО",
+      "expected": "комплект и позиции",
+      "actual": "1) Linen, Oat — King | · Fitted sheet × 1 pcs — 160 × 200 × 35 cm — €69 | · Duvet cover × 1 pcs — 200 × 220 cm — €129 | · Pillowcases × 4 pcs — 50 × 70 cm — €11",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Сбой отправки (500): ошибка показана, поля и корзина сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "поля и корзина как были",
+      "actual": "сохранено: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Успех только после подтверждения сервера; затем корзина очищена",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Thank you…» + корзина пуста",
+      "actual": "Thank you! Your request was received; we will emai; корзина пуста: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Получатель (/admin → Заявки): все позиции комплекта, город и контакт",
+      "status": "ПРОЙДЕНО",
+      "expected": "всё на месте",
+      "actual": "да",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Телефон 390: панель с заголовком под фото, карточки в один столбец, меню в шапке, без горизонтальной прокрутки",
+      "status": "ПРОЙДЕНО",
+      "expected": "всё да",
+      "actual": "{\"panelBelow\":true,\"oneColumn\":true,\"overflow\":false,\"menu\":true}",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Карточка ткани «Linen» → сборка с выбранной тканью",
+      "status": "ПРОЙДЕНО",
+      "expected": "fabric = linen",
+      "actual": "fabric = linen; /build-set?fabric=linen",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Размер «King» + цвет → перечень с размерами в см и демо-суммой",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 позиции с см, €256",
+      "actual": "Fitted sheet × 1 — 160 × 200 × 35 cm — €69 | Duvet cover × 1 — 200 × 220 cm — €129 | Pillowcases × 2 — 50 × 70 cm — €58; Demo total: €256",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Изменение состава пересчитывает сумму",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 наволочки → €314",
+      "actual": "Demo total: €314",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Недоступные сочетания объясняются до добавления и не добавляются",
+      "status": "ПРОЙДЕНО",
+      "expected": "лён + super king + пододеяльник → блок; без пододеяльника → можно; сатин + single → блок; корзина не изменилась",
+      "actual": "linen/superking: блок «Linen duvet covers for super king are ou…»; без пододеяльника: можно; sateen/single: блок; корзина та же: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Гид по размерам (матрас, борт простыни, пододеяльник, наволочки) → обратно в сборку: выбор сохранён",
+      "status": "ПРОЙДЕНО",
+      "expected": "king / linen / Oat",
+      "actual": "king / linen / Oat",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Корзина: комплект целиком (ткань, цвет, размер, кол-во каждого изделия); после перезагрузки на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 комплект, 3 позиции",
+      "actual": "Linen, Oat — King Fitted sheet — Linen, Oat — 160 × 200 × 35 cm — 1 pcs — €69 Duvet cover — Linen, Oat — 200 × 220 cm — 1 pcs — €129 Pillowcases — Lin…; после перезагрузки: 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Правка комплекта из корзины: «Update set in cart», без дубликата",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 комплект, 4 наволочки",
+      "actual": "кнопка: Update set in cart; комплектов: 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Второй комплект добавляется отдельно; «Remove» удаляет комплект",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 → 1",
+      "actual": "2 → 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Каталог: фильтр по ткани и типу; пустое состояние для сочетания без позиций",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 → лён 2 → лён+пододеяльник 0 (пусто) → перкаль+пододеяльник 1",
+      "actual": "6 → 2 → 0 (пусто) → 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Комплект из перкаля: подробная карточка → «Build this set» ведёт в сборку с перкалем",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 + /build-set?fabric=percale",
+      "actual": "Percale bedding set; /build-set?fabric=percale",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Заявка: поле «Sets from your cart» заполнено всем составом (только чтение)",
+      "status": "ПРОЙДЕНО",
+      "expected": "комплект и позиции",
+      "actual": "1) Linen, Oat — King | · Fitted sheet × 1 pcs — 160 × 200 × 35 cm — €69 | · Duvet cover × 1 pcs — 200 × 220 cm — €129 | · Pillowcases × 4 pcs — 50 × 70 cm — €11",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Сбой отправки (500): ошибка показана, поля и корзина сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "поля и корзина как были",
+      "actual": "сохранено: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Успех только после подтверждения сервера; затем корзина очищена",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Thank you…» + корзина пуста",
+      "actual": "Thank you! Your request was received; we will emai; корзина пуста: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Получатель (/admin → Заявки): все позиции комплекта, город и контакт",
+      "status": "ПРОЙДЕНО",
+      "expected": "всё на месте",
+      "actual": "да",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Телефон 390: панель с заголовком под фото, карточки в один столбец, меню в шапке, без горизонтальной прокрутки",
+      "status": "ПРОЙДЕНО",
+      "expected": "всё да",
+      "actual": "{\"panelBelow\":true,\"oneColumn\":true,\"overflow\":false,\"menu\":true}",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    }
+  ]
+}

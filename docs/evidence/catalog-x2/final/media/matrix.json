@@ -1,0 +1,77 @@
+{
+ "category": "media",
+ "rows": [
+  {
+   "id": "media-kb",
+   "name": "Media blog · Knowledge base",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "media-magazine",
+   "name": "Media · Long-form magazine",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "media-help-centre",
+   "name": "Media · Product help centre",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "media-podcast",
+   "name": "Media · Podcast",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "media-local-news",
+   "name": "Media · Local newspaper",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "media-recipes",
+   "name": "Media · Recipe blog",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  }
+ ]
+}

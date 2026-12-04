@@ -1,0 +1,40 @@
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.6
+   Compiling tauri-winres v0.3.7
+   Compiling webpki-roots v1.0.12
+   Compiling tauri-plugin-opener v2.7.3
+   Compiling tauri-plugin-dialog v2.8.4
+   Compiling tauri-plugin-http v2.9.0
+   Compiling cargo_toml v1.0.1
+   Compiling core_detect v1.0.0
+   Compiling simdutf8 v0.1.5
+   Compiling ryu v1.0.23
+   Compiling multiversion_no_op v1.0.0
+   Compiling rfd v0.17.2
+   Compiling static_vcruntime v3.0.0
+   Compiling tauri-build v2.7.6
+   Compiling serde_urlencoded v0.7.1
+   Compiling hyper-rustls v0.27.10
+   Compiling tower-http v0.6.11
+   Compiling cookie_store v0.22.1
+   Compiling http-body-util v0.1.5
+   Compiling base64 v0.22.1
+   Compiling reqwest v0.12.28
+   Compiling webstudio-baddyy v1.0.0 (/home/user/millennium-global-trade/webstudio-baddyy/src-tauri)
+   Compiling open v5.4.5
+   Compiling data-url v0.3.2
+    Finished `release` profile [optimized] target(s) in 2m 33s
+       Built application at: /home/user/millennium-global-trade/webstudio-baddyy/src-tauri/target/x86_64-pc-windows-gnu/release/webstudio-baddyy.exe
+        Warn Cross-platform compilation is experimental and does not support all features. Please use a matching host system for full compatibility.
+        Warn Signing, by default, is only supported on Windows hosts, but you can specify a custom signing command in `bundler > windows > sign_command`, for now, skipping signing the installer...
+        Info Patching /home/user/millennium-global-trade/webstudio-baddyy/src-tauri/target/x86_64-pc-windows-gnu/release/webstudio-baddyy.exe with bundle type information: nsis
+        Info Verifying NSIS package
+ Downloading https://github.com/tauri-apps/nsis-tauri-utils/releases/download/nsis_tauri_utils-v0.5.3/nsis_tauri_utils.dll
+        Info validating hash
+        Info Target: x64
+     Running makensis to produce /home/user/millennium-global-trade/webstudio-baddyy/src-tauri/target/x86_64-pc-windows-gnu/release/bundle/nsis/webstudio Baddyy_1.0.0_x64-setup.exe
+warning 5202: -OUTPUTCHARSET is disabled for non Win32 platforms.
+        Warn Signing, by default, is only supported on Windows hosts, but you can specify a custom signing command in `bundler > windows > sign_command`, for now, skipping signing the installer...
+    Finished 1 bundle at:
+        /home/user/millennium-global-trade/webstudio-baddyy/src-tauri/target/x86_64-pc-windows-gnu/release/bundle/nsis/webstudio Baddyy_1.0.0_x64-setup.exe (3.25 MiB)
+sha256 94efdd9c1ff17fec4cfb188915f2a3c87d6bd9e8c8a296537d36f19d4d1025af  webstudio Baddyy_1.0.0_x64-setup.exe (3.25 MiB, NSIS, x86_64-pc-windows-gnu, unsigned)

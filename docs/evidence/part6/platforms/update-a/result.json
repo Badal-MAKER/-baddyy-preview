@@ -1,0 +1,21 @@
+{
+  "finishedAt": "2026-11-29T16:10:10.276Z",
+  "steps": [
+    {
+      "group": "Обновление Web: сборка Части 5 (part6-baseline, как на Netlify) → итоговая",
+      "step": "Старая сборка: проект с загруженным фото сохранён; статус тарифа",
+      "status": "ПРОЙДЕНО",
+      "expected": "фото (data:image/png) в hero; ключ активирован, если указан",
+      "actual": "Current plan: Free; фото: data:image/png;base64,; ключ: не применялся",
+      "env": "Chromium (Playwright) 1440×900; один и тот же адрес http://localhost:<порт>, сборка подменяется как при новой выкладке (Netlify/хостинг); данные — IndexedDB браузера"
+    },
+    {
+      "group": "Обновление Web: сборка Части 5 (part6-baseline, как на Netlify) → итоговая",
+      "step": "Новая сборка на том же адресе: проект открывается, фото на месте, правка после обновления сохраняется, статус тарифа прежний",
+      "status": "ПРОЙДЕНО",
+      "expected": "текст, то же фото, новая правка, тот же тариф",
+      "actual": "текст «Saved in the previous build», фото то же, после правки «Edited after the update», тариф: Current plan: Free Free plan",
+      "env": "Chromium (Playwright) 1440×900; один и тот же адрес http://localhost:<порт>, сборка подменяется как при новой выкладке (Netlify/хостинг); данные — IndexedDB браузера"
+    }
+  ]
+}

@@ -1,0 +1,1205 @@
+{
+  "finishedAt": "2026-11-29T18:13:24.117Z",
+  "steps": [
+    {
+      "group": "realestate (прежний)",
+      "step": "Карточка в нише «Real estate»: 6 карточек, своё название, «Variant 1 of 6», рендер и состав страниц",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 карточек; «Real estate · Architecture»",
+      "actual": "6 карточек; «Real estate · Architecture»; Variant 1 of 6; Pages: Home · Properties · Studio · Contact · View demo · Use template",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Демо: 4 вкладок страниц, на каждой один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок",
+      "actual": "4 вкладок; H1 «Homes designed around light and silence»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "«Использовать шаблон» из демо: проект открыт в редакторе с H1 шаблона и всеми страницами",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Homes designed around light and silence», страниц 4",
+      "actual": "H1 «Homes designed around light and silence», страниц 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Правка H1 на холсте → сохранение → перезагрузка → повторное открытие: правка и e-mail на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Edited heading realestate», owner@realestate.test",
+      "actual": "H1 «Edited heading realestate», owner@realestate.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Экспорт HTML, PHP, Next.js из редактора; без ошибок JS в студии",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "HTML: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "HTML: страницы /, /about, /contact, /products напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "HTML: все внутренние ссылки (14) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "14 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "HTML: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "один H1",
+      "actual": "/products/cliff-house/",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "HTML: форма «Send request» (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@realestate.test",
+      "actual": "mailto owner@realestate.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "PHP: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "PHP: страницы /, /about, /contact, /products напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "PHP: все внутренние ссылки (14) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "14 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "PHP: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "один H1",
+      "actual": "/products/cliff-house/",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "PHP: форма «Send request» (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "PHP: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate»",
+      "actual": "упоминаний: 2",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Next.js: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Next.js: страницы /, /about, /contact, /products напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Next.js: все внутренние ссылки (14) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "14 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Next.js: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "один H1",
+      "actual": "/products/cliff-house",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Next.js: форма «Send request» (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Next.js: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate»",
+      "actual": "упоминаний: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate (прежний)",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Карточка в нише «Real estate»: 6 карточек, своё название, «Variant 2 of 6», рендер и состав страниц",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 карточек; «Real estate · New development»",
+      "actual": "6 карточек; «Real estate · New development»; Variant 2 of 6; Pages: Home · Residences · Book a viewing · View demo · Use template",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Демо: 3 вкладок страниц, на каждой один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок",
+      "actual": "3 вкладок; H1 «Wake up above the harbour»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "«Использовать шаблон» из демо: проект открыт в редакторе с H1 шаблона и всеми страницами",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Wake up above the harbour», страниц 3",
+      "actual": "H1 «Wake up above the harbour», страниц 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Правка H1 на холсте → сохранение → перезагрузка → повторное открытие: правка и e-mail на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Edited heading realestate-development», owner@realestate-development.test",
+      "actual": "H1 «Edited heading realestate-development», owner@realestate-development.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Экспорт HTML, PHP, Next.js из редактора; без ошибок JS в студии",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "HTML: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "HTML: страницы /, /contact, /residences напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "HTML: все внутренние ссылки (10) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "10 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "HTML: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "один H1",
+      "actual": "/products/studio-residence/",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "HTML: форма «Send request» (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@realestate-development.test",
+      "actual": "mailto owner@realestate-development.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "PHP: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "PHP: страницы /, /contact, /residences напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "PHP: все внутренние ссылки (10) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "10 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "PHP: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "один H1",
+      "actual": "/products/one-bedroom/",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "PHP: форма «Send request» (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "PHP: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-development»",
+      "actual": "упоминаний: 2",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Next.js: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Next.js: страницы /, /contact, /residences напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Next.js: все внутренние ссылки (10) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "10 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Next.js: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "один H1",
+      "actual": "/products/studio-residence",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Next.js: форма «Send request» (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Next.js: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-development»",
+      "actual": "упоминаний: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-development (прежний)",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Карточка в нише «Real estate»: 6 карточек, своё название, «Variant 3 of 6», рендер и состав страниц",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 карточек; «Real estate · Lettings & management»",
+      "actual": "6 карточек; «Real estate · Lettings & management»; Variant 3 of 6; Pages: Home · Fees · Tenants · Free valuation · View demo · Use template",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Демо: 4 вкладок страниц, на каждой один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок",
+      "actual": "4 вкладок; H1 «Let your property without the 2 a.m. phone calls»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "«Использовать шаблон» из демо: проект открыт в редакторе с H1 шаблона и всеми страницами",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Let your property without the 2 a.m. phone calls», страниц 4",
+      "actual": "H1 «Let your property without the 2 a.m. phone calls», страниц 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Правка H1 на холсте → сохранение → перезагрузка → повторное открытие: правка и e-mail на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Edited heading realestate-lettings», owner@realestate-lettings.test",
+      "actual": "H1 «Edited heading realestate-lettings», owner@realestate-lettings.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Экспорт HTML, PHP, Next.js из редактора; без ошибок JS в студии",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "HTML: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "HTML: страницы /, /contact, /fees, /tenants напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "HTML: все внутренние ссылки (8) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "8 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "HTML: форма «Send request» (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@realestate-lettings.test",
+      "actual": "mailto owner@realestate-lettings.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "PHP: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "PHP: страницы /, /contact, /fees, /tenants напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "PHP: все внутренние ссылки (8) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "8 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "PHP: форма «Send request» (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "PHP: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-lettings»",
+      "actual": "упоминаний: 2",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Next.js: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Next.js: страницы /, /contact, /fees, /tenants напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Next.js: все внутренние ссылки (8) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "8 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Next.js: форма «Send request» (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Next.js: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-lettings»",
+      "actual": "упоминаний: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-lettings (прежний)",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Карточка в нише «Real estate»: 6 карточек, своё название, «Variant 4 of 6», рендер и состав страниц",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 карточек; «Real estate · Offices to let»",
+      "actual": "6 карточек; «Real estate · Offices to let»; Variant 4 of 6; Pages: Home · Available space · The building · Arrange a viewing · View demo · Use template",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Демо: 4 вкладок страниц, на каждой один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок",
+      "actual": "4 вкладок; H1 «Floors from 280 to 1,240 m², four minutes from six Tube lines»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "«Использовать шаблон» из демо: проект открыт в редакторе с H1 шаблона и всеми страницами",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Floors from 280 to 1,240 m², four minutes from six Tube lines», страниц 4",
+      "actual": "H1 «Floors from 280 to 1,240 m², four minutes from six Tube lines», страниц 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Правка H1 на холсте → сохранение → перезагрузка → повторное открытие: правка и e-mail на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Edited heading realestate-commercial-office», owner@realestate-commercial-office.test",
+      "actual": "H1 «Edited heading realestate-commercial-office», owner@realestate-commercial-office.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Экспорт HTML, PHP, Next.js из редактора; без ошибок JS в студии",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "HTML: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "HTML: страницы /, /building, /spaces, /viewing напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "HTML: все внутренние ссылки (16) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "16 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "HTML: карточка коллекции → действие «/viewing/» открывает форму, поле заполнено",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма с предзаполненным полем",
+      "actual": "/spaces/floor-3/ → /viewing/?space=Third%20floor%20%E2%80%94%201%2C240%20m%C2%B2; заполнено: viewing, 1795975906, Third floor — 1,240 m², on",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "HTML: форма «Arrange a viewing» (/viewing) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@realestate-commercial-office.test",
+      "actual": "mailto owner@realestate-commercial-office.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "PHP: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "PHP: страницы /, /building, /spaces, /viewing напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "PHP: все внутренние ссылки (16) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "16 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "PHP: карточка коллекции → действие «/viewing/» открывает форму, поле заполнено",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма с предзаполненным полем",
+      "actual": "/spaces/floor-3/ → /viewing/?space=Third%20floor%20%E2%80%94%201%2C240%20m%C2%B2; заполнено: 8c30516266c2113fdc2a465392bdd53327c3df41b755914a608032d89af67dc3, viewing, 17959",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "PHP: форма «Arrange a viewing» (/viewing) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! The letting team will confirm a viewing slot within one working day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "PHP: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-commercial-office»",
+      "actual": "упоминаний: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Next.js: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Next.js: страницы /, /building, /spaces, /viewing напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Next.js: все внутренние ссылки (16) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "16 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Next.js: карточка коллекции → действие «/viewing» открывает форму, поле заполнено",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма с предзаполненным полем",
+      "actual": "/spaces/floor-3 → /viewing?space=Third%20floor%20%E2%80%94%201%2C240%20m%C2%B2; заполнено: viewing, 1795975925, Third floor — 1,240 m², on",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Next.js: форма «Arrange a viewing» (/viewing) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! The letting team will confirm a viewing slot within one working day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Next.js: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-commercial-office»",
+      "actual": "упоминаний: 8",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-commercial-office (новый)",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Карточка в нише «Real estate»: 6 карточек, своё название, «Variant 5 of 6», рендер и состав страниц",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 карточек; «Real estate · Holiday cottages»",
+      "actual": "6 карточек; «Real estate · Holiday cottages»; Variant 5 of 6; Pages: Home · Cottages · The area · Free dates · View demo · Use template",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Демо: 4 вкладок страниц, на каждой один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок",
+      "actual": "4 вкладок; H1 «Wake up to the tide coming in over the marsh»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "«Использовать шаблон» из демо: проект открыт в редакторе с H1 шаблона и всеми страницами",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Wake up to the tide coming in over the marsh», страниц 4",
+      "actual": "H1 «Wake up to the tide coming in over the marsh», страниц 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Правка H1 на холсте → сохранение → перезагрузка → повторное открытие: правка и e-mail на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Edited heading realestate-holiday-cottages», owner@realestate-holiday-cottages.test",
+      "actual": "H1 «Edited heading realestate-holiday-cottages», owner@realestate-holiday-cottages.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Экспорт HTML, PHP, Next.js из редактора; без ошибок JS в студии",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "HTML: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "HTML: страницы /, /area, /cottages, /dates напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "HTML: все внутренние ссылки (14) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "14 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "HTML: карточка коллекции → действие «/dates/» открывает форму, поле заполнено",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма с предзаполненным полем",
+      "actual": "/cottages/heron-cottage/ → /dates/?cottage=Heron%20Cottage%20%E2%80%94%20sleeps%204; заполнено: dates, 1795975944, Heron Cottage — sleeps 4, on",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "HTML: форма «Ask about free dates» (/dates) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@realestate-holiday-cottages.test",
+      "actual": "mailto owner@realestate-holiday-cottages.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "PHP: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "PHP: страницы /, /area, /cottages, /dates напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "PHP: все внутренние ссылки (14) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "14 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "PHP: карточка коллекции → действие «/dates/» открывает форму, поле заполнено",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма с предзаполненным полем",
+      "actual": "/cottages/boathouse/ → /dates/?cottage=The%20Boathouse%20%E2%80%94%20sleeps%202; заполнено: fc05d7897c6aaba9c8c00249ac81135d77215d536120baa83af11fe420290dc2, dates, 1795975",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "PHP: форма «Ask about free dates» (/dates) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply with availability and the price within one day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "PHP: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-holiday-cottages»",
+      "actual": "упоминаний: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Next.js: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Next.js: страницы /, /area, /cottages, /dates напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Next.js: все внутренние ссылки (14) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "14 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Next.js: карточка коллекции → действие «/dates» открывает форму, поле заполнено",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма с предзаполненным полем",
+      "actual": "/cottages/heron-cottage → /dates?cottage=Heron%20Cottage%20%E2%80%94%20sleeps%204; заполнено: dates, 1795975963, Heron Cottage — sleeps 4, on",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Next.js: форма «Ask about free dates» (/dates) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply with availability and the price within one day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Next.js: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-holiday-cottages»",
+      "actual": "упоминаний: 8",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-holiday-cottages (новый)",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Карточка в нише «Real estate»: 6 карточек, своё название, «Variant 6 of 6», рендер и состав страниц",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 карточек; «Real estate · Property management»",
+      "actual": "6 карточек; «Real estate · Property management»; Variant 6 of 6; Pages: Home · Packages · Landlord guide · Contact · View demo · Use template",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Демо: 4 вкладок страниц, на каждой один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок",
+      "actual": "4 вкладок; H1 «Let your property without becoming its caretaker»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "«Использовать шаблон» из демо: проект открыт в редакторе с H1 шаблона и всеми страницами",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Let your property without becoming its caretaker», страниц 4",
+      "actual": "H1 «Let your property without becoming its caretaker», страниц 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Правка H1 на холсте → сохранение → перезагрузка → повторное открытие: правка и e-mail на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Edited heading realestate-property-management», owner@realestate-property-management.test",
+      "actual": "H1 «Edited heading realestate-property-management», owner@realestate-property-management.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Экспорт HTML, PHP, Next.js из редактора; без ошибок JS в студии",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "HTML: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "HTML: страницы /, /contact, /landlord-guide, /packages напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "HTML: все внутренние ссылки (8) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "8 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "HTML: форма «Send a message» (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@realestate-property-management.test",
+      "actual": "mailto owner@realestate-property-management.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "PHP: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "PHP: страницы /, /contact, /landlord-guide, /packages напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "PHP: все внутренние ссылки (8) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "8 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "PHP: форма «Send a message» (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! The lettings team will reply within one working day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "PHP: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-property-management»",
+      "actual": "упоминаний: 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Next.js: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Next.js: страницы /, /contact, /landlord-guide, /packages напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Next.js: все внутренние ссылки (8) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "8 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Next.js: форма «Send a message» (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! The lettings team will reply within one working day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Next.js: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 realestate-property-management»",
+      "actual": "упоминаний: 6",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate-property-management (новый)",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    }
+  ]
+}

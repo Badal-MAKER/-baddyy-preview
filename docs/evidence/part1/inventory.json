@@ -1,0 +1,1205 @@
+{
+  "templates": [
+    {
+      "id": "b2b-commodities",
+      "category": "b2b",
+      "name": "Corvane Trading",
+      "title": "B2B · Сырьевая торговля",
+      "preset": "harbor",
+      "pages": [
+        "/",
+        "about",
+        "products",
+        "news",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 17,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:6",
+        "news:3"
+      ],
+      "admin": "landing"
+    },
+    {
+      "id": "saas",
+      "category": "saas",
+      "name": "Sprintvale",
+      "title": "SaaS · Продукт",
+      "preset": "indigo",
+      "pages": [
+        "/",
+        "pricing",
+        "news",
+        "about",
+        "contact"
+      ],
+      "homeSections": 8,
+      "sections": 19,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "news:3"
+      ],
+      "admin": "landing"
+    },
+    {
+      "id": "ecommerce",
+      "category": "ecommerce",
+      "name": "Oak & Thread",
+      "title": "Интернет-магазин · Каталог",
+      "preset": "coral",
+      "pages": [
+        "/",
+        "products",
+        "about",
+        "contact"
+      ],
+      "homeSections": 5,
+      "sections": 13,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:8"
+      ],
+      "admin": "landing"
+    },
+    {
+      "id": "realestate",
+      "category": "realestate",
+      "name": "Atelier Stone",
+      "title": "Недвижимость · Архитектура",
+      "preset": "sand",
+      "pages": [
+        "/",
+        "products",
+        "about",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 14,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:3"
+      ],
+      "admin": "landing"
+    },
+    {
+      "id": "agency",
+      "category": "agency",
+      "name": "Oakwren Studio",
+      "title": "Услуги · Агентство",
+      "preset": "graphite",
+      "pages": [
+        "/",
+        "about",
+        "news",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 15,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "news:3"
+      ],
+      "admin": "landing"
+    },
+    {
+      "id": "restaurant",
+      "category": "horeca",
+      "name": "Saffron Table",
+      "title": "HoReCa · Ресторан",
+      "preset": "terracotta",
+      "pages": [
+        "/",
+        "products",
+        "about",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 13,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "booking"
+      ],
+      "collections": [
+        "products:4"
+      ],
+      "admin": "landing"
+    },
+    {
+      "id": "clinic",
+      "category": "medical",
+      "name": "Clearview Clinic",
+      "title": "Медицина · Клиника",
+      "preset": "ocean",
+      "pages": [
+        "/",
+        "products",
+        "about",
+        "news",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 17,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:3",
+        "news:2"
+      ],
+      "admin": "landing"
+    },
+    {
+      "id": "landing-quiz",
+      "category": "landing",
+      "name": "BrightRoof Solar",
+      "title": "Лендинг · Квиз-калькулятор",
+      "preset": "ocean",
+      "pages": [
+        "/",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 9,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact",
+        "quiz"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "online-school",
+      "category": "education",
+      "name": "Quillbridge School of Code",
+      "title": "Онлайн-школа · Курсы",
+      "preset": "indigo",
+      "pages": [
+        "/",
+        "products",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 11,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:3"
+      ],
+      "admin": "catalog"
+    },
+    {
+      "id": "media-kb",
+      "category": "media",
+      "name": "Smallwork Notes",
+      "title": "Медиа-блог · База знаний",
+      "preset": "graphite",
+      "pages": [
+        "/",
+        "news",
+        "about",
+        "contact"
+      ],
+      "homeSections": 5,
+      "sections": 13,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "news:4"
+      ],
+      "admin": "blog"
+    },
+    {
+      "id": "events",
+      "category": "events",
+      "name": "Northlight Summit",
+      "title": "Мероприятие · Бронирование",
+      "preset": "midnight",
+      "pages": [
+        "/",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 8,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "registration"
+      ],
+      "collections": [],
+      "admin": "catalog"
+    },
+    {
+      "id": "portfolio",
+      "category": "portfolio",
+      "name": "Elena Park",
+      "title": "Портфолио эксперта",
+      "preset": "sand",
+      "pages": [
+        "/",
+        "news",
+        "about",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 13,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "news:3"
+      ],
+      "admin": "blog"
+    },
+    {
+      "id": "link-in-bio",
+      "category": "linkinbio",
+      "name": "Mira Lane",
+      "title": "Мультиссылка (Link-in-Bio)",
+      "preset": "coral",
+      "pages": [
+        "/"
+      ],
+      "homeSections": 2,
+      "sections": 2,
+      "header": "none",
+      "footer": "columns",
+      "forms": [
+        "booking"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "b2b-manufacturer",
+      "category": "b2b",
+      "name": "Veltrane Coatings",
+      "title": "B2B · Промышленный производитель",
+      "preset": "signal",
+      "pages": [
+        "/",
+        "products",
+        "industries",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 14,
+      "header": "default",
+      "footer": "statement",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:5"
+      ],
+      "admin": "catalog"
+    },
+    {
+      "id": "b2b-logistics",
+      "category": "b2b",
+      "name": "Corlund Logistics",
+      "title": "B2B · Логистика и экспедирование",
+      "preset": "graphite",
+      "pages": [
+        "/",
+        "services",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 12,
+      "header": "floating",
+      "footer": "columns",
+      "forms": [
+        "contact",
+        "quote"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "saas-dev-platform",
+      "category": "saas",
+      "name": "Vantile AI",
+      "title": "SaaS · ИИ / платформа для разработчиков",
+      "preset": "carbon",
+      "pages": [
+        "/",
+        "pricing",
+        "changelog",
+        "contact"
+      ],
+      "homeSections": 8,
+      "sections": 15,
+      "header": "floating",
+      "footer": "minimal",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "news:3"
+      ],
+      "admin": "blog"
+    },
+    {
+      "id": "saas-analytics",
+      "category": "saas",
+      "name": "Tallyfold",
+      "title": "SaaS · B2B-аналитика (ROI)",
+      "preset": "plum",
+      "pages": [
+        "/",
+        "customers",
+        "pricing",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 14,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "stories:3"
+      ],
+      "admin": "blog"
+    },
+    {
+      "id": "shop-dtc-product",
+      "category": "ecommerce",
+      "name": "Emberfold Cookware",
+      "title": "Магазин · Бренд одного продукта",
+      "preset": "terracotta",
+      "pages": [
+        "/",
+        "shop",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 11,
+      "header": "centered",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:5"
+      ],
+      "admin": "catalog"
+    },
+    {
+      "id": "shop-catalogue-search",
+      "category": "ecommerce",
+      "name": "Fennick Lighting",
+      "title": "Магазин · Каталог с поиском",
+      "preset": "paper",
+      "pages": [
+        "/",
+        "catalogue",
+        "journal",
+        "trade",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 17,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:6",
+        "news:3"
+      ],
+      "admin": "catalog"
+    },
+    {
+      "id": "realestate-development",
+      "category": "realestate",
+      "name": "Solmara Residences",
+      "title": "Недвижимость · Новостройка",
+      "preset": "velvet",
+      "pages": [
+        "/",
+        "residences",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 12,
+      "header": "centered",
+      "footer": "statement",
+      "forms": [
+        "contact",
+        "finder"
+      ],
+      "collections": [
+        "products:4"
+      ],
+      "admin": "catalog"
+    },
+    {
+      "id": "realestate-lettings",
+      "category": "realestate",
+      "name": "Wrenfield Lettings",
+      "title": "Недвижимость · Аренда и управление",
+      "preset": "sage",
+      "pages": [
+        "/",
+        "fees",
+        "tenants",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 13,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "agency-brand-studio",
+      "category": "agency",
+      "name": "Studio Orlath",
+      "title": "Агентство · Студия брендинга",
+      "preset": "signal",
+      "pages": [
+        "/",
+        "work",
+        "studio",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 13,
+      "header": "default",
+      "footer": "statement",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "cases:3"
+      ],
+      "admin": "blog"
+    },
+    {
+      "id": "agency-performance",
+      "category": "agency",
+      "name": "Brevant Growth",
+      "title": "Агентство · Перформанс-маркетинг",
+      "preset": "midnight",
+      "pages": [
+        "/",
+        "contact"
+      ],
+      "homeSections": 8,
+      "sections": 10,
+      "header": "floating",
+      "footer": "minimal",
+      "forms": [
+        "contact",
+        "audit"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "horeca-bakery",
+      "category": "horeca",
+      "name": "Ollery Bakehouse",
+      "title": "HoReCa · Пекарня и кафе",
+      "preset": "sand",
+      "pages": [
+        "/",
+        "menu",
+        "classes",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 13,
+      "header": "centered",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:5"
+      ],
+      "admin": "catalog"
+    },
+    {
+      "id": "horeca-hotel",
+      "category": "horeca",
+      "name": "Hotel Aldermoor",
+      "title": "HoReCa · Бутик-отель",
+      "preset": "paper",
+      "pages": [
+        "/",
+        "rooms",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 11,
+      "header": "floating",
+      "footer": "statement",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:4"
+      ],
+      "admin": "catalog"
+    },
+    {
+      "id": "medical-dental",
+      "category": "medical",
+      "name": "Lindqvale Dental",
+      "title": "Медицина · Стоматология",
+      "preset": "sage",
+      "pages": [
+        "/",
+        "treatments",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 11,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact",
+        "finder"
+      ],
+      "collections": [
+        "products:5"
+      ],
+      "admin": "landing"
+    },
+    {
+      "id": "medical-physio",
+      "category": "medical",
+      "name": "Evenkeel Physio",
+      "title": "Медицина · Физиотерапия",
+      "preset": "ocean",
+      "pages": [
+        "/",
+        "conditions",
+        "classes",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 13,
+      "header": "default",
+      "footer": "minimal",
+      "forms": [
+        "contact"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "landing-webinar",
+      "category": "landing",
+      "name": "Orrin Academy",
+      "title": "Лендинг · Регистрация на вебинар",
+      "preset": "plum",
+      "pages": [
+        "/",
+        "contact"
+      ],
+      "homeSections": 8,
+      "sections": 10,
+      "header": "default",
+      "footer": "minimal",
+      "forms": [
+        "contact",
+        "register"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "landing-app-launch",
+      "category": "landing",
+      "name": "Pebblo",
+      "title": "Лендинг · Запуск приложения",
+      "preset": "indigo",
+      "pages": [
+        "/",
+        "contact"
+      ],
+      "homeSections": 8,
+      "sections": 10,
+      "header": "floating",
+      "footer": "minimal",
+      "forms": [
+        "contact"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "education-language",
+      "category": "education",
+      "name": "Vervell Language Studio",
+      "title": "Образование · Языковая школа",
+      "preset": "emerald",
+      "pages": [
+        "/",
+        "courses",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 12,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact",
+        "price"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "education-executive",
+      "category": "education",
+      "name": "Orvell Executive Programme",
+      "title": "Образование · Программа для руководителей",
+      "preset": "paper",
+      "pages": [
+        "/",
+        "admissions",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 12,
+      "header": "centered",
+      "footer": "statement",
+      "forms": [
+        "contact",
+        "apply"
+      ],
+      "collections": [],
+      "admin": "blog"
+    },
+    {
+      "id": "media-magazine",
+      "category": "media",
+      "name": "The Longleaf Review",
+      "title": "Медиа · Журнал больших форм",
+      "preset": "paper",
+      "pages": [
+        "/",
+        "essays",
+        "about",
+        "subscribe"
+      ],
+      "homeSections": 6,
+      "sections": 14,
+      "header": "centered",
+      "footer": "statement",
+      "forms": [
+        "contact",
+        "newsletter"
+      ],
+      "collections": [
+        "news:5"
+      ],
+      "admin": "blog"
+    },
+    {
+      "id": "media-help-centre",
+      "category": "media",
+      "name": "Tessio Help Centre",
+      "title": "Медиа · Справочный центр продукта",
+      "preset": "sage",
+      "pages": [
+        "/",
+        "articles",
+        "contact"
+      ],
+      "homeSections": 5,
+      "sections": 10,
+      "header": "default",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "news:5"
+      ],
+      "admin": "blog"
+    },
+    {
+      "id": "events-venue",
+      "category": "events",
+      "name": "Willowmere Barn",
+      "title": "События · Площадка для свадеб",
+      "preset": "terracotta",
+      "pages": [
+        "/",
+        "spaces",
+        "contact"
+      ],
+      "homeSections": 7,
+      "sections": 12,
+      "header": "centered",
+      "footer": "columns",
+      "forms": [
+        "contact",
+        "enquire"
+      ],
+      "collections": [
+        "products:4"
+      ],
+      "admin": "catalog"
+    },
+    {
+      "id": "events-race",
+      "category": "events",
+      "name": "Ashvale Half Marathon",
+      "title": "События · Забег",
+      "preset": "coral",
+      "pages": [
+        "/",
+        "course",
+        "register"
+      ],
+      "homeSections": 7,
+      "sections": 12,
+      "header": "floating",
+      "footer": "columns",
+      "forms": [
+        "contact"
+      ],
+      "collections": [],
+      "admin": "landing"
+    },
+    {
+      "id": "portfolio-photographer",
+      "category": "portfolio",
+      "name": "Ilse Marten Photography",
+      "title": "Портфолио · Фотограф",
+      "preset": "graphite",
+      "pages": [
+        "/",
+        "work",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 10,
+      "header": "centered",
+      "footer": "minimal",
+      "forms": [
+        "contact"
+      ],
+      "collections": [],
+      "admin": "blog"
+    },
+    {
+      "id": "portfolio-product-designer",
+      "category": "portfolio",
+      "name": "Tomas Rehn",
+      "title": "Портфолио · Продуктовый дизайнер (резюме)",
+      "preset": "midnight",
+      "pages": [
+        "/",
+        "work",
+        "about",
+        "contact"
+      ],
+      "homeSections": 6,
+      "sections": 13,
+      "header": "floating",
+      "footer": "minimal",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "work:3"
+      ],
+      "admin": "blog"
+    },
+    {
+      "id": "linkinbio-creator",
+      "category": "linkinbio",
+      "name": "Sana Oduya",
+      "title": "Мультиссылка · Фуд-блогер",
+      "preset": "coral",
+      "pages": [
+        "/",
+        "contact"
+      ],
+      "homeSections": 5,
+      "sections": 7,
+      "header": "none",
+      "footer": "minimal",
+      "forms": [
+        "contact"
+      ],
+      "collections": [
+        "products:3"
+      ],
+      "admin": "landing"
+    },
+    {
+      "id": "linkinbio-musician",
+      "category": "linkinbio",
+      "name": "Elio Marsh",
+      "title": "Мультиссылка · Музыкант",
+      "preset": "midnight",
+      "pages": [
+        "/",
+        "contact"
+      ],
+      "homeSections": 5,
+      "sections": 7,
+      "header": "none",
+      "footer": "minimal",
+      "forms": [
+        "contact",
+        "list"
+      ],
+      "collections": [
+        "news:3"
+      ],
+      "admin": "blog"
+    }
+  ],
+  "sections": [
+    {
+      "type": "header",
+      "label": "Шапка",
+      "variants": [
+        "default",
+        "centered",
+        "floating"
+      ]
+    },
+    {
+      "type": "hero",
+      "label": "Первый экран",
+      "variants": [
+        "split",
+        "centered",
+        "image-bg",
+        "editorial"
+      ]
+    },
+    {
+      "type": "logos",
+      "label": "Логотипы клиентов",
+      "variants": [
+        "default",
+        "grid",
+        "inline"
+      ]
+    },
+    {
+      "type": "features",
+      "label": "Преимущества",
+      "variants": [
+        "cards",
+        "list",
+        "bento"
+      ]
+    },
+    {
+      "type": "stats",
+      "label": "Цифры",
+      "variants": [
+        "default",
+        "cards",
+        "band"
+      ]
+    },
+    {
+      "type": "about",
+      "label": "О компании",
+      "variants": [
+        "image-right",
+        "image-left",
+        "editorial"
+      ]
+    },
+    {
+      "type": "services",
+      "label": "Услуги / направления",
+      "variants": [
+        "cards",
+        "list",
+        "bento"
+      ]
+    },
+    {
+      "type": "gallery",
+      "label": "Галерея",
+      "variants": [
+        "grid",
+        "masonry",
+        "feature"
+      ]
+    },
+    {
+      "type": "catalog",
+      "label": "Каталог",
+      "variants": [
+        "cards",
+        "list",
+        "feature"
+      ]
+    },
+    {
+      "type": "news",
+      "label": "Новости",
+      "variants": [
+        "cards",
+        "list",
+        "feature"
+      ]
+    },
+    {
+      "type": "testimonials",
+      "label": "Отзывы",
+      "variants": [
+        "cards",
+        "spotlight",
+        "wall"
+      ]
+    },
+    {
+      "type": "pricing",
+      "label": "Тарифы",
+      "variants": [
+        "cards",
+        "table",
+        "compact"
+      ]
+    },
+    {
+      "type": "team",
+      "label": "Команда",
+      "variants": [
+        "grid",
+        "cards",
+        "list"
+      ]
+    },
+    {
+      "type": "faq",
+      "label": "Вопросы и ответы",
+      "variants": [
+        "accordion",
+        "two-column",
+        "grid"
+      ]
+    },
+    {
+      "type": "cta",
+      "label": "Призыв к действию",
+      "variants": [
+        "banner",
+        "centered",
+        "card"
+      ]
+    },
+    {
+      "type": "contact",
+      "label": "Контакты и форма",
+      "variants": [
+        "split",
+        "centered",
+        "cards"
+      ]
+    },
+    {
+      "type": "footer",
+      "label": "Подвал",
+      "variants": [
+        "columns",
+        "minimal",
+        "statement"
+      ]
+    },
+    {
+      "type": "quiz",
+      "label": "Квиз-калькулятор",
+      "variants": [
+        "steps",
+        "split",
+        "wide"
+      ]
+    },
+    {
+      "type": "curriculum",
+      "label": "Программа курса",
+      "variants": [
+        "accordion",
+        "timeline",
+        "grid"
+      ]
+    },
+    {
+      "type": "schedule",
+      "label": "Расписание",
+      "variants": [
+        "list",
+        "cards",
+        "timeline"
+      ]
+    },
+    {
+      "type": "links",
+      "label": "Мультиссылка (Link-in-Bio)",
+      "variants": [
+        "stack",
+        "grid",
+        "card"
+      ]
+    },
+    {
+      "type": "search",
+      "label": "Поиск и рубрики",
+      "variants": [
+        "default",
+        "hero",
+        "sidebar"
+      ]
+    },
+    {
+      "type": "process",
+      "label": "Этапы работы",
+      "variants": [
+        "numbered",
+        "timeline",
+        "cards"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "emerald",
+      "label": "Emerald",
+      "heading": "system-sans",
+      "radius": "md"
+    },
+    {
+      "id": "harbor",
+      "label": "Harbor Industrial",
+      "heading": "system-sans",
+      "radius": "sm"
+    },
+    {
+      "id": "indigo",
+      "label": "Indigo SaaS",
+      "heading": "geometric",
+      "radius": "lg"
+    },
+    {
+      "id": "graphite",
+      "label": "Graphite",
+      "heading": "system-sans",
+      "radius": "sm"
+    },
+    {
+      "id": "terracotta",
+      "label": "Terracotta",
+      "heading": "system-serif",
+      "radius": "md"
+    },
+    {
+      "id": "ocean",
+      "label": "Ocean Clinic",
+      "heading": "system-sans",
+      "radius": "lg"
+    },
+    {
+      "id": "sand",
+      "label": "Sand Estate",
+      "heading": "system-serif",
+      "radius": "none"
+    },
+    {
+      "id": "midnight",
+      "label": "Midnight",
+      "heading": "geometric",
+      "radius": "md"
+    },
+    {
+      "id": "coral",
+      "label": "Coral Shop",
+      "heading": "system-sans",
+      "radius": "lg"
+    },
+    {
+      "id": "carbon",
+      "label": "Carbon Developer",
+      "heading": "mono",
+      "radius": "sm"
+    },
+    {
+      "id": "paper",
+      "label": "Paper Editorial",
+      "heading": "system-serif",
+      "radius": "none"
+    },
+    {
+      "id": "sage",
+      "label": "Sage Care",
+      "heading": "humanist",
+      "radius": "lg"
+    },
+    {
+      "id": "plum",
+      "label": "Plum Analytics",
+      "heading": "geometric",
+      "radius": "md"
+    },
+    {
+      "id": "velvet",
+      "label": "Velvet Luxe",
+      "heading": "system-serif",
+      "radius": "none"
+    },
+    {
+      "id": "signal",
+      "label": "Signal Swiss",
+      "heading": "system-sans",
+      "radius": "none"
+    }
+  ]
+}

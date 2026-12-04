@@ -1,0 +1,77 @@
+{
+ "category": "b2b",
+ "rows": [
+  {
+   "id": "b2b-commodities",
+   "name": "B2B · Commodity trading",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "b2b-manufacturer",
+   "name": "B2B · Industrial manufacturer",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "b2b-logistics",
+   "name": "B2B · Freight & logistics",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "b2b-epc-contractor",
+   "name": "B2B · EPC contractor",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "b2b-specialty-chemicals",
+   "name": "B2B · Chemicals distributor",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "b2b-equipment-rental",
+   "name": "B2B · Equipment hire",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  }
+ ]
+}

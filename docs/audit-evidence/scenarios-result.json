@@ -1,0 +1,218 @@
+{
+  "startedAt": "2026-11-29T01:11:43.487Z",
+  "scenarios": {
+    "A-from-scratch": [
+      {
+        "step": "Empty canvas created (one page, no sections)",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Pages and sections added; new pages appear in the site menu",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "On-canvas editing with mouse and keyboard (Enter) commits text",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Form builder: field added to the contact form",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Entitlements: PHP export refused on Free (Paywall opens)",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Saved, reloaded and reopened: edits, pages and theme preserved",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Entitlements: Studio licence activated, Pro mode unlocked",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "QA: Auto-Fix + re-check → \"Ready: 0 errors\"",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "QA: independent re-audit after Auto-Fix has 0 errors",
+        "status": "ПРОЙДЕНО",
+        "detail": "Findings · score 96; warnings: warningseoTitle \"About us — My website\" is identical in en / ru — translate it (AI → Trans | warningseoTitle \"Contact — My website\" is identical in en / ru — translate it (AI → Transl"
+      },
+      {
+        "step": "No console errors in the studio",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "HTML: ZIP created and unpacked",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "HTML site: pages /, /about-us/, /contact/ open (200, styles, assets, no console errors), menu present",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "PHP: ZIP created and unpacked",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "PHP site: pages /, /about-us/, /contact/ open (200, styles, assets, no console errors), menu present",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "PHP: contact form accepts a lead (CSRF + anti-spam)",
+        "status": "ПРОЙДЕНО",
+        "detail": "HTTP 200"
+      },
+      {
+        "step": "PHP: /admin opens the first-run setup (token-protected)",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Next.js: ZIP created and unpacked",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Next.js: `next build` succeeded",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Next.js site: pages /, /about-us, /contact open (200, styles, assets, no console errors), menu present",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Next.js: lead API accepts a lead (CSRF + anti-spam)",
+        "status": "ПРОЙДЕНО",
+        "detail": "HTTP 200"
+      },
+      {
+        "step": "Next.js: /admin opens the first-run setup",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "SCENARIO",
+        "status": "ПРОЙДЕНО"
+      }
+    ],
+    "B-from-template": [
+      {
+        "step": "Reference template opened in the editor (provenance: docs/TEMPLATE_PROVENANCE.md, status ALLOWED)",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Saved, reloaded and reopened: edited text and new page preserved",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Entitlements: Pro mode refused on Free (Paywall)",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "QA: Auto-Fix + re-check → \"Ready: 0 errors\"",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "QA: independent re-audit after Auto-Fix has 0 errors",
+        "status": "ПРОЙДЕНО",
+        "detail": "Findings · score 98; warnings: warningseoTitle \"Careers — Quillbridge School of Code\" is identical in en / ru — translate"
+      },
+      {
+        "step": "Preview renders at the true device width (1280 px) and scales to fit",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Studio export: no badge, /admin included, white-label name applied",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "No console errors in the studio",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "HTML: ZIP created and unpacked",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "HTML site: pages /, /careers/, /contact/, /products/frontend-developer/ open (200, styles, assets, no console errors), menu present",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "PHP: ZIP created and unpacked",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "PHP site: pages /, /careers/, /contact/, /products/frontend-developer/ open (200, styles, assets, no console errors), menu present",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "PHP: contact form accepts a lead (CSRF + anti-spam)",
+        "status": "ПРОЙДЕНО",
+        "detail": "HTTP 200"
+      },
+      {
+        "step": "PHP: /admin opens the first-run setup (token-protected)",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Next.js: ZIP created and unpacked",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Next.js: `next build` succeeded",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Next.js site: pages /, /careers, /contact, /products/frontend-developer open (200, styles, assets, no console errors), menu present",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "Next.js: lead API accepts a lead (CSRF + anti-spam)",
+        "status": "ПРОЙДЕНО",
+        "detail": "HTTP 200"
+      },
+      {
+        "step": "Next.js: /admin opens the first-run setup",
+        "status": "ПРОЙДЕНО",
+        "detail": ""
+      },
+      {
+        "step": "SCENARIO",
+        "status": "ПРОЙДЕНО"
+      }
+    ]
+  },
+  "finishedAt": "2026-11-29T01:12:11.787Z"
+}

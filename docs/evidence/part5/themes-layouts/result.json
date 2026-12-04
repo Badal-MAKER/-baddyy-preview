@@ -1,0 +1,45 @@
+{
+  "finishedAt": "2026-11-29T11:44:39.992Z",
+  "steps": [
+    {
+      "group": "Темы и раскладки (UI)",
+      "step": "Все темы (15) применяются из панели «Тема»: у каждой свой основной цвет на холсте, тексты не меняются",
+      "status": "ПРОЙДЕНО",
+      "expected": "15 тем, 15 разных --wb-primary, H1 тот же",
+      "actual": "15 тем, цветов 15, H1 сохранён: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Темы и раскладки (UI)",
+      "step": "Раскладки: 10 секций, 41 переключений через «Вариант раскладки» — тексты на холсте не теряются",
+      "status": "ПРОЙДЕНО",
+      "expected": "каждый вариант каждой секции, без потерь",
+      "actual": "Header, Hero, Stats, Process / steps, Services, Testimonials, Quiz calculator, Pricing, FAQ, Footer",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Темы и раскладки (UI)",
+      "step": "После сохранения, перезагрузки и повторного открытия: выбранная тема и раскладки на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "тема «Signal Swiss», hero не в исходной раскладке",
+      "actual": "тема «Signal Swiss», hero: editorial",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Темы и раскладки (UI)",
+      "step": "Экспорт HTML после смены темы и всех раскладок: те же тексты, ссылки, изображения и поля форм, что до переключений",
+      "status": "ПРОЙДЕНО",
+      "expected": "без расхождений",
+      "actual": "страниц: 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Редактор",
+      "step": "Нет ошибок JS за весь сценарий",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    }
+  ]
+}

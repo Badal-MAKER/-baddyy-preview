@@ -1,0 +1,125 @@
+
+> webstudio-baddyy@1.0.0 build:all
+> npm run build && npm run build:windows && npm run build:mobile && node scripts/check-bundles.mjs
+
+
+> webstudio-baddyy@1.0.0 build
+> npm run css:export && tsc -b && vite build
+
+
+> webstudio-baddyy@1.0.0 css:export
+> node scripts/build-export-css.mjs
+
+≈ tailwindcss v4.3.5
+
+Done in 63ms
+export css: 41.0 KB → /home/user/millennium-global-trade/webstudio-baddyy/src/export/generated/tailwind-css.ts
+vite v7.3.8 building client environment for production...
+transforming...
+node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 230 modules transformed.
+[plugin vite:reporter] 
+(!) /home/user/millennium-global-trade/webstudio-baddyy/src/core/index.ts is dynamically imported by /home/user/millennium-global-trade/webstudio-baddyy/src/app/Panels.tsx but also statically imported by /home/user/millennium-global-trade/webstudio-baddyy/src/ai/tasks.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Canvas.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Editor.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Inspector.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Panels.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Projects.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/TemplatePreview.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/store.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/files.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/html.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/next.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/php.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/qa/autofix.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/qa/cycle.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/qa/rules.ts, dynamic import will not move module into another chunk.
+
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.89 kB │ gzip:   0.49 kB
+dist/assets/index-BdQdcr86.css     54.72 kB │ gzip:   9.75 kB
+dist/assets/index-T_8GSfKD.js   1,462.41 kB │ gzip: 443.08 kB
+✓ built in 1.57s
+
+> webstudio-baddyy@1.0.0 build:windows
+> npm run css:export && tsc -b && vite build --mode windows
+
+
+> webstudio-baddyy@1.0.0 css:export
+> node scripts/build-export-css.mjs
+
+≈ tailwindcss v4.3.5
+
+Done in 71ms
+export css: 41.0 KB → /home/user/millennium-global-trade/webstudio-baddyy/src/export/generated/tailwind-css.ts
+vite v7.3.8 building client environment for windows...
+transforming...
+node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 237 modules transformed.
+[plugin vite:reporter] 
+(!) /home/user/millennium-global-trade/webstudio-baddyy/src/core/index.ts is dynamically imported by /home/user/millennium-global-trade/webstudio-baddyy/src/app/Panels.tsx but also statically imported by /home/user/millennium-global-trade/webstudio-baddyy/src/ai/tasks.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Canvas.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Editor.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Inspector.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Panels.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Projects.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/TemplatePreview.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/store.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/files.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/html.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/next.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/php.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/qa/autofix.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/qa/cycle.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/qa/rules.ts, dynamic import will not move module into another chunk.
+
+rendering chunks...
+computing gzip size...
+dist-windows/index.html                     0.89 kB │ gzip:   0.49 kB
+dist-windows/assets/index-BdQdcr86.css     54.72 kB │ gzip:   9.75 kB
+dist-windows/assets/index-DdT9NzFv.js   1,468.89 kB │ gzip: 445.11 kB
+✓ built in 1.65s
+
+> webstudio-baddyy@1.0.0 build:mobile
+> npm run css:export && tsc -b && vite build --mode mobile
+
+
+> webstudio-baddyy@1.0.0 css:export
+> node scripts/build-export-css.mjs
+
+≈ tailwindcss v4.3.5
+
+Done in 66ms
+export css: 41.0 KB → /home/user/millennium-global-trade/webstudio-baddyy/src/export/generated/tailwind-css.ts
+vite v7.3.8 building client environment for mobile...
+transforming...
+node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 260 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) /home/user/millennium-global-trade/webstudio-baddyy/src/core/index.ts is dynamically imported by /home/user/millennium-global-trade/webstudio-baddyy/src/app/Panels.tsx but also statically imported by /home/user/millennium-global-trade/webstudio-baddyy/src/ai/tasks.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Canvas.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Editor.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Inspector.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Panels.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/Projects.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/TemplatePreview.tsx, /home/user/millennium-global-trade/webstudio-baddyy/src/app/store.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/files.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/html.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/next.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/export/php.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/qa/autofix.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/qa/cycle.ts, /home/user/millennium-global-trade/webstudio-baddyy/src/qa/rules.ts, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist-mobile/index.html                     0.89 kB │ gzip:   0.49 kB
+dist-mobile/assets/index-BdQdcr86.css     54.72 kB │ gzip:   9.75 kB
+dist-mobile/assets/web-DrQVZYLE.js         0.36 kB │ gzip:   0.25 kB
+dist-mobile/assets/web-nFLHzSYf.js         8.67 kB │ gzip:   2.95 kB
+dist-mobile/assets/esm-BIhqH8j_.js         9.21 kB │ gzip:   3.51 kB
+dist-mobile/assets/web-PBNmI1QP.js        10.13 kB │ gzip:   2.07 kB
+dist-mobile/assets/index-B5gue8P3.js   1,476.37 kB │ gzip: 448.19 kB
+✓ built in 1.84s
+✓ dist-windows: tauri present (expected present)
+✓ dist-windows: capacitor absent (expected absent)
+✓ dist-windows: revenuecat absent (expected absent)
+✓ dist-mobile: tauri absent (expected absent)
+✓ dist-mobile: capacitor present (expected present)
+✓ dist-mobile: revenuecat present (expected present)
+✓ dist: tauri absent (expected absent)
+✓ dist: capacitor absent (expected absent)
+✓ dist: revenuecat absent (expected absent)

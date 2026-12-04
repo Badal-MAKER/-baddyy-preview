@@ -1,0 +1,77 @@
+{
+ "category": "saas",
+ "rows": [
+  {
+   "id": "saas",
+   "name": "SaaS · Product",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "saas-dev-platform",
+   "name": "SaaS · AI / developer platform",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "saas-analytics",
+   "name": "SaaS · B2B analytics (ROI)",
+   "new": false,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "saas-payroll-hr",
+   "name": "SaaS · Payroll & HR",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "saas-cloud-security",
+   "name": "SaaS · Cloud security",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  },
+  {
+   "id": "saas-scheduling",
+   "name": "SaaS · Online booking app",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+  "finishedAt": "2026-11-30T02:57:27.906Z",
+  "steps": [
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Карточка в нише «E-commerce»: 7 карточек, своё название, «Variant 7 of 7», рендер и состав страниц",
+      "status": "ПРОЙДЕНО",
+      "expected": "7 карточек; «E-commerce · Bedding set builder»",
+      "actual": "7 карточек; «E-commerce · Bedding set builder»; Variant 7 of 7; Pages: Home · Bedding · Build a set · Size guide · Delivery and care · Cart · Order request · View demo · Use template",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Демо: 7 вкладок страниц, на каждой один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "7 вкладок",
+      "actual": "7 вкладок; H1 «Sleep in layers you love.»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "«Использовать шаблон» из демо: проект открыт в редакторе с H1 шаблона и всеми страницами",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Sleep in layers you love.», страниц 7",
+      "actual": "H1 «Sleep in layers you love.», страниц 7",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Правка H1 на холсте → сохранение → перезагрузка → повторное открытие: правка и e-mail на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Edited heading shop-bedding-sets», owner@shop-bedding-sets.test",
+      "actual": "H1 «Edited heading shop-bedding-sets», owner@shop-bedding-sets.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Экспорт HTML, PHP, Next.js из редактора; без ошибок JS в студии",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "HTML: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "HTML: страницы /, /bedding, /build-set, /cart, /delivery, /order, /size-guide напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "HTML: все внутренние ссылки (24) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "24 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "HTML: карточка коллекции → действие «/build-set/» открывает форму; в поля переданы fabric",
+      "status": "ПРОЙДЕНО",
+      "expected": "fabric=percale",
+      "actual": "/bedding/percale-set/ → /build-set/?fabric=percale; в форме: percale",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "HTML: форма (/order) — пустая отправка блокируется валидацией: запрос не уходит, «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "невалидна, 0 POST",
+      "actual": "невалидна: true; POST: 0; «успех»: false",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "HTML: форма (/order) — без данных из предыдущих шагов (пустая корзина) отправка заблокирована; отправку с данными проверяет сценарий шаблона",
+      "status": "ПРОЙДЕНО",
+      "expected": "заблокировано, 0 отправок",
+      "actual": "заблокировано: true; отправок: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "PHP: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "PHP: страницы /, /bedding, /build-set, /cart, /delivery, /order, /size-guide напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "PHP: все внутренние ссылки (24) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "24 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "PHP: карточка коллекции → действие «/build-set/» открывает форму; в поля переданы fabric",
+      "status": "ПРОЙДЕНО",
+      "expected": "fabric=percale",
+      "actual": "/bedding/percale-set/ → /build-set/?fabric=percale; в форме: percale",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "PHP: форма (/order) — пустая отправка блокируется валидацией: запрос не уходит, «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "невалидна, 0 POST",
+      "actual": "невалидна: true; POST: 0; «успех»: false",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "PHP: форма (/order) — без данных из предыдущих шагов (пустая корзина) отправка заблокирована; отправку с данными проверяет сценарий шаблона",
+      "status": "ПРОЙДЕНО",
+      "expected": "заблокировано, 0 отправок",
+      "actual": "заблокировано: true; отправок: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Next.js: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Next.js: страницы /, /bedding, /build-set, /cart, /delivery, /order, /size-guide напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Next.js: все внутренние ссылки (24) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "24 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Next.js: карточка коллекции → действие «/build-set» открывает форму; в поля переданы fabric",
+      "status": "ПРОЙДЕНО",
+      "expected": "fabric=percale",
+      "actual": "/bedding/percale-set → /build-set?fabric=percale; в форме: percale",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Next.js: форма (/order) — пустая отправка блокируется валидацией: запрос не уходит, «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "невалидна, 0 POST",
+      "actual": "невалидна: true; POST: 0; «успех»: false",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Next.js: форма (/order) — без данных из предыдущих шагов (пустая корзина) отправка заблокирована; отправку с данными проверяет сценарий шаблона",
+      "status": "ПРОЙДЕНО",
+      "expected": "заблокировано, 0 отправок",
+      "actual": "заблокировано: true; отправок: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "shop-bedding-sets (новый)",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    }
+  ]
+}

@@ -1,0 +1,1143 @@
+{
+  "version": 1,
+  "id": "prj_v79i0i0t",
+  "meta": {
+    "name": "Oakwren Studio",
+    "baseUrl": "https://www.example.com",
+    "defaultLocale": "en",
+    "locales": [
+      "en",
+      "ru"
+    ],
+    "templateId": "agency",
+    "createdAt": "2026-11-29T13:14:40.192Z",
+    "updatedAt": "2026-11-29T13:14:40.192Z"
+  },
+  "theme": {
+    "preset": "graphite",
+    "colors": {
+      "primary": "#111827",
+      "secondary": "#374151",
+      "accent": "#F59E0B",
+      "background": "#FFFFFF",
+      "surface": "#F3F4F6",
+      "text": "#BBBBBB",
+      "muted": "#4B5563"
+    },
+    "fonts": {
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    "radius": "sm",
+    "spacing": "comfortable",
+    "container": 1200
+  },
+  "seo": {
+    "organization": {
+      "type": "Organization",
+      "name": "Oakwren Studio",
+      "logo": "",
+      "email": "hello@my-company.eu",
+      "phone": "+1 555 010 0000",
+      "address": "",
+      "sameAs": []
+    },
+    "ogImage": "",
+    "twitter": ""
+  },
+  "navigation": [
+    {
+      "label": {
+        "en": "Home",
+        "ru": "Главная"
+      },
+      "href": "/"
+    },
+    {
+      "label": {
+        "en": "Studio",
+        "ru": "Студия"
+      },
+      "href": "/about"
+    },
+    {
+      "label": {
+        "en": "Cases",
+        "ru": "Кейсы"
+      },
+      "href": "/news"
+    },
+    {
+      "label": {
+        "en": "Contact",
+        "ru": "Контакты"
+      },
+      "href": "/contact"
+    }
+  ],
+  "layout": {
+    "header": {
+      "id": "sec_87jscgh0",
+      "type": "header",
+      "variant": "default",
+      "props": {
+        "logoText": {
+          "en": "Oakwren Studio",
+          "ru": "Oakwren Studio"
+        },
+        "cta": {
+          "label": {
+            "en": "Contact us",
+            "ru": "Связаться"
+          },
+          "href": "/contact"
+        }
+      },
+      "style": {
+        "background": "background",
+        "paddingY": "none",
+        "columns": 1,
+        "align": "left"
+      },
+      "attrs": {
+        "className": "",
+        "data": {}
+      },
+      "hidden": false
+    },
+    "footer": {
+      "id": "sec_3rlmwsqz",
+      "type": "footer",
+      "variant": "columns",
+      "props": {
+        "columns": [
+          {
+            "title": {
+              "en": "Company",
+              "ru": "Компания"
+            },
+            "links": [
+              {
+                "label": {
+                  "en": "Home",
+                  "ru": "Главная"
+                },
+                "href": "/"
+              },
+              {
+                "label": {
+                  "en": "Studio",
+                  "ru": "Студия"
+                },
+                "href": "/about"
+              },
+              {
+                "label": {
+                  "en": "Cases",
+                  "ru": "Кейсы"
+                },
+                "href": "/news"
+              },
+              {
+                "label": {
+                  "en": "Contact",
+                  "ru": "Контакты"
+                },
+                "href": "/contact"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Contact",
+              "ru": "Контакты"
+            },
+            "links": [
+              {
+                "label": {
+                  "en": "Send a request",
+                  "ru": "Оставить заявку"
+                },
+                "href": "/contact"
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "background": "dark",
+        "paddingY": "md",
+        "columns": 1,
+        "align": "left"
+      },
+      "attrs": {
+        "className": "",
+        "data": {}
+      },
+      "hidden": false
+    }
+  },
+  "pages": [
+    {
+      "id": "pg_fxbkmuup",
+      "slug": "",
+      "title": {
+        "en": "",
+        "ru": ""
+      },
+      "description": {
+        "en": "Short.",
+        "ru": "Коротко."
+      },
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec_c1wnjffj",
+          "type": "hero",
+          "variant": "centered",
+          "props": {
+            "eyebrow": {
+              "en": "Brand & digital agency",
+              "ru": "Брендинг и digital"
+            },
+            "heading": {
+              "en": "We make ambitious brands impossible to ignore",
+              "ru": "Делаем амбициозные бренды заметными"
+            },
+            "subheading": {
+              "en": "Strategy, identity, websites and campaigns — by one senior team.",
+              "ru": "Стратегия, айдентика, сайты и кампании — одной сильной командой."
+            },
+            "primaryCta": {
+              "label": {
+                "en": "Start a project",
+                "ru": "Обсудить проект"
+              },
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": {
+                "en": "See our work",
+                "ru": "Наши работы"
+              },
+              "href": "/news"
+            },
+            "image": {
+              "src": "/assets/img/wb-abstract-16.svg",
+              "alt": {
+                "en": "",
+                "ru": ""
+              },
+              "width": 1600,
+              "height": 1000,
+              "priority": true
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_bsfhpvk3",
+          "type": "logos",
+          "variant": "default",
+          "props": {
+            "heading": {
+              "en": "Brands we have shaped",
+              "ru": "Бренды, которые мы создали"
+            },
+            "items": [
+              {
+                "name": {
+                  "en": "Varnhold",
+                  "ru": "Varnhold"
+                }
+              },
+              {
+                "name": {
+                  "en": "Kettlemere Coffee",
+                  "ru": "Kettlemere Coffee"
+                }
+              },
+              {
+                "name": {
+                  "en": "Halden Museum of Craft",
+                  "ru": "Halden Museum of Craft"
+                }
+              },
+              {
+                "name": {
+                  "en": "Tessaly Bank",
+                  "ru": "Tessaly Bank"
+                }
+              },
+              {
+                "name": {
+                  "en": "Brisk & Lowe",
+                  "ru": "Brisk & Lowe"
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "sm",
+            "columns": 1,
+            "align": "center"
+          },
+          "attrs": {
+            "className": "",
+            "data": {
+              "wb-demo": "true"
+            }
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_u10bbccy",
+          "type": "services",
+          "variant": "cards",
+          "props": {
+            "heading": {
+              "en": "What we do",
+              "ru": "Что мы делаем"
+            },
+            "items": [
+              {
+                "icon": "spark",
+                "title": {
+                  "en": "Brand strategy",
+                  "ru": "Стратегия бренда"
+                },
+                "text": {
+                  "en": "Positioning, naming and messaging that sells.",
+                  "ru": "Позиционирование, нейминг и сообщения, которые продают."
+                }
+              },
+              {
+                "icon": "star",
+                "title": {
+                  "en": "Identity design",
+                  "ru": "Айдентика"
+                },
+                "text": {
+                  "en": "Logos, systems and guidelines that scale.",
+                  "ru": "Логотипы, системы и гайдлайны, которые масштабируются."
+                }
+              },
+              {
+                "icon": "code",
+                "title": {
+                  "en": "Websites",
+                  "ru": "Сайты"
+                },
+                "text": {
+                  "en": "Fast, accessible sites that convert.",
+                  "ru": "Быстрые и доступные сайты, которые конвертируют."
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 3,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_ojvz24j4",
+          "type": "news",
+          "variant": "cards",
+          "props": {
+            "eyebrow": {
+              "en": "Case studies",
+              "ru": "Кейсы"
+            },
+            "heading": {
+              "en": "Selected work",
+              "ru": "Избранные проекты"
+            },
+            "collection": "news",
+            "limit": 3,
+            "allLink": {
+              "label": {
+                "en": "All case studies",
+                "ru": "Все кейсы"
+              },
+              "href": "/news"
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 3,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_ln4l1yum",
+          "type": "testimonials",
+          "variant": "cards",
+          "props": {
+            "heading": {
+              "en": "Clients on working with us",
+              "ru": "Клиенты о работе с нами"
+            },
+            "items": [
+              {
+                "quote": {
+                  "en": "They challenged our brief and the result was far better for it.",
+                  "ru": "Они оспорили наш бриф — и результат от этого стал намного лучше."
+                },
+                "author": {
+                  "en": "Daniel Shaw",
+                  "ru": "Дэниел Шоу"
+                },
+                "role": {
+                  "en": "CEO, Varnhold",
+                  "ru": "CEO, Varnhold"
+                }
+              },
+              {
+                "quote": {
+                  "en": "On time, on budget, and our online sales tripled.",
+                  "ru": "В срок, в бюджет, а онлайн-продажи выросли втрое."
+                },
+                "author": {
+                  "en": "Lucia Romano",
+                  "ru": "Лючия Романо"
+                },
+                "role": {
+                  "en": "Founder, Kettlemere Coffee",
+                  "ru": "Основатель, Kettlemere Coffee"
+                }
+              },
+              {
+                "quote": {
+                  "en": "A rare agency that understands both design and operations.",
+                  "ru": "Редкое агентство, которое понимает и дизайн, и операционную работу."
+                },
+                "author": {
+                  "en": "Peter Novak",
+                  "ru": "Петер Новак"
+                },
+                "role": {
+                  "en": "Director, Halden Museum of Craft",
+                  "ru": "Директор, Музей ремёсел Халдена"
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "surface",
+            "paddingY": "lg",
+            "columns": 3,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {
+              "wb-demo": "true"
+            }
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_beqz7hy2",
+          "type": "cta",
+          "variant": "banner",
+          "props": {
+            "heading": {
+              "en": "Have a launch coming up?",
+              "ru": "Готовите запуск?"
+            },
+            "text": {
+              "en": "Tell us your goals and timeline — we reply with a plan and estimate within three working days.",
+              "ru": "Расскажите о целях и сроках — в течение трёх рабочих дней пришлём план и оценку."
+            },
+            "cta": {
+              "label": {
+                "en": "Start a project",
+                "ru": "Обсудить проект"
+              },
+              "href": "/no-such-page"
+            }
+          },
+          "style": {
+            "background": "dark",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "pg_9nu12t1l",
+      "slug": "about",
+      "title": {
+        "en": "A very long page title that keeps going well beyond what any search result can show",
+        "ru": "О студии Oakwren"
+      },
+      "description": {
+        "en": "A senior team of strategists, designers and engineers. Learn how we work, what we value and who you will work with.",
+        "ru": "Сильная команда стратегов, дизайнеров и инженеров. Узнайте, как мы работаем и с кем вы будете работать."
+      },
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec_f9lpzbdi",
+          "type": "hero",
+          "variant": "centered",
+          "props": {
+            "heading": {
+              "en": "A small senior team",
+              "ru": "Небольшая сильная команда"
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_lrqh8fik",
+          "type": "about",
+          "variant": "image-right",
+          "props": {
+            "eyebrow": {
+              "en": "Studio",
+              "ru": "Студия"
+            },
+            "heading": {
+              "en": "Twelve people, no account managers",
+              "ru": "Двенадцать человек и никаких аккаунт-менеджеров"
+            },
+            "body": {
+              "en": "You work directly with the strategists, designers and engineers who do the work.\n\nWe take on six projects a year so every client gets senior attention.",
+              "ru": "Вы работаете напрямую со стратегами, дизайнерами и инженерами, которые делают проект.\n\nМы берём шесть проектов в год, чтобы каждый клиент получал внимание сильной команды."
+            },
+            "image": {
+              "src": "/assets/img/wb-abstract-35.svg",
+              "alt": {
+                "en": "Oakwren Studio team at a workshop",
+                "ru": "Команда Oakwren Studio на воркшопе"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_0pjxfuvs",
+          "type": "stats",
+          "variant": "default",
+          "props": {
+            "items": [
+              {
+                "value": {
+                  "en": "60+",
+                  "ru": "60+"
+                },
+                "label": {
+                  "en": "brands launched",
+                  "ru": "запущенных брендов"
+                }
+              },
+              {
+                "value": {
+                  "en": "12",
+                  "ru": "12"
+                },
+                "label": {
+                  "en": "senior specialists",
+                  "ru": "сильных специалистов"
+                }
+              },
+              {
+                "value": {
+                  "en": "6",
+                  "ru": "6"
+                },
+                "label": {
+                  "en": "projects per year",
+                  "ru": "проектов в год"
+                }
+              },
+              {
+                "value": {
+                  "en": "14",
+                  "ru": "14"
+                },
+                "label": {
+                  "en": "design awards",
+                  "ru": "дизайн-премий"
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "surface",
+            "paddingY": "md",
+            "columns": 4,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {
+              "wb-demo": "true"
+            }
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_mdq5q2or",
+          "type": "team",
+          "variant": "grid",
+          "props": {
+            "heading": {
+              "en": "The team",
+              "ru": "Команда"
+            },
+            "items": [
+              {
+                "name": {
+                  "en": "Chloe Martin",
+                  "ru": "Хлоя Мартен"
+                },
+                "role": {
+                  "en": "Founder, strategy",
+                  "ru": "Основатель, стратегия"
+                },
+                "photo": {
+                  "src": "/assets/img/wb-portrait-5.svg",
+                  "alt": {
+                    "en": "Portrait of Chloe Martin",
+                    "ru": "Портрет: Хлоя Мартен"
+                  },
+                  "width": 400,
+                  "height": 400
+                }
+              },
+              {
+                "name": {
+                  "en": "Ravi Kapoor",
+                  "ru": "Рави Капур"
+                },
+                "role": {
+                  "en": "Creative director",
+                  "ru": "Креативный директор"
+                },
+                "photo": {
+                  "src": "/assets/img/wb-portrait-6.svg",
+                  "alt": {
+                    "en": "Portrait of Ravi Kapoor",
+                    "ru": "Портрет: Рави Капур"
+                  },
+                  "width": 400,
+                  "height": 400
+                }
+              },
+              {
+                "name": {
+                  "en": "Eva Horvath",
+                  "ru": "Ева Хорват"
+                },
+                "role": {
+                  "en": "Design lead",
+                  "ru": "Ведущий дизайнер"
+                },
+                "photo": {
+                  "src": "/assets/img/wb-portrait-7.svg",
+                  "alt": {
+                    "en": "Portrait of Eva Horvath",
+                    "ru": "Портрет: Ева Хорват"
+                  },
+                  "width": 400,
+                  "height": 400
+                }
+              },
+              {
+                "name": {
+                  "en": "Ben Carter",
+                  "ru": "Бен Картер"
+                },
+                "role": {
+                  "en": "Technical director",
+                  "ru": "Технический директор"
+                },
+                "photo": {
+                  "src": "/assets/img/wb-portrait-8.svg",
+                  "alt": {
+                    "en": "Portrait of Ben Carter",
+                    "ru": "Портрет: Бен Картер"
+                  },
+                  "width": 400,
+                  "height": 400
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 4,
+            "align": "center"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "pg_23boaix2",
+      "slug": "news",
+      "title": {
+        "en": "Case studies — Oakwren Studio",
+        "ru": "Кейсы — Oakwren Studio"
+      },
+      "description": {
+        "en": "Brand and website case studies: the challenge, our approach and the measurable result for each client.",
+        "ru": "Кейсы по брендингу и сайтам: задача, наш подход и измеримый результат для каждого клиента."
+      },
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec_exo7gkas",
+          "type": "hero",
+          "variant": "centered",
+          "props": {
+            "heading": {
+              "en": "Case studies",
+              "ru": "Кейсы"
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_9m9mmyfn",
+          "type": "news",
+          "variant": "cards",
+          "props": {
+            "heading": {
+              "en": "All projects",
+              "ru": "Все проекты"
+            },
+            "limit": 0
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 3,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "pg_44iulw9r",
+      "slug": "contact",
+      "title": {
+        "en": "Contact us",
+        "ru": "Контакты"
+      },
+      "description": {
+        "en": "Send a request or contact our team by email or phone — we reply within one business day.",
+        "ru": "Оставьте заявку или свяжитесь с командой по почте или телефону — ответим в течение рабочего дня."
+      },
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec_w6qk69hy",
+          "type": "hero",
+          "variant": "centered",
+          "props": {
+            "eyebrow": {
+              "en": "Contact",
+              "ru": "Контакты"
+            },
+            "heading": {
+              "en": "Let’s talk about your task",
+              "ru": "Обсудим вашу задачу"
+            },
+            "subheading": {
+              "en": "Tell us about your goals, timeline and budget.",
+              "ru": "Расскажите о целях, сроках и бюджете."
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_5ce9mu10",
+          "type": "contact",
+          "variant": "split",
+          "props": {
+            "heading": {
+              "en": "Send a request",
+              "ru": "Оставить заявку"
+            },
+            "form": "contact"
+          },
+          "style": {
+            "background": "surface",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_2rsy218e",
+          "type": "faq",
+          "variant": "accordion",
+          "props": {
+            "heading": {
+              "en": "Before you write",
+              "ru": "Перед тем как написать"
+            },
+            "items": [
+              {
+                "q": {
+                  "en": "What is your typical budget?",
+                  "ru": "Какой у вас типичный бюджет проекта?"
+                },
+                "a": {
+                  "en": "Brand projects start at €25,000; websites at €18,000.",
+                  "ru": "Брендинг — от €25 000, сайты — от €18 000."
+                }
+              },
+              {
+                "q": {
+                  "en": "How long does a project take?",
+                  "ru": "Сколько длится проект?"
+                },
+                "a": {
+                  "en": "Eight to fourteen weeks depending on scope.",
+                  "ru": "От восьми до четырнадцати недель в зависимости от объёма."
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "center"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "news",
+      "label": {
+        "en": "Case studies",
+        "ru": "Кейсы"
+      },
+      "kind": "posts",
+      "fields": [
+        {
+          "key": "title",
+          "label": {
+            "en": "Title",
+            "ru": "Заголовок"
+          },
+          "type": "text",
+          "required": true,
+          "localized": true
+        },
+        {
+          "key": "summary",
+          "label": {
+            "en": "Summary",
+            "ru": "Анонс"
+          },
+          "type": "text",
+          "required": true,
+          "localized": true
+        },
+        {
+          "key": "body",
+          "label": {
+            "en": "Text",
+            "ru": "Текст"
+          },
+          "type": "richtext",
+          "required": false,
+          "localized": true
+        },
+        {
+          "key": "image",
+          "label": {
+            "en": "Image",
+            "ru": "Изображение"
+          },
+          "type": "image",
+          "required": false,
+          "localized": false
+        }
+      ],
+      "items": [
+        {
+          "id": "it_fintech-rebrand",
+          "slug": "fintech-rebrand",
+          "data": {
+            "title": {
+              "en": "Rebranding a fintech for its Series B",
+              "ru": "Ребрендинг финтеха к раунду B"
+            },
+            "summary": {
+              "en": "New identity and site lifted demo requests by 64%.",
+              "ru": "Новая айдентика и сайт увеличили запросы демо на 64%."
+            },
+            "body": {
+              "en": "New identity and site lifted demo requests by 64%.",
+              "ru": "Новая айдентика и сайт увеличили запросы демо на 64%."
+            },
+            "image": {
+              "src": "/assets/img/wb-abstract-17.svg",
+              "alt": {
+                "en": "Rebranding a fintech for its Series B",
+                "ru": "Ребрендинг финтеха к раунду B"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "publishedAt": "2026-10-30T09:00:00.000Z",
+          "draft": false
+        },
+        {
+          "id": "it_coffee-roaster",
+          "slug": "coffee-roaster",
+          "data": {
+            "title": {
+              "en": "A coffee roaster goes direct-to-consumer",
+              "ru": "Обжарщик кофе выходит в D2C"
+            },
+            "summary": {
+              "en": "Packaging and e-commerce that tripled online sales.",
+              "ru": "Упаковка и магазин, утроившие онлайн-продажи."
+            },
+            "body": {
+              "en": "Packaging and e-commerce that tripled online sales.",
+              "ru": "Упаковка и магазин, утроившие онлайн-продажи."
+            },
+            "image": {
+              "src": "/assets/img/wb-abstract-18.svg",
+              "alt": {
+                "en": "A coffee roaster goes direct-to-consumer",
+                "ru": "Обжарщик кофе выходит в D2C"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "publishedAt": "2026-09-15T09:00:00.000Z",
+          "draft": false
+        },
+        {
+          "id": "it_city-museum",
+          "slug": "city-museum",
+          "data": {
+            "title": {
+              "en": "Wayfinding for a city museum",
+              "ru": "Навигация для городского музея"
+            },
+            "summary": {
+              "en": "A bilingual system for 1.2 million visitors a year.",
+              "ru": "Двуязычная система для 1,2 млн посетителей в год."
+            },
+            "body": {
+              "en": "A bilingual system for 1.2 million visitors a year.",
+              "ru": "Двуязычная система для 1,2 млн посетителей в год."
+            },
+            "image": {
+              "src": "/assets/img/wb-abstract-19.svg",
+              "alt": {
+                "en": "Wayfinding for a city museum",
+                "ru": "Навигация для городского музея"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "publishedAt": "2026-08-02T09:00:00.000Z",
+          "draft": false
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "contact",
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "label": {
+            "en": "Name",
+            "ru": "Имя"
+          },
+          "required": true,
+          "maxLength": 120
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "label": {
+            "en": "Email",
+            "ru": "Эл. почта"
+          },
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "phone",
+          "type": "tel",
+          "label": {
+            "en": "Phone",
+            "ru": "Телефон"
+          },
+          "required": false,
+          "maxLength": 40
+        },
+        {
+          "name": "message",
+          "type": "textarea",
+          "label": {
+            "en": "Message",
+            "ru": "Сообщение"
+          },
+          "required": true,
+          "maxLength": 4000
+        },
+        {
+          "name": "consent",
+          "type": "checkbox",
+          "label": {
+            "en": "I agree to the processing of my personal data",
+            "ru": "Я согласен на обработку персональных данных"
+          },
+          "required": true,
+          "maxLength": 10
+        }
+      ],
+      "submitLabel": {
+        "en": "Send request",
+        "ru": "Отправить заявку"
+      },
+      "successMessage": {
+        "en": "Thank you! We will reply within one business day.",
+        "ru": "Спасибо! Мы ответим в течение одного рабочего дня."
+      },
+      "endpoint": "",
+      "notifyEmail": ""
+    }
+  ],
+  "assets": [],
+  "admin": {
+    "enabled": false,
+    "preset": "landing",
+    "sections": [
+      "pages",
+      "collections",
+      "seo",
+      "leads",
+      "backups",
+      "integrations",
+      "users",
+      "log"
+    ],
+    "backupsKeep": 20,
+    "brand": ""
+  },
+  "integrations": {
+    "gaId": "",
+    "gtmId": "",
+    "webhookUrl": ""
+  },
+  "settings": {
+    "cookieBanner": false
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "finishedAt": "2026-11-29T06:59:10.306Z",
+  "steps": [
+    {
+      "group": "С нуля",
+      "step": "«Создать с нуля» открывает пустой проект с одной страницей",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 страница, 0 секций",
+      "actual": "",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "Страницы «Услуги / Портфолио / Контакты» добавлены через «+ Страница» и появились в меню",
+      "status": "ПРОЙДЕНО",
+      "expected": "пункты меню",
+      "actual": "Home · Services · Portfolio · Contact",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "Фото загружено в блок «Фото» колонки 2",
+      "status": "ПРОЙДЕНО",
+      "expected": "загруженный PNG",
+      "actual": "data:image/png;base64,iVBORw0K",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "Блок «Заголовок» перенесён из колонки 1 в колонку 2 (позиции сетки в инспекторе)",
+      "status": "ПРОЙДЕНО",
+      "expected": "заголовок только в колонке 2",
+      "actual": "колонка 1: 0, колонка 2: 1",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "Меню: пункт переименован и переставлен через «Меню сайта»",
+      "status": "ПРОЙДЕНО",
+      "expected": "Home · What we do · Contact · Portfolio",
+      "actual": "Home · What we do · Contact · Portfolio",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "URL «Портфолио» изменён на /work: меню и кнопка на главной обновлены автоматически",
+      "status": "ПРОЙДЕНО",
+      "expected": "href /work у меню и кнопки",
+      "actual": "Address changed to /work. Links updated: 2; меню /work/; кнопка /work/",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "Удаление страницы: окно перечисляет ссылки на неё; после «направить на главную» ссылка ведёт на /",
+      "status": "ПРОЙДЕНО",
+      "expected": "ссылка в списке, страница удалена, href главной",
+      "actual": "список: ««Temporary page» → /temp (Home · Columns & blocks)»; href /",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "Переключение «Новичок → Профи → Новичок» не меняет содержимое",
+      "status": "ПРОЙДЕНО",
+      "expected": "текст страницы тот же",
+      "actual": "без изменений",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "Смена темы и раскладки секции не теряет тексты; раскладка «широкая слева» применена",
+      "status": "ПРОЙДЕНО",
+      "expected": "те же тексты; колонка 1 шире",
+      "actual": "тексты те же; col-span: 1",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Ready: 0 errors»",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля",
+      "step": "После сохранения и повторного открытия: страницы, URL /work, меню, блоки в колонках, фото, раскладка, поле формы, заголовок на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "все правки сохранены",
+      "actual": "{\"pages\":\"services,work,contact\",\"nav\":\"Home|What we do|Contact|Portfolio\",\"headingCol2\":1,\"photo\":true,\"wide\":1,\"h1\":\"Handmade furniture studio\",\"budget\":1}",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "С нуля · HTML",
+      "step": "ZIP создан и распакован в отдельный каталог",
+      "status": "ПРОЙДЕНО",
+      "expected": ">10 файлов",
+      "actual": "29 файлов, 81 КБ",
+      "env": ""
+    },
+    {
+      "group": "С нуля · HTML",
+      "step": "Страницы /, /services, /work, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, меню, ожидаемые тексты",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": ""
+    },
+    {
+      "group": "С нуля · HTML",
+      "step": "Только локальный хост (нет зависимости от Baddyy)",
+      "status": "ПРОЙДЕНО",
+      "expected": "127.0.0.1",
+      "actual": "127.0.0.1:6490",
+      "env": ""
+    },
+    {
+      "group": "С нуля · HTML",
+      "step": "Размещение блоков, порядок меню и ссылка на /work совпадают с редактором",
+      "status": "ПРОЙДЕНО",
+      "expected": "как в редакторе",
+      "actual": "{\"col2Heading\":true,\"col1Heading\":false,\"workHref\":\"/work/\",\"nav\":\"Home|What we do|Contact|Portfolio\"}",
+      "env": ""
+    },
+    {
+      "group": "С нуля · HTML",
+      "step": "Переход по меню на /work",
+      "status": "ПРОЙДЕНО",
+      "expected": "/work",
+      "actual": "http://127.0.0.1:6490/work/",
+      "env": ""
+    },
+    {
+      "group": "С нуля · HTML",
+      "step": "Форма без внешнего обработчика передаёт заявку в почту (mailto на e-mail сайта)",
+      "status": "ПРОЙДЕНО",
+      "expected": "data-wb-mailto",
+      "actual": "hello@part3-studio.test",
+      "env": ""
+    },
+    {
+      "group": "С нуля · PHP",
+      "step": "ZIP создан и распакован в отдельный каталог",
+      "status": "ПРОЙДЕНО",
+      "expected": ">10 файлов",
+      "actual": "36 файлов, 95 КБ",
+      "env": ""
+    },
+    {
+      "group": "С нуля · PHP",
+      "step": "Страницы /, /services, /work, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, меню, ожидаемые тексты",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": ""
+    },
+    {
+      "group": "С нуля · PHP",
+      "step": "Только локальный хост (нет зависимости от Baddyy)",
+      "status": "ПРОЙДЕНО",
+      "expected": "127.0.0.1",
+      "actual": "127.0.0.1:6491",
+      "env": ""
+    },
+    {
+      "group": "С нуля · PHP",
+      "step": "Размещение блоков, порядок меню и ссылка на /work совпадают с редактором",
+      "status": "ПРОЙДЕНО",
+      "expected": "как в редакторе",
+      "actual": "{\"col2Heading\":true,\"col1Heading\":false,\"workHref\":\"/work/\",\"nav\":\"Home|What we do|Contact|Portfolio\"}",
+      "env": ""
+    },
+    {
+      "group": "С нуля · PHP",
+      "step": "Переход по меню на /work",
+      "status": "ПРОЙДЕНО",
+      "expected": "/work",
+      "actual": "http://127.0.0.1:6491/work/",
+      "env": ""
+    },
+    {
+      "group": "С нуля · PHP",
+      "step": "Форма (с полем Budget) отправлена, «успех» после ответа сервера",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об успехе",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": ""
+    },
+    {
+      "group": "С нуля · NEXT",
+      "step": "ZIP создан и распакован в отдельный каталог",
+      "status": "ПРОЙДЕНО",
+      "expected": ">10 файлов",
+      "actual": "49 файлов, 123 КБ",
+      "env": ""
+    },
+    {
+      "group": "С нуля · NEXT",
+      "step": "`next build` + `next start` из распакованного ZIP",
+      "status": "ПРОЙДЕНО",
+      "expected": "BUILD_ID и сервер",
+      "actual": "node_modules из кэша прошлой npm install тех же версий",
+      "env": ""
+    },
+    {
+      "group": "С нуля · NEXT",
+      "step": "Страницы /, /services, /work, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, меню, ожидаемые тексты",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": ""
+    },
+    {
+      "group": "С нуля · NEXT",
+      "step": "Только локальный хост (нет зависимости от Baddyy)",
+      "status": "ПРОЙДЕНО",
+      "expected": "127.0.0.1",
+      "actual": "127.0.0.1:6492",
+      "env": ""
+    },
+    {
+      "group": "С нуля · NEXT",
+      "step": "Размещение блоков, порядок меню и ссылка на /work совпадают с редактором",
+      "status": "ПРОЙДЕНО",
+      "expected": "как в редакторе",
+      "actual": "{\"col2Heading\":true,\"col1Heading\":false,\"workHref\":\"/work\",\"nav\":\"Home|What we do|Contact|Portfolio\"}",
+      "env": ""
+    },
+    {
+      "group": "С нуля · NEXT",
+      "step": "Переход по меню на /work",
+      "status": "ПРОЙДЕНО",
+      "expected": "/work",
+      "actual": "http://127.0.0.1:6492/work",
+      "env": ""
+    },
+    {
+      "group": "С нуля · NEXT",
+      "step": "Форма (с полем Budget) отправлена, «успех» после ответа сервера",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об успехе",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Ready: 0 errors»",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Из шаблона",
+      "step": "Шаблон: правка, смена раскладки и режимов сохранены после повторного открытия",
+      "status": "ПРОЙДЕНО",
+      "expected": "заголовок и bento",
+      "actual": "{\"h1\":\"Plan sprints without the busywork\",\"bento\":1}",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Из шаблона · HTML",
+      "step": "ZIP создан и распакован в отдельный каталог",
+      "status": "ПРОЙДЕНО",
+      "expected": ">10 файлов",
+      "actual": "38 файлов, 78 КБ",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · HTML",
+      "step": "Страницы /, /pricing, /news, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, меню, ожидаемые тексты",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · HTML",
+      "step": "Только локальный хост (нет зависимости от Baddyy)",
+      "status": "ПРОЙДЕНО",
+      "expected": "127.0.0.1",
+      "actual": "127.0.0.1:6493",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · PHP",
+      "step": "ZIP создан и распакован в отдельный каталог",
+      "status": "ПРОЙДЕНО",
+      "expected": ">10 файлов",
+      "actual": "41 файлов, 91 КБ",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · PHP",
+      "step": "Страницы /, /pricing, /news, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, меню, ожидаемые тексты",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · PHP",
+      "step": "Только локальный хост (нет зависимости от Baddyy)",
+      "status": "ПРОЙДЕНО",
+      "expected": "127.0.0.1",
+      "actual": "127.0.0.1:6494",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · PHP",
+      "step": "Форма шаблона отправлена, «успех» после ответа сервера",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об успехе",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · NEXT",
+      "step": "ZIP создан и распакован в отдельный каталог",
+      "status": "ПРОЙДЕНО",
+      "expected": ">10 файлов",
+      "actual": "50 файлов, 91 КБ",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · NEXT",
+      "step": "`next build` + `next start` из распакованного ZIP",
+      "status": "ПРОЙДЕНО",
+      "expected": "BUILD_ID и сервер",
+      "actual": "node_modules из кэша прошлой npm install тех же версий",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · NEXT",
+      "step": "Страницы /, /pricing, /news, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, меню, ожидаемые тексты",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · NEXT",
+      "step": "Только локальный хост (нет зависимости от Baddyy)",
+      "status": "ПРОЙДЕНО",
+      "expected": "127.0.0.1",
+      "actual": "127.0.0.1:6495",
+      "env": ""
+    },
+    {
+      "group": "Из шаблона · NEXT",
+      "step": "Форма шаблона отправлена, «успех» после ответа сервера",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об успехе",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": ""
+    },
+    {
+      "group": "Импорт старого проекта",
+      "step": "site.json, сохранённый кодом b67d2fb, открылся как редактируемый проект",
+      "status": "ПРОЙДЕНО",
+      "expected": "заголовок старого проекта",
+      "actual": "Edited before the upgrade",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Импорт старого проекта",
+      "step": "Правка старого проекта сохранена; шапка старого проекта не изменилась (нет телефона)",
+      "status": "ПРОЙДЕНО",
+      "expected": "новый заголовок, без телефона в шапке",
+      "actual": "Edited after the upgrade; телефон: 0",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Импорт старого проекта",
+      "step": "Экспорт HTML старого проекта запускается из ZIP: страницы, меню, без переполнения",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Редактор",
+      "step": "Нет ошибок JS за весь сценарий",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    }
+  ]
+}

@@ -1,0 +1,763 @@
+{
+ "takenAt": "2026-11-30T01:52:30.480Z",
+ "head": "fcd6f58cc758d10029edbafdf48a0e77283141d4",
+ "categories": 13,
+ "templates": 69,
+ "byCategory": {
+  "b2b": [
+   {
+    "id": "b2b-commodities",
+    "name": "B2B · Commodity trading",
+    "preset": "harbor",
+    "pages": [
+     "home",
+     "about",
+     "products",
+     "news",
+     "contact"
+    ]
+   },
+   {
+    "id": "b2b-manufacturer",
+    "name": "B2B · Industrial manufacturer",
+    "preset": "signal",
+    "pages": [
+     "home",
+     "products",
+     "industries",
+     "contact"
+    ]
+   },
+   {
+    "id": "b2b-logistics",
+    "name": "B2B · Freight & logistics",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "services",
+     "contact"
+    ]
+   },
+   {
+    "id": "b2b-epc-contractor",
+    "name": "B2B · EPC contractor",
+    "preset": "harbor",
+    "pages": [
+     "home",
+     "projects",
+     "capabilities",
+     "contact"
+    ]
+   },
+   {
+    "id": "b2b-specialty-chemicals",
+    "name": "B2B · Chemicals distributor",
+    "preset": "sage",
+    "pages": [
+     "home",
+     "products",
+     "industries",
+     "sample"
+    ]
+   },
+   {
+    "id": "b2b-equipment-rental",
+    "name": "B2B · Equipment hire",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "fleet",
+     "terms",
+     "depots",
+     "quote"
+    ]
+   }
+  ],
+  "saas": [
+   {
+    "id": "saas",
+    "name": "SaaS · Product",
+    "preset": "indigo",
+    "pages": [
+     "home",
+     "pricing",
+     "news",
+     "about",
+     "contact"
+    ]
+   },
+   {
+    "id": "saas-dev-platform",
+    "name": "SaaS · AI / developer platform",
+    "preset": "carbon",
+    "pages": [
+     "home",
+     "pricing",
+     "changelog",
+     "contact"
+    ]
+   },
+   {
+    "id": "saas-analytics",
+    "name": "SaaS · B2B analytics (ROI)",
+    "preset": "plum",
+    "pages": [
+     "home",
+     "customers",
+     "pricing",
+     "contact"
+    ]
+   },
+   {
+    "id": "saas-payroll-hr",
+    "name": "SaaS · Payroll & HR",
+    "preset": "terracotta",
+    "pages": [
+     "home",
+     "pricing",
+     "demo"
+    ]
+   },
+   {
+    "id": "saas-cloud-security",
+    "name": "SaaS · Cloud security",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "platform",
+     "assessment"
+    ]
+   },
+   {
+    "id": "saas-scheduling",
+    "name": "SaaS · Online booking app",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "pricing",
+     "early-access"
+    ]
+   }
+  ],
+  "ecommerce": [
+   {
+    "id": "ecommerce",
+    "name": "E-commerce · Catalogue",
+    "preset": "coral",
+    "pages": [
+     "home",
+     "products",
+     "about",
+     "contact"
+    ]
+   },
+   {
+    "id": "shop-dtc-product",
+    "name": "Shop · Single-product brand",
+    "preset": "terracotta",
+    "pages": [
+     "home",
+     "shop",
+     "order",
+     "contact"
+    ]
+   },
+   {
+    "id": "shop-catalogue-search",
+    "name": "Shop · Catalogue with search",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "catalogue",
+     "journal",
+     "trade",
+     "contact"
+    ]
+   },
+   {
+    "id": "shop-fashion-lookbook",
+    "name": "E-commerce · Fashion lookbook",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "collection",
+     "lookbook",
+     "request"
+    ]
+   },
+   {
+    "id": "shop-produce-box",
+    "name": "E-commerce · Veg box subscription",
+    "preset": "emerald",
+    "pages": [
+     "home",
+     "boxes",
+     "this-thursday",
+     "first-box"
+    ]
+   },
+   {
+    "id": "shop-ebike",
+    "name": "E-commerce · E-bike brand",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "models",
+     "service",
+     "test-ride"
+    ]
+   }
+  ],
+  "realestate": [
+   {
+    "id": "realestate",
+    "name": "Real estate · Architecture",
+    "preset": "sand",
+    "pages": [
+     "home",
+     "products",
+     "about",
+     "contact"
+    ]
+   },
+   {
+    "id": "realestate-development",
+    "name": "Real estate · New development",
+    "preset": "velvet",
+    "pages": [
+     "home",
+     "residences",
+     "contact"
+    ]
+   },
+   {
+    "id": "realestate-lettings",
+    "name": "Real estate · Lettings & management",
+    "preset": "sage",
+    "pages": [
+     "home",
+     "fees",
+     "tenants",
+     "contact"
+    ]
+   },
+   {
+    "id": "realestate-commercial-office",
+    "name": "Real estate · Offices to let",
+    "preset": "sand",
+    "pages": [
+     "home",
+     "spaces",
+     "building",
+     "viewing"
+    ]
+   },
+   {
+    "id": "realestate-holiday-cottages",
+    "name": "Real estate · Holiday cottages",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "cottages",
+     "area",
+     "dates"
+    ]
+   },
+   {
+    "id": "realestate-property-management",
+    "name": "Real estate · Property management",
+    "preset": "plum",
+    "pages": [
+     "home",
+     "packages",
+     "landlord-guide",
+     "contact"
+    ]
+   }
+  ],
+  "agency": [
+   {
+    "id": "agency",
+    "name": "Services · Agency",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "about",
+     "news",
+     "contact"
+    ]
+   },
+   {
+    "id": "agency-brand-studio",
+    "name": "Agency · Brand & design studio",
+    "preset": "signal",
+    "pages": [
+     "home",
+     "work",
+     "studio",
+     "contact"
+    ]
+   },
+   {
+    "id": "agency-performance",
+    "name": "Agency · Performance marketing",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "contact"
+    ]
+   },
+   {
+    "id": "agency-pr-comms",
+    "name": "Agency · PR & communications",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "work",
+     "insights",
+     "contact"
+    ]
+   },
+   {
+    "id": "agency-video-production",
+    "name": "Agency · Video production",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "work",
+     "services",
+     "brief"
+    ]
+   },
+   {
+    "id": "agency-accounting",
+    "name": "Services · Accounting firm",
+    "preset": "emerald",
+    "pages": [
+     "home",
+     "services",
+     "packages",
+     "contact"
+    ]
+   }
+  ],
+  "horeca": [
+   {
+    "id": "restaurant",
+    "name": "HoReCa · Restaurant",
+    "preset": "terracotta",
+    "pages": [
+     "home",
+     "products",
+     "about",
+     "contact"
+    ]
+   },
+   {
+    "id": "horeca-bakery",
+    "name": "HoReCa · Bakery & café",
+    "preset": "sand",
+    "pages": [
+     "home",
+     "menu",
+     "classes",
+     "contact"
+    ]
+   },
+   {
+    "id": "horeca-hotel",
+    "name": "HoReCa · Boutique hotel",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "rooms",
+     "contact"
+    ]
+   },
+   {
+    "id": "horeca-coffee-roastery",
+    "name": "HoReCa · Coffee roastery",
+    "preset": "terracotta",
+    "pages": [
+     "home",
+     "coffee",
+     "wholesale",
+     "guides",
+     "order"
+    ]
+   },
+   {
+    "id": "horeca-wine-bar",
+    "name": "HoReCa · Wine bar",
+    "preset": "velvet",
+    "pages": [
+     "home",
+     "wines",
+     "events",
+     "private"
+    ]
+   },
+   {
+    "id": "horeca-event-catering",
+    "name": "HoReCa · Event catering",
+    "preset": "sage",
+    "pages": [
+     "home",
+     "menus",
+     "events",
+     "estimate"
+    ]
+   }
+  ],
+  "medical": [
+   {
+    "id": "clinic",
+    "name": "Medical · Clinic",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "products",
+     "about",
+     "news",
+     "contact"
+    ]
+   },
+   {
+    "id": "medical-dental",
+    "name": "Medical · Dental clinic",
+    "preset": "sage",
+    "pages": [
+     "home",
+     "treatments",
+     "contact"
+    ]
+   },
+   {
+    "id": "medical-physio",
+    "name": "Medical · Physiotherapy",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "conditions",
+     "classes",
+     "contact"
+    ]
+   },
+   {
+    "id": "medical-veterinary",
+    "name": "Medical · Veterinary practice",
+    "preset": "sage",
+    "pages": [
+     "home",
+     "services",
+     "team",
+     "appointment"
+    ]
+   },
+   {
+    "id": "medical-dermatology",
+    "name": "Medical · Dermatology clinic",
+    "preset": "sand",
+    "pages": [
+     "home",
+     "treatments",
+     "your-visit",
+     "consultation"
+    ]
+   },
+   {
+    "id": "medical-diagnostics-lab",
+    "name": "Medical · Diagnostics lab",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "tests",
+     "check-ups",
+     "locations",
+     "request"
+    ]
+   }
+  ],
+  "landing": [
+   {
+    "id": "landing-quiz",
+    "name": "Landing page · Quiz calculator",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "contact"
+    ]
+   },
+   {
+    "id": "landing-webinar",
+    "name": "Landing · Webinar registration",
+    "preset": "plum",
+    "pages": [
+     "home",
+     "contact"
+    ]
+   },
+   {
+    "id": "landing-app-launch",
+    "name": "Landing · Mobile app launch",
+    "preset": "indigo",
+    "pages": [
+     "home",
+     "contact"
+    ]
+   },
+   {
+    "id": "landing-lead-magnet",
+    "name": "Landing · Free guide (lead magnet)",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "get-the-guide"
+    ]
+   },
+   {
+    "id": "landing-local-service",
+    "name": "Landing · Emergency local service",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "callback"
+    ]
+   },
+   {
+    "id": "landing-volunteer-campaign",
+    "name": "Landing · Volunteer campaign",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "sign-up"
+    ]
+   }
+  ],
+  "education": [
+   {
+    "id": "online-school",
+    "name": "Online school · Courses",
+    "preset": "indigo",
+    "pages": [
+     "home",
+     "products",
+     "contact"
+    ]
+   },
+   {
+    "id": "education-language",
+    "name": "Education · Language school",
+    "preset": "emerald",
+    "pages": [
+     "home",
+     "courses",
+     "contact"
+    ]
+   },
+   {
+    "id": "education-executive",
+    "name": "Education · Executive programme",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "admissions",
+     "contact"
+    ]
+   },
+   {
+    "id": "education-kids-stem",
+    "name": "Education · Kids’ STEM club",
+    "preset": "coral",
+    "pages": [
+     "home",
+     "timetable",
+     "teachers",
+     "trial"
+    ]
+   },
+   {
+    "id": "education-driving-school",
+    "name": "Education · Driving school",
+    "preset": "emerald",
+    "pages": [
+     "home",
+     "packages",
+     "instructors",
+     "first-lesson"
+    ]
+   },
+   {
+    "id": "education-craft-course",
+    "name": "Education · Online craft course",
+    "preset": "sand",
+    "pages": [
+     "home",
+     "programme",
+     "maker",
+     "waitlist"
+    ]
+   }
+  ],
+  "media": [
+   {
+    "id": "media-kb",
+    "name": "Media blog · Knowledge base",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "news",
+     "about",
+     "contact"
+    ]
+   },
+   {
+    "id": "media-magazine",
+    "name": "Media · Long-form magazine",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "essays",
+     "about",
+     "subscribe"
+    ]
+   },
+   {
+    "id": "media-help-centre",
+    "name": "Media · Product help centre",
+    "preset": "sage",
+    "pages": [
+     "home",
+     "articles",
+     "contact"
+    ]
+   },
+   {
+    "id": "media-podcast",
+    "name": "Media · Podcast",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "episodes",
+     "about",
+     "sponsorship"
+    ]
+   },
+   {
+    "id": "media-local-news",
+    "name": "Media · Local newspaper",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "news",
+     "sections",
+     "send-a-story"
+    ]
+   },
+   {
+    "id": "media-recipes",
+    "name": "Media · Recipe blog",
+    "preset": "terracotta",
+    "pages": [
+     "home",
+     "recipes",
+     "collections",
+     "newsletter"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "id": "events",
+    "name": "Event · Booking",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "contact"
+    ]
+   },
+   {
+    "id": "events-venue",
+    "name": "Events · Wedding & event venue",
+    "preset": "terracotta",
+    "pages": [
+     "home",
+     "spaces",
+     "contact"
+    ]
+   },
+   {
+    "id": "events-race",
+    "name": "Events · Running race",
+    "preset": "coral",
+    "pages": [
+     "home",
+     "course",
+     "register"
+    ]
+   }
+  ],
+  "portfolio": [
+   {
+    "id": "portfolio",
+    "name": "Expert portfolio",
+    "preset": "sand",
+    "pages": [
+     "home",
+     "news",
+     "about",
+     "contact"
+    ]
+   },
+   {
+    "id": "portfolio-photographer",
+    "name": "Portfolio · Photographer",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "work",
+     "contact"
+    ]
+   },
+   {
+    "id": "portfolio-product-designer",
+    "name": "Portfolio · Product designer (CV)",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "work",
+     "about",
+     "contact"
+    ]
+   }
+  ],
+  "linkinbio": [
+   {
+    "id": "link-in-bio",
+    "name": "Link in bio (mobile)",
+    "preset": "coral",
+    "pages": [
+     "home"
+    ]
+   },
+   {
+    "id": "linkinbio-creator",
+    "name": "Link in bio · Food creator",
+    "preset": "coral",
+    "pages": [
+     "home",
+     "contact"
+    ]
+   },
+   {
+    "id": "linkinbio-musician",
+    "name": "Link in bio · Musician",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "contact"
+    ]
+   }
+  ]
+ }
+}

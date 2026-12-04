@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /home/user/millennium-global-trade/webstudio-baddyy
+
+
+ Test Files  14 passed (14)
+      Tests  236 passed | 3 skipped (239)
+   Start at  06:19:03
+   Duration  10.61s (transform 1.48s, setup 0ms, import 2.91s, tests 15.57s, environment 1ms)
+

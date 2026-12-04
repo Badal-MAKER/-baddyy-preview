@@ -1,0 +1,213 @@
+{
+  "finishedAt": "2026-11-29T17:21:54.255Z",
+  "steps": [
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Карточка в нише «B2B»: 6 карточек, своё название, «Variant 5 of 6», рендер и состав страниц",
+      "status": "ПРОЙДЕНО",
+      "expected": "6 карточек; «B2B · Chemicals distributor»",
+      "actual": "6 карточек; «B2B · Chemicals distributor»; Variant 5 of 6; Pages: Home · Products · Industries · Sample request · View demo · Use template",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Демо: 4 вкладок страниц, на каждой один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок",
+      "actual": "4 вкладок; H1 «Find the ingredient. Test the sample next week.»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "«Использовать шаблон» из демо: проект открыт в редакторе с H1 шаблона и всеми страницами",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Find the ingredient. Test the sample next week.», страниц 4",
+      "actual": "H1 «Find the ingredient. Test the sample next week.», страниц 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Правка H1 на холсте → сохранение → перезагрузка → повторное открытие: правка и e-mail на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Edited heading b2b-specialty-chemicals», owner@b2b-specialty-chemicals.test",
+      "actual": "H1 «Edited heading b2b-specialty-chemicals», owner@b2b-specialty-chemicals.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "QA → Auto-Fix → повторная проверка: 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Экспорт HTML, PHP, Next.js из редактора; без ошибок JS в студии",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "HTML: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "HTML: страницы /, /industries, /products, /sample напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "HTML: все внутренние ссылки (20) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "20 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "HTML: карточка коллекции → действие «/sample/» открывает форму, поле заполнено",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма с предзаполненным полем",
+      "actual": "/products/hec-thickener/ → /sample/?product=Hydroxyethyl%20cellulose%20HEC%2030K; заполнено: sample, 1795972889, Hydroxyethyl cellulose HEC 30K, on",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "HTML: форма «Request a sample and TDS» (/sample) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@b2b-specialty-chemicals.test",
+      "actual": "mailto owner@b2b-specialty-chemicals.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "PHP: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "PHP: страницы /, /industries, /products, /sample напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "PHP: все внутренние ссылки (20) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "20 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "PHP: карточка коллекции → действие «/sample/» открывает форму, поле заполнено",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма с предзаполненным полем",
+      "actual": "/products/citric-acid/ → /sample/?product=Citric%20acid%20anhydrous%2C%20fine%20granular; заполнено: 06204de6fc1b0e9b9dd6a823da1076cc66234c8552ad299eb3393b9683533292, sample, 179597",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "PHP: форма «Request a sample and TDS» (/sample) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! A technical specialist will confirm the sample and documents within o",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "PHP: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 b2b-specialty-chemicals»",
+      "actual": "упоминаний: 6",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Next.js: в файлах экспорта нет атрибутов редактора, тестовых флагов и служебных файлов",
+      "status": "ПРОЙДЕНО",
+      "expected": "чисто",
+      "actual": "чисто",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Next.js: страницы /, /industries, /products, /sample напрямую — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; правка H1 в экспорте; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Next.js: все внутренние ссылки (20) отвечают 200; в отданном HTML нет атрибутов редактора и тестовых флагов",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 битых",
+      "actual": "20 ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Next.js: карточка коллекции → действие «/sample» открывает форму, поле заполнено",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма с предзаполненным полем",
+      "actual": "/products/hec-thickener → /sample?product=Hydroxyethyl%20cellulose%20HEC%2030K; заполнено: sample, 1795972909, Hydroxyethyl cellulose HEC 30K, on",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Next.js: форма «Request a sample and TDS» (/sample) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! A technical specialist will confirm the sample and documents within o",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Next.js: заявка видна владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "метка «X2 b2b-specialty-chemicals»",
+      "actual": "упоминаний: 12",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b-specialty-chemicals (новый)",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    }
+  ]
+}

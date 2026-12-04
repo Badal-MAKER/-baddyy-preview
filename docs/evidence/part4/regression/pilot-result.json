@@ -1,0 +1,425 @@
+{
+  "finishedAt": "2026-11-29T11:15:59.047Z",
+  "steps": [
+    {
+      "group": "Редактор",
+      "step": "Карточка Corvane Trading: обложка — реальный рендер главной страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 главной страницы шаблона внутри обложки",
+      "actual": "Steady supply of ore, coal and ferroalloys"
+    },
+    {
+      "group": "Редактор",
+      "step": "«Смотреть демо»: страницы и ширины переключаются, ссылки внутри демо открывают страницы шаблона, проект не создаётся",
+      "status": "ПРОЙДЕНО",
+      "expected": "/products и /about открываются; 390 px",
+      "actual": "проектов в хранилище до «Использовать»: 0"
+    },
+    {
+      "group": "Редактор",
+      "step": "«Использовать шаблон» создаёт проект и открывает редактор",
+      "status": "ПРОЙДЕНО",
+      "expected": "редактор с главной Corvane",
+      "actual": ""
+    },
+    {
+      "group": "Редактор",
+      "step": "Телефон изменён в общей шапке на холсте; виден на главной и на вложенной странице /about",
+      "status": "ПРОЙДЕНО",
+      "expected": "+31 10 555 0199, href tel:+31105550199 на /about",
+      "actual": "1 шт., href tel:+31105550199"
+    },
+    {
+      "group": "Редактор",
+      "step": "Фото первого экрана заменено через «Загрузить»",
+      "status": "ПРОЙДЕНО",
+      "expected": "src не равен исходной иллюстрации",
+      "actual": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAALuCAIAAA"
+    },
+    {
+      "group": "Редактор",
+      "step": "Форма настроена: новое обязательное поле «Tonnage, t», текст кнопки «Request an offer»",
+      "status": "ПРОЙДЕНО",
+      "expected": "поле и кнопка на /contact",
+      "actual": "Request an offer"
+    },
+    {
+      "group": "Редактор",
+      "step": "Сохранение → закрытие → перезагрузка → повторное открытие: телефон (главная, /about, /contact), фото, поле формы и кнопка на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "все правки сохранены",
+      "actual": "{\"phoneHome\":1,\"photo\":\"тот же\",\"field\":1,\"button\":\"Request an offer\",\"phoneContact\":1,\"phoneAbout\":1}"
+    },
+    {
+      "group": "HTML: ZIP",
+      "step": "ZIP создан из проекта через «Export ZIP»",
+      "status": "ПРОЙДЕНО",
+      "expected": "файл ZIP (+ одноразовый токен /admin для PHP/Next)",
+      "actual": "195 КБ"
+    },
+    {
+      "group": "PHP: ZIP",
+      "step": "ZIP создан из проекта через «Export ZIP»",
+      "status": "ПРОЙДЕНО",
+      "expected": "файл ZIP (+ одноразовый токен /admin для PHP/Next)",
+      "actual": "188 КБ, токен /admin показан"
+    },
+    {
+      "group": "NEXT: ZIP",
+      "step": "ZIP создан из проекта через «Export ZIP»",
+      "status": "ПРОЙДЕНО",
+      "expected": "файл ZIP (+ одноразовый токен /admin для PHP/Next)",
+      "actual": "183 КБ, токен /admin показан"
+    },
+    {
+      "group": "HTML: ZIP",
+      "step": "Второй HTML-ZIP с внешним HTTPS-обработчиком формы",
+      "status": "ПРОЙДЕНО",
+      "expected": "файл ZIP",
+      "actual": ""
+    },
+    {
+      "group": "Редактор",
+      "step": "Нет ошибок JS в редакторе",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": ""
+    },
+    {
+      "group": "HTML: ZIP",
+      "step": "Распакован в отдельный каталог",
+      "status": "ПРОЙДЕНО",
+      "expected": ">10 файлов",
+      "actual": "/home/user/millennium-global-trade/webstudio-baddyy/.e2e/part4-pilot/run/html"
+    },
+    {
+      "group": "HTML: сайт",
+      "step": "Все страницы /, /about, /products, /news, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, телефон в шапке, меню",
+      "status": "ПРОЙДЕНО",
+      "expected": "все проверки без замечаний",
+      "actual": "ок"
+    },
+    {
+      "group": "HTML: сайт",
+      "step": "Меню (компьютер): переход «Company» открывает /about",
+      "status": "ПРОЙДЕНО",
+      "expected": "/about и заголовок страницы",
+      "actual": "http://127.0.0.1:5650/about/"
+    },
+    {
+      "group": "HTML: сайт",
+      "step": "Мобильное меню (390): открывается, ведёт на /products, содержит телефон-ссылку",
+      "status": "ПРОЙДЕНО",
+      "expected": "/products и tel:-ссылка в меню",
+      "actual": "http://127.0.0.1:5650/products/, tel-ссылок 1"
+    },
+    {
+      "group": "HTML: сайт",
+      "step": "Интеракция: FAQ на /contact раскрывается",
+      "status": "ПРОЙДЕНО",
+      "expected": "details.open = true",
+      "actual": "true"
+    },
+    {
+      "group": "HTML: сайт",
+      "step": "Нет обращений к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "127.0.0.1:5650"
+    },
+    {
+      "group": "HTML: форма",
+      "step": "Без внешнего обработчика: форма передаёт заявку в почтовую программу посетителя (mailto на e-mail компании), ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "data-wb-mailto = e-mail компании, без «Thank you»",
+      "actual": "mailto=sales@corvane-pilot.test; навигация: mailto: (не наблюдаема в headless)"
+    },
+    {
+      "group": "HTML+обработчик: форма",
+      "step": "Некорректные данные (пустая форма): сообщение об ошибке, запрос не отправлен",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение «Please fill in the required fields», 0 POST",
+      "actual": "«Please fill in the required fields.», POST 0"
+    },
+    {
+      "group": "HTML+обработчик: форма",
+      "step": "Некорректный e-mail: отказ с понятным текстом",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об e-mail, 0 POST",
+      "actual": "«Please enter a valid email address.»"
+    },
+    {
+      "group": "HTML+обработчик: форма",
+      "step": "Корректная заявка: «успех» показан после подтверждения сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об успехе после ответа 2xx",
+      "actual": "«Thank you! Your price request has been received — we will send an indicative offer within two business days.», POST → https://127.0.0.1:5649/f/pilot"
+    },
+    {
+      "group": "HTML+обработчик: форма",
+      "step": "Ошибка отправки: понятное сообщение, «успех» не показан, введённые данные сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Could not send…», поля не очищены",
+      "actual": "«Could not send. Please try again or contact us by email.», сообщение в поле сохранено"
+    },
+    {
+      "group": "HTML+обработчик: форма",
+      "step": "Обработчик получил заявку со всеми полями",
+      "status": "ПРОЙДЕНО",
+      "expected": "тоннаж и компания в теле запроса",
+      "actual": "запросов: 2"
+    },
+    {
+      "group": "PHP: ZIP",
+      "step": "Распакован в отдельный каталог",
+      "status": "ПРОЙДЕНО",
+      "expected": ">10 файлов",
+      "actual": "/home/user/millennium-global-trade/webstudio-baddyy/.e2e/part4-pilot/run/php"
+    },
+    {
+      "group": "PHP: сайт",
+      "step": "Все страницы /, /about, /products, /news, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, телефон в шапке, меню",
+      "status": "ПРОЙДЕНО",
+      "expected": "все проверки без замечаний",
+      "actual": "ок"
+    },
+    {
+      "group": "PHP: сайт",
+      "step": "Меню (компьютер): переход «Company» открывает /about",
+      "status": "ПРОЙДЕНО",
+      "expected": "/about и заголовок страницы",
+      "actual": "http://127.0.0.1:5652/about/"
+    },
+    {
+      "group": "PHP: сайт",
+      "step": "Мобильное меню (390): открывается, ведёт на /products, содержит телефон-ссылку",
+      "status": "ПРОЙДЕНО",
+      "expected": "/products и tel:-ссылка в меню",
+      "actual": "http://127.0.0.1:5652/products/, tel-ссылок 1"
+    },
+    {
+      "group": "PHP: сайт",
+      "step": "Интеракция: FAQ на /contact раскрывается",
+      "status": "ПРОЙДЕНО",
+      "expected": "details.open = true",
+      "actual": "true"
+    },
+    {
+      "group": "PHP: сайт",
+      "step": "Нет обращений к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "127.0.0.1:5652"
+    },
+    {
+      "group": "PHP: форма",
+      "step": "Некорректные данные (пустая форма): сообщение об ошибке, запрос не отправлен",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение «Please fill in the required fields», 0 POST",
+      "actual": "«Please fill in the required fields.», POST 0"
+    },
+    {
+      "group": "PHP: форма",
+      "step": "Некорректный e-mail: отказ с понятным текстом",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об e-mail, 0 POST",
+      "actual": "«Please enter a valid email address.»"
+    },
+    {
+      "group": "PHP: форма",
+      "step": "Корректная заявка: «успех» показан после подтверждения сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об успехе после ответа 2xx",
+      "actual": "«Thank you! Your price request has been received — we will send an indicative offer within two business days.», POST → http://127.0.0.1:5652/api/form.php"
+    },
+    {
+      "group": "PHP: форма",
+      "step": "Ошибка отправки: понятное сообщение, «успех» не показан, введённые данные сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Could not send…», поля не очищены",
+      "actual": "«Could not send. Please try again or contact us by email.», сообщение в поле сохранено"
+    },
+    {
+      "group": "PHP: хранение",
+      "step": "Заявка сохранена в SQLite (data/), каталог data закрыт снаружи",
+      "status": "ПРОЙДЕНО",
+      "expected": "файл SQLite в data/, /data/ → 403",
+      "actual": ".htaccess, backups, collections.json, config.php, forms.json, pages.json, site.json, site.sqlite, texts.json; .htaccess: есть"
+    },
+    {
+      "group": "PHP: /admin",
+      "step": "Без входа до настройки: только форма первичной настройки (токен), данных нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма «Setup token», без заявок",
+      "actual": "форма настройки"
+    },
+    {
+      "group": "PHP: /admin",
+      "step": "Неверный токен настройки отклонён с понятным сообщением",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Invalid setup token», вход не выполнен",
+      "actual": "Invalid setup token"
+    },
+    {
+      "group": "PHP: /admin",
+      "step": "Владелец создан по токену; заявка с публичной страницы видна в разделе заявок со всеми полями",
+      "status": "ПРОЙДЕНО",
+      "expected": "имя, компания и тоннаж заявки в списке",
+      "actual": "заявка найдена"
+    },
+    {
+      "group": "PHP: /admin",
+      "step": "Администратор добавил пользователя с ролью editor",
+      "status": "ПРОЙДЕНО",
+      "expected": "editor1 в списке пользователей",
+      "actual": ""
+    },
+    {
+      "group": "PHP: /admin",
+      "step": "Роль editor: видит заявки, не может удалять; разделы Users/Backups/Integrations/Log закрыты (403)",
+      "status": "ПРОЙДЕНО",
+      "expected": "заявки видны, кнопки удаления нет, users → отказ",
+      "actual": "удалить: 0, users: отказ"
+    },
+    {
+      "group": "PHP: /admin",
+      "step": "Без входа после настройки: форма входа, заявок не видно",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма входа без данных",
+      "actual": ""
+    },
+    {
+      "group": "PHP: /admin",
+      "step": "После перезапуска сервера заявка и пользователи сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "заявка видна владельцу после рестарта",
+      "actual": "сохранена"
+    },
+    {
+      "group": "NEXT: ZIP",
+      "step": "Распакован в отдельный каталог",
+      "status": "ПРОЙДЕНО",
+      "expected": ">30 файлов",
+      "actual": "/home/user/millennium-global-trade/webstudio-baddyy/.e2e/part4-pilot/run/next"
+    },
+    {
+      "group": "NEXT: сборка",
+      "step": "`next build` из распакованного ZIP",
+      "status": "ПРОЙДЕНО",
+      "expected": "BUILD_ID создан",
+      "actual": "node_modules из кэша прошлой npm install тех же версий; 7 с"
+    },
+    {
+      "group": "NEXT: сайт",
+      "step": "Все страницы /, /about, /products, /news, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, телефон в шапке, меню",
+      "status": "ПРОЙДЕНО",
+      "expected": "все проверки без замечаний",
+      "actual": "ок"
+    },
+    {
+      "group": "NEXT: сайт",
+      "step": "Меню (компьютер): переход «Company» открывает /about",
+      "status": "ПРОЙДЕНО",
+      "expected": "/about и заголовок страницы",
+      "actual": "http://127.0.0.1:5653/about"
+    },
+    {
+      "group": "NEXT: сайт",
+      "step": "Мобильное меню (390): открывается, ведёт на /products, содержит телефон-ссылку",
+      "status": "ПРОЙДЕНО",
+      "expected": "/products и tel:-ссылка в меню",
+      "actual": "http://127.0.0.1:5653/products, tel-ссылок 1"
+    },
+    {
+      "group": "NEXT: сайт",
+      "step": "Интеракция: FAQ на /contact раскрывается",
+      "status": "ПРОЙДЕНО",
+      "expected": "details.open = true",
+      "actual": "true"
+    },
+    {
+      "group": "NEXT: сайт",
+      "step": "Нет обращений к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "127.0.0.1:5653"
+    },
+    {
+      "group": "NEXT: форма",
+      "step": "Некорректные данные (пустая форма): сообщение об ошибке, запрос не отправлен",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение «Please fill in the required fields», 0 POST",
+      "actual": "«Please fill in the required fields.», POST 0"
+    },
+    {
+      "group": "NEXT: форма",
+      "step": "Некорректный e-mail: отказ с понятным текстом",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об e-mail, 0 POST",
+      "actual": "«Please enter a valid email address.»"
+    },
+    {
+      "group": "NEXT: форма",
+      "step": "Корректная заявка: «успех» показан после подтверждения сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение об успехе после ответа 2xx",
+      "actual": "«Thank you! Your price request has been received — we will send an indicative offer within two business days.», POST → http://127.0.0.1:5653/api/lead"
+    },
+    {
+      "group": "NEXT: форма",
+      "step": "Ошибка отправки: понятное сообщение, «успех» не показан, введённые данные сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Could not send…», поля не очищены",
+      "actual": "«Could not send. Please try again or contact us by email.», сообщение в поле сохранено"
+    },
+    {
+      "group": "NEXT: /admin",
+      "step": "Без входа до настройки: только форма первичной настройки (токен), данных нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма «Setup token», без заявок",
+      "actual": "форма настройки"
+    },
+    {
+      "group": "NEXT: /admin",
+      "step": "Неверный токен настройки отклонён с понятным сообщением",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Invalid setup token», вход не выполнен",
+      "actual": "Invalid setup token"
+    },
+    {
+      "group": "NEXT: /admin",
+      "step": "Владелец создан по токену; заявка с публичной страницы видна в разделе заявок со всеми полями",
+      "status": "ПРОЙДЕНО",
+      "expected": "имя, компания и тоннаж заявки в списке",
+      "actual": "заявка найдена"
+    },
+    {
+      "group": "NEXT: /admin",
+      "step": "Администратор добавил пользователя с ролью editor",
+      "status": "ПРОЙДЕНО",
+      "expected": "editor1 в списке пользователей",
+      "actual": ""
+    },
+    {
+      "group": "NEXT: /admin",
+      "step": "Роль editor: видит заявки, не может удалять; разделы Users/Backups/Integrations/Log закрыты (403)",
+      "status": "ПРОЙДЕНО",
+      "expected": "заявки видны, кнопки удаления нет, users → отказ",
+      "actual": "удалить: 0, users: отказ"
+    },
+    {
+      "group": "NEXT: /admin",
+      "step": "Без входа после настройки: форма входа, заявок не видно",
+      "status": "ПРОЙДЕНО",
+      "expected": "форма входа без данных",
+      "actual": ""
+    },
+    {
+      "group": "NEXT: /admin",
+      "step": "После перезапуска сервера заявка и пользователи сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "заявка видна владельцу после рестарта",
+      "actual": "сохранена"
+    }
+  ]
+}

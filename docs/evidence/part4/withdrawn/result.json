@@ -1,0 +1,117 @@
+{
+  "finishedAt": "2026-11-29T11:13:53.125Z",
+  "steps": [
+    {
+      "group": "Спорный материал",
+      "step": "Копия старого проекта (код 9539f89, шаблон Northline Trade) импортирована и открыта для правки",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 старого шаблона",
+      "actual": "Reliable supply of metals and bulk commodities",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "Экспорт ограничен: понятная причина и кнопки экспорта недоступны",
+      "status": "ПРОЙДЕНО",
+      "expected": "сообщение «Export restricted …», причина (факты реальной компании), кнопки экспорта отключены",
+      "actual": "Export restricted: the project still holds withdrawn template material /  / Withdrawn template \"Northline Trade\" (until 28.11.2026) repeated the facts, people and colours of a real trading company. Replace them with your own.; disabled=true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "Перечислены места: название, люди, офисы, «Speak Up», палитра — с указанием страницы и секции",
+      "status": "ПРОЙДЕНО",
+      "expected": "5 типов совпадений и путь «Page /about › N. team › …»",
+      "actual": "Northline Trade, Arman Petrosyan, offices in Jakarta and Yerevan, Speak Up, #0D7A70 #128C7E #B5E23B; 34 мест",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "«Перейти» открывает страницу и секцию с материалом",
+      "status": "ПРОЙДЕНО",
+      "expected": "на холсте страница /about с «Arman Petrosyan»",
+      "actual": "true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "QA: ошибка категории rights, Auto-Fix её не трогает молча, показан тот же блок с заменой",
+      "status": "ПРОЙДЕНО",
+      "expected": "блок «Export restricted» и замечания rights",
+      "actual": "блок: true; замечаний rights: 34",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "Замена нейтральным текстом снимает ограничение",
+      "status": "ПРОЙДЕНО",
+      "expected": "блок исчез, кнопки экспорта активны",
+      "actual": "блок исчез: true; кнопки: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "Замена — один шаг отмены (Ctrl+Z возвращает, Ctrl+Shift+Z повторяет)",
+      "status": "ПРОЙДЕНО",
+      "expected": "ограничение вернулось и снова снято",
+      "actual": "undo: true; redo: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "HTML: в файлах экспорта нет снятого материала",
+      "status": "ПРОЙДЕНО",
+      "expected": "ни одного совпадения",
+      "actual": "0 совпадений в 53 файлах",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "HTML: сайт запускается из ZIP; правка пользователя, продукция, страницы и меню сохранены; 390/768/1280",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "PHP: в файлах экспорта нет снятого материала",
+      "status": "ПРОЙДЕНО",
+      "expected": "ни одного совпадения",
+      "actual": "0 совпадений в 44 файлах",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "PHP: сайт запускается из ZIP; правка пользователя, продукция, страницы и меню сохранены; 390/768/1280",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "NEXT: в файлах экспорта нет снятого материала",
+      "status": "ПРОЙДЕНО",
+      "expected": "ни одного совпадения",
+      "actual": "0 совпадений в 51 файлах",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Спорный материал",
+      "step": "NEXT: сайт запускается из ZIP; правка пользователя, продукция, страницы и меню сохранены; 390/768/1280",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    },
+    {
+      "group": "Редактор",
+      "step": "Нет ошибок JS за весь сценарий",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер"
+    }
+  ]
+}

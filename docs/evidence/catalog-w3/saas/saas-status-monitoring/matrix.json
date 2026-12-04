@@ -1,0 +1,17 @@
+{
+ "category": "saas",
+ "rows": [
+  {
+   "id": "saas-status-monitoring",
+   "name": "SaaS · Uptime & status page",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  }
+ ]
+}

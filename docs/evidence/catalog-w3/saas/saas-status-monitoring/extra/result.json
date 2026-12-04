@@ -1,0 +1,397 @@
+{
+  "finishedAt": "2026-11-30T02:28:35.669Z",
+  "steps": [
+    {
+      "group": "Студия",
+      "step": "Демо до создания проекта: переключатель «7 / 30 дней» обновляет историю и сводку",
+      "status": "ПРОЙДЕНО",
+      "expected": "30 д → 7 д (7 столбцов, 99.996%) → 30 д (30, 99.98%)",
+      "actual": "1→0 (7, 99.996%) → 1 (30, 99.98%); сводка: Uptime over the last 7 days…",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Студия",
+      "step": "Демо до создания проекта: фильтр по сервису обновляет инциденты; у «App» — пустое состояние",
+      "status": "ПРОЙДЕНО",
+      "expected": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "actual": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Студия",
+      "step": "Проект из демо, /admin, e-mail сайта, экспорт HTML / PHP / Next.js",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "токены: php, next",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Главная: один H1 из двух строк (белая + лавандовая), кнопки «Request access» и «View demo», панель с пометкой «Demonstration data»",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 H1, обе строки, пометка",
+      "actual": "Know what’s down.Show what’s fixed.",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Главная: переключатель «7 / 30 дней» обновляет историю и сводку",
+      "status": "ПРОЙДЕНО",
+      "expected": "30 д → 7 д (7 столбцов, 99.996%) → 30 д (30, 99.98%)",
+      "actual": "1→0 (7, 99.996%) → 1 (30, 99.98%); сводка: Uptime over the last 7 days…",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Главная: фильтр по сервису обновляет инциденты; у «App» — пустое состояние",
+      "status": "ПРОЙДЕНО",
+      "expected": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "actual": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Клавиатура: стрелки переключают период, фокус виден",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 затем 1, контур",
+      "actual": "0 → 1; контур: solid",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "/status: переключатель «7 / 30 дней» обновляет историю и сводку",
+      "status": "ПРОЙДЕНО",
+      "expected": "30 д → 7 д (7 столбцов, 99.996%) → 30 д (30, 99.98%)",
+      "actual": "1→0 (7, 99.996%) → 1 (30, 99.98%); сводка: Uptime over the last 7 days…",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "/status: фильтр по сервису обновляет инциденты; у «App» — пустое состояние",
+      "status": "ПРОЙДЕНО",
+      "expected": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "actual": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "/status: сервисы API, App, Status page с состоянием (иконка + «Operational») и доступностью",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 сервиса, текст + %",
+      "actual": "APIOperational · 99.97% | AppOperational · 100% | Status pageOperational · 99.98%",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Панель → инцидент /status/api-delay: этапы «Detected / Fixing / Resolved» с временем UTC текстом; ссылка обратно на /status",
+      "status": "ПРОЙДЕНО",
+      "expected": "этапы + назад /status",
+      "actual": "/status/api-delay/; H2: Detected — Jan 1, 09:41 UTC · Fixing — Jan 1, 09:52 UTC · Resolved — Jan 1, 10:24 UTC; назад: /status/",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Со страницы инцидента — обратно к статусу",
+      "status": "ПРОЙДЕНО",
+      "expected": "/status",
+      "actual": "/status/",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Прямая ссылка на инцидент отвечает 200",
+      "status": "ПРОЙДЕНО",
+      "expected": "200",
+      "actual": "200",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Тарифы → «Request Team access» → в заявке выбран тариф Team",
+      "status": "ПРОЙДЕНО",
+      "expected": "plan = Team",
+      "actual": "plan = Team",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Заявка: письмо на e-mail сайта содержит тариф, сценарий и рабочий e-mail (ложного «успеха» нет)",
+      "status": "ПРОЙДЕНО",
+      "expected": "plan: Team + scenario + e-mail",
+      "actual": "email: ops@example.org | services: 6–20 | scenario: Public status page | plan: Team | message: W3 check: 14 services across two regions | consent: yes",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Телефон 390: общее состояние → история → инциденты; график помещается; без горизонтальной прокрутки; касание переключает период",
+      "status": "ПРОЙДЕНО",
+      "expected": "по возрастанию, без переполнения",
+      "actual": "{\"state\":781.25,\"history\":1049.25,\"incidents\":1565.25,\"chartW\":310,\"vw\":390,\"overflow\":false}; tap → 0",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Главная: один H1 из двух строк (белая + лавандовая), кнопки «Request access» и «View demo», панель с пометкой «Demonstration data»",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 H1, обе строки, пометка",
+      "actual": "Know what’s down.Show what’s fixed.",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Главная: переключатель «7 / 30 дней» обновляет историю и сводку",
+      "status": "ПРОЙДЕНО",
+      "expected": "30 д → 7 д (7 столбцов, 99.996%) → 30 д (30, 99.98%)",
+      "actual": "1→0 (7, 99.996%) → 1 (30, 99.98%); сводка: Uptime over the last 7 days…",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Главная: фильтр по сервису обновляет инциденты; у «App» — пустое состояние",
+      "status": "ПРОЙДЕНО",
+      "expected": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "actual": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Клавиатура: стрелки переключают период, фокус виден",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 затем 1, контур",
+      "actual": "0 → 1; контур: solid",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "/status: переключатель «7 / 30 дней» обновляет историю и сводку",
+      "status": "ПРОЙДЕНО",
+      "expected": "30 д → 7 д (7 столбцов, 99.996%) → 30 д (30, 99.98%)",
+      "actual": "1→0 (7, 99.996%) → 1 (30, 99.98%); сводка: Uptime over the last 7 days…",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "/status: фильтр по сервису обновляет инциденты; у «App» — пустое состояние",
+      "status": "ПРОЙДЕНО",
+      "expected": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "actual": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "/status: сервисы API, App, Status page с состоянием (иконка + «Operational») и доступностью",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 сервиса, текст + %",
+      "actual": "APIOperational · 99.97% | AppOperational · 100% | Status pageOperational · 99.98%",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Панель → инцидент /status/api-delay: этапы «Detected / Fixing / Resolved» с временем UTC текстом; ссылка обратно на /status",
+      "status": "ПРОЙДЕНО",
+      "expected": "этапы + назад /status",
+      "actual": "/status/api-delay/; H2: Detected — Jan 1, 09:41 UTC · Fixing — Jan 1, 09:52 UTC · Resolved — Jan 1, 10:24 UTC; назад: /status/",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Со страницы инцидента — обратно к статусу",
+      "status": "ПРОЙДЕНО",
+      "expected": "/status",
+      "actual": "/status/",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Прямая ссылка на инцидент отвечает 200",
+      "status": "ПРОЙДЕНО",
+      "expected": "200",
+      "actual": "200",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Тарифы → «Request Team access» → в заявке выбран тариф Team",
+      "status": "ПРОЙДЕНО",
+      "expected": "plan = Team",
+      "actual": "plan = Team",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Ошибка отправки (сервер 500): показана ошибка, все поля сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "ошибка + поля как были",
+      "actual": "Could not send. Please try again or contact us by ; поля сохранены: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Успех показан только после подтверждения сервера",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Thank you…»",
+      "actual": "Thank you! Your request was received; the Uptidal team will email access details",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Получатель (/admin → Заявки): тариф, сценарий, рабочий e-mail и комментарий",
+      "status": "ПРОЙДЕНО",
+      "expected": "всё на месте",
+      "actual": "Team: true; сценарий: true; e-mail: true; комментарий: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Телефон 390: общее состояние → история → инциденты; график помещается; без горизонтальной прокрутки; касание переключает период",
+      "status": "ПРОЙДЕНО",
+      "expected": "по возрастанию, без переполнения",
+      "actual": "{\"state\":781.25,\"history\":1049.25,\"incidents\":1565.25,\"chartW\":310,\"vw\":390,\"overflow\":false}; tap → 0",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Главная: один H1 из двух строк (белая + лавандовая), кнопки «Request access» и «View demo», панель с пометкой «Demonstration data»",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 H1, обе строки, пометка",
+      "actual": "Know what’s down.Show what’s fixed.",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Главная: переключатель «7 / 30 дней» обновляет историю и сводку",
+      "status": "ПРОЙДЕНО",
+      "expected": "30 д → 7 д (7 столбцов, 99.996%) → 30 д (30, 99.98%)",
+      "actual": "1→0 (7, 99.996%) → 1 (30, 99.98%); сводка: Uptime over the last 7 days…",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Главная: фильтр по сервису обновляет инциденты; у «App» — пустое состояние",
+      "status": "ПРОЙДЕНО",
+      "expected": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "actual": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Клавиатура: стрелки переключают период, фокус виден",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 затем 1, контур",
+      "actual": "0 → 1; контур: solid",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "/status: переключатель «7 / 30 дней» обновляет историю и сводку",
+      "status": "ПРОЙДЕНО",
+      "expected": "30 д → 7 д (7 столбцов, 99.996%) → 30 д (30, 99.98%)",
+      "actual": "1→0 (7, 99.996%) → 1 (30, 99.98%); сводка: Uptime over the last 7 days…",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "/status: фильтр по сервису обновляет инциденты; у «App» — пустое состояние",
+      "status": "ПРОЙДЕНО",
+      "expected": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "actual": "API 2 · App 0 + пусто · Status page 1 · All 3",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "/status: сервисы API, App, Status page с состоянием (иконка + «Operational») и доступностью",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 сервиса, текст + %",
+      "actual": "APIOperational · 99.97% | AppOperational · 100% | Status pageOperational · 99.98%",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Панель → инцидент /status/api-delay: этапы «Detected / Fixing / Resolved» с временем UTC текстом; ссылка обратно на /status",
+      "status": "ПРОЙДЕНО",
+      "expected": "этапы + назад /status",
+      "actual": "/status/api-delay; H2: Detected — Jan 1, 09:41 UTC · Fixing — Jan 1, 09:52 UTC · Resolved — Jan 1, 10:24 UTC; назад: /status",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Со страницы инцидента — обратно к статусу",
+      "status": "ПРОЙДЕНО",
+      "expected": "/status",
+      "actual": "/status",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Прямая ссылка на инцидент отвечает 200",
+      "status": "ПРОЙДЕНО",
+      "expected": "200",
+      "actual": "200",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Тарифы → «Request Team access» → в заявке выбран тариф Team",
+      "status": "ПРОЙДЕНО",
+      "expected": "plan = Team",
+      "actual": "plan = Team",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Ошибка отправки (сервер 500): показана ошибка, все поля сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "ошибка + поля как были",
+      "actual": "Could not send. Please try again or contact us by ; поля сохранены: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Успех показан только после подтверждения сервера",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Thank you…»",
+      "actual": "Thank you! Your request was received; the Uptidal team will email access details",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Получатель (/admin → Заявки): тариф, сценарий, рабочий e-mail и комментарий",
+      "status": "ПРОЙДЕНО",
+      "expected": "всё на месте",
+      "actual": "Team: true; сценарий: true; e-mail: true; комментарий: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Телефон 390: общее состояние → история → инциденты; график помещается; без горизонтальной прокрутки; касание переключает период",
+      "status": "ПРОЙДЕНО",
+      "expected": "по возрастанию, без переполнения",
+      "actual": "{\"state\":781.25,\"history\":1049.25,\"incidents\":1565.25,\"chartW\":310,\"vw\":390,\"overflow\":false}; tap → 0",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    }
+  ]
+}

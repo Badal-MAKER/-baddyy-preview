@@ -1,0 +1,139 @@
+/** Integration: export a site to PHP, lint every file, run it on `php -S`, submit a form, set up /admin. */
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { templateById } from '../src/core';
+import { exportPhp } from '../src/export/php';
+import { writeFileMap } from './helpers/fs';
+
+const hasPhp = (() => { try { execFileSync('php', ['-v']); return true; } catch { return false; } })();
+const dir = resolve('.e2e/php');
+const port = 18700 + Math.floor(Math.random() * 200);
+const base = `http://127.0.0.1:${port}`;
+let server: ChildProcess | undefined;
+let token = '';
+
+/** php -S has no mod_rewrite: a tiny router emulates the .htaccess rules for the test. */
+const ROUTER = `<?php
+$p = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if (preg_match('~^/(data|inc)(/|$)~', $p)) { http_response_code(403); exit; }
+if ($p === '/sitemap.xml') { require __DIR__ . '/sitemap.php'; exit; }
+if (preg_match('~^/(?:(ru)/)?(news|products)/([a-z0-9-]+)/?$~', $p, $m)) { $_GET['slug'] = $m[3]; require __DIR__ . ($m[1] ? '/' . $m[1] : '') . '/' . $m[2] . '/item.php'; exit; }
+return false;`;
+
+describe.runIf(hasPhp)('PHP export (integration)', () => {
+  beforeAll(async () => {
+    const site = templateById('b2b-commodities')!.build();
+    site.meta.baseUrl = 'https://www.example.com';
+    site.admin.enabled = true;
+    const r = exportPhp(site, { badge: false, admin: true });
+    token = r.secrets[0]!.value;
+    writeFileMap(dir, r.files);
+    writeFileSync(join(dir, 'router.php'), ROUTER);
+    server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', dir, join(dir, 'router.php')], { stdio: 'ignore' });
+    for (let i = 0; i < 50; i++) { try { await fetch(base + '/'); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
+  });
+  afterAll(() => { server?.kill(); });
+
+  it('every PHP file passes php -l', () => {
+    const files = execFileSync('find', [dir, '-name', '*.php']).toString().trim().split('\n');
+    expect(files.length).toBeGreaterThan(10);
+    for (const f of files) expect(execFileSync('php', ['-l', f]).toString()).toContain('No syntax errors');
+  });
+
+  it('serves pages, localised pages, dynamic items, sitemap and protects data/', async () => {
+    const home = await fetch(base + '/');
+    expect(home.status).toBe(200);
+    const html = await home.text();
+    expect(html).toContain('<h1');
+    expect(html).not.toContain('<?');
+    expect((await fetch(base + '/ru/about/')).status).toBe(200);
+    const item = await fetch(base + '/products/iron-ore-fines/');
+    expect(item.status).toBe(200);
+    expect(await item.text()).toContain('Iron ore fines 62% Fe');
+    expect((await fetch(base + '/products/does-not-exist/')).status).toBe(404);
+    // Language switch on a dynamic item page points to the same item in the other language (was /ru/products/item/ → 404)
+    const itemHtml = await (await fetch(base + '/products/iron-ore-fines/')).text();
+    expect(itemHtml).toContain('href="/ru/products/iron-ore-fines/"');
+    const ld = /<script type="application\/ld\+json">([^<]+)<\/script>/.exec(itemHtml);
+    expect(JSON.parse(ld![1]!)).toMatchObject({ '@type': 'Product', name: 'Iron ore fines 62% Fe' }); // audit F-SEO-5
+    // Item action (Part 4.3): "Request a price" opens the contact form with the product pre-selected, per language.
+    expect(itemHtml).toContain('href="/contact/?product=Iron%20ore%20fines%2062%25%20Fe">Request a price</a>');
+    const ruItem = await (await fetch(base + '/ru/products/iron-ore-fines/')).text();
+    expect(ruItem).toContain('href="/ru/contact/?product=Iron%20ore%20fines%2062%25%20Fe">Запросить цену</a>');
+    expect((await fetch(base + '/ru/products/iron-ore-fines/')).status).toBe(200);
+    const sm = await (await fetch(base + '/sitemap.xml')).text();
+    expect(sm).toContain('https://www.example.com/products/iron-ore-fines/');
+    expect((await fetch(base + '/data/config.php')).status).toBe(403);
+  });
+
+  it('accepts a valid lead and rejects spam / missing CSRF', async () => {
+    const page = await fetch(base + '/contact/');
+    const cookie = (page.headers.get('set-cookie') ?? '').split(';')[0]!;
+    const html = await page.text();
+    const csrf = /name="_csrf" value="([a-f0-9]+)"/.exec(html)![1]!;
+    const form = (extra: Record<string, string>) => {
+      const fd = new URLSearchParams({ _csrf: csrf, _form: 'contact', _ts: String(Math.floor(Date.now() / 1000) - 10), website: '', name: 'Ann', email: 'ann@example.com', company: 'Ann Steel BV', product: 'Steel billets', quantity: '5000', delivery: 'CFR Rotterdam', message: 'Need 5,000 t of billets', consent: 'on', ...extra });
+      return fetch(base + '/api/form.php', { method: 'POST', body: fd, headers: { cookie, 'content-type': 'application/x-www-form-urlencoded' } });
+    };
+    expect((await form({})).status).toBe(200);
+    // Same-origin request from a browser on a non-default port (audit regression: port was ignored → 403)
+    const withOrigin = await fetch(base + '/api/form.php', { method: 'POST', body: new URLSearchParams({ _csrf: csrf, _form: 'contact', _ts: String(Math.floor(Date.now() / 1000) - 10), website: '', name: 'Bo', email: 'bo@example.com', company: 'Bo Metals', product: 'Granular urea 46% N', quantity: '1000', delivery: 'FOB Riga', message: 'Port test', consent: 'on' }), headers: { cookie, origin: base, 'content-type': 'application/x-www-form-urlencoded' } });
+    expect(withOrigin.status).toBe(200);
+    const foreign = await fetch(base + '/api/form.php', { method: 'POST', body: new URLSearchParams({ _csrf: csrf }), headers: { cookie, origin: 'https://evil.example', 'content-type': 'application/x-www-form-urlencoded' } });
+    expect(foreign.status).toBe(403);
+    expect((await form({ _csrf: 'bad' })).status).toBe(403);
+    expect((await form({ _ts: String(Math.floor(Date.now() / 1000)) })).status).toBe(422); // too fast
+    expect((await form({ email: 'not-an-email' })).status).toBe(422);
+    expect((await form({ product: 'Gold' })).status).toBe(422); // not an allowed option
+    expect(existsSync(join(dir, 'data/site.sqlite'))).toBe(true);
+  });
+
+  it('admin: setup with token, login, leads, CSV, roles, integrations, log', async () => {
+    let cookie = '';
+    const req = async (path: string, body?: Record<string, string>) => {
+      const r = await fetch(base + path, { method: body ? 'POST' : 'GET', redirect: 'manual', headers: { cookie, ...(body ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) }, body: body ? new URLSearchParams(body) : undefined });
+      const sc = r.headers.get('set-cookie'); if (sc) cookie = sc.split(';')[0]!;
+      return r;
+    };
+    const csrfOf = async (path: string) => /name="_csrf" value="([a-f0-9]+)"/.exec(await (await req(path)).text())![1]!;
+    let csrf = await csrfOf('/admin/');
+    expect((await req('/admin/?p=setup', { _csrf: csrf, token: 'wrong', login: 'owner', password: 'correct horse battery' })).status).toBe(200);
+    const ok = await req('/admin/?p=setup', { _csrf: csrf, token, login: 'owner', password: 'correct horse battery' });
+    expect(ok.status).toBe(303);
+    const dash = await (await req('/admin/?p=dashboard')).text();
+    expect(dash).toContain('owner');
+    const leads = await (await req('/admin/?p=leads')).text();
+    expect(leads).toContain('ann@example.com');
+    const csv = await (await req('/admin/?p=leads_csv')).text();
+    expect(csv).toContain('ann@example.com');
+    csrf = await csrfOf('/admin/?p=users');
+    expect((await req('/admin/?p=users', { _csrf: csrf, action: 'add', login: 'editor1', password: 'another long password', role: 'editor' })).status).toBe(303);
+    csrf = await csrfOf('/admin/?p=integrations');
+    expect((await req('/admin/?p=integrations', { _csrf: csrf, gaId: 'G-ABC1234', gtmId: '', webhookUrl: '', telegramToken: '', telegramChat: '' })).status).toBe(303);
+    expect(await (await fetch(base + '/')).text()).toContain('gtag/js?id=G-ABC1234');
+    // Shared header text edited once in /admin appears on every page (was page-scoped)
+    const texts = await (await req('/admin/?p=pages')).text();
+    const headerKey = /name="t\[(layout\.[^\]]+\.logoText\.en)\]"/.exec(texts)![1]!;
+    csrf = await csrfOf('/admin/?p=pages');
+    expect((await req('/admin/?p=pages', { _csrf: csrf, page: '', [`t[${headerKey}]`]: 'Renamed Brand' })).status).toBe(303);
+    expect(await (await fetch(base + '/about/')).text()).toContain('Renamed Brand');
+    expect(await (await fetch(base + '/contact/')).text()).toContain('Renamed Brand');
+    expect(await (await fetch(base + '/ru/contact/')).text()).not.toContain('Renamed Brand'); // other language keeps its own text
+    // Image URLs from /admin are restricted to site paths / https (javascript: is dropped)
+    csrf = await csrfOf('/admin/?p=collections&c=products&edit=');
+    await req('/admin/?p=item_save', { _csrf: csrf, collection: 'products', id: '', slug: 'xss-item', f_title_en: 'XSS item', f_title_ru: 'XSS', f_summary_en: 's', f_summary_ru: 's', f_image_src: 'javascript:alert(1)', f_image_alt: 'x', status: 'published' });
+    expect(await (await fetch(base + '/products/xss-item/')).text()).not.toContain('javascript:');
+    const log = await (await req('/admin/?p=log')).text();
+    expect(log).toContain('integrations');
+    expect(log).toContain('user add');
+    // editor cannot open admin-only sections
+    cookie = '';
+    csrf = await csrfOf('/admin/');
+    expect((await req('/admin/?p=login', { _csrf: csrf, login: 'editor1', password: 'another long password' })).status).toBe(303);
+    expect((await req('/admin/?p=users')).status).toBe(403);
+    expect((await req('/admin/?p=pages')).status).toBe(200);
+    expect(readFileSync(join(dir, 'robots.txt'), 'utf8')).toContain('Disallow: /admin');
+  });
+});

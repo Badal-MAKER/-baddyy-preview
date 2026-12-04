@@ -1,0 +1,863 @@
+{
+  "templates": 39,
+  "rows": [
+    {
+      "id": "b2b-commodities",
+      "category": "b2b",
+      "name": "B2B · Commodity trading",
+      "pages": 5,
+      "items": 9,
+      "forms": 1,
+      "created": true,
+      "rendered": "28/28",
+      "exports": {
+        "html": 56,
+        "php": 50,
+        "next": 62
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "saas",
+      "category": "saas",
+      "name": "SaaS · Product",
+      "pages": 5,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "16/16",
+      "exports": {
+        "html": 38,
+        "php": 42,
+        "next": 56
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 3
+    },
+    {
+      "id": "ecommerce",
+      "category": "ecommerce",
+      "name": "E-commerce · Catalogue",
+      "pages": 4,
+      "items": 8,
+      "forms": 1,
+      "created": true,
+      "rendered": "24/24",
+      "exports": {
+        "html": 53,
+        "php": 47,
+        "next": 63
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "realestate",
+      "category": "realestate",
+      "name": "Real estate · Architecture",
+      "pages": 4,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 43,
+        "php": 47,
+        "next": 63
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "agency",
+      "category": "agency",
+      "name": "Services · Agency",
+      "pages": 4,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 36,
+        "php": 40,
+        "next": 56
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 3
+    },
+    {
+      "id": "restaurant",
+      "category": "horeca",
+      "name": "HoReCa · Restaurant",
+      "pages": 4,
+      "items": 4,
+      "forms": 1,
+      "created": true,
+      "rendered": "16/16",
+      "exports": {
+        "html": 45,
+        "php": 47,
+        "next": 63
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "clinic",
+      "category": "medical",
+      "name": "Medical · Clinic",
+      "pages": 5,
+      "items": 5,
+      "forms": 1,
+      "created": true,
+      "rendered": "20/20",
+      "exports": {
+        "html": 44,
+        "php": 46,
+        "next": 58
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "landing-quiz",
+      "category": "landing",
+      "name": "Landing page · Quiz calculator",
+      "pages": 2,
+      "items": 0,
+      "forms": 2,
+      "created": true,
+      "rendered": "4/4",
+      "exports": {
+        "html": 18,
+        "php": 26,
+        "next": 48
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 2
+    },
+    {
+      "id": "online-school",
+      "category": "education",
+      "name": "Online school · Courses",
+      "pages": 3,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "12/12",
+      "exports": {
+        "html": 33,
+        "php": 37,
+        "next": 55
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 2
+    },
+    {
+      "id": "media-kb",
+      "category": "media",
+      "name": "Media blog · Knowledge base",
+      "pages": 4,
+      "items": 4,
+      "forms": 1,
+      "created": true,
+      "rendered": "16/16",
+      "exports": {
+        "html": 37,
+        "php": 39,
+        "next": 55
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 0
+    },
+    {
+      "id": "events",
+      "category": "events",
+      "name": "Event · Booking",
+      "pages": 2,
+      "items": 0,
+      "forms": 1,
+      "created": true,
+      "rendered": "4/4",
+      "exports": {
+        "html": 22,
+        "php": 30,
+        "next": 52
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "portfolio",
+      "category": "portfolio",
+      "name": "Expert portfolio",
+      "pages": 4,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 31,
+        "php": 35,
+        "next": 51
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 3
+    },
+    {
+      "id": "link-in-bio",
+      "category": "linkinbio",
+      "name": "Link in bio (mobile)",
+      "pages": 1,
+      "items": 0,
+      "forms": 1,
+      "created": true,
+      "rendered": "2/2",
+      "exports": {
+        "html": 16,
+        "php": 24,
+        "next": 48
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 0
+    },
+    {
+      "id": "b2b-manufacturer",
+      "category": "b2b",
+      "name": "B2B · Industrial manufacturer",
+      "pages": 4,
+      "items": 5,
+      "forms": 1,
+      "created": true,
+      "rendered": "18/18",
+      "exports": {
+        "html": 42,
+        "php": 42,
+        "next": 58
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 2
+    },
+    {
+      "id": "b2b-logistics",
+      "category": "b2b",
+      "name": "B2B · Freight & logistics",
+      "pages": 3,
+      "items": 0,
+      "forms": 2,
+      "created": true,
+      "rendered": "6/6",
+      "exports": {
+        "html": 21,
+        "php": 29,
+        "next": 49
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 2
+    },
+    {
+      "id": "saas-dev-platform",
+      "category": "saas",
+      "name": "SaaS · AI / developer platform",
+      "pages": 4,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 31,
+        "php": 35,
+        "next": 51
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 0
+    },
+    {
+      "id": "saas-analytics",
+      "category": "saas",
+      "name": "SaaS · B2B analytics (ROI)",
+      "pages": 4,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 31,
+        "php": 35,
+        "next": 51
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 3
+    },
+    {
+      "id": "shop-dtc-product",
+      "category": "ecommerce",
+      "name": "Shop · Single-product brand",
+      "pages": 4,
+      "items": 5,
+      "forms": 2,
+      "created": true,
+      "rendered": "18/18",
+      "exports": {
+        "html": 42,
+        "php": 42,
+        "next": 58
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "shop-catalogue-search",
+      "category": "ecommerce",
+      "name": "Shop · Catalogue with search",
+      "pages": 5,
+      "items": 9,
+      "forms": 1,
+      "created": true,
+      "rendered": "28/28",
+      "exports": {
+        "html": 52,
+        "php": 46,
+        "next": 58
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "realestate-development",
+      "category": "realestate",
+      "name": "Real estate · New development",
+      "pages": 3,
+      "items": 4,
+      "forms": 2,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 39,
+        "php": 41,
+        "next": 59
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "realestate-lettings",
+      "category": "realestate",
+      "name": "Real estate · Lettings & management",
+      "pages": 4,
+      "items": 0,
+      "forms": 1,
+      "created": true,
+      "rendered": "8/8",
+      "exports": {
+        "html": 22,
+        "php": 30,
+        "next": 48
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 2
+    },
+    {
+      "id": "agency-brand-studio",
+      "category": "agency",
+      "name": "Agency · Brand & design studio",
+      "pages": 4,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 41,
+        "php": 45,
+        "next": 61
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "agency-performance",
+      "category": "agency",
+      "name": "Agency · Performance marketing",
+      "pages": 2,
+      "items": 0,
+      "forms": 2,
+      "created": true,
+      "rendered": "4/4",
+      "exports": {
+        "html": 19,
+        "php": 27,
+        "next": 49
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 2
+    },
+    {
+      "id": "horeca-bakery",
+      "category": "horeca",
+      "name": "HoReCa · Bakery & café",
+      "pages": 4,
+      "items": 5,
+      "forms": 1,
+      "created": true,
+      "rendered": "18/18",
+      "exports": {
+        "html": 43,
+        "php": 43,
+        "next": 59
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 0
+    },
+    {
+      "id": "horeca-hotel",
+      "category": "horeca",
+      "name": "HoReCa · Boutique hotel",
+      "pages": 3,
+      "items": 4,
+      "forms": 1,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 38,
+        "php": 40,
+        "next": 58
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 0
+    },
+    {
+      "id": "medical-dental",
+      "category": "medical",
+      "name": "Medical · Dental clinic",
+      "pages": 3,
+      "items": 5,
+      "forms": 2,
+      "created": true,
+      "rendered": "16/16",
+      "exports": {
+        "html": 39,
+        "php": 39,
+        "next": 57
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "medical-physio",
+      "category": "medical",
+      "name": "Medical · Physiotherapy",
+      "pages": 4,
+      "items": 0,
+      "forms": 1,
+      "created": true,
+      "rendered": "8/8",
+      "exports": {
+        "html": 26,
+        "php": 34,
+        "next": 52
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "landing-webinar",
+      "category": "landing",
+      "name": "Landing · Webinar registration",
+      "pages": 2,
+      "items": 0,
+      "forms": 2,
+      "created": true,
+      "rendered": "4/4",
+      "exports": {
+        "html": 21,
+        "php": 29,
+        "next": 51
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 2
+    },
+    {
+      "id": "landing-app-launch",
+      "category": "landing",
+      "name": "Landing · Mobile app launch",
+      "pages": 2,
+      "items": 0,
+      "forms": 1,
+      "created": true,
+      "rendered": "4/4",
+      "exports": {
+        "html": 18,
+        "php": 26,
+        "next": 48
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 2
+    },
+    {
+      "id": "education-language",
+      "category": "education",
+      "name": "Education · Language school",
+      "pages": 3,
+      "items": 0,
+      "forms": 2,
+      "created": true,
+      "rendered": "6/6",
+      "exports": {
+        "html": 24,
+        "php": 32,
+        "next": 52
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "education-executive",
+      "category": "education",
+      "name": "Education · Executive programme",
+      "pages": 3,
+      "items": 0,
+      "forms": 2,
+      "created": true,
+      "rendered": "6/6",
+      "exports": {
+        "html": 24,
+        "php": 32,
+        "next": 52
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "media-magazine",
+      "category": "media",
+      "name": "Media · Long-form magazine",
+      "pages": 4,
+      "items": 5,
+      "forms": 2,
+      "created": true,
+      "rendered": "18/18",
+      "exports": {
+        "html": 40,
+        "php": 40,
+        "next": 56
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "media-help-centre",
+      "category": "media",
+      "name": "Media · Product help centre",
+      "pages": 3,
+      "items": 5,
+      "forms": 1,
+      "created": true,
+      "rendered": "16/16",
+      "exports": {
+        "html": 34,
+        "php": 34,
+        "next": 52
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 0
+    },
+    {
+      "id": "events-venue",
+      "category": "events",
+      "name": "Events · Wedding & event venue",
+      "pages": 3,
+      "items": 4,
+      "forms": 2,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 38,
+        "php": 40,
+        "next": 58
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 2
+    },
+    {
+      "id": "events-race",
+      "category": "events",
+      "name": "Events · Running race",
+      "pages": 3,
+      "items": 0,
+      "forms": 1,
+      "created": true,
+      "rendered": "6/6",
+      "exports": {
+        "html": 24,
+        "php": 32,
+        "next": 52
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "portfolio-photographer",
+      "category": "portfolio",
+      "name": "Portfolio · Photographer",
+      "pages": 3,
+      "items": 0,
+      "forms": 1,
+      "created": true,
+      "rendered": "6/6",
+      "exports": {
+        "html": 31,
+        "php": 39,
+        "next": 59
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "portfolio-product-designer",
+      "category": "portfolio",
+      "name": "Portfolio · Product designer (CV)",
+      "pages": 4,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "14/14",
+      "exports": {
+        "html": 31,
+        "php": 35,
+        "next": 51
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 3
+    },
+    {
+      "id": "linkinbio-creator",
+      "category": "linkinbio",
+      "name": "Link in bio · Food creator",
+      "pages": 2,
+      "items": 3,
+      "forms": 1,
+      "created": true,
+      "rendered": "10/10",
+      "exports": {
+        "html": 32,
+        "php": 36,
+        "next": 56
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 1
+    },
+    {
+      "id": "linkinbio-musician",
+      "category": "linkinbio",
+      "name": "Link in bio · Musician",
+      "pages": 2,
+      "items": 3,
+      "forms": 2,
+      "created": true,
+      "rendered": "10/10",
+      "exports": {
+        "html": 31,
+        "php": 35,
+        "next": 55
+      },
+      "qaErrors": {
+        "html": 0,
+        "php": 0,
+        "next": 0
+      },
+      "materials": "ok",
+      "demoSections": 0
+    }
+  ]
+}

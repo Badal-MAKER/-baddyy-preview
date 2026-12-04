@@ -1,0 +1,1535 @@
+{
+  "version": 1,
+  "id": "prj_5gw2b69w",
+  "meta": {
+    "name": "Northline Trade",
+    "baseUrl": "",
+    "defaultLocale": "en",
+    "locales": [
+      "en",
+      "ru"
+    ],
+    "templateId": "b2b-commodities",
+    "createdAt": "2026-11-29T07:12:11.878Z",
+    "updatedAt": "2026-11-29T07:12:11.878Z"
+  },
+  "theme": {
+    "preset": "emerald",
+    "colors": {
+      "primary": "#0D7A70",
+      "secondary": "#128C7E",
+      "accent": "#B5E23B",
+      "background": "#FFFFFF",
+      "surface": "#F2F7F6",
+      "text": "#0F1A19",
+      "muted": "#4A5A58"
+    },
+    "fonts": {
+      "heading": "system-sans",
+      "body": "system-sans"
+    },
+    "radius": "md",
+    "spacing": "comfortable",
+    "container": 1200
+  },
+  "seo": {
+    "organization": {
+      "type": "Corporation",
+      "name": "Northline Trade",
+      "logo": "",
+      "email": "info@example.com",
+      "phone": "+1 555 010 0000",
+      "address": "",
+      "sameAs": []
+    },
+    "ogImage": "",
+    "twitter": ""
+  },
+  "navigation": [
+    {
+      "label": {
+        "en": "Home",
+        "ru": "Главная"
+      },
+      "href": "/"
+    },
+    {
+      "label": {
+        "en": "Company",
+        "ru": "Компания"
+      },
+      "href": "/about"
+    },
+    {
+      "label": {
+        "en": "Commodities",
+        "ru": "Товары"
+      },
+      "href": "/products"
+    },
+    {
+      "label": {
+        "en": "Market news",
+        "ru": "Новости рынка"
+      },
+      "href": "/news"
+    },
+    {
+      "label": {
+        "en": "Contact",
+        "ru": "Контакты"
+      },
+      "href": "/contact"
+    }
+  ],
+  "layout": {
+    "header": {
+      "id": "sec_uwa3d69v",
+      "type": "header",
+      "variant": "default",
+      "props": {
+        "logoText": {
+          "en": "Northline Trade",
+          "ru": "Northline Trade"
+        },
+        "cta": {
+          "label": {
+            "en": "Contact us",
+            "ru": "Связаться"
+          },
+          "href": "/contact"
+        }
+      },
+      "style": {
+        "background": "background",
+        "paddingY": "none",
+        "columns": 1,
+        "align": "left"
+      },
+      "attrs": {
+        "className": "",
+        "data": {}
+      },
+      "hidden": false
+    },
+    "footer": {
+      "id": "sec_wnv5t6fm",
+      "type": "footer",
+      "variant": "columns",
+      "props": {
+        "columns": [
+          {
+            "title": {
+              "en": "Company",
+              "ru": "Компания"
+            },
+            "links": [
+              {
+                "label": {
+                  "en": "Home",
+                  "ru": "Главная"
+                },
+                "href": "/"
+              },
+              {
+                "label": {
+                  "en": "Company",
+                  "ru": "Компания"
+                },
+                "href": "/about"
+              },
+              {
+                "label": {
+                  "en": "Commodities",
+                  "ru": "Товары"
+                },
+                "href": "/products"
+              },
+              {
+                "label": {
+                  "en": "Market news",
+                  "ru": "Новости рынка"
+                },
+                "href": "/news"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Contact",
+              "ru": "Контакты"
+            },
+            "links": [
+              {
+                "label": {
+                  "en": "Send a request",
+                  "ru": "Оставить заявку"
+                },
+                "href": "/contact"
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "background": "dark",
+        "paddingY": "md",
+        "columns": 1,
+        "align": "left"
+      },
+      "attrs": {
+        "className": "",
+        "data": {}
+      },
+      "hidden": false
+    }
+  },
+  "pages": [
+    {
+      "id": "pg_2gef3h2o",
+      "slug": "",
+      "title": {
+        "en": "Northline Trade — physical commodity trading",
+        "ru": "Northline Trade — физическая торговля сырьём"
+      },
+      "description": {
+        "en": "Independent physical commodity trading house: metals, alumina, sulfur and dry bulk — sourcing, logistics, trade finance and risk management.",
+        "ru": "Независимый трейдинговый дом: металлы, глинозём, сера и сухие навалочные грузы — закупки, логистика, торговое финансирование и управление рисками."
+      },
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec_ge8r2z1i",
+          "type": "hero",
+          "variant": "image-bg",
+          "props": {
+            "eyebrow": {
+              "en": "Independent trading house",
+              "ru": "Независимый трейдинговый дом"
+            },
+            "heading": {
+              "en": "Reliable supply of metals and bulk commodities",
+              "ru": "Надёжные поставки металлов и сырья"
+            },
+            "subheading": {
+              "en": "We connect producers and industrial buyers across 20+ countries with transparent pricing, secured logistics and trade finance.",
+              "ru": "Связываем производителей и промышленных покупателей в 20+ странах: прозрачные цены, надёжная логистика и торговое финансирование."
+            },
+            "primaryCta": {
+              "label": {
+                "en": "Request a quote",
+                "ru": "Запросить предложение"
+              },
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": {
+                "en": "Our commodities",
+                "ru": "Наши товары"
+              },
+              "href": "/products"
+            },
+            "image": {
+              "src": "/assets/img/wb-industry-1.svg",
+              "alt": {
+                "en": "Bulk carrier at a loading terminal",
+                "ru": "Балкер у погрузочного терминала"
+              },
+              "width": 1600,
+              "height": 1000,
+              "priority": true
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_8pq6mhut",
+          "type": "stats",
+          "variant": "default",
+          "props": {
+            "items": [
+              {
+                "value": {
+                  "en": "20+",
+                  "ru": "20+"
+                },
+                "label": {
+                  "en": "countries served",
+                  "ru": "стран поставок"
+                }
+              },
+              {
+                "value": {
+                  "en": "8 Mt",
+                  "ru": "8 Mt"
+                },
+                "label": {
+                  "en": "physical volume per year",
+                  "ru": "физических объёмов в год"
+                }
+              },
+              {
+                "value": {
+                  "en": "15+ Mt",
+                  "ru": "15+ Mt"
+                },
+                "label": {
+                  "en": "trade finance arranged",
+                  "ru": "проектов торгового финансирования"
+                }
+              },
+              {
+                "value": {
+                  "en": "5+",
+                  "ru": "5+"
+                },
+                "label": {
+                  "en": "years in the market",
+                  "ru": "лет на рынке"
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "surface",
+            "paddingY": "md",
+            "columns": 4,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_1v2oqsim",
+          "type": "services",
+          "variant": "cards",
+          "props": {
+            "eyebrow": {
+              "en": "What we do",
+              "ru": "Что мы делаем"
+            },
+            "heading": {
+              "en": "End-to-end physical trading",
+              "ru": "Физическая торговля под ключ"
+            },
+            "intro": {
+              "en": "From mine gate to the customer’s plant — one accountable partner.",
+              "ru": "От рудника до завода покупателя — один ответственный партнёр."
+            },
+            "items": [
+              {
+                "icon": "globe",
+                "title": {
+                  "en": "Sourcing & offtake",
+                  "ru": "Закупки и оффтейк"
+                },
+                "text": {
+                  "en": "Long-term offtake and spot purchases from vetted producers.",
+                  "ru": "Долгосрочный оффтейк и спотовые закупки у проверенных производителей."
+                }
+              },
+              {
+                "icon": "ship",
+                "title": {
+                  "en": "Logistics & freight",
+                  "ru": "Логистика и фрахт"
+                },
+                "text": {
+                  "en": "Chartering, port operations, inspection and insurance.",
+                  "ru": "Фрахт судов, портовые операции, инспекция и страхование."
+                }
+              },
+              {
+                "icon": "chart",
+                "title": {
+                  "en": "Trade finance",
+                  "ru": "Торговое финансирование"
+                },
+                "text": {
+                  "en": "Structured pre-payment, LCs and inventory financing.",
+                  "ru": "Структурированная предоплата, аккредитивы и финансирование запасов."
+                }
+              },
+              {
+                "icon": "shield",
+                "title": {
+                  "en": "Risk & compliance",
+                  "ru": "Риски и комплаенс"
+                },
+                "text": {
+                  "en": "KYC, sanctions screening and price-risk hedging.",
+                  "ru": "KYC, санкционный контроль и хеджирование ценовых рисков."
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 4,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_ncrgiy7d",
+          "type": "catalog",
+          "variant": "cards",
+          "props": {
+            "eyebrow": {
+              "en": "Commodities",
+              "ru": "Товары"
+            },
+            "heading": {
+              "en": "Our core positions",
+              "ru": "Ключевые позиции"
+            },
+            "collection": "products",
+            "limit": 6,
+            "showPrice": false,
+            "allLink": {
+              "label": {
+                "en": "All commodities",
+                "ru": "Все товары"
+              },
+              "href": "/products"
+            }
+          },
+          "style": {
+            "background": "surface",
+            "paddingY": "lg",
+            "columns": 3,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_0bbhebie",
+          "type": "news",
+          "variant": "cards",
+          "props": {
+            "heading": {
+              "en": "Market news",
+              "ru": "Новости рынка"
+            },
+            "limit": 3,
+            "allLink": {
+              "label": {
+                "en": "All news",
+                "ru": "Все новости"
+              },
+              "href": "/news"
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 3,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_mxbjv2am",
+          "type": "cta",
+          "variant": "banner",
+          "props": {
+            "heading": {
+              "en": "Need a reliable supply?",
+              "ru": "Нужны надёжные поставки?"
+            },
+            "text": {
+              "en": "Send us the specification, volume and delivery basis — we reply with an offer within 24 hours.",
+              "ru": "Пришлите спецификацию, объём и базис поставки — ответим предложением в течение 24 часов."
+            },
+            "cta": {
+              "label": {
+                "en": "Request a quote",
+                "ru": "Запросить предложение"
+              },
+              "href": "/contact"
+            }
+          },
+          "style": {
+            "background": "primary",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "pg_5m8d3531",
+      "slug": "about",
+      "title": {
+        "en": "About Northline Trade",
+        "ru": "О компании Northline Trade"
+      },
+      "description": {
+        "en": "Who we are: an independent trading house with offices in Jakarta and Yerevan, governance, compliance and leadership.",
+        "ru": "Кто мы: независимый трейдинговый дом с офисами в Джакарте и Ереване, управление, комплаенс и руководство."
+      },
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec_d4jyl8h2",
+          "type": "hero",
+          "variant": "centered",
+          "props": {
+            "eyebrow": {
+              "en": "Company",
+              "ru": "Компания"
+            },
+            "heading": {
+              "en": "An accountable partner in physical trade",
+              "ru": "Ответственный партнёр в физической торговле"
+            },
+            "subheading": {
+              "en": "Built by traders, logisticians and finance professionals.",
+              "ru": "Создан трейдерами, логистами и финансистами."
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_xyiiez9p",
+          "type": "about",
+          "variant": "image-right",
+          "props": {
+            "heading": {
+              "en": "Our story",
+              "ru": "Наша история"
+            },
+            "body": {
+              "en": "Founded over five years ago, we have grown from a regional sulfur trader into a multi-commodity house.\n\nWe work only with vetted counterparties and keep every shipment under independent inspection.",
+              "ru": "Основанные более пяти лет назад, мы выросли из регионального трейдера серы в мультитоварный дом.\n\nМы работаем только с проверенными контрагентами, и каждая партия проходит независимую инспекцию."
+            },
+            "image": {
+              "src": "/assets/img/wb-industry-2.svg",
+              "alt": {
+                "en": "Port terminal",
+                "ru": "Портовый терминал"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_1agipeu6",
+          "type": "features",
+          "variant": "cards",
+          "props": {
+            "heading": {
+              "en": "Governance and compliance",
+              "ru": "Управление и комплаенс"
+            },
+            "items": [
+              {
+                "icon": "shield",
+                "title": {
+                  "en": "KYC & sanctions",
+                  "ru": "KYC и санкции"
+                },
+                "text": {
+                  "en": "Every counterparty is screened before the first deal.",
+                  "ru": "Каждый контрагент проверяется до первой сделки."
+                }
+              },
+              {
+                "icon": "lock",
+                "title": {
+                  "en": "Anti-bribery",
+                  "ru": "Антикоррупция"
+                },
+                "text": {
+                  "en": "Zero tolerance, documented in our code of conduct.",
+                  "ru": "Нулевая терпимость, закреплённая в кодексе поведения."
+                }
+              },
+              {
+                "icon": "users",
+                "title": {
+                  "en": "Speak Up",
+                  "ru": "Горячая линия"
+                },
+                "text": {
+                  "en": "A confidential channel for reporting concerns.",
+                  "ru": "Конфиденциальный канал для сообщений о нарушениях."
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 3,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_mk3wo57x",
+          "type": "team",
+          "variant": "grid",
+          "props": {
+            "heading": {
+              "en": "Leadership",
+              "ru": "Руководство"
+            },
+            "items": [
+              {
+                "name": {
+                  "en": "Arman Petrosyan",
+                  "ru": "Арман Петросян"
+                },
+                "role": {
+                  "en": "Managing Director, trading",
+                  "ru": "Управляющий директор, трейдинг"
+                },
+                "photo": {
+                  "src": "/assets/img/wb-portrait-1.svg",
+                  "alt": {
+                    "en": "Portrait of Arman Petrosyan",
+                    "ru": "Портрет: Арман Петросян"
+                  },
+                  "width": 400,
+                  "height": 400
+                }
+              },
+              {
+                "name": {
+                  "en": "Dewi Santoso",
+                  "ru": "Деви Сантосо"
+                },
+                "role": {
+                  "en": "Head of Logistics & Freight",
+                  "ru": "Руководитель логистики и фрахта"
+                },
+                "photo": {
+                  "src": "/assets/img/wb-portrait-2.svg",
+                  "alt": {
+                    "en": "Portrait of Dewi Santoso",
+                    "ru": "Портрет: Деви Сантосо"
+                  },
+                  "width": 400,
+                  "height": 400
+                }
+              },
+              {
+                "name": {
+                  "en": "Lukas Brenner",
+                  "ru": "Лукас Бреннер"
+                },
+                "role": {
+                  "en": "Head of Trade Finance",
+                  "ru": "Руководитель торгового финансирования"
+                },
+                "photo": {
+                  "src": "/assets/img/wb-portrait-3.svg",
+                  "alt": {
+                    "en": "Portrait of Lukas Brenner",
+                    "ru": "Портрет: Лукас Бреннер"
+                  },
+                  "width": 400,
+                  "height": 400
+                }
+              },
+              {
+                "name": {
+                  "en": "Anna Sargsyan",
+                  "ru": "Анна Саргсян"
+                },
+                "role": {
+                  "en": "Chief Compliance Officer",
+                  "ru": "Директор по комплаенсу"
+                },
+                "photo": {
+                  "src": "/assets/img/wb-portrait-4.svg",
+                  "alt": {
+                    "en": "Portrait of Anna Sargsyan",
+                    "ru": "Портрет: Анна Саргсян"
+                  },
+                  "width": 400,
+                  "height": 400
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 4,
+            "align": "center"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "pg_4tif4v27",
+      "slug": "products",
+      "title": {
+        "en": "Commodities we trade",
+        "ru": "Товары, которыми мы торгуем"
+      },
+      "description": {
+        "en": "Metals, alumina, sulfur, potash, coal and coke: specifications, origins and delivery bases available on request.",
+        "ru": "Металлы, глинозём, сера, калий, уголь и кокс: спецификации, происхождение и базисы поставки по запросу."
+      },
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec_nvhlhcc9",
+          "type": "hero",
+          "variant": "centered",
+          "props": {
+            "eyebrow": {
+              "en": "Catalogue",
+              "ru": "Каталог"
+            },
+            "heading": {
+              "en": "Commodities we trade",
+              "ru": "Товары, которыми мы торгуем"
+            },
+            "subheading": {
+              "en": "Contact us for current specifications and availability.",
+              "ru": "Свяжитесь с нами для актуальных спецификаций и наличия."
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_y1ci7oj7",
+          "type": "catalog",
+          "variant": "cards",
+          "props": {
+            "heading": {
+              "en": "All positions",
+              "ru": "Все позиции"
+            },
+            "collection": "products",
+            "limit": 0,
+            "showPrice": false
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 3,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "pg_dvz15d1x",
+      "slug": "news",
+      "title": {
+        "en": "Market news",
+        "ru": "Новости рынка"
+      },
+      "description": {
+        "en": "Weekly updates on metals, sulfur, potash, coal and dry-bulk freight markets from our trading desk.",
+        "ru": "Еженедельные обзоры рынков металлов, серы, калия, угля и фрахта от нашей торговой команды."
+      },
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec_h4lcss4t",
+          "type": "hero",
+          "variant": "centered",
+          "props": {
+            "eyebrow": {
+              "en": "Insights",
+              "ru": "Аналитика"
+            },
+            "heading": {
+              "en": "Market news",
+              "ru": "Новости рынка"
+            },
+            "subheading": {
+              "en": "What moves our markets this week.",
+              "ru": "Что движет нашими рынками на этой неделе."
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_ir6sy9gq",
+          "type": "news",
+          "variant": "cards",
+          "props": {
+            "heading": {
+              "en": "Latest updates",
+              "ru": "Последние обновления"
+            },
+            "limit": 0
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 3,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "pg_keti4dvx",
+      "slug": "contact",
+      "title": {
+        "en": "Contact us",
+        "ru": "Контакты"
+      },
+      "description": {
+        "en": "Send a request or contact our team by email or phone — we reply within one business day.",
+        "ru": "Оставьте заявку или свяжитесь с командой по почте или телефону — ответим в течение рабочего дня."
+      },
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec_22qrunqz",
+          "type": "hero",
+          "variant": "centered",
+          "props": {
+            "eyebrow": {
+              "en": "Contact",
+              "ru": "Контакты"
+            },
+            "heading": {
+              "en": "Let’s talk about your task",
+              "ru": "Обсудим вашу задачу"
+            },
+            "subheading": {
+              "en": "Tell us the commodity, specification, volume and delivery basis.",
+              "ru": "Укажите товар, спецификацию, объём и базис поставки."
+            }
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_qcnkqh80",
+          "type": "contact",
+          "variant": "split",
+          "props": {
+            "heading": {
+              "en": "Send a request",
+              "ru": "Оставить заявку"
+            },
+            "form": "contact"
+          },
+          "style": {
+            "background": "surface",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "left"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        },
+        {
+          "id": "sec_nbaj59m5",
+          "type": "faq",
+          "variant": "accordion",
+          "props": {
+            "heading": {
+              "en": "Before you write",
+              "ru": "Перед тем как написать"
+            },
+            "items": [
+              {
+                "q": {
+                  "en": "What is the minimum volume?",
+                  "ru": "Какой минимальный объём?"
+                },
+                "a": {
+                  "en": "Usually one vessel or 500 t for containerised cargo; smaller lots on request.",
+                  "ru": "Обычно одно судно или 500 т для контейнерных отгрузок; меньшие партии — по запросу."
+                }
+              },
+              {
+                "q": {
+                  "en": "Which delivery bases do you offer?",
+                  "ru": "Какие базисы поставки вы предлагаете?"
+                },
+                "a": {
+                  "en": "FOB, CFR and CIF to main ports; DAP for selected inland destinations.",
+                  "ru": "FOB, CFR и CIF в основные порты; DAP в отдельные пункты внутри страны."
+                }
+              },
+              {
+                "q": {
+                  "en": "Do you provide trade finance?",
+                  "ru": "Предоставляете ли вы торговое финансирование?"
+                },
+                "a": {
+                  "en": "Yes — pre-payment, LC and inventory structures after KYC approval.",
+                  "ru": "Да — предоплата, аккредитивы и финансирование запасов после прохождения KYC."
+                }
+              }
+            ]
+          },
+          "style": {
+            "background": "background",
+            "paddingY": "lg",
+            "columns": 1,
+            "align": "center"
+          },
+          "attrs": {
+            "className": "",
+            "data": {}
+          },
+          "hidden": false
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "products",
+      "label": {
+        "en": "Commodities",
+        "ru": "Товары"
+      },
+      "kind": "products",
+      "fields": [
+        {
+          "key": "title",
+          "label": {
+            "en": "Name",
+            "ru": "Название"
+          },
+          "type": "text",
+          "required": true,
+          "localized": true
+        },
+        {
+          "key": "summary",
+          "label": {
+            "en": "Short description",
+            "ru": "Краткое описание"
+          },
+          "type": "text",
+          "required": true,
+          "localized": true
+        },
+        {
+          "key": "body",
+          "label": {
+            "en": "Description",
+            "ru": "Описание"
+          },
+          "type": "richtext",
+          "required": false,
+          "localized": true
+        },
+        {
+          "key": "category",
+          "label": {
+            "en": "Category",
+            "ru": "Категория"
+          },
+          "type": "text",
+          "required": false,
+          "localized": false
+        },
+        {
+          "key": "price",
+          "label": {
+            "en": "Price (display)",
+            "ru": "Цена (для показа)"
+          },
+          "type": "text",
+          "required": false,
+          "localized": false
+        },
+        {
+          "key": "priceValue",
+          "label": {
+            "en": "Price (number)",
+            "ru": "Цена (число)"
+          },
+          "type": "number",
+          "required": false,
+          "localized": false
+        },
+        {
+          "key": "currency",
+          "label": {
+            "en": "Currency",
+            "ru": "Валюта"
+          },
+          "type": "text",
+          "required": false,
+          "localized": false
+        },
+        {
+          "key": "image",
+          "label": {
+            "en": "Image",
+            "ru": "Изображение"
+          },
+          "type": "image",
+          "required": false,
+          "localized": false
+        }
+      ],
+      "items": [
+        {
+          "id": "it_granular-sulfur",
+          "slug": "granular-sulfur",
+          "data": {
+            "title": {
+              "en": "Granular sulfur",
+              "ru": "Гранулированная сера"
+            },
+            "summary": {
+              "en": "99.5% min purity, bulk, FOB/CFR.",
+              "ru": "Чистота от 99,5%, навалом, FOB/CFR."
+            },
+            "body": {
+              "en": "99.5% min purity, bulk, FOB/CFR.",
+              "ru": "Чистота от 99,5%, навалом, FOB/CFR."
+            },
+            "category": "Industrial",
+            "price": "On request",
+            "priceValue": 0,
+            "currency": "USD",
+            "image": {
+              "src": "/assets/img/wb-industry-3.svg",
+              "alt": {
+                "en": "Granular sulfur",
+                "ru": "Гранулированная сера"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "draft": false
+        },
+        {
+          "id": "it_alumina",
+          "slug": "alumina",
+          "data": {
+            "title": {
+              "en": "Metallurgical alumina",
+              "ru": "Металлургический глинозём"
+            },
+            "summary": {
+              "en": "Sandy grade for smelters, long-term contracts.",
+              "ru": "Песчаный глинозём для заводов, долгосрочные контракты."
+            },
+            "body": {
+              "en": "Sandy grade for smelters, long-term contracts.",
+              "ru": "Песчаный глинозём для заводов, долгосрочные контракты."
+            },
+            "category": "Metals",
+            "price": "On request",
+            "priceValue": 0,
+            "currency": "USD",
+            "image": {
+              "src": "/assets/img/wb-industry-4.svg",
+              "alt": {
+                "en": "Metallurgical alumina",
+                "ru": "Металлургический глинозём"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "draft": false
+        },
+        {
+          "id": "it_copper-cathodes",
+          "slug": "copper-cathodes",
+          "data": {
+            "title": {
+              "en": "Copper cathodes",
+              "ru": "Медные катоды"
+            },
+            "summary": {
+              "en": "LME Grade A, 99.99% Cu.",
+              "ru": "LME Grade A, 99,99% Cu."
+            },
+            "body": {
+              "en": "LME Grade A, 99.99% Cu.",
+              "ru": "LME Grade A, 99,99% Cu."
+            },
+            "category": "Metals",
+            "price": "On request",
+            "priceValue": 0,
+            "currency": "USD",
+            "image": {
+              "src": "/assets/img/wb-industry-5.svg",
+              "alt": {
+                "en": "Copper cathodes",
+                "ru": "Медные катоды"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "draft": false
+        },
+        {
+          "id": "it_potash",
+          "slug": "potash",
+          "data": {
+            "title": {
+              "en": "Potash (MOP)",
+              "ru": "Калий хлористый (MOP)"
+            },
+            "summary": {
+              "en": "Standard and granular, 60–62% K2O.",
+              "ru": "Стандартный и гранулированный, 60–62% K2O."
+            },
+            "body": {
+              "en": "Standard and granular, 60–62% K2O.",
+              "ru": "Стандартный и гранулированный, 60–62% K2O."
+            },
+            "category": "Fertilizers",
+            "price": "On request",
+            "priceValue": 0,
+            "currency": "USD",
+            "image": {
+              "src": "/assets/img/wb-industry-6.svg",
+              "alt": {
+                "en": "Potash (MOP)",
+                "ru": "Калий хлористый (MOP)"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "draft": false
+        },
+        {
+          "id": "it_thermal-coal",
+          "slug": "thermal-coal",
+          "data": {
+            "title": {
+              "en": "Thermal coal",
+              "ru": "Энергетический уголь"
+            },
+            "summary": {
+              "en": "NAR 4200–6000 kcal/kg, Panamax/Supramax.",
+              "ru": "NAR 4200–6000 ккал/кг, Panamax/Supramax."
+            },
+            "body": {
+              "en": "NAR 4200–6000 kcal/kg, Panamax/Supramax.",
+              "ru": "NAR 4200–6000 ккал/кг, Panamax/Supramax."
+            },
+            "category": "Energy",
+            "price": "On request",
+            "priceValue": 0,
+            "currency": "USD",
+            "image": {
+              "src": "/assets/img/wb-industry-7.svg",
+              "alt": {
+                "en": "Thermal coal",
+                "ru": "Энергетический уголь"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "draft": false
+        },
+        {
+          "id": "it_nickel",
+          "slug": "nickel",
+          "data": {
+            "title": {
+              "en": "Nickel & zinc",
+              "ru": "Никель и цинк"
+            },
+            "summary": {
+              "en": "Briquettes, cathodes and SHG zinc ingots.",
+              "ru": "Брикеты, катоды и цинк SHG в слитках."
+            },
+            "body": {
+              "en": "Briquettes, cathodes and SHG zinc ingots.",
+              "ru": "Брикеты, катоды и цинк SHG в слитках."
+            },
+            "category": "Metals",
+            "price": "On request",
+            "priceValue": 0,
+            "currency": "USD",
+            "image": {
+              "src": "/assets/img/wb-industry-8.svg",
+              "alt": {
+                "en": "Nickel & zinc",
+                "ru": "Никель и цинк"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "draft": false
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "label": {
+        "en": "News",
+        "ru": "Новости"
+      },
+      "kind": "posts",
+      "fields": [
+        {
+          "key": "title",
+          "label": {
+            "en": "Title",
+            "ru": "Заголовок"
+          },
+          "type": "text",
+          "required": true,
+          "localized": true
+        },
+        {
+          "key": "summary",
+          "label": {
+            "en": "Summary",
+            "ru": "Анонс"
+          },
+          "type": "text",
+          "required": true,
+          "localized": true
+        },
+        {
+          "key": "body",
+          "label": {
+            "en": "Text",
+            "ru": "Текст"
+          },
+          "type": "richtext",
+          "required": false,
+          "localized": true
+        },
+        {
+          "key": "image",
+          "label": {
+            "en": "Image",
+            "ru": "Изображение"
+          },
+          "type": "image",
+          "required": false,
+          "localized": false
+        }
+      ],
+      "items": [
+        {
+          "id": "it_sulfur-prices-q4",
+          "slug": "sulfur-prices-q4",
+          "data": {
+            "title": {
+              "en": "Sulfur prices firm ahead of Q4 contracts",
+              "ru": "Цены на серу укрепляются перед контрактами IV квартала"
+            },
+            "summary": {
+              "en": "Tight Middle East supply supports CFR China.",
+              "ru": "Ограниченное предложение с Ближнего Востока поддерживает CFR Китай."
+            },
+            "body": {
+              "en": "Tight Middle East supply supports CFR China.",
+              "ru": "Ограниченное предложение с Ближнего Востока поддерживает CFR Китай."
+            },
+            "image": {
+              "src": "/assets/img/wb-abstract-9.svg",
+              "alt": {
+                "en": "Sulfur prices firm ahead of Q4 contracts",
+                "ru": "Цены на серу укрепляются перед контрактами IV квартала"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "publishedAt": "2026-11-20T09:00:00.000Z",
+          "draft": false
+        },
+        {
+          "id": "it_alumina-freight",
+          "slug": "alumina-freight",
+          "data": {
+            "title": {
+              "en": "Alumina freight eases as Capesize rates fall",
+              "ru": "Фрахт глинозёма дешевеет на фоне падения ставок Capesize"
+            },
+            "summary": {
+              "en": "Lower freight improves delivered margins for Asian smelters.",
+              "ru": "Снижение фрахта улучшает маржу азиатских заводов."
+            },
+            "body": {
+              "en": "Lower freight improves delivered margins for Asian smelters.",
+              "ru": "Снижение фрахта улучшает маржу азиатских заводов."
+            },
+            "image": {
+              "src": "/assets/img/wb-abstract-10.svg",
+              "alt": {
+                "en": "Alumina freight eases as Capesize rates fall",
+                "ru": "Фрахт глинозёма дешевеет на фоне падения ставок Capesize"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "publishedAt": "2026-11-13T09:00:00.000Z",
+          "draft": false
+        },
+        {
+          "id": "it_copper-outlook",
+          "slug": "copper-outlook",
+          "data": {
+            "title": {
+              "en": "Copper outlook: grid investment drives demand",
+              "ru": "Медь: инвестиции в энергосети стимулируют спрос"
+            },
+            "summary": {
+              "en": "Cathode premiums rise in Southeast Asia.",
+              "ru": "Премии на катоды растут в Юго-Восточной Азии."
+            },
+            "body": {
+              "en": "Cathode premiums rise in Southeast Asia.",
+              "ru": "Премии на катоды растут в Юго-Восточной Азии."
+            },
+            "image": {
+              "src": "/assets/img/wb-abstract-11.svg",
+              "alt": {
+                "en": "Copper outlook: grid investment drives demand",
+                "ru": "Медь: инвестиции в энергосети стимулируют спрос"
+              },
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "publishedAt": "2026-11-06T09:00:00.000Z",
+          "draft": false
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "contact",
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "label": {
+            "en": "Name",
+            "ru": "Имя"
+          },
+          "required": true,
+          "maxLength": 120
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "label": {
+            "en": "Email",
+            "ru": "Эл. почта"
+          },
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "phone",
+          "type": "tel",
+          "label": {
+            "en": "Phone",
+            "ru": "Телефон"
+          },
+          "required": false,
+          "maxLength": 40
+        },
+        {
+          "name": "company",
+          "type": "text",
+          "label": {
+            "en": "Company",
+            "ru": "Компания"
+          },
+          "required": false,
+          "maxLength": 160
+        },
+        {
+          "name": "commodity",
+          "type": "select",
+          "label": {
+            "en": "Commodity",
+            "ru": "Товар"
+          },
+          "required": false,
+          "options": [
+            "Sulfur",
+            "Alumina",
+            "Copper",
+            "Potash",
+            "Coal",
+            "Nickel / Zinc",
+            "Other"
+          ],
+          "maxLength": 40
+        },
+        {
+          "name": "message",
+          "type": "textarea",
+          "label": {
+            "en": "Message",
+            "ru": "Сообщение"
+          },
+          "required": true,
+          "maxLength": 4000
+        },
+        {
+          "name": "consent",
+          "type": "checkbox",
+          "label": {
+            "en": "I agree to the processing of my personal data",
+            "ru": "Я согласен на обработку персональных данных"
+          },
+          "required": true,
+          "maxLength": 10
+        }
+      ],
+      "submitLabel": {
+        "en": "Send request",
+        "ru": "Отправить заявку"
+      },
+      "successMessage": {
+        "en": "Thank you! We will reply within one business day.",
+        "ru": "Спасибо! Мы ответим в течение одного рабочего дня."
+      },
+      "endpoint": "",
+      "notifyEmail": ""
+    }
+  ],
+  "assets": [],
+  "admin": {
+    "enabled": false,
+    "preset": "landing",
+    "sections": [
+      "pages",
+      "collections",
+      "seo",
+      "leads",
+      "backups",
+      "integrations",
+      "users",
+      "log"
+    ],
+    "backupsKeep": 20
+  },
+  "integrations": {
+    "gaId": "",
+    "gtmId": "",
+    "webhookUrl": ""
+  },
+  "settings": {
+    "cookieBanner": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "finishedAt": "2026-11-29T16:10:16.292Z",
+  "steps": [
+    {
+      "group": "Обновление Web: cd219b5 с ключом Pro → итоговая",
+      "step": "Старая сборка: проект с загруженным фото сохранён; статус тарифа",
+      "status": "ПРОЙДЕНО",
+      "expected": "фото (data:image/png) в hero; ключ активирован, если указан",
+      "actual": "Current plan: Pro — monthly Pro is active until 29 December 2026 at 13:23. The key does not renew automatically.; фото: data:image/png;base64,; ключ: true",
+      "env": "Chromium (Playwright) 1440×900; один и тот же адрес http://localhost:<порт>, сборка подменяется как при новой выкладке (Netlify/хостинг); данные — IndexedDB браузера"
+    },
+    {
+      "group": "Обновление Web: cd219b5 с ключом Pro → итоговая",
+      "step": "Новая сборка на том же адресе: проект открывается, фото на месте, правка после обновления сохраняется, статус тарифа прежний",
+      "status": "ПРОЙДЕНО",
+      "expected": "текст, то же фото, новая правка, тот же тариф",
+      "actual": "текст «Saved in the previous build», фото то же, после правки «Edited after the update», тариф: Current plan: Pro — monthly Pro is active until 29 December 2026 at 13:23. The key does not renew automatically.",
+      "env": "Chromium (Playwright) 1440×900; один и тот же адрес http://localhost:<порт>, сборка подменяется как при новой выкладке (Netlify/хостинг); данные — IndexedDB браузера"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+import 'server-only';
+import { cache } from 'react';
+import { promises as fs, existsSync, mkdirSync } from 'node:fs';
+import { createHash, randomBytes } from 'node:crypto';
+import path from 'node:path';
+import { parseSite, type Site } from './core/schema';
+import { CONFIG } from './config';
+
+/** Writable runtime data (edited content, leads, users, backups). Needs a persistent disk (VPS, Docker volume). */
+export const DATA_DIR = process.env.WB_DATA_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), 'data');
+const SEED = path.join(process.cwd(), 'content', 'site.json');
+const LIVE = () => path.join(/*turbopackIgnore: true*/ DATA_DIR, 'content.json');
+
+function ensureDir(d: string) { if (!existsSync(d)) mkdirSync(d, { recursive: true }); }
+
+export const getSite = cache(async (): Promise<Site> => {
+  const file = existsSync(LIVE()) ? LIVE() : SEED;
+  const r = parseSite(JSON.parse(await fs.readFile(file, 'utf8')));
+  if (!r.ok) throw new Error('content is invalid: ' + r.issues.map((i) => `${i.path}: ${i.message}`).join('; '));
+  return r.site;
+});
+
+export async function readJson<T>(name: string, fallback: T): Promise<T> {
+  try { return JSON.parse(await fs.readFile(path.join(/*turbopackIgnore: true*/ DATA_DIR, name), 'utf8')) as T; } catch { return fallback; }
+}
+
+/**
+ * Serialise read-modify-write cycles per file inside this server process. Without it, parallel
+ * requests (e.g. 20 leads at once) read the same old list and overwrite each other.
+ */
+const locks = new Map<string, Promise<unknown>>();
+export function withLock<T>(name: string, fn: () => Promise<T>): Promise<T> {
+  const prev = locks.get(name) ?? Promise.resolve();
+  const run = prev.then(fn, fn);
+  locks.set(name, run.catch(() => undefined));
+  return run;
+}
+
+/** Atomic update of a JSON file: read → change → write under the file's lock. */
+export function updateJson<T>(name: string, fallback: T, change: (cur: T) => T): Promise<T> {
+  return withLock(name, async () => {
+    const next = change(await readJson<T>(name, fallback));
+    await writeJson(name, next);
+    return next;
+  });
+}
+
+export async function writeJson(name: string, value: unknown): Promise<void> {
+  ensureDir(DATA_DIR);
+  const file = path.join(/*turbopackIgnore: true*/ DATA_DIR, name);
+  const tmp = `${file}.${randomBytes(4).toString('hex')}.tmp`;
+  await fs.writeFile(tmp, JSON.stringify(value, null, 1));
+  await fs.rename(tmp, file);
+}
+
+export interface LogEntry { at: string; user: string; action: string; detail: string }
+
+export async function log(user: string, action: string, detail = ''): Promise<void> {
+  await updateJson<LogEntry[]>('log.json', [], (list) => [{ at: new Date().toISOString(), user, action, detail: detail.slice(0, 300) }, ...list].slice(0, 500));
+}
+
+/** Auto-backup, validate, save, log. */
+export async function saveSite(site: Site, user: string, action: string, detail = ''): Promise<void> {
+  const r = parseSite(site);
+  if (!r.ok) throw new Error('Refusing to save invalid content: ' + (r.issues[0]?.message ?? ''));
+  await withLock('content.json', async () => {
+    await backup('auto');
+    await writeJson('content.json', { ...r.site, meta: { ...r.site.meta, updatedAt: new Date().toISOString() } });
+  });
+  await log(user, action, detail);
+}
+
+export async function backup(label: string): Promise<string> {
+  const dir = path.join(/*turbopackIgnore: true*/ DATA_DIR, 'backups');
+  ensureDir(dir);
+  const src = existsSync(LIVE()) ? LIVE() : SEED;
+  const name = `${new Date().toISOString().replace(/[:.]/g, '-')}-${label.replace(/[^a-z0-9-]/gi, '')}.json`;
+  await fs.copyFile(src, path.join(/*turbopackIgnore: true*/ dir, name));
+  const all = (await fs.readdir(dir)).filter((f) => f.endsWith('.json')).sort().reverse();
+  for (const old of all.slice(CONFIG.backupsKeep)) await fs.rm(path.join(/*turbopackIgnore: true*/ dir, old), { force: true });
+  return name;
+}
+
+export async function listBackups(): Promise<string[]> {
+  try { return (await fs.readdir(path.join(/*turbopackIgnore: true*/ DATA_DIR, 'backups'))).filter((f) => f.endsWith('.json')).sort().reverse(); } catch { return []; }
+}
+
+export async function restoreBackup(name: string): Promise<boolean> {
+  if (!/^[\w.-]+\.json$/.test(name)) return false;
+  const file = path.join(/*turbopackIgnore: true*/ DATA_DIR, 'backups', name);
+  if (!existsSync(file)) return false;
+  const r = parseSite(JSON.parse(await fs.readFile(file, 'utf8')));
+  if (!r.ok) return false;
+  await backup('before-restore');
+  await writeJson('content.json', r.site);
+  return true;
+}
+
+export function sha256(s: string): string { return createHash('sha256').update(s).digest('hex'); }

@@ -1,0 +1,331 @@
+<?php
+/**
+ * webstudio Baddyy — PHP runtime for exported sites (PHP 8.0+).
+ * Storage: SQLite via PDO (data/site.sqlite) with automatic fallback to a JSON file (data/store.json).
+ */
+declare(strict_types=1);
+
+if (!defined('WB_ROOT')) define('WB_ROOT', dirname(__DIR__));
+define('WB_DATA', WB_ROOT . '/data');
+
+$WB_CONFIG = require WB_DATA . '/config.php';
+
+function wb_config(string $k, $default = null) { global $WB_CONFIG; return $WB_CONFIG[$k] ?? $default; }
+
+function wb_e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8'); }
+
+function wb_json(string $file) {
+  static $cache = [];
+  if (!array_key_exists($file, $cache)) {
+    $p = WB_DATA . '/' . $file;
+    $cache[$file] = is_file($p) ? json_decode((string)file_get_contents($p), true) : null;
+  }
+  return $cache[$file];
+}
+
+function wb_session(): void {
+  if (session_status() === PHP_SESSION_ACTIVE) return;
+  $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+  session_name('wbsid');
+  session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Strict']);
+  ini_set('session.use_strict_mode', '1');
+  session_start();
+}
+
+function wb_csrf_token(): string {
+  wb_session();
+  if (empty($_SESSION['_csrf'])) $_SESSION['_csrf'] = bin2hex(random_bytes(32));
+  return $_SESSION['_csrf'];
+}
+
+function wb_csrf_check(?string $token): bool {
+  wb_session();
+  return is_string($token) && !empty($_SESSION['_csrf']) && hash_equals($_SESSION['_csrf'], $token);
+}
+
+function wb_ip_hash(): string {
+  return hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0', (string)wb_config('secret'));
+}
+
+// ------------------------------------------------------------------ storage
+
+interface WbStore {
+  public function get(string $key): ?string;
+  public function set(string $key, ?string $value): void;
+  public function overrides(): array;
+  public function items(string $collection): array;
+  public function saveItem(array $item): void;
+  public function deleteItem(string $collection, string $id): void;
+  public function addLead(string $form, array $data): void;
+  public function leads(): array;
+  public function deleteLead(string $id): void;
+  public function setLeadStatus(string $id, string $status): void;
+  public function hit(string $bucket, int $windowSec, int $max): bool;
+  public function file(): string;
+}
+
+final class WbSqliteStore implements WbStore {
+  private PDO $db;
+  public function __construct(private string $path) {
+    $this->db = new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+    $this->db->exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;');
+    $this->db->exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)');
+    $this->db->exec('CREATE TABLE IF NOT EXISTS items (id TEXT NOT NULL, collection TEXT NOT NULL, slug TEXT NOT NULL, data TEXT NOT NULL, published_at TEXT, draft INTEGER DEFAULT 0, PRIMARY KEY (collection, id))');
+    $this->db->exec('CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, form TEXT, data TEXT, created_at TEXT, status TEXT DEFAULT \'new\')');
+    $this->db->exec('CREATE TABLE IF NOT EXISTS hits (bucket TEXT, at INTEGER)');
+  }
+  public function file(): string { return $this->path; }
+  public function get(string $key): ?string { $s = $this->db->prepare('SELECT v FROM kv WHERE k = ?'); $s->execute([$key]); $r = $s->fetchColumn(); return $r === false ? null : (string)$r; }
+  public function set(string $key, ?string $value): void {
+    if ($value === null) { $this->db->prepare('DELETE FROM kv WHERE k = ?')->execute([$key]); return; }
+    $this->db->prepare('INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v')->execute([$key, $value]);
+  }
+  public function overrides(): array { return $this->db->query("SELECT k, v FROM kv")->fetchAll(PDO::FETCH_KEY_PAIR) ?: []; }
+  public function items(string $collection): array {
+    $s = $this->db->prepare('SELECT * FROM items WHERE collection = ? ORDER BY published_at DESC, id');
+    $s->execute([$collection]);
+    return array_map(fn($r) => ['id' => $r['id'], 'slug' => $r['slug'], 'data' => json_decode($r['data'], true) ?: [], 'publishedAt' => $r['published_at'], 'draft' => (bool)$r['draft']], $s->fetchAll());
+  }
+  public function saveItem(array $it): void {
+    $this->db->prepare('INSERT INTO items (id, collection, slug, data, published_at, draft) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(collection, id) DO UPDATE SET slug = excluded.slug, data = excluded.data, published_at = excluded.published_at, draft = excluded.draft')
+      ->execute([$it['id'], $it['collection'], $it['slug'], json_encode($it['data'], JSON_UNESCAPED_UNICODE), $it['publishedAt'] ?? null, !empty($it['draft']) ? 1 : 0]);
+  }
+  public function deleteItem(string $collection, string $id): void { $this->db->prepare('DELETE FROM items WHERE collection = ? AND id = ?')->execute([$collection, $id]); }
+  public function addLead(string $form, array $data): void { $this->db->prepare('INSERT INTO leads (id, form, data, created_at) VALUES (?, ?, ?, ?)')->execute([bin2hex(random_bytes(8)), $form, json_encode($data, JSON_UNESCAPED_UNICODE), gmdate('c')]); }
+  public function leads(): array { return array_map(fn($r) => ['id' => $r['id'], 'form' => $r['form'], 'data' => json_decode($r['data'], true) ?: [], 'createdAt' => $r['created_at'], 'status' => $r['status'] ?? 'new'], $this->db->query('SELECT * FROM leads ORDER BY created_at DESC')->fetchAll()); }
+  public function deleteLead(string $id): void { $this->db->prepare('DELETE FROM leads WHERE id = ?')->execute([$id]); }
+  public function setLeadStatus(string $id, string $status): void { $this->db->prepare('UPDATE leads SET status = ? WHERE id = ?')->execute([$status, $id]); }
+  public function hit(string $bucket, int $windowSec, int $max): bool {
+    $now = time();
+    $this->db->prepare('DELETE FROM hits WHERE at < ?')->execute([$now - 86400]);
+    $s = $this->db->prepare('SELECT COUNT(*) FROM hits WHERE bucket = ? AND at >= ?');
+    $s->execute([$bucket, $now - $windowSec]);
+    if ((int)$s->fetchColumn() >= $max) return false;
+    $this->db->prepare('INSERT INTO hits (bucket, at) VALUES (?, ?)')->execute([$bucket, $now]);
+    return true;
+  }
+}
+
+final class WbJsonStore implements WbStore {
+  private array $d;
+  public function __construct(private string $path) {
+    $this->d = is_file($path) ? (json_decode((string)file_get_contents($path), true) ?: []) : [];
+    $this->d += ['kv' => [], 'items' => [], 'leads' => [], 'hits' => []];
+  }
+  public function file(): string { return $this->path; }
+  private function save(): void {
+    $tmp = $this->path . '.tmp';
+    file_put_contents($tmp, json_encode($this->d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+    rename($tmp, $this->path);
+  }
+  public function get(string $key): ?string { return isset($this->d['kv'][$key]) ? (string)$this->d['kv'][$key] : null; }
+  public function set(string $key, ?string $value): void { if ($value === null) unset($this->d['kv'][$key]); else $this->d['kv'][$key] = $value; $this->save(); }
+  public function overrides(): array { return $this->d['kv']; }
+  public function items(string $collection): array {
+    $list = array_values(array_filter($this->d['items'], fn($i) => $i['collection'] === $collection));
+    usort($list, fn($a, $b) => strcmp((string)($b['publishedAt'] ?? ''), (string)($a['publishedAt'] ?? '')));
+    return $list;
+  }
+  public function saveItem(array $it): void { $this->d['items'][$it['collection'] . ':' . $it['id']] = $it; $this->save(); }
+  public function deleteItem(string $collection, string $id): void { unset($this->d['items'][$collection . ':' . $id]); $this->save(); }
+  public function addLead(string $form, array $data): void { array_unshift($this->d['leads'], ['id' => bin2hex(random_bytes(8)), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c'), 'status' => 'new']); $this->save(); }
+  public function setLeadStatus(string $id, string $status): void { foreach ($this->d['leads'] as &$l) if ($l['id'] === $id) $l['status'] = $status; unset($l); $this->save(); }
+  public function leads(): array { return $this->d['leads']; }
+  public function deleteLead(string $id): void { $this->d['leads'] = array_values(array_filter($this->d['leads'], fn($l) => $l['id'] !== $id)); $this->save(); }
+  public function hit(string $bucket, int $windowSec, int $max): bool {
+    $now = time();
+    $this->d['hits'] = array_values(array_filter($this->d['hits'], fn($h) => $h['at'] >= $now - 86400));
+    $n = count(array_filter($this->d['hits'], fn($h) => $h['bucket'] === $bucket && $h['at'] >= $now - $windowSec));
+    if ($n >= $max) return false;
+    $this->d['hits'][] = ['bucket' => $bucket, 'at' => $now];
+    $this->save();
+    return true;
+  }
+}
+
+function wb_store(): WbStore {
+  static $store = null;
+  if ($store) return $store;
+  if (!is_dir(WB_DATA . '/backups')) @mkdir(WB_DATA . '/backups', 0750, true);
+  $fresh = false;
+  if (extension_loaded('pdo_sqlite')) {
+    $fresh = !is_file(WB_DATA . '/site.sqlite');
+    $store = new WbSqliteStore(WB_DATA . '/site.sqlite');
+  } else {
+    $fresh = !is_file(WB_DATA . '/store.json');
+    $store = new WbJsonStore(WB_DATA . '/store.json');
+  }
+  if ($fresh) wb_seed($store);
+  return $store;
+}
+
+/** First run: copy collection items from the export into the store. */
+function wb_seed(WbStore $s): void {
+  foreach ((wb_json('collections.json') ?? []) as $c) {
+    foreach ($c['items'] as $it) $s->saveItem(['id' => $it['id'], 'collection' => $c['id'], 'slug' => $it['slug'], 'data' => $it['data'], 'publishedAt' => $it['publishedAt'] ?? null, 'draft' => $it['draft'] ?? false]);
+  }
+}
+
+// ------------------------------------------------------------------ backups (auto-backup + rollback)
+
+function wb_backup(string $label = 'auto'): string {
+  $src = wb_store()->file();
+  $name = gmdate('Ymd-His') . '-' . preg_replace('/[^a-z0-9-]/', '', strtolower($label)) . '-' . bin2hex(random_bytes(3)) . '.bak';
+  if (is_file($src)) copy($src, WB_DATA . '/backups/' . $name);
+  $all = wb_backups();
+  foreach (array_slice($all, (int)wb_config('backupsKeep', 20)) as $old) @unlink(WB_DATA . '/backups/' . $old);
+  return $name;
+}
+
+function wb_backups(): array {
+  $files = array_map('basename', glob(WB_DATA . '/backups/*.bak') ?: []);
+  rsort($files);
+  return $files;
+}
+
+function wb_restore(string $name): bool {
+  if (!preg_match('/^[\w.-]+\.bak$/', $name) || !is_file(WB_DATA . '/backups/' . $name)) return false;
+  wb_backup('before-restore');
+  return copy(WB_DATA . '/backups/' . $name, wb_store()->file());
+}
+
+// ------------------------------------------------------------------ rendering helpers used by pages
+
+/** Editable text: admin override or the exported default (escaped). */
+function wb_t(string $key, string $default): string {
+  return wb_e(wb_t_raw($key, $default));
+}
+
+function wb_t_raw(string $key, string $default): string {
+  static $o = null;
+  if ($o === null) { try { $o = wb_store()->overrides(); } catch (Throwable $e) { $o = []; } }
+  $v = $o['t.' . $key] ?? null;
+  return ($v === null || $v === '') ? $default : $v;
+}
+
+/** SEO override for a page title/description. */
+function wb_seo(string $key, string $default): string { return wb_t_raw('seo.' . $key, $default); }
+
+/** Plain text → escaped paragraphs (blank line = new paragraph). */
+function wb_paras(string $text): string {
+  $out = '';
+  foreach (preg_split('/\n{2,}/', trim($text)) ?: [] as $p) $out .= '<p>' . nl2br(wb_e($p), false) . '</p>';
+  return $out;
+}
+
+function wb_locale(): string { return defined('WB_LOCALE') ? WB_LOCALE : (string)wb_config('defaultLocale'); }
+
+function wb_l($v, ?string $locale = null) {
+  $locale = $locale ?? wb_locale();
+  if (is_array($v) && !isset($v['src'])) return $v[$locale] ?? $v[wb_config('defaultLocale')] ?? (count($v) ? reset($v) : '');
+  return $v;
+}
+
+function wb_item_url(string $collection, string $slug, ?string $locale = null): string {
+  $locale = $locale ?? wb_locale();
+  $prefix = $locale === wb_config('defaultLocale') ? '' : '/' . $locale;
+  return $prefix . '/' . $collection . '/' . rawurlencode($slug) . '/';
+}
+
+/** Internal page link for this locale with the trailing slash; a ?query and #anchor are kept. */
+function wb_href(string $href): string {
+  if ($href === '' || $href[0] !== '/' || str_starts_with($href, '//')) return $href;
+  $hash = ''; $query = '';
+  if (($i = strpos($href, '#')) !== false) { $hash = substr($href, $i); $href = substr($href, 0, $i); }
+  if (($i = strpos($href, '?')) !== false) { $query = substr($href, $i); $href = substr($href, 0, $i); }
+  $path = trim($href, '/');
+  $locale = wb_locale();
+  $prefix = $locale === wb_config('defaultLocale') ? '' : '/' . $locale;
+  return ($path === '' ? ($prefix === '' ? '/' : $prefix . '/') : $prefix . '/' . $path . '/') . $query . $hash;
+}
+
+/** Published items of a collection, localised, for listing loops. */
+function wb_items(string $collection, int $limit = 0): array {
+  $out = [];
+  foreach (wb_store()->items($collection) as $it) {
+    if (!empty($it['draft'])) continue;
+    $row = ['_url' => wb_item_url($collection, $it['slug']), 'slug' => $it['slug'], 'publishedAt' => substr((string)($it['publishedAt'] ?? ''), 0, 10)];
+    foreach ($it['data'] as $k => $v) {
+      if (is_array($v) && isset($v['src'])) $row[$k] = ['src' => $v['src'], 'alt' => wb_l($v['alt'] ?? '') ?: '', 'width' => $v['width'] ?? 1600, 'height' => $v['height'] ?? 1000];
+      elseif (is_array($v) && isset($v['href'])) $row[$k] = ['label' => (string)wb_l($v['label'] ?? ''), 'href' => wb_href((string)$v['href'])];
+      else $row[$k] = is_array($v) ? wb_l($v) : (string)$v;
+    }
+    $out[] = $row;
+    if ($limit > 0 && count($out) >= $limit) break;
+  }
+  return $out;
+}
+
+function wb_item(string $collection, string $slug): ?array {
+  foreach (wb_items($collection) as $it) if ($it['slug'] === $slug) return $it;
+  return null;
+}
+
+// ------------------------------------------------------------------ users, roles, audit log (stored as JSON in kv)
+
+const WB_ROLES = ['admin', 'editor'];
+
+function wb_kv_json(string $key, $default) { $v = wb_store()->get($key); $d = $v === null ? null : json_decode($v, true); return $d ?? $default; }
+function wb_kv_set_json(string $key, $value): void { wb_store()->set($key, json_encode($value, JSON_UNESCAPED_UNICODE)); }
+
+function wb_users(): array { return wb_kv_json('sys.users', []); }
+function wb_save_users(array $users): void { wb_kv_set_json('sys.users', array_values($users)); }
+function wb_find_user(string $login): ?array { foreach (wb_users() as $u) if (hash_equals($u['login'], $login)) return $u; return null; }
+
+function wb_log(string $user, string $action, string $detail = ''): void {
+  $log = wb_kv_json('sys.log', []);
+  array_unshift($log, ['at' => gmdate('c'), 'user' => $user, 'action' => $action, 'detail' => mb_substr($detail, 0, 300)]);
+  wb_kv_set_json('sys.log', array_slice($log, 0, 500));
+}
+
+// ------------------------------------------------------------------ integrations & analytics
+
+/** Exported defaults (site.json → config.php) overridden in /admin → Integrations. */
+function wb_integrations(): array {
+  $saved = wb_kv_json('sys.integrations', []);
+  return array_merge(['gaId' => (string)wb_config('gaId', ''), 'gtmId' => (string)wb_config('gtmId', ''), 'webhookUrl' => (string)wb_config('webhookUrl', ''), 'telegramToken' => '', 'telegramChat' => ''], is_array($saved) ? $saved : []);
+}
+
+function wb_analytics_head(): string {
+  $i = wb_integrations();
+  $out = '';
+  if (preg_match('/^GTM-[A-Z0-9]{4,}$/', $i['gtmId'])) {
+    $id = $i['gtmId'];
+    $out .= "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','$id');</script>\n";
+  }
+  if (preg_match('/^G-[A-Z0-9]{4,}$/', $i['gaId'])) {
+    $id = $i['gaId'];
+    $out .= "<script async src=\"https://www.googletagmanager.com/gtag/js?id=$id\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','$id',{anonymize_ip:true});</script>\n";
+  }
+  return $out;
+}
+
+function wb_analytics_body(): string {
+  $id = wb_integrations()['gtmId'];
+  return preg_match('/^GTM-[A-Z0-9]{4,}$/', $id) ? '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' . $id . '" height="0" width="0" style="display:none;visibility:hidden" title="GTM"></iframe></noscript>' : '';
+}
+
+/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. */
+function wb_forward_lead(string $form, array $data): array {
+  $i = wb_integrations();
+  $res = [];
+  $text = '📩 ' . wb_config('name') . ' — ' . $form . "\n" . implode("\n", array_map(fn($k, $v) => $k . ': ' . $v, array_keys($data), $data));
+  $post = function (string $url, string $body, string $type) {
+    $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: $type\r\n", 'content' => $body, 'timeout' => 5, 'ignore_errors' => true]]);
+    $r = @file_get_contents($url, false, $ctx);
+    return $r !== false;
+  };
+  if ($i['telegramToken'] !== '' && $i['telegramChat'] !== '' && preg_match('/^\d+:[\w-]{20,}$/', $i['telegramToken'])) {
+    $res['telegram'] = $post('https://api.telegram.org/bot' . $i['telegramToken'] . '/sendMessage', http_build_query(['chat_id' => $i['telegramChat'], 'text' => mb_substr($text, 0, 4000)]), 'application/x-www-form-urlencoded');
+  }
+  if (preg_match('~^https://~', $i['webhookUrl'])) {
+    $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json');
+  }
+  return $res;
+}
+
+function wb_security_headers(): void {
+  header('X-Content-Type-Options: nosniff');
+  header('Referrer-Policy: strict-origin-when-cross-origin');
+  header('X-Frame-Options: SAMEORIGIN');
+}

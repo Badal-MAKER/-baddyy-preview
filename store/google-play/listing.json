@@ -1,0 +1,57 @@
+{
+  "app": "webstudio Baddyy",
+  "applicationId": "com.webstudiobaddyy.app",
+  "defaultLanguage": "ru-RU",
+  "category": "PRODUCTIVITY",
+  "contentRating": "Everyone",
+  "privacyPolicyUrl": "https://<your-domain>/privacy (publish store/PRIVACY.md)",
+  "dataSafety": {
+    "dataCollected": true,
+    "dataShared": false,
+    "types": [
+      {
+        "type": "Purchase history",
+        "purpose": "App functionality (subscription status)",
+        "optional": false,
+        "processedBy": "RevenueCat"
+      },
+      {
+        "type": "Device or other IDs (anonymous app user ID)",
+        "purpose": "App functionality (subscription status)",
+        "optional": false,
+        "processedBy": "RevenueCat"
+      }
+    ],
+    "encryptedInTransit": true,
+    "deletionRequest": "No account exists, so there is no account deletion; projects are removed in the app (Projects → Delete) or by uninstalling. Purchase records follow Google Play / RevenueCat retention; deletion of the anonymous RevenueCat record can be requested at the privacy contact.",
+    "notes": "Data processed only on the device (projects, AI prompts to a local model) is not \"collected\". The domain entered in the publishing wizard is sent to Cloudflare DNS-over-HTTPS when the user runs the check (domain name only, not personal data). Re-check against the current Data safety help page before submission (support.google.com was not readable from the build environment)."
+  },
+  "permissions": [
+    {
+      "name": "android.permission.INTERNET",
+      "reason": "Connect to the user's local AI server and check DNS/HTTPS of the user's domain."
+    },
+    {
+      "name": "android.permission.ACCESS_NETWORK_STATE",
+      "reason": "Show a clear message when the network or the AI server is unavailable."
+    }
+  ],
+  "networkSecurity": "res/xml/network_security_config.xml permits cleartext so the app can reach the user's own AI server on a private LAN IP (Android cannot whitelist IP ranges); all public requests use HTTPS.",
+  "listings": {
+    "ru-RU": {
+      "title": "webstudio Baddyy",
+      "shortDescription": "Сайт из 39 шаблонов или с нуля; экспорт ZIP: HTML, PHP, Next.js",
+      "fullDescription": "webstudio Baddyy — конструктор сайтов для тех, кто хочет готовый сайт на своём хостинге.\n\n• 39 шаблонов в 13 нишах: B2B, SaaS, интернет-магазин, недвижимость, агентство, HoReCa, медицина, лендинг, образование, медиа и база знаний, мероприятия, портфолио, мультиссылка. Демо каждого шаблона — до создания проекта.\n• Многостраничный сайт с нуля: страницы, меню, секции с готовыми раскладками, колонки с блоками, 15 тем.\n• Правка текстов и фото прямо на холсте; режимы «Новичок» и «Профи».\n• Экспорт ZIP для своего хостинга: HTML + Tailwind (Free), HTML + PHP/SQLite с формами и /admin (Pro и Studio), Next.js с /admin (Studio).\n• Проверка по правилам Google: ссылки, SEO, производительность, доступность. Auto-Fix исправляет заголовки, описания, alt, структуру заголовков, битые ссылки и контраст; то, что требует вашего решения, остаётся в отчёте.\n• ИИ на вашей локальной модели (Ollama, LM Studio): тексты секций, SEO, alt, перевод сайта.\n\nБез регистрации, рекламы и отслеживания. Проекты хранятся на устройстве и работают без интернета.\n\nПодписки Pro и Studio продлеваются автоматически, пока вы их не отмените; «Навсегда» — разовая покупка.\nУсловия использования: https://<your-domain>/terms · Политика конфиденциальности: https://<your-domain>/privacy"
+    },
+    "en-US": {
+      "title": "webstudio Baddyy",
+      "shortDescription": "Sites from 39 templates or from scratch; export a ZIP: HTML, PHP, Next.js",
+      "fullDescription": "webstudio Baddyy is a website builder for people who want a finished site on their own hosting.\n\n• 39 templates in 13 niches: B2B, SaaS, online shop, real estate, agency, hospitality, healthcare, landing page, education, media & knowledge base, events, portfolio, link in bio. Preview every template before you create a project.\n• Multi-page sites from scratch: pages, menu, sections with ready layouts, columns with blocks, 15 themes.\n• Edit texts and photos right on the canvas; Beginner and Pro modes.\n• Export a ZIP for your own hosting: HTML + Tailwind (Free), HTML + PHP/SQLite with forms and /admin (Pro and Studio), Next.js with /admin (Studio).\n• Google-rules QA: links, SEO, performance, accessibility. Auto-Fix repairs titles, descriptions, alt texts, heading structure, broken links and contrast; what needs your decision stays in the report.\n• AI on your own local model (Ollama, LM Studio): section texts, SEO, alt texts, site translation.\n\nNo sign-up, no ads, no tracking. Projects stay on your device and work offline.\n\nPro and Studio subscriptions renew automatically until cancelled; Lifetime is a one-time purchase.\nTerms of Use: https://<your-domain>/terms · Privacy Policy: https://<your-domain>/privacy"
+    }
+  },
+  "graphics": {
+    "icon": "512×512 PNG (resources/icon.svg)",
+    "featureGraphic": "1024×500 PNG",
+    "phoneScreenshots": "min 2, 1080×1920+"
+  }
+}

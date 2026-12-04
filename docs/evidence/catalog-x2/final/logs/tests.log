@@ -1,0 +1,13 @@
+
+> webstudio-baddyy@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /tmp/claude-0/-home-user-millennium-global-trade/fa34b3cc-de55-5d5c-b688-db9b572b4214/scratchpad/clean/webstudio-baddyy
+
+
+ Test Files  29 passed (29)
+      Tests  609 passed | 3 skipped (612)
+   Start at  17:57:00
+   Duration  13.69s (transform 2.32s, setup 0ms, import 6.33s, tests 26.08s, environment 2ms)
+

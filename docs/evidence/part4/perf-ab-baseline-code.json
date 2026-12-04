@@ -1,0 +1,73 @@
+{
+  "measuredAt": "2026-11-29T11:17:17.438Z",
+  "project": "b2b-commodities (Corvane Trading, 5 pages, 17 sections)",
+  "environment": {
+    "runner": "headless Chromium (Playwright)",
+    "viewport": "1440x900",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 4,
+    "node": "v22.23.5",
+    "build": "vite build, VITE_BILLING_SANDBOX=1"
+  },
+  "runs": 5,
+  "medianMs": {
+    "openEditor": 145,
+    "pageSwitch": 55,
+    "editToCanvas": 72,
+    "reopenAfterReload": 232,
+    "exportHtml": 114,
+    "exportPhp": 91,
+    "exportNext": 74
+  },
+  "samplesMs": {
+    "openEditor": [
+      110,
+      145,
+      128,
+      178,
+      183
+    ],
+    "pageSwitch": [
+      55,
+      40,
+      46,
+      57,
+      62
+    ],
+    "editToCanvas": [
+      68,
+      76,
+      68,
+      78,
+      72
+    ],
+    "reopenAfterReload": [
+      232,
+      203,
+      253,
+      199,
+      237
+    ],
+    "exportHtml": [
+      114,
+      124,
+      111,
+      112,
+      120
+    ],
+    "exportPhp": [
+      91,
+      92,
+      94,
+      87,
+      89
+    ],
+    "exportNext": [
+      64,
+      56,
+      92,
+      74,
+      82
+    ]
+  }
+}

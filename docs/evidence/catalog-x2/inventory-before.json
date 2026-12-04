@@ -1,0 +1,766 @@
+{
+ "takenAt": "2026-11-29T16:42:26.858Z",
+ "head": "afa6261d0782373149518522bd49c2d77cec8857",
+ "categories": 13,
+ "templates": 39,
+ "byCategory": {
+  "b2b": [
+   {
+    "id": "b2b-commodities",
+    "name": "B2B · Commodity trading",
+    "preset": "harbor",
+    "pages": [
+     "home",
+     "about",
+     "products",
+     "news",
+     "contact"
+    ],
+    "home": [
+     "hero:image-bg",
+     "stats:default",
+     "services:cards",
+     "catalog:cards",
+     "news:cards",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "b2b-manufacturer",
+    "name": "B2B · Industrial manufacturer",
+    "preset": "signal",
+    "pages": [
+     "home",
+     "products",
+     "industries",
+     "contact"
+    ],
+    "home": [
+     "hero:editorial",
+     "logos:grid",
+     "services:list",
+     "stats:band",
+     "process:timeline",
+     "faq:two-column",
+     "cta:card"
+    ]
+   },
+   {
+    "id": "b2b-logistics",
+    "name": "B2B · Freight & logistics",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "services",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "stats:cards",
+     "features:bento",
+     "quiz:wide",
+     "process:numbered",
+     "testimonials:spotlight",
+     "faq:grid"
+    ]
+   }
+  ],
+  "saas": [
+   {
+    "id": "saas",
+    "name": "SaaS · Product",
+    "preset": "indigo",
+    "pages": [
+     "home",
+     "pricing",
+     "news",
+     "about",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "logos:default",
+     "features:cards",
+     "stats:default",
+     "testimonials:cards",
+     "pricing:cards",
+     "faq:accordion",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "saas-dev-platform",
+    "name": "SaaS · AI / developer platform",
+    "preset": "carbon",
+    "pages": [
+     "home",
+     "pricing",
+     "changelog",
+     "contact"
+    ],
+    "home": [
+     "hero:editorial",
+     "features:bento",
+     "process:cards",
+     "columns:wide-left",
+     "pricing:table",
+     "faq:grid",
+     "news:list",
+     "cta:card"
+    ]
+   },
+   {
+    "id": "saas-analytics",
+    "name": "SaaS · B2B analytics (ROI)",
+    "preset": "plum",
+    "pages": [
+     "home",
+     "customers",
+     "pricing",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "stats:cards",
+     "testimonials:spotlight",
+     "services:list",
+     "logos:default",
+     "news:feature",
+     "cta:centered"
+    ]
+   }
+  ],
+  "ecommerce": [
+   {
+    "id": "ecommerce",
+    "name": "E-commerce · Catalogue",
+    "preset": "coral",
+    "pages": [
+     "home",
+     "products",
+     "about",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "features:cards",
+     "catalog:cards",
+     "testimonials:cards",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "shop-dtc-product",
+    "name": "Shop · Single-product brand",
+    "preset": "terracotta",
+    "pages": [
+     "home",
+     "shop",
+     "order",
+     "contact"
+    ],
+    "home": [
+     "hero:image-bg",
+     "features:list",
+     "gallery:feature",
+     "pricing:cards",
+     "testimonials:wall",
+     "faq:accordion",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "shop-catalogue-search",
+    "name": "Shop · Catalogue with search",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "catalogue",
+     "journal",
+     "trade",
+     "contact"
+    ],
+    "home": [
+     "hero:centered",
+     "search:sidebar",
+     "catalog:feature",
+     "services:bento",
+     "logos:inline",
+     "news:list",
+     "faq:grid"
+    ]
+   }
+  ],
+  "realestate": [
+   {
+    "id": "realestate",
+    "name": "Real estate · Architecture",
+    "preset": "sand",
+    "pages": [
+     "home",
+     "products",
+     "about",
+     "contact"
+    ],
+    "home": [
+     "hero:image-bg",
+     "catalog:cards",
+     "about:image-left",
+     "gallery:grid",
+     "stats:default",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "realestate-development",
+    "name": "Real estate · New development",
+    "preset": "velvet",
+    "pages": [
+     "home",
+     "residences",
+     "contact"
+    ],
+    "home": [
+     "hero:image-bg",
+     "stats:band",
+     "about:editorial",
+     "gallery:masonry",
+     "quiz:split",
+     "process:timeline",
+     "contact:centered"
+    ]
+   },
+   {
+    "id": "realestate-lettings",
+    "name": "Real estate · Lettings & management",
+    "preset": "sage",
+    "pages": [
+     "home",
+     "fees",
+     "tenants",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "stats:default",
+     "services:cards",
+     "testimonials:cards",
+     "faq:two-column",
+     "cta:card"
+    ]
+   }
+  ],
+  "agency": [
+   {
+    "id": "agency",
+    "name": "Services · Agency",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "about",
+     "news",
+     "contact"
+    ],
+    "home": [
+     "hero:centered",
+     "logos:default",
+     "services:cards",
+     "news:cards",
+     "testimonials:cards",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "agency-brand-studio",
+    "name": "Agency · Brand & design studio",
+    "preset": "signal",
+    "pages": [
+     "home",
+     "work",
+     "studio",
+     "contact"
+    ],
+    "home": [
+     "hero:editorial",
+     "gallery:feature",
+     "services:list",
+     "logos:grid",
+     "about:image-left",
+     "cta:centered"
+    ]
+   },
+   {
+    "id": "agency-performance",
+    "name": "Agency · Performance marketing",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "stats:cards",
+     "process:numbered",
+     "services:bento",
+     "testimonials:wall",
+     "quiz:steps",
+     "pricing:compact",
+     "faq:grid"
+    ]
+   }
+  ],
+  "horeca": [
+   {
+    "id": "restaurant",
+    "name": "HoReCa · Restaurant",
+    "preset": "terracotta",
+    "pages": [
+     "home",
+     "products",
+     "about",
+     "contact"
+    ],
+    "home": [
+     "hero:image-bg",
+     "features:cards",
+     "catalog:cards",
+     "gallery:grid",
+     "testimonials:cards",
+     "contact:split"
+    ]
+   },
+   {
+    "id": "horeca-bakery",
+    "name": "HoReCa · Bakery & café",
+    "preset": "sand",
+    "pages": [
+     "home",
+     "menu",
+     "classes",
+     "contact"
+    ],
+    "home": [
+     "hero:centered",
+     "catalog:cards",
+     "process:timeline",
+     "gallery:masonry",
+     "columns:equal",
+     "contact:cards"
+    ]
+   },
+   {
+    "id": "horeca-hotel",
+    "name": "HoReCa · Boutique hotel",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "rooms",
+     "contact"
+    ],
+    "home": [
+     "hero:image-bg",
+     "about:editorial",
+     "catalog:feature",
+     "gallery:feature",
+     "pricing:compact",
+     "faq:accordion",
+     "contact:centered"
+    ]
+   }
+  ],
+  "medical": [
+   {
+    "id": "clinic",
+    "name": "Medical · Clinic",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "products",
+     "about",
+     "news",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "features:cards",
+     "services:cards",
+     "team:grid",
+     "testimonials:cards",
+     "faq:accordion",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "medical-dental",
+    "name": "Medical · Dental clinic",
+    "preset": "sage",
+    "pages": [
+     "home",
+     "treatments",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "process:cards",
+     "pricing:table",
+     "team:cards",
+     "testimonials:wall",
+     "quiz:split",
+     "faq:two-column"
+    ]
+   },
+   {
+    "id": "medical-physio",
+    "name": "Medical · Physiotherapy",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "conditions",
+     "classes",
+     "contact"
+    ],
+    "home": [
+     "hero:editorial",
+     "stats:band",
+     "services:list",
+     "process:timeline",
+     "team:list",
+     "contact:cards"
+    ]
+   }
+  ],
+  "landing": [
+   {
+    "id": "landing-quiz",
+    "name": "Landing page · Quiz calculator",
+    "preset": "ocean",
+    "pages": [
+     "home",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "stats:default",
+     "features:cards",
+     "quiz:steps",
+     "testimonials:cards",
+     "faq:accordion",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "landing-webinar",
+    "name": "Landing · Webinar registration",
+    "preset": "plum",
+    "pages": [
+     "home",
+     "contact"
+    ],
+    "home": [
+     "hero:centered",
+     "stats:band",
+     "features:list",
+     "schedule:list",
+     "team:list",
+     "testimonials:spotlight",
+     "contact:centered",
+     "faq:grid"
+    ]
+   },
+   {
+    "id": "landing-app-launch",
+    "name": "Landing · Mobile app launch",
+    "preset": "indigo",
+    "pages": [
+     "home",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "logos:inline",
+     "process:numbered",
+     "features:bento",
+     "pricing:compact",
+     "testimonials:wall",
+     "faq:accordion",
+     "cta:card"
+    ]
+   }
+  ],
+  "education": [
+   {
+    "id": "online-school",
+    "name": "Online school · Courses",
+    "preset": "indigo",
+    "pages": [
+     "home",
+     "products",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "stats:default",
+     "curriculum:accordion",
+     "team:grid",
+     "pricing:cards",
+     "testimonials:cards",
+     "faq:accordion"
+    ]
+   },
+   {
+    "id": "education-language",
+    "name": "Education · Language school",
+    "preset": "emerald",
+    "pages": [
+     "home",
+     "courses",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "curriculum:grid",
+     "schedule:cards",
+     "quiz:steps",
+     "team:cards",
+     "testimonials:cards",
+     "faq:two-column"
+    ]
+   },
+   {
+    "id": "education-executive",
+    "name": "Education · Executive programme",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "admissions",
+     "contact"
+    ],
+    "home": [
+     "hero:editorial",
+     "about:editorial",
+     "curriculum:timeline",
+     "team:list",
+     "testimonials:spotlight",
+     "columns:wide-right"
+    ]
+   }
+  ],
+  "media": [
+   {
+    "id": "media-kb",
+    "name": "Media blog · Knowledge base",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "news",
+     "about",
+     "contact"
+    ],
+    "home": [
+     "hero:centered",
+     "search:default",
+     "news:cards",
+     "features:cards",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "media-magazine",
+    "name": "Media · Long-form magazine",
+    "preset": "paper",
+    "pages": [
+     "home",
+     "essays",
+     "about",
+     "subscribe"
+    ],
+    "home": [
+     "hero:editorial",
+     "news:feature",
+     "news:list",
+     "about:editorial",
+     "testimonials:spotlight",
+     "contact:centered"
+    ]
+   },
+   {
+    "id": "media-help-centre",
+    "name": "Media · Product help centre",
+    "preset": "sage",
+    "pages": [
+     "home",
+     "articles",
+     "contact"
+    ],
+    "home": [
+     "search:hero",
+     "features:bento",
+     "news:list",
+     "faq:grid",
+     "cta:card"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "id": "events",
+    "name": "Event · Booking",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "contact"
+    ],
+    "home": [
+     "hero:image-bg",
+     "stats:default",
+     "schedule:list",
+     "team:grid",
+     "pricing:cards",
+     "faq:accordion"
+    ]
+   },
+   {
+    "id": "events-venue",
+    "name": "Events · Wedding & event venue",
+    "preset": "terracotta",
+    "pages": [
+     "home",
+     "spaces",
+     "contact"
+    ],
+    "home": [
+     "hero:image-bg",
+     "stats:band",
+     "gallery:masonry",
+     "catalog:cards",
+     "process:numbered",
+     "testimonials:spotlight",
+     "quiz:split"
+    ]
+   },
+   {
+    "id": "events-race",
+    "name": "Events · Running race",
+    "preset": "coral",
+    "pages": [
+     "home",
+     "course",
+     "register"
+    ],
+    "home": [
+     "hero:centered",
+     "stats:cards",
+     "schedule:timeline",
+     "pricing:cards",
+     "features:list",
+     "faq:grid",
+     "cta:banner"
+    ]
+   }
+  ],
+  "portfolio": [
+   {
+    "id": "portfolio",
+    "name": "Expert portfolio",
+    "preset": "sand",
+    "pages": [
+     "home",
+     "news",
+     "about",
+     "contact"
+    ],
+    "home": [
+     "hero:split",
+     "logos:default",
+     "news:cards",
+     "services:cards",
+     "testimonials:cards",
+     "cta:banner"
+    ]
+   },
+   {
+    "id": "portfolio-photographer",
+    "name": "Portfolio · Photographer",
+    "preset": "graphite",
+    "pages": [
+     "home",
+     "work",
+     "contact"
+    ],
+    "home": [
+     "hero:image-bg",
+     "gallery:masonry",
+     "services:list",
+     "testimonials:spotlight",
+     "pricing:compact",
+     "contact:centered"
+    ]
+   },
+   {
+    "id": "portfolio-product-designer",
+    "name": "Portfolio · Product designer (CV)",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "work",
+     "about",
+     "contact"
+    ],
+    "home": [
+     "hero:editorial",
+     "stats:band",
+     "news:feature",
+     "logos:inline",
+     "testimonials:wall",
+     "cta:card"
+    ]
+   }
+  ],
+  "linkinbio": [
+   {
+    "id": "link-in-bio",
+    "name": "Link in bio (mobile)",
+    "preset": "coral",
+    "pages": [
+     "home"
+    ],
+    "home": [
+     "links:stack",
+     "contact:split"
+    ]
+   },
+   {
+    "id": "linkinbio-creator",
+    "name": "Link in bio · Food creator",
+    "preset": "coral",
+    "pages": [
+     "home",
+     "contact"
+    ],
+    "home": [
+     "links:grid",
+     "stats:band",
+     "gallery:feature",
+     "catalog:list",
+     "contact:centered"
+    ]
+   },
+   {
+    "id": "linkinbio-musician",
+    "name": "Link in bio · Musician",
+    "preset": "midnight",
+    "pages": [
+     "home",
+     "contact"
+    ],
+    "home": [
+     "links:card",
+     "schedule:list",
+     "news:list",
+     "gallery:masonry",
+     "contact:centered"
+    ]
+   }
+  ]
+ }
+}

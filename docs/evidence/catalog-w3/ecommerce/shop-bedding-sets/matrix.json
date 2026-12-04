@@ -1,0 +1,17 @@
+{
+ "category": "ecommerce",
+ "rows": [
+  {
+   "id": "shop-bedding-sets",
+   "name": "E-commerce · Bedding set builder",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  }
+ ]
+}

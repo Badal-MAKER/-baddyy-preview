@@ -1,0 +1,7 @@
+/* webstudio Baddyy studio UI — Tailwind CSS v4, compiled at build time (no CDN, works offline). */
+@import "tailwindcss" source("..");
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: #020617; color: #e2e8f0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+details > summary::-webkit-details-marker { display: none; }

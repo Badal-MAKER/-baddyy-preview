@@ -1,0 +1,42 @@
+✓ [A-from-scratch] Empty canvas created (one page, no sections)
+✓ [A-from-scratch] Pages and sections added; new pages appear in the site menu
+✓ [A-from-scratch] On-canvas editing with mouse and keyboard (Enter) commits text
+✓ [A-from-scratch] Form builder: field added to the contact form
+✓ [A-from-scratch] Entitlements: PHP export refused on Free (Paywall opens)
+✓ [A-from-scratch] Saved, reloaded and reopened: edits, pages and theme preserved
+✓ [A-from-scratch] Entitlements: Studio licence activated, Pro mode unlocked
+✓ [A-from-scratch] QA: Auto-Fix + re-check → "Ready: 0 errors"
+✓ [A-from-scratch] QA: independent re-audit after Auto-Fix has 0 errors — Findings · score 96; warnings: warningseoTitle "About us — My website" is identical in en / ru — translate it (AI → Trans | warningseoTitle "Contact — My website" is identical in en / ru — translate it (AI → Transl
+✓ [A-from-scratch] No console errors in the studio
+✓ [A-from-scratch] HTML: ZIP created and unpacked
+✓ [A-from-scratch] HTML site: pages /, /about-us/, /contact/ open (200, styles, assets, no console errors), menu present
+✓ [A-from-scratch] PHP: ZIP created and unpacked
+✓ [A-from-scratch] PHP site: pages /, /about-us/, /contact/ open (200, styles, assets, no console errors), menu present
+✓ [A-from-scratch] PHP: contact form accepts a lead (CSRF + anti-spam) — HTTP 200
+✓ [A-from-scratch] PHP: /admin opens the first-run setup (token-protected)
+✓ [A-from-scratch] Next.js: ZIP created and unpacked
+✓ [A-from-scratch] Next.js: `next build` succeeded
+✓ [A-from-scratch] Next.js site: pages /, /about-us, /contact open (200, styles, assets, no console errors), menu present
+✓ [A-from-scratch] Next.js: lead API accepts a lead (CSRF + anti-spam) — HTTP 200
+✓ [A-from-scratch] Next.js: /admin opens the first-run setup
+✓ [B-from-template] Reference template opened in the editor (provenance: docs/TEMPLATE_PROVENANCE.md, status ALLOWED)
+✓ [B-from-template] Saved, reloaded and reopened: edited text and new page preserved
+✓ [B-from-template] Entitlements: Pro mode refused on Free (Paywall)
+✓ [B-from-template] QA: Auto-Fix + re-check → "Ready: 0 errors"
+✓ [B-from-template] QA: independent re-audit after Auto-Fix has 0 errors — Findings · score 98; warnings: warningseoTitle "Careers — Quillbridge School of Code" is identical in en / ru — translate
+✓ [B-from-template] Preview renders at the true device width (1280 px) and scales to fit
+✓ [B-from-template] Studio export: no badge, /admin included, white-label name applied
+✓ [B-from-template] No console errors in the studio
+✓ [B-from-template] HTML: ZIP created and unpacked
+✓ [B-from-template] HTML site: pages /, /careers/, /contact/, /products/frontend-developer/ open (200, styles, assets, no console errors), menu present
+✓ [B-from-template] PHP: ZIP created and unpacked
+✓ [B-from-template] PHP site: pages /, /careers/, /contact/, /products/frontend-developer/ open (200, styles, assets, no console errors), menu present
+✓ [B-from-template] PHP: contact form accepts a lead (CSRF + anti-spam) — HTTP 200
+✓ [B-from-template] PHP: /admin opens the first-run setup (token-protected)
+✓ [B-from-template] Next.js: ZIP created and unpacked
+✓ [B-from-template] Next.js: `next build` succeeded
+✓ [B-from-template] Next.js site: pages /, /careers, /contact, /products/frontend-developer open (200, styles, assets, no console errors), menu present
+✓ [B-from-template] Next.js: lead API accepts a lead (CSRF + anti-spam) — HTTP 200
+✓ [B-from-template] Next.js: /admin opens the first-run setup
+
+result: /home/user/millennium-global-trade/webstudio-baddyy/.e2e/scenarios/result.json

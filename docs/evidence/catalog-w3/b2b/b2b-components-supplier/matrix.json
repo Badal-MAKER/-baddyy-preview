@@ -1,0 +1,17 @@
+{
+ "category": "b2b",
+ "rows": [
+  {
+   "id": "b2b-components-supplier",
+   "name": "B2B · Components supplier",
+   "new": true,
+   "demo": "OK",
+   "create": "OK",
+   "editSaveReopen": "OK",
+   "qa": "OK",
+   "html": "OK",
+   "php": "OK",
+   "next": "OK"
+  }
+ ]
+}

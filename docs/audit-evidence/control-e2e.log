@@ -1,0 +1,18 @@
+waiting for http://localhost:4524/
+server up
+browser up
+✓ app boots, product name in title and header
+✓ project created from the B2B reference template
+✓ on-canvas text editing commits to site.json and re-renders
+✓ Free plan: Pro mode opens the Paywall with names, periods, prices, licence terms (no app-store claims), Restore Purchases
+✓ Windows licence: invalid key rejected, Studio key validated offline and activated
+✓ entitlements updated instantly: Pro mode unlocked without restart
+✓ QA: Auto-Fix + re-check reaches "Ready: 0 errors"
+✓ visual responsive check at 360 / 768 / 1280: no horizontal overflow on any page
+  download event: Corvane-Trading-next.zip
+  export took 103 ms
+✓ Studio: Next.js ZIP with /admin (catalog preset), no badge, setup token shown once (59 files)
+✓ studio UI on a 390 px phone: bottom tabs, no horizontal overflow
+✓ no console errors
+
+E2E: 11 steps passed

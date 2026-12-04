@@ -1,0 +1,749 @@
+{
+  "finishedAt": "2026-11-29T11:30:53.825Z",
+  "steps": [
+    {
+      "group": "Ниша: B2B",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "B2B · Commodity trading | B2B · Industrial manufacturer | B2B · Freight & logistics",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: B2B",
+      "step": "«B2B · Commodity trading»: демо показывает все страницы (5), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "5 вкладок, по одному H1, 390 px",
+      "actual": "5 вкладок; H1 «Steady supply of ore, coal and ferroalloys»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: B2B",
+      "step": "«B2B · Commodity trading»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Steady supply of ore, coal and ferroalloys», страниц 5",
+      "actual": "H1 «Steady supply of ore, coal and ferroalloys», страниц 5",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: B2B",
+      "step": "«B2B · Industrial manufacturer»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Coatings engineered for twenty years of service»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: B2B",
+      "step": "«B2B · Industrial manufacturer»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Coatings engineered for twenty years of service», страниц 4",
+      "actual": "H1 «Coatings engineered for twenty years of service», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: B2B",
+      "step": "«B2B · Freight & logistics»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «Your cargo, priced in one minute and tracked to the door»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: B2B",
+      "step": "«B2B · Freight & logistics»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Your cargo, priced in one minute and tracked to the door», страниц 3",
+      "actual": "H1 «Your cargo, priced in one minute and tracked to the door», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: SaaS / IT",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "SaaS · Product | SaaS · AI / developer platform | SaaS · B2B analytics (ROI)",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: SaaS / IT",
+      "step": "«SaaS · Product»: демо показывает все страницы (5), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "5 вкладок, по одному H1, 390 px",
+      "actual": "5 вкладок; H1 «Ship your roadmap, not status updates»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: SaaS / IT",
+      "step": "«SaaS · Product»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Ship your roadmap, not status updates», страниц 5",
+      "actual": "H1 «Ship your roadmap, not status updates», страниц 5",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: SaaS / IT",
+      "step": "«SaaS · AI / developer platform»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «One API for every open model you ship»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: SaaS / IT",
+      "step": "«SaaS · AI / developer platform»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «One API for every open model you ship», страниц 4",
+      "actual": "H1 «One API for every open model you ship», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: SaaS / IT",
+      "step": "«SaaS · B2B analytics (ROI)»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Close the month in two days, not two weeks»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: SaaS / IT",
+      "step": "«SaaS · B2B analytics (ROI)»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Close the month in two days, not two weeks», страниц 4",
+      "actual": "H1 «Close the month in two days, not two weeks», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: E-commerce",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "E-commerce · Catalogue | Shop · Single-product brand | Shop · Catalogue with search",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: E-commerce",
+      "step": "«E-commerce · Catalogue»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Linen that gets better every year»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: E-commerce",
+      "step": "«E-commerce · Catalogue»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Linen that gets better every year», страниц 4",
+      "actual": "H1 «Linen that gets better every year», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: E-commerce",
+      "step": "«Shop · Single-product brand»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «The last skillet you will ever buy»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: E-commerce",
+      "step": "«Shop · Single-product brand»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «The last skillet you will ever buy», страниц 4",
+      "actual": "H1 «The last skillet you will ever buy», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: E-commerce",
+      "step": "«Shop · Catalogue with search»: демо показывает все страницы (5), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "5 вкладок, по одному H1, 390 px",
+      "actual": "5 вкладок; H1 «Light that makes a room feel finished»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: E-commerce",
+      "step": "«Shop · Catalogue with search»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Light that makes a room feel finished», страниц 5",
+      "actual": "H1 «Light that makes a room feel finished», страниц 5",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Real estate",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "Real estate · Architecture | Real estate · New development | Real estate · Lettings & management",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Real estate",
+      "step": "«Real estate · Architecture»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Homes designed around light and silence»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Real estate",
+      "step": "«Real estate · Architecture»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Homes designed around light and silence», страниц 4",
+      "actual": "H1 «Homes designed around light and silence», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Real estate",
+      "step": "«Real estate · New development»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «Wake up above the harbour»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Real estate",
+      "step": "«Real estate · New development»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Wake up above the harbour», страниц 3",
+      "actual": "H1 «Wake up above the harbour», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Real estate",
+      "step": "«Real estate · Lettings & management»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Let your property without the 2 a.m. phone calls»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Real estate",
+      "step": "«Real estate · Lettings & management»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Let your property without the 2 a.m. phone calls», страниц 4",
+      "actual": "H1 «Let your property without the 2 a.m. phone calls», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Agency / services",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "Services · Agency | Agency · Brand & design studio | Agency · Performance marketing",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Agency / services",
+      "step": "«Services · Agency»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «We make ambitious brands impossible to ignore»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Agency / services",
+      "step": "«Services · Agency»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «We make ambitious brands impossible to ignore», страниц 4",
+      "actual": "H1 «We make ambitious brands impossible to ignore», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Agency / services",
+      "step": "«Agency · Brand & design studio»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Identities built on one clear idea»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Agency / services",
+      "step": "«Agency · Brand & design studio»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Identities built on one clear idea», страниц 4",
+      "actual": "H1 «Identities built on one clear idea», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Agency / services",
+      "step": "«Agency · Performance marketing»: демо показывает все страницы (2), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 вкладок, по одному H1, 390 px",
+      "actual": "2 вкладок; H1 «We are paid to grow revenue, not impressions»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Agency / services",
+      "step": "«Agency · Performance marketing»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «We are paid to grow revenue, not impressions», страниц 2",
+      "actual": "H1 «We are paid to grow revenue, not impressions», страниц 2",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: HoReCa",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "HoReCa · Restaurant | HoReCa · Bakery & café | HoReCa · Boutique hotel",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: HoReCa",
+      "step": "«HoReCa · Restaurant»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Seasonal Mediterranean cooking by the harbour»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: HoReCa",
+      "step": "«HoReCa · Restaurant»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Seasonal Mediterranean cooking by the harbour», страниц 4",
+      "actual": "H1 «Seasonal Mediterranean cooking by the harbour», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: HoReCa",
+      "step": "«HoReCa · Bakery & café»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Bread baked overnight, gone by lunchtime»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: HoReCa",
+      "step": "«HoReCa · Bakery & café»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Bread baked overnight, gone by lunchtime», страниц 4",
+      "actual": "H1 «Bread baked overnight, gone by lunchtime», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: HoReCa",
+      "step": "«HoReCa · Boutique hotel»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «Slow mornings by the water»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: HoReCa",
+      "step": "«HoReCa · Boutique hotel»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Slow mornings by the water», страниц 3",
+      "actual": "H1 «Slow mornings by the water», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Medical",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "Medical · Clinic | Medical · Dental clinic | Medical · Physiotherapy",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Medical",
+      "step": "«Medical · Clinic»: демо показывает все страницы (5), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "5 вкладок, по одному H1, 390 px",
+      "actual": "5 вкладок; H1 «Care that starts with listening»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Medical",
+      "step": "«Medical · Clinic»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Care that starts with listening», страниц 5",
+      "actual": "H1 «Care that starts with listening», страниц 5",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Medical",
+      "step": "«Medical · Dental clinic»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «Dentistry for people who would rather not be here»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Medical",
+      "step": "«Medical · Dental clinic»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Dentistry for people who would rather not be here», страниц 3",
+      "actual": "H1 «Dentistry for people who would rather not be here», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Medical",
+      "step": "«Medical · Physiotherapy»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Move without thinking about it again»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Medical",
+      "step": "«Medical · Physiotherapy»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Move without thinking about it again», страниц 4",
+      "actual": "H1 «Move without thinking about it again», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Landing page",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "Landing page · Quiz calculator | Landing · Webinar registration | Landing · Mobile app launch",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Landing page",
+      "step": "«Landing page · Quiz calculator»: демо показывает все страницы (2), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 вкладок, по одному H1, 390 px",
+      "actual": "2 вкладок; H1 «Cut your power bill by up to 70% with rooftop solar»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Landing page",
+      "step": "«Landing page · Quiz calculator»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Cut your power bill by up to 70% with rooftop solar», страниц 2",
+      "actual": "H1 «Cut your power bill by up to 70% with rooftop solar», страниц 2",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Landing page",
+      "step": "«Landing · Webinar registration»: демо показывает все страницы (2), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 вкладок, по одному H1, 390 px",
+      "actual": "2 вкладок; H1 «Stop charging by the hour. Start pricing by value.»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Landing page",
+      "step": "«Landing · Webinar registration»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Stop charging by the hour. Start pricing by value.», страниц 2",
+      "actual": "H1 «Stop charging by the hour. Start pricing by value.», страниц 2",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Landing page",
+      "step": "«Landing · Mobile app launch»: демо показывает все страницы (2), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 вкладок, по одному H1, 390 px",
+      "actual": "2 вкладок; H1 «Habits that survive a bad week»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Landing page",
+      "step": "«Landing · Mobile app launch»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Habits that survive a bad week», страниц 2",
+      "actual": "H1 «Habits that survive a bad week», страниц 2",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Education",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "Online school · Courses | Education · Language school | Education · Executive programme",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Education",
+      "step": "«Online school · Courses»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «Become a frontend developer in 6 months»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Education",
+      "step": "«Online school · Courses»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Become a frontend developer in 6 months», страниц 3",
+      "actual": "H1 «Become a frontend developer in 6 months», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Education",
+      "step": "«Education · Language school»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «Speak Spanish from the very first lesson»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Education",
+      "step": "«Education · Language school»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Speak Spanish from the very first lesson», страниц 3",
+      "actual": "H1 «Speak Spanish from the very first lesson», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Education",
+      "step": "«Education · Executive programme»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «Lead the change you have been postponing»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Education",
+      "step": "«Education · Executive programme»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Lead the change you have been postponing», страниц 3",
+      "actual": "H1 «Lead the change you have been postponing», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Media / knowledge base",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "Media blog · Knowledge base | Media · Long-form magazine | Media · Product help centre",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Media / knowledge base",
+      "step": "«Media blog · Knowledge base»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «Practical answers for running a small business»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Media / knowledge base",
+      "step": "«Media blog · Knowledge base»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Practical answers for running a small business», страниц 4",
+      "actual": "H1 «Practical answers for running a small business», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Media / knowledge base",
+      "step": "«Media · Long-form magazine»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «The library that stayed open all night»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Media / knowledge base",
+      "step": "«Media · Long-form magazine»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «The library that stayed open all night», страниц 4",
+      "actual": "H1 «The library that stayed open all night», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Media / knowledge base",
+      "step": "«Media · Product help centre»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «How can we help?»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Media / knowledge base",
+      "step": "«Media · Product help centre»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «How can we help?», страниц 3",
+      "actual": "H1 «How can we help?», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Events",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "Event · Booking | Events · Wedding & event venue | Events · Running race",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Events",
+      "step": "«Event · Booking»: демо показывает все страницы (2), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 вкладок, по одному H1, 390 px",
+      "actual": "2 вкладок; H1 «Two days with the people who ship applied AI»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Events",
+      "step": "«Event · Booking»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Two days with the people who ship applied AI», страниц 2",
+      "actual": "H1 «Two days with the people who ship applied AI», страниц 2",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Events",
+      "step": "«Events · Wedding & event venue»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «A barn, an orchard and the whole day to yourselves»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Events",
+      "step": "«Events · Wedding & event venue»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «A barn, an orchard and the whole day to yourselves», страниц 3",
+      "actual": "H1 «A barn, an orchard and the whole day to yourselves», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Events",
+      "step": "«Events · Running race»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «Run the flattest half marathon in the valley»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Events",
+      "step": "«Events · Running race»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Run the flattest half marathon in the valley», страниц 3",
+      "actual": "H1 «Run the flattest half marathon in the valley», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Portfolio",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "Expert portfolio | Portfolio · Photographer | Portfolio · Product designer (CV)",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Portfolio",
+      "step": "«Expert portfolio»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «I design B2B software people actually enjoy using»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Portfolio",
+      "step": "«Expert portfolio»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «I design B2B software people actually enjoy using», страниц 4",
+      "actual": "H1 «I design B2B software people actually enjoy using», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Portfolio",
+      "step": "«Portfolio · Photographer»: демо показывает все страницы (3), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 вкладок, по одному H1, 390 px",
+      "actual": "3 вкладок; H1 «Quiet pictures of people at work»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Portfolio",
+      "step": "«Portfolio · Photographer»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Quiet pictures of people at work», страниц 3",
+      "actual": "H1 «Quiet pictures of people at work», страниц 3",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Portfolio",
+      "step": "«Portfolio · Product designer (CV)»: демо показывает все страницы (4), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 вкладок, по одному H1, 390 px",
+      "actual": "4 вкладок; H1 «I make complicated products feel obvious»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Portfolio",
+      "step": "«Portfolio · Product designer (CV)»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «I make complicated products feel obvious», страниц 4",
+      "actual": "H1 «I make complicated products feel obvious», страниц 4",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Link in bio",
+      "step": "Подбор вариантов: 3 карточки ниши, разные названия, «Variant 1/2/3 of 3»",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 разных шаблона ниши",
+      "actual": "Link in bio (mobile) | Link in bio · Food creator | Link in bio · Musician",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Link in bio",
+      "step": "«Link in bio (mobile)»: демо показывает все страницы (1), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 вкладок, по одному H1, 390 px",
+      "actual": "1 вкладок; H1 «Mira Lane»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Link in bio",
+      "step": "«Link in bio (mobile)»: проект создан из демо; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Mira Lane», страниц 1",
+      "actual": "H1 «Mira Lane», страниц 1",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Link in bio",
+      "step": "«Link in bio · Food creator»: демо показывает все страницы (2), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 вкладок, по одному H1, 390 px",
+      "actual": "2 вкладок; H1 «Sana Oduya»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Link in bio",
+      "step": "«Link in bio · Food creator»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Sana Oduya», страниц 2",
+      "actual": "H1 «Sana Oduya», страниц 2",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Link in bio",
+      "step": "«Link in bio · Musician»: демо показывает все страницы (2), на каждой один H1; ширина телефона 390",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 вкладок, по одному H1, 390 px",
+      "actual": "2 вкладок; H1 «Elio Marsh»; телефон: true",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Ниша: Link in bio",
+      "step": "«Link in bio · Musician»: проект создан из карточки; в редакторе H1 шаблона и все страницы",
+      "status": "ПРОЙДЕНО",
+      "expected": "H1 «Elio Marsh», страниц 2",
+      "actual": "H1 «Elio Marsh», страниц 2",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Итог",
+      "step": "Создано проектов из карточек: 39; все в списке «Мои проекты»",
+      "status": "ПРОЙДЕНО",
+      "expected": "39",
+      "actual": "в списке: 39",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    },
+    {
+      "group": "Редактор",
+      "step": "Нет ошибок JS за весь сценарий",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1"
+    }
+  ]
+}

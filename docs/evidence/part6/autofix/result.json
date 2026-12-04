@@ -1,0 +1,53 @@
+{
+  "finishedAt": "2026-11-29T13:15:11.863Z",
+  "steps": [
+    {
+      "group": "QA → Auto-Fix",
+      "step": "Аудит находит заложенные дефекты (битая ссылка, длина title, контраст; предупреждения: описание, alt, перевод title)",
+      "status": "ПРОЙДЕНО",
+      "expected": "≥ 4 ошибок, в том числе «Broken internal link»",
+      "actual": "ошибок: 5",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Pro через тестовый адаптер"
+    },
+    {
+      "group": "QA → Auto-Fix",
+      "step": "Auto-Fix + перепроверка: 0 ошибок; раунды видны",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors, ≥ 2 раунда",
+      "actual": "#1: 5 errors, 8 warnings, score 34 → fixed: contrast (2), links (2), title (1), alt (2), description (2) / #2: 0 errors, 3 warnings, score 94",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Pro через тестовый адаптер"
+    },
+    {
+      "group": "QA → Auto-Fix",
+      "step": "Видимое содержимое страницы не изменилось (меняются только title, описание, alt, ссылка, цвета темы)",
+      "status": "ПРОЙДЕНО",
+      "expected": "все строки холста на месте",
+      "actual": "61 строк",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Pro через тестовый адаптер"
+    },
+    {
+      "group": "QA → Auto-Fix",
+      "step": "Исправления в экспорте HTML: title, описание ≥ 50 символов, у изображений alt, битой ссылки нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "все четыре",
+      "actual": "title «We make ambitious brands impossible to ignore»; описание 64 симв.; alt: true; битая ссылка: false",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Pro через тестовый адаптер"
+    },
+    {
+      "group": "QA → Auto-Fix",
+      "step": "Повторный Auto-Fix ничего не меняет",
+      "status": "ПРОЙДЕНО",
+      "expected": "один раунд без исправлений, холст тот же",
+      "actual": "#1: 0 errors, 3 warnings, score 94",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Pro через тестовый адаптер"
+    },
+    {
+      "group": "Редактор",
+      "step": "Нет ошибок JS за весь сценарий",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright) 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Pro через тестовый адаптер"
+    }
+  ]
+}

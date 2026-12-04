@@ -1,0 +1,45 @@
+
+ RUN  v4.1.12 /tmp/claude-0/-home-user-millennium-global-trade/fa34b3cc-de55-5d5c-b688-db9b572b4214/scratchpad/clean/webstudio-baddyy
+
+
+added 52 packages in 14s
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 22ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.9s
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  Finished TypeScript in 2.4s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/32) ...
+  Generating static pages using 3 workers (8/32) 
+  Generating static pages using 3 workers (16/32) 
+  Generating static pages using 3 workers (24/32) 
+✓ Generating static pages using 3 workers (32/32) in 101ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[[...slug]]
+├ ƒ /admin
+├ ƒ /admin/leads.csv
+├ ƒ /api/lead
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  16:19:59
+   Duration  23.05s (transform 666ms, setup 0ms, import 845ms, tests 22.09s, environment 0ms)
+

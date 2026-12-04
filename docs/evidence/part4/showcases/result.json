@@ -1,0 +1,390 @@
+{
+  "finishedAt": "2026-11-29T11:09:43.324Z",
+  "note": "Corvane и Sprintvale — полный прогон (код 7a0aa7a..cf265d1, HEAD d22eeab без изменений сценария для них); Emberfold — повторный прогон после правки сценария (раскрытие второй формы в панели «Данные»).",
+  "steps": [
+    {
+      "group": "Corvane Trading",
+      "step": "Студия: шаблон из каталога, /admin включён, домен и e-mail; QA → 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "Студия: экспорт HTML, HTML с внешним обработчиком, PHP, Next; токены /admin показаны; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 ZIP, 2 токена, 0 ошибок JS",
+      "actual": "4 ZIP; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "HTML (mailto): страницы /, /products, /products/steel-billets, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "HTML (mailto): сайт не обращается к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "только 127.0.0.1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "HTML (mailto): главный путь кликами открывает форму с выбранным «Steel billets»",
+      "status": "ПРОЙДЕНО",
+      "expected": "product = Steel billets",
+      "actual": "/contact/?product=Steel%20billets → product = «Steel billets»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "HTML (mailto): без обработчика заявка уходит в почтовую программу посетителя на e-mail сайта; ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "data-wb-mailto = sales@corvane-showcase.test",
+      "actual": "mailto = sales@corvane-showcase.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "HTML + обработчик: главный путь кликами открывает форму с выбранным «Steel billets»",
+      "status": "ПРОЙДЕНО",
+      "expected": "product = Steel billets",
+      "actual": "/contact/?product=Steel%20billets → product = «Steel billets»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "HTML + обработчик: заявка дошла до внешнего HTTPS-обработчика со всеми полями",
+      "status": "ПРОЙДЕНО",
+      "expected": "в теле: product=Steel billets и Showcase Steel BV",
+      "actual": "Thank you! Your price request has been received — we will send an indicative offer within two business days.; тело: ------WebKitFormBoundaryw85tJrAyaXyyzPS0\r\nContent-Disposition: form-data; name=\"_form\"\r\n\r\ncontact\r\n------WebKitFormBoundaryw85tJrAyaXyyzPS0\r\nContent-Disposition",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "PHP: страницы /, /products, /products/steel-billets, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "PHP: сайт не обращается к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "только 127.0.0.1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "PHP: главный путь кликами открывает форму с выбранным «Steel billets»",
+      "status": "ПРОЙДЕНО",
+      "expected": "product = Steel billets",
+      "actual": "/contact/?product=Steel%20billets → product = «Steel billets»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "PHP: заявка сохранена и видна владельцу в /admin («Leads») с выбранным вариантом",
+      "status": "ПРОЙДЕНО",
+      "expected": "Showcase Steel BV и Steel billets в списке",
+      "actual": "Thank you! Your price request has been received — we will se; в /admin: найдена; раздел: —",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "Next.js: страницы /, /products, /products/steel-billets, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "Next.js: сайт не обращается к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "только 127.0.0.1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "Next.js: главный путь кликами открывает форму с выбранным «Steel billets»",
+      "status": "ПРОЙДЕНО",
+      "expected": "product = Steel billets",
+      "actual": "/contact?product=Steel%20billets → product = «Steel billets»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Corvane Trading",
+      "step": "Next.js: заявка сохранена и видна владельцу в /admin («Leads») с выбранным вариантом",
+      "status": "ПРОЙДЕНО",
+      "expected": "Showcase Steel BV и Steel billets в списке",
+      "actual": "Thank you! Your price request has been received — we will se; в /admin: найдена; раздел: —",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "Студия: шаблон из каталога, /admin включён, домен и e-mail; QA → 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "Студия: экспорт HTML, HTML с внешним обработчиком, PHP, Next; токены /admin показаны; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 ZIP, 2 токена, 0 ошибок JS",
+      "actual": "4 ZIP; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "HTML (mailto): страницы /, /pricing, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "HTML (mailto): сайт не обращается к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "только 127.0.0.1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "HTML (mailto): главный путь кликами открывает форму с выбранным «Pro»",
+      "status": "ПРОЙДЕНО",
+      "expected": "topic = Pro",
+      "actual": "/contact/?topic=Pro → topic = «Pro»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "HTML (mailto): без обработчика заявка уходит в почтовую программу посетителя на e-mail сайта; ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "data-wb-mailto = hello@sprintvale-showcase.test",
+      "actual": "mailto = hello@sprintvale-showcase.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "HTML + обработчик: главный путь кликами открывает форму с выбранным «Pro»",
+      "status": "ПРОЙДЕНО",
+      "expected": "topic = Pro",
+      "actual": "/contact/?topic=Pro → topic = «Pro»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "HTML + обработчик: заявка дошла до внешнего HTTPS-обработчика со всеми полями",
+      "status": "ПРОЙДЕНО",
+      "expected": "в теле: topic=Pro и Showcase Labs",
+      "actual": "Thank you! We will reply within one business day.; тело: ------WebKitFormBoundary9WNzNxk7CBAjN9nS\r\nContent-Disposition: form-data; name=\"_form\"\r\n\r\ncontact\r\n------WebKitFormBoundary9WNzNxk7CBAjN9nS\r\nContent-Disposition",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "PHP: страницы /, /pricing, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "PHP: сайт не обращается к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "только 127.0.0.1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "PHP: главный путь кликами открывает форму с выбранным «Pro»",
+      "status": "ПРОЙДЕНО",
+      "expected": "topic = Pro",
+      "actual": "/contact/?topic=Pro → topic = «Pro»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "PHP: заявка сохранена и видна владельцу в /admin («Leads») с выбранным вариантом",
+      "status": "ПРОЙДЕНО",
+      "expected": "Showcase Labs и Pro в списке",
+      "actual": "Thank you! We will reply within one business day.; в /admin: найдена; раздел: —",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "Next.js: страницы /, /pricing, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "Next.js: сайт не обращается к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "только 127.0.0.1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "Next.js: главный путь кликами открывает форму с выбранным «Pro»",
+      "status": "ПРОЙДЕНО",
+      "expected": "topic = Pro",
+      "actual": "/contact?topic=Pro → topic = «Pro»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Sprintvale",
+      "step": "Next.js: заявка сохранена и видна владельцу в /admin («Leads») с выбранным вариантом",
+      "status": "ПРОЙДЕНО",
+      "expected": "Showcase Labs и Pro в списке",
+      "actual": "Thank you! We will reply within one business day.; в /admin: найдена; раздел: —",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "Студия: шаблон из каталога, /admin включён, домен и e-mail; QA → 0 ошибок",
+      "status": "ПРОЙДЕНО",
+      "expected": "Ready: 0 errors",
+      "actual": "Ready: 0 errors",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "Студия: экспорт HTML, HTML с внешним обработчиком, PHP, Next; токены /admin показаны; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "4 ZIP, 2 токена, 0 ошибок JS",
+      "actual": "4 ZIP; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "HTML (mailto): страницы /, /shop, /order, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "HTML (mailto): сайт не обращается к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "только 127.0.0.1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "HTML (mailto): главный путь на телефоне (iPhone 13) кликами открывает форму с выбранным «Kitchen pair — €149»",
+      "status": "ПРОЙДЕНО",
+      "expected": "bundle = Kitchen pair — €149",
+      "actual": "/order/?bundle=Kitchen%20pair%20%E2%80%94%20%E2%82%AC149 → bundle = «Kitchen pair — €149»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "HTML (mailto): без обработчика заявка уходит в почтовую программу посетителя на e-mail сайта; ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "data-wb-mailto = orders@emberfold-showcase.test",
+      "actual": "mailto = orders@emberfold-showcase.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "HTML + обработчик: главный путь на телефоне (iPhone 13) кликами открывает форму с выбранным «Kitchen pair — €149»",
+      "status": "ПРОЙДЕНО",
+      "expected": "bundle = Kitchen pair — €149",
+      "actual": "/order/?bundle=Kitchen%20pair%20%E2%80%94%20%E2%82%AC149 → bundle = «Kitchen pair — €149»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "HTML + обработчик: заявка дошла до внешнего HTTPS-обработчика со всеми полями",
+      "status": "ПРОЙДЕНО",
+      "expected": "в теле: bundle=Kitchen pair — €149 и Rua das Flores 1",
+      "actual": "Thank you! Your order request has been received — we will email you within one working day to confirm stock, delivery and payment details.; тело: ------WebKitFormBoundaryrqo2JAe44u2JyRph\r\nContent-Disposition: form-data; name=\"_form\"\r\n\r\norder\r\n------WebKitFormBoundaryrqo2JAe44u2JyRph\r\nContent-Disposition: ",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "PHP: страницы /, /shop, /order, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "PHP: сайт не обращается к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "только 127.0.0.1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "PHP: главный путь на телефоне (iPhone 13) кликами открывает форму с выбранным «Kitchen pair — €149»",
+      "status": "ПРОЙДЕНО",
+      "expected": "bundle = Kitchen pair — €149",
+      "actual": "/order/?bundle=Kitchen%20pair%20%E2%80%94%20%E2%82%AC149 → bundle = «Kitchen pair — €149»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "PHP: заявка сохранена и видна владельцу в /admin («Orders») с выбранным вариантом",
+      "status": "ПРОЙДЕНО",
+      "expected": "Rua das Flores 1 и Kitchen pair — €149 в списке",
+      "actual": "Thank you! Your order request has been received — we will em; в /admin: найдена; раздел: Orders",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "Next.js: страницы /, /shop, /order, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "Next.js: сайт не обращается к внешним хостам и к Baddyy",
+      "status": "ПРОЙДЕНО",
+      "expected": "только 127.0.0.1",
+      "actual": "только 127.0.0.1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "Next.js: главный путь на телефоне (iPhone 13) кликами открывает форму с выбранным «Kitchen pair — €149»",
+      "status": "ПРОЙДЕНО",
+      "expected": "bundle = Kitchen pair — €149",
+      "actual": "/order?bundle=Kitchen%20pair%20%E2%80%94%20%E2%82%AC149 → bundle = «Kitchen pair — €149»",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    },
+    {
+      "group": "Emberfold Cookware",
+      "step": "Next.js: заявка сохранена и видна владельцу в /admin («Orders») с выбранным вариантом",
+      "status": "ПРОЙДЕНО",
+      "expected": "Rua das Flores 1 и Kitchen pair — €149 в списке",
+      "actual": "Thank you! Your order request has been received — we will em; в /admin: найдена; раздел: Orders",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP"
+    }
+  ]
+}

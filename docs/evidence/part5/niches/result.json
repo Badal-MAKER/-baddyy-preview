@@ -1,0 +1,1757 @@
+{
+  "finishedAt": "2026-11-29T12:58:00.605Z",
+  "steps": [
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "HTML: страницы /, /contact, /services — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "HTML: квиз (/) — 5 шага кликами, расчёт; заявка уходит на e-mail сайта",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, mailto owner@b2b-logistics.test",
+      "actual": "шагов 5/5; оценка «from €1,850»; mailto owner@b2b-logistics.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@b2b-logistics.test",
+      "actual": "mailto owner@b2b-logistics.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "PHP: страницы /, /contact, /services — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "PHP: квиз (/) — 5 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 5/5; оценка «from €1,850»; Thank you! A forwarder will confirm the rate within four wor",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 b2b-logistics»",
+      "actual": "упоминаний метки: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "Next.js: страницы /, /contact, /services — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "Next.js: квиз (/) — 5 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 5/5; оценка «from €1,850»; Thank you! A forwarder will confirm the rate within four wor",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 b2b-logistics»",
+      "actual": "упоминаний метки: 8",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "b2b: B2B · Freight & logistics",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "HTML: страницы /, /contact, /customers, /pricing — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "HTML: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/stories/brightwater-close/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@saas-analytics.test",
+      "actual": "mailto owner@saas-analytics.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "PHP: страницы /, /contact, /customers, /pricing — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "PHP: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/stories/brightwater-close/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 saas-analytics»",
+      "actual": "упоминаний метки: 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "Next.js: страницы /, /contact, /customers, /pricing — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "Next.js: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/stories/brightwater-close: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 saas-analytics»",
+      "actual": "упоминаний метки: 6",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "saas: SaaS · B2B analytics (ROI)",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "HTML: страницы /, /catalogue, /contact, /journal, /trade — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "HTML: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/orla-pendant/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "HTML: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Orla» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "HTML: поиск по базе (/catalogue) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Orla» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "HTML: форма (/trade) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@shop-catalogue-search.test",
+      "actual": "mailto owner@shop-catalogue-search.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "PHP: страницы /, /catalogue, /contact, /journal, /trade — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "PHP: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/bryn-floor-lamp/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "PHP: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Bryn» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "PHP: поиск по базе (/catalogue) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Bryn» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "PHP: форма (/trade) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 shop-catalogue-search»",
+      "actual": "упоминаний метки: 2",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "Next.js: страницы /, /catalogue, /contact, /journal, /trade — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "Next.js: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/orla-pendant: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "Next.js: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Orla» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "Next.js: поиск по базе (/catalogue) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Orla» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "Next.js: форма (/trade) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 shop-catalogue-search»",
+      "actual": "упоминаний метки: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "ecommerce: Shop · Catalogue with search",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "HTML: страницы /, /contact, /residences — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "HTML: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/studio-residence/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "HTML: квиз (/) — 5 шага кликами, расчёт; заявка уходит на e-mail сайта",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, mailto owner@realestate-development.test",
+      "actual": "шагов 5/5; оценка «from €385,000»; mailto owner@realestate-development.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@realestate-development.test",
+      "actual": "mailto owner@realestate-development.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "PHP: страницы /, /contact, /residences — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "PHP: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/one-bedroom/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "PHP: квиз (/) — 5 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 5/5; оценка «from €385,000»; Thank you! Your shortlist is on its way — a sales advisor wi",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 realestate-development»",
+      "actual": "упоминаний метки: 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "Next.js: страницы /, /contact, /residences — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "Next.js: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/studio-residence: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "Next.js: квиз (/) — 5 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 5/5; оценка «from €385,000»; Thank you! Your shortlist is on its way — a sales advisor wi",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 realestate-development»",
+      "actual": "упоминаний метки: 6",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "realestate: Real estate · New development",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "HTML: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "HTML: квиз (/) — 4 шага кликами, расчёт; заявка уходит на e-mail сайта",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, mailto owner@agency-performance.test",
+      "actual": "шагов 4/4; оценка «from €2,500»; mailto owner@agency-performance.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@agency-performance.test",
+      "actual": "mailto owner@agency-performance.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "PHP: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "PHP: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 4/4; оценка «from €2,500»; Thank you! Your audit will arrive within five working days.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 agency-performance»",
+      "actual": "упоминаний метки: 5",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "Next.js: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "Next.js: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 4/4; оценка «from €2,500»; Thank you! Your audit will arrive within five working days.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 agency-performance»",
+      "actual": "упоминаний метки: 10",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "agency: Agency · Performance marketing",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "HTML: страницы /, /contact, /rooms — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "HTML: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/garden-room/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@horeca-hotel.test",
+      "actual": "mailto owner@horeca-hotel.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "PHP: страницы /, /contact, /rooms — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "PHP: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/boathouse-suite/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 horeca-hotel»",
+      "actual": "упоминаний метки: 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "Next.js: страницы /, /contact, /rooms — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "Next.js: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/garden-room: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 horeca-hotel»",
+      "actual": "упоминаний метки: 6",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "horeca: HoReCa · Boutique hotel",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "HTML: страницы /, /contact, /treatments — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "HTML: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/dental-checkup/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "HTML: квиз (/) — 4 шага кликами, расчёт; заявка уходит на e-mail сайта",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, mailto owner@medical-dental.test",
+      "actual": "шагов 4/4; оценка «from kr950»; mailto owner@medical-dental.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@medical-dental.test",
+      "actual": "mailto owner@medical-dental.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "PHP: страницы /, /contact, /treatments — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "PHP: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/clear-aligners/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "PHP: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 4/4; оценка «from kr950»; Thank you! We will text you within one working day to confir",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 medical-dental»",
+      "actual": "упоминаний метки: 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "Next.js: страницы /, /contact, /treatments — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "Next.js: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/products/dental-checkup: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "Next.js: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 4/4; оценка «from kr950»; Thank you! We will text you within one working day to confir",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 medical-dental»",
+      "actual": "упоминаний метки: 6",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "medical: Medical · Dental clinic",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "HTML: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "HTML: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 3, затем 3",
+      "actual": "1 из 3, затем 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@landing-webinar.test",
+      "actual": "mailto owner@landing-webinar.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "PHP: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "PHP: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 3, затем 3",
+      "actual": "1 из 3, затем 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 landing-webinar»",
+      "actual": "упоминаний метки: 2",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "Next.js: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "Next.js: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 3, затем 3",
+      "actual": "1 из 3, затем 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 landing-webinar»",
+      "actual": "упоминаний метки: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "landing: Landing · Webinar registration",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "HTML: страницы /, /contact, /courses — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "HTML: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 4, затем 4",
+      "actual": "2 из 4, затем 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "HTML: квиз (/) — 4 шага кликами, расчёт; заявка уходит на e-mail сайта",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, mailto owner@education-language.test",
+      "actual": "шагов 4/4; оценка «from €160»; mailto owner@education-language.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "HTML: фильтр расписания (/courses) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 4, затем 4",
+      "actual": "2 из 4, затем 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@education-language.test",
+      "actual": "mailto owner@education-language.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "PHP: страницы /, /contact, /courses — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "PHP: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 4, затем 4",
+      "actual": "2 из 4, затем 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "PHP: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 4/4; оценка «from €160»; Thank you! We will email the course details and a trial less",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "PHP: фильтр расписания (/courses) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 4, затем 4",
+      "actual": "2 из 4, затем 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 education-language»",
+      "actual": "упоминаний метки: 3",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "Next.js: страницы /, /contact, /courses — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "Next.js: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 4, затем 4",
+      "actual": "2 из 4, затем 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "Next.js: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "шаги пройдены, «спасибо» после ответа сервера",
+      "actual": "шагов 4/4; оценка «from €160»; Thank you! We will email the course details and a trial less",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "Next.js: фильтр расписания (/courses) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 4, затем 4",
+      "actual": "2 из 4, затем 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "2 заявк(и) с меткой «P5 education-language»",
+      "actual": "упоминаний метки: 6",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "education: Education · Language school",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "HTML: страницы /, /articles, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "HTML: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/news/first-invoice/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "HTML: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Send» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "HTML: поиск по базе (/articles) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Send» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@media-help-centre.test",
+      "actual": "mailto owner@media-help-centre.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "PHP: страницы /, /articles, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "PHP: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/news/first-invoice/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "PHP: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Send» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "PHP: поиск по базе (/articles) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Send» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 media-help-centre»",
+      "actual": "упоминаний метки: 2",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "Next.js: страницы /, /articles, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "Next.js: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/news/first-invoice: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "Next.js: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Send» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "Next.js: поиск по базе (/articles) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено»",
+      "status": "ПРОЙДЕНО",
+      "expected": "> 0 результатов и пустое состояние",
+      "actual": "«Send» → 2; пусто: true",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 media-help-centre»",
+      "actual": "упоминаний метки: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "media: Media · Product help centre",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "HTML: страницы /, /course, /register — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "HTML: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 5, затем 5",
+      "actual": "2 из 5, затем 5",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "HTML: форма (/register) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@events-race.test",
+      "actual": "mailto owner@events-race.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "PHP: страницы /, /course, /register — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "PHP: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 5, затем 5",
+      "actual": "2 из 5, затем 5",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "PHP: форма (/register) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! A payment link to confirm your place is on its way.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 events-race»",
+      "actual": "упоминаний метки: 2",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "Next.js: страницы /, /course, /register — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "Next.js: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 5, затем 5",
+      "actual": "2 из 5, затем 5",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "Next.js: форма (/register) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! A payment link to confirm your place is on its way.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 events-race»",
+      "actual": "упоминаний метки: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "events: Events · Running race",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "HTML: страницы /, /contact, /work — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@portfolio-photographer.test",
+      "actual": "mailto owner@portfolio-photographer.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "PHP: страницы /, /contact, /work — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 portfolio-photographer»",
+      "actual": "упоминаний метки: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "Next.js: страницы /, /contact, /work — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 portfolio-photographer»",
+      "actual": "упоминаний метки: 8",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "portfolio: Portfolio · Photographer",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "ZIP: 3; ошибки JS: 0",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "HTML: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "HTML: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/news/low-tide-radio/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "HTML: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 4, затем 4",
+      "actual": "1 из 4, затем 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет",
+      "status": "ПРОЙДЕНО",
+      "expected": "mailto owner@linkinbio-musician.test",
+      "actual": "mailto owner@linkinbio-musician.test",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "HTML: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "PHP: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "PHP: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/news/low-tide-radio/: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "PHP: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 4, затем 4",
+      "actual": "1 из 4, затем 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "PHP: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "PHP: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 linkinbio-musician»",
+      "actual": "упоминаний метки: 2",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "PHP: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "Next.js: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост",
+      "status": "ПРОЙДЕНО",
+      "expected": "без замечаний",
+      "actual": "ок",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "Next.js: карточка коллекции открывается кликом из списка",
+      "status": "ПРОЙДЕНО",
+      "expected": "страница карточки с одним H1",
+      "actual": "/news/low-tide-radio: H1 1",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "Next.js: фильтр расписания (/) — показывает часть занятий и снова все",
+      "status": "ПРОЙДЕНО",
+      "expected": "0 < видимых < 4, затем 4",
+      "actual": "1 из 4, затем 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "Next.js: форма (/contact) — отправка подтверждена сервером",
+      "status": "ПРОЙДЕНО",
+      "expected": "«спасибо» после ответа сервера",
+      "actual": "Thank you! We will reply within one business day.",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "Next.js: заявки видны владельцу в /admin",
+      "status": "ПРОЙДЕНО",
+      "expected": "1 заявк(и) с меткой «P5 linkinbio-musician»",
+      "actual": "упоминаний метки: 4",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    },
+    {
+      "group": "linkinbio: Link in bio · Musician",
+      "step": "Next.js: без ошибок JS на сайте",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); студия 1440×900, тестовая сборка VITE_BILLING_SANDBOX=1, тариф Studio через тестовый адаптер; сайты из распакованных ZIP (HTML — статический сервер, PHP — php -S, Next — next build + start)"
+    }
+  ]
+}

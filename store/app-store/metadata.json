@@ -1,0 +1,89 @@
+{
+  "app": "webstudio Baddyy",
+  "bundleId": "com.webstudiobaddyy.app",
+  "sku": "webstudio-baddyy-ios",
+  "primaryLanguage": "ru",
+  "primaryCategory": "DEVELOPER_TOOLS",
+  "secondaryCategory": "PRODUCTIVITY",
+  "ageRating": "4+",
+  "copyright": "© 2026 webstudio Baddyy",
+  "privacyPolicyUrl": "https://<your-domain>/privacy (publish store/PRIVACY.md)",
+  "supportUrl": "https://<your-domain>/support",
+  "marketingUrl": "https://<your-domain>",
+  "appPrivacy": {
+    "tracking": false,
+    "dataCollected": true,
+    "types": [
+      {
+        "category": "Purchases",
+        "type": "Purchase History",
+        "linkedToUser": false,
+        "usedForTracking": false,
+        "purposes": [
+          "App Functionality"
+        ],
+        "collectedBy": "RevenueCat SDK"
+      },
+      {
+        "category": "Identifiers",
+        "type": "User ID",
+        "linkedToUser": false,
+        "usedForTracking": false,
+        "purposes": [
+          "App Functionality"
+        ],
+        "collectedBy": "RevenueCat SDK (anonymous app user ID)"
+      }
+    ],
+    "note": "No account, no analytics, no ads. Projects stay on the device. AI requests go only to a server the user enters; a non-local server needs the user's explicit permission first. Only subscription status/purchase history is processed by RevenueCat to unlock paid features."
+  },
+  "exportCompliance": {
+    "usesEncryption": true,
+    "exempt": true,
+    "reason": "Only standard HTTPS (ITSAppUsesNonExemptEncryption = NO)."
+  },
+  "localizations": {
+    "ru": {
+      "name": "webstudio Baddyy",
+      "subtitle": "Конструктор сайтов без кода",
+      "keywords": "создать,лендинг,шаблоны,html,экспорт,хостинг,php,next.js,seo,магазин,визитка,портфолио,редактор",
+      "promotionalText": "39 шаблонов в 13 нишах, многостраничный сайт с нуля и экспорт ZIP для вашего хостинга: HTML, PHP или Next.js. Без аккаунта, проекты на устройстве.",
+      "description": "webstudio Baddyy — конструктор сайтов для тех, кто хочет готовый сайт на своём хостинге.\n\n• 39 шаблонов в 13 нишах: B2B, SaaS, интернет-магазин, недвижимость, агентство, HoReCa, медицина, лендинг, образование, медиа и база знаний, мероприятия, портфолио, мультиссылка. Демо каждого шаблона — до создания проекта.\n• Многостраничный сайт с нуля: страницы, меню, секции с готовыми раскладками, колонки с блоками, 15 тем.\n• Правка текстов и фото прямо на холсте; режимы «Новичок» и «Профи».\n• Экспорт ZIP для своего хостинга: HTML + Tailwind (Free), HTML + PHP/SQLite с формами и /admin (Pro и Studio), Next.js с /admin (Studio).\n• Проверка по правилам Google: ссылки, SEO, производительность, доступность. Auto-Fix исправляет заголовки, описания, alt, структуру заголовков, битые ссылки и контраст; то, что требует вашего решения, остаётся в отчёте.\n• ИИ на вашей локальной модели (Ollama, LM Studio): тексты секций, SEO, alt, перевод сайта.\n\nБез регистрации, рекламы и отслеживания. Проекты хранятся на устройстве и работают без интернета.\n\nПодписки Pro и Studio продлеваются автоматически, пока вы их не отмените; «Навсегда» — разовая покупка.\nУсловия использования: https://<your-domain>/terms · Политика конфиденциальности: https://<your-domain>/privacy"
+    },
+    "en-US": {
+      "name": "webstudio Baddyy",
+      "subtitle": "Website builder, HTML export",
+      "keywords": "site maker,landing page,templates,no code,php,next.js,seo,hosting,portfolio,web design,editor",
+      "promotionalText": "39 templates in 13 niches, multi-page sites from scratch and a ZIP export for your own hosting: HTML, PHP or Next.js. No account; projects stay on your device.",
+      "description": "webstudio Baddyy is a website builder for people who want a finished site on their own hosting.\n\n• 39 templates in 13 niches: B2B, SaaS, online shop, real estate, agency, hospitality, healthcare, landing page, education, media & knowledge base, events, portfolio, link in bio. Preview every template before you create a project.\n• Multi-page sites from scratch: pages, menu, sections with ready layouts, columns with blocks, 15 themes.\n• Edit texts and photos right on the canvas; Beginner and Pro modes.\n• Export a ZIP for your own hosting: HTML + Tailwind (Free), HTML + PHP/SQLite with forms and /admin (Pro and Studio), Next.js with /admin (Studio).\n• Google-rules QA: links, SEO, performance, accessibility. Auto-Fix repairs titles, descriptions, alt texts, heading structure, broken links and contrast; what needs your decision stays in the report.\n• AI on your own local model (Ollama, LM Studio): section texts, SEO, alt texts, site translation.\n\nNo sign-up, no ads, no tracking. Projects stay on your device and work offline.\n\nPro and Studio subscriptions renew automatically until cancelled; Lifetime is a one-time purchase.\nTerms of Use: https://<your-domain>/terms · Privacy Policy: https://<your-domain>/privacy"
+    }
+  },
+  "screenshots": {
+    "iphone6_9": "store/app-store/screenshots/6.9/*.png (1320×2868)",
+    "ipad13": "store/app-store/screenshots/13/*.png (2064×2752)",
+    "captions": {
+      "ru": [
+        "Выберите шаблон по нише — 39 вариантов",
+        "Многостраничный сайт с нуля",
+        "Экспорт ZIP для своего хостинга"
+      ],
+      "en-US": [
+        "Pick a template by niche — 39 designs",
+        "A multi-page site from scratch",
+        "Export a ZIP for your own hosting"
+      ]
+    },
+    "drafts": "store/screenshots-draft/{ru,en}-{1-templates,2-pages,3-export}.png — real screens of the web build (1320×2868); retake from the iOS build before submission (the web build shows the licence-key button that iOS does not have)"
+  },
+  "infoPlist": {
+    "CFBundleDisplayName": "webstudio Baddyy",
+    "NSLocalNetworkUsageDescription": "webstudio Baddyy connects to your own AI server (Ollama / LM Studio) on your local network.",
+    "NSPhotoLibraryUsageDescription": "webstudio Baddyy lets you choose images for your website.",
+    "NSAppTransportSecurity": {
+      "NSAllowsLocalNetworking": true
+    },
+    "ITSAppUsesNonExemptEncryption": false
+  },
+  "reviewNotes": "No account is needed. Paid features: sign in with the App Store sandbox tester from App Store Connect, open Plans (top bar on the Projects screen), subscribe to Pro — monthly; Restore Purchases is on the same screen. To see a paid feature: create a project from any template → Panels → Export → 'HTML + PHP / SQLite' → Export ZIP (locked on Free, unlocked after the purchase); the ZIP opens in the share sheet. The app works fully offline. The AI assistant needs the user's own Ollama/LM Studio server on the local network; without it the app shows a clear message and everything else works. Steps for a quick review: Choose a template → View demo → Use template → tap a heading on the canvas to edit → Panels → QA → Auto-Fix + re-check → Export.",
+  "termsOfUseUrl": "https://<your-domain>/terms (publish store/TERMS.md; add the link to the App Description or set a custom EULA in App Store Connect)"
+}

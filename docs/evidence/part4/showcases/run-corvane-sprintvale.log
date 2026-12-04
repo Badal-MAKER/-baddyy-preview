@@ -1,0 +1,47 @@
+✓ [Corvane Trading] Студия: шаблон из каталога, /admin включён, домен и e-mail; QA → 0 ошибок — Ready: 0 errors
+✓ [Corvane Trading] Студия: экспорт HTML, HTML с внешним обработчиком, PHP, Next; токены /admin показаны; без ошибок JS — 4 ZIP; ошибки JS: 0
+✓ [Corvane Trading] HTML (mailto): страницы /, /products, /products/steel-billets, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте — ок
+✓ [Corvane Trading] HTML (mailto): сайт не обращается к внешним хостам и к Baddyy — только 127.0.0.1
+✓ [Corvane Trading] HTML (mailto): главный путь кликами открывает форму с выбранным «Steel billets» — /contact/?product=Steel%20billets → product = «Steel billets»
+✓ [Corvane Trading] HTML (mailto): без обработчика заявка уходит в почтовую программу посетителя на e-mail сайта; ложного «успеха» нет — mailto = sales@corvane-showcase.test
+✓ [Corvane Trading] HTML + обработчик: главный путь кликами открывает форму с выбранным «Steel billets» — /contact/?product=Steel%20billets → product = «Steel billets»
+✓ [Corvane Trading] HTML + обработчик: заявка дошла до внешнего HTTPS-обработчика со всеми полями — Thank you! Your price request has been received — we will send an indicative offer within two business days.; тело: ------WebKitFormBoundaryw85tJrAyaXyyzPS0
+Content-Disposition: form-data; name="_form"
+
+contact
+-----
+✓ [Corvane Trading] PHP: страницы /, /products, /products/steel-billets, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте — ок
+✓ [Corvane Trading] PHP: сайт не обращается к внешним хостам и к Baddyy — только 127.0.0.1
+✓ [Corvane Trading] PHP: главный путь кликами открывает форму с выбранным «Steel billets» — /contact/?product=Steel%20billets → product = «Steel billets»
+✓ [Corvane Trading] PHP: заявка сохранена и видна владельцу в /admin («Leads») с выбранным вариантом — Thank you! Your price request has been received — we will se; в /admin: найдена; раздел: —
+✓ [Corvane Trading] Next.js: страницы /, /products, /products/steel-billets, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте — ок
+✓ [Corvane Trading] Next.js: сайт не обращается к внешним хостам и к Baddyy — только 127.0.0.1
+✓ [Corvane Trading] Next.js: главный путь кликами открывает форму с выбранным «Steel billets» — /contact?product=Steel%20billets → product = «Steel billets»
+✓ [Corvane Trading] Next.js: заявка сохранена и видна владельцу в /admin («Leads») с выбранным вариантом — Thank you! Your price request has been received — we will se; в /admin: найдена; раздел: —
+✓ [Sprintvale] Студия: шаблон из каталога, /admin включён, домен и e-mail; QA → 0 ошибок — Ready: 0 errors
+✓ [Sprintvale] Студия: экспорт HTML, HTML с внешним обработчиком, PHP, Next; токены /admin показаны; без ошибок JS — 4 ZIP; ошибки JS: 0
+✓ [Sprintvale] HTML (mailto): страницы /, /pricing, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте — ок
+✓ [Sprintvale] HTML (mailto): сайт не обращается к внешним хостам и к Baddyy — только 127.0.0.1
+✓ [Sprintvale] HTML (mailto): главный путь кликами открывает форму с выбранным «Pro» — /contact/?topic=Pro → topic = «Pro»
+✓ [Sprintvale] HTML (mailto): без обработчика заявка уходит в почтовую программу посетителя на e-mail сайта; ложного «успеха» нет — mailto = hello@sprintvale-showcase.test
+✓ [Sprintvale] HTML + обработчик: главный путь кликами открывает форму с выбранным «Pro» — /contact/?topic=Pro → topic = «Pro»
+✓ [Sprintvale] HTML + обработчик: заявка дошла до внешнего HTTPS-обработчика со всеми полями — Thank you! We will reply within one business day.; тело: ------WebKitFormBoundary9WNzNxk7CBAjN9nS
+Content-Disposition: form-data; name="_form"
+
+contact
+------WebKitFormBoundary9WNzNxk7CBAjN9nS
+Content-Disposition
+✓ [Sprintvale] PHP: страницы /, /pricing, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте — ок
+✓ [Sprintvale] PHP: сайт не обращается к внешним хостам и к Baddyy — только 127.0.0.1
+✓ [Sprintvale] PHP: главный путь кликами открывает форму с выбранным «Pro» — /contact/?topic=Pro → topic = «Pro»
+✓ [Sprintvale] PHP: заявка сохранена и видна владельцу в /admin («Leads») с выбранным вариантом — Thank you! We will reply within one business day.; в /admin: найдена; раздел: —
+✓ [Sprintvale] Next.js: страницы /, /pricing, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; тексты действий на месте — ок
+✓ [Sprintvale] Next.js: сайт не обращается к внешним хостам и к Baddyy — только 127.0.0.1
+✓ [Sprintvale] Next.js: главный путь кликами открывает форму с выбранным «Pro» — /contact?topic=Pro → topic = «Pro»
+✓ [Sprintvale] Next.js: заявка сохранена и видна владельцу в /admin («Leads») с выбранным вариантом — Thank you! We will reply within one business day.; в /admin: найдена; раздел: —
+✓ [Emberfold Cookware] Студия: шаблон из каталога, /admin включён, домен и e-mail; QA → 0 ошибок — Ready: 0 errors
+✗ [Сценарий] Без исключений — locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Endpoint for HTML export').first()[22m
+[2m    - locator resolved to <input value="" id="_r_4s_" aria-invalid="false" placeholder="https:
+33/34 passed

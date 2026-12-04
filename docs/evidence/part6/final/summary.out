@@ -1,0 +1,9 @@
+clean copy: 2da99624099eb2a19e6bec1d0bd28efddee85f27
+0
+npm ci: 0
+typecheck: 0
+lint: 0
+tests: 0       Tests  425 passed | 3 skipped (428)
+build:all: 0 9/9
+next real build: 0       Tests  6 passed (6)
+paths (UI, both routes, 3 formats): 48/48 passed

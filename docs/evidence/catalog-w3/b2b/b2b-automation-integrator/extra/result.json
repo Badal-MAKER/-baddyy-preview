@@ -1,0 +1,221 @@
+{
+  "finishedAt": "2026-11-30T02:17:11.566Z",
+  "steps": [
+    {
+      "group": "Студия",
+      "step": "Демо: три вкладки переключают фото, описание и ссылку на решение (без скриптов сайта)",
+      "status": "ПРОЙДЕНО",
+      "expected": "вкладка i → фото i, текст i, ссылка #решение",
+      "actual": "0/0 /solutions/#quality-control · 1/1 /solutions/#line-control · 2/2 /solutions/#modernisation",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Студия",
+      "step": "Проект из демо, /admin, e-mail сайта, экспорт HTML / PHP / Next.js",
+      "status": "ПРОЙДЕНО",
+      "expected": "3 ZIP, 2 токена",
+      "actual": "токены: php, next",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Вкладки касанием: каждая переключает фото, описание и ссылку",
+      "status": "ПРОЙДЕНО",
+      "expected": "1, 2, 0",
+      "actual": "1/1 · 2/2 · 0/0",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Вкладки с клавиатуры: Tab на группу, стрелки переключают по кругу; фокус виден",
+      "status": "ПРОЙДЕНО",
+      "expected": "1,2,0 и контур фокуса",
+      "actual": "1,2,0; контур: solid",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Десктоп 1280: первый экран 42/58, один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "≈ 42 %, 1 H1",
+      "actual": "42 %, H1: 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Путь: вкладка «Управление линией» → /solutions#line-control → «Обсудить проект» → в заявке выбрано решение",
+      "status": "ПРОЙДЕНО",
+      "expected": "#line-control у верха окна; solution = Line control",
+      "actual": "/solutions/#line-control (top 176); solution = Line control",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Заявка: письмо на e-mail сайта содержит выбранное решение и описание задачи (ложного «успеха» нет)",
+      "status": "ПРОЙДЕНО",
+      "expected": "solution: Line control + описание",
+      "actual": "solution: Line control | industry: Food and beverage | line_type: Bottling, 4 filling lines | message: W3 check: add an inline vision station to line L2, 40 par",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Телефон 390: заголовок → описание → фото → вкладки; аннотации на фото скрыты; без переполнения",
+      "status": "ПРОЙДЕНО",
+      "expected": "по возрастанию, скрыты",
+      "actual": "{\"h1\":181,\"desc\":340,\"photo\":489,\"tabs\":739.75,\"notes\":true,\"overflow\":false}",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "HTML",
+      "step": "Без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Вкладки касанием: каждая переключает фото, описание и ссылку",
+      "status": "ПРОЙДЕНО",
+      "expected": "1, 2, 0",
+      "actual": "1/1 · 2/2 · 0/0",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Вкладки с клавиатуры: Tab на группу, стрелки переключают по кругу; фокус виден",
+      "status": "ПРОЙДЕНО",
+      "expected": "1,2,0 и контур фокуса",
+      "actual": "1,2,0; контур: solid",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Десктоп 1280: первый экран 42/58, один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "≈ 42 %, 1 H1",
+      "actual": "42 %, H1: 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Путь: вкладка «Управление линией» → /solutions#line-control → «Обсудить проект» → в заявке выбрано решение",
+      "status": "ПРОЙДЕНО",
+      "expected": "#line-control у верха окна; solution = Line control",
+      "actual": "/solutions/#line-control (top 176); solution = Line control",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Ошибка отправки (сервер 500): показана ошибка, все поля сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "ошибка + поля как были",
+      "actual": "Could not send. Please try again or contact us by ; поля сохранены: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Успех показан только после подтверждения сервера",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Thank you…»",
+      "actual": "Thank you! Your request was received; an engineer will reply within two working ",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Получатель (/admin → Заявки): видны выбранное решение, описание задачи и рабочий e-mail",
+      "status": "ПРОЙДЕНО",
+      "expected": "Line control + описание + e-mail",
+      "actual": "решение: true; описание: true; e-mail: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Телефон 390: заголовок → описание → фото → вкладки; аннотации на фото скрыты; без переполнения",
+      "status": "ПРОЙДЕНО",
+      "expected": "по возрастанию, скрыты",
+      "actual": "{\"h1\":181,\"desc\":340,\"photo\":489,\"tabs\":739.75,\"notes\":true,\"overflow\":false}",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "PHP",
+      "step": "Без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Вкладки касанием: каждая переключает фото, описание и ссылку",
+      "status": "ПРОЙДЕНО",
+      "expected": "1, 2, 0",
+      "actual": "1/1 · 2/2 · 0/0",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Вкладки с клавиатуры: Tab на группу, стрелки переключают по кругу; фокус виден",
+      "status": "ПРОЙДЕНО",
+      "expected": "1,2,0 и контур фокуса",
+      "actual": "1,2,0; контур: solid",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Десктоп 1280: первый экран 42/58, один H1",
+      "status": "ПРОЙДЕНО",
+      "expected": "≈ 42 %, 1 H1",
+      "actual": "42 %, H1: 1",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Путь: вкладка «Управление линией» → /solutions#line-control → «Обсудить проект» → в заявке выбрано решение",
+      "status": "ПРОЙДЕНО",
+      "expected": "#line-control у верха окна; solution = Line control",
+      "actual": "/solutions#line-control (top 176); solution = Line control",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Ошибка отправки (сервер 500): показана ошибка, все поля сохранены",
+      "status": "ПРОЙДЕНО",
+      "expected": "ошибка + поля как были",
+      "actual": "Could not send. Please try again or contact us by ; поля сохранены: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Успех показан только после подтверждения сервера",
+      "status": "ПРОЙДЕНО",
+      "expected": "«Thank you…»",
+      "actual": "Thank you! Your request was received; an engineer will reply within two working ",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Получатель (/admin → Заявки): видны выбранное решение, описание задачи и рабочий e-mail",
+      "status": "ПРОЙДЕНО",
+      "expected": "Line control + описание + e-mail",
+      "actual": "решение: true; описание: true; e-mail: true",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Телефон 390: заголовок → описание → фото → вкладки; аннотации на фото скрыты; без переполнения",
+      "status": "ПРОЙДЕНО",
+      "expected": "по возрастанию, скрыты",
+      "actual": "{\"h1\":181,\"desc\":340,\"photo\":489,\"tabs\":739.75,\"notes\":true,\"overflow\":false}",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    },
+    {
+      "group": "Next.js",
+      "step": "Без ошибок JS",
+      "status": "ПРОЙДЕНО",
+      "expected": "0",
+      "actual": "",
+      "env": "Chromium (Playwright); сайты из распакованных ZIP без сервисов Baddyy (HTML — статический сервер, PHP — php -S, Next — next build + start); студия — тестовая сборка"
+    }
+  ]
+}

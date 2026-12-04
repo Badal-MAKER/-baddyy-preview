@@ -1,0 +1,13 @@
+{"openEditor":123,"pageSwitch":55,"editToCanvas":82,"reopenAfterReload":246,"exportHtml":130,"exportPhp":103,"exportNext":72}
+{"openEditor":140,"pageSwitch":58,"editToCanvas":9,"reopenAfterReload":232,"exportHtml":122,"exportPhp":103,"exportNext":73}
+part5-niches: 15/16 passed
+part5-catalog: 93/93 passed
+part5-themes-ui: 5/5 passed
+part4-showcases: 48/48 passed
+part4-withdrawn: 14/14 passed
+part4-demo: 6/6 passed
+part3-mobile: 22/22 passed
+part3-gallery: 15/15 passed
+part3-paths: 48/48 passed
+pilot-b2b: 60/60 passed → /home/user/millennium-global-trade/webstudio-baddyy/.e2e/final-pilot-b2b/result.json
+✗ [Сценарий] Без исключений — Error: no server at http://localhost:6566/

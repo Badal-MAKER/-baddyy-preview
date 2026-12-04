@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">webstudio Baddyy</string>
+    <string name="title_activity_main">webstudio Baddyy</string>
+    <string name="package_name">com.webstudiobaddyy.app</string>
+    <string name="custom_url_scheme">com.webstudiobaddyy.app</string>
+</resources>

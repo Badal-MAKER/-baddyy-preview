@@ -1,0 +1,220 @@
+✓ [b2b: B2B · Freight & logistics] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [b2b: B2B · Freight & logistics] HTML: страницы /, /contact, /services — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [b2b: B2B · Freight & logistics] HTML: квиз (/) — 5 шага кликами, расчёт; заявка уходит на e-mail сайта — шагов 5/5; оценка «from €1,850»; mailto owner@b2b-logistics.test
+✓ [b2b: B2B · Freight & logistics] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@b2b-logistics.test
+✓ [b2b: B2B · Freight & logistics] HTML: без ошибок JS на сайте
+✓ [b2b: B2B · Freight & logistics] PHP: страницы /, /contact, /services — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [b2b: B2B · Freight & logistics] PHP: квиз (/) — 5 шага кликами, расчёт, отправка подтверждена сервером — шагов 5/5; оценка «from €1,850»; Thank you! A forwarder will confirm the rate within four wor
+✓ [b2b: B2B · Freight & logistics] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [b2b: B2B · Freight & logistics] PHP: заявки видны владельцу в /admin — упоминаний метки: 4
+✓ [b2b: B2B · Freight & logistics] PHP: без ошибок JS на сайте
+✓ [b2b: B2B · Freight & logistics] Next.js: страницы /, /contact, /services — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [b2b: B2B · Freight & logistics] Next.js: квиз (/) — 5 шага кликами, расчёт, отправка подтверждена сервером — шагов 5/5; оценка «from €1,850»; Thank you! A forwarder will confirm the rate within four wor
+✓ [b2b: B2B · Freight & logistics] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [b2b: B2B · Freight & logistics] Next.js: заявки видны владельцу в /admin — упоминаний метки: 8
+✓ [b2b: B2B · Freight & logistics] Next.js: без ошибок JS на сайте
+✓ [saas: SaaS · B2B analytics (ROI)] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [saas: SaaS · B2B analytics (ROI)] HTML: страницы /, /contact, /customers, /pricing — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [saas: SaaS · B2B analytics (ROI)] HTML: карточка коллекции открывается кликом из списка — /stories/brightwater-close/: H1 1
+✓ [saas: SaaS · B2B analytics (ROI)] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@saas-analytics.test
+✓ [saas: SaaS · B2B analytics (ROI)] HTML: без ошибок JS на сайте
+✓ [saas: SaaS · B2B analytics (ROI)] PHP: страницы /, /contact, /customers, /pricing — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [saas: SaaS · B2B analytics (ROI)] PHP: карточка коллекции открывается кликом из списка — /stories/brightwater-close/: H1 1
+✓ [saas: SaaS · B2B analytics (ROI)] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [saas: SaaS · B2B analytics (ROI)] PHP: заявки видны владельцу в /admin — упоминаний метки: 3
+✓ [saas: SaaS · B2B analytics (ROI)] PHP: без ошибок JS на сайте
+✓ [saas: SaaS · B2B analytics (ROI)] Next.js: страницы /, /contact, /customers, /pricing — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [saas: SaaS · B2B analytics (ROI)] Next.js: карточка коллекции открывается кликом из списка — /stories/brightwater-close: H1 1
+✓ [saas: SaaS · B2B analytics (ROI)] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [saas: SaaS · B2B analytics (ROI)] Next.js: заявки видны владельцу в /admin — упоминаний метки: 6
+✓ [saas: SaaS · B2B analytics (ROI)] Next.js: без ошибок JS на сайте
+✓ [ecommerce: Shop · Catalogue with search] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [ecommerce: Shop · Catalogue with search] HTML: страницы /, /catalogue, /contact, /journal, /trade — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [ecommerce: Shop · Catalogue with search] HTML: карточка коллекции открывается кликом из списка — /products/orla-pendant/: H1 1
+✓ [ecommerce: Shop · Catalogue with search] HTML: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Orla» → 2; пусто: true
+✓ [ecommerce: Shop · Catalogue with search] HTML: поиск по базе (/catalogue) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Orla» → 2; пусто: true
+✓ [ecommerce: Shop · Catalogue with search] HTML: форма (/trade) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@shop-catalogue-search.test
+✓ [ecommerce: Shop · Catalogue with search] HTML: без ошибок JS на сайте
+✓ [ecommerce: Shop · Catalogue with search] PHP: страницы /, /catalogue, /contact, /journal, /trade — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [ecommerce: Shop · Catalogue with search] PHP: карточка коллекции открывается кликом из списка — /products/bryn-floor-lamp/: H1 1
+✓ [ecommerce: Shop · Catalogue with search] PHP: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Bryn» → 2; пусто: true
+✓ [ecommerce: Shop · Catalogue with search] PHP: поиск по базе (/catalogue) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Bryn» → 2; пусто: true
+✓ [ecommerce: Shop · Catalogue with search] PHP: форма (/trade) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [ecommerce: Shop · Catalogue with search] PHP: заявки видны владельцу в /admin — упоминаний метки: 2
+✓ [ecommerce: Shop · Catalogue with search] PHP: без ошибок JS на сайте
+✓ [ecommerce: Shop · Catalogue with search] Next.js: страницы /, /catalogue, /contact, /journal, /trade — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [ecommerce: Shop · Catalogue with search] Next.js: карточка коллекции открывается кликом из списка — /products/orla-pendant: H1 1
+✓ [ecommerce: Shop · Catalogue with search] Next.js: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Orla» → 2; пусто: true
+✓ [ecommerce: Shop · Catalogue with search] Next.js: поиск по базе (/catalogue) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Orla» → 2; пусто: true
+✓ [ecommerce: Shop · Catalogue with search] Next.js: форма (/trade) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [ecommerce: Shop · Catalogue with search] Next.js: заявки видны владельцу в /admin — упоминаний метки: 4
+✓ [ecommerce: Shop · Catalogue with search] Next.js: без ошибок JS на сайте
+✓ [realestate: Real estate · New development] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [realestate: Real estate · New development] HTML: страницы /, /contact, /residences — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [realestate: Real estate · New development] HTML: карточка коллекции открывается кликом из списка — /products/studio-residence/: H1 1
+✓ [realestate: Real estate · New development] HTML: квиз (/) — 5 шага кликами, расчёт; заявка уходит на e-mail сайта — шагов 5/5; оценка «from €385,000»; mailto owner@realestate-development.test
+✓ [realestate: Real estate · New development] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@realestate-development.test
+✓ [realestate: Real estate · New development] HTML: без ошибок JS на сайте
+✓ [realestate: Real estate · New development] PHP: страницы /, /contact, /residences — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [realestate: Real estate · New development] PHP: карточка коллекции открывается кликом из списка — /products/one-bedroom/: H1 1
+✓ [realestate: Real estate · New development] PHP: квиз (/) — 5 шага кликами, расчёт, отправка подтверждена сервером — шагов 5/5; оценка «from €385,000»; Thank you! Your shortlist is on its way — a sales advisor wi
+✓ [realestate: Real estate · New development] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [realestate: Real estate · New development] PHP: заявки видны владельцу в /admin — упоминаний метки: 3
+✓ [realestate: Real estate · New development] PHP: без ошибок JS на сайте
+✓ [realestate: Real estate · New development] Next.js: страницы /, /contact, /residences — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [realestate: Real estate · New development] Next.js: карточка коллекции открывается кликом из списка — /products/studio-residence: H1 1
+✓ [realestate: Real estate · New development] Next.js: квиз (/) — 5 шага кликами, расчёт, отправка подтверждена сервером — шагов 5/5; оценка «from €385,000»; Thank you! Your shortlist is on its way — a sales advisor wi
+✓ [realestate: Real estate · New development] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [realestate: Real estate · New development] Next.js: заявки видны владельцу в /admin — упоминаний метки: 6
+✓ [realestate: Real estate · New development] Next.js: без ошибок JS на сайте
+✓ [agency: Agency · Performance marketing] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [agency: Agency · Performance marketing] HTML: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [agency: Agency · Performance marketing] HTML: квиз (/) — 4 шага кликами, расчёт; заявка уходит на e-mail сайта — шагов 4/4; оценка «from €2,500»; mailto owner@agency-performance.test
+✓ [agency: Agency · Performance marketing] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@agency-performance.test
+✓ [agency: Agency · Performance marketing] HTML: без ошибок JS на сайте
+✓ [agency: Agency · Performance marketing] PHP: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [agency: Agency · Performance marketing] PHP: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером — шагов 4/4; оценка «from €2,500»; Thank you! Your audit will arrive within five working days.
+✓ [agency: Agency · Performance marketing] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [agency: Agency · Performance marketing] PHP: заявки видны владельцу в /admin — упоминаний метки: 5
+✓ [agency: Agency · Performance marketing] PHP: без ошибок JS на сайте
+✓ [agency: Agency · Performance marketing] Next.js: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [agency: Agency · Performance marketing] Next.js: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером — шагов 4/4; оценка «from €2,500»; Thank you! Your audit will arrive within five working days.
+✓ [agency: Agency · Performance marketing] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [agency: Agency · Performance marketing] Next.js: заявки видны владельцу в /admin — упоминаний метки: 10
+✓ [agency: Agency · Performance marketing] Next.js: без ошибок JS на сайте
+✓ [horeca: HoReCa · Boutique hotel] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [horeca: HoReCa · Boutique hotel] HTML: страницы /, /contact, /rooms — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [horeca: HoReCa · Boutique hotel] HTML: карточка коллекции открывается кликом из списка — /products/garden-room/: H1 1
+✓ [horeca: HoReCa · Boutique hotel] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@horeca-hotel.test
+✓ [horeca: HoReCa · Boutique hotel] HTML: без ошибок JS на сайте
+✓ [horeca: HoReCa · Boutique hotel] PHP: страницы /, /contact, /rooms — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [horeca: HoReCa · Boutique hotel] PHP: карточка коллекции открывается кликом из списка — /products/boathouse-suite/: H1 1
+✓ [horeca: HoReCa · Boutique hotel] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [horeca: HoReCa · Boutique hotel] PHP: заявки видны владельцу в /admin — упоминаний метки: 3
+✓ [horeca: HoReCa · Boutique hotel] PHP: без ошибок JS на сайте
+✓ [horeca: HoReCa · Boutique hotel] Next.js: страницы /, /contact, /rooms — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [horeca: HoReCa · Boutique hotel] Next.js: карточка коллекции открывается кликом из списка — /products/garden-room: H1 1
+✓ [horeca: HoReCa · Boutique hotel] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [horeca: HoReCa · Boutique hotel] Next.js: заявки видны владельцу в /admin — упоминаний метки: 6
+✓ [horeca: HoReCa · Boutique hotel] Next.js: без ошибок JS на сайте
+✓ [medical: Medical · Dental clinic] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [medical: Medical · Dental clinic] HTML: страницы /, /contact, /treatments — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [medical: Medical · Dental clinic] HTML: карточка коллекции открывается кликом из списка — /products/dental-checkup/: H1 1
+✓ [medical: Medical · Dental clinic] HTML: квиз (/) — 4 шага кликами, расчёт; заявка уходит на e-mail сайта — шагов 4/4; оценка «from kr950»; mailto owner@medical-dental.test
+✓ [medical: Medical · Dental clinic] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@medical-dental.test
+✓ [medical: Medical · Dental clinic] HTML: без ошибок JS на сайте
+✓ [medical: Medical · Dental clinic] PHP: страницы /, /contact, /treatments — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [medical: Medical · Dental clinic] PHP: карточка коллекции открывается кликом из списка — /products/clear-aligners/: H1 1
+✓ [medical: Medical · Dental clinic] PHP: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером — шагов 4/4; оценка «from kr950»; Thank you! We will text you within one working day to confir
+✓ [medical: Medical · Dental clinic] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [medical: Medical · Dental clinic] PHP: заявки видны владельцу в /admin — упоминаний метки: 3
+✓ [medical: Medical · Dental clinic] PHP: без ошибок JS на сайте
+✓ [medical: Medical · Dental clinic] Next.js: страницы /, /contact, /treatments — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [medical: Medical · Dental clinic] Next.js: карточка коллекции открывается кликом из списка — /products/dental-checkup: H1 1
+✓ [medical: Medical · Dental clinic] Next.js: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером — шагов 4/4; оценка «from kr950»; Thank you! We will text you within one working day to confir
+✓ [medical: Medical · Dental clinic] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [medical: Medical · Dental clinic] Next.js: заявки видны владельцу в /admin — упоминаний метки: 6
+✓ [medical: Medical · Dental clinic] Next.js: без ошибок JS на сайте
+✓ [landing: Landing · Webinar registration] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [landing: Landing · Webinar registration] HTML: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [landing: Landing · Webinar registration] HTML: фильтр расписания (/) — показывает часть занятий и снова все — 1 из 3, затем 3
+✓ [landing: Landing · Webinar registration] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@landing-webinar.test
+✓ [landing: Landing · Webinar registration] HTML: без ошибок JS на сайте
+✓ [landing: Landing · Webinar registration] PHP: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [landing: Landing · Webinar registration] PHP: фильтр расписания (/) — показывает часть занятий и снова все — 1 из 3, затем 3
+✓ [landing: Landing · Webinar registration] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [landing: Landing · Webinar registration] PHP: заявки видны владельцу в /admin — упоминаний метки: 2
+✓ [landing: Landing · Webinar registration] PHP: без ошибок JS на сайте
+✓ [landing: Landing · Webinar registration] Next.js: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [landing: Landing · Webinar registration] Next.js: фильтр расписания (/) — показывает часть занятий и снова все — 1 из 3, затем 3
+✓ [landing: Landing · Webinar registration] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [landing: Landing · Webinar registration] Next.js: заявки видны владельцу в /admin — упоминаний метки: 4
+✓ [landing: Landing · Webinar registration] Next.js: без ошибок JS на сайте
+✓ [education: Education · Language school] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [education: Education · Language school] HTML: страницы /, /contact, /courses — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [education: Education · Language school] HTML: фильтр расписания (/) — показывает часть занятий и снова все — 2 из 4, затем 4
+✓ [education: Education · Language school] HTML: квиз (/) — 4 шага кликами, расчёт; заявка уходит на e-mail сайта — шагов 4/4; оценка «from €160»; mailto owner@education-language.test
+✓ [education: Education · Language school] HTML: фильтр расписания (/courses) — показывает часть занятий и снова все — 2 из 4, затем 4
+✓ [education: Education · Language school] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@education-language.test
+✓ [education: Education · Language school] HTML: без ошибок JS на сайте
+✓ [education: Education · Language school] PHP: страницы /, /contact, /courses — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [education: Education · Language school] PHP: фильтр расписания (/) — показывает часть занятий и снова все — 2 из 4, затем 4
+✓ [education: Education · Language school] PHP: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером — шагов 4/4; оценка «from €160»; Thank you! We will email the course details and a trial less
+✓ [education: Education · Language school] PHP: фильтр расписания (/courses) — показывает часть занятий и снова все — 2 из 4, затем 4
+✓ [education: Education · Language school] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [education: Education · Language school] PHP: заявки видны владельцу в /admin — упоминаний метки: 3
+✓ [education: Education · Language school] PHP: без ошибок JS на сайте
+✓ [education: Education · Language school] Next.js: страницы /, /contact, /courses — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [education: Education · Language school] Next.js: фильтр расписания (/) — показывает часть занятий и снова все — 2 из 4, затем 4
+✓ [education: Education · Language school] Next.js: квиз (/) — 4 шага кликами, расчёт, отправка подтверждена сервером — шагов 4/4; оценка «from €160»; Thank you! We will email the course details and a trial less
+✓ [education: Education · Language school] Next.js: фильтр расписания (/courses) — показывает часть занятий и снова все — 2 из 4, затем 4
+✓ [education: Education · Language school] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [education: Education · Language school] Next.js: заявки видны владельцу в /admin — упоминаний метки: 6
+✓ [education: Education · Language school] Next.js: без ошибок JS на сайте
+✓ [media: Media · Product help centre] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [media: Media · Product help centre] HTML: страницы /, /articles, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [media: Media · Product help centre] HTML: карточка коллекции открывается кликом из списка — /news/first-invoice/: H1 1
+✓ [media: Media · Product help centre] HTML: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Send» → 2; пусто: true
+✓ [media: Media · Product help centre] HTML: поиск по базе (/articles) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Send» → 2; пусто: true
+✓ [media: Media · Product help centre] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@media-help-centre.test
+✓ [media: Media · Product help centre] HTML: без ошибок JS на сайте
+✓ [media: Media · Product help centre] PHP: страницы /, /articles, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [media: Media · Product help centre] PHP: карточка коллекции открывается кликом из списка — /news/first-invoice/: H1 1
+✓ [media: Media · Product help centre] PHP: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Send» → 2; пусто: true
+✓ [media: Media · Product help centre] PHP: поиск по базе (/articles) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Send» → 2; пусто: true
+✓ [media: Media · Product help centre] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [media: Media · Product help centre] PHP: заявки видны владельцу в /admin — упоминаний метки: 2
+✓ [media: Media · Product help centre] PHP: без ошибок JS на сайте
+✓ [media: Media · Product help centre] Next.js: страницы /, /articles, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [media: Media · Product help centre] Next.js: карточка коллекции открывается кликом из списка — /news/first-invoice: H1 1
+✓ [media: Media · Product help centre] Next.js: поиск по базе (/) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Send» → 2; пусто: true
+✓ [media: Media · Product help centre] Next.js: поиск по базе (/articles) — находит по слову из статьи, на бессмыслицу показывает «ничего не найдено» — «Send» → 2; пусто: true
+✓ [media: Media · Product help centre] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [media: Media · Product help centre] Next.js: заявки видны владельцу в /admin — упоминаний метки: 4
+✓ [media: Media · Product help centre] Next.js: без ошибок JS на сайте
+✓ [events: Events · Running race] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [events: Events · Running race] HTML: страницы /, /course, /register — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [events: Events · Running race] HTML: фильтр расписания (/) — показывает часть занятий и снова все — 2 из 5, затем 5
+✓ [events: Events · Running race] HTML: форма (/register) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@events-race.test
+✓ [events: Events · Running race] HTML: без ошибок JS на сайте
+✓ [events: Events · Running race] PHP: страницы /, /course, /register — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [events: Events · Running race] PHP: фильтр расписания (/) — показывает часть занятий и снова все — 2 из 5, затем 5
+✓ [events: Events · Running race] PHP: форма (/register) — отправка подтверждена сервером — Thank you! A payment link to confirm your place is on its way.
+✓ [events: Events · Running race] PHP: заявки видны владельцу в /admin — упоминаний метки: 2
+✓ [events: Events · Running race] PHP: без ошибок JS на сайте
+✓ [events: Events · Running race] Next.js: страницы /, /course, /register — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [events: Events · Running race] Next.js: фильтр расписания (/) — показывает часть занятий и снова все — 2 из 5, затем 5
+✓ [events: Events · Running race] Next.js: форма (/register) — отправка подтверждена сервером — Thank you! A payment link to confirm your place is on its way.
+✓ [events: Events · Running race] Next.js: заявки видны владельцу в /admin — упоминаний метки: 4
+✓ [events: Events · Running race] Next.js: без ошибок JS на сайте
+✓ [portfolio: Portfolio · Photographer] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [portfolio: Portfolio · Photographer] HTML: страницы /, /contact, /work — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [portfolio: Portfolio · Photographer] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@portfolio-photographer.test
+✓ [portfolio: Portfolio · Photographer] HTML: без ошибок JS на сайте
+✓ [portfolio: Portfolio · Photographer] PHP: страницы /, /contact, /work — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [portfolio: Portfolio · Photographer] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [portfolio: Portfolio · Photographer] PHP: заявки видны владельцу в /admin — упоминаний метки: 4
+✓ [portfolio: Portfolio · Photographer] PHP: без ошибок JS на сайте
+✓ [portfolio: Portfolio · Photographer] Next.js: страницы /, /contact, /work — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [portfolio: Portfolio · Photographer] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [portfolio: Portfolio · Photographer] Next.js: заявки видны владельцу в /admin — упоминаний метки: 8
+✓ [portfolio: Portfolio · Photographer] Next.js: без ошибок JS на сайте
+✓ [linkinbio: Link in bio · Musician] Студия: шаблон из каталога, /admin, e-mail; экспорт HTML, PHP, Next; без ошибок JS — ZIP: 3; ошибки JS: 0
+✓ [linkinbio: Link in bio · Musician] HTML: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [linkinbio: Link in bio · Musician] HTML: карточка коллекции открывается кликом из списка — /news/low-tide-radio/: H1 1
+✓ [linkinbio: Link in bio · Musician] HTML: фильтр расписания (/) — показывает часть занятий и снова все — 1 из 4, затем 4
+✓ [linkinbio: Link in bio · Musician] HTML: форма (/contact) — заявка уходит в почтовую программу на e-mail сайта, ложного «успеха» нет — mailto owner@linkinbio-musician.test
+✓ [linkinbio: Link in bio · Musician] HTML: без ошибок JS на сайте
+✓ [linkinbio: Link in bio · Musician] PHP: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [linkinbio: Link in bio · Musician] PHP: карточка коллекции открывается кликом из списка — /news/low-tide-radio/: H1 1
+✓ [linkinbio: Link in bio · Musician] PHP: фильтр расписания (/) — показывает часть занятий и снова все — 1 из 4, затем 4
+✓ [linkinbio: Link in bio · Musician] PHP: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [linkinbio: Link in bio · Musician] PHP: заявки видны владельцу в /admin — упоминаний метки: 2
+✓ [linkinbio: Link in bio · Musician] PHP: без ошибок JS на сайте
+✓ [linkinbio: Link in bio · Musician] Next.js: страницы /, /contact — 200, один H1, стили, изображения, меню, без переполнения на 390/768/1280; только локальный хост — ок
+✓ [linkinbio: Link in bio · Musician] Next.js: карточка коллекции открывается кликом из списка — /news/low-tide-radio: H1 1
+✓ [linkinbio: Link in bio · Musician] Next.js: фильтр расписания (/) — показывает часть занятий и снова все — 1 из 4, затем 4
+✓ [linkinbio: Link in bio · Musician] Next.js: форма (/contact) — отправка подтверждена сервером — Thank you! We will reply within one business day.
+✓ [linkinbio: Link in bio · Musician] Next.js: заявки видны владельцу в /admin — упоминаний метки: 4
+✓ [linkinbio: Link in bio · Musician] Next.js: без ошибок JS на сайте
+219/219 passed

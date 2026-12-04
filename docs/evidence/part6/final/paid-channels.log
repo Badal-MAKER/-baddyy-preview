@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/millennium-global-trade/webstudio-baddyy
+
+ ✓ tests/paid-channels.test.ts > App Store via RevenueCat (iOS) — Studio subscription > (a) confirmed purchase → paid export runs; fresh install → Restore Purchases brings it back, no second payment 2ms
+ ✓ tests/paid-channels.test.ts > App Store via RevenueCat (iOS) — Studio subscription > (b) no confirmed right (nothing bought / pending / cancelled / signature check FAILED) → paid export refused 1ms
+ ✓ tests/paid-channels.test.ts > Google Play via RevenueCat (Android) — Studio subscription, base plan id > (a) confirmed purchase → paid export runs; fresh install → Restore Purchases brings it back, no second payment 0ms
+ ✓ tests/paid-channels.test.ts > Google Play via RevenueCat (Android) — Studio subscription, base plan id > (b) no confirmed right (nothing bought / pending / cancelled / signature check FAILED) → paid export refused 0ms
+ ✓ tests/paid-channels.test.ts > App Store via RevenueCat (iOS) — Lifetime one-time purchase > (a) confirmed purchase → paid export runs; fresh install → Restore Purchases brings it back, no second payment 0ms
+ ✓ tests/paid-channels.test.ts > App Store via RevenueCat (iOS) — Lifetime one-time purchase > (b) no confirmed right (nothing bought / pending / cancelled / signature check FAILED) → paid export refused 0ms
+ ✓ tests/paid-channels.test.ts > Google Play via RevenueCat (Android) — Lifetime one-time purchase > (a) confirmed purchase → paid export runs; fresh install → Restore Purchases brings it back, no second payment 0ms
+ ✓ tests/paid-channels.test.ts > Google Play via RevenueCat (Android) — Lifetime one-time purchase > (b) no confirmed right (nothing bought / pending / cancelled / signature check FAILED) → paid export refused 0ms
+ ✓ tests/paid-channels.test.ts > App Store — direct StoreKit 2 adapter (declared alternative; plugin not installed in the app) > (a) verified purchase → paid export runs; fresh install restores it without a second purchase 1ms
+ ✓ tests/paid-channels.test.ts > App Store — direct StoreKit 2 adapter (declared alternative; plugin not installed in the app) > (b) pending / cancelled / unverified purchase, or no plugin at all → paid export refused 0ms
+ ✓ tests/paid-channels.test.ts > Google Play — direct Play Billing adapter (declared alternative; plugin not installed in the app) > (a) verified purchase → paid export runs; fresh install restores it without a second purchase 0ms
+ ✓ tests/paid-channels.test.ts > Google Play — direct Play Billing adapter (declared alternative; plugin not installed in the app) > (b) pending / cancelled / unverified purchase, or no plugin at all → paid export refused 0ms
+ ✓ tests/paid-channels.test.ts > Licence key, Windows / Web — Studio key for a term (paid on the website) > (a) a valid key unlocks the paid export (offline check); after a restart / reinstall the same key restores it — nothing is paid again 6ms
+ ✓ tests/paid-channels.test.ts > Licence key, Windows / Web — Studio key for a term (paid on the website) > (b) no key, a forged / foreign / expired key → refused, paid export stays locked 6ms
+ ✓ tests/paid-channels.test.ts > Licence key, Windows / Web — Lifetime (perpetual key) > (a) a valid key unlocks the paid export (offline check); after a restart / reinstall the same key restores it — nothing is paid again 3ms
+ ✓ tests/paid-channels.test.ts > Licence key, Windows / Web — Lifetime (perpetual key) > (b) no key, a forged / foreign / expired key → refused, paid export stays locked 2ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  16:31:27
+   Duration  731ms (transform 495ms, setup 0ms, import 621ms, tests 25ms, environment 0ms)
+

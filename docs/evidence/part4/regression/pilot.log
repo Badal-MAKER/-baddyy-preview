@@ -1,0 +1,62 @@
+✓ [Редактор] Карточка Corvane Trading: обложка — реальный рендер главной страницы — Steady supply of ore, coal and ferroalloys
+✓ [Редактор] «Смотреть демо»: страницы и ширины переключаются, ссылки внутри демо открывают страницы шаблона, проект не создаётся — проектов в хранилище до «Использовать»: 0
+✓ [Редактор] «Использовать шаблон» создаёт проект и открывает редактор
+✓ [Редактор] Телефон изменён в общей шапке на холсте; виден на главной и на вложенной странице /about — 1 шт., href tel:+31105550199
+✓ [Редактор] Фото первого экрана заменено через «Загрузить» — data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAALuCAIAAA
+✓ [Редактор] Форма настроена: новое обязательное поле «Tonnage, t», текст кнопки «Request an offer» — Request an offer
+✓ [Редактор] Сохранение → закрытие → перезагрузка → повторное открытие: телефон (главная, /about, /contact), фото, поле формы и кнопка на месте — {"phoneHome":1,"photo":"тот же","field":1,"button":"Request an offer","phoneContact":1,"phoneAbout":1}
+✓ [HTML: ZIP] ZIP создан из проекта через «Export ZIP» — 195 КБ
+✓ [PHP: ZIP] ZIP создан из проекта через «Export ZIP» — 188 КБ, токен /admin показан
+✓ [NEXT: ZIP] ZIP создан из проекта через «Export ZIP» — 183 КБ, токен /admin показан
+✓ [HTML: ZIP] Второй HTML-ZIP с внешним HTTPS-обработчиком формы
+✓ [Редактор] Нет ошибок JS в редакторе
+✓ [HTML: ZIP] Распакован в отдельный каталог — /home/user/millennium-global-trade/webstudio-baddyy/.e2e/part4-pilot/run/html
+✓ [HTML: сайт] Все страницы /, /about, /products, /news, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, телефон в шапке, меню — ок
+✓ [HTML: сайт] Меню (компьютер): переход «Company» открывает /about — http://127.0.0.1:5650/about/
+✓ [HTML: сайт] Мобильное меню (390): открывается, ведёт на /products, содержит телефон-ссылку — http://127.0.0.1:5650/products/, tel-ссылок 1
+✓ [HTML: сайт] Интеракция: FAQ на /contact раскрывается — true
+✓ [HTML: сайт] Нет обращений к внешним хостам и к Baddyy — 127.0.0.1:5650
+✓ [HTML: форма] Без внешнего обработчика: форма передаёт заявку в почтовую программу посетителя (mailto на e-mail компании), ложного «успеха» нет — mailto=sales@corvane-pilot.test; навигация: mailto: (не наблюдаема в headless)
+✓ [HTML+обработчик: форма] Некорректные данные (пустая форма): сообщение об ошибке, запрос не отправлен — «Please fill in the required fields.», POST 0
+✓ [HTML+обработчик: форма] Некорректный e-mail: отказ с понятным текстом — «Please enter a valid email address.»
+✓ [HTML+обработчик: форма] Корректная заявка: «успех» показан после подтверждения сервером — «Thank you! Your price request has been received — we will send an indicative offer within two business days.», POST → https://127.0.0.1:5649/f/pilot
+✓ [HTML+обработчик: форма] Ошибка отправки: понятное сообщение, «успех» не показан, введённые данные сохранены — «Could not send. Please try again or contact us by email.», сообщение в поле сохранено
+✓ [HTML+обработчик: форма] Обработчик получил заявку со всеми полями — запросов: 2
+✓ [PHP: ZIP] Распакован в отдельный каталог — /home/user/millennium-global-trade/webstudio-baddyy/.e2e/part4-pilot/run/php
+✓ [PHP: сайт] Все страницы /, /about, /products, /news, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, телефон в шапке, меню — ок
+✓ [PHP: сайт] Меню (компьютер): переход «Company» открывает /about — http://127.0.0.1:5652/about/
+✓ [PHP: сайт] Мобильное меню (390): открывается, ведёт на /products, содержит телефон-ссылку — http://127.0.0.1:5652/products/, tel-ссылок 1
+✓ [PHP: сайт] Интеракция: FAQ на /contact раскрывается — true
+✓ [PHP: сайт] Нет обращений к внешним хостам и к Baddyy — 127.0.0.1:5652
+✓ [PHP: форма] Некорректные данные (пустая форма): сообщение об ошибке, запрос не отправлен — «Please fill in the required fields.», POST 0
+✓ [PHP: форма] Некорректный e-mail: отказ с понятным текстом — «Please enter a valid email address.»
+✓ [PHP: форма] Корректная заявка: «успех» показан после подтверждения сервером — «Thank you! Your price request has been received — we will send an indicative offer within two business days.», POST → http://127.0.0.1:5652/api/form.php
+✓ [PHP: форма] Ошибка отправки: понятное сообщение, «успех» не показан, введённые данные сохранены — «Could not send. Please try again or contact us by email.», сообщение в поле сохранено
+✓ [PHP: хранение] Заявка сохранена в SQLite (data/), каталог data закрыт снаружи — .htaccess, backups, collections.json, config.php, forms.json, pages.json, site.json, site.sqlite, texts.json; .htaccess: есть
+✓ [PHP: /admin] Без входа до настройки: только форма первичной настройки (токен), данных нет — форма настройки
+✓ [PHP: /admin] Неверный токен настройки отклонён с понятным сообщением — Invalid setup token
+✓ [PHP: /admin] Владелец создан по токену; заявка с публичной страницы видна в разделе заявок со всеми полями — заявка найдена
+✓ [PHP: /admin] Администратор добавил пользователя с ролью editor
+✓ [PHP: /admin] Роль editor: видит заявки, не может удалять; разделы Users/Backups/Integrations/Log закрыты (403) — удалить: 0, users: отказ
+✓ [PHP: /admin] Без входа после настройки: форма входа, заявок не видно
+✓ [PHP: /admin] После перезапуска сервера заявка и пользователи сохранены — сохранена
+✓ [NEXT: ZIP] Распакован в отдельный каталог — /home/user/millennium-global-trade/webstudio-baddyy/.e2e/part4-pilot/run/next
+✓ [NEXT: сборка] `next build` из распакованного ZIP — node_modules из кэша прошлой npm install тех же версий; 7 с
+✓ [NEXT: сайт] Все страницы /, /about, /products, /news, /contact по прямой ссылке на 390/768/1280: 200, стили, изображения, один H1, без переполнения, телефон в шапке, меню — ок
+✓ [NEXT: сайт] Меню (компьютер): переход «Company» открывает /about — http://127.0.0.1:5653/about
+✓ [NEXT: сайт] Мобильное меню (390): открывается, ведёт на /products, содержит телефон-ссылку — http://127.0.0.1:5653/products, tel-ссылок 1
+✓ [NEXT: сайт] Интеракция: FAQ на /contact раскрывается — true
+✓ [NEXT: сайт] Нет обращений к внешним хостам и к Baddyy — 127.0.0.1:5653
+✓ [NEXT: форма] Некорректные данные (пустая форма): сообщение об ошибке, запрос не отправлен — «Please fill in the required fields.», POST 0
+✓ [NEXT: форма] Некорректный e-mail: отказ с понятным текстом — «Please enter a valid email address.»
+✓ [NEXT: форма] Корректная заявка: «успех» показан после подтверждения сервером — «Thank you! Your price request has been received — we will send an indicative offer within two business days.», POST → http://127.0.0.1:5653/api/lead
+✓ [NEXT: форма] Ошибка отправки: понятное сообщение, «успех» не показан, введённые данные сохранены — «Could not send. Please try again or contact us by email.», сообщение в поле сохранено
+✓ [NEXT: /admin] Без входа до настройки: только форма первичной настройки (токен), данных нет — форма настройки
+✓ [NEXT: /admin] Неверный токен настройки отклонён с понятным сообщением — Invalid setup token
+✓ [NEXT: /admin] Владелец создан по токену; заявка с публичной страницы видна в разделе заявок со всеми полями — заявка найдена
+✓ [NEXT: /admin] Администратор добавил пользователя с ролью editor
+✓ [NEXT: /admin] Роль editor: видит заявки, не может удалять; разделы Users/Backups/Integrations/Log закрыты (403) — удалить: 0, users: отказ
+✓ [NEXT: /admin] Без входа после настройки: форма входа, заявок не видно
+✓ [NEXT: /admin] После перезапуска сервера заявка и пользователи сохранены — сохранена
+
+60/60 passed → /home/user/millennium-global-trade/webstudio-baddyy/.e2e/part4-pilot/result.json

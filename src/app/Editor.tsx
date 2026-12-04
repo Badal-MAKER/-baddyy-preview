@@ -1,0 +1,157 @@
+/** Editor: structure (pages + sections), live canvas, side panels. Phones get bottom tabs. */
+import { useEffect, useState } from 'react';
+import { addPage, addSection, duplicatePage, isDemo, movePage, SECTIONS, SECTION_TYPES, t, type SectionType } from '../core';
+import { Canvas } from './Canvas';
+import { Inspector } from './Inspector';
+import { AiPanel, DataPanel, ExportPanel, PublishPanel, QaPanel, SeoPanel, SettingsPanel, ThemePanel } from './Panels';
+import { canRedo, canUndo, closeProject, flushSave, getState, redo, select, setDevice, setLocale, setMode, setPage, setPanel, undo, update, useApp, type Panel } from './store';
+import { Badge, Button, Modal, cls } from './ui';
+import { PageDialogs, type PageDialog } from './PageDialogs';
+
+const PANELS: { id: Panel; ru: string; en: string; pro?: boolean }[] = [
+  { id: 'inspector', ru: 'Свойства', en: 'Properties' }, { id: 'theme', ru: 'Тема', en: 'Theme' }, { id: 'seo', ru: 'SEO', en: 'SEO' },
+  { id: 'data', ru: 'Данные', en: 'Data' }, { id: 'ai', ru: 'ИИ', en: 'AI' }, { id: 'qa', ru: 'Проверка', en: 'QA' },
+  { id: 'export', ru: 'Экспорт', en: 'Export' }, { id: 'publish', ru: 'Домен', en: 'Domain' }, { id: 'settings', ru: 'Проект', en: 'Project' },
+];
+
+function PanelBody({ panel }: { panel: Panel }) {
+  switch (panel) {
+    case 'inspector': return <Inspector />;
+    case 'theme': return <ThemePanel />;
+    case 'seo': return <SeoPanel />;
+    case 'data': return <DataPanel />;
+    case 'ai': return <AiPanel />;
+    case 'qa': return <QaPanel />;
+    case 'export': return <ExportPanel />;
+    case 'publish': return <PublishPanel />;
+    default: return <SettingsPanel />;
+  }
+}
+
+function Structure() {
+  const site = useApp((s) => s.site)!;
+  const pageId = useApp((s) => s.pageId);
+  const sectionId = useApp((s) => s.sectionId);
+  const locale = useApp((s) => s.locale);
+  const lang = useApp((s) => s.lang);
+  const [adding, setAdding] = useState(false);
+  const [dialog, setDialog] = useState<PageDialog>(null);
+  const page = site.pages.find((p) => p.id === pageId) ?? site.pages[0]!;
+  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const row = (id: string, label: string, sub: string, hidden?: boolean) => (
+    <li key={id}><button type="button" onClick={() => select(id)} className={cls('w-full rounded-lg px-3 py-2 text-left text-sm transition', sectionId === id ? 'bg-indigo-600/25 text-white ring-1 ring-indigo-500/60' : 'text-slate-300 hover:bg-slate-800', hidden && 'opacity-50')}><span className="block truncate">{label}</span><span className="block truncate text-[11px] text-slate-500">{sub}</span></button></li>
+  );
+  return (
+    <div className="flex h-full flex-col">
+      <div className="border-b border-slate-800 p-3">
+        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Страницы', 'Pages')}</p>
+        <ul className="space-y-1">
+          {site.pages.map((p, pi) => (
+            <li key={p.id} className="rounded-lg">
+              <button type="button" onClick={() => setPage(p.id)} aria-current={p.id === page.id ? 'page' : undefined} className={cls('w-full truncate rounded-lg px-3 py-1.5 text-left text-sm', p.id === page.id ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800/60')}>{t(p.title, locale) || '/'} <span className="text-[11px] text-slate-500">/{p.slug}</span></button>
+              {p.id === page.id ? (
+                <div className="mt-1 flex flex-wrap gap-0.5 pl-2" role="group" aria-label={T('Действия со страницей', 'Page actions')}>
+                  <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'rename', pageId: p.id })} aria-label={T('Переименовать страницу', 'Rename page')} title={T('Переименовать', 'Rename')}>✎</Button>
+                  {p.slug ? <>
+                    <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'url', pageId: p.id })} aria-label={T('Изменить URL', 'Change URL')} title="URL">🔗</Button>
+                    <Button size="sm" variant="ghost" disabled={pi <= 1} onClick={() => update(movePage(site, p.id, -1))} aria-label={T('Страницу выше', 'Move page up')}>↑</Button>
+                    <Button size="sm" variant="ghost" disabled={pi === site.pages.length - 1} onClick={() => update(movePage(site, p.id, 1))} aria-label={T('Страницу ниже', 'Move page down')}>↓</Button>
+                  </> : null}
+                  <Button size="sm" variant="ghost" onClick={() => { const r = duplicatePage(site, p.id); update(r.site); setPage(r.id); }} aria-label={T('Дублировать страницу', 'Duplicate page')} title={T('Дублировать', 'Duplicate')}>⧉</Button>
+                  {p.slug ? <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'delete', pageId: p.id })} aria-label={T('Удалить страницу', 'Delete page')} title={T('Удалить', 'Delete')}>✕</Button> : null}
+                </div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+        <Button size="sm" variant="ghost" className="mt-1" onClick={() => setPanel('settings')} title={T('Состав и порядок пунктов меню', 'Menu items and their order')}>☰ {T('Меню сайта', 'Site menu')}</Button>
+        <Button size="sm" variant="ghost" className="mt-1" onClick={() => { const name = prompt(T('Название страницы', 'Page name')); if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button>
+      </div>
+      <div className="flex-1 overflow-y-auto p-3">
+        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Секции', 'Sections')}</p>
+        <ul className="space-y-1">
+          {site.layout.header ? row(site.layout.header.id, SECTIONS.header.label[lang], T('общая для всех страниц', 'shared on all pages')) : null}
+          {page.sections.map((s) => row(s.id, SECTIONS[s.type].label[lang], `${isDemo(s) ? `⚑ ${T('демо', 'demo')} · ` : ''}${t(s.props.heading as Record<string, string>, locale) || s.variant}`, s.hidden))}
+          {site.layout.footer ? row(site.layout.footer.id, SECTIONS.footer.label[lang], T('общая для всех страниц', 'shared on all pages')) : null}
+        </ul>
+        {page.sections.length === 0 ? <p className="mt-2 rounded-lg bg-indigo-500/10 p-3 text-xs text-indigo-100">{T('Страница пустая. Начните с секции «Первый экран» — она даёт заголовок H1 и главную кнопку.', 'This page is empty. Start with a “Hero” section — it provides the H1 and the main button.')}</p> : null}
+        <Button size="sm" className="mt-3 w-full" onClick={() => setAdding(true)}>+ {T('Добавить секцию', 'Add section')}</Button>
+      </div>
+      {adding ? (
+        <Modal title={T('Библиотека секций', 'Section library')} onClose={() => setAdding(false)} wide>
+          <p className="mb-3 text-xs text-slate-400">{T('Все секции совместимы со всеми шаблонами и адаптивны.', 'Every section works in every template and is responsive.')}</p>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {SECTION_TYPES.filter((ty) => !(ty === 'header' && site.layout.header) && !(ty === 'footer' && site.layout.footer)).map((ty: SectionType) => (
+              <li key={ty}><button type="button" className="w-full rounded-xl bg-slate-950 p-3 text-left ring-1 ring-slate-800 hover:ring-indigo-400" onClick={() => { const r = addSection(site, page.id, ty); update(r.site); select(r.id); setAdding(false); }}>
+                <span className="block text-sm font-semibold text-white">{SECTIONS[ty].label[lang]}</span><span className="text-[11px] text-slate-500">{SECTIONS[ty].category}</span>
+              </button></li>
+            ))}
+          </ul>
+        </Modal>
+      ) : null}
+      <PageDialogs dialog={dialog} onClose={() => setDialog(null)} />
+    </div>
+  );
+}
+
+export function Editor() {
+  const site = useApp((s) => s.site)!;
+  const mode = useApp((s) => s.mode);
+  const panel = useApp((s) => s.panel);
+  const device = useApp((s) => s.device);
+  const locale = useApp((s) => s.locale);
+  const lang = useApp((s) => s.lang);
+  const saving = useApp((s) => s.saving);
+  const [mobileTab, setMobileTab] = useState<'canvas' | 'structure' | 'panel'>('canvas');
+  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+
+  // On a phone the canvas starts at phone width (readable, real breakpoints); the switch stays available.
+  useEffect(() => { if (window.innerWidth < 768 && getState().device === 1280) setDevice(390); }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement)?.closest?.('input,textarea,select')) return;
+      if (e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
+      if (e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <div className="flex h-dvh flex-col bg-slate-950 text-slate-100">
+      <header className="flex flex-wrap items-center gap-2 border-b border-slate-800 px-3 py-2" style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))' }}>
+        <Button size="sm" variant="ghost" onClick={closeProject} aria-label={T('К проектам', 'Projects')}>←</Button>
+        <p className="max-w-[40vw] truncate text-sm font-semibold">{site.meta.name}</p>
+        {saving === 'error'
+          ? <Button size="sm" variant="danger" onClick={() => void flushSave()} title={T('Изменения остаются в редакторе. Повторите сохранение.', 'Your changes stay in the editor. Retry saving.')}>{T('Не сохранено — повторить', 'Not saved — retry')}</Button>
+          : <Badge tone="slate"><span role="status" aria-live="polite">{saving === 'saving' ? T('сохранение…', 'saving…') : T('сохранено', 'saved')}</span></Badge>}
+        <span className="flex-1" />
+        <div className="flex rounded-lg bg-slate-900 p-0.5 ring-1 ring-slate-800" role="group" aria-label="Mode">
+          <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'beginner' ? 'bg-indigo-600 text-white' : 'text-slate-300')} onClick={() => setMode('beginner')} aria-pressed={mode === 'beginner'}>{T('Новичок', 'Beginner')}</button>
+          <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'pro' ? 'bg-indigo-600 text-white' : 'text-slate-300')} onClick={() => setMode('pro')} aria-pressed={mode === 'pro'}>{T('Профи', 'Pro')}</button>
+        </div>
+        <select aria-label="Locale" className="rounded-lg bg-slate-900 px-2 py-1 text-xs ring-1 ring-slate-800" value={locale} onChange={(e) => setLocale(e.target.value)}>{site.meta.locales.map((l) => <option key={l}>{l}</option>)}</select>
+        <div className="flex gap-0.5" role="group" aria-label="Device">
+          {([390, 768, 1280] as const).map((d) => <Button key={d} size="sm" variant={device === d ? 'secondary' : 'ghost'} onClick={() => setDevice(d)} aria-pressed={device === d} aria-label={`${d === 390 ? T('Телефон', 'Phone') : d === 768 ? T('Планшет', 'Tablet') : T('Компьютер', 'Desktop')} ${d}px`} title={`${d}px`}>{d === 390 ? '📱' : d === 768 ? '▭' : '🖥'}</Button>)}
+        </div>
+        <Button size="sm" variant="ghost" onClick={undo} disabled={!canUndo()} aria-label={T('Отменить', 'Undo')}>↶</Button>
+        <Button size="sm" variant="ghost" onClick={redo} disabled={!canRedo()} aria-label={T('Повторить', 'Redo')}>↷</Button>
+        <Button size="sm" onClick={() => { setPanel('export'); setMobileTab('panel'); }}>{T('Экспорт', 'Export')}</Button>
+      </header>
+      <div className="flex min-h-0 flex-1">
+        <aside className={cls('w-full shrink-0 border-r border-slate-800 bg-slate-900/40 md:block md:w-64', mobileTab === 'structure' ? 'block' : 'hidden')}><Structure /></aside>
+        <main className={cls('min-w-0 flex-1 md:block', mobileTab === 'canvas' ? 'block' : 'hidden')}><Canvas /></main>
+        <aside className={cls('w-full shrink-0 flex-col border-l border-slate-800 bg-slate-900/40 md:flex md:w-[360px]', mobileTab === 'panel' ? 'flex' : 'hidden')}>
+          <nav className="flex flex-wrap gap-1 border-b border-slate-800 p-2" aria-label="Panels">
+            {PANELS.map((p) => <button key={p.id} type="button" onClick={() => setPanel(p.id)} className={cls('rounded-md px-2 py-1 text-xs font-medium', panel === p.id ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white')} aria-current={panel === p.id ? 'page' : undefined}>{p[lang]}</button>)}
+          </nav>
+          <div className="min-h-0 flex-1 overflow-y-auto"><PanelBody panel={panel} /></div>
+        </aside>
+      </div>
+      <nav className="grid grid-cols-3 border-t border-slate-800 bg-slate-900 md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }} aria-label="Editor">
+        {([['structure', T('Структура', 'Structure')], ['canvas', T('Холст', 'Canvas')], ['panel', T('Панели', 'Panels')]] as const).map(([id, label]) => <button key={id} type="button" className={cls('py-3 text-xs font-semibold', mobileTab === id ? 'text-indigo-300' : 'text-slate-400')} onClick={() => setMobileTab(id)}>{label}</button>)}
+      </nav>
+    </div>
+  );
+}
