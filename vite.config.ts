@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { preserveFunctionSource } from './build/preserve-function-source';
+import { externalPhotos } from './build/external-photos';
 
 /**
  * One codebase, three bundles. The platform implementation is chosen at build time so the
@@ -14,7 +15,7 @@ import { preserveFunctionSource } from './build/preserve-function-source';
 const IMPL: Record<string, string> = { windows: 'tauri', mobile: 'capacitor' };
 
 export default defineConfig(({ mode }) => ({
-  plugins: [preserveFunctionSource(fileURLToPath(new URL('./src/catalogue', import.meta.url))), react(), tailwindcss()],
+  plugins: [externalPhotos([fileURLToPath(new URL('./src/catalogue/', import.meta.url))], fileURLToPath(new URL('./src/catalogue/photo-loader.ts', import.meta.url))), preserveFunctionSource(fileURLToPath(new URL('./src/catalogue', import.meta.url))), react(), tailwindcss()],
   base: './',
   clearScreen: false,
   resolve: {

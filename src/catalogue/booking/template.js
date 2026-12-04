@@ -4,14 +4,15 @@
 import { buildTemplate } from '../../core/templates/build';
 import { service, link, page, step, qa, pageHero, formOf, field, item } from '../../core/templates/helpers';
 import { photo_chef, photo_park, photo_consult, photo_clinic, photo_conference, photo_workshop } from './photos.js';
-const j9 = {
+// Функция, а не объект: в сборке фото загружаются по требованию (build/external-photos.ts), значения читаются при сборке шаблона.
+const j9 = () => ({
   chef: photo_chef,
   park: photo_park,
   consult: photo_consult,
   clinic: photo_clinic,
   conference: photo_conference,
   workshop: photo_workshop
-};
+});
 const D9 = [{
   id: 'horeca-chefs-table',
   image: 'chef',
@@ -330,7 +331,7 @@ const BOOKING_TEMPLATES = D9.map(e => ({
     return i.assets = [{
       path: `/assets/img/booking-${e.image}.webp`,
       mime: 'image/webp',
-      data: j9[e.image].split(',')[1]
+      data: j9()[e.image].split(',')[1]
     }], i;
   }
 }));

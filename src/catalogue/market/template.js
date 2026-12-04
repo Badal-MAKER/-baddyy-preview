@@ -4,12 +4,13 @@
 import { buildTemplate } from '../../core/templates/build';
 import { link, page, step, qa, pageHero, formOf, field, item } from '../../core/templates/helpers';
 import { photo_frames, photo_gear, photo_homes, photo_storage } from './photos.js';
-const m9 = {
+// Функция, а не объект: в сборке фото загружаются по требованию (build/external-photos.ts), значения читаются при сборке шаблона.
+const m9 = () => ({
   frames: photo_frames,
   gear: photo_gear,
   homes: photo_homes,
   storage: photo_storage
-};
+});
 const f9 = [{
   id: 'shop-optical-frames',
   category: 'ecommerce',
@@ -352,7 +353,7 @@ const MARKET_TEMPLATES = f9.map(e => ({
     return i.assets = [{
       path: `/assets/img/market-${e.photo}.webp`,
       mime: 'image/webp',
-      data: m9[e.photo].split(',')[1]
+      data: m9()[e.photo].split(',')[1]
     }], i;
   }
 }));

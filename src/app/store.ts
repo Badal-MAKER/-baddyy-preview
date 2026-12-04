@@ -15,6 +15,7 @@ import { readProjectRecord } from './project-record';
 import { materializeProjectState, readProjectRecord as readStoredProject, readProjectState, writeProjectRecord, type ProjectState } from '../workspace/project-state.js';
 import { isProjectTransfer, readProjectTransfer, type EditableSite } from './project-transfer';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
+import { assertPhotosLoaded, ensurePhotos, recordTemplateId } from '../catalogue/photo-loader';
 
 export type { ProjectMeta } from '../platform';
 export type Panel = 'inspector' | 'theme' | 'seo' | 'data' | 'ai' | 'qa' | 'export' | 'publish' | 'settings';
@@ -168,6 +169,7 @@ async function writeIndex(projects: ProjectMeta[]) {
 }
 
 export async function createProject(site: Site): Promise<boolean> {
+  assertPhotosLoaded(site);
   if (state.projects.length >= state.ent.limits.projects) { openPaywall(); toast(state.lang === 'ru' ? `Лимит проектов тарифа: ${state.ent.limits.projects}` : `Plan project limit: ${state.ent.limits.projects}`); return false; }
   // Imports and AI-generated sites obey the language limit too (audit F-BILL-4).
   if (site.meta.locales.length > state.ent.limits.locales) { openPaywall(); toast(state.lang === 'ru' ? `Тариф позволяет языков в проекте: ${state.ent.limits.locales}` : `Your plan allows ${state.ent.limits.locales} languages per project`); return false; }
@@ -195,6 +197,7 @@ export async function createProject(site: Site): Promise<boolean> {
 export async function createFromTemplate(templateId: string, name?: string) {
   const tpl = templateById(templateId);
   const locales = state.lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'];
+  if (tpl) await ensurePhotos(tpl.id);
   return createProject(tpl ? tpl.build({ locales, name }) : blankTemplate(locales));
 }
 
@@ -214,6 +217,8 @@ export async function openProject(id: string) {
   try {
     const raw = await state.platform!.storage.get(KEY.project(id));
     if (!raw) { toast('Project not found'); return; }
+    // Запись хранит шаблон и изменения; сайт пересобирается из шаблона, поэтому сначала его фото (шаг 4).
+    await ensurePhotos(recordTemplateId(raw));
     let legacyMode: Mode = state.mode;
     try {
       const choice = localStorage.getItem('baddyy-workspace-mode-v2:' + id);
@@ -249,6 +254,7 @@ export async function duplicateProject(id: string) {
   try {
     const raw = await state.platform!.storage.get(KEY.project(id));
     if (!raw) return;
+    await ensurePhotos(recordTemplateId(raw));
     const { site } = readStoredProject(raw, id, state.mode);
     await createProject({ ...site, meta: { ...site.meta, name: site.meta.name + ' (copy)' } });
   } catch (e) { toast('Invalid project: ' + (e as Error).message); }

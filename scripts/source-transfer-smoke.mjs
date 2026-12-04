@@ -17,7 +17,13 @@ let browser;
 let scratch;
 
 async function download(page, action) {
-  const [file] = await Promise.all([page.waitForEvent('download'), action()]);
+  // Подтверждения (например, «QA нашёл ошибок…») показывает workspaceDialog, как в main, а не window.confirm.
+  const pending = page.waitForEvent('download');
+  await action();
+  const approval = page.locator('.baddyy-action-dialog[open]');
+  await Promise.race([pending, approval.waitFor().catch(() => {})]);
+  if (await approval.isVisible()) await approval.getByRole('button', { name: 'Continue' }).click();
+  const file = await pending;
   return { name: file.suggestedFilename(), bytes: await readFile(await file.path()) };
 }
 
@@ -42,6 +48,8 @@ try {
   const page = await context.newPage();
   page.on('dialog', dialog => void dialog.accept());
   await page.goto(base);
+  // Интерфейс main: дополнительные способы начать скрыты за «Other ways to start».
+  await page.getByRole('button', { name: 'Other ways to start', exact: true }).click();
   await page.getByRole('button', { name: 'Starter skeleton' }).click();
   await page.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
   const saveJSON = page.getByRole('button', { name: 'Save site.json' });
@@ -58,7 +66,7 @@ try {
   const saveTransfer = page.getByRole('button', { name: 'Download .baddyy.json' });
   await saveTransfer.click();
   await page.getByRole('button', { name: 'Not saved — retry' }).waitFor();
-  await page.getByRole('button', { name: 'Download HTML' }).click();
+  await page.getByRole('button', { name: 'Download HTML' }).last().click();
   await page.getByRole('button', { name: 'Not saved — retry' }).waitFor();
   assert.deepEqual(unexpected, []);
   page.off('download', observe);
@@ -76,8 +84,14 @@ try {
   await page.getByRole('button', { name: 'Projects', exact: true }).click();
   await page.getByRole('heading', { name: 'My projects', exact: false }).waitFor();
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
+  // Как в main: удаление подтверждается в диалоге, импорт — «Import project» в «Other ways to start».
+  const removal = page.getByRole('dialog', { name: 'Delete project?', exact: true });
+  await removal.getByRole('button', { name: 'Delete', exact: true }).click();
+  await removal.waitFor({ state: 'hidden' });
+  const tools = page.getByRole('button', { name: 'Other ways to start', exact: true });
+  if (await tools.getAttribute('aria-expanded') === 'false') await tools.click();
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import site.json, ZIP, or .baddyy.json' }).click();
+  await page.getByRole('button', { name: 'Import project', exact: true }).click();
   await (await chooser).setFiles({ name: zip.name, mimeType: 'application/zip', buffer: zip.bytes });
   await page.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
   const imported = await download(page, () => page.getByRole('button', { name: 'Save site.json' }).click());
@@ -108,7 +122,8 @@ try {
   const frame = dialog.frameLocator('iframe');
   await frame.locator('main').waitFor();
   const historyLength = await templatePage.evaluate(() => history.length);
-  await dialog.getByRole('button', { name: '/contact', exact: true }).click();
+  // Как в main: кнопки страниц демо подписаны заголовками страниц.
+  await dialog.getByRole('button', { name: /^Contact/ }).first().click();
   await frame.locator('main').waitFor();
   assert.equal(await templatePage.evaluate(() => history.length), historyLength);
   await templatePage.goBack();
@@ -118,8 +133,10 @@ try {
   await templatePage.goto(base + '?view=templates&niche=ecommerce&q=SPRINT');
   assert.equal(await templatePage.getByRole('searchbox', { name: 'Search' }).inputValue(), 'SPRINT');
   await templatePage.getByRole('button', {name: 'Use template: SPRINT', exact: true}).click();
+  // Как в main: после выбора шаблона — окно выбора режима редактора.
+  await templatePage.getByRole('button', { name: 'Choose Simple start', exact: true }).click();
   await templatePage.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
-  const html = await download(templatePage, () => templatePage.getByRole('button', { name: 'Download HTML' }).click());
+  const html = await download(templatePage, () => templatePage.getByRole('button', { name: 'Download HTML' }).last().click());
   assert.equal(html.name, 'SPRINT.html');
   assert.match(html.bytes.toString('utf8'), /^<!doctype html>/);
   scratch = await mkdtemp(join(tmpdir(), 'source-sprint-'));

@@ -37,7 +37,9 @@ if (!core) throw new Error('dist/assets/core-*.js not found: run npm run build')
 
 rmSync(stage, { recursive: true, force: true });
 cpSync(dist, stage, { recursive: true });
-writeFileSync(join(stage, 'assets/index-BIh05mbW.js'), `export * from './${core}';\n`);
+// main's bundle carries every photo; here photos load on demand (photo-loader), so the shim waits for all of them
+// before the checks call template.build() directly.
+writeFileSync(join(stage, 'assets/index-BIh05mbW.js'), `export * from './${core}';\nimport { ensurePhotos } from './${core}';\nawait ensurePhotos();\n`);
 writeFileSync(join(stage, 'assets/Editor-DXPfCzpz.js'), `import { archiveForTest as Gr, updateForTest as Jr } from './${core}';\n`);
 for (const name of ['workspace-export', 'project-archive', 'project-state']) {
   const chunk = readdirSync(join(dist, 'assets')).find((file) => new RegExp(`^${name}-[\\w-]+\\.js$`).test(file));

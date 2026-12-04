@@ -9,6 +9,7 @@ import { addPhpDeployment, exportPhp, phpUpdateFiles } from './php';
 import { addExportPassport, type ExportPassportOptions } from './passport';
 import { sanitizeFileName, type ExportOptions, type ExportResult, type ExportTarget } from './files';
 import { zipFiles } from './zip';
+import { assertPhotosLoaded } from '../catalogue/photo-loader';
 
 export * from './files';
 export { passportCopy } from './passport';
@@ -21,6 +22,7 @@ export function exportSite(site: Site, target: ExportTarget, opts: ExportOptions
   // Withdrawn catalogue material never leaves the app, whichever caller asks (UI, CLI, tests).
   const withdrawn = findWithdrawn(site);
   if (withdrawn.length) throw new WithdrawnMaterialError(withdrawn);
+  assertPhotosLoaded(site);
   const { portableTransfer: _transfer, ...publicSite } = site as Site & { portableTransfer?: unknown };
   switch (target) {
     case 'html': return { files: exportHtml(publicSite, opts), secrets: [], notes: [] };

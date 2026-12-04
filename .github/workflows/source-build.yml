@@ -38,7 +38,7 @@ jobs:
   transfer-smoke:
     runs-on: ubuntu-24.04
     needs: build
-    timeout-minutes: 15
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -65,6 +65,10 @@ jobs:
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
       - run: node scripts/trade-desk-smoke.mjs ${{ matrix.browser }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+      # Шаг 4: фото по требованию — главная без фото шаблонов и в бюджете, все шаблоны собираются с настоящими фото.
+      - run: node scripts/lazy-photos-smoke.mjs ${{ matrix.browser }}
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
   server-smoke:

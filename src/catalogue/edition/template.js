@@ -4,7 +4,8 @@
 import { buildTemplate } from '../../core/templates/build';
 import { service, link, page, step, qa, pageHero, formOf, field, stat, postsCol, post } from '../../core/templates/helpers';
 import { video_identity, video_product, photo_preorder, photo_waitlist, photo_cohort, photo_exam, photo_data, photo_books, photo_motion, photo_interiors, photo_artist, photo_consultant } from './photos.js';
-const G9 = {
+// Функция, а не объект: в сборке фото загружаются по требованию (build/external-photos.ts), значения читаются при сборке шаблона.
+const G9 = () => ({
   preorder: photo_preorder,
   waitlist: photo_waitlist,
   cohort: photo_cohort,
@@ -15,7 +16,7 @@ const G9 = {
   interiors: photo_interiors,
   artist: photo_artist,
   consultant: photo_consultant
-};
+});
 const Y9 = [{
   id: 'landing-preorder-edition',
   image: 'preorder',
@@ -248,12 +249,13 @@ const Y9 = [{
   options: [['consultant-1', ['Team strategy session', 'Стратегическая сессия'], ['A kickoff for teams deciding which project to pursue next.', 'Первая встреча для команд, которым нужно выбрать следующий проект.'], ['Team strategy session', 'Стратегическая сессия'], ['Explore', 'Смотреть']], ['consultant-2', ['Speaking and workshops', 'Выступления и воркшопы'], ['A short talk or facilitated workshop on choosing what to measure.', 'Короткое выступление или воркшоп о выборе показателей.'], ['Speaking and workshops', 'Выступления и воркшопы'], ['Explore', 'Смотреть']]]
 }];
 const sw = [['30. One quarter of 40 is 10, and subtracting 10 from 40 gives 30.', '30. Четверть от 40 равна 10. После вычитания остаётся 30.'], ['The train was cancelled. «So» introduces the consequence: Bea took a bus.', 'Поезд отменили. Слово «поэтому» вводит следствие: Беа поехала на автобусе.']];
+// Геттеры: в сборке видео загружаются по требованию (build/external-photos.ts), значение читается при сборке шаблона.
 const K0 = [{
   name: 'identity',
-  source: video_identity
+  get source() { return video_identity; }
 }, {
   name: 'product',
-  source: video_product
+  get source() { return video_product; }
 }];
 const Im = {
   data: {
@@ -524,7 +526,7 @@ const EDITION_TEMPLATES = Y9.map(e => ({
     if (i.assets = [{
       path: `/assets/img/next-${e.image}.webp`,
       mime: 'image/webp',
-      data: G9[e.image].split(',')[1]
+      data: G9()[e.image].split(',')[1]
     }], e.image === 'motion') for (const o of K0) i.assets.push({
       path: `/assets/motion-${o.name}.webm`,
       mime: 'video/webm',

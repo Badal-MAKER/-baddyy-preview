@@ -4,14 +4,15 @@
 import { buildTemplate } from '../../core/templates/build';
 import { service, link, page, step, qa, pageHero, formOf, field, item } from '../../core/templates/helpers';
 import { photo_welding, photo_vision, photo_conveyor, photo_ocean, photo_air, photo_road } from './photos.js';
-const o9 = {
+// Функция, а не объект: в сборке фото загружаются по требованию (build/external-photos.ts), значения читаются при сборке шаблона.
+const o9 = () => ({
   welding: photo_welding,
   vision: photo_vision,
   conveyor: photo_conveyor,
   ocean: photo_ocean,
   air: photo_air,
   road: photo_road
-};
+});
 const V0 = e => `/assets/img/b2b-${e}.webp`;
 const Oo = (L, a, i, o = false) => ({
   src: V0(a),
@@ -301,7 +302,7 @@ function iw(e, a, i) {
   return o.assets = a.map(l => ({
     path: V0(l),
     mime: 'image/webp',
-    data: o9[l].split(',')[1]
+    data: o9()[l].split(',')[1]
   })), o;
 }
 const INDUSTRIAL_TEMPLATES = [{

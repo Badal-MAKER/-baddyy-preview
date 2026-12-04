@@ -19,8 +19,9 @@ try {
   page.setDefaultTimeout(12000);
   page.on('pageerror', error => console.error(error));
   await page.goto(base+'?view=templates&niche=medical&q=clarity');
-  await page.getByRole('heading', {name:'webstudio Baddyy'}).waitFor();
-  await page.getByRole('button',{name:'View demo',exact:true}).click();
+  // Интерфейс main: каталог шаблонов, кнопка демо подписана названием шаблона.
+  await page.getByRole('heading', {name:'Template catalogue'}).waitFor();
+  await page.getByRole('button',{name:'View demo: Clarity Clinic',exact:true}).click();
   const demo = page.getByRole('dialog',{name:'Demo: Clarity Clinic'});
   await demo.getByRole('button',{name:'Phone 390'}).click();
   const view = demo.frameLocator('iframe');
@@ -85,7 +86,8 @@ try {
   if (process.env.CLARITY_SCREENSHOT) await page.screenshot({path:process.env.CLARITY_SCREENSHOT});
 
   await demo.getByRole('button',{name:'Use template',exact:true}).click();
-  await page.getByRole('banner').getByRole('button',{name:'Export',exact:true}).click();
+  // Как в main (learnify/trade-desk): после выбора режима «Download HTML» доступна сразу.
+  await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.getByRole('button',{name:'Download HTML',exact:true}).click(),

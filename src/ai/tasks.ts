@@ -8,6 +8,7 @@ import {
 } from '../core';
 import type { AiClient, ChatMessage } from './client';
 import { extractJson } from './json';
+import { ensurePhotos } from '../catalogue/photo-loader';
 
 const SYSTEM = 'You are the built-in assistant of "webstudio Baddyy", a professional website studio. You write like a senior copywriter and SEO specialist: concrete, factual, no clichés, no exaggerated claims, no emojis. Always answer with a single valid JSON value and nothing else.';
 
@@ -52,6 +53,8 @@ export function briefPrompt(brief: string, locale: string): string {
 /** Build a complete, valid site from a free-text description. */
 export async function generateSiteFromBrief(ai: AiClient, brief: string, opts: BriefOptions): Promise<Site> {
   const raw = await askJson(ai, briefPrompt(brief, opts.locale), opts.signal);
+  // Фото шаблона загружаются по требованию (photo-loader): до синхронной сборки шаблона.
+  await ensurePhotos(isObj(raw) && typeof raw.templateId === 'string' ? raw.templateId : undefined);
   return siteFromOutline(raw, opts.locales?.length ? opts.locales : [opts.locale]);
 }
 

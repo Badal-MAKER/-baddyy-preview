@@ -4,12 +4,13 @@
 import { buildTemplate } from '../../core/templates/build';
 import { link, page, step, qa, pageHero, formOf, field, item } from '../../core/templates/helpers';
 import { photo_releases, photo_review, photo_product, photo_research } from './photos.js';
-const w9 = {
+// Функция, а не объект: в сборке фото загружаются по требованию (build/external-photos.ts), значения читаются при сборке шаблона.
+const w9 = () => ({
   releases: photo_releases,
   review: photo_review,
   product: photo_product,
   research: photo_research
-};
+});
 const G0 = e => `/assets/img/studio-${e}.webp`;
 const ow = ['Send a request', 'Отправить заявку'];
 const A9 = ['View details', 'Подробнее'];
@@ -338,7 +339,7 @@ const STUDIO_TEMPLATES = x9.map(e => ({
     return i.assets = [{
       path: G0(e.key),
       mime: 'image/webp',
-      data: w9[e.key].split(',')[1]
+      data: w9()[e.key].split(',')[1]
     }], i;
   }
 }));

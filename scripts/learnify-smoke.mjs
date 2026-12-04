@@ -65,7 +65,8 @@ if (process.argv[1] && import.meta.url === new URL(process.argv[1],'file:').href
       await new Promise(resolve=>setTimeout(resolve,200));
     }
     browser=await engine.launch();
-    await checkLearnify(browser,base);
+    // Источник собран с интерфейсом main: тот же путь, что и на опубликованном сайте.
+    await checkLearnify(browser,base,true);
     console.log('PASS: Learnify mobile navigation, track, mentor filters, team calculator, student progress and HTML export');
   } finally {
     await browser?.close();

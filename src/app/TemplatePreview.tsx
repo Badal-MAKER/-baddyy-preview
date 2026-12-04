@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { detailPages, pagePath, renderDocument, t, type DetailPage, type Site, type TemplateInfo } from '../core';
 import { SITE_JS, siteCss } from '../export/files';
+import { ensurePhotos } from '../catalogue/photo-loader';
 import { useApp } from './store';
 import { Button, Modal, cls } from './ui';
 
@@ -35,9 +36,31 @@ export function pageDoc(site: Site, pageIndex: number, withScript: boolean, sear
 const DEVICES = [[390, 'Телефон', 'Phone'], [768, 'Планшет', 'Tablet'], [1280, 'Компьютер', 'Desktop']] as const;
 
 /** Full demo before creating a project (main `zE`): every page and item page, three widths, then "Use template". */
-export function TemplateDemo({ tpl, initialPage, onClose, onUse, tip }: {
-  tpl: TemplateInfo; initialPage: string; onClose: () => void; onUse: () => void; tip?: ReactNode;
-}) {
+type DemoProps = { tpl: TemplateInfo; initialPage: string; onClose: () => void; onUse: () => void; tip?: ReactNode };
+
+/** Фото шаблона загружаются при первом открытии демо (шаг 4: photo-loader); до этого — то же окно с индикатором. */
+export function TemplateDemo(props: DemoProps) {
+  const lang = useApp((s) => s.lang);
+  const [status, setStatus] = useState<{ id: string; ok: boolean } | null>(null);
+  useEffect(() => {
+    let live = true;
+    const id = props.tpl.id;
+    ensurePhotos(id).then(() => { if (live) setStatus({ id, ok: true }); }, () => { if (live) setStatus({ id, ok: false }); });
+    return () => { live = false; };
+  }, [props.tpl.id]);
+  const failed = status?.id === props.tpl.id && !status.ok;
+  if (status?.id === props.tpl.id && status.ok) return <DemoView {...props} />;
+  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  return (
+    <Modal title={`${T('Демо', 'Demo')}: ${props.tpl.name[lang]}`} onClose={props.onClose} wide>
+      <p role="status" className="p-8 text-center text-sm text-slate-400">
+        {failed ? T('Не удалось загрузить фото шаблона. Проверьте соединение и откройте демо снова.', 'Could not load the template photos. Check the connection and open the demo again.') : T('Загружаем фото шаблона…', 'Loading template photos…')}
+      </p>
+    </Modal>
+  );
+}
+
+function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const lang = useApp((s) => s.lang);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const site = templateSite(tpl, lang);

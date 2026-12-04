@@ -7,6 +7,8 @@
  * без сокращения: validateSite (sl), enumeratePages (CE), renderPage (v6), siteStyles (SE), siteScript (xE),
  * siteAssets (Mz), saveCurrentProject (iE), captureSavedExport, importPortableProject.
  */
+// Каталог устанавливается при импорте ядра: вход core-*.js самодостаточен (проверки на чистой странице).
+import '../catalogue';
 import { assertSite, emptyCanvas, parseSite, renderDocument, TEMPLATES, type Site } from '../core';
 import { buildTemplate, contactForm } from '../core/templates/build';
 import { RENDERERS } from '../core/sections/library';
@@ -16,6 +18,9 @@ import { exportZip } from '../export';
 import { captureSavedExport, closeProject, createProject, flushSave, getState, openPaywall, setPreferences, toast, update } from '../app/store';
 import { pageDoc, templateSite } from '../app/TemplatePreview';
 import { applyLegacyDefaults } from './project-state.js';
+import { ensurePhotos } from '../catalogue/photo-loader';
+
+export { ensurePhotos };
 
 export {
   getState as g, closeProject as ct, setPreferences as aD, openPaywall as av, update as e, toast as aq,
@@ -69,7 +74,8 @@ export function updateForTest(site: Site, options: ExportOptions, qaErrors = 0) 
  * Для offline/build.py (через checks/build-offline-catalogue.mjs main): список шаблонов, затем страницы демо одного
  * шаблона на русском — тот же HTML, что в окне «Демо», плюс скрипт поиска. В main этот код дописывается к бандлу.
  */
-export function captureCatalogue(index?: number) {
+export async function captureCatalogue(index?: number) {
+  await ensurePhotos(index == null ? undefined : TEMPLATES[index]!.id);
   if (index == null) return TEMPLATES.map(({ id, category, name, description }) => ({ id, category, name, description }));
   const site = templateSite(TEMPLATES[index]!, 'ru');
   const locale = site.meta.defaultLocale;

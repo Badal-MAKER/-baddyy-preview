@@ -341,7 +341,8 @@ export function createEdition(buildSite, defaultForm, validateSite) {
           draft.forms = draft.forms.map(form => ({ ...defaultForm(t), ...form }));
           return draft;
         }, settings);
-        site.assets.push({ path: imagePath, mime: 'image/webp', data: entry.photo[2] });
+        // Данные фото читаются при сборке, а не из копии `entry.photo`: в сборке фото загружаются по требованию.
+        site.assets.push({ path: imagePath, mime: 'image/webp', data: photos[entry.category][entry.slot][2] });
         return validateSite(site);
       },
     };

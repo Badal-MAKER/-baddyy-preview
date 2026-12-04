@@ -67,7 +67,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
       await new Promise(resolve=>setTimeout(resolve,200));
     }
     browser=await engine.launch();
-    await checkTradeDesk(browser,base);
+    // Источник собран с интерфейсом main: тот же путь, что и на опубликованном сайте.
+    await checkTradeDesk(browser,base,true);
     console.log('PASS: Mendeleev Trade mobile demo, map filters, tranche, documents, draft and HTML export');
   }finally{await browser?.close();server.kill();}
 }

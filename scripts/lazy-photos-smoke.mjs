@@ -1,0 +1,146 @@
+#!/usr/bin/env node
+/**
+ * Шаг 4: фото шаблонов загружаются по требованию. Проверяет production-сборку (`dist`) без прокладок проверок main:
+ *   1. главная не запрашивает ни одного файла assets/photos/ и укладывается в бюджет передачи (текст в gzip,
+ *      по умолчанию 1.5 МБ);
+ *   2. каждый шаблон на чистой странице: `ensurePhotos(id)` по карте и сборка без заполнителей;
+ *   3. демо через интерфейс (`?demo=<id>`, по шаблону на нишу и шаблон без фото): нет заполнителей, изображения
+ *      декодируются, фото запрошены только у шаблона с фото;
+ *   4. «Использовать шаблон» создаёт проект с настоящими фото.
+ *   node scripts/lazy-photos-smoke.mjs [chromium|webkit] [--only=<id,…>]
+ */
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { extname, join, resolve, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
+
+const require = createRequire(import.meta.url);
+const playwright = require('playwright');
+const engine = playwright[process.argv[2] === 'webkit' ? 'webkit' : 'chromium'];
+const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice(7).split(',');
+const root = resolve(import.meta.dirname, '../dist');
+const PLACEHOLDER = 'UklGRgAAAABXRUJQVlA4IA==';
+// Сейчас главная ≈1.40 МБ (JS ядра и шаблонов без фото); бюджет ловит регресс. Цель ≈1 МБ — после ленивой загрузки кода шаблонов.
+const HOME_BUDGET = Number(process.env.BADDYY_HOME_BUDGET || 1.5e6);
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
+
+const server = createServer(async (req, res) => {
+  try {
+    let file = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    if (file !== root && !file.startsWith(root + sep)) throw new Error('outside');
+    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(await readFile(file));
+  } catch { res.writeHead(404).end(); }
+});
+server.listen(0, '127.0.0.1');
+await once(server, 'listening');
+const url = 'http://127.0.0.1:' + server.address().port + '/';
+const browser = await engine.launch();
+try {
+  // 1. Главная: без фото шаблонов, размер передачи в бюджете.
+  const home = await browser.newPage({ locale: 'en-US' });
+  const photos = []; let bytes = 0;
+  home.on('response', async (response) => {
+    if (response.url().includes('/assets/photos/')) photos.push(response.url());
+    const body = await response.body().catch(() => null);
+    // Текст хостинг отдаёт в gzip (GitHub Pages, Vercel); изображения — как есть.
+    if (body) bytes += /^(text|application\/(javascript|json|manifest))/.test(response.headers()['content-type'] ?? '') ? gzipSync(body).length : body.length;
+  });
+  await home.goto(url, { waitUntil: 'networkidle' });
+  await home.getByRole('button', { name: /^All \d+ templates$/ }).waitFor();
+  assert.deepEqual(photos, [], 'home page must not load template photos');
+  console.log(`Home: ${(bytes / 1e6).toFixed(2)} MB transferred (text gzip), 0 template photos`);
+  const templates = JSON.parse(await readFile(new URL('../src/catalogue/photo-map.json', import.meta.url), 'utf8'));
+  await home.close();
+
+  // 2. Все шаблоны: чистая страница, только ядро (assets/core-*.js), фото одного шаблона по карте, сборка без заполнителей.
+  //    Отдельная страница на шаблон: ранее загруженные модули не скрывают ошибку карты.
+  const core = (await readdir(join(root, 'assets'))).find((name) => /^core-[\w-]+\.js$/.test(name));
+  const probe = await browser.newContext();
+  const failures = [];
+  for (const id of only ?? Object.keys(templates)) {
+    const page = await probe.newPage();
+    await page.route(url + '__probe.html', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>probe</title>' }));
+    await page.goto(url + '__probe.html');
+    const result = await page.evaluate(async ({ core, id, placeholder }) => {
+      const api = await import('/assets/' + core);
+      await api.ensurePhotos(id);
+      const template = api.b5.find((item) => item.id === id);
+      const json = JSON.stringify([template.build({ locales: ['ru', 'en'] }), template.build({ locales: ['en', 'ru'] })]);
+      return { placeholder: json.includes(placeholder), photos: performance.getEntriesByType('resource').filter((r) => r.name.includes('/assets/photos/')).length };
+    }, { core, id, placeholder: PLACEHOLDER });
+    if (result.placeholder) failures.push(id + ': site still holds a photo placeholder');
+    if ((result.photos > 0) !== (templates[id].length > 0)) failures.push(id + ': photo requests ' + result.photos);
+    await page.close();
+  }
+  await probe.close();
+  assert.deepEqual(failures, []);
+  console.log(`On-demand photos verified for ${(only ?? Object.keys(templates)).length} templates (fresh page each)`);
+
+  // 3. Демо через интерфейс: по одному шаблону с фото на нишу и шаблон без фото.
+  const sample = only ?? await (async () => {
+    const page = await browser.newPage();
+    await page.goto(url);
+    const ids = await page.evaluate(async (core) => {
+      const api = await import('/assets/' + core);
+      const seen = new Set(); const pick = [];
+      for (const t of api.b5) if (!seen.has(t.category)) { seen.add(t.category); pick.push(t.id); }
+      return pick;
+    }, core);
+    await page.close();
+    return [...new Set([...ids, Object.keys(templates).find((id) => !templates[id].length)])];
+  })();
+  const list = sample;
+  let checked = 0;
+  for (const id of list) {
+    const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 } });
+    const loaded = new Set();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('response', (response) => { if (response.url().includes('/assets/photos/')) loaded.add(response.url()); });
+    await page.goto(url + '?demo=' + encodeURIComponent(id), { waitUntil: 'domcontentloaded' });
+    const dialog = page.getByRole('dialog', { name: /^Demo: / });
+    await dialog.waitFor();
+    const frame = dialog.locator('iframe');
+    await frame.waitFor({ timeout: 60000 });
+    const doc = await frame.getAttribute('srcdoc');
+    assert.ok(doc && !doc.includes(PLACEHOLDER), id + ': demo still holds a photo placeholder');
+    const broken = await dialog.frameLocator('iframe').locator('img').evaluateAll((images) =>
+      Promise.all(images.map((img) => (img.complete ? Promise.resolve() : new Promise((r) => { img.onload = img.onerror = r; }))
+        .then(() => (img.currentSrc && img.naturalWidth === 0 ? img.currentSrc.slice(0, 60) : null)))));
+    assert.deepEqual(broken.filter(Boolean), [], id + ': broken images in demo');
+    // Только фото этого шаблона: у шаблона без фото — ни одного запроса.
+    assert.equal(loaded.size > 0, templates[id].length > 0, id + ': photo requests ' + loaded.size);
+    assert.deepEqual(errors, [], id + ': page errors');
+    checked++;
+    await page.close();
+  }
+  console.log(`Demo dialogs with on-demand photos verified for ${checked} templates: ${list.join(', ')}`);
+
+  // 4. Создание проекта из шаблона с фото: проект открывается, в сохранённом сайте нет заполнителей.
+  const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 } });
+  const first = only?.find((id) => templates[id]?.length) ?? 'property-varenne';
+  await page.goto(url + '?demo=' + encodeURIComponent(first), { waitUntil: 'domcontentloaded' });
+  const dialog = page.getByRole('dialog', { name: /^Demo: / });
+  await dialog.getByRole('button', { name: 'Use template', exact: true }).click();
+  const simple = page.getByRole('button', { name: 'Choose Simple start', exact: true });
+  await simple.click({ timeout: 10000 }).catch(() => {});
+  await page.getByRole('banner').getByRole('button', { name: 'Projects', exact: true }).waitFor({ timeout: 30000 });
+  const saved = await page.evaluate(async () => {
+    const db = await new Promise((ok, fail) => { const r = indexedDB.open('webstudio-baddyy'); r.onsuccess = () => ok(r.result); r.onerror = fail; });
+    const names = [...db.objectStoreNames];
+    const tx = db.transaction(names[0], 'readonly');
+    const all = await new Promise((ok) => { const r = tx.objectStore(names[0]).getAll(); r.onsuccess = () => ok(r.result); });
+    return JSON.stringify(all);
+  });
+  assert.ok(saved.length > 10000 && !saved.includes(PLACEHOLDER), `created project must hold real photos (${saved.length} chars: ${saved.slice(0, 120)})`);
+  console.log(`Project created from ${first} with real photos (${(saved.length / 1e6).toFixed(2)} MB stored)`);
+  assert.ok(bytes <= HOME_BUDGET, `home page transfer ${bytes} exceeds ${HOME_BUDGET}`);
+} finally {
+  await browser.close();
+  server.close();
+}

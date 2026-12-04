@@ -7,7 +7,8 @@ import { flagshipCSS } from './styles.js';
 import { runFlagship } from './client.js';
 
 const variant='flagship';
-const reels={frame:{path:'/assets/img/frame-showreel.webm',data:reelData},'soft-structure':{path:'/assets/img/soft-structure.webm',data:structureReel}};
+// Геттеры вместо копий: в сборке видео загружаются по требованию (build/external-photos.ts), значение читается при сборке шаблона.
+const reels={frame:{path:'/assets/img/frame-showreel.webm',get data(){return reelData;}},'soft-structure':{path:'/assets/img/soft-structure.webm',get data(){return structureReel;}}};
 const script='('+runFlagship.toString()+')();';
 const textField=(key,ru,en,max=120,kind='text')=>({key,label:{ru,en},kind,max});
 export function registerFlagships(core) {
