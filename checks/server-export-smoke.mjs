@@ -70,6 +70,22 @@ try {
     env.WB_INSECURE_COOKIES = '1';
   }
   const php = (code, ...args) => execFileSync('php', ['-r', code, ...args], { cwd, env, encoding: 'utf8' });
+  const config = join(cwd, 'data/config.php');
+  const buildConfig = join(cwd, 'data/build-config.php');
+  let legacyConfig;
+  if (target === 'php') {
+    // Open the legacy fixture in its original layout from the first request.
+    // The fresh package contains both files, with credentials kept separately.
+    assert.deepEqual(Object.keys(JSON.parse(php("echo json_encode(require 'data/config.php');"))).sort(),
+      ['secret', 'setupTokenHash']);
+    assert.ok(JSON.parse(php("echo json_encode(require 'data/build-config.php');")).defaultLocale);
+    legacyConfig = php(`
+      $settings = array_replace(require 'data/build-config.php', require 'data/config.php');
+      echo "<?php return " . var_export($settings, true) . ";";
+    `);
+    await writeFile(config, legacyConfig);
+    await rm(buildConfig);
+  }
   const address = 'http://127.0.0.1:8176';
   const command = target === 'php'
     ? ['php', '-d', 'opcache.enable_cli=0', '-S', '127.0.0.1:8176']
@@ -109,8 +125,6 @@ try {
   assert.equal(saved.message, marker);
   console.log(target + ' production files served both languages and stored the submitted lead');
   if (target === 'php') {
-    const config = join(cwd, 'data/config.php');
-    const buildConfig = join(cwd, 'data/build-config.php');
     const store = join(cwd, 'data/site.sqlite');
     const bootstrap = "require 'inc/bootstrap.php'; ";
     const readRuntime = () => JSON.parse(php(bootstrap + `
@@ -129,14 +143,6 @@ try {
     const fresh = readRuntime();
     assert.equal(fresh.locale, 'en');
     assert.ok(fresh.secret && fresh.setupTokenHash);
-    // Recreate the layout of an installed legacy export, with its generated
-    // settings and credentials in the same config.php.
-    const legacyConfig = php(`
-      $settings = array_replace(require 'data/build-config.php', require 'data/config.php');
-      echo "<?php return " . var_export($settings, true) . ";";
-    `);
-    await writeFile(config, legacyConfig);
-    await rm(buildConfig);
     const backup = php(bootstrap + `
       wb_save_users([['login' => 'release-admin', 'role' => 'admin', 'hash' => password_hash('local-test-password', PASSWORD_DEFAULT), 'created' => gmdate('c')]]);
       wb_kv_set_json('sys.integrations', ['gaId' => 'G-LOCALTEST']);
