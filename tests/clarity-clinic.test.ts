@@ -14,6 +14,9 @@ describe('Clarity Clinic', () => {
     expect(site.collections.find(collection => collection.id === 'care-options')?.items).toHaveLength(5);
     expect(site.pages.slice(0,6).map(page => page.slug)).toEqual(['', 'specialties', 'check-ups', 'locations', 'patients', 'prices']);
     expect(site.pages.filter(page => page.slug.startsWith('care-'))).toHaveLength(5);
+    expect(site.pages.filter(page => page.slug.startsWith('specialty-'))).toHaveLength(5);
+    expect(site.pages).toHaveLength(24);
+    expect(site.pages.every(page => page.sections[0]?.variant === 'clarity-clinic')).toBe(true);
   });
 
   it.each(['html', 'php', 'next'] as const)('packages the booking widget for %s', async target => {
@@ -26,6 +29,8 @@ describe('Clarity Clinic', () => {
       const ext = target === 'php' ? 'php' : 'html';
       expect(result.files.get(`index.${ext}`)).toContain('Doctor, symptom or service');
       expect(result.files.get(`ru/index.${ext}`)).toContain('Подберите время приёма');
+      expect(result.files.get(`prices/index.${ext}`)).toContain('data-table-coverage');
+      expect(result.files.get(`billing/index.${ext}`)).toContain('Sample statement');
     }
   });
 });
