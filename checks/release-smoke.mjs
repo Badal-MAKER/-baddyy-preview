@@ -293,6 +293,7 @@ try {
       await frame.getByText('Your bag is empty.').waitFor();
     }
     await demo.getByRole('button',{name:'Use template',exact:true}).click();
+    await approved.getByRole('button',{name:'Choose Simple start',exact:true}).click();
     await approved.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).waitFor();
     const id = await approved.evaluate(async () => (await import('/assets/index-BIh05mbW.js')).g().site.meta.templateId);
     assert.equal(id, niche === 'events' ? 'currents-27' : 'vesper-lab');
@@ -398,6 +399,7 @@ try {
   await shared.getByRole('button', {name:/^View demo:/}).first().click();
   const selectedDemo = shared.getByRole('dialog', {name:/^Demo:/});
   await selectedDemo.getByRole('button', {name:'Use template', exact:true}).click();
+  await shared.getByRole('button',{name:'Choose Simple start',exact:true}).click();
   const projectsButton = shared.getByRole('banner').getByRole('button', {name:'Projects', exact:true});
   await projectsButton.click();
   await shared.getByRole('button', {name:/^Continue editing ·/}).waitFor();

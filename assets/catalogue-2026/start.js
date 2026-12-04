@@ -1,3 +1,4 @@
+import { mountWorkspace } from "./workspace.js";
 import { registerOrbitPulse } from '../orbit-pulse/template.js';
 import { registerPopArcade } from '../pop-arcade/template.js';
 import { registerVortex } from '../vortex/template.js';
@@ -64,3 +65,5 @@ registerVortex(app);
 registerPopArcade(app);
 
 registerOrbitPulse(app);
+
+mountWorkspace();

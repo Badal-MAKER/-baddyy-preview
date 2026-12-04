@@ -1,3 +1,4 @@
+import { WorkspaceMode, applyWorkspaceMode, mayUsePro } from './workspace-mode.js';
 import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
 import { previewMetadata as agencyPreviews } from '../agency/preview-metadata.js';
 import { previewMetadata as realtyPreviews } from '../realty-studios/preview-metadata.js';
@@ -198,8 +199,29 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
   const counts = new Map(niches.map(({id}) => [id, templates.filter(template => template.category === id).length]));
   const action = (label, click, props = {}) => h('button', { type: 'button', onClick: click, ...props, children: label });
 
-  const useTemplate = async template => {
-    if (await createProject(template.id)) route.finishCreation();
+  const [selectedTemplate, selectTemplate] = runtime.useState(null);
+  const [creating, setCreating] = runtime.useState(false);
+  const inProgress = runtime.useRef(false);
+  const useTemplate = template => selectTemplate(template);
+  const selectMode = async mode => {
+    if (!selectedTemplate || inProgress.current) return;
+    if (mode === 'pro' && !mayUsePro()) {
+      selectTemplate(null);
+      applyWorkspaceMode('pro');
+      return;
+    }
+    inProgress.current = true;
+    setCreating(true);
+    try {
+      if (await createProject(selectedTemplate.id)) {
+        applyWorkspaceMode(mode);
+        route.finishCreation();
+      }
+    } finally {
+      selectTemplate(null);
+      inProgress.current = false;
+      setCreating(false);
+    }
   };
 
   return hs(Fragment, {children: [
@@ -267,6 +289,8 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
       !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
     ]}),
     route.demo && h(Demo, {tpl:route.demo, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
-      onUse:() => useTemplate(route.demo)}, route.demo.id)
+      onUse:() => useTemplate(route.demo)}, route.demo.id),
+    selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
+      onClose:() => selectTemplate(null), onChoose:selectMode}, selectedTemplate.id)
   ]});
 }
