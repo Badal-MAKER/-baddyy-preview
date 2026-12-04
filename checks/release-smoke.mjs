@@ -51,8 +51,13 @@ async function checkShell(page, url) {
   });
   assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).flexWrap), 'nowrap');
   assert.equal(await page.locator('header').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
-  assert.equal(await page.locator('.baddyy-ws').isVisible(), (page.viewportSize()?.width ?? 0) > 370);
-  assert.equal(await page.locator('.baddyy-wordmark b').textContent(), 'baddyy');
+  const brand = page.locator('header .baddyy-logo img');
+  assert.equal(await brand.getAttribute('alt'), 'baddyy site builder');
+  assert.equal(await brand.getAttribute('src'), './baddyy-brand.jpg');
+  assert.equal(await brand.evaluate(img => {
+    const {width,height} = img.parentElement.getBoundingClientRect();
+    return width > height * 4 && width <= innerWidth;
+  }), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.getByRole('banner').getByRole('button', { name: 'Plans', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: /plans/i });

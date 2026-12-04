@@ -37,4 +37,6 @@ for key in ('assets','blocks'):
   parts.append(script(f'catalogue-{key}-{index}',value))
 data=script('catalogue-data',catalogue)+'\n'+'\n'.join(parts)
 transfer=(p.parent/'assets/catalogue-2026/project-transfer.js').read_text().replace('</script','<\\/script')
-(p/'Baddyy-Constructor.html').write_text(shell.replace('@@RUNTIME@@',runtime).replace('@@TRANSFER@@',transfer).replace('@@CATALOGUE@@',script('catalogue-revision',revision)+'\n'+data))
+logo=base64.b64encode((p.parent/'baddyy-brand.jpg').read_bytes()).decode()
+brand_css=(p.parent/'assets/catalogue-2026/brand.css').read_text()
+(p/'Baddyy-Constructor.html').write_text(shell.replace('@@BRAND_CSS@@',brand_css).replace('@@LOGO@@','data:image/jpeg;base64,'+logo).replace('@@RUNTIME@@',runtime).replace('@@TRANSFER@@',transfer).replace('@@CATALOGUE@@',script('catalogue-revision',revision)+'\n'+data))

@@ -25,9 +25,6 @@
 @media (min-width:1000px) { .baddyy-card-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:370px) {
   .baddyy-filters { grid-template-columns:minmax(0,1fr); }
-  #root header:has(>h1) .baddyy-logo { gap:5px; }
-  #root header:has(>h1) .baddyy-logo img { width:29px; height:29px; }
-  #root header:has(>h1) .baddyy-wordmark b { font-size:23px; }
 }
 
 #root header .baddyy-logo:focus-visible { outline:2px solid var(--blue); outline-offset:4px; border-radius:6px; }

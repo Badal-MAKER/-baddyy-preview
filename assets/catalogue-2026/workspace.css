@@ -72,3 +72,5 @@
 }
 .baddyy-project-errors:not(:empty) {margin-block: .65rem}
 .baddyy-project-errors ul {padding-inline-start: 1.25rem; list-style: disc}
+
+.baddyy-editor-brand{--baddyy-brand-width:148px}

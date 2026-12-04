@@ -100,25 +100,17 @@ body.bg-slate-950{background:var(--paper);color:var(--ink);font-family:system-ui
 #root header:has(>h1)>button:nth-of-type(3){order:1}
 #root header:has(>h1)>button:nth-of-type(1){order:2}
 #root header:has(>h1)>button:nth-of-type(2){order:3}
-#root header:has(>h1) .baddyy-logo{
- display:inline-flex;align-items:center;vertical-align:middle;gap:10px;white-space:nowrap;
- font-family:system-ui,-apple-system,sans-serif
-}
-#root header:has(>h1) .baddyy-logo img{flex:none;width:36px;height:36px}
-.baddyy-wordmark{display:flex;flex-direction:column;line-height:1}
-.baddyy-ws{font-size:11px;font-weight:500;color:#4a4e63;margin-bottom:2px}
+#root header:has(>h1) .baddyy-logo{display:inline-flex;align-items:center;vertical-align:middle;min-height:44px}
 #root header:has(>h1)>h1:has(.baddyy-logo){flex-shrink:0;overflow:visible}
-.baddyy-wordmark b{font-size:26px;line-height:1.22;font-weight:700;letter-spacing:-.04em;color:#000}
-@media(max-width:370px){.baddyy-ws{display:none}}
-    </style>
-    <link rel="stylesheet" href="./assets/catalogue-2026/catalogue-view.css?release=entry-flow">
+</style>
+    <link rel="stylesheet" href="./assets/catalogue-2026/brand.css">
+    <link rel="stylesheet" href="./assets/catalogue-2026/catalogue-view.css?release=brand">
     <link rel="stylesheet" href="./assets/catalogue-2026/workspace.css?release=release-audit">
   </head>
   <body class="bg-slate-950">
     <div id="root"></div>
     <main id="baddyy-startup">
-      <img src="./baddyy-mark.svg" width="44" height="44" alt="">
-      <strong>webstudio Baddyy</strong>
+      <span class="baddyy-brand-window" style="--baddyy-brand-width:210px"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="baddyy site builder"></span>
       <p id="baddyy-startup-status" role="status">Открываем Baddyy…</p>
       <p id="baddyy-startup-retry" hidden><a href="./">Повторить загрузку / Retry</a></p>
     </main>
@@ -136,11 +128,7 @@ body.bg-slate-950{background:var(--paper);color:var(--ink);font-family:system-ui
     </script>
     <template id="baddyy-logo">
       <a class="baddyy-logo" href="./" data-baddyy-home aria-label="webstudio Baddyy">
-        <img src="./baddyy-mark.svg" width="36" height="36" alt="">
-        <span class="baddyy-wordmark">
-          <small class="baddyy-ws">webstudio</small>
-          <b>baddyy</b>
-        </span>
+        <span class="baddyy-brand-window"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="baddyy site builder"></span>
       </a>
     </template>
     <script>

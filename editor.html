@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>webstudio Baddyy</title>
+<link rel="stylesheet" href="./assets/catalogue-2026/brand.css">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +65,7 @@ body.preview .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .logo{display:flex;align-items:center;gap:9px;font-family:"Onest",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap;background:none;border:0;padding:0;min-height:44px;overflow:hidden;color:#000}
 .logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#000;color:#fff;font-size:13px;flex:none;letter-spacing:-.5px}
 .logo span{overflow:hidden;text-overflow:ellipsis}
-.logo em{font-style:normal}
+.logo{--baddyy-brand-width:clamp(142px,44vw,205px)}
 .sp{flex:1}
 .lang{min-height:44px;padding:0 8px;border:0;background:none;font-weight:500;font-size:15px;color:#000}
 .lang:hover{color:var(--blue)}
@@ -74,7 +76,7 @@ body.preview .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:370px){.logo .w{display:none}}
 </style>
 <header class="top"><div class="wrap">
-  <button class="logo" id="home" aria-label="На главную"><b>&lt;B&gt;</b><span><span class="w">webstudio </span><em>Baddyy</em></span></button>
+  <button class="logo" id="home" aria-label="На главную"><span class="baddyy-brand-window"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="baddyy site builder"></span></button>
   <div class="sp"></div>
   <button class="lang" id="lang" aria-label="Язык интерфейса">EN</button>
   <button class="tbtn" data-modal="plans">Тарифы</button>
