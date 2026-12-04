@@ -243,28 +243,33 @@ export function runOrbitPulse(){
     $('reset').onclick=()=>{
      Object.assign(camera,initial);target=null;showSelected();syncZoom();requestDraw();
     };
+    function canvasPoint(event){
+     const box=canvas.getBoundingClientRect();
+     return {x:(event.clientX-box.left)*canvas.clientWidth/(box.width||1),y:(event.clientY-box.top)*canvas.clientHeight/(box.height||1)};
+    }
     gesture.addEventListener('pointerdown',event=>{
      if(drag||!event.isPrimary||event.button!==0)return;
-     const box=canvas.getBoundingClientRect();
-     if(!geometry||Math.hypot(event.clientX-box.left-geometry.cx,event.clientY-box.top-geometry.cy)>geometry.r+22)return;
-     target=null;drag={id:event.pointerId,lastX:event.clientX,lastY:event.clientY,x:event.clientX,y:event.clientY,moved:false};
+     const {x,y}=canvasPoint(event);
+     if(!geometry||Math.hypot(x-geometry.cx,y-geometry.cy)>geometry.r+22)return;
+     target=null;drag={id:event.pointerId,lastX:x,lastY:y,x,y,moved:false};
      try{gesture.setPointerCapture(event.pointerId)}catch{}
      gesture.classList.add('dragging');requestDraw();
     });
     gesture.addEventListener('pointermove',event=>{
      if(!drag||event.pointerId!==drag.id)return;
-     if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>5)drag.moved=true;
+     const {x,y}=canvasPoint(event);
+     if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)>5)drag.moved=true;
      if(!drag.moved)return;
      const sensitivity=55/(geometry?.r||160);
-     camera.lon=wrap(camera.lon-(event.clientX-drag.lastX)*sensitivity);
-     camera.lat=clamp(camera.lat+(event.clientY-drag.lastY)*sensitivity,-85,85);
-     drag.lastX=event.clientX;drag.lastY=event.clientY;requestDraw();
+     camera.lon=wrap(camera.lon-(x-drag.lastX)*sensitivity);
+     camera.lat=clamp(camera.lat+(y-drag.lastY)*sensitivity,-85,85);
+     drag.lastX=x;drag.lastY=y;requestDraw();
     });
     function release(event,select){
      if(!drag||drag.id!==event.pointerId)return;
      const moved=drag.moved;drag=null;gesture.classList.remove('dragging');
      if(select&&!moved){
-      const box=canvas.getBoundingClientRect(),x=event.clientX-box.left,y=event.clientY-box.top;
+      const {x,y}=canvasPoint(event);
       let hit=null,best=22;
       for(const item of visible){
        const distance=Math.hypot(item.x-x,item.y-y);
@@ -342,6 +347,14 @@ export function runOrbitPulse(){
     passport.addEventListener('close',()=>{if(selected)$('cta').focus()});
     $('copy').onclick=async()=>{
      const input=$('passport-coords'),value=input.value;
+     input.focus();input.select();
+     try{
+      if(document.execCommand('copy')){
+       $('copy-result').textContent='Координаты скопированы.';
+       $('copy').focus();
+       return;
+      }
+     }catch{}
      try{
       if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
       await navigator.clipboard.writeText(value);

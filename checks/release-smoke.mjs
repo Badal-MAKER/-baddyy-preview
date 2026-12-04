@@ -253,7 +253,7 @@ try {
   const categoryLinks = categories.getByRole('link');
   assert.equal(await categoryLinks.count(), 13);
   const counts = await categories.locator('.baddyy-niche-count').allTextContents();
-  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 256);
+  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 257);
   const inventory = await page.evaluate(async () => {
     const { b5: templates } = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id).sort();
@@ -317,9 +317,9 @@ try {
     await page.getByRole('button', {name:'View demo: ' + name, exact:true}).waitFor();
   }
   await page.goBack();
-  const agencyLink = categories.getByRole('link', {name:'Agency / services 22', exact:true});
+  const agencyLink = categories.getByRole('link', {name:'Agency / services 23', exact:true});
   await agencyLink.click();
-  await page.getByText('1–6 of 22', {exact:true}).waitFor();
+  await page.getByText('1–6 of 23', {exact:true}).waitFor();
   await page.getByRole('button', {name:'View demo: POP-ARCADE STUDIO', exact:true}).waitFor();
   for (const name of ['Imprint Office','Flow Frame','Signal Metric','Index Office','Variant Lab']) {
     await page.getByRole('button', {name:'View demo: ' + name, exact:true}).waitFor();
@@ -461,9 +461,11 @@ try {
   assert.equal(await page.getByRole('textbox', { name: 'Item label', exact: true }).first().inputValue(), menuLabel);
   await editorHeader.getByRole('button', { name: 'Export', exact: true }).click();
   assert.equal(await page.getByText('Export passport', { exact: true }).count(), 3);
-  page.once('dialog', dialog => dialog.accept());
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export ZIP', exact: true }).click();
+  const approval = page.locator('.baddyy-action-dialog[open]');
+  await Promise.race([downloading, approval.waitFor()]);
+  if (await approval.isVisible()) await approval.getByRole('button', {name:'Continue'}).click();
   const archive = join(scratch, 'site.zip');
   await (await downloading).saveAs(archive);
   execFileSync('unzip', ['-tq', archive]);
@@ -664,9 +666,11 @@ try {
     await sample.getByRole('button', { name: 'Import project', exact: true }).click();
     await (await picker).setFiles({ name: 'example.site.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(example)) });
     await sample.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
-    sample.once('dialog', dialog => dialog.accept());
     const download = sample.waitForEvent('download');
     await sample.getByRole('button', { name: 'Export ZIP', exact: true }).click();
+    const approval = sample.locator('.baddyy-action-dialog[open]');
+    await Promise.race([download, approval.waitFor()]);
+    if (await approval.isVisible()) await approval.getByRole('button', {name:'Continue'}).click();
     const file = 'baddyy-html-example.zip';
     await (await download).saveAs(file);
     execFileSync('unzip', ['-tq', file]);

@@ -1,15 +1,21 @@
-import { cv as setNativeMode, g as getNativeState } from '../index-BIh05mbW.js';
+import { aD as setNativePreferences, g as getState } from '../index-BIh05mbW.js';
 
 const orbit = 'orbit-pulse-explorer';
 const interactive = /^(?:pop-arcade|vortex|flagship-|commerce-|agency-|property-|medical-|currents-|vesper-|phase-|lime-|b2b-aether)/;
 
+const preferenceKey = () => 'baddyy-workspace-mode-v2:' + (getState().site?.id || 'default');
+
 export function applyWorkspaceMode(mode) {
-  setNativeMode(mode === 'pro' ? 'pro' : 'beginner');
-  return getNativeState().mode === (mode === 'pro' ? 'pro' : 'beginner');
+  const next = mode === 'pro' ? 'pro' : 'simple';
+  try { localStorage.setItem(preferenceKey(), next); } catch {}
+  return setNativePreferences({mode: next === 'pro' ? 'pro' : 'beginner'});
 }
 
-export function mayUsePro() {
-  return Boolean(getNativeState().ent?.can('mode.pro'));
+export function restoreWorkspaceMode() {
+  try {
+    const mode = localStorage.getItem(preferenceKey());
+    if (mode === 'pro' || mode === 'simple') applyWorkspaceMode(mode);
+  } catch {}
 }
 
 export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose, busy }) {
@@ -42,7 +48,6 @@ export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose,
     h('p',{className:'baddyy-workspace-eyebrow',children:pro ? t('Структура, стили и блоки','Structure, styles and sections') : t('Только данные и настройки','Content and settings')}),
     h('h3',{children:pro?t('Гибкая настройка','Flexible editing'):t('Простой старт','Simple start')}),
     h('ul',{children:[...fields,...(pro?advanced:[])].map(line=>h('li',{children:line},line))}),
-    pro && !mayUsePro() && h('p',{className:'baddyy-workspace-plan',children:t('Режим доступен на тарифах Pro и Studio.','Available on Pro and Studio.')}),
     h('button',{type:'button',className:'baddyy-workspace-choice',disabled:busy,onClick:()=>onChoose(pro?'pro':'simple'),
       children:pro?t('Выбрать Гибкую настройку','Choose Flexible editing'):t('Выбрать Простой старт','Choose Simple start')})
   ]});

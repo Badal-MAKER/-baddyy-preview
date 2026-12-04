@@ -31,3 +31,27 @@
  .app-workspace-shell[data-baddyy-workspace-tab="structure"]>div>aside:first-child,.app-workspace-shell[data-baddyy-workspace-tab="panel"]>div>aside:last-child{width:100%!important}
 }
 @media(max-width:600px){.baddyy-workspace-mode-grid{grid-template-columns:1fr}.app-workspace-shell{overflow-x:hidden}.app-workspace-shell>header{overflow-wrap:anywhere}}
+
+/* Fixed-size icon and text controls remain usable at narrow widths. */
+#root header button[aria-label="Language"],
+#root .app-workspace-shell button,
+#root .app-workspace-shell select,
+#root .baddyy-catalogue button {
+ min-width:44px;
+ min-height:44px;
+}
+#root .app-workspace-shell,
+#root .app-workspace-shell [class*="bg-slate-900"] {
+ background-color:#f8fafc;
+ color:#14213f;
+}
+#root .app-workspace-shell :is(aside,header) [class*="text-slate-400"] {color:#405379}
+#root .app-workspace-shell :is(aside,header) :is([class*="text-white"],[class*="text-slate-100"]) {color:#193560}
+#root .app-workspace-shell :is(aside,header) [class*="bg-slate-800"] {background-color:#edf3ff;color:#193560}
+.baddyy-action-dialog {max-width:36rem}
+.baddyy-action-dialog h2 {font-size:1.2rem;margin-bottom:1rem}
+.baddyy-action-dialog input {width:100%;min-height:44px;border:1px solid #9db5ec;border-radius:10px;padding:8px;background:#fff;color:#14213f}
+.baddyy-action-buttons {display:flex;gap:.5rem;margin-top:1rem;justify-content:flex-end}
+.baddyy-action-buttons .baddyy-workspace-choice {margin-top:0}
+.baddyy-project-data h2 {margin-bottom:.6rem}
+.baddyy-project-data textarea {width:100%;min-height:14rem;max-height:50dvh;padding:.75rem;resize:vertical;border:1px solid #9db5ec;border-radius:10px;font:14px/1.5 ui-monospace,monospace}

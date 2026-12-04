@@ -1,4 +1,6 @@
-import { g as getState, ct as closeProject, aD as settings, av as plans } from '../index-BIh05mbW.js';
+import { g as getState, ct as closeProject, aD as settings, av as plans, e as applySite } from '../index-BIh05mbW.js';
+import { applyWorkspaceMode, restoreWorkspaceMode } from './workspace-mode.js';
+import { readProjectState, restoreProjectState, showProjectData } from './project-state.js';
 import { downloadProject } from './workspace-export.js';
 
 const tabs = ['structure', 'canvas', 'panel'];
@@ -8,6 +10,15 @@ function mountTools(nav) {
   const shell = nav.parentElement;
   initialized.add(nav);
   shell.classList.add('app-workspace-shell');
+  restoreWorkspaceMode();
+  shell.addEventListener('click', event => {
+    const toggle = event.target.closest('button[aria-pressed]');
+    if (!toggle || !toggle.closest('header')) return;
+    const label = toggle.textContent.trim();
+    if (!['Новичок', 'Профи', 'Beginner', 'Pro'].includes(label)) return;
+    event.stopPropagation();
+    applyWorkspaceMode(label === 'Профи' || label === 'Pro' ? 'pro' : 'simple');
+  }, true);
   const tools = document.createElement('section');
   tools.dataset.baddyyEditorTools = '';
   const brand = document.createElement('strong');
@@ -26,7 +37,7 @@ function mountTools(nav) {
   const go = catalogue => {
     closeProject();
     const destination = new URL(location.href);
-    destination.search = catalogue ? '?view=catalogue' : '';
+    destination.search = catalogue ? '?view=templates' : '';
     destination.hash = '';
     try {
       history.replaceState(history.state, '', destination);
@@ -40,14 +51,27 @@ function mountTools(nav) {
   add('catalogue', () => go(true));
   add('language', () => settings({lang: getState().lang === 'ru' ? 'en' : 'ru'}));
   add('plans', () => plans());
-  add('export', () => {
-    const {site, ent, lang} = getState();
+  add('data', () => {
+    const {site, mode, lang} = getState();
+    if (!site || mode !== 'pro') return;
+    showProjectData(readProjectState(site, mode), lang, async patch => {
+      const current = getState().site;
+      if (current?.id !== site.id) throw new Error(lang === 'ru' ? 'Открыт другой проект' : 'A different project is open');
+      await applySite(restoreProjectState(patch, current));
+      await applyWorkspaceMode(patch.mode);
+    });
+  });
+  const exportButton = add('export', async () => {
+    const {site, ent, lang, mode} = getState();
     if (!site || !ent.can('export.html')) return plans('export.html');
     try {
-      downloadProject(site, lang);
+      exportButton.disabled = true;
+      await downloadProject(site, lang, mode);
       status.textContent = lang === 'ru' ? 'HTML готов к скачиванию.' : 'HTML is ready to download.';
     } catch (error) {
       status.textContent = (lang === 'ru' ? 'Ошибка экспорта: ' : 'Export failed: ') + error.message;
+    } finally {
+      exportButton.disabled = false;
     }
   });
   tools.append(status);
@@ -71,10 +95,11 @@ export function mountWorkspace() {
     if (!nav) return;
     if (!initialized.has(nav)) mountTools(nav);
     const labels = getState().lang === 'ru'
-      ? {home:'На главную',catalogue:'← В каталог',language:'EN',plans:'Тарифы',export:'Скачать HTML'}
-      : {home:'Home',catalogue:'← Catalogue',language:'RU',plans:'Plans',export:'Download HTML'};
+      ? {home:'На главную',catalogue:'← В каталог',language:'EN',plans:'Тарифы',data:'Данные проекта',export:'Скачать HTML'}
+      : {home:'Home',catalogue:'← Catalogue',language:'RU',plans:'Plans',data:'Project data',export:'Download HTML'};
     for (const button of nav.parentElement.querySelectorAll('[data-tool-label]')) {
       const text = labels[button.dataset.toolLabel];
+      if (button.dataset.toolLabel === 'data') button.hidden = getState().mode !== 'pro';
       if (button.textContent !== text) button.textContent = text;
     }
   });

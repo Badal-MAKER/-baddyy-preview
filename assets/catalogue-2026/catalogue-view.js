@@ -1,4 +1,4 @@
-import { WorkspaceMode, applyWorkspaceMode, mayUsePro } from './workspace-mode.js';
+import { WorkspaceMode, applyWorkspaceMode } from './workspace-mode.js';
 import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
 import { previewMetadata as agencyPreviews } from '../agency/preview-metadata.js';
 import { previewMetadata as realtyPreviews } from '../realty-studios/preview-metadata.js';
@@ -85,7 +85,7 @@ export function useCatalogueRoute(React, templates) {
   function navigate(params, { replace = false, state = null, target } = {}) {
     const next = localUrl(params);
     if (target) pending.current = { id: target };
-    history[replace ? 'replaceState' : 'pushState'](state, '', next);
+    try { history[replace ? 'replaceState' : 'pushState'](state, '', next); } catch {}
     setHref(next.href);
   }
 
@@ -124,7 +124,7 @@ export function useCatalogueRoute(React, templates) {
   function openDemo(template, source) {
     const origin = { id: source.id, y: window.scrollY };
     source.focus({ preventScroll: true });
-    history.replaceState({ ...history.state, baddyyReturn: origin }, '');
+    try { history.replaceState({ ...history.state, baddyyReturn: origin }, ''); } catch {}
     navigate({ demo: 'template:' + template.id, demoPage: source.dataset.demoPage || '' }, { state: { baddyyDemo: true, origin } });
   }
   function closeDemo() {
@@ -155,11 +155,13 @@ export function useCatalogueRoute(React, templates) {
   };
 }
 
+const belongsTo = (template, niche) => template.category === niche || template.secondaryCategory === niche;
+
 function matches(templates, niches, query, niche, lang) {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   const localized = new Map(niches.map(n => [n.id, n]));
   return templates.flatMap(template => {
-    if (niche && template.category !== niche) return [];
+    if (niche && !belongsTo(template, niche)) return [];
     if (!terms.length) return [{ template, score: 0 }];
     const category = localized.get(template.category);
     const secondary = localized.get(template.secondaryCategory);
@@ -196,7 +198,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
   const recent = projects.reduce((latest, project) =>
     !latest || Date.parse(project.updatedAt) > Date.parse(latest.updatedAt) ? project : latest, null);
   const tip = route.demo && examples.find(([, title]) => titled([route.demo], title));
-  const counts = new Map(niches.map(({id}) => [id, templates.filter(template => template.category === id).length]));
+  const counts = new Map(niches.map(({id}) => [id, templates.filter(template => belongsTo(template, id)).length]));
   const action = (label, click, props = {}) => h('button', { type: 'button', onClick: click, ...props, children: label });
 
   const [selectedTemplate, selectTemplate] = runtime.useState(null);
@@ -205,16 +207,11 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
   const useTemplate = template => selectTemplate(template);
   const selectMode = async mode => {
     if (!selectedTemplate || inProgress.current) return;
-    if (mode === 'pro' && !mayUsePro()) {
-      selectTemplate(null);
-      applyWorkspaceMode('pro');
-      return;
-    }
     inProgress.current = true;
     setCreating(true);
     try {
       if (await createProject(selectedTemplate.id)) {
-        applyWorkspaceMode(mode);
+        await applyWorkspaceMode(mode);
         route.finishCreation();
       }
     } finally {

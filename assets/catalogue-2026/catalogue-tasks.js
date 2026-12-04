@@ -98,7 +98,7 @@ function clearClosedDemoLink() {
     if (queryTask() === activeTask) {
       const url = new URL(location.href);
       url.searchParams.delete('demo');
-      history.replaceState(history.state, '', url);
+      try { history.replaceState(history.state, '', url); } catch {}
     }
     activeTask = null;
     demoWasOpen = false;
@@ -124,7 +124,7 @@ panel.addEventListener('click', event => {
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const url = taskUrl(link.dataset.catalogueDemo);
-  if (location.href !== url.href) history.pushState(null, '', url);
+  try { if (location.href !== url.href) history.pushState(null, '', url); } catch {}
   selectedTask = link.dataset.catalogueDemo;
   sync();
 });
