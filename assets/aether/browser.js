@@ -133,7 +133,7 @@ export function runAether() {
         url.searchParams.set('quote',result.values.join(','));
         const input=panel.querySelector('[data-ae-share-url]');
         input.hidden=false;input.value=url.href;input.focus();input.select();
-        navigator.clipboard?.writeText(url.href).catch(()=>{});
+        try { navigator.clipboard?.writeText(url.href).catch(()=>{}); } catch {}
       }
     } else if(button.matches('[data-ae-role]')) {
       const panel=button.closest('[data-aether="hero"]');

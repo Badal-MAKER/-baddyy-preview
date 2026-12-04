@@ -4,13 +4,15 @@ import { readProjectState, restoreProjectState } from './project-state.js';
 
 const serialize = value => JSON.stringify(value).replace(/</g, '\\u003c');
 
-function navigate(pages, token) {
+function navigate(pages, token, embeddedMedia) {
   let frame = document.querySelector('iframe');
   function open() {
     const key = location.hash.slice(1);
     const page = pages.find(item => item.path === key) || pages[0];
     const next = frame.cloneNode(false);
-    next.srcdoc = page.html;
+    next.srcdoc = embeddedMedia.length
+      ? page.html.replace(/baddyy-embedded:\/\/(\d+)\//g, (_, index) => embeddedMedia[Number(index)] || '')
+      : page.html;
     frame.replaceWith(next);
     frame = next;
   }
@@ -42,7 +44,7 @@ function frameNavigation(token, paths, current) {
   });
 }
 
-export function buildProjectHTML(site, lang, additionalAssets = new Map()) {
+function renderExportPages(site, lang, additionalAssets = new Map()) {
   const plan = enumeratePages(site, 'preview');
   const entries = plan.filter(entry => entry.locale === lang).concat(plan.filter(entry => entry.locale !== lang));
   if (!entries.length) throw new Error('No pages to export');
@@ -52,9 +54,11 @@ export function buildProjectHTML(site, lang, additionalAssets = new Map()) {
   const css = siteStyles(site);
   const dataURLs = new Map(additionalAssets);
   const types = {svg:'image/svg+xml',webp:'image/webp',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',avif:'image/avif',woff2:'font/woff2'};
-  for (const [name, bytes] of siteAssets(site)) {
+  for (const [name, value] of siteAssets(site)) {
     const type = types[name.split('.').pop().toLowerCase()];
     if (!type) continue;
+    const bytes = typeof value === 'string' ? new TextEncoder().encode(value)
+      : value instanceof Uint8Array ? value : new Uint8Array(value);
     let binary = '';
     for (let offset = 0; offset < bytes.length; offset += 8192) binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
     dataURLs.set('/' + name, 'data:' + type + ';base64,' + btoa(binary));
@@ -77,21 +81,37 @@ export function buildProjectHTML(site, lang, additionalAssets = new Map()) {
     document.body.append(script);
     return {path:paths[i],html:'<!doctype html>' + document.documentElement.outerHTML};
   });
+  return {pages, token, locale:entries[0].locale};
+}
+
+function assembleExport(site, {pages, token, locale}) {
   if (pages.length === 1) return pages[0].html;
+  const embeddedMedia = [];
+  const knownMedia = new Map();
+  const assets = /data:(?:image|audio|video|font)\/[a-z0-9.+-]+;base64,[a-z0-9+/=]{1024,}/gi;
+  const documents = pages.map(page => ({...page,html:page.html.replace(assets, value => {
+    if (!knownMedia.has(value)) {
+      knownMedia.set(value, embeddedMedia.length);
+      embeddedMedia.push(value);
+    }
+    return 'baddyy-embedded://' + knownMedia.get(value) + '/';
+  })}));
   const outer = new DOMParser().parseFromString('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}</style></head><body><iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" title="Website"></iframe></body></html>', 'text/html');
   outer.title = site.meta.name || 'Website';
-  outer.documentElement.lang = entries[0].locale;
+  outer.documentElement.lang = locale;
   const script = outer.createElement('script');
-  script.textContent = '(' + navigate.toString() + ')(' + serialize(pages) + ',' + serialize(token) + ');';
+  script.textContent = '(' + navigate.toString() + ')(' + serialize(documents) + ',' + serialize(token) + ',' + serialize(embeddedMedia) + ');';
   outer.body.append(script);
   return '<!doctype html>' + outer.documentElement.outerHTML;
 }
 
-async function embedReferencedMedia(markup) {
-  const document = new DOMParser().parseFromString(markup, 'text/html');
-  const pageData = Array.from(document.querySelectorAll('script')).find(script => script.textContent.startsWith('(function navigate('));
-  const html = pageData?.textContent.match(/\)\((\[.*\]),"[^"]*"\);$/s)?.[1];
-  const pages = html ? JSON.parse(html).map(page => new DOMParser().parseFromString(page.html, 'text/html')) : [document];
+export function buildProjectHTML(site, lang) {
+  return assembleExport(site, renderExportPages(site, lang));
+}
+
+async function embedReferencedMedia(documents) {
+  const parser = new DOMParser();
+  const pages = documents.map(page => parser.parseFromString(page.html, 'text/html'));
   const urls = new Set();
   for (const page of pages) {
     for (const element of page.querySelectorAll('img[src],video[poster],source[src],audio[src],video[src]')) {
@@ -120,11 +140,15 @@ async function embedReferencedMedia(markup) {
   return assets;
 }
 
-export async function downloadProject(site, lang, mode) {
+export async function prepareProjectHTML(site, lang, mode) {
   site = restoreProjectState(readProjectState(site, mode), site);
-  const initial = buildProjectHTML(site, lang);
-  const assets = await embedReferencedMedia(initial);
-  const final = assets.size ? buildProjectHTML(site, lang, assets) : initial;
+  const initial = renderExportPages(site, lang);
+  const assets = await embedReferencedMedia(initial.pages);
+  return assembleExport(site, assets.size ? renderExportPages(site, lang, assets) : initial);
+}
+
+export async function downloadProject(site, lang, mode) {
+  const final = await prepareProjectHTML(site, lang, mode);
   const url = URL.createObjectURL(new Blob([final], {type:'text/html;charset=utf-8'}));
   const link = document.createElement('a');
   link.href = url;

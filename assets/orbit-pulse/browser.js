@@ -142,8 +142,8 @@ export function runOrbitPulse(){
     }
     function setSpin(value){spinning=value&&motion;$('spin').setAttribute('aria-pressed',String(spinning));requestDraw()}
     function viewSize(){
-     const box=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
-     width=box.width;height=box.height;
+     const dpr=Math.min(devicePixelRatio||1,2);
+     width=canvas.clientWidth;height=canvas.clientHeight;
      const bw=Math.round(width*dpr),bh=Math.round(height*dpr);
      if(!bw||!bh)return;
      if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh}

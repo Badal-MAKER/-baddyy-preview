@@ -209,7 +209,7 @@ export function runFlagship() {
     const input=query(wrapper,'input');
     wrapper.hidden=false;input.value=base.href;input.focus();input.select();
     say(state,text||t('Link ready to copy.','Ссылка готова к копированию.'));
-    navigator.clipboard?.writeText(base.href).catch(()=>{});
+    try { navigator.clipboard?.writeText(base.href).catch(()=>{}); } catch {}
   }
 
   function calendar(state){

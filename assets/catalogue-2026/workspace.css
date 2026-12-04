@@ -55,3 +55,10 @@
 .baddyy-action-buttons .baddyy-workspace-choice {margin-top:0}
 .baddyy-project-data h2 {margin-bottom:.6rem}
 .baddyy-project-data textarea {width:100%;min-height:14rem;max-height:50dvh;padding:.75rem;resize:vertical;border:1px solid #9db5ec;border-radius:10px;font:14px/1.5 ui-monospace,monospace}
+@media (max-width:767px) {
+ #root .app-workspace-shell :is(button,input:not([type=checkbox]):not([type=radio]),select) {
+  min-width:44px;
+  min-height:44px;
+ }
+ #root .app-workspace-shell button {touch-action:manipulation}
+}
