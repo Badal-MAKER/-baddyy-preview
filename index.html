@@ -6,13 +6,54 @@
     <meta name="description" content="webstudio Baddyy — студия создания, проверки и экспорта сайтов." />
     <meta name="application-name" content="webstudio Baddyy" />
     <meta name="apple-mobile-web-app-title" content="webstudio Baddyy" />
-    <meta name="theme-color" content="#4F46E5" />
-    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0B0D14" />
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
     <title>webstudio Baddyy</title>
+    <script src="./assets/catalogue-2026/project-transfer.js"></script>
   </head>
   <body class="bg-slate-950">
     <div id="root"></div>
+    <main id="baddyy-startup">
+      <span class="baddyy-brand-window" style="--baddyy-brand-width:210px"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="baddyy site builder"></span>
+      <p id="baddyy-startup-status" role="status">Открываем Baddyy…</p>
+      <p id="baddyy-startup-retry" hidden><a href="./">Повторить загрузку / Retry</a></p>
+    </main>
+    <script>
+      (() => {
+        const en = !/^(ru|uk|be|kk)/i.test(navigator.language);
+        const status = document.getElementById('baddyy-startup-status');
+        if (en) status.textContent = 'Opening Baddyy…';
+        setTimeout(() => {
+          if (document.getElementById('root').hasChildNodes()) return;
+          status.textContent = en ? 'Baddyy is taking longer to open.' : 'Baddyy открывается дольше обычного.';
+          document.getElementById('baddyy-startup-retry').hidden = false;
+        }, 6000);
+      })();
+    </script>
+    <template id="baddyy-logo">
+      <a class="baddyy-logo" href="./" data-baddyy-home aria-label="webstudio Baddyy">
+        <span class="baddyy-brand-window"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="baddyy site builder"></span>
+      </a>
+    </template>
+    <script>
+      (() => {
+        const root = document.getElementById('root');
+        const logo = document.getElementById('baddyy-logo');
+        function mountLogo() {
+          const heading = root.querySelector('header > h1');
+          if (heading && !heading.querySelector('.baddyy-logo') &&
+              heading.textContent.trim() === 'webstudio Baddyy') {
+            heading.setAttribute('aria-label', 'webstudio Baddyy');
+            heading.replaceChildren(logo.content.cloneNode(true));
+          }
+        }
+        new MutationObserver(mountLogo).observe(root, { childList: true, subtree: true });
+        mountLogo();
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

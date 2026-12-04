@@ -1,0 +1,17 @@
+/* Present the original 2752×1536 artwork through its logo bounds. */
+.baddyy-brand-window {
+  display: block;
+  position: relative;
+  flex: none;
+  width: var(--baddyy-brand-width, clamp(145px, 45vw, 210px));
+  aspect-ratio: 1722 / 363;
+  overflow: hidden;
+}
+.baddyy-brand-window > img {
+  position: absolute;
+  display: block;
+  inset: -159.7796% auto auto -28.2230%;
+  width: 159.8142%;
+  max-width: none;
+  height: auto;
+}

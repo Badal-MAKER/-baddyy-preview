@@ -68,7 +68,7 @@
 
 ## Перенос: шаг 3, навигация каталога
 
-- `src/app/catalogue-route.ts` читает фильтр, поиск, страницу и демо из URL. В каталоге по шесть результатов на страницу. Демо добавляет одну запись в историю, а переключение страниц внутри демо не меняет историю. При возврате восстанавливается фокус на кнопке открытия.
+- (Заменено слоем интерфейса main, см. «Слой интерфейса main» ниже.) `src/app/catalogue-route.ts` читал фильтр, поиск, страницу и демо из URL. В каталоге по шесть результатов на страницу. Демо добавляет одну запись в историю, а переключение страниц внутри демо не меняет историю. При возврате восстанавливается фокус на кнопке открытия.
 - `src/app/TemplatePreview.tsx` подставляет собственные медиа шаблона в демо и принимает сообщения о навигации только от текущего iframe. `scripts/source-transfer-smoke.mjs` открывает демо из отфильтрованного каталога, переключает страницу и возвращается браузерным «Назад».
 
 ## Clarity Clinic
@@ -91,3 +91,32 @@
 - Итог: site.json, HTML и все четыре набора экспорта совпадают с main для 260/260 шаблонов (`tests/catalogue-golden|html|export.test.ts`).
 - `scripts/golden-live.mjs` подключает Playwright через `createRequire` (как остальные эталонные скрипты), иначе с глобальной установкой не запускался.
 - Проверки main на сборке source: `checks/release-smoke.mjs` из main (04e6d07), запущенный без изменений в `dist` (Playwright через `createRequire`), падает на первом шаге — нет кнопки «Choose Simple start». В source не перенесён слой интерфейса main из `assets/catalogue-2026/`: диалог выбора режима при создании проекта (`workspace-mode.js`), панель инструментов редактора (`workspace.js`), подсказки и активация лицензии (`project-guidance.js`), задачи каталога (`catalogue-tasks.js`), диалоги действий (`workspace-dialog.js`), а также главная main (`#baddyy-startup`, `.baddyy-home-featured`, `.baddyy-home-recent`, счётчики ниш). `release-smoke` проверяет именно этот интерфейс (≈60 элементов), поэтому зелёным он станет только после переноса этого слоя. Серверные проверки PHP/PHP JSON/Next в CI source выполняются собственным `scripts/source-server-smoke.mjs`.
+
+## Перенос: шаг 3, слой интерфейса main и проверки main на сборке source
+- Слой интерфейса main из `assets/catalogue-2026/` перенесён в `src/workspace/` без изменения логики. Модули: catalogue-view, delete-project-button, export-html, preview-metadata, project-archive, project-archive-ui, project-guidance, project-state, project-storage, workspace-dialog, workspace-export, workspace-mode, workspace. Стили brand, catalogue-view, workspace. CSS из `<style>` main лежит в `main-overrides.css`.
+- Скрипт переноса: `scripts/vendor-workspace.mjs <клон main>`. Он меняет только пути импорта: `../index-BIh05mbW.js` → `./core`, `?release=` убирается, preview-metadata пакетов берётся из `src/catalogue/legacy`. Ещё он копирует миниатюры и статику корня сайта: иконки и `site.webmanifest` из `<head>` main, примеры ZIP, `editor.html`, `catalogue-297.html`, `.nojekyll`. `catalogue-tasks.js` не переносится: main его нигде не загружает.
+- `src/workspace/core.ts` — адаптер ядра. Модули main получают в нём те же сокращённые имена экспорта, но они указывают на функции исходников (таблица в комментарии файла). Плюс `archiveForTest`/`updateForTest`, аналоги `Gr`/`Jr` редактора, и `captureCatalogue` для автономного конструктора.
+- Изменения приложения под main:
+  - Главная (`Projects.tsx`) повторяет `NE` из main: каталог `BaddyyCatalogue`, `DeleteProjectButton`, импорт только `.json` (ZIP и `.baddyy` добавляет project-archive-ui), экран «Could not read projects…» с повтором. Язык переключается через `setPreferences`.
+  - `deleteProject` пробрасывает ошибку, как `nE`: её показывает диалог удаления.
+  - `boot()` повторяет `tE`: сначала список проектов, настройки и права после первого успешного чтения. Раньше зависшая IndexedDB держала запуск, и экран с повтором не появлялся.
+  - Записи проектов в формате `projectStateVersion: 1` (`project-state.js`): `set()` материализует сайт из `projectState`.
+  - Демо как в main (`zE`). Системные `confirm`/`prompt`/`alert` в редакторе заменены на `workspaceDialog`, как в main. Панель «Тема»: шрифты, форма кнопок и интервалы доступны в обоих режимах («Стили всего сайта»).
+- Скриншоты главной и каталога (1280×900, Chromium): source и main совпадают; текст главной и каталога совпадает полностью (260 шаблонов, счётчики 13 ниш).
+- Проверки main на сборке source: `scripts/run-main-checks.mjs <клон main> <check> [args] [--offline]`. Скрипт собирает `.main-checks/` из `dist`. Там под путями main лежат прокладки к ядру source: `assets/index-BIh05mbW.js`, `assets/Editor-DXPfCzpz.js`, `assets/catalogue-2026/{start,workspace-export,project-archive,project-state}.js`. Модули прокладок — отдельные входы Vite с сохранёнными экспортами, а состояние у них общее с приложением. `.legacy-baddyy` берётся из main 0b4615f. Сами проверки main не меняются, кроме двух мест:
+  1. маска `**/assets/catalogue-2026/start.js*` (обрыв загрузки приложения) заменяется на вход source `assets/index-*.js`;
+  2. в `build-offline-catalogue.mjs` убирается дописываемый к бандлу код на минифицированных именах, его заменяет `captureCatalogue` из ядра.
+- `offline/` (build.py, runtime.js, shell.html) перенесён из main. Автономный конструктор собирается из сборки source с ключом `--offline` и не коммитится, как в main.
+- Результаты локально, Chromium:
+
+  | Проверка | Результат |
+  |---|---|
+  | `release-smoke` | код выхода 0 |
+  | `workspace-smoke` + автономный конструктор | пройден |
+  | `project-transfer-smoke` (legacy → offline → main → legacy) | пройден |
+  | `audit-repair-smoke` | пройден |
+  | `export-corpus` | 260/260, без ошибок |
+  | `server-export-smoke`: `php`, `php --json`, `php --sprint`, `next`, `next --sprint` | все пройдены |
+
+  WebKit локально недоступен; в CI это отдельный job `main-checks` (11 вариантов, включая `release-smoke` в WebKit).
+- Остаются дубли от предыдущей сессии: `src/platform/project-storage.js` — копия `src/workspace/project-storage.js` с методами `remove`/`keys` для нативных платформ; `src/app/project-transfer-format.js` повторяет `public/assets/catalogue-2026/project-transfer.js`. Поведение совпадает, свести их — отдельная задача.

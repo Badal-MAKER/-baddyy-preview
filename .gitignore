@@ -24,3 +24,5 @@ capacitor.config.js
 !src/catalogue/legacy/**/*.js
 !src/catalogue/*/template.js
 !src/catalogue/*/photos.js
+!src/workspace/*.js
+.main-checks/

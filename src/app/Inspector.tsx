@@ -8,6 +8,7 @@ import {
 } from '../core';
 import { getState, select, update, useApp } from './store';
 import { Badge, Button, Field, Input, Section as Group, Select, Textarea, cls } from './ui';
+import { workspaceDialog } from '../workspace/workspace-dialog.js';
 
 function lt(v: unknown, locale: string): string { return isObj(v) && typeof v[locale] === 'string' ? (v[locale] as string) : ''; }
 
@@ -16,7 +17,7 @@ async function uploadImage(): Promise<{ src: string; width: number; height: numb
   const st = getState();
   const f = await st.platform!.pickFile(['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml', '.png', '.jpg', '.jpeg', '.webp', '.svg']);
   if (!f) return null;
-  if (f.bytes.length > 4 * 1024 * 1024) { alert('Max 4 MB per image'); return null; }
+  if (f.bytes.length > 4 * 1024 * 1024) { await workspaceDialog('Max 4 MB per image', { notice: true }); return null; }
   let mime = f.mime.startsWith('image/') ? f.mime : 'image/jpeg';
   let bin = '';
   for (let i = 0; i < f.bytes.length; i += 0x8000) bin += String.fromCharCode(...f.bytes.subarray(i, i + 0x8000));

@@ -97,3 +97,49 @@ jobs:
       - run: node scripts/source-server-smoke.mjs ${{ matrix.args }}
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+  # Проверки опубликованного сайта (ветка main, checks/*.mjs) на сборке исходников: scripts/run-main-checks.mjs.
+  main-checks:
+    runs-on: ubuntu-24.04
+    needs: build
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: 'main release-smoke · chromium', check: release-smoke, browser: chromium }
+          - { label: 'main release-smoke · webkit', check: release-smoke, browser: webkit }
+          - { label: 'main workspace-smoke + standalone', check: workspace-smoke, browser: chromium, args: --offline, standalone: offline/Baddyy-Constructor.html }
+          - { label: 'main project-transfer-smoke', check: project-transfer-smoke, browser: chromium, args: --offline }
+          - { label: 'main audit-repair-smoke', check: audit-repair-smoke, browser: chromium }
+          - { label: 'main export-corpus', check: export-corpus, browser: chromium }
+          - { label: 'main server-export php', check: server-export-smoke, browser: chromium, args: php }
+          - { label: 'main server-export php --json', check: server-export-smoke, browser: chromium, args: php --json }
+          - { label: 'main server-export php --sprint', check: server-export-smoke, browser: chromium, args: php --sprint }
+          - { label: 'main server-export next', check: server-export-smoke, browser: chromium, args: next }
+          - { label: 'main server-export next --sprint', check: server-export-smoke, browser: chromium, args: next --sprint }
+    name: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: .main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: baddyy-web-dist
+          path: dist
+      - name: Install PHP CLI and storage extensions
+        if: startsWith(matrix.args, 'php')
+        run: sudo apt-get update && sudo apt-get install -y php8.3-cli php8.3-mbstring php8.3-sqlite3
+      - run: npm install --prefix .e2e/playwright --no-package-lock playwright@1.56.1
+      - run: .e2e/playwright/node_modules/.bin/playwright install --with-deps ${{ matrix.browser }}
+      - run: node scripts/run-main-checks.mjs .main ${{ matrix.check }} ${{ matrix.args }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+          BADDYY_BROWSER: ${{ matrix.browser }}
+          BADDYY_STANDALONE: ${{ matrix.standalone }}

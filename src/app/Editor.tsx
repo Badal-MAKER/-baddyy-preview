@@ -7,6 +7,7 @@ import { AiPanel, DataPanel, ExportPanel, PublishPanel, QaPanel, SeoPanel, Setti
 import { canRedo, canUndo, closeProject, flushSave, getState, redo, select, setDevice, setLocale, setMode, setPage, setPanel, undo, update, useApp, type Panel } from './store';
 import { Badge, Button, Modal, cls } from './ui';
 import { PageDialogs, type PageDialog } from './PageDialogs';
+import { workspaceDialog } from '../workspace/workspace-dialog.js';
 
 const PANELS: { id: Panel; ru: string; en: string; pro?: boolean }[] = [
   { id: 'inspector', ru: 'Свойства', en: 'Properties' }, { id: 'theme', ru: 'Тема', en: 'Theme' }, { id: 'seo', ru: 'SEO', en: 'SEO' },
@@ -65,7 +66,7 @@ function Structure() {
           ))}
         </ul>
         <Button size="sm" variant="ghost" className="mt-1" onClick={() => setPanel('settings')} title={T('Состав и порядок пунктов меню', 'Menu items and their order')}>☰ {T('Меню сайта', 'Site menu')}</Button>
-        <Button size="sm" variant="ghost" className="mt-1" onClick={() => { const name = prompt(T('Название страницы', 'Page name')); if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button>
+        <Button size="sm" variant="ghost" className="mt-1" onClick={async () => { const name = await workspaceDialog(T('Название страницы', 'Page name'), { text: true }) as string; if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button>
       </div>
       <div className="flex-1 overflow-y-auto p-3">
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Секции', 'Sections')}</p>

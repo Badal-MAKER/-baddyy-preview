@@ -1,0 +1,284 @@
+import { WorkspaceMode, applyWorkspaceMode } from './workspace-mode.js';
+import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
+import { previewMetadata as agencyPreviews } from '../catalogue/legacy/agency/preview-metadata.js';
+import { previewMetadata as realtyPreviews } from '../catalogue/legacy/realty-studios/preview-metadata.js';
+import { previewMetadata as linkBioPreviews } from '../catalogue/legacy/linkbio-studios/preview-metadata.js';
+import { previewMetadata as educationPreviews } from '../catalogue/legacy/education-studios/preview-metadata.js';
+import { previewMetadata as landingPreviews } from '../catalogue/legacy/landing-studios/preview-metadata.js';
+import { previewMetadata as approvedPreviews } from '../catalogue/legacy/approved-studios/preview-metadata.js';
+const previewMetadata = {'mendeleev-trade':{pages:5,terms:['Mendeleev Trade','торговля','расчёты','эскроу','коридоры','инспекции','escrow','settlement','risk map','corridors']},learnify:{pages:8,terms:['образование','обучение','курсы','наставники','треки','education','learning','course','mentors','tracks']},'clarity-clinic':{pages:24,terms:['врач','запись','кардиология','дерматология','педиатрия','МРТ','чекап','doctor','clinic','booking','cardiology','dermatology','pediatrics','MRI','check-up']},sprint:{pages:1,terms:['магазин','продукты','корзина','доставка','grocery','basket','delivery']},'orbit-pulse-explorer':{pages:1,terms:['глобус','атлас','аудио','география','globe','atlas']},'pop-arcade-studio':{pages:1,terms:['комикс','аркада','мини-игра','студия','кейсы','comic','arcade']},'vortex-labs':{pages:1,terms:['стайлер','фен','укладка','конфигуратор','hair dryer','styler']},...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews, 'phase-shift':{pages:1,terms:['Сдвиг фазы','конференция','воркшоп','регистрация','workshop']}, 'lime-current':{pages:1,terms:['уход','косметика','сыворотка','корзина','skincare']}};
+
+const pageSize = 6;
+const examples = [
+  ['media', 'ORBIT PULSE EXPLORER', 'Найдите Jakarta Hub или нажмите RANDOM BEACON.', 'Find Jakarta Hub or press RANDOM BEACON.'],
+  ['b2b', 'ALLOY DESK', 'Измените объём партии в калькуляторе.', 'Change the batch size in the calculator.'],
+  ['medical', 'IVA CLINIC', 'Посмотрите, как устроена запись в клинику.', 'Explore the clinic booking flow.'],
+  ['ecommerce', 'SIGNAL FORM', 'Попробуйте собрать комплект.', 'Try configuring a bundle.'],
+  ['agency', 'WAYWORD', 'Откройте бриф и посмотрите, что нужно заполнить.', 'Open the brief and explore its fields.']
+];
+const legacyTitles = {
+  medical: 'IVA CLINIC', horeca: 'ATELIER TABLE', agency: 'WAYWORD',
+  b2b: 'MERIDIAN COMMODITIES', saas: 'SWITCHYARD', ecommerce: 'SIGNAL FORM',
+  realestate: 'VARENNE RESIDENCES', landing: 'OUTPOUR', education: 'PENCIL CITY',
+  media: 'AFTERSHIFT JOURNAL', events: 'LIGHT CIRCUIT', portfolio: 'SOFT STRUCTURE',
+  linkinbio: 'ROUTE / MIRA'
+};
+const normalize = value => value.toLowerCase().normalize('NFKC').replaceAll('ё', 'е').trim();
+const titled = (templates, title) => title && templates.find(template => Object.values(template.name).includes(title));
+
+function localUrl(params) {
+  const url = new URL(location.href);
+  for (const [key, value] of Object.entries(params)) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
+  if (params.demo === '') url.searchParams.delete('demoPage');
+  if (url.hash === '#templates') url.hash = '';
+  return url;
+}
+
+export function useCatalogueRoute(React, templates) {
+  const [href, setHref] = React.useState(location.href);
+  const pending = React.useRef(null);
+  const url = new URL(href);
+  const param = name => url.searchParams.get(name) || '';
+  const demoId = param('demo');
+  const legacyTitle = Object.hasOwn(legacyTitles, demoId) ? legacyTitles[demoId] : null;
+  const templateId = demoId.replace(/^template:/, '');
+  const demo = titled(templates, legacyTitle) || templates.find(template => template.id === templateId);
+  const catalogue = param('view') === 'templates' || Boolean(param('niche')) || url.hash === '#templates' || Boolean(demo && !history.state?.baddyyDemo);
+  const page = Math.max(1, Number.parseInt(param('page'), 10) || 1);
+
+  React.useEffect(() => {
+    const sync = () => {
+      pending.current ||= history.state?.baddyyReturn;
+      setHref(location.href);
+    };
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, []);
+
+  React.useLayoutEffect(() => {
+    if (demo || !pending.current) return;
+    const target = pending.current;
+    pending.current = null;
+    const match = document.getElementById(target.id);
+    if (typeof target.y === 'number') {
+      window.scrollTo(0, target.y);
+      // WebKit finishes its history restoration after the React commit.
+      const hrefOnReturn = location.href;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (location.href !== hrefOnReturn) return;
+        document.getElementById(target.id)?.focus({ preventScroll: true });
+        window.scrollTo(0, target.y);
+      }));
+      return;
+    }
+    match?.focus({ preventScroll: true });
+    match?.scrollIntoView({ block: 'start' });
+  }, [href, demo]);
+
+  function navigate(params, { replace = false, state = null, target } = {}) {
+    const next = localUrl(params);
+    if (target) pending.current = { id: target };
+    try { history[replace ? 'replaceState' : 'pushState'](state, '', next); } catch {}
+    setHref(next.href);
+  }
+
+  function goHome() {
+    const params = { view: '', niche: '', q: '', page: '', demo: '' };
+    if (localUrl(params).href !== location.href) navigate(params);
+    pending.current = null;
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      const heading = document.getElementById('start-title');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+    });
+  }
+
+  React.useEffect(() => {
+    function followHomeLink(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      const link = event.target.closest('[data-baddyy-home], [data-baddyy-preview]');
+      if (!link) return;
+      if (link.hasAttribute('data-baddyy-home')) {
+        event.preventDefault();
+        goHome();
+        return;
+      }
+      const template = templates.find(item => item.id === link.dataset.baddyyPreview);
+      if (!template) return;
+      event.preventDefault();
+      openDemo(template, link);
+    }
+    document.addEventListener('click', followHomeLink);
+    return () => document.removeEventListener('click', followHomeLink);
+  }, []);
+
+  function openDemo(template, source) {
+    const origin = { id: source.id, y: window.scrollY };
+    source.focus({ preventScroll: true });
+    try { history.replaceState({ ...history.state, baddyyReturn: origin }, ''); } catch {}
+    navigate({ demo: 'template:' + template.id, demoPage: source.dataset.demoPage || '' }, { state: { baddyyDemo: true, origin } });
+  }
+  function closeDemo() {
+    if (history.state?.baddyyDemo) {
+      pending.current = history.state.origin;
+      history.back();
+      return;
+    }
+    navigate({ view: 'templates', niche: demo.category, demo: '', page: '', q: '' },
+      { replace: true, target: 'templates-title' });
+  }
+  return {
+    catalogue, page, demo, demoPage: param('demoPage'), q: param('q'), niche: param('niche'), openDemo, closeDemo,
+    openCatalogue: () => navigate({ view: 'templates', demo: '' }, { target: 'templates-title' }),
+    nicheLink: niche => localUrl({ view: 'templates', niche, demo: '', q: '', page: '' }),
+    openNiche: (event, niche) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate({ view: 'templates', niche, demo: '', q: '', page: '' }, { target: 'templates-title' });
+    },
+    home: goHome,
+    search: q => navigate({ q, page: '' }, { replace: true, state: null }),
+    select: niche => navigate({ niche, page: '' }),
+    paginate: page => navigate({ page: page === 1 ? '' : page }, { target: 'results-title' }),
+    clear: () => navigate({ niche: '', q: '', page: '' }, { target: 'templates-title' }),
+    finishCreation: () => navigate({ view: '', niche: '', q: '', page: '', demo: '' }, { replace: true })
+  };
+}
+
+const belongsTo = (template, niche) => template.category === niche || template.secondaryCategory === niche;
+
+function matches(templates, niches, query, niche, lang) {
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const localized = new Map(niches.map(n => [n.id, n]));
+  return templates.flatMap(template => {
+    if (niche && !belongsTo(template, niche)) return [];
+    if (!terms.length) return [{ template, score: 0 }];
+    const category = localized.get(template.category);
+    const secondary = localized.get(template.secondaryCategory);
+    const names = Object.values(template.name).map(normalize);
+    const searchable = normalize([...names, ...Object.values(template.description),
+      category?.ru, category?.en, secondary?.ru, secondary?.en, ...(previewMetadata[template.id]?.terms || [])].join(' '));
+    if (!terms.every(term => searchable.includes(term))) return [];
+    const value = normalize(query);
+    return [{ template, score: normalize(template.name[lang]) === value ? 3 :
+      names.includes(value) ? 2 : names.some(name => name.startsWith(value)) ? 1 : 0 }];
+  }).sort((a, b) => b.score - a.score).map(item => item.template);
+}
+
+export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, projects, openProject, createProject, Demo }) {
+  const { jsx: h, jsxs: hs, Fragment } = jsx;
+  const t = (ru, en) => lang === 'ru' ? ru : en;
+  const validNiche = niches.some(({id}) => id === route.niche) ? route.niche : '';
+  const featured = examples.map(([niche, title]) =>
+    titled(templates, title) || templates.find(template => template.category === niche)).filter(Boolean);
+  const filtered = runtime.useMemo(() => matches(templates, niches, route.q, validNiche, lang),
+    [templates, niches, route.q, validNiche, lang]);
+  const page = Math.min(route.page, Math.max(1, Math.ceil(filtered.length / pageSize)));
+  const offset = (page - 1) * pageSize;
+  const shown = route.catalogue ? filtered.slice(offset, offset + pageSize) : featured;
+  const recent = projects.reduce((latest, project) =>
+    !latest || Date.parse(project.updatedAt) > Date.parse(latest.updatedAt) ? project : latest, null);
+  const tip = route.demo && examples.find(([, title]) => titled([route.demo], title));
+  const counts = new Map(niches.map(({id}) => [id, templates.filter(template => belongsTo(template, id)).length]));
+  const action = (label, click, props = {}) => h('button', { type: 'button', onClick: click, ...props, children: label });
+
+  const [selectedTemplate, selectTemplate] = runtime.useState(null);
+  const [creating, setCreating] = runtime.useState(false);
+  const inProgress = runtime.useRef(false);
+  const useTemplate = template => selectTemplate(template);
+  const selectMode = async mode => {
+    if (!selectedTemplate || inProgress.current) return;
+    inProgress.current = true;
+    setCreating(true);
+    try {
+      if (await createProject(selectedTemplate.id)) {
+        await applyWorkspaceMode(mode);
+        route.finishCreation();
+      }
+    } finally {
+      selectTemplate(null);
+      inProgress.current = false;
+      setCreating(false);
+    }
+  };
+
+  return hs(Fragment, {children: [
+    !route.catalogue && recent && h('section', {className:'baddyy-continue', children:
+      action(t('Продолжить редактирование', 'Continue editing') + ' · ' + recent.name, () => openProject(recent.id))}),
+    hs('section', { id: 'templates', className: 'baddyy-catalogue', 'aria-labelledby':'templates-title', children: [
+      route.catalogue && action(t('На главную', 'Back to home'), route.home, {className:'baddyy-catalogue-back'}),
+      h('h2', {id:'templates-title', tabIndex:-1, children: route.catalogue ?
+        t('Каталог шаблонов', 'Template catalogue') : t('Шаблоны по категориям', 'Browse by category')}),
+      !route.catalogue && h('nav', {'aria-label':t('Категории шаблонов','Template categories'),
+        children:h('ul', {className:'baddyy-home-niches', children:niches.map(niche =>
+          h('li', {children:hs('a', {
+            href:route.nicheLink(niche.id).href,
+            onClick:event => route.openNiche(event, niche.id),
+            children:[h('span',{children:niche[lang]}),
+              h('span',{className:'baddyy-niche-count',children:counts.get(niche.id)})]
+          })}, niche.id))
+        })
+      }),
+      route.catalogue && hs('div', {className:'baddyy-filters', children:[
+        hs('label', {children:[t('Поиск', 'Search'), h('input', {
+          type:'search', value:route.q, placeholder:t('Например, логистика','For example, logistics'),
+          onChange:event => route.search(event.target.value)
+        })]}),
+        hs('label', {children:[t('Ниши','Niches'), hs('select', {
+          value:validNiche, onChange:event => route.select(event.target.value),
+          children:[h('option', {value:'', children:t('Все ниши','All niches') + ' · ' + templates.length}),
+            ...niches.map(niche => h('option', {value:niche.id, children:niche[lang] + ' · ' + counts.get(niche.id)}, niche.id))]
+        })]})
+      ]}),
+      route.catalogue && h('p', {id:'results-title', tabIndex:-1, role:'status', children:filtered.length ?
+        t(`${offset + 1}–${Math.min(offset + pageSize, filtered.length)} из ${filtered.length}`, `${offset + 1}–${Math.min(offset + pageSize, filtered.length)} of ${filtered.length}`) :
+        t('Шаблоны не найдены', 'No templates found')}),
+      !route.catalogue && h('h3', {className:'baddyy-home-featured-title', children:t('Избранные шаблоны','Featured templates')}),
+      h('ul', {className:route.catalogue ? 'baddyy-card-grid' : 'baddyy-card-grid baddyy-home-featured', children:shown.map(template => {
+        const name = template.name[lang];
+        const metadata = previewMetadata[template.id];
+        const description = template.description[lang];
+        return hs('li', {className:'baddyy-template-card', children:[
+          metadata && h('img', {src:`./assets/catalogue-2026/thumbnails/${encodeURIComponent(template.id)}.webp`,
+            alt:'', width:640, height:320, decoding:'async', loading:'lazy'}),
+          hs('div', {className:'baddyy-card-body', children:[
+            template.badge && h('p', {className:'baddyy-card-count', children:template.badge[lang]}),
+            h('h3', {children:name}),
+            route.catalogue && h('p', {children:description}),
+            route.catalogue && metadata && h('p', {className:'baddyy-card-count', children:t(
+              new Intl.NumberFormat('ru').format(metadata.pages) + ' ' + ({one:'страница',few:'страницы',many:'страниц'}[new Intl.PluralRules('ru').select(metadata.pages)] || 'страниц'),
+              metadata.pages + (metadata.pages === 1 ? ' page' : ' pages'))}),
+            hs('div', {className:'baddyy-card-actions', children:[
+              action(route.catalogue ? t('Смотреть демо', 'View demo') : t('Демо →', 'Demo →'), event => route.openDemo(template, event.currentTarget), {id:'demo-' + template.id,
+                className:'baddyy-demo-button', 'aria-label':t('Смотреть демо: ', 'View demo: ') + name}),
+              route.catalogue && action(t('В редактор', 'Use template'), () => useTemplate(template),
+                {'aria-label':t('Использовать шаблон: ', 'Use template: ') + name})
+            ]})
+          ]})
+        ]}, template.id);
+      })}),
+      route.catalogue && !filtered.length && action(t('Сбросить поиск и нишу', 'Clear search and niche'), route.clear),
+      route.catalogue && filtered.length > pageSize && hs('nav', {className:'baddyy-pagination',
+        'aria-label':t('Страницы каталога','Catalogue pages'), children:[
+          action(t('Назад','Previous'), () => route.paginate(page - 1), {disabled:page <= 1}),
+          h('span',{children:`${page} / ${Math.ceil(filtered.length / pageSize)}`}),
+          action(t('Дальше','Next'), () => route.paginate(page + 1), {disabled:offset + pageSize >= filtered.length})
+        ]}),
+      !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
+    ]}),
+    route.demo && h(Demo, {tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
+      onUse:() => useTemplate(route.demo)}, route.demo.id),
+    selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
+      onClose:() => selectTemplate(null), onChoose:selectMode}, selectedTemplate.id)
+  ]});
+}

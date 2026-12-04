@@ -25,6 +25,7 @@ const ru = () => getState().lang === 'ru';
 
 export { aiConsentHost, isLocalAiHost } from '../ai/consent';
 import { aiConsentHost, isLocalAiHost } from '../ai/consent';
+import { workspaceDialog } from '../workspace/workspace-dialog.js';
 const T = (r: string, e: string) => (ru() ? r : e);
 
 
@@ -47,6 +48,12 @@ export function ThemePanel() {
           ))}
         </div>
       </Section>
+      {/* Как main: шрифты, форма кнопок и интервалы доступны в обоих режимах; токены — только в Профи. */}
+      <Section title={T('Стили всего сайта', 'Site-wide styles')}>
+        {(['heading', 'body'] as const).map((k) => <Field key={k} label={`font ${k}`}>{(id) => <Select id={id} value={site.theme.fonts[k]} onChange={(e) => update(setTheme(site, { fonts: { ...site.theme.fonts, [k]: e.target.value as FontId } }))}>{Object.keys(FONT_STACKS).map((f) => <option key={f}>{f}</option>)}</Select>}</Field>)}
+          <Field label={T('Форма основных кнопок', 'Main button shape')}>{(id) => <Select id={id} value={site.theme.buttonRadius ?? ''} onChange={(e) => update(setTheme(site, { buttonRadius: (e.target.value || undefined) as Site['theme']['buttonRadius'] }))}><option value="">{T('Как в теме', 'Match theme')}</option>{['none', 'sm', 'md', 'lg', 'full'].map((r) => <option key={r}>{r}</option>)}</Select>}</Field>
+          <Field label="spacing">{(id) => <Select id={id} value={site.theme.spacing} onChange={(e) => update(setTheme(site, { spacing: e.target.value as Site['theme']['spacing'] }))}>{['compact', 'comfortable', 'spacious'].map((r) => <option key={r}>{r}</option>)}</Select>}</Field>
+      </Section>
       {mode === 'pro' ? (
         <Section title={T('Токены (Профи)', 'Tokens (Pro)')}>
           {(Object.keys(site.theme.colors) as (keyof Site['theme']['colors'])[]).map((k) => (
@@ -54,10 +61,7 @@ export function ThemePanel() {
               <div className="flex gap-2"><input id={id} type="color" className="h-10 w-12 rounded border border-slate-700 bg-slate-900" value={site.theme.colors[k]} onChange={(e) => update(setTheme(site, { colors: { ...site.theme.colors, [k]: e.target.value.toUpperCase() } }))} /><Input aria-label={`${k} hex`} value={site.theme.colors[k]} onChange={(e) => /^#[0-9a-fA-F]{6}$/.test(e.target.value) && update(setTheme(site, { colors: { ...site.theme.colors, [k]: e.target.value.toUpperCase() } }))} /></div>
             )}</Field>
           ))}
-          {(['heading', 'body'] as const).map((k) => <Field key={k} label={`font ${k}`}>{(id) => <Select id={id} value={site.theme.fonts[k]} onChange={(e) => update(setTheme(site, { fonts: { ...site.theme.fonts, [k]: e.target.value as FontId } }))}>{Object.keys(FONT_STACKS).map((f) => <option key={f}>{f}</option>)}</Select>}</Field>)}
           <Field label="radius">{(id) => <Select id={id} value={site.theme.radius} onChange={(e) => update(setTheme(site, { radius: e.target.value as Site['theme']['radius'] }))}>{['none', 'sm', 'md', 'lg', 'full'].map((r) => <option key={r}>{r}</option>)}</Select>}</Field>
-          <Field label={T('Форма основных кнопок', 'Main button shape')}>{(id) => <Select id={id} value={site.theme.buttonRadius ?? ''} onChange={(e) => update(setTheme(site, { buttonRadius: (e.target.value || undefined) as Site['theme']['buttonRadius'] }))}><option value="">{T('Как в теме', 'Match theme')}</option>{['none', 'sm', 'md', 'lg', 'full'].map((r) => <option key={r}>{r}</option>)}</Select>}</Field>
-          <Field label="spacing">{(id) => <Select id={id} value={site.theme.spacing} onChange={(e) => update(setTheme(site, { spacing: e.target.value as Site['theme']['spacing'] }))}>{['compact', 'comfortable', 'spacious'].map((r) => <option key={r}>{r}</option>)}</Select>}</Field>
           <Field label={`container: ${site.theme.container}px`}>{(id) => <input id={id} type="range" min={960} max={1440} step={20} className="w-full accent-indigo-500" value={site.theme.container} onChange={(e) => update(setTheme(site, { container: Number(e.target.value) }))} />}</Field>
         </Section>
       ) : null}
@@ -320,7 +324,7 @@ export function AiPanel() {
     // "check" only lists models; every other action sends your site texts to the server.
     const host = name === 'check' ? null : aiConsentHost(ai);
     if (host) {
-      if (!confirm(T(`Тексты вашего сайта будут отправлены на сторонний сервер ${host} и обработаны по его условиям. Отправить?`, `Your site texts will be sent to the third-party server ${host} and processed under its terms. Send them?`))) return;
+      if (!await workspaceDialog(T(`Тексты вашего сайта будут отправлены на сторонний сервер ${host} и обработаны по его условиям. Отправить?`, `Your site texts will be sent to the third-party server ${host} and processed under its terms. Send them?`))) return;
       await saveSettings({ ai: { ...ai, consentedHost: host } });
     }
     setBusy(name);
@@ -497,7 +501,7 @@ export function ExportPanel() {
       }
       const qa = audit(saved.site, id, opts);
       setLastQa(qa);
-      if (qa.errors > 0 && !confirm(T(`QA нашёл ошибок: ${qa.errors}. Экспортировать всё равно? (Рекомендуем сначала «Проверка» → Auto-Fix.)`, `QA found ${qa.errors} errors. Export anyway? (We recommend QA → Auto-Fix first.)`))) return;
+      if (qa.errors > 0 && !await workspaceDialog(T(`QA нашёл ошибок: ${qa.errors}. Экспортировать всё равно? (Рекомендуем сначала «Проверка» → Auto-Fix.)`, `QA found ${qa.errors} errors. Export anyway? (We recommend QA → Auto-Fix first.)`))) return;
       const z = exportZip(saved.site, id, opts, { language: lang, qaErrors: qa.errors, update });
       await verifyProjectExport(z.zip, { target: id, update });
       await saved.verify();

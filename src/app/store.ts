@@ -6,13 +6,15 @@ import { useSyncExternalStore } from 'react';
 import { AI_PRESETS, type AiConfig } from '../ai';
 import { BillingService, entitlementsFor, FREE_STATE, requiredTier, type Entitlements, type Feature } from '../billing';
 import {
-  addSnapshot, applyGuardrails, blankTemplate, History, restoreSnapshot, serializeSite, templateById, uid,
+  addSnapshot, applyGuardrails, blankTemplate, History, restoreSnapshot, templateById, uid,
   type GuardNote, type Mode, type Site, type Snapshot,
 } from '../core';
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
 import { detectLang, type UiLang } from './i18n';
 import { readProjectRecord } from './project-record';
+import { materializeProjectState, readProjectRecord as readStoredProject, readProjectState, writeProjectRecord, type ProjectState } from '../workspace/project-state.js';
 import { isProjectTransfer, readProjectTransfer, type EditableSite } from './project-transfer';
+import { workspaceDialog } from '../workspace/workspace-dialog.js';
 
 export type { ProjectMeta } from '../platform';
 export type Panel = 'inspector' | 'theme' | 'seo' | 'data' | 'ai' | 'qa' | 'export' | 'publish' | 'settings';
@@ -25,6 +27,8 @@ export interface AppState {
   projects: ProjectMeta[];
   storageUnavailable: boolean;
   site: EditableSite | null;
+  /** Как в main (79102d1): содержимое, оформление и режим проекта хранятся раздельно (`projectStateVersion: 1`). */
+  projectState: ProjectState | null;
   mode: Mode;
   pageId: string;
   sectionId: string | null;
@@ -42,7 +46,7 @@ export interface AppState {
 }
 
 let state: AppState = {
-  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], storageUnavailable: false, site: null, mode: 'beginner',
+  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
   pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle',
   ent: entitlementsFor(FREE_STATE), paywall: { open: false }, licenseOpen: false,
   ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null,
@@ -54,19 +58,17 @@ let notifyProjects = () => {};
 let projectSession: {id: string; body: string} | null = null;
 let pendingWrites = Promise.resolve(false);
 
-export async function refreshProjects(platform = state.platform) {
-  if (!platform) return;
-  try {
-    const projects = platform.projectStore ? await platform.projectStore.listProjects()
-      : JSON.parse(await platform.storage.get(KEY.index) ?? '[]') as ProjectMeta[];
-    set({ projects, storageUnavailable: false });
-  } catch {
-    set({ storageUnavailable: true });
-  }
-}
-
+/** Как `refreshProjects` в main: повторный вызов во время чтения ждёт то же чтение. */
+export let refreshProjects: () => Promise<void> = async () => {};
 function set(patch: Partial<AppState>) {
-  state = { ...state, ...patch };
+  const next = { ...state, ...patch };
+  if (Object.hasOwn(patch, 'site')) {
+    next.projectState = next.site ? readProjectState(next.site, next.mode) : null;
+    next.site = next.projectState ? materializeProjectState(next.projectState) as EditableSite : null;
+  } else if (next.projectState && next.mode !== state.mode) {
+    next.projectState = { ...next.projectState, mode: next.mode === 'pro' ? 'pro' : 'simple' };
+  }
+  state = next;
   listeners.forEach((l) => l());
 }
 export const getState = () => state;
@@ -83,26 +85,60 @@ export function toast(msg: string) {
 
 // ------------------------------------------------------------------ boot
 
+/**
+ * Как `tE` в main: сначала список проектов. Если хранилище не отвечает — экран с «Повторить» (storageUnavailable),
+ * настройки и права читаются только после первого успешного чтения, поэтому зависшая база не держит запуск.
+ */
 export async function boot(): Promise<void> {
   const platform = await createPlatform();
   const s = platform.storage;
-  const settings = await s.get(KEY.settings);
-  await refreshProjects(platform);
-  notifyProjects = platform.watchProjects?.(() => void refreshProjects(platform)) ?? (() => {});
-  const parsedSettings = settings ? (JSON.parse(settings) as Partial<Pick<AppState, 'lang' | 'ai' | 'mode'>>) : {};
   const providers = platform.billingProviders();
   billing = new BillingService(providers[0]!, { load: () => s.get(KEY.billing), save: (v) => s.set(KEY.billing, v) }, providers.slice(1));
   billing.subscribe((ent) => {
     // Entitlements changed (purchase, restore, licence, expiry): unlock instantly; downgrade Pro mode if lost.
     set({ ent, mode: ent.can('mode.pro') ? state.mode : 'beginner' });
   });
-  const ent = await billing.init();
-  set({
-    ready: true, platform, ent,
-    lang: parsedSettings.lang ?? state.lang,
-    ai: { ...state.ai, baseUrl: platform.aiHint, ...(parsedSettings.ai ?? {}) },
-    mode: parsedSettings.mode === 'pro' && ent.can('mode.pro') ? 'pro' : 'beginner',
-  });
+  let refreshing: Promise<void> | null = null;
+  let preferencesLoaded = false;
+  async function loadPreferences() {
+    if (preferencesLoaded) return;
+    const raw = await s.get(KEY.settings);
+    let settings: Partial<Pick<AppState, 'lang' | 'ai' | 'mode'>> = {};
+    try { settings = (JSON.parse(raw ?? 'null') as typeof settings | null) ?? {}; } catch { /* повреждённые настройки = значения по умолчанию */ }
+    const ent = await billing!.init();
+    preferencesLoaded = true;
+    set({
+      ent, lang: settings.lang ?? state.lang,
+      ai: { ...state.ai, baseUrl: platform.aiHint, ...(settings.ai ?? {}) },
+      mode: settings.mode === 'pro' && ent.can('mode.pro') ? 'pro' : 'beginner',
+    });
+  }
+  async function readProjects() {
+    let projects: ProjectMeta[];
+    try {
+      projects = platform.projectStore ? await platform.projectStore.listProjects()
+        : JSON.parse(await s.get(KEY.index) ?? '[]') as ProjectMeta[];
+    } catch {
+      set({ platform, ready: true, storageUnavailable: true });
+      return;
+    }
+    await loadPreferences();
+    set({ platform, ready: true, projects, storageUnavailable: false });
+  }
+  refreshProjects = () => {
+    refreshing ??= readProjects().finally(() => { refreshing = null; });
+    return refreshing;
+  };
+  await refreshProjects();
+  notifyProjects = platform.watchProjects?.(() => void refreshProjects()) ?? (() => {});
+}
+
+/** Как `rA` в main: смена режима сразу сохраняет открытый проект (режим входит в его запись). */
+export async function setPreferences(changes: Partial<Pick<AppState, 'lang' | 'ai' | 'mode'>>) {
+  const modeChanged = Object.hasOwn(changes, 'mode') && changes.mode !== state.mode;
+  set(changes);
+  if (modeChanged && state.site) await flushSave();
+  await state.platform?.storage.set(KEY.settings, JSON.stringify({ lang: state.lang, ai: state.ai, mode: state.mode })).catch(() => undefined);
 }
 
 export async function saveSettings(patch: Partial<Pick<AppState, 'lang' | 'ai' | 'mode'>>) {
@@ -140,12 +176,12 @@ export async function createProject(site: Site): Promise<boolean> {
     const platform = state.platform!;
     const record = { id:s.id, name:s.meta.name, templateId:s.meta.templateId, updatedAt:s.meta.updatedAt };
     if (platform.projectStore) {
-      const result = await platform.projectStore.createProject(s.id,{body:serializeSite(s),record,limit:state.ent.limits.projects});
+      const result = await platform.projectStore.createProject(s.id,{body:writeProjectRecord(readProjectState(s, state.mode)),record,limit:state.ent.limits.projects});
       set({projects:result.projects,storageUnavailable:false});
       if (result.status === 'limit') { openPaywall(); return false; }
       notifyProjects();
     } else {
-      await platform.storage.set(KEY.project(s.id),serializeSite(s));
+      await platform.storage.set(KEY.project(s.id),writeProjectRecord(readProjectState(s, state.mode)));
       await writeIndex([record,...state.projects]);
     }
   } catch {
@@ -178,31 +214,34 @@ export async function openProject(id: string) {
   try {
     const raw = await state.platform!.storage.get(KEY.project(id));
     if (!raw) { toast('Project not found'); return; }
-    const r = readProjectRecord(JSON.parse(raw), id);
-    if (!r.ok) { toast(`Invalid project: ${r.issues[0]?.message}`); return; }
+    let legacyMode: Mode = state.mode;
+    try {
+      const choice = localStorage.getItem('baddyy-workspace-mode-v2:' + id);
+      if (choice === 'simple' || choice === 'pro') legacyMode = choice === 'pro' ? 'pro' : 'beginner';
+    } catch { /* storage optional */ }
+    let record: { site: EditableSite; mode: Mode };
+    try { record = readStoredProject(raw, id, legacyMode); } catch (error) { toast('Invalid project: ' + (error as Error).message); return; }
+    const site = record.site;
     const snaps = await state.platform!.storage.get(KEY.snaps(id));
     lastSnapshot = 0;
     projectSession = {id,body:raw};
-    history = new History(r.site);
-    set({ site: r.site, screen: 'editor', pageId: r.site.pages[0]!.id, sectionId: null, locale: r.site.meta.defaultLocale, snapshots: snaps ? (JSON.parse(snaps) as Snapshot[]) : [], notes: [], saving: 'saved' });
+    history = new History(site);
+    set({ site, mode: record.mode, screen: 'editor', pageId: site.pages[0]!.id, sectionId: null, locale: site.meta.defaultLocale, snapshots: snaps ? (JSON.parse(snaps) as Snapshot[]) : [], notes: [], saving: 'saved' });
   } catch (e) { toast((e as Error).message); }
 }
 
+/** Как main `nE`: ошибки не глушатся — их показывает DeleteProjectButton и оставляет диалог открытым. */
 export async function deleteProject(id: string) {
   const platform = state.platform!;
-  try {
-    await pendingWrites;
-    if (platform.projectStore) {
-      const result = await platform.projectStore.deleteProject(id);
-      set({projects:result.projects,storageUnavailable:false});
-      notifyProjects();
-    } else {
-      await platform.storage.remove(KEY.project(id));
-      await platform.storage.remove(KEY.snaps(id));
-      await writeIndex(state.projects.filter((p) => p.id !== id));
-    }
-  } catch {
-    toast(state.lang === 'ru' ? 'Не удалось удалить проект. Повторите попытку.' : 'Project deletion failed. Try again.');
+  await pendingWrites;
+  if (platform.projectStore) {
+    const result = await platform.projectStore.deleteProject(id);
+    set({projects:result.projects,storageUnavailable:false});
+    notifyProjects();
+  } else {
+    await platform.storage.remove(KEY.project(id));
+    await platform.storage.remove(KEY.snaps(id));
+    await writeIndex(state.projects.filter((p) => p.id !== id));
   }
 }
 
@@ -210,14 +249,13 @@ export async function duplicateProject(id: string) {
   try {
     const raw = await state.platform!.storage.get(KEY.project(id));
     if (!raw) return;
-    const result = readProjectRecord(JSON.parse(raw), id);
-    if (!result.ok) throw new Error(result.issues[0]?.message ?? 'Invalid project');
-    await createProject({ ...result.site, meta: { ...result.site.meta, name: `${result.site.meta.name} (copy)` } });
-  } catch (e) { toast((e as Error).message); }
+    const { site } = readStoredProject(raw, id, state.mode);
+    await createProject({ ...site, meta: { ...site.meta, name: site.meta.name + ' (copy)' } });
+  } catch (e) { toast('Invalid project: ' + (e as Error).message); }
 }
 
 export async function closeProject() {
-  if (state.site && !await flushSave() && !window.confirm(state.lang === 'ru'
+  if (state.site && !await flushSave() && !await workspaceDialog(state.lang === 'ru'
     ? 'Запись не подтверждена. Выйти без сохранения последних изменений?'
     : 'The write was not confirmed. Leave without saving the latest changes?')) return;
   projectSession = null;
@@ -239,7 +277,7 @@ function persist(site: Site): Promise<boolean> {
   pendingWrites = pendingWrites.then(async () => {
     if (!current()) return false;
     try {
-      const body = serializeSite(site);
+      const body = writeProjectRecord(current() ? state.projectState! : readProjectState(site, state.mode));
       const now = Date.now();
       const snapshots = current() && now - lastSnapshot > 5 * 60_000 ? addSnapshot(state.snapshots, site, 'auto', 30) : undefined;
       if (platform.projectStore) {
@@ -296,7 +334,8 @@ export async function captureSavedExport() {
     : 'Export stopped. Save the current project and try again.');
   if (!site || !platform || !session || !await flushSave() || changed()) throw invalid();
   const body = session.body;
-  return {site, async verify() {
+  const {projectState} = state;
+  return {site, projectState, lang, async verify() {
     if (changed() || await platform.storage.get(KEY.project(site.id)) !== body || changed()) throw invalid();
   }};
 }
@@ -319,11 +358,12 @@ export function update(next: Site, opts: { transient?: boolean; guard?: boolean 
   if (history) { if (opts.transient) history.replace(site); else history.push(site); }
   set({ site, notes, saving: state.saving === 'error' ? 'error' : 'saving' }); // pending until the debounced write
   if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => void persist(site), 600);
+  const saved = state.site!; // set() rebuilds the site from projectState
+  saveTimer = setTimeout(() => void persist(saved), 600);
 }
 
-export function undo() { const s = history?.undo(); if (s) { set({ site: s }); void persist(s); } }
-export function redo() { const s = history?.redo(); if (s) { set({ site: s }); void persist(s); } }
+export function undo() { const s = history?.undo(); if (s) { set({ site: s }); void persist(state.site!); } }
+export function redo() { const s = history?.redo(); if (s) { set({ site: s }); void persist(state.site!); } }
 export const canUndo = () => !!history?.canUndo;
 export const canRedo = () => !!history?.canRedo;
 
