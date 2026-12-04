@@ -2,6 +2,7 @@
 @import "tailwindcss" source(none);
 @source "../../core";
 @source "./site.js";
+@source "../../catalogue";
 
 @theme inline {
   --color-primary: var(--wb-primary);

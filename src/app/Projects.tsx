@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { AiClient, AiError, generateSiteFromBrief } from '../ai';
 import { PLANS } from '../billing';
-import { blankTemplate, emptyCanvas, TEMPLATES, type TemplateInfo } from '../core';
+import { blankTemplate, emptyCanvas, isRetiredTemplate, TEMPLATES, type TemplateInfo } from '../core';
 import { createFromTemplate, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, requireFeature, saveSettings, toast, useApp } from './store';
 import { Badge, Button, Field, Modal, Textarea, cls } from './ui';
 import { TemplateCover, TemplateDemo, templateSite } from './TemplatePreview';
@@ -56,7 +56,7 @@ export function Projects() {
                 <li key={p.id} className="rounded-xl bg-slate-900 p-4 ring-1 ring-slate-800">
                   <button type="button" className="w-full text-left" onClick={() => openProject(p.id)}>
                     <p className="font-semibold text-white">{p.name}</p>
-                    <p className="text-xs text-slate-400">{TEMPLATES.find((t) => t.id === p.templateId)?.name[lang] ?? p.templateId} · {new Date(p.updatedAt).toLocaleString()}</p>
+                    <p className="text-xs text-slate-400">{TEMPLATES.find((t) => t.id === p.templateId)?.name[lang] ?? (isRetiredTemplate(p.templateId) ? T('Шаблон снят с каталога', 'Template retired') : p.templateId)} · {new Date(p.updatedAt).toLocaleString()}</p>
                   </button>
                   <div className="mt-3 flex gap-2">
                     <Button size="sm" onClick={() => openProject(p.id)}>{T('Открыть', 'Open')}</Button>

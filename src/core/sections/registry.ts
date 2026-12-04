@@ -217,6 +217,12 @@ export const SECTIONS: Record<SectionType, SectionMeta> = {
       style: { background: 'background', paddingY: 'lg', columns: 1, align: 'left' },
     }),
   },
+  selection: {
+    type: 'selection', label: { ru: 'Карточки с выбором', en: 'Selectable cards' }, category: 'conversion', variants: ['single', 'multiple', 'compact'], columns: [1, 1],
+    fields: [HEAD, INTRO, f('groupLabel', 'Первый фильтр', 'First filter', 'text'), f('attributeLabel', 'Второй фильтр', 'Second filter', 'text'), f('selectionKey', 'Общий ключ выбора', 'Shared selection key', 'text', { pro: true }), f('pickLabel', 'Кнопка выбора', 'Select button', 'text'), f('selectionTitle', 'Заголовок выбора', 'Selection heading', 'text'), linkF('action', 'Продолжить', 'Continue'),
+      f('items', 'Карточки', 'Cards', 'list', { maxItems: 12, item: [f('key', 'Идентификатор (уникальный)', 'Unique identifier', 'text'), f('title', 'Название', 'Title', 'text'), f('spec', 'Характеристики', 'Specification', 'textarea'), f('group', 'Первая группа', 'First filter value', 'text'), f('attribute', 'Вторая группа', 'Second filter value', 'text'), f('image', 'Фотография', 'Photo', 'image'), linkF('detail', 'Подробнее', 'Details')] })],
+    defaults: (L) => ({ variant: 'multiple', props: { heading: L('Explore options', 'Посмотрите варианты'), groupLabel: L('Type', 'Тип'), attributeLabel: L('Size', 'Размер'), pickLabel: L('Select', 'Выбрать'), selectionTitle: L('Your selection', 'Ваш выбор'), items: [] } }),
+  },
   shop: {
     type: 'shop', label: { ru: 'Магазин: каталог, сборка комплекта, корзина', en: 'Shop: catalogue, set builder, cart' }, category: 'conversion', variants: ['builder', 'catalog', 'cart'], columns: [1, 1], single: true,
     fields: [EYEBROW, HEAD, INTRO,

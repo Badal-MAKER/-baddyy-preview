@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { detailPages, TEMPLATES } from '../src/core';
+import { detailPages, RETIRED_TEMPLATES } from '../src/core';
 import { W3_TEMPLATES } from '../src/core/templates/library-w3';
 
 type Row = { id: string; name: string; preset: string; pages: string[] };
@@ -27,10 +27,10 @@ describe('wave 3 vs inventory before the wave', () => {
   });
   it('every old template keeps its id, category, card name, preset, pages and card order', () => {
     for (const [cat, rows] of Object.entries(INV.byCategory)) {
-      const now = TEMPLATES.filter((t) => t.category === cat).map((t) => t.id);
+      const now = RETIRED_TEMPLATES.filter((t) => t.category === cat).map((t) => t.id);
       expect(now.slice(0, rows.length), cat).toEqual(rows.map((r) => r.id));
       for (const r of rows) {
-        const t = TEMPLATES.find((x) => x.id === r.id)!;
+        const t = RETIRED_TEMPLATES.find((x) => x.id === r.id)!;
         expect(t.name.en, r.id).toBe(r.name);
         const site = t.build();
         expect(site.theme.preset, r.id).toBe(r.preset);
@@ -39,15 +39,15 @@ describe('wave 3 vs inventory before the wave', () => {
     }
   });
   it('ids and card names stay unique; only briefed templates were added', () => {
-    expect(new Set(TEMPLATES.map((t) => t.id)).size).toBe(TEMPLATES.length);
-    expect(new Set(TEMPLATES.map((t) => t.name.en)).size).toBe(TEMPLATES.length);
+    expect(new Set(RETIRED_TEMPLATES.map((t) => t.id)).size).toBe(RETIRED_TEMPLATES.length);
+    expect(new Set(RETIRED_TEMPLATES.map((t) => t.name.en)).size).toBe(RETIRED_TEMPLATES.length);
     expect(W3_TEMPLATES.map((t) => t.id).sort()).toEqual(Object.keys(BRIEFS).sort());
-    expect(TEMPLATES).toHaveLength(69 + W3_TEMPLATES.length);
-    for (const [cat, rows] of Object.entries(INV.byCategory)) expect(TEMPLATES.filter((t) => t.category === cat).length - rows.length, cat).toBeLessThanOrEqual(2);
+    expect(RETIRED_TEMPLATES).toHaveLength(69 + W3_TEMPLATES.length);
+    for (const [cat, rows] of Object.entries(INV.byCategory)) expect(RETIRED_TEMPLATES.filter((t) => t.category === cat).length - rows.length, cat).toBeLessThanOrEqual(2);
   });
   for (const [id, b] of Object.entries(BRIEFS)) {
     describe(id, () => {
-      const t = TEMPLATES.find((x) => x.id === id)!;
+      const t = RETIRED_TEMPLATES.find((x) => x.id === id)!;
       const site = t.build({ locales: ['en', 'ru'] });
       it(`category ${b.category}; exactly ${b.urls.length} starting pages: ${b.urls.join(' · ')}`, () => {
         expect(t.category).toBe(b.category);
@@ -61,7 +61,7 @@ describe('wave 3 vs inventory before the wave', () => {
     });
   }
   it('components supplier: part card action passes article and quantity to the quote form (fields and options exist)', () => {
-    const site = TEMPLATES.find((x) => x.id === 'b2b-components-supplier')!.build();
+    const site = RETIRED_TEMPLATES.find((x) => x.id === 'b2b-components-supplier')!.build();
     const item = site.collections[0]!.items[0]!;
     const cta = item.data.cta as { href: string };
     const url = new URL(cta.href, 'https://x.test');

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
-  TEMPLATES, blankTemplate, parseSite, serializeSite, renderDocument, renderPage, toHtml, walk, applyGuardrails,
+  RETIRED_TEMPLATES, blankTemplate, parseSite, serializeSite, renderDocument, renderPage, toHtml, walk, applyGuardrails,
   addSection, moveSection, removeSection, duplicateSection, setText, findSection, addPage, removePage, addLocale, removeLocale,
   History, addSnapshot, restoreSnapshot, contrast, themeContrastIssues, fixThemeContrast, presetTheme, THEME_PRESETS,
   slugify, uniqueSlug, SECTIONS, SECTION_TYPES, createSection, detailPages, artSvg, smartTruncate, insertSection, h, raw, escapeHtml,
   pagePath, type Site,
 } from '../src/core';
 
-const all = () => TEMPLATES.map((t) => t.build());
+const all = () => RETIRED_TEMPLATES.map((t) => t.build());
 
 describe('schema', () => {
   it('every template builds a valid site.json and round-trips', () => {
@@ -37,17 +37,17 @@ describe('schema', () => {
 
 describe('templates library', () => {
   it('covers all required themes', () => {
-    const cats = new Set(TEMPLATES.map((t) => t.category));
+    const cats = new Set(RETIRED_TEMPLATES.map((t) => t.category));
     for (const c of ['b2b', 'saas', 'ecommerce', 'realestate', 'agency', 'horeca', 'medical']) expect(cats.has(c as never)).toBe(true);
   });
   it('builds for any locale set', () => {
-    const s = TEMPLATES[0]!.build({ locales: ['de', 'en'], name: 'Acme' });
+    const s = RETIRED_TEMPLATES[0]!.build({ locales: ['de', 'en'], name: 'Acme' });
     expect(s.meta.defaultLocale).toBe('de');
     expect(s.meta.name).toBe('Acme');
     expect(parseSite(s).ok).toBe(true);
   });
   it('sections are compatible across templates', () => {
-    const [a, b] = [TEMPLATES[0]!.build(), TEMPLATES[1]!.build()];
+    const [a, b] = [RETIRED_TEMPLATES[0]!.build(), RETIRED_TEMPLATES[1]!.build()];
     const foreign = b.pages[0]!.sections.find((s) => s.type === 'pricing')!;
     const merged = insertSection(a, a.pages[0]!.id, foreign, 1);
     expect(parseSite(merged).ok).toBe(true);
@@ -90,7 +90,7 @@ describe('render', () => {
     expect(renderDocument(s, s.pages[0]!, { target: 'html' })).not.toContain('data-wb-field');
   });
   it('PHP target routes texts through wb_t()', () => {
-    const s = TEMPLATES[0]!.build();
+    const s = RETIRED_TEMPLATES[0]!.build();
     const html = renderDocument(s, s.pages[0]!, { target: 'php' });
     expect(html).toContain('<?= wb_t(');
     expect(html).toContain("wb_items('products'");
@@ -98,7 +98,7 @@ describe('render', () => {
     expect(renderDocument(s, contact, { target: 'php' })).toContain('wb_csrf_token()');
   });
   it('builds hreflang, canonical and JSON-LD when a domain is set', () => {
-    const s = TEMPLATES[0]!.build(); s.meta.baseUrl = 'https://www.example.com';
+    const s = RETIRED_TEMPLATES[0]!.build(); s.meta.baseUrl = 'https://www.example.com';
     const html = renderDocument(s, s.pages[1]!, { target: 'html' });
     expect(html).toContain('<link rel="canonical" href="https://www.example.com/about/">');
     expect(html).toContain('hreflang="ru" href="https://www.example.com/ru/about/"');
@@ -106,7 +106,7 @@ describe('render', () => {
     expect(pagePath(s, 'about', 'ru', 'next')).toBe('/ru/about');
   });
   it('creates detail pages for posts and products', () => {
-    const s = TEMPLATES[0]!.build();
+    const s = RETIRED_TEMPLATES[0]!.build();
     const d = detailPages(s);
     expect(d.length).toBe(9);
     const html = renderDocument(s, d[0]!.page, { target: 'html' }, d[0]);
@@ -114,7 +114,7 @@ describe('render', () => {
     expect(html).toContain('"@type":"Product"');
   });
   it('gives every image alt/width/height and marks the hero LCP image', () => {
-    const s = TEMPLATES[1]!.build();
+    const s = RETIRED_TEMPLATES[1]!.build();
     const r = renderPage(s, s.pages[0]!, { target: 'html' });
     let lcp = 0;
     walk(r.body, (el) => {
@@ -244,7 +244,7 @@ const MIN_PER_CATEGORY = 3;
 
 describe('template content quality (review point 3)', () => {
   const PLACEHOLDERS = ['Service 1', 'Team member', 'Alex P.', 'Maria K.', 'A clear promise in one strong sentence', 'Explain who you help', 'Tell your story in two', 'Short description of the company', 'Northwind', 'How do we start?', 'years of experience', 'Lesson 1', 'Your name', '"Opening keynote"'];
-  for (const tpl of TEMPLATES) {
+  for (const tpl of RETIRED_TEMPLATES) {
     it(`${tpl.id}: no registry placeholders, rich sections, working forms`, () => {
       const site = tpl.build();
       const json = JSON.stringify(site);
@@ -274,11 +274,11 @@ describe('template content quality (review point 3)', () => {
     });
   }
   it('covers all 13 niches; every niche has several templates with distinct compositions', () => {
-    const cats = new Map<string, typeof TEMPLATES>();
-    for (const t of TEMPLATES) cats.set(t.category, [...(cats.get(t.category) ?? []), t]);
+    const cats = new Map<string, typeof RETIRED_TEMPLATES>();
+    for (const t of RETIRED_TEMPLATES) cats.set(t.category, [...(cats.get(t.category) ?? []), t]);
     expect(cats.size).toBe(13);
-    expect(TEMPLATES.length).toBeGreaterThanOrEqual(39);
-    expect(new Set(TEMPLATES.map((t) => t.id)).size).toBe(TEMPLATES.length);
+    expect(RETIRED_TEMPLATES.length).toBeGreaterThanOrEqual(39);
+    expect(new Set(RETIRED_TEMPLATES.map((t) => t.id)).size).toBe(RETIRED_TEMPLATES.length);
     for (const [cat, list] of cats) {
       expect(list.length, `${cat} templates`).toBeGreaterThanOrEqual(MIN_PER_CATEGORY);
       // Not clones: the home-page composition (section type + layout variant, in order) differs inside a niche.
@@ -317,7 +317,7 @@ describe('guardrails never lose user content in the editor (audit F7/F8 regressi
 
 describe('shared header phone (B2B pilot, part 2)', () => {
   it('is shown on every page and in every header layout, as a tel: link; empty = hidden (old projects unchanged)', () => {
-    const s = TEMPLATES.find((t) => t.id === 'b2b-commodities')!.build();
+    const s = RETIRED_TEMPLATES.find((t) => t.id === 'b2b-commodities')!.build();
     s.layout.header!.props.phone = { en: '+31 10 555 0199', ru: '+31 10 555 0199' };
     for (const variant of SECTIONS.header.variants) {
       s.layout.header!.variant = variant;
@@ -327,7 +327,7 @@ describe('shared header phone (B2B pilot, part 2)', () => {
         expect(html).toContain('+31 10 555 0199');
       }
     }
-    const old = TEMPLATES.find((t) => t.id === 'saas')!.build();
+    const old = RETIRED_TEMPLATES.find((t) => t.id === 'saas')!.build();
     expect(toHtml(renderPage(old, old.pages[0]!, { target: 'html' }).body)).not.toContain('wb-header-phone');
   });
 });

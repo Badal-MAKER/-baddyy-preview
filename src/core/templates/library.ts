@@ -413,7 +413,12 @@ const clinic = (L: Tx): TemplateDecl => ({
   ],
 });
 
-export const TEMPLATES: TemplateInfo[] = [
+/**
+ * Шаблоны первой версии каталога, снятые с публикации 3.12.2026 по решению владельца.
+ * В каталоге приложения их нет; они остаются только как тестовые образцы движка и для
+ * templateById у старых проектов. Новые шаблоны регистрирует src/catalogue.
+ */
+export const RETIRED_TEMPLATES: TemplateInfo[] = [
   { id: 'b2b-commodities', category: 'b2b', name: { en: 'B2B · Commodity trading', ru: 'B2B · Сырьевая торговля' }, description: { en: 'Industrial trading house: commodities catalogue, market news, compliance.', ru: 'Промышленный трейдинговый дом: каталог сырья, новости рынка, комплаенс.' }, build: (o) => buildTemplate(b2b, o) },
   { id: 'saas', category: 'saas', name: { en: 'SaaS · Product', ru: 'SaaS · Продукт' }, description: { en: 'Software product: features, pricing, blog, FAQ.', ru: 'Программный продукт: возможности, тарифы, блог, FAQ.' }, build: (o) => buildTemplate(saas, o) },
   { id: 'ecommerce', category: 'ecommerce', name: { en: 'E-commerce · Catalogue', ru: 'Интернет-магазин · Каталог' }, description: { en: 'Product catalogue with prices, bestsellers and reviews.', ru: 'Каталог товаров с ценами, бестселлерами и отзывами.' }, build: (o) => buildTemplate(shop, o) },
@@ -428,9 +433,14 @@ export const TEMPLATES: TemplateInfo[] = [
   ...W3_TEMPLATES,
 ];
 
+/** Опубликованный каталог. Заполняется при запуске модулем src/catalogue (в порядке опубликованной сборки). */
+export const TEMPLATES: TemplateInfo[] = [];
+
 export function templateById(id: string): TemplateInfo | undefined {
-  return TEMPLATES.find((t) => t.id === id);
+  return TEMPLATES.find((t) => t.id === id) ?? RETIRED_TEMPLATES.find((t) => t.id === id);
 }
+
+export const isRetiredTemplate = (id: string): boolean => !TEMPLATES.some((t) => t.id === id) && RETIRED_TEMPLATES.some((t) => t.id === id);
 
 /** Minimal valid project (Pro mode: "blank"). */
 export const blankTemplate = (locales: string[] = ['en']) =>

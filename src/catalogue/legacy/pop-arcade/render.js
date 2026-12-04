@@ -1,0 +1,30 @@
+export function renderer(h,raw,markup,css,script){
+ return (section,ctx)=>{
+  const p=section.props;
+  const str=x=>ctx.str(x);
+  const rows=(key,keys)=>Array.isArray(p[key])?p[key].map(item=>Object.fromEntries(keys.map(field=>[field,str(item[field])]))):undefined;
+  const chapters=rows('chapters',['title','first','second']);
+  const config={
+   tagline:str(p.subheading),
+   colors:Object.fromEntries(['yellow','cyan','pink','ink','paper'].map(k=>[k,str(p[k])])),
+   chapterTitles:[1,2,3,4].map(i=>str(p['chapterTitle'+i])),
+   characters:rows('characters',['id','name','color','bubble','description','stats']),
+   chapters:chapters?.map(({title,first,second})=>({title,lines:[first,second]})),
+   game:Object.fromEntries(['Seconds','Goal','Count','Speed'].map(k=>[k.toLowerCase(),parseFloat(str(p['game'+k]))])),
+   releases:rows('releases',['title','type','summary','details']),
+   cta:{title:str(p.ctaTitle),copy:str(p.ctaCopy),button:str(p.ctaButton)},
+  };
+  const full=str(p.heading)||'POP-ARCADE STUDIO';
+  const split=full.match(/^(.*?)\s+(STUDIO)$/i);
+  const heading=h(ctx.h1Used?'h2':'h1',ctx.field(section,'heading'),...(split?[split[1]+' ',h('span',null,split[2])]:[full]));
+  ctx.h1Used=true;
+  function node(entry){
+   if(typeof entry==='string')return entry;
+   const [tag,attrs,children]=entry;
+   if(tag==='@')return heading;
+   return h(tag,attrs,...children.map(node));
+  }
+  return h('section',{class:'pop-arcade',lang:'ru','data-config':JSON.stringify(config),'data-wb-section':ctx.editable?section.id:undefined},
+    css?h('style',null,raw(css)):null,...markup.map(node),script?h('script',null,raw(script)):null);
+ };
+}

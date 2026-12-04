@@ -1,6 +1,12 @@
 /* webstudio Baddyy — site runtime (≈2 KB, no dependencies). Forms with validation + anti-spam, menu. */
 (function () {
   'use strict';
+  // The demo runs in a srcdoc frame, so its navigation query is supplied by the embedding script.
+  var demoSearch = document.currentScript?.getAttribute('data-demo-search');
+  function queryParams() {
+    if (demoSearch == null) return new URLSearchParams(location.search);
+    return new URLSearchParams(decodeURIComponent(demoSearch));
+  }
   var loaded = Math.floor(Date.now() / 1000);
   var lang = document.documentElement.lang || 'en';
   var T = {
@@ -41,7 +47,7 @@
   }
 
   // Links such as /contact?product=Steel%20billets pre-fill visible fields of the same name (selects only with an existing option).
-  var params = new URLSearchParams(location.search);
+  var params = queryParams();
   function prefill(form) {
     params.forEach(function (v, k) {
       if (k.charAt(0) === '_' || k === 'website') return;
@@ -208,7 +214,7 @@
 
   document.querySelectorAll('[data-wb-shop="builder"]').forEach(function (form) {
     var cfg = cfgOf(form); if (!cfg) return;
-    var params = new URLSearchParams(location.search);
+    var params = queryParams();
     var editId = params.get('edit');
     var cart = store.get(CART) || [];
     var editing = editId ? cart.filter(function (x) { return x.id === editId; })[0] : null;
@@ -325,5 +331,74 @@
     field.value = list.map(function (x, i) { return (i + 1) + ') ' + setText(x.set, cur, qtyWord); }).join('\n\n');
     field.readOnly = true;
     form.addEventListener('wb:sent', function () { store.set(CART, []); store.set(SEL, {}); });
+  });
+})();
+
+(function () {
+  'use strict';
+  document.querySelectorAll('[data-wb-selection]').forEach(function (section) {
+    var cards = Array.from(section.querySelectorAll('[data-wb-selection-item]'));
+    var buttons = Array.from(section.querySelectorAll('[data-wb-selection-pick]'));
+    var filters = Array.from(section.querySelectorAll('[data-wb-selection-filter]'));
+    var empty = section.querySelector('[data-wb-selection-no-results]');
+    var status = section.querySelector('[data-wb-selection-status]');
+    var summary = section.querySelector('[data-wb-selection-summary]');
+    var action = section.querySelector('[data-wb-selection-action]');
+    var limit = Number(section.getAttribute('data-limit'));
+    var storageKey = 'wb-selection:' + section.getAttribute('data-wb-selection');
+    var initialHref = action && action.getAttribute('href');
+    var selected = [];
+    try {
+      var saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(saved)) selected = Array.from(new Set(saved.filter(function (id) {
+        return buttons.some(function (button) { return button.dataset.wbSelectionPick === id; });
+      }))).slice(0, limit);
+    } catch (error) { /* Sandboxed demos use memory. */ }
+
+    function draw() {
+      summary.replaceChildren();
+      buttons.forEach(function (button) {
+        var active = selected.includes(button.dataset.wbSelectionPick);
+        button.setAttribute('aria-pressed', String(active));
+        if (!active) return;
+        var row = document.createElement('li');
+        var title = document.createElement('strong');
+        var spec = document.createElement('p');
+        title.textContent = button.dataset.title;
+        spec.textContent = button.dataset.spec;
+        row.append(title, spec);
+        summary.appendChild(row);
+      });
+      status.textContent = selected.length ? '' : section.getAttribute('data-empty');
+      if (action && initialHref && initialHref.startsWith('/') && !initialHref.startsWith('//')) {
+        var picked = buttons.filter(function (button) { return selected.includes(button.dataset.wbSelectionPick); });
+        var titles = picked.map(function (button) { return button.dataset.title; }).join(', ');
+        var url = new URL(initialHref, 'https://preview.invalid');
+        if (titles) url.searchParams.set('selection', titles);
+        action.setAttribute('href', url.pathname + url.search + url.hash);
+      }
+    }
+    function filter() {
+      var shown = 0;
+      cards.forEach(function (card) {
+        card.hidden = filters.some(function (input) { return input.value && card.dataset[input.dataset.wbSelectionFilter] !== input.value; });
+        if (!card.hidden) shown++;
+      });
+      empty.hidden = shown > 0;
+    }
+    filters.forEach(function (input) { input.addEventListener('change', filter); });
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var item = button.dataset.wbSelectionPick;
+        if (selected.includes(item)) selected = selected.filter(function (id) { return id !== item; });
+        else if (limit === 1) selected = [item];
+        else if (selected.length < limit) selected.push(item);
+        else { status.textContent = section.getAttribute('data-max'); return; }
+        try { localStorage.setItem(storageKey, JSON.stringify(selected)); } catch (error) { /* In-memory fallback. */ }
+        draw();
+      });
+    });
+    draw();
+    filter();
   });
 })();

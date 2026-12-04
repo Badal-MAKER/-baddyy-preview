@@ -5,19 +5,19 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  applyPreset, createCtx, parseSite, renderSection, SECTION_TYPES, SECTIONS, serializeSite, TEMPLATES, THEME_PRESETS, themeContrastIssues, toHtml,
+  applyPreset, createCtx, parseSite, renderSection, SECTION_TYPES, SECTIONS, serializeSite, RETIRED_TEMPLATES, THEME_PRESETS, themeContrastIssues, toHtml,
   type Section, type Site,
 } from '../src/core';
 import { exportSite } from '../src/export';
 import { audit } from '../src/qa';
 
-const build = (id: string) => { const s = TEMPLATES.find((t) => t.id === id)!.build({ locales: ['en', 'ru'] }); s.meta.baseUrl = 'https://www.example.com'; s.seo.organization.email = 'hello@my-company.eu'; return s; };
+const build = (id: string) => { const s = RETIRED_TEMPLATES.find((t) => t.id === id)!.build({ locales: ['en', 'ru'] }); s.meta.baseUrl = 'https://www.example.com'; s.seo.organization.email = 'hello@my-company.eu'; return s; };
 const reopen = (s: Site): Site => { const r = parseSite(JSON.parse(serializeSite(s))); if (!r.ok) throw new Error('schema'); return r.site; };
 const decode = (h: string) => h.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
 /** Where each section type naturally occurs: first catalogue template that has it (page sections or layout). */
 function host(type: Section['type']): { id: string; site: Site; pageIndex: number; sectionId: string } {
-  for (const t of TEMPLATES) {
+  for (const t of RETIRED_TEMPLATES) {
     const site = build(t.id);
     if (type === 'header' || type === 'footer') { const l = site.layout[type]; if (l) return { id: t.id, site, pageIndex: 0, sectionId: l.id }; continue; }
     for (const [pageIndex, p] of site.pages.entries()) {
@@ -100,7 +100,7 @@ describe('every theme, in a fitting template', () => {
   const FALLBACK: Record<string, string> = { emerald: 'education-language', ocean: 'clinic', coral: 'ecommerce', carbon: 'saas-dev-platform', velvet: 'realestate-development', signal: 'b2b-manufacturer' };
   for (const preset of THEME_PRESETS) {
     it(`${preset.id}: content unchanged after switch and reopen; export uses the theme; QA and contrast pass`, () => {
-      const id = TEMPLATES.find((t) => t.build().theme.preset === preset.id)?.id ?? FALLBACK[preset.id] ?? 'agency';
+      const id = RETIRED_TEMPLATES.find((t) => t.build().theme.preset === preset.id)?.id ?? FALLBACK[preset.id] ?? 'agency';
       const site = build(id);
       const other = THEME_PRESETS.find((p) => p.id !== preset.id && p.id !== site.theme.preset)!.id;
       const switched = reopen(applyPreset(applyPreset(site, other), preset.id));

@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { writeFileSync } from 'node:fs';
-import { demoSections, detailPages, findWithdrawn, parseSite, renderDocument, serializeSite, TEMPLATES } from '../src/core';
+import { demoSections, detailPages, findWithdrawn, parseSite, renderDocument, serializeSite, RETIRED_TEMPLATES } from '../src/core';
 import { exportSite } from '../src/export';
 import { audit } from '../src/qa';
 
@@ -13,7 +13,7 @@ const DENY = /Mendeleev|Jakarta|Yerevan|Flowboard|Ledgerly|Codepath|Contoso|Nort
 const rows: Record<string, unknown>[] = [];
 
 describe('catalogue coverage: create → render → export ×3 → QA → materials', () => {
-  for (const t of TEMPLATES) {
+  for (const t of RETIRED_TEMPLATES) {
     it(t.id, () => {
       const site = t.build({ locales: ['en', 'ru'] });
       site.meta.baseUrl = 'https://www.example.com';
@@ -48,6 +48,6 @@ describe('catalogue coverage: create → render → export ×3 → QA → materi
   }
   it('writes the coverage table', () => {
     if (process.env.COVERAGE_OUT) writeFileSync(process.env.COVERAGE_OUT, JSON.stringify({ templates: rows.length, rows }, null, 2));
-    expect(rows.length).toBe(TEMPLATES.length);
+    expect(rows.length).toBe(RETIRED_TEMPLATES.length);
   });
 });

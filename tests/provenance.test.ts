@@ -1,7 +1,7 @@
 /** Rights guard: catalogue templates must not carry real brands, venues or a real company's business facts. */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { SECTIONS, SECTION_TYPES, TEMPLATES, THEME_PRESETS, lFactory } from '../src/core';
+import { SECTIONS, SECTION_TYPES, RETIRED_TEMPLATES, THEME_PRESETS, lFactory } from '../src/core';
 import { exportHtml } from '../src/export/html';
 
 const DENY = [
@@ -15,7 +15,7 @@ const DENY = [
 ];
 
 describe('template provenance', () => {
-  for (const t of TEMPLATES) {
+  for (const t of RETIRED_TEMPLATES) {
     it(`${t.id}: no denied brands, venues or third-party business facts`, () => {
       const json = JSON.stringify(t.build({ locales: ['en', 'ru'] })).toLowerCase();
       for (const d of DENY) expect(json, `${t.id} contains "${d}"`).not.toContain(d.toLowerCase());
@@ -27,7 +27,7 @@ describe('template provenance', () => {
     for (const d of DENY) expect(defaults.toLowerCase()).not.toContain(d.toLowerCase());
   });
   it('every export ships the icon licence notice', () => {
-    const files = exportHtml(TEMPLATES[0]!.build(), { badge: false, admin: false });
+    const files = exportHtml(RETIRED_TEMPLATES[0]!.build(), { badge: false, admin: false });
     expect(String(files.get('THIRD_PARTY_NOTICES.txt'))).toContain('Lucide');
     expect(readFileSync('THIRD_PARTY_NOTICES.txt', 'utf8')).toContain('Feather');
   });

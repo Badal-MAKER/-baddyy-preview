@@ -1,0 +1,58 @@
+// Каталог 2026 в исходниках должен совпадать с опубликованной сборкой (ветка main) шаблон в шаблон:
+// для каждого перенесённого шаблона нормализованный site.json (ru+en) даёт тот же sha256, что и эталон
+// tests/golden/live-catalogue.json, снятый скриптом scripts/golden-live.mjs.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { RETIRED_TEMPLATES, TEMPLATES } from '../src/core';
+import '../src/catalogue';
+
+interface GoldenRow { id: string; category: string; sha256: string }
+const golden = JSON.parse(readFileSync(new URL('./golden/live-catalogue.json', import.meta.url), 'utf8')) as { templates: GoldenRow[] };
+const goldenById = new Map(golden.templates.map((t) => [t.id, t]));
+
+function normalise(site: unknown): unknown {
+  const ids = new Map<string, string>();
+  const walk = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') {
+      const out: Record<string, unknown> = {};
+      for (const k of Object.keys(v)) {
+        let x = (v as Record<string, unknown>)[k];
+        if ((k === 'id' || k.endsWith('Id')) && typeof x === 'string') {
+          if (!ids.has(x)) ids.set(x, '#' + ids.size);
+          x = ids.get(x);
+        } else if (typeof x === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(x)) x = '<date>';
+        out[k] = walk(x);
+      }
+      return out;
+    }
+    return v;
+  };
+  return walk(site);
+}
+
+describe('каталог 2026', () => {
+  it('не содержит шаблонов, снятых с публикации', () => {
+    const retired = new Set(RETIRED_TEMPLATES.map((t) => t.id));
+    expect(TEMPLATES.filter((t) => retired.has(t.id)).map((t) => t.id)).toEqual([]);
+  });
+
+  it('содержит только шаблоны из эталона, без повторов', () => {
+    const ids = TEMPLATES.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.filter((id) => !goldenById.has(id))).toEqual([]);
+  });
+
+  it('идёт в порядке опубликованного каталога', () => {
+    const order = golden.templates.map((t) => t.id).filter((id) => TEMPLATES.some((t) => t.id === id));
+    expect(TEMPLATES.map((t) => t.id)).toEqual(order);
+  });
+
+  it.each(TEMPLATES.map((t) => [t.id, t] as const))('%s совпадает с эталоном', (id, t) => {
+    const site = t.build({ locales: ['ru', 'en'] });
+    const hash = createHash('sha256').update(JSON.stringify(normalise(site))).digest('hex');
+    expect(t.category).toBe(goldenById.get(id)?.category);
+    expect(hash).toBe(goldenById.get(id)?.sha256);
+  });
+});

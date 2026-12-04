@@ -14,6 +14,7 @@ import { curriculum, links, quiz, schedule, search, shop, statusBoard } from './
 import { processNumbered, VARIANT_RENDERERS } from './variants';
 import { columnsSection } from './columns';
 import { DEMO_LABEL, isDemo } from '../demo';
+import { selection } from './selection';
 
 export { formAction };
 
@@ -521,7 +522,7 @@ export const RENDERERS: Record<Section['type'], Renderer> = {
   header, hero, logos, features, stats, about, services, gallery,
   catalog: collectionSection('catalog'), news: collectionSection('news'),
   testimonials, pricing, team, faq, cta, contact, footer,
-  quiz, curriculum, schedule, links, search, process: processNumbered, columns: columnsSection, status: statusBoard, shop,
+  quiz, curriculum, schedule, links, search, process: processNumbered, columns: columnsSection, status: statusBoard, shop, selection,
 };
 
 export function renderSection(s: Section, ctx: RenderCtx): VNode {

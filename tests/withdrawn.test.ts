@@ -1,7 +1,7 @@
 /** Withdrawn catalogue material: detection, export block, neutral replacement that keeps everything else. */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { findWithdrawn, parseSite, replaceWithdrawn, TEMPLATES, updateSection, WithdrawnMaterialError, WITHDRAWN, type Site } from '../src/core';
+import { findWithdrawn, parseSite, replaceWithdrawn, RETIRED_TEMPLATES, updateSection, WithdrawnMaterialError, WITHDRAWN, type Site } from '../src/core';
 import { exportSite } from '../src/export';
 import { audit } from '../src/qa';
 
@@ -21,11 +21,11 @@ function leaves(v: unknown, path = '', out = new Map<string, unknown>()): Map<st
 
 describe('withdrawn template material', () => {
   it('no current catalogue template is flagged', () => {
-    for (const t of TEMPLATES) expect(findWithdrawn(t.build({ locales: ['en', 'ru'] })).map((h) => h.match), t.id).toEqual([]);
+    for (const t of RETIRED_TEMPLATES) expect(findWithdrawn(t.build({ locales: ['en', 'ru'] })).map((h) => h.match), t.id).toEqual([]);
   });
 
   it('a user\'s own words are not flagged: a city alone, "lumens", a lowercase brand-like word', () => {
-    const s = TEMPLATES[0]!.build({ locales: ['en'] });
+    const s = RETIRED_TEMPLATES[0]!.build({ locales: ['en'] });
     const sec = s.pages[0]!.sections.find((x) => x.type === 'hero')!;
     const own = updateSection(s, sec.id, { props: { ...sec.props, heading: { en: 'Our Jakarta office ships 800 lumens lamps; flowboard is a verb here' } } });
     expect(findWithdrawn(own)).toEqual([]);

@@ -1,11 +1,11 @@
 /** Section layout variants: at least 3 per type, all render in every export target, none loses data. */
 import { describe, expect, it } from 'vitest';
-import { SECTIONS, SECTION_TYPES, TEMPLATES, applyGuardrails, assertSite, createSection, renderPage, serializeSite, toHtml, type Section, type Site } from '../src/core';
+import { SECTIONS, SECTION_TYPES, RETIRED_TEMPLATES, applyGuardrails, assertSite, createSection, renderPage, serializeSite, toHtml, type Section, type Site } from '../src/core';
 import { audit } from '../src/qa';
 
 /** A site that contains every section type with realistic props (taken from the catalogue where possible). */
 function fixture(): Site {
-  const all = TEMPLATES.map((t) => t.build({ locales: ['en', 'ru'] }));
+  const all = RETIRED_TEMPLATES.map((t) => t.build({ locales: ['en', 'ru'] }));
   const site = all[0]!;
   // Collections and forms used by catalogue sections (products, news, quiz forms …).
   for (const s of all) {

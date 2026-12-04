@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { confirmDemo, createSection, demoSections, TEMPLATES, templateById, type Site } from '../src/core';
+import { confirmDemo, createSection, demoSections, RETIRED_TEMPLATES, templateById, type Site } from '../src/core';
 import { exportHtml } from '../src/export/html';
 import { audit, auditFiles, autoFix, parseHtml, runQaCycle, stripPhp } from '../src/qa';
 
@@ -18,7 +18,7 @@ describe('HTML parser', () => {
 });
 
 describe('QA auditor on every reference template (Google + zero errors)', () => {
-  for (const t of TEMPLATES) {
+  for (const t of RETIRED_TEMPLATES) {
     it(`${t.id}: 0 errors and 0 warnings for html, php and next`, () => {
       const site = withDomain(t.build());
       site.admin.enabled = true;

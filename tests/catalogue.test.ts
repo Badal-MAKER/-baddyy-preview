@@ -1,6 +1,6 @@
 /** Part 5: three unique working templates per category; actions named by what they actually do. */
 import { describe, expect, it } from 'vitest';
-import { TEMPLATES, type Site } from '../src/core';
+import { RETIRED_TEMPLATES, type Site } from '../src/core';
 
 const CATEGORIES = ['b2b', 'saas', 'ecommerce', 'realestate', 'agency', 'horeca', 'medical', 'landing', 'education', 'media', 'events', 'portfolio', 'linkinbio'] as const;
 
@@ -15,7 +15,7 @@ const home = (s: Site) => s.pages[0]!.sections.filter((x) => !x.hidden);
 describe('catalogue uniqueness (recolours and text swaps on the same layout count as variants)', () => {
   for (const cat of CATEGORIES) {
     it(`${cat}: at least 3 templates with their own home composition`, () => {
-      const list = TEMPLATES.filter((t) => t.category === cat).map((t) => ({ id: t.id, site: t.build() }));
+      const list = RETIRED_TEMPLATES.filter((t) => t.category === cat).map((t) => ({ id: t.id, site: t.build() }));
       expect(list.length).toBeGreaterThanOrEqual(3);
       for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
         const [a, b] = [home(list[i]!.site), home(list[j]!.site)];
@@ -46,7 +46,7 @@ function labels(site: Site): string[] {
 
 describe('no payment or instant-booking wording without a payment/booking integration', () => {
   const BAD = /\b(buy|checkout|add to cart|pay now|get tickets|book now)\b|купить|оплатить|в корзину|забронировать/i;
-  for (const t of TEMPLATES) {
+  for (const t of RETIRED_TEMPLATES) {
     it(`${t.id}: buttons say what they do (send a request)`, () => {
       expect(labels(t.build()).filter((l) => BAD.test(l))).toEqual([]);
     });

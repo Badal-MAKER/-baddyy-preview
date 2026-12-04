@@ -58,7 +58,7 @@ export type Theme = z.infer<typeof Theme>;
 export const SectionType = z.enum([
   'header', 'hero', 'logos', 'features', 'stats', 'about', 'services', 'gallery',
   'catalog', 'news', 'testimonials', 'pricing', 'team', 'faq', 'cta', 'contact', 'footer',
-  'quiz', 'curriculum', 'schedule', 'links', 'search', 'process', 'columns', 'status', 'shop',
+  'quiz', 'curriculum', 'schedule', 'links', 'search', 'process', 'columns', 'status', 'shop', 'selection',
 ]);
 export type SectionType = z.infer<typeof SectionType>;
 
@@ -168,7 +168,7 @@ export const Organization = z.object({
 /** User-uploaded file embedded in the project (base64). Built-in art lives under /assets/img/wb-*. */
 export const Asset = z.object({
   path: z.string().regex(/^\/assets\/[\w./-]+$/),
-  mime: z.string().regex(/^(image|font|application)\/[\w.+-]+$/),
+  mime: z.string().regex(/^(image|font|application|video)\/[\w.+-]+$/),
   data: z.string(),
 });
 export type Asset = z.infer<typeof Asset>;

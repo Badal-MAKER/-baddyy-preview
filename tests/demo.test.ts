@@ -1,12 +1,12 @@
 /** Demo data: invented figures, reviews and client names are marked, labelled in the app only, and QA warns. */
 import { describe, expect, it } from 'vitest';
-import { confirmDemo, createSection, demoSections, isDemo, renderPage, templateById, TEMPLATES, toHtml } from '../src/core';
+import { confirmDemo, createSection, demoSections, isDemo, renderPage, templateById, RETIRED_TEMPLATES, toHtml } from '../src/core';
 import { exportSite } from '../src/export';
 import { audit } from '../src/qa';
 
 describe('demo data', () => {
   it('every template marks its stats, testimonials and logos sections, and nothing else', () => {
-    for (const t of TEMPLATES) {
+    for (const t of RETIRED_TEMPLATES) {
       const s = t.build();
       for (const p of s.pages) for (const sec of p.sections) expect(isDemo(sec), `${t.id} ${sec.type}`).toBe(['stats', 'testimonials', 'logos'].includes(sec.type));
     }

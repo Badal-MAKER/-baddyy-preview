@@ -4,7 +4,7 @@
  */
 import {
   addLocale, Collection, createSection, getPath, isObj, lFactory, mapTexts, parseSite, SECTIONS, SECTION_TYPES, setPath,
-  smartTruncate, slugify, t, TEMPLATES, touch, uid, uniqueSlug, type FieldDef, type LText, type Page, type Section, type SectionType, type Site,
+  smartTruncate, slugify, t, templateById, TEMPLATES, touch, uid, uniqueSlug, type FieldDef, type LText, type Page, type Section, type SectionType, type Site,
 } from '../core';
 import type { AiClient, ChatMessage } from './client';
 import { extractJson } from './json';
@@ -57,7 +57,9 @@ export async function generateSiteFromBrief(ai: AiClient, brief: string, opts: B
 
 export function siteFromOutline(outline: unknown, locales: string[]): Site {
   const o = isObj(outline) ? outline : {};
-  const tpl = TEMPLATES.find((x) => x.id === o.templateId) ?? TEMPLATES.find((x) => x.id === 'agency')!;
+  // Неизвестный или снятый с каталога templateId не должен ронять генерацию: берём первый шаблон ниши «Агентство /
+  // услуги», иначе первый шаблон каталога. Пустой каталог бывает только в модульных тестах ядра без src/catalogue.
+  const tpl = TEMPLATES.find((x) => x.id === o.templateId) ?? TEMPLATES.find((x) => x.category === 'agency') ?? TEMPLATES[0] ?? templateById('agency')!;
   const name = str(o.name, 60) || 'New site';
   const base = tpl.build({ locales, name });
   const locale = locales[0]!;

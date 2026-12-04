@@ -8,11 +8,11 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { TEMPLATES as ALL } from '../src/core';
+import { RETIRED_TEMPLATES as ALL } from '../src/core';
 import { W3_TEMPLATES } from '../src/core/templates/library-w3';
 
 /** Wave 3 templates are checked by tests/catalogue-w3.test.ts; this test sees the catalogue as wave ×2 left it. */
-const TEMPLATES = ALL.filter((t) => !W3_TEMPLATES.some((w) => w.id === t.id));
+const RETIRED_TEMPLATES = ALL.filter((t) => !W3_TEMPLATES.some((w) => w.id === t.id));
 
 type Row = { id: string; name: string; preset: string; pages: string[]; home: string[] };
 const INV = JSON.parse(readFileSync('docs/evidence/catalog-x2/inventory-before.json', 'utf8')) as { templates: number; byCategory: Record<string, Row[]> };
@@ -33,7 +33,7 @@ export const PLAN: Record<string, string[]> = {
 /** Categories the owner decided not to expand: must stay exactly as in the inventory. */
 const NOT_EXPANDED = ['events', 'portfolio', 'linkinbio'];
 /** Categories already accepted (grows category by category; all 13 at the end). */
-const DONE = (process.env.X2_DONE ?? Object.keys(PLAN).filter((c) => PLAN[c]!.every((id) => TEMPLATES.some((t) => t.id === id))).join(',')).split(',').filter(Boolean);
+const DONE = (process.env.X2_DONE ?? Object.keys(PLAN).filter((c) => PLAN[c]!.every((id) => RETIRED_TEMPLATES.some((t) => t.id === id))).join(',')).split(',').filter(Boolean);
 
 describe('catalogue ×2 vs inventory before the expansion', () => {
   it('inventory baseline: 13 categories, 39 templates', () => {
@@ -42,7 +42,7 @@ describe('catalogue ×2 vs inventory before the expansion', () => {
   });
   it('every old template is still there with the same id, category, card name, preset and pages', () => {
     for (const [cat, rows] of Object.entries(INV.byCategory)) for (const r of rows) {
-      const t = TEMPLATES.find((x) => x.id === r.id);
+      const t = RETIRED_TEMPLATES.find((x) => x.id === r.id);
       expect(t, r.id).toBeTruthy();
       expect(t!.category, r.id).toBe(cat);
       expect(t!.name.en, r.id).toBe(r.name);
@@ -52,25 +52,25 @@ describe('catalogue ×2 vs inventory before the expansion', () => {
     }
   });
   it('ids are unique and no new id collides with an old one', () => {
-    const ids = TEMPLATES.map((t) => t.id);
+    const ids = RETIRED_TEMPLATES.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
     const old = new Set(Object.values(INV.byCategory).flat().map((r) => r.id));
     for (const ids3 of Object.values(PLAN)) for (const id of ids3) expect(old.has(id), id).toBe(false);
   });
   it('card names are unique across the catalogue', () => {
-    const names = TEMPLATES.map((t) => t.name.en);
+    const names = RETIRED_TEMPLATES.map((t) => t.name.en);
     expect(new Set(names).size).toBe(names.length);
   });
   for (const cat of [...Object.keys(PLAN), ...NOT_EXPANDED]) {
     it(`${cat}: ${DONE.includes(cat) ? 'exactly +3 new templates from the plan (6 in total)' : 'not expanded yet — unchanged (3)'}`, () => {
-      const now = TEMPLATES.filter((t) => t.category === cat).map((t) => t.id);
+      const now = RETIRED_TEMPLATES.filter((t) => t.category === cat).map((t) => t.id);
       const before = INV.byCategory[cat]!.map((r) => r.id);
       expect(now.slice(0, before.length)).toEqual(before); // old cards keep their order
       const added = now.filter((id) => !before.includes(id));
       expect(added).toEqual(DONE.includes(cat) ? PLAN[cat] : []);
       if (NOT_EXPANDED.includes(cat)) expect(now).toEqual(before);
       for (const id of added) {
-        const t = TEMPLATES.find((x) => x.id === id)!;
+        const t = RETIRED_TEMPLATES.find((x) => x.id === id)!;
         expect(t.name.en && t.name.ru && t.description.en && t.description.ru, id).toBeTruthy();
         const site = t.build({ locales: ['en', 'ru'] });
         expect(site.pages.length, id).toBeGreaterThanOrEqual(cat === 'linkinbio' ? 1 : cat === 'landing' ? 2 : 3);
@@ -78,7 +78,7 @@ describe('catalogue ×2 vs inventory before the expansion', () => {
     });
   }
   it(`total: 39 + 3 × ${DONE.length} accepted categories`, () => {
-    expect(TEMPLATES).toHaveLength(39 + 3 * DONE.length);
-    if (process.env.X2_FINAL) { expect(DONE.sort()).toEqual(Object.keys(PLAN).sort()); expect(TEMPLATES).toHaveLength(69); }
+    expect(RETIRED_TEMPLATES).toHaveLength(39 + 3 * DONE.length);
+    if (process.env.X2_FINAL) { expect(DONE.sort()).toEqual(Object.keys(PLAN).sort()); expect(RETIRED_TEMPLATES).toHaveLength(69); }
   });
 });
