@@ -135,7 +135,7 @@ export type Collection = z.infer<typeof Collection>;
 
 export const FormField = z.object({
   name: z.string().regex(/^[a-z][a-z0-9_]*$/),
-  type: z.enum(['text', 'email', 'tel', 'textarea', 'select', 'checkbox']),
+  type: z.enum(['text', 'email', 'tel', 'date', 'textarea', 'select', 'checkbox']),
   label: LText,
   required: z.boolean().default(false),
   options: z.array(z.string()).optional(),

@@ -168,7 +168,7 @@ export function DataPanel() {
   );
 }
 
-const FIELD_TYPES = ['text', 'email', 'tel', 'textarea', 'select', 'checkbox'] as const;
+const FIELD_TYPES = ['text', 'email', 'tel', 'date', 'textarea', 'select', 'checkbox'] as const;
 
 /** Lead forms: create forms and add / edit / reorder / remove their fields (validated by the same schema the exports use). */
 function FormsEditor() {

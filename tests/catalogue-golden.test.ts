@@ -44,9 +44,9 @@ describe('каталог 2026', () => {
     expect(ids.filter((id) => !goldenById.has(id))).toEqual([]);
   });
 
-  it('идёт в порядке опубликованного каталога', () => {
-    const order = golden.templates.map((t) => t.id).filter((id) => TEMPLATES.some((t) => t.id === id));
-    expect(TEMPLATES.map((t) => t.id)).toEqual(order);
+  it('содержит все шаблоны эталона в порядке опубликованного каталога', () => {
+    expect(TEMPLATES).toHaveLength(golden.templates.length);
+    expect(TEMPLATES.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
   });
 
   it.each(TEMPLATES.map((t) => [t.id, t] as const))('%s совпадает с эталоном', (id, t) => {
