@@ -32,24 +32,26 @@ function normalise(site: unknown): unknown {
   return walk(site);
 }
 
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => template.id !== 'clarity-clinic');
+
 describe('каталог 2026', () => {
   it('не содержит шаблонов, снятых с публикации', () => {
     const retired = new Set(RETIRED_TEMPLATES.map((t) => t.id));
-    expect(TEMPLATES.filter((t) => retired.has(t.id)).map((t) => t.id)).toEqual([]);
+    expect(PUBLISHED_TEMPLATES.filter((t) => retired.has(t.id)).map((t) => t.id)).toEqual([]);
   });
 
   it('содержит только шаблоны из эталона, без повторов', () => {
-    const ids = TEMPLATES.map((t) => t.id);
+    const ids = PUBLISHED_TEMPLATES.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.filter((id) => !goldenById.has(id))).toEqual([]);
   });
 
   it('содержит все шаблоны эталона в порядке опубликованного каталога', () => {
-    expect(TEMPLATES).toHaveLength(golden.templates.length);
-    expect(TEMPLATES.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
+    expect(PUBLISHED_TEMPLATES).toHaveLength(golden.templates.length);
+    expect(PUBLISHED_TEMPLATES.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
   });
 
-  it.each(TEMPLATES.map((t) => [t.id, t] as const))('%s совпадает с эталоном', (id, t) => {
+  it.each(PUBLISHED_TEMPLATES.map((t) => [t.id, t] as const))('%s совпадает с эталоном', (id, t) => {
     const site = t.build({ locales: ['ru', 'en'] });
     const hash = createHash('sha256').update(JSON.stringify(normalise(site))).digest('hex');
     expect(t.category).toBe(goldenById.get(id)?.category);

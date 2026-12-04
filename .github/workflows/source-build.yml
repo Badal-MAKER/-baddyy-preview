@@ -58,6 +58,9 @@ jobs:
       - run: node scripts/source-transfer-smoke.mjs ${{ matrix.browser }}
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+      - run: node scripts/clarity-clinic-smoke.mjs ${{ matrix.browser }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
   server-smoke:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

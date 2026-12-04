@@ -43,11 +43,13 @@ export function renderTemplate(id: string) {
 
 const H = (x: string) => createHash('sha256').update(x).digest('hex');
 
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => template.id !== 'clarity-clinic');
+
 describe('HTML каталога = опубликованная сборка', () => {
   it('эталон покрывает весь каталог', () => {
-    expect(TEMPLATES.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
+    expect(PUBLISHED_TEMPLATES.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
   });
-  it.each(TEMPLATES.map((t) => [t.id] as const))('%s', (id) => {
+  it.each(PUBLISHED_TEMPLATES.map((t) => [t.id] as const))('%s', (id) => {
     const docs = renderTemplate(id);
     if (process.env.HTML_DUMP) {
       mkdirSync(process.env.HTML_DUMP, { recursive: true });

@@ -36,14 +36,16 @@ function normalise(site: unknown): Site {
   return walk(site) as Site;
 }
 
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => template.id !== 'clarity-clinic');
+
 describe('ZIP exports against the published catalogue', () => {
   it('compares all four file sets for each published template', () => {
-    expect(TEMPLATES.map(t => t.id)).toEqual(golden.templates.map(t => t.id));
-    expect(TEMPLATES).toHaveLength(golden.count);
+    expect(PUBLISHED_TEMPLATES.map(t => t.id)).toEqual(golden.templates.map(t => t.id));
+    expect(PUBLISHED_TEMPLATES).toHaveLength(golden.count);
     const mismatches: string[] = [];
     const dump = process.env.EXPORT_DUMP;
     if (dump) mkdirSync(dump, {recursive:true});
-    for (const [index, template] of TEMPLATES.entries()) {
+    for (const [index, template] of PUBLISHED_TEMPLATES.entries()) {
       const site = normalise(template.build({locales:['ru','en']}));
       const details: Partial<Record<Target,[string,string][]>> = {};
       for (const kind of targets) {
