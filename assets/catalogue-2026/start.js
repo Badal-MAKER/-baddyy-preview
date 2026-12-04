@@ -1,3 +1,4 @@
+import { registerPhaseLime } from '../phase-lime/template.js';
 import { registerApprovedStudios } from '../approved-studios/template.js';
 import { registerLandingStudios } from '../landing-studios/template.js';
 import { registerEducationStudios } from '../education-studios/template.js';
@@ -52,3 +53,5 @@ registerEducationStudios(app);
 registerLandingStudios(app);
 
 registerApprovedStudios(app);
+
+registerPhaseLime(app);
