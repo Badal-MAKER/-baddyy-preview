@@ -27,15 +27,9 @@ export function readProjectState(site, mode) {
   };
 }
 
-export function restoreProjectState(state, current) {
-  if (state?.templateId !== current.meta.templateId ||
-      !['simple', 'pro'].includes(state.mode) ||
-      !state.contentData || !state.layoutOverrides) {
-    throw new Error('Invalid project data or mismatched template');
-  }
+export function materializeProjectState(state, id = state.contentData?.id) {
   const site = structuredClone(state.contentData);
-  site.id = current.id;
-  if (!site.meta || site.meta.templateId !== current.meta.templateId) throw new Error('Mismatched template');
+  site.id = id;
   site.theme = structuredClone(state.layoutOverrides.theme);
   const styles = state.layoutOverrides.sections;
   visitSections(site, section => {
@@ -44,11 +38,50 @@ export function restoreProjectState(state, current) {
     if (override?.style !== undefined) section.style = structuredClone(override.style);
     if (override?.attrs !== undefined) section.attrs = structuredClone(override.attrs);
   });
+  return site;
+}
+
+export function restoreProjectState(state, current) {
+  if (state?.templateId !== current.meta.templateId ||
+      !['simple', 'pro'].includes(state.mode) ||
+      !state.contentData || !state.layoutOverrides) {
+    throw new Error('Invalid project data or mismatched template');
+  }
+  const site = materializeProjectState(state, current.id);
+  if (site.meta?.templateId !== state.templateId) throw new Error('Mismatched template');
   const result = validateSite(site);
   if (!result.ok) {
     throw new Error(result.issues.slice(0, 4).map(issue => issue.path + ': ' + issue.message).join('\n'));
   }
-  return result.site;
+  return site;
+}
+
+function applyLegacyDefaults(data, validated) {
+  if (Array.isArray(validated)) {
+    return validated.map((value, index) => applyLegacyDefaults(data?.[index], value));
+  }
+  if (validated && typeof validated === 'object') {
+    return {...data, ...Object.fromEntries(Object.entries(validated).map(([key, value]) =>
+      [key, applyLegacyDefaults(data?.[key], value)]))};
+  }
+  return validated;
+}
+
+export function readProjectRecord(json, id, legacyMode) {
+  const record = JSON.parse(json);
+  if (record?.projectStateVersion === 1) {
+    const state = record.projectState;
+    const site = restoreProjectState(state, {id, meta:{templateId:state?.templateId}});
+    return {site, mode:state.mode === 'pro' ? 'pro' : 'beginner'};
+  }
+  const result = validateSite(record);
+  if (!result.ok) throw new Error(result.issues[0]?.message);
+  const site = applyLegacyDefaults(record, result.site);
+  return {site, mode:legacyMode};
+}
+
+export function writeProjectRecord(projectState) {
+  return JSON.stringify({projectStateVersion:1, projectState});
 }
 
 export function showProjectData(state, lang, save) {

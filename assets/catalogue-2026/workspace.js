@@ -1,6 +1,6 @@
 import { g as getState, ct as closeProject, aD as settings, av as plans, e as applySite } from '../index-BIh05mbW.js';
-import { applyWorkspaceMode, restoreWorkspaceMode } from './workspace-mode.js';
-import { readProjectState, restoreProjectState, showProjectData } from './project-state.js';
+import { applyWorkspaceMode } from './workspace-mode.js';
+import { restoreProjectState, showProjectData } from './project-state.js';
 import { downloadProject } from './workspace-export.js';
 
 const tabs = ['structure', 'canvas', 'panel'];
@@ -10,7 +10,6 @@ function mountTools(nav) {
   const shell = nav.parentElement;
   initialized.add(nav);
   shell.classList.add('app-workspace-shell');
-  restoreWorkspaceMode();
   shell.addEventListener('click', event => {
     const toggle = event.target.closest('button[aria-pressed]');
     if (!toggle || !toggle.closest('header')) return;
@@ -52,9 +51,9 @@ function mountTools(nav) {
   add('language', () => settings({lang: getState().lang === 'ru' ? 'en' : 'ru'}));
   add('plans', () => plans());
   add('data', () => {
-    const {site, mode, lang} = getState();
+    const {site, mode, lang, projectState} = getState();
     if (!site || mode !== 'pro') return;
-    showProjectData(readProjectState(site, mode), lang, async patch => {
+    showProjectData(projectState, lang, async patch => {
       const current = getState().site;
       if (current?.id !== site.id) throw new Error(lang === 'ru' ? 'Открыт другой проект' : 'A different project is open');
       await applySite(restoreProjectState(patch, current));
@@ -62,11 +61,11 @@ function mountTools(nav) {
     });
   });
   const exportButton = add('export', async () => {
-    const {site, ent, lang, mode} = getState();
+    const {site, ent, lang, projectState} = getState();
     if (!site || !ent.can('export.html')) return plans('export.html');
     try {
       exportButton.disabled = true;
-      await downloadProject(site, lang, mode);
+      await downloadProject(site, lang, projectState.mode, projectState);
       status.textContent = lang === 'ru' ? 'HTML готов к скачиванию.' : 'HTML is ready to download.';
     } catch (error) {
       status.textContent = (lang === 'ru' ? 'Ошибка экспорта: ' : 'Export failed: ') + error.message;

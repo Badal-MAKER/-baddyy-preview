@@ -152,7 +152,8 @@ export function runAether() {
     }
   });
   function initialise() {
-    const stored=new URLSearchParams(location.search).get('quote')?.split(',');
+    const search=document.querySelector('[data-demo-search]')?.dataset.demoSearch;
+    const stored=new URLSearchParams(search===undefined?location.search:decodeURIComponent(search)).get('quote')?.split(',');
     for(const panel of document.querySelectorAll('[data-aether="hero"]')){
       if(stored?.length===4) {
         for(const [i,key] of ['[data-ae-route="from"]','[data-ae-route="to"]','[data-ae-range="volume"]','[data-ae-range="lead"]'].entries()){

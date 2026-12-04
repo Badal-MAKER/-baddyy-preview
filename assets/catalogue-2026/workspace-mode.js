@@ -1,21 +1,10 @@
-import { aD as setNativePreferences, g as getState } from '../index-BIh05mbW.js';
+import { aD as setNativePreferences } from '../index-BIh05mbW.js';
 
 const orbit = 'orbit-pulse-explorer';
 const interactive = /^(?:pop-arcade|vortex|flagship-|commerce-|agency-|property-|medical-|currents-|vesper-|phase-|lime-|b2b-aether)/;
 
-const preferenceKey = () => 'baddyy-workspace-mode-v2:' + (getState().site?.id || 'default');
-
 export function applyWorkspaceMode(mode) {
-  const next = mode === 'pro' ? 'pro' : 'simple';
-  try { localStorage.setItem(preferenceKey(), next); } catch {}
-  return setNativePreferences({mode: next === 'pro' ? 'pro' : 'beginner'});
-}
-
-export function restoreWorkspaceMode() {
-  try {
-    const mode = localStorage.getItem(preferenceKey());
-    if (mode === 'pro' || mode === 'simple') applyWorkspaceMode(mode);
-  } catch {}
+  return setNativePreferences({mode: mode === 'pro' ? 'pro' : 'beginner'});
 }
 
 export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose, busy }) {

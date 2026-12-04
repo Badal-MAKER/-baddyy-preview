@@ -29,7 +29,7 @@ const limits={fields:25000,string:12000};
 const app=$('app'),modal=$('info');
 let lang=getStored(keys.lang)==='en'?'en':'ru';
 let view='home',filter='',query='',pageNo=0,pending=null,projectState=null,active=null;
-let workTab='canvas',currentPage=0,editor=null,renderToken=0,previewTimer=0,saveTimer=0,pendingSave=null;
+let workTab='canvas',currentPage=0,currentRoute='',editor=null,renderToken=0,previewTimer=0,saveTimer=0,pendingSave=null;
 let memory=new Map();
 const t=(ru,en)=>lang==='ru'?ru:en;
 const name=template=>template.name?.[lang]||template.name?.ru||template.id;
@@ -178,7 +178,15 @@ function readPage(page){
  }
  const rank=field=>field.el.matches('h1,h2,h3,h4')?0:field.el.closest('header,footer')?2:1;
  fields.sort((a,b)=>rank(a)-rank(b));
- return {doc,container,sections,fields,lock};
+ const modules=[...doc.querySelectorAll('script[type="application/json"]')].flatMap((el,index)=>{
+  const attribute=[...el.attributes].find(attr=>attr.name.startsWith('data-'));
+  if(!attribute)return [];
+  try{
+   const value=JSON.parse(el.textContent);
+   return value&&typeof value==='object'?[{el,index,name:attribute.name,value}]:[];
+  }catch{return []}
+ });
+ return {doc,container,sections,fields,modules,lock};
 }
 const defaultsPalette={bgDeep:'#0b101b',surface:'#111827',emerald:'#00e676',cobalt:'#2979ff',amber:'#ffab00',textMain:'#f8fafc'};
 const nodeFields=['id','name','lat','lon','category','description','audioUrl'];
@@ -223,7 +231,7 @@ async function openEditor(template,mode){
   const pages=await expand(template);if(token!==renderToken||view!=='mode')return;
   active=adapter(template,pages);
   projectState=newProject(template.id,mode,memory.get(template.id)||getStored(keys.project(template.id)));
-  workTab='canvas';currentPage=0;persist(true);go('editor');
+  workTab='canvas';currentPage=0;currentRoute='';persist(true);go('editor');
  }catch(error){if(token===renderToken){renderMode();dialog(t('Шаблон не открыт','Template unavailable'),error.message)}}
 }
 function dataAt(index){const p=projectState.contentData; if(!object(p[index]))p[index]={};return p[index]}
@@ -306,6 +314,12 @@ function preparePage(page,index,state,source,channel){
   const root=doc.querySelector('.orbit-pulse');
   if(root)root.dataset.config=JSON.stringify(orbitData(source.defaults,content));
  }
+ for(const module of model.modules){
+  const override=content.modules?.[module.index];
+  if(override&&typeof override==='object'){
+   module.el.textContent=escapeJSON(override);
+  }
+ }
  const pop=doc.querySelector('.pop-arcade[data-config]');
  if(pop&&object(content.pop))pop.dataset.config=JSON.stringify(content.pop);
  for(const tag of doc.querySelectorAll('script[src],link[href],base,meta[http-equiv="refresh" i],iframe,object,embed'))tag.remove();
@@ -336,7 +350,12 @@ function frameBridge(token){
   if(/^\/(?!\/)/.test(href)){event.preventDefault();parent.postMessage({token,kind:'navigate',href},'*')}
  });
  window.addEventListener('message',event=>{
-  if(event.source!==parent||event.data?.token!==token||event.data.kind!=='orbit')return;
+  if(event.source!==parent||event.data?.token!==token)return;
+  if(event.data.kind==='anchor'){
+   try{document.getElementById(decodeURIComponent(event.data.anchor))?.scrollIntoView()}catch{}
+   return;
+  }
+  if(event.data.kind!=='orbit')return;
   window.dispatchEvent(new CustomEvent('baddyy:orbitPulseUpdated',{detail:{patch:event.data.patch}}));
  });
 }
@@ -349,15 +368,19 @@ function routeIndex(href,pages){
  }catch{return -1}
 }
 function token(){return globalThis.crypto?.randomUUID?.()||String(Date.now())+'-'+String(Math.random()).slice(2)}
+function frameDocument(html,route){
+ const url=new URL(route||'/', 'https://template.invalid');
+ return html.replace('data-demo-search=""','data-demo-search="'+encodeURIComponent(url.search)+'"');
+}
 function buildFrame(channel){
  const frame=element('iframe','',{title:t('Предпросмотр сайта','Website preview'),sandbox:'allow-scripts allow-popups allow-popups-to-escape-sandbox'});
- frame.srcdoc=active.prepare(currentPage,projectState,channel);
+ frame.srcdoc=frameDocument(active.prepare(currentPage,projectState,channel),currentRoute);
  return frame;
 }
 window.addEventListener('message',event=>{
  if(view!=='editor'||!editor?.frame||event.source!==editor.frame.contentWindow||event.data?.token!==editor.channel||event.data.kind!=='navigate')return;
  const index=routeIndex(event.data.href,active.pages);
- if(index>=0){currentPage=index;renderEditorScreen()}
+ if(index>=0){currentPage=index;currentRoute=event.data.href;renderEditorScreen()}
 });
 function sendOrbitPatch(){
  if(!editor?.ready||!editor.frame?.isConnected||!editor.preparedOrbit)return;
@@ -367,7 +390,7 @@ function sendOrbitPatch(){
 function refreshPreview(){
  if(!editor?.frame?.isConnected)return;
  editor.ready=false;editor.preparedOrbit=null;editor.channel=token();
- editor.frame.srcdoc=active.prepare(currentPage,projectState,editor.channel);
+ editor.frame.srcdoc=frameDocument(active.prepare(currentPage,projectState,editor.channel),currentRoute);
 }
 function changed(orbit=false){
  persist();
@@ -405,7 +428,7 @@ function renderEditorScreen(){
  const pageList=element('select');
  active.pageInfo.forEach((p,i)=>pageList.add(new Option(p.title?.[lang]||p.title?.ru||p.slug||t('Главная','Home'),i)));
  pageList.value=String(currentPage);
- pageList.onchange=()=>{currentPage=Number(pageList.value);editor.fieldChunk=0;renderEditorScreen()};
+ pageList.onchange=()=>{currentPage=Number(pageList.value);currentRoute='';editor.fieldChunk=0;renderEditorScreen()};
  controls.append(label(t('Страница','Page'),pageList));
  if(workTab==='structure')renderStructure(controls);
  if(workTab==='panels')renderFields(controls);
@@ -530,6 +553,30 @@ function renderPopFields(host,scene){
  }
  walk(content.pop,host);
 }
+function renderModuleFields(host,model,content){
+ for(const module of model.modules){
+  const details=block('details','entry');
+  const title=t('Настройки модуля','Module settings')+' · '+module.name;
+  const input=element('textarea');
+  input.spellcheck=false;
+  input.value=JSON.stringify(content.modules?.[module.index]??module.value,null,2);
+  const status=element('p','',{role:'status'});
+  const apply=button(t('Применить','Apply'),()=>{
+   try{
+    const value=JSON.parse(input.value);
+    if(!(Array.isArray(module.value)?Array.isArray(value):object(value)))throw Error();
+    if(!object(content.modules))content.modules={};
+    content.modules[module.index]=value;
+    changed();
+    status.textContent=t('Настройки применены','Settings applied');
+   }catch{
+    status.textContent=t('Проверьте JSON модуля','Check the module JSON');
+   }
+  });
+  details.append(element('summary',title),label(title+' JSON',input),apply,status);
+  host.append(details);
+ }
+}
 function renderFields(host){
  if(active.isOrbit){renderOrbitFields(host);return}
  const scene=active.pageInfo[currentPage].model.doc.querySelector('.pop-arcade[data-config]');
@@ -538,6 +585,7 @@ function renderFields(host){
  if(!object(content.fields))content.fields={};
  if(!object(content.colors))content.colors={};
  host.append(element('h2',t('Контент','Content')));
+ renderModuleFields(host,info.model,content);
  const palette=block('div','field-grid');
  const defaults={primary:'#1d5bff',background:'#ffffff',text:'#14213f'};
  for(const [key,caption] of Object.entries({primary:t('Акцент','Accent'),background:t('Фон','Background'),text:t('Текст','Text')})){
@@ -573,11 +621,11 @@ function renderFields(host){
  }
 }
 function exportedShell(pages,bridgeToken){
- const runtime='('+exportNavigation.toString()+')('+escapeJSON(pages)+','+escapeJSON(bridgeToken)+');';
+ const runtime='('+exportNavigation.toString()+')('+escapeJSON(pages)+','+escapeJSON(bridgeToken)+','+frameDocument.toString()+');';
  return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safeTitle(name(active.template))+'</title><style>body{margin:0;background:#fff}iframe{width:100%;height:100dvh;min-height:100vh;border:0;display:block}</style></head><body><iframe title="Website" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe><script>'+runtime+'<\/script></body></html>';
 }
 function safeTitle(value){return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function exportNavigation(pages,token){
+function exportNavigation(pages,token,frameDocument){
  let frame=document.querySelector('iframe');
  function pathKey(value){
   try{return new URL(value,'https://template.invalid').pathname.replace(/^\/(?:ru|en)(?=\/|$)/,'').replace(/^\/|\/$/g,'')}catch{return ''}
@@ -585,15 +633,19 @@ function exportNavigation(pages,token){
  function open(){
   const slug=pathKey(location.hash.slice(1)||'/'),page=pages.find(p=>pathKey(p.slug)===slug)||pages[0];
   const replacement=frame.cloneNode(false);
-  replacement.srcdoc=page.html;
+  replacement.srcdoc=frameDocument(page.html,location.hash.startsWith('#/')?location.hash.slice(1):'/'+location.search);
   frame.replaceWith(replacement);
   frame=replacement;
+  const anchor=location.hash.slice(1).split('#')[1];
+  if(anchor)frame.addEventListener('load',()=>replacement.contentWindow.postMessage({token,kind:'anchor',anchor},'*'),{once:true});
  }
  window.addEventListener('hashchange',open);
  window.addEventListener('message',event=>{
   if(event.source!==frame.contentWindow||event.data?.token!==token||event.data.kind!=='navigate')return;
+  if(typeof event.data.href!=='string'||!/^\/(?!\/)/.test(event.data.href))return;
   const path=pathKey(event.data.href);
-  if(pages.some(p=>pathKey(p.slug)===path)){const next='#/'+path;if(location.hash!==next)location.hash=next;else open()}
+  const route=new URL(event.data.href,'https://template.invalid');
+  if(pages.some(p=>pathKey(p.slug)===path)){const next='#/'+path+route.search+route.hash;if(location.hash!==next)location.hash=next;else open()}
  });
  open();
 }

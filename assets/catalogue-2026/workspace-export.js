@@ -7,37 +7,52 @@ const serialize = value => JSON.stringify(value).replace(/</g, '\\u003c');
 function navigate(pages, token, embeddedMedia) {
   let frame = document.querySelector('iframe');
   function open() {
-    const key = location.hash.slice(1);
-    const page = pages.find(item => item.path === key) || pages[0];
+    const fallback = new URL(pages[0].path + location.search, 'https://export.invalid');
+    let route = fallback;
+    try { if (location.hash.startsWith('#/')) route = new URL(location.hash.slice(1), fallback); } catch {}
+    const page = pages.find(item => item.path === route.pathname) || pages[0];
     const next = frame.cloneNode(false);
     next.srcdoc = embeddedMedia.length
       ? page.html.replace(/baddyy-embedded:\/\/(\d+)\//g, (_, index) => embeddedMedia[Number(index)] || '')
       : page.html;
+    next.srcdoc = next.srcdoc.replace('data-baddyy-export-search="' + token + '"',
+      'data-demo-search="' + encodeURIComponent(route.search) + '"');
     frame.replaceWith(next);
     frame = next;
+    if (route.hash) next.addEventListener('load', () => {
+      next.contentWindow.postMessage({token, anchor:route.hash.slice(1)}, '*');
+    }, {once:true});
   }
   addEventListener('hashchange', open);
   addEventListener('message', event => {
     if (event.source !== frame.contentWindow || event.data?.token !== token) return;
-    const matching = pages.find(page => page.path === event.data.path);
-    if (!matching) return;
-    if (location.hash.slice(1) === matching.path) open();
-    else location.hash = matching.path;
+    const {path, search, hash} = event.data;
+    if (!pages.some(page => page.path === path)) return;
+    if (typeof search !== 'string' || (search && !search.startsWith('?')) ||
+        typeof hash !== 'string' || (hash && !hash.startsWith('#'))) return;
+    const route = path + search + hash;
+    if (location.hash.slice(1) === route) open();
+    else location.hash = route;
   });
   open();
 }
 
 function frameNavigation(token, paths, current) {
+  addEventListener('message', event => {
+    if (event.source !== parent || event.data?.token !== token || typeof event.data.anchor !== 'string') return;
+    try { document.getElementById(decodeURIComponent(event.data.anchor))?.scrollIntoView(); } catch {}
+  });
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href]');
     const href = link?.getAttribute('href');
     if (!href || href.startsWith('#') || /^(?:[a-z]+:|\/\/)/i.test(href) || link.target === '_blank' || link.hasAttribute('download')) return;
     try {
-      const path = new URL(href, 'https://export.invalid' + current).pathname.replace(/(?:index\.html)?\/$|index\.html$/g, '') || '/';
+      const route = new URL(href, 'https://export.invalid' + current);
+      const path = route.pathname.replace(/(?:index\.html)?\/$|index\.html$/g, '') || '/';
       if (!paths.includes(path)) return;
       event.preventDefault();
-      parent.postMessage({token, path}, '*');
+      parent.postMessage({token, path, search:route.search, hash:route.hash}, '*');
     } catch {
       return;
     }
@@ -75,6 +90,7 @@ function renderExportPages(site, lang, additionalAssets = new Map()) {
       }
     }
     const script = document.createElement('script');
+    if (entries.length > 1) script.dataset.baddyyExportSearch = token;
     script.textContent = siteScript + (entries.length > 1
       ? '\n;(' + frameNavigation.toString() + ')(' + serialize(token) + ',' + serialize(paths) + ',' + serialize(paths[i]) + ');'
       : '');
@@ -140,15 +156,15 @@ async function embedReferencedMedia(documents) {
   return assets;
 }
 
-export async function prepareProjectHTML(site, lang, mode) {
-  site = restoreProjectState(readProjectState(site, mode), site);
+export async function prepareProjectHTML(site, lang, mode, state = readProjectState(site, mode)) {
+  site = restoreProjectState(state, site);
   const initial = renderExportPages(site, lang);
   const assets = await embedReferencedMedia(initial.pages);
   return assembleExport(site, assets.size ? renderExportPages(site, lang, assets) : initial);
 }
 
-export async function downloadProject(site, lang, mode) {
-  const final = await prepareProjectHTML(site, lang, mode);
+export async function downloadProject(site, lang, mode, state) {
+  const final = await prepareProjectHTML(site, lang, mode, state);
   const url = URL.createObjectURL(new Blob([final], {type:'text/html;charset=utf-8'}));
   const link = document.createElement('a');
   link.href = url;

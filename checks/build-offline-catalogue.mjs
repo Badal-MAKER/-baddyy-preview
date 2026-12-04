@@ -15,7 +15,12 @@ export function captureCatalogue(index) {
   if (index == null) return M8.map(({id,category,name,description}) => ({id,category,name,description}));
   const template = M8[index];
   const site=bd(template,'ru');
-  return site.pages.map((page,i)=>({id:page.id,slug:page.slug,title:page.title,html:cA(site,i,false)}));
+  const locale = site.meta.defaultLocale;
+  return CE(site,'preview').filter(entry => entry.locale === locale).map(({page,detail})=>({
+    id:page.id,slug:page.slug,title:page.title,
+    html:cA(site,site.pages.indexOf(page),false,'',detail).replace('</body>', () =>
+      '<script data-demo-search="">' + xE + '</' + 'script></body>')
+  }));
 }`;
 const server = createServer(async (req, res) => {
   try {

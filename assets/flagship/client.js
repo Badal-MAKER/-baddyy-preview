@@ -26,7 +26,8 @@ export function runFlagship() {
     const depart=query(root,'[data-fl-depart]');
     if(depart){depart.min=nextDay(date.value);depart.value=depart.min;}
     if(['basket','compare','select','schedule','config','library'].includes(mode)&&root.dataset.flPrivate!=='1'){
-      const params=new URLSearchParams(location.search);
+      const search=document.querySelector("[data-demo-search]")?.dataset.demoSearch;
+      const params=new URLSearchParams(search===undefined?location.search:decodeURIComponent(search));
       for(const part of (params.get('pick')||'').split(',')){
         const [id,count]=part.split(':');
         if(rows.has(id) && state.chosen.size<3) state.chosen.set(id, mode==='basket'?Math.min(9,Math.max(1,Number(count)||1)):true);
