@@ -1,4 +1,4 @@
-import { g as getState, ct as closeProject, aD as settings, av as plans, e as applySite, saveCurrentProject } from '../index-BIh05mbW.js';
+import { g as getState, ct as closeProject, aD as settings, av as plans, e as applySite, saveCurrentProject, captureSavedExport } from '../index-BIh05mbW.js';
 import { applyWorkspaceMode } from './workspace-mode.js';
 import { restoreProjectState, showProjectData } from './project-state.js';
 import { downloadProject } from './workspace-export.js';
@@ -70,23 +70,24 @@ function mountTools(nav) {
       }
     });
   });
-  add('transfer', () => {
-    const {site,lang} = getState();
-    if (!site) return;
+  add('transfer', async () => {
+    const {lang} = getState();
     try {
+      const {site,verify} = await captureSavedExport();
       const api = globalThis.BaddyyTransfer;
       const {portableTransfer, ...native} = site;
-      api.download(api.pack('main',native,api.fromSite(native,portableTransfer),portableTransfer));
+      await api.download(api.pack('main',native,api.fromSite(native,portableTransfer),portableTransfer), verify);
     } catch (error) {
       status.textContent = (lang === 'ru' ? 'Ошибка переноса: ' : 'Transfer error: ') + error.message;
     }
   });
   const exportButton = add('export', async () => {
-    const {site, ent, lang, projectState} = getState();
+    const {site, ent, lang} = getState();
     if (!site || !ent.can('export.html')) return plans('export.html');
     try {
       exportButton.disabled = true;
-      await downloadProject(site, lang, projectState.mode, projectState);
+      const saved = await captureSavedExport();
+      await downloadProject(saved.site, saved.lang, saved.projectState.mode, saved.projectState, saved.verify);
       status.textContent = lang === 'ru' ? 'HTML готов к скачиванию.' : 'HTML is ready to download.';
     } catch (error) {
       status.textContent = (lang === 'ru' ? 'Ошибка экспорта: ' : 'Export failed: ') + error.message;

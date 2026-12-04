@@ -1,3 +1,4 @@
+import { checkedHTML, maxHTMLBytes, utf8Size, validateHTMLParts } from './export-html.js';
 import { readProjectState, restoreProjectState, workspaceCoreExport } from './project-state.js';
 
 const serialize = value => JSON.stringify(value).replace(/</g, '\\u003c');
@@ -7,6 +8,8 @@ const mediaAttributes = [
   ['img[src],source[src],audio[src],video[src]', 'src'],
   ['video[poster]', 'poster']
 ];
+const maxMediaBytes = 8 * 1024 * 1024;
+const maxMediaTotal = 12 * 1024 * 1024;
 const assetTypes = {
   svg:'image/svg+xml', webp:'image/webp', png:'image/png', jpg:'image/jpeg',
   jpeg:'image/jpeg', gif:'image/gif', avif:'image/avif', woff2:'font/woff2'
@@ -186,11 +189,14 @@ function createExportPlan(site, lang) {
   if (new Set(paths).size !== paths.length) throw new Error('Export has duplicate page paths');
   const css = siteStyles(site);
   const dataURLs = new Map();
+  let assetBytes = 0;
   for (const [name, value] of siteAssets(site)) {
     const type = assetTypes[name.split('.').pop().toLowerCase()];
     if (!type) continue;
     const bytes = typeof value === 'string' ? new TextEncoder().encode(value)
       : value instanceof Uint8Array ? value : new Uint8Array(value);
+    assetBytes += bytes.length;
+    if (assetBytes > maxMediaTotal || bytes.length > maxMediaBytes) throw new Error('Embedded assets exceed the media budget');
     dataURLs.set('/' + name, 'data:' + type + ';base64,' + toBase64(bytes));
   }
   const parser = new DOMParser();
@@ -201,7 +207,7 @@ function createExportPlan(site, lang) {
     for (const style of doc.querySelectorAll('style')) style.textContent = style.textContent.replace(/@import\s+[^;]+;/gi, '');
     return doc;
   }
-  return {entries, paths, locale:entries[0].locale, render};
+  return {entries, paths, locale:entries[0].locale, render, assetBytes};
 }
 
 function appendRuntime(doc, token, paths, path) {
@@ -235,12 +241,18 @@ function createExportAssembly(site, {paths, locale}) {
   const known = new Map();
   const documents = [];
   let standalone;
+  let size = 0;
+  const count = value => {
+    size += utf8Size(value);
+    if (size > maxHTMLBytes) throw new Error('HTML export exceeds 24 MiB');
+  };
 
   function add(doc, path) {
     if (paths.length === 1) {
       const script = appendRuntime(doc);
       const html = doc.documentElement.outerHTML;
       if (!hasRepeatedMedia(html)) {
+        count(html);
         standalone = ['<!doctype html>', html];
         return;
       }
@@ -250,11 +262,14 @@ function createExportAssembly(site, {paths, locale}) {
     const html = doc.documentElement.outerHTML.replace(largeMedia(), value => {
       if (!known.has(value)) {
         known.set(value, media.length);
+        count(value);
         media.push(value);
       }
       return 'baddyy-embedded://' + token + '/' + known.get(value) + '/';
     });
-    documents.push({path, html:'<!doctype html>' + html});
+    const page = {path, html:'<!doctype html>' + html};
+    count(serialize(page));
+    documents.push(page);
   }
 
   function finish() {
@@ -284,43 +299,76 @@ export function buildProjectHTML(site, lang) {
   return assembly.finish().join('');
 }
 
-async function readMedia(path) {
-  const source = path.startsWith('/assets/') ? new URL('.' + path, location.href) : new URL(path, location.href);
+async function readMedia(path, budget) {
+  const source = new URL(path.startsWith('/assets/') ? '.' + path : path, location.href);
   if (!['http:', 'https:', 'blob:'].includes(source.protocol)) throw new Error('Unsupported media source: ' + source.protocol);
-  let response;
+  const response = await fetch(source, {credentials:'omit', signal:AbortSignal.timeout(12000)});
+  if (!response.ok || !response.body) throw new Error('Media could not be embedded: ' + source.pathname);
+  const type = response.headers.get('content-type')?.split(';')[0] || '';
+  if (!/^(?:image|audio|video|font)\//.test(type)) throw new Error('Invalid media: ' + source.pathname);
+  const reader = response.body.getReader();
+  const chunks = [];
+  let size = 0;
   try {
-    response = await fetch(source, {credentials:'omit',signal:AbortSignal.timeout(12000)});
-  } catch (cause) {
-    throw new Error('Media request failed: ' + source.hostname + source.pathname, {cause});
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      budget.bytes += value.byteLength;
+      if (size > maxMediaBytes || budget.bytes > maxMediaTotal) throw new Error('Media exceeds the export budget');
+      chunks.push(value);
+    }
+  } catch (error) {
+    await reader.cancel().catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
   }
-  if (!response.ok) throw new Error('Media could not be embedded: ' + source.hostname + source.pathname);
-  const blob = await response.blob();
-  if (!/^(?:image|audio|video)\//.test(blob.type)) throw new Error('Invalid media: ' + source.pathname);
   return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(blob);
+    const file = new FileReader();
+    file.onload = () => resolve(file.result);
+    file.onerror = () => reject(file.error);
+    file.readAsDataURL(new Blob(chunks, {type}));
   });
 }
 
-async function embedReferencedMedia(doc, cache) {
-  const references = new Map();
+async function embedReferencedMedia(doc, cache, budget) {
+  async function source(path) {
+    path = path.trim();
+    if (!path || /^(?:data:|#)/i.test(path)) return path;
+    if (!cache.has(path)) cache.set(path, await readMedia(path, budget));
+    return cache.get(path);
+  }
+  async function replace(value, pattern, replacement) {
+    const parts = [];
+    let end = 0;
+    for (const match of value.matchAll(pattern)) {
+      parts.push(value.slice(end, match.index), await replacement(match));
+      end = match.index + match[0].length;
+    }
+    parts.push(value.slice(end));
+    return parts.join('');
+  }
   for (const [selector, attribute] of mediaAttributes) {
     for (const node of doc.querySelectorAll(selector)) {
-      const path = node.getAttribute(attribute)?.trim();
-      if (!path || /^(?:data:|#)/i.test(path)) continue;
-      if (!references.has(path)) references.set(path, []);
-      references.get(path).push([node, attribute]);
+      node.setAttribute(attribute, await source(node.getAttribute(attribute)));
     }
   }
-  const pending = Array.from(references);
-  for (let offset = 0; offset < pending.length; offset += 4) {
-    await Promise.all(pending.slice(offset, offset + 4).map(async ([path, targets]) => {
-      if (!cache.has(path)) cache.set(path, await readMedia(path));
-      const url = cache.get(path);
-      for (const [node, attribute] of targets) node.setAttribute(attribute, url);
-    }));
+  for (const node of doc.querySelectorAll('img[srcset],source[srcset]')) {
+    const candidates = /(?:^|,)(\s*)(data:[^\s]+|[^\s,]+)/gi;
+    const value = await replace(node.getAttribute('srcset'), candidates, async ([match, space, path]) =>
+      (match.startsWith(',') ? ',' : '') + space + await source(path));
+    node.setAttribute('srcset', value);
+  }
+  const urls = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)]+))\s*\)/gi;
+  for (const node of doc.querySelectorAll('style,[style]')) {
+    for (const attr of [null, 'style']) {
+      if (attr ? !node.hasAttribute(attr) : node.localName !== 'style') continue;
+      const value = await replace(attr ? node.getAttribute(attr) : node.textContent, urls,
+        async ([, double, single, plain]) => 'url("' + await source(double ?? single ?? plain) + '")');
+      if (attr) node.setAttribute(attr, value);
+      else node.textContent = value;
+    }
   }
 }
 
@@ -329,21 +377,26 @@ async function prepareExportParts(site, lang, mode, state = readProjectState(sit
   const plan = createExportPlan(validated, lang);
   const assembly = createExportAssembly(validated, plan);
   const cache = new Map();
+  const budget = {bytes:plan.assetBytes};
   for (const [index, entry] of plan.entries.entries()) {
     const doc = plan.render(entry);
-    await embedReferencedMedia(doc, cache);
+    await embedReferencedMedia(doc, cache, budget);
     assembly.add(doc, plan.paths[index]);
   }
   return assembly.finish();
 }
 
 export async function prepareProjectHTML(site, lang, mode, state) {
-  return (await prepareExportParts(site, lang, mode, state)).join('');
+  const parts = await prepareExportParts(site, lang, mode, state);
+  validateHTMLParts(parts);
+  return parts.join('');
 }
 
-export async function downloadProject(site, lang, mode, state) {
+export async function downloadProject(site, lang, mode, state, verify) {
   const parts = await prepareExportParts(site, lang, mode, state);
-  const url = URL.createObjectURL(new Blob(parts, {type:'text/html;charset=utf-8'}));
+  const blob = checkedHTML(parts);
+  if (verify) await verify();
+  const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
   const name = (site.meta.name || '').replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-|-$/g, '');

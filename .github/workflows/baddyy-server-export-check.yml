@@ -7,6 +7,10 @@ on:
       - checks/server-export-smoke.mjs
       - assets/Editor-DXPfCzpz.js
       - assets/export-passport.js
+      - assets/php-export/**
+      - assets/sprint/**
+      - checks/sprint-smoke.mjs
+      - assets/catalogue-2026/project-archive.js
   workflow_dispatch:
 
 permissions:
@@ -19,7 +23,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [php, next]
+        include:
+          - { target: php, scenario: sqlite, arguments: '' }
+          - { target: php, scenario: json, arguments: --json }
+          - { target: php, scenario: sprint, arguments: --sprint }
+          - { target: next, scenario: starter, arguments: '' }
+          - { target: next, scenario: sprint, arguments: --sprint }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,4 +40,4 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - if: matrix.target == 'php'
         run: sudo apt-get install -y php-cli php-sqlite3 php-mbstring
-      - run: node checks/server-export-smoke.mjs ${{ matrix.target }}
+      - run: node checks/server-export-smoke.mjs ${{ matrix.target }} ${{ matrix.arguments }}

@@ -34,6 +34,7 @@ let view='home',filter='',query='',pageNo=0,pending=null,projectState=null,activ
 let workTab='canvas',currentPage=0,currentRoute='',editor=null,renderToken=0,previewTimer=0,saveTimer=0,pendingSave=null;
 let memory=new Map();
 const saveResults=new WeakMap();
+const imageReads=new WeakMap();
 const t=(ru,en)=>lang==='ru'?ru:en;
 const name=template=>template.name?.[lang]||template.name?.ru||template.id;
 const category=id=>categoryNames[id]?.[lang==='ru'?0:1]||id;
@@ -303,11 +304,17 @@ function offlineContent(){
  }));
  return {name:name(active.template),color:dataAt(0).colors?.primary||projectState.transfer?.content.color,language:doc.documentElement.lang||lang,blocks};
 }
-function exportOfflineTransfer(){
+function imageReadPending(){
+ if(!imageReads.get(projectState)?.size)return false;
+ note(t('Дождитесь загрузки изображения и повторите экспорт.','Wait for the image to finish loading and retry export.'));
+ return true;
+}
+async function exportOfflineTransfer(){
+ if(imageReadPending())return;
  try{
   const {copyId,transfer,catalogueRevision,...native}=projectState;
   const api=globalThis.BaddyyTransfer;
-  api.download(api.pack('offline',native,offlineContent(),transfer,catalogueRevision||transferRevision));
+  await api.download(api.pack('offline',native,offlineContent(),transfer,catalogueRevision||transferRevision));
  }catch(error){note(error.message)}
 }
 $('transfer-in').onclick=()=>$('transfer-file').click();
@@ -705,7 +712,23 @@ function renderFields(host){
     const file=pick.files[0];
     if(!file)return;
     if(file.size>1500000||!/^image\/(?:png|jpeg|webp|gif|avif)$/.test(file.type)){note(t('Выберите PNG, JPEG, WebP, GIF или AVIF до 1,5 МБ.','Use PNG, JPEG, WebP, GIF or AVIF up to 1.5 MB.'));return}
-    const reader=new FileReader();reader.onload=()=>{if(imageURL(reader.result))save('src',reader.result)};reader.onerror=()=>note(t('Не удалось прочитать изображение.','Could not read image.'));reader.readAsDataURL(file);
+    const owner=projectState, key=currentPage+':'+i;
+    const pending=imageReads.get(owner)||new Map();
+    imageReads.set(owner,pending);
+    const reader=new FileReader();
+    pending.set(key,reader);
+    const settle=()=>{
+     if(pending.get(key)!==reader)return false;
+     pending.delete(key);
+     return projectState===owner;
+    };
+    const failed=()=>{if(settle())note(t('Не удалось прочитать изображение.','Could not read image.'))};
+    reader.onload=()=>{
+     if(!imageURL(reader.result)){failed();return}
+     if(settle())save('src',reader.result);
+    };
+    reader.onerror=reader.onabort=failed;
+    try{reader.readAsDataURL(file)}catch{failed()}
    };
    entry.append(label(t('Заменить изображение','Replace image'),pick),label(t('Альтернативный текст','Alternative text'),textControl(override.alt??field.alt,value=>save('alt',value),false,300)));
   }else{
@@ -750,6 +773,7 @@ function exportNavigation(pages,token,frameDocument){
  open();
 }
 function exportProject(){
+ if(imageReadPending())return;
  try{
   if(!persist(true)){
    note(t('HTML не скачан: не удалось сохранить проект. Скачайте файл переноса, чтобы сохранить изменения.','HTML download paused: could not save the project. Download a project transfer to keep your changes.'));
@@ -757,9 +781,15 @@ function exportProject(){
   }
   const id=projectState.templateId;
   const channel=active.pages.length>1?token():null;
-  const pages=active.pages.map((p,i)=>({slug:p.slug,html:active.prepare(i,projectState,channel)}));
+  let bytes=0;
+  const pages=active.pages.map((p,i)=>{
+   const html=active.prepare(i,projectState,channel);
+   bytes+=utf8Size(html);
+   if(bytes>maxHTMLBytes)throw Error(t('HTML превышает 24 МиБ.','HTML export exceeds 24 MiB.'));
+   return {slug:p.slug,html};
+  });
   const html=channel?exportedShell(pages,channel):pages[0].html;
-  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  const url=URL.createObjectURL(checkedHTML([html]));
   const a=element('a','',{href:url,download:id+'.html'});document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
   note(t('HTML готов к скачиванию.','HTML is ready to download.'));

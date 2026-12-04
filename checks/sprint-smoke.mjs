@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export async function checkSprint(browser, url) {
   const context = await browser.newContext({locale:'en-US',viewport:{width:390,height:844}});
+  const scratch = await mkdtemp(join(tmpdir(),'baddyy-sprint-'));
   try {
     const page = await context.newPage();
     page.setDefaultTimeout(12000);
@@ -16,21 +21,24 @@ export async function checkSprint(browser, url) {
     await demo.getByRole('button',{name:'Use template',exact:true}).click();
     await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();
     await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).waitFor();
-    const html = await page.evaluate(async () => {
+    await page.evaluate(async () => {
       const app = await import('/assets/index-BIh05mbW.js');
-      const {prepareProjectHTML} = await import('/assets/catalogue-2026/workspace-export.js');
-      const site = app.g().site;
+      const site = structuredClone(app.g().site);
       if (site.meta.templateId !== 'sprint') throw new Error('Wrong editor template');
-      const items = site.collections.find(collection => collection.id === 'products').items;
-      items.find(item => item.slug === 'coffee').data.stock = 0;
-      return prepareProjectHTML(site,'en','pro');
+      site.collections.find(group => group.id === 'products').items.find(item => item.slug === 'coffee').data.stock = 0;
+      await app.e(site);
     });
+    const [download] = await Promise.all([
+      page.waitForEvent('download'), page.getByRole('button',{name:'Download HTML',exact:true}).click()
+    ]);
+    const filename = join(scratch, 'sprint.html');
+    await download.saveAs(filename);
     const exported = await context.newPage();
     exported.on('pageerror',error => errors.push(error.message));
     const requests = [];
     exported.on('request',request => requests.push(request.url()));
-    await context.setOffline(true);
-    await exported.setContent(html);
+    await exported.route(/^https?:/, route => route.abort());
+    await exported.goto(pathToFileURL(filename).href);
     const shop = await exported.locator('iframe[title="Website"]').count()
       ? exported.frameLocator('iframe[title="Website"]') : exported;
     await verifyShop(shop);
@@ -39,10 +47,11 @@ export async function checkSprint(browser, url) {
     assert.deepEqual(errors,[]);
   } finally {
     await context.close();
+    await rm(scratch,{recursive:true,force:true});
   }
 }
 
-async function verifyShop(view) {
+export async function verifyShop(view) {
   await view.locator('[data-sprint][data-ready]').waitFor();
   const layout = await view.locator('html').evaluate(html => ({
     viewport:html.clientWidth, width:html.scrollWidth

@@ -14,7 +14,7 @@ export function addSprintToNext(files, site) {
   files.set(libraryPath,"import { renderSprint } from './sprint.mjs';\n" + library.replace(hook,
     hook + "\n  if (s.type === 'hero' && s.variant === 'sprint') return renderSprint(s, ctx);"));
   files.set('lib/core/sections/sprint.mjs',"import { h, raw } from '../render/vnode';\n" +
-    "export const renderSprint = (" + renderSprint.toString() + ")(h, raw, '', '');\n");
+    "export const renderSprint = (" + renderSprint.toString() + ")(h, raw, '', '', values => values);\n");
   files.set('lib/core/sections/sprint.d.mts',
     "import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function renderSprint(section: Section, context: RenderCtx): VNode;\n");
   files.set('app/globals.css',files.get('app/globals.css')+'\n'+sprintCSS);

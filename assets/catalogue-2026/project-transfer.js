@@ -100,10 +100,13 @@
     return JSON.parse(await file.text());
   }
 
-  function download(transfer) {
+  async function download(transfer, verify) {
     const checked = parse(transfer);
-    const blob = new Blob([JSON.stringify(checked)], {type:'application/json'});
+    const json = JSON.stringify(checked);
+    parse(JSON.parse(json));
+    const blob = new Blob([json], {type:'application/json'});
     if (blob.size > maxBytes) throw new Error('Baddyy transfer exceeds 24 MiB');
+    if (verify) await verify();
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;

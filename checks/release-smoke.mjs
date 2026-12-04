@@ -445,6 +445,21 @@ try {
   const retry = editorHeader.getByRole('button', { name: 'Not saved — retry', exact: true });
   await retry.waitFor();
   assert.equal(await descriptionField.inputValue(), description);
+  const unexpected = [];
+  const watch = download => unexpected.push(download);
+  page.on('download', watch);
+  await page.getByRole('button',{name:'Download HTML',exact:true}).click();
+  await page.getByText(/Export failed: Export stopped/).waitFor();
+  await page.getByRole('button',{name:'Export transfer',exact:true}).click();
+  await page.getByText(/Transfer error: Export stopped/).waitFor();
+  await editorHeader.getByRole('button',{name:'Export',exact:true}).click();
+  await page.getByRole('button',{name:'Export ZIP',exact:true}).click();
+  await page.getByText('Export stopped. Save the current project and try again.',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Save site.json',exact:true}).click();
+  await page.getByText('Export stopped. Save the current project and try again.',{exact:true}).waitFor();
+  assert.equal(unexpected.length,0);
+  page.off('download',watch);
+
   await page.evaluate(() => {
     window.reviewRestoreStorage();
     delete window.reviewRestoreStorage;
@@ -452,6 +467,38 @@ try {
   await retry.click();
   await editorHeader.getByRole('status').getByText('saved', { exact: true }).waitFor();
   console.log('Storage failure preserved the edit and retry saved it');
+  const revisionCheck = await page.evaluate(async () => {
+    const app = await import('/assets/index-BIh05mbW.js');
+    const storage = app.g().platform.storage;
+    const original = storage.saveProject;
+    const initial = structuredClone(app.g().site);
+    let started, release;
+    const entered = new Promise(resolve => { started = resolve; });
+    const gate = new Promise(resolve => { release = resolve; });
+    storage.saveProject = async (...args) => {
+      started();
+      await gate;
+      return original(...args);
+    };
+    const attempted = app.captureSavedExport().then(()=>false,()=>true);
+    await entered;
+    const edited = structuredClone(initial);
+    edited.meta.name += ' changed during save';
+    await app.e(edited);
+    storage.saveProject = original;
+    release();
+    const rejected = await attempted;
+    const afterOldWrite = app.g().saving;
+    await app.e(initial);
+    const saved = await app.captureSavedExport();
+    await saved.verify();
+    const disk = app.g().platform.storage;
+    const raw = await disk.get('project-'+initial.id);
+    const conflict = await disk.saveProject(initial.id,{expectedBody:'older revision',body:'stale overwrite'});
+    return {rejected,afterOldWrite,conflict:conflict.status,unchanged:raw===await disk.get('project-'+initial.id)};
+  });
+  assert.deepEqual(revisionCheck,{rejected:true,afterOldWrite:'saving',conflict:'conflict',unchanged:true});
+
   await menu.click();
   await page.getByRole('textbox', { name: 'Item label', exact: true }).first().fill(menuLabel);
   const duplicates = page.getByRole('button', { name: 'Duplicate page', exact: true });

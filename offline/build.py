@@ -21,6 +21,7 @@ for item in bundle['entries']:
 bundle['blocks']=list(blocks)
 shell=(p/'shell.html').read_text()
 runtime=(p/'runtime.js').read_text().replace('</script','<\\/script')
+runtime=(p.parent/'assets/catalogue-2026/export-html.js').read_text().replace('export ', '')+'\n'+runtime
 def script(id, data):
  value=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
  return f'<script type="application/json" id="{id}">{value}</script>'

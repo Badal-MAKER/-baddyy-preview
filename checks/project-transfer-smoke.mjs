@@ -67,6 +67,8 @@ try {
   await exportHtml.click();
   await status.getByText(/HTML download paused/).waitFor();
   assert.equal(exports.length, 0);
+  const recovery = await capture(offline,offline.getByRole('button',{name:'Export transfer'}));
+  assert.equal(recovery.snapshots.offline.data.mode,'pro');
   await offline.evaluate(() => window.restoreStorage());
   const [downloadedHtml] = await Promise.all([offline.waitForEvent('download'), exportHtml.click()]);
   assert.equal(downloadedHtml.suggestedFilename(), 'portable-copy.html');
@@ -110,6 +112,33 @@ try {
   assert.equal(restored.snapshots.main.data.meta.templateId,'orbit-pulse-explorer');
   assert.deepEqual(restored.snapshots.main.data.pages,rich.snapshots.main.data.pages);
   await fresh.close();
+  // A FileReader completion can arrive after the user requests an export.
+  await offline.getByRole('button',{name:'← Catalogue',exact:true}).click();
+  await offline.getByRole('searchbox').fill('SPRINT');
+  await offline.getByRole('button',{name:'Open editor',exact:true}).click();
+  await offline.getByRole('button',{name:'Choose Simple start',exact:true}).click();
+  await offline.getByRole('button',{name:'Panels',exact:true}).click();
+  await offline.evaluate(() => {
+    const original = FileReader.prototype.readAsDataURL;
+    FileReader.prototype.readAsDataURL = function(file) {
+      window.finishImageRead = () => {
+        FileReader.prototype.readAsDataURL = original;
+        original.call(this,file);
+      };
+    };
+  });
+  const pixel = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jrRkAAAAASUVORK5CYII=';
+  await offline.locator('#app input[type=file]').first().setInputFiles({
+    name:'pixel.png',mimeType:'image/png',buffer:Buffer.from(pixel,'base64')
+  });
+  await offline.getByRole('button',{name:'Export',exact:true}).click();
+  await offline.getByRole('status').getByText(/Wait for the image/).waitFor();
+  await offline.getByRole('button',{name:'Export transfer',exact:true}).click();
+  await offline.getByRole('status').getByText(/Wait for the image/).waitFor();
+  await offline.evaluate(()=>window.finishImageRead());
+  await offline.getByRole('status').getByText('Saved on this device',{exact:true}).waitFor();
+  const withImage = await capture(offline,offline.getByRole('button',{name:'Export transfer'}));
+  assert.ok(JSON.stringify(withImage.snapshots.offline.data).includes(pixel));
   assert.deepEqual(errors,[]);
   console.log(engine.name()+': legacy → offline → main → legacy and native Orbit round trip, reload, version rejection');
 } finally {

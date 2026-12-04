@@ -128,13 +128,22 @@ export function createProjectStorage() {
             finish({status:'missing', projects});
             return;
           }
-          if (operation === 'save') {
-            store.put(changes.body, projectKey(id));
-            projects[index] = {...projects[index], ...changes.record};
-          }
-          if (changes.snapshots !== undefined) {
-            store.put(changes.snapshots, snapshotsKey(id));
-          }
+          const apply = () => {
+            if (operation === 'save') {
+              store.put(changes.body, projectKey(id));
+              projects[index] = {...projects[index], ...changes.record};
+            }
+            if (changes.snapshots !== undefined) store.put(changes.snapshots, snapshotsKey(id));
+            store.put(JSON.stringify(projects), indexKey);
+            finish({status:'saved', projects});
+          };
+          if (operation === 'save' && Object.hasOwn(changes, 'expectedBody')) {
+            read(store.get(projectKey(id)), body => {
+              if (body !== changes.expectedBody) finish({status:'conflict', projects});
+              else apply();
+            });
+          } else apply();
+          return;
         }
         store.put(JSON.stringify(projects), indexKey);
         finish({status:'saved', projects});

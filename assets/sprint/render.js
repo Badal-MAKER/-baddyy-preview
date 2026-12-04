@@ -1,4 +1,6 @@
-export function renderSprint(h, raw, css, script) {
+export function renderSprint(h, raw, css, script,
+  style = values => Object.entries(values).map(([key,value]) =>
+    key.replace(/[A-Z]/g, letter => '-'+letter.toLowerCase()) + ':' + value).join(';')) {
   const crops = {
     olive:[190,448,149,184], orange:[346,448,145,184],
     soap:[505,448,139,184], coffee:[655,448,145,184],
@@ -18,9 +20,9 @@ export function renderSprint(h, raw, css, script) {
     const heading = h(ctx.h1Used ? 'h2' : 'h1',ctx.field(section,'heading'),ctx.text(section,'heading',p.heading));
     ctx.h1Used = true;
     const art = p.image?.src ? ctx.asset(p.image.src) : '';
-    const photo = (x,y,w,height,priority) => art ? h('div',{class:'sprint-image',style:`aspect-ratio:${w}/${height}`},
+    const photo = (x,y,w,height,priority) => art ? h('div',{class:'sprint-image',style:style({aspectRatio:`${w}/${height}`})},
       h('img',{src:art,alt:'',width:1536,height:1024,loading:priority?'eager':'lazy',
-        style:`width:${153600/w}%;left:${-100*x/w}%;top:${-100*y/height}%`})) : null;
+        style:style({width:`${153600/w}%`,left:`${-100*x/w}%`,top:`${-100*y/height}%`})})) : null;
     const products = ctx.site.collections.find(group => group.id === 'products')?.items || [];
     const groups = [['all','All products','Все товары'],['food','Food & groceries','Продукты'],['home','Household','Для дома'],['care','Personal care','Уход']];
     return h('section',{class:'sprint','data-sprint':'','data-locale':ru?'ru':'en',

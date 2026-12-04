@@ -469,12 +469,12 @@ $('#rp').addEventListener('click',e=>{const s=S.secs[S.sel],c=e.target.closest('
  if(c&&s){s.bg=c.dataset.c;draw()}if(a&&s){s.al=a.dataset.a;draw()}if(e.target.closest('#zipBtn'))zip()});
 const zip=downloadZip;
 $('#zipTop').onclick=zip;
-$('#transferOut').onclick=()=>{
+$('#transferOut').onclick=async()=>{
  try {
    const api=globalThis.BaddyyTransfer;
    const data=projectData(S);
    const inherited=workspace.projects.find(entry=>entry.id===workspace.active)?.transfer;
-   api.download(api.pack('legacy',data,api.fromLegacy(data),inherited));
+   await api.download(api.pack('legacy',data,api.fromLegacy(data),inherited));
  }catch(error){toast(error.message)}
 };
 
