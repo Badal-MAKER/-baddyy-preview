@@ -1,3 +1,4 @@
+import { addClarityToNext } from '../clarity/next-export.js';
 import { addHorecaToNext } from '../horeca/next-export.js';
 import { addPropertyToNext } from '../property/next-export.js';
 import { addMedicalToNext } from '../medical/next-export.js';
@@ -22,6 +23,7 @@ export function addAetherToNext(files, site) {
   addMedicalToNext(files,site);
   addPropertyToNext(files,site);
   addHorecaToNext(files,site);
+  addClarityToNext(files,site);
   if(!hasAether) return;
   const library=files.get(libraryPath);
   const hook='  if (s.hidden) return null;';
