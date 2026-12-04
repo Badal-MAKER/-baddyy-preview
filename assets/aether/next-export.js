@@ -1,3 +1,4 @@
+import { addLearnifyToNext } from '../learnify/next-export.js';
 import { addClarityToNext } from '../clarity/next-export.js?release=portal';
 import { addHorecaToNext } from '../horeca/next-export.js';
 import { addPropertyToNext } from '../property/next-export.js';
@@ -24,6 +25,7 @@ export function addAetherToNext(files, site) {
   addPropertyToNext(files,site);
   addHorecaToNext(files,site);
   addClarityToNext(files,site);
+  addLearnifyToNext(files,site);
   if(!hasAether) return;
   const library=files.get(libraryPath);
   const hook='  if (s.hidden) return null;';

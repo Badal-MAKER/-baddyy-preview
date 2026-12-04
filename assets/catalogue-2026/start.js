@@ -1,3 +1,4 @@
+import { registerLearnify } from '../learnify/template.js';
 import { mountWorkspace } from "./workspace.js";
 import { registerOrbitPulse } from '../orbit-pulse/template.js';
 import { registerPopArcade } from '../pop-arcade/template.js';
@@ -71,5 +72,6 @@ registerOrbitPulse(app);
 registerSprint(app);
 
 registerClarity(app);
+registerLearnify(app);
 
 mountWorkspace();
