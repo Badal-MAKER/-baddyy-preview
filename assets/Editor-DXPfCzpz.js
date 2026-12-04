@@ -5114,7 +5114,12 @@ declare(strict_types=1);
 if (!defined('WB_ROOT')) define('WB_ROOT', dirname(__DIR__));
 define('WB_DATA', WB_ROOT . '/data');
 
-$WB_CONFIG = require WB_DATA . '/config.php';
+$WB_INSTALL_CONFIG = require WB_DATA . '/config.php';
+$WB_BUILD_CONFIG = WB_DATA . '/build-config.php';
+$WB_CONFIG = is_file($WB_BUILD_CONFIG)
+  ? array_replace($WB_INSTALL_CONFIG, require $WB_BUILD_CONFIG)
+  : $WB_INSTALL_CONFIG;
+unset($WB_INSTALL_CONFIG, $WB_BUILD_CONFIG);
 
 function wb_config(string $k, $default = null) { global $WB_CONFIG; return $WB_CONFIG[$k] ?? $default; }
 
@@ -5386,7 +5391,7 @@ function wb_log(string $user, string $action, string $detail = ''): void {
 
 // ------------------------------------------------------------------ integrations & analytics
 
-/** Exported defaults (site.json → config.php) overridden in /admin → Integrations. */
+/** Exported defaults (build-config.php) overridden in /admin → Integrations. */
 function wb_integrations(): array {
   $saved = wb_kv_json('sys.integrations', []);
   return array_merge(['gaId' => (string)wb_config('gaId', ''), 'gtmId' => (string)wb_config('gtmId', ''), 'webhookUrl' => (string)wb_config('webhookUrl', ''), 'telegramToken' => '', 'telegramChat' => ''], is_array($saved) ? $saved : []);
@@ -5569,9 +5574,12 @@ function wb_article(string $text): string {
 </head>`).replace(/<body([^>]*)>/,`<body$1>
 <?= wb_analytics_body() ?>`);function _r(e,n){const s=new Map,a=new Map,r=n.random??jn;for(const c of kn(e,"php").filter(l=>!l.detail)){const l=Sn(e,c,"php"),u=l.split("/").length-1;let m=ve(e,c.page,{target:"php",locale:c.locale,cssHref:"/assets/site.css",jsHref:"/assets/site.js"});$r(e,m,c,a),m=vr(m,c.page,c.locale,e),n.badge&&(m=m.replace("</body>",`${Nt}
 </body>`)),s.set(l,wr(u,c.locale,m.includes("wb_csrf_token()"))+m)}for(const c of e.collections.filter(l=>l.kind!=="generic"))for(const l of e.meta.locales){const u=l===e.meta.defaultLocale?"":`${l}/`,m=u?2:1;s.set(`${u}${c.id}/item.php`,kr(e,c.id,l,m,n.badge))}const i=ve(e,_n(e),{target:"php",cssHref:"/assets/site.css",jsHref:"/assets/site.js"});s.set("404.php",`<?php if (!defined('WB_ROOT')) { define('WB_ROOT', __DIR__); require WB_ROOT . '/inc/bootstrap.php'; } http_response_code(404); ?>
-`+i),s.set("inc/bootstrap.php",xr),s.set("inc/.htaccess",Yt),s.set("api/form.php",br),s.set("sitemap.php",yr),s.set("assets/site.css",wt(e)),s.set("assets/site.js",Lt),s.set("THIRD_PARTY_NOTICES.txt",jt);for(const[c,l]of Tt(e))s.set(c,l);s.set("favicon.svg",Ct(e)),s.set("manifest.webmanifest",At(e)),s.set("robots.txt",Ln(e,{admin:n.admin,extraDisallow:["/data/","/inc/","/api/"]}));const o=r(16),d=ss(o),p={name:e.meta.name,baseUrl:e.meta.baseUrl,locales:e.meta.locales,defaultLocale:e.meta.defaultLocale,secret:r(32),setupTokenHash:d,backupsKeep:e.admin.backupsKeep,adminPreset:e.admin.preset,adminBrand:n.adminBrand||"webstudio Baddyy",adminLocale:e.meta.locales.includes("ru")&&e.meta.defaultLocale==="ru"||e.meta.defaultLocale==="ru"?"ru":"en",gaId:e.integrations.gaId,gtmId:e.integrations.gtmId,webhookUrl:e.integrations.webhookUrl};return s.set("data/config.php",`<?php
-// webstudio Baddyy — generated configuration. Keep this file private.
+`+i),s.set("inc/bootstrap.php",xr),s.set("inc/.htaccess",Yt),s.set("api/form.php",br),s.set("sitemap.php",yr),s.set("assets/site.css",wt(e)),s.set("assets/site.js",Lt),s.set("THIRD_PARTY_NOTICES.txt",jt);for(const[c,l]of Tt(e))s.set(c,l);s.set("favicon.svg",Ct(e)),s.set("manifest.webmanifest",At(e)),s.set("robots.txt",Ln(e,{admin:n.admin,extraDisallow:["/data/","/inc/","/api/"]}));const o=r(16),d=ss(o),p={name:e.meta.name,baseUrl:e.meta.baseUrl,locales:e.meta.locales,defaultLocale:e.meta.defaultLocale,backupsKeep:e.admin.backupsKeep,adminPreset:e.admin.preset,adminBrand:n.adminBrand||"webstudio Baddyy",adminLocale:e.meta.locales.includes("ru")&&e.meta.defaultLocale==="ru"||e.meta.defaultLocale==="ru"?"ru":"en",gaId:e.integrations.gaId,gtmId:e.integrations.gtmId,webhookUrl:e.integrations.webhookUrl};return s.set("data/build-config.php",`<?php
+// Generated settings. Replaced with each site build.
 return ${pt(p)};
+`),s.set("data/config.php",`<?php
+// Installation credentials. Keep this file private and preserve it on update.
+return ${pt({secret:r(32),setupTokenHash:d})};
 `),s.set("data/.htaccess",Yt),s.set("data/texts.json",JSON.stringify([...a.values()],null,1)),s.set("data/pages.json",JSON.stringify(e.pages.map(c=>({id:c.id,slug:c.slug,title:c.title,description:c.description,noindex:c.noindex})),null,1)),s.set("data/collections.json",JSON.stringify(e.collections,null,1)),s.set("data/forms.json",JSON.stringify(e.forms,null,1)),s.set("data/site.json",Ue(e)),n.admin&&s.set("admin/index.php",fr),s.set(".htaccess",Lr(e)),s.set("README.md",`# ${e.meta.name} — PHP export
 
 Exported by **webstudio Baddyy**. Requirements: PHP 8.1+ (pdo_sqlite recommended; without it data is stored in data/store.json), Apache with mod_rewrite (nginx: see webstudio Baddyy → Publish wizard).
@@ -5722,6 +5730,9 @@ Apply only to an existing Baddyy PHP site generated from this same project.
 Back up the live site and its data directory before applying the update.
 Extract this ZIP over the existing installation, without deleting existing files.
 Keep data/config.php, the database or JSON store, and backups on the server.
+The update replaces data/build-config.php with the settings of the new build.
+On older installs this file takes precedence over the generated settings in
+data/config.php. Credentials and live overrides stay on the server.
 This updates generated pages, assets and form definitions. Live collection items
 and content overrides remain in the existing store. It does not migrate them or
 remove files for deleted or renamed pages. Review those routes separately.

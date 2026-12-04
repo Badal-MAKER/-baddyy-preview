@@ -33,6 +33,7 @@ let lang=getStored(keys.lang)==='en'?'en':'ru';
 let view='home',filter='',query='',pageNo=0,pending=null,projectState=null,active=null;
 let workTab='canvas',currentPage=0,currentRoute='',editor=null,renderToken=0,previewTimer=0,saveTimer=0,pendingSave=null;
 let memory=new Map();
+const saveResults=new WeakMap();
 const t=(ru,en)=>lang==='ru'?ru:en;
 const name=template=>template.name?.[lang]||template.name?.ru||template.id;
 const category=id=>categoryNames[id]?.[lang==='ru'?0:1]||id;
@@ -59,16 +60,21 @@ function flush(){
  if(!pendingSave)return true;
  clearTimeout(saveTimer);saveTimer=0;
  const item=pendingSave;pendingSave=null;
- return putStored(keys.project(item.copyId||item.templateId),item);
+ const saved=putStored(keys.project(item.copyId||item.templateId),item);
+ saveResults.set(item,saved);
+ return saved;
 }
 function persist(immediate=false){
  if(!projectState)return;
  memory.set(projectState.copyId||projectState.templateId,projectState);
  pendingSave=projectState;clearTimeout(saveTimer);
  if(immediate)return flush();
- saveTimer=setTimeout(()=>{const saved=flush();note(saved?t('Сохранено на устройстве','Saved on this device'):t('Сохранено до закрытия вкладки. Хранилище недоступно.','Saved for this tab. Browser storage is unavailable.'))},230);
+ saveTimer=setTimeout(()=>note(saveMessage(flush())),230);
 }
 window.addEventListener('pagehide',flush);
+function saveMessage(saved){
+ return saved?t('Сохранено на устройстве','Saved on this device'):t('Сохранено до закрытия вкладки. Хранилище недоступно.','Saved for this tab. Browser storage is unavailable.');
+}
 function note(message){if(editor?.status?.isConnected)editor.status.textContent=message}
 function go(next){
  if(view==='editor')persist(true);
@@ -508,7 +514,7 @@ function renderEditor(){
  }
  tools.append(button(t('Экспорт','Export'),exportProject,'primary'),button(t('Перенос проекта','Export transfer'),exportOfflineTransfer));heading.append(copy,tools);
  const host=block('div','workspace'),tabs=block('nav','bottom');tabs.setAttribute('aria-label',t('Рабочие области','Workspace'));
- const status=block('p','status');status.setAttribute('role','status');
+ const status=block('p','status',saveResults.has(projectState)?saveMessage(saveResults.get(projectState)):'');status.setAttribute('role','status');
  app.append(heading,host,tabs,status);
  editor={host,tabs,status,frame:null,channel:'',ready:false,preparedOrbit:null,fieldChunk:0};
  renderEditorScreen();
@@ -745,7 +751,10 @@ function exportNavigation(pages,token,frameDocument){
 }
 function exportProject(){
  try{
-  persist(true);
+  if(!persist(true)){
+   note(t('HTML не скачан: не удалось сохранить проект. Скачайте файл переноса, чтобы сохранить изменения.','HTML download paused: could not save the project. Download a project transfer to keep your changes.'));
+   return;
+  }
   const id=projectState.templateId;
   const channel=active.pages.length>1?token():null;
   const pages=active.pages.map((p,i)=>({slug:p.slug,html:active.prepare(i,projectState,channel)}));

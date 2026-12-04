@@ -48,6 +48,28 @@ try {
   assert.equal(offlineTransfer.source,'offline');
   assert.deepEqual(offlineTransfer.content.blocks,legacyTransfer.content.blocks);
   assert.deepEqual(offlineTransfer.snapshots.legacy,legacyTransfer.snapshots.legacy);
+  await offline.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('baddyy-offline-project-v1:')) throw new DOMException('Storage is full', 'QuotaExceededError');
+      return original.call(this, key, value);
+    };
+    window.restoreStorage = () => { Storage.prototype.setItem = original; };
+  });
+  await offline.getByRole('button', { name: 'Pro', exact: true }).click();
+  const status = offline.getByRole('status');
+  await status.getByText('Saved for this tab. Browser storage is unavailable.').waitFor();
+  const exports = [];
+  offline.on('download', file => exports.push(file.suggestedFilename()));
+  const exportHtml = offline.getByRole('button', { name: 'Export', exact: true });
+  await exportHtml.click();
+  await status.getByText(/HTML download paused/).waitFor();
+  await exportHtml.click();
+  await status.getByText(/HTML download paused/).waitFor();
+  assert.equal(exports.length, 0);
+  await offline.evaluate(() => window.restoreStorage());
+  const [downloadedHtml] = await Promise.all([offline.waitForEvent('download'), exportHtml.click()]);
+  assert.equal(downloadedHtml.suggestedFilename(), 'portable-copy.html');
   await offline.reload();
   await offline.getByRole('button',{name:'Portable trip',exact:true}).click();
   await preview.getByRole('heading',{name:'Transfer heading'}).waitFor();
