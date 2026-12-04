@@ -1,7 +1,9 @@
 from pathlib import Path
-import json,gzip,base64,re
+import json,gzip,base64,re,hashlib
 p=Path(__file__).resolve().parent
-bundle=json.loads((p/'catalogue.json').read_text())
+catalogue_bytes=(p/'catalogue.json').read_bytes()
+bundle=json.loads(catalogue_bytes)
+revision=hashlib.sha256(catalogue_bytes).hexdigest()
 blocks={}
 def share(match):
  value=match.group()
@@ -34,4 +36,5 @@ for key in ('assets','blocks'):
  for index, value in enumerate(bundle[key]):
   parts.append(script(f'catalogue-{key}-{index}',value))
 data=script('catalogue-data',catalogue)+'\n'+'\n'.join(parts)
-(p/'Baddyy-Constructor.html').write_text(shell.replace('@@RUNTIME@@',runtime).replace('@@CATALOGUE@@',data))
+transfer=(p.parent/'assets/catalogue-2026/project-transfer.js').read_text().replace('</script','<\\/script')
+(p/'Baddyy-Constructor.html').write_text(shell.replace('@@RUNTIME@@',runtime).replace('@@TRANSFER@@',transfer).replace('@@CATALOGUE@@',script('catalogue-revision',revision)+'\n'+data))

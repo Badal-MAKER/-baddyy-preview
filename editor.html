@@ -281,6 +281,7 @@ body.editing .ed{display:flex}body.editing #landing{display:none}
       <button data-d="tablet" aria-pressed="false">Tablet</button>
       <button data-d="mobile" aria-pressed="false">Mobile</button>
     </div>
+    <button class="btn" id="transferOut" type="button">Перенос / Transfer</button>
     <button class="btn pri" id="zipTop" style="min-height:40px;padding:0 14px;font-size:14px">Скачать ZIP</button>
   </div>
   <div class="eb" id="eb" data-p="c">
@@ -357,6 +358,7 @@ body.editing .ed{display:flex}body.editing #landing{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <p class="wrap" style="font-size:13px;color:#525770;padding-bottom:28px" id="foot">Названия шаблонов и контент — примеры.</p>
 
+<script src="./assets/catalogue-2026/project-transfer.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -465,6 +467,14 @@ $('#rp').addEventListener('click',e=>{const s=S.secs[S.sel],c=e.target.closest('
  if(c&&s){s.bg=c.dataset.c;draw()}if(a&&s){s.al=a.dataset.a;draw()}if(e.target.closest('#zipBtn'))zip()});
 const zip=downloadZip;
 $('#zipTop').onclick=zip;
+$('#transferOut').onclick=()=>{
+ try {
+   const api=globalThis.BaddyyTransfer;
+   const data=projectData(S);
+   const inherited=workspace.projects.find(entry=>entry.id===workspace.active)?.transfer;
+   api.download(api.pack('legacy',data,api.fromLegacy(data),inherited));
+ }catch(error){toast(error.message)}
+};
 
 /* Project import and interface language */
 $('#impBtn').onclick=()=>$('#impFile').click();
@@ -473,14 +483,15 @@ $('#impFile').onchange=async e=>{
  e.target.value='';
  if(!file)return;
  try{
-   if(file.size>8*1024*1024) throw new Error('File too large');
-   const data=projectData(JSON.parse(await file.text()));
-   preview=false;
-   S=data;
-   addProject();
+   const api=globalThis.BaddyyTransfer;
+   const parsed=await api.load(file);
+   const transfer=parsed?.format===api.format ? api.parse(parsed) : null;
+   if(!transfer && file.size>8*1024*1024) throw new Error('File too large');
+   const data=projectData(transfer ? api.toLegacy(transfer) : parsed);
+   addProject(transfer,data);
    toast(L('Проект импортирован','Project imported'));
- }catch{
-   toast(L('Не удалось импортировать: проверьте формат site.json и размер файла.','Import failed. Check the site.json format and file size.'));
+ }catch(error){
+   toast(L('Не удалось импортировать: ','Import failed: ')+error.message);
  }
 };
 $('#aiBtn').onclick=()=>{
@@ -597,7 +608,7 @@ function loadWorkspace() {
     const projects = raw.projects.flatMap(entry => {
       try {
         if (!entry || typeof entry.id !== 'string') return [];
-        return [{id:entry.id, data:projectData(entry.data)}];
+        return [{id:entry.id, data:projectData(entry.data), transfer:entry.transfer}];
       } catch { return []; }
     });
     const started = raw.license?.id === demoKeyId ? raw.license.started : null;
@@ -652,10 +663,15 @@ function resumeProject(entry) {
   showEditor();
   saveWorkspace();
 }
-function addProject() {
+function addProject(transfer, data=S) {
   const id = globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2);
-  const entry = {id, data:projectData(S)};
+  const entry = {id, data:projectData(data), transfer};
   workspace.projects.push(entry);
+  if (!saveWorkspace()) {
+    workspace.projects.pop();
+    if(transfer) throw new Error(L('Не удалось сохранить копию на устройстве','Could not save a copy on this device'));
+    return;
+  }
   resumeProject(entry);
 }
 function isPro() {

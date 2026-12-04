@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {once} from 'node:events';
+import {readFile} from 'node:fs/promises';
+import {extname,resolve,sep} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {chromium,webkit,devices} from 'playwright';
+
+const root = process.cwd();
+const mime = {'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json'};
+const server = createServer(async (request,response) => {
+  try {
+    const path = new URL(request.url,'http://localhost').pathname;
+    const file = resolve(root,'.'+(path==='/'?'/index.html':path));
+    if (!file.startsWith(root+sep)) return response.writeHead(404).end();
+    const bytes = await readFile(file);
+    response.writeHead(200,{'Content-Type':mime[extname(file)] || 'application/octet-stream'}).end(bytes);
+  } catch (error) {
+    response.writeHead(error.code === 'ENOENT' ? 404 : 500).end();
+  }
+});
+server.listen(0,'127.0.0.1');
+await once(server,'listening');
+const url = 'http://127.0.0.1:'+server.address().port;
+const engine = process.env.BADDYY_WEBKIT ? webkit : chromium;
+const browser = await engine.launch();
+try {
+  const context = await browser.newContext({...devices['iPhone 13'],locale:'en-US'});
+  const main = await context.newPage();
+  const legacy = await context.newPage();
+  const offline = await context.newPage();
+  const errors = [];
+  for (const page of [main,legacy,offline]) page.on('pageerror',error=>errors.push(error.message));
+  await legacy.goto(url+'/editor.html');
+  await legacy.locator('#impFile').setInputFiles(json({name:'Portable trip',col:'#224488',language:'en',
+    secs:[{k:'hero',t:'Transfer heading',s:'Editable body',bg:'acc',al:'left'},
+      {k:'feat',t:'Original features',s:'Feature contents',bg:'acc',al:'left'}]}));
+  await legacy.locator('#transferOut').waitFor();
+  const legacyTransfer = await capture(legacy,legacy.locator('#transferOut'));
+  assert.equal(legacyTransfer.source,'legacy');
+  await offline.goto(pathToFileURL(resolve(root,'offline/Baddyy-Constructor.html')).href);
+  await offline.locator('#language').click();
+  await offline.locator('#transfer-file').setInputFiles(json(legacyTransfer));
+  await offline.getByRole('heading',{name:'Portable trip',exact:true}).waitFor();
+  const preview = offline.frameLocator('iframe[title="Website preview"]');
+  await preview.getByRole('heading',{name:'Transfer heading'}).waitFor();
+  const offlineTransfer = await capture(offline,offline.getByRole('button',{name:'Export transfer'}));
+  assert.equal(offlineTransfer.source,'offline');
+  assert.deepEqual(offlineTransfer.content.blocks,legacyTransfer.content.blocks);
+  assert.deepEqual(offlineTransfer.snapshots.legacy,legacyTransfer.snapshots.legacy);
+  await offline.reload();
+  await offline.getByRole('button',{name:'Portable trip',exact:true}).click();
+  await preview.getByRole('heading',{name:'Transfer heading'}).waitFor();
+  await main.goto(url);
+  await main.getByRole('button',{name:'Other ways to start',exact:true}).click();
+  await main.getByRole('button',{name:'Import project',exact:true}).first().waitFor();
+  await main.locator('input[type=file][accept*=".zip"][accept*=".json"]').setInputFiles(json(offlineTransfer));
+  await main.getByRole('navigation',{name:'Editor',exact:true}).waitFor();
+  const mainTransfer = await capture(main,main.getByRole('button',{name:'Export transfer',exact:true}));
+  assert.equal(mainTransfer.source,'main');
+  assert.deepEqual(mainTransfer.content.blocks,legacyTransfer.content.blocks);
+  assert.deepEqual(mainTransfer.snapshots.offline,offlineTransfer.snapshots.offline);
+  await legacy.locator('#impFile').setInputFiles(json(mainTransfer));
+  const roundtrip = await capture(legacy,legacy.locator('#transferOut'));
+  assert.deepEqual(roundtrip.content.blocks,legacyTransfer.content.blocks);
+  assert.deepEqual(roundtrip.snapshots.main,mainTransfer.snapshots.main);
+  await offline.locator('#transfer-file').setInputFiles(json({...offlineTransfer,version:999}));
+  await offline.getByRole('dialog').getByText('Unsupported Baddyy transfer version: 999').waitFor();
+  await offline.locator('#info-close').click();
+  await preview.getByRole('heading',{name:'Transfer heading'}).waitFor();
+  assert.deepEqual(errors,[]);
+  console.log(engine.name()+': legacy → offline → main → legacy, reload, version rejection');
+} finally {
+  await browser.close();
+  server.close();
+}
+
+function json(value) {
+  return {name:'project.baddyy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))};
+}
+
+async function capture(page,button) {
+  await page.evaluate(() => {
+    delete window.transferBlob;
+    if (window.transferHook) return;
+    window.transferHook = true;
+    const original = URL.createObjectURL;
+    URL.createObjectURL = function(blob) {
+      if (blob.type === 'application/json') window.transferBlob = blob.text();
+      return original.call(this,blob);
+    };
+  });
+  await button.click();
+  await page.waitForFunction(()=>Boolean(window.transferBlob));
+  return JSON.parse(await page.evaluate(()=>window.transferBlob));
+}

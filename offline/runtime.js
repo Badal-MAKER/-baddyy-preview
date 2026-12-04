@@ -25,6 +25,8 @@ const table=new Map(bundle.entries.map(template=>[template.id,template]));
 const categoryNames={b2b:['B2B','B2B'],saas:['SaaS / IT','SaaS / IT'],ecommerce:['Интернет-магазин','E-commerce'],realestate:['Недвижимость','Real estate'],agency:['Агентство / услуги','Agency / services'],horeca:['HoReCa','HoReCa'],medical:['Медицина','Medical'],landing:['Лендинг','Landing page'],education:['Образование','Education'],media:['Медиа / база знаний','Media / knowledge base'],events:['Мероприятия','Events'],portfolio:['Портфолио','Portfolio'],linkinbio:['Мультиссылка','Link in bio']};
 const featured=['orbit-pulse-explorer','pop-arcade-studio','vortex-labs','phase-shift','lime-current'];
 const keys={lang:'baddyy-offline-language-v1',project:id=>'baddyy-offline-project-v1:'+id};
+const transferRevision=data('catalogue-revision');
+const portableCopiesKey='baddyy-offline-portable-copies-v1';
 const limits={fields:25000,string:12000};
 const app=$('app'),modal=$('info');
 let lang=getStored(keys.lang)==='en'?'en':'ru';
@@ -57,11 +59,11 @@ function flush(){
  if(!pendingSave)return true;
  clearTimeout(saveTimer);saveTimer=0;
  const item=pendingSave;pendingSave=null;
- return putStored(keys.project(item.templateId),item);
+ return putStored(keys.project(item.copyId||item.templateId),item);
 }
 function persist(immediate=false){
  if(!projectState)return;
- memory.set(projectState.templateId,projectState);
+ memory.set(projectState.copyId||projectState.templateId,projectState);
  pendingSave=projectState;clearTimeout(saveTimer);
  if(immediate)return flush();
  saveTimer=setTimeout(()=>{const saved=flush();note(saved?t('Сохранено на устройстве','Saved on this device'):t('Сохранено до закрытия вкладки. Хранилище недоступно.','Saved for this tab. Browser storage is unavailable.'))},230);
@@ -88,6 +90,13 @@ function card(template){
 }
 function choose(template){pending=template;go('mode')}
 function renderHome(){
+ const copies=portableCopies();
+ if(copies.length){
+  const list=block('div','row');
+  for(const entry of copies)list.append(button(entry.name,()=>openPortableCopy(entry.id)));
+  app.append(element('h2',t('Импортированные проекты','Imported projects')),list);
+ }
+
  const hero=block('section','hero'),copy=element('div');
  copy.append(element('h1',t('Соберите сайт под свою задачу','Build a site for your project')),block('p','lead',t('Выберите шаблон, настройте содержание и скачайте самостоятельный HTML для своего хостинга.','Choose a template, edit the content and download standalone HTML for your own hosting.')),button(t('Выбрать шаблон','Browse templates'),()=>go('catalogue'),'primary'));
  const img=picture(table.get(orbitId),'hero-img');
@@ -234,6 +243,91 @@ async function openEditor(template,mode){
   workTab='canvas';currentPage=0;currentRoute='';persist(true);go('editor');
  }catch(error){if(token===renderToken){renderMode();dialog(t('Шаблон не открыт','Template unavailable'),error.message)}}
 }
+function portableCopies(){
+ const entries=getStored(portableCopiesKey);
+ return Array.isArray(entries)?entries.filter(entry=>typeof entry?.id==='string'&&typeof entry.name==='string'):[];
+}
+function portablePage(content){
+ const doc=document.implementation.createHTMLDocument(content.name);
+ doc.documentElement.lang=content.language;
+ const main=doc.createElement('main');
+ for(const block of content.blocks){
+  const section=doc.createElement('section');
+  section.className='portable-block';
+  section.dataset.kind=block.kind;
+  section.append(element('h2',block.title||' '),element('p',block.body||' '));
+  main.append(section);
+ }
+ doc.body.append(main);
+ return {id:'portable-home',slug:'',title:{en:content.name,ru:content.name},html:'<!doctype html>'+doc.documentElement.outerHTML};
+}
+async function constructPortableCopy(state){
+ if(state.templateId==='portable-copy'){
+  const content=globalThis.BaddyyTransfer.parse(state.transfer).content;
+  const template={id:'portable-copy', name:{en:content.name,ru:content.name}};
+  return adapter(template,[portablePage(content)]);
+ }
+ const template=table.get(state.templateId);
+ if(!template)throw new Error(t('Шаблон отсутствует в каталоге','Template is unavailable in this catalogue'));
+ if(state.catalogueRevision&&state.catalogueRevision!==transferRevision){
+  throw new Error(t('Версия каталога отличается. Откройте файл исходной версии Baddyy.','Catalogue revision differs. Open this transfer in the original Baddyy build.'));
+ }
+ return adapter(template,await expand(template));
+}
+function showPortableCopy(state,source){
+ if(view==='editor')persist(true);
+ active=source;
+ projectState=state;
+ currentPage=0;currentRoute='';workTab='canvas';
+ view='editor';renderToken++;render();
+}
+async function openPortableCopy(id){
+ try{
+  const state=memory.get(id)||getStored(keys.project(id));
+  if(!state)throw new Error(t('Копия недоступна','Copy is unavailable'));
+  showPortableCopy(state,await constructPortableCopy(state));
+ }catch(error){dialog(t('Проект не открыт','Project unavailable'),error.message)}
+}
+function offlineContent(){
+ const doc=parser.parseFromString(active.prepare(0,projectState,null),'text/html');
+ const blocks=[...rootSection(doc).querySelectorAll(':scope > section')].slice(0,200).map(section=>({
+  title:section.querySelector('h1,h2,h3')?.textContent||'',
+  body:section.querySelector('p')?.textContent||'',
+  kind:section.dataset.kind||'feat'
+ }));
+ return {name:name(active.template),color:dataAt(0).colors?.primary||projectState.transfer?.content.color,language:doc.documentElement.lang||lang,blocks};
+}
+function exportOfflineTransfer(){
+ try{
+  const {copyId,transfer,catalogueRevision,...native}=projectState;
+  const api=globalThis.BaddyyTransfer;
+  api.download(api.pack('offline',native,offlineContent(),transfer,catalogueRevision||transferRevision));
+ }catch(error){note(error.message)}
+}
+$('transfer-in').onclick=()=>$('transfer-file').click();
+$('transfer-file').onchange=async event=>{
+ const file=event.target.files[0];
+ event.target.value='';
+ if(!file)return;
+ try{
+  const api=globalThis.BaddyyTransfer;
+  const raw=await api.load(file);
+  const transfer=raw?.format===api.format ? api.parse(raw) :
+   api.pack('offline',raw,{name:raw?.templateId,language:lang,blocks:[]},null,transferRevision);
+  const archived=transfer.snapshots.offline;
+  const compatible=archived&&api.sameContent(archived.projection,transfer.content);
+  const base=compatible ? archived.data : {templateId:'portable-copy',mode:'simple',contentData:{0:{colors:{primary:transfer.content.color}}},layoutOverrides:{}};
+  const copyId='copy-'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(36)).join('-');
+  const state={...base,copyId,transfer,catalogueRevision:compatible ? archived.revision : transferRevision};
+  const source=await constructPortableCopy(state);
+  if(!putStored(keys.project(copyId),state))throw new Error(t('Копия не поместилась в хранилище','Copy did not fit in browser storage'));
+  if(!putStored(portableCopiesKey,[{id:copyId,name:transfer.content.name},...portableCopies()])){
+   try{localStorage.removeItem(keys.project(copyId))}catch(error){console.warn(error.message)}
+   throw new Error(t('Не удалось записать список копий','Could not update the list of copies'));
+  }
+  showPortableCopy(state,source);
+ }catch(error){dialog(t('Ошибка импорта','Import failed'),error.message)}
+};
 function dataAt(index){const p=projectState.contentData; if(!object(p[index]))p[index]={};return p[index]}
 function layoutAt(index){const p=projectState.layoutOverrides;if(!object(p[index]))p[index]={};return p[index]}
 function fieldValues(layout,key){return object(layout[key])?layout[key]:{}}
@@ -412,7 +506,7 @@ function renderEditor(){
   const control=button(title,()=>setMode(mode));
   control.setAttribute('aria-pressed',String(projectState.mode===mode));tools.append(control);
  }
- tools.append(button(t('Экспорт','Export'),exportProject,'primary'));heading.append(copy,tools);
+ tools.append(button(t('Экспорт','Export'),exportProject,'primary'),button(t('Перенос проекта','Export transfer'),exportOfflineTransfer));heading.append(copy,tools);
  const host=block('div','workspace'),tabs=block('nav','bottom');tabs.setAttribute('aria-label',t('Рабочие области','Workspace'));
  const status=block('p','status');status.setAttribute('role','status');
  app.append(heading,host,tabs,status);

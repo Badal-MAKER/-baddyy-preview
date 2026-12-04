@@ -1,4 +1,4 @@
-import { g as getState, ct as closeProject, aD as settings, av as plans, e as applySite } from '../index-BIh05mbW.js';
+import { g as getState, ct as closeProject, aD as settings, av as plans, e as applySite, saveCurrentProject } from '../index-BIh05mbW.js';
 import { applyWorkspaceMode } from './workspace-mode.js';
 import { restoreProjectState, showProjectData } from './project-state.js';
 import { downloadProject } from './workspace-export.js';
@@ -57,8 +57,23 @@ function mountTools(nav) {
       const current = getState().site;
       if (current?.id !== site.id) throw new Error(lang === 'ru' ? 'Открыт другой проект' : 'A different project is open');
       await applySite(restoreProjectState(patch, current));
-      await applyWorkspaceMode(patch.mode);
+      if (patch.mode === getState().projectState.mode) await saveCurrentProject();
+      else await applyWorkspaceMode(patch.mode);
+      if (getState().site?.id !== site.id || getState().saving !== 'saved') {
+        throw new Error(lang === 'ru' ? 'Сохранение проекта не подтверждено. Повторите попытку.' : 'Project save could not be confirmed. Please try again.');
+      }
     });
+  });
+  add('transfer', () => {
+    const {site,lang} = getState();
+    if (!site) return;
+    try {
+      const api = globalThis.BaddyyTransfer;
+      const {portableTransfer, ...native} = site;
+      api.download(api.pack('main',native,api.fromSite(native,portableTransfer),portableTransfer));
+    } catch (error) {
+      status.textContent = (lang === 'ru' ? 'Ошибка переноса: ' : 'Transfer error: ') + error.message;
+    }
   });
   const exportButton = add('export', async () => {
     const {site, ent, lang, projectState} = getState();
@@ -94,8 +109,8 @@ export function mountWorkspace() {
     if (!nav) return;
     if (!initialized.has(nav)) mountTools(nav);
     const labels = getState().lang === 'ru'
-      ? {home:'На главную',catalogue:'← В каталог',language:'EN',plans:'Тарифы',data:'Данные проекта',export:'Скачать HTML'}
-      : {home:'Home',catalogue:'← Catalogue',language:'RU',plans:'Plans',data:'Project data',export:'Download HTML'};
+      ? {home:'На главную',catalogue:'← В каталог',language:'EN',plans:'Тарифы',data:'Данные проекта',transfer:'Перенос проекта',export:'Скачать HTML'}
+      : {home:'Home',catalogue:'← Catalogue',language:'RU',plans:'Plans',data:'Project data',transfer:'Export transfer',export:'Download HTML'};
     for (const button of nav.parentElement.querySelectorAll('[data-tool-label]')) {
       const text = labels[button.dataset.toolLabel];
       if (button.dataset.toolLabel === 'data') button.hidden = getState().mode !== 'pro';

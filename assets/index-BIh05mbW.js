@@ -1,4 +1,4 @@
-import { readProjectState, materializeProjectState, readProjectRecord, writeProjectRecord } from "./catalogue-2026/project-state.js";
+import { readProjectState, materializeProjectState, readProjectRecord, writeProjectRecord, applyLegacyDefaults } from "./catalogue-2026/project-state.js";
 import { createProjectStorage, watchProjects } from "./catalogue-2026/project-storage.js?release=storage-recovery";
 import { DeleteProjectButton } from "./catalogue-2026/delete-project-button.js?release=storage-recovery";
 import { BaddyyCatalogue, useCatalogueRoute } from "./catalogue-2026/catalogue-view.js";
@@ -254,7 +254,12 @@ async function tE(){
   await refreshProjects();
   announceProjects=watchProjects(refreshProjects);
 }
-async function rA(e){xt(e),Object.hasOwn(e,"mode")&&je.site&&iE(),await je.platform?.storage.set(Sa.settings,JSON.stringify({lang:je.lang,ai:je.ai,mode:je.mode})).catch(()=>{})}function iA(e){return je.ent.can(e)?!0:(xt({paywall:{open:!0,feature:e}}),!1)}const Go=e=>xt({paywall:{open:!0,feature:e}}),dw=()=>xt({paywall:{open:!1}}),$r=(e=!0)=>xt({licenseOpen:e});async function Yo(e){
+async function rA(changes){
+  const modeChanged=Object.hasOwn(changes,"mode")&&changes.mode!==je.mode;
+  xt(changes);
+  if(modeChanged&&je.site)await iE();
+  await je.platform?.storage.set(Sa.settings,JSON.stringify({lang:je.lang,ai:je.ai,mode:je.mode})).catch(()=>{});
+}function iA(e){return je.ent.can(e)?!0:(xt({paywall:{open:!0,feature:e}}),!1)}const Go=e=>xt({paywall:{open:!0,feature:e}}),dw=()=>xt({paywall:{open:!1}}),$r=(e=!0)=>xt({licenseOpen:e});async function Yo(e){
   if(e.meta.locales.length>je.ent.limits.locales){
     Go();
     bn(je.lang==="ru"?`Тариф позволяет языков в проекте: ${je.ent.limits.locales}`:`Your plan allows ${je.ent.limits.locales} languages per project`);
@@ -879,3 +884,31 @@ ${i}`)),o}const Cm=new Map;function bd(e,a){const i=`${e.id}:${a}`;return Cm.has
   D.jsx("p",{role:"status",className:"mb-3 text-sm",children:p("Не удалось прочитать проекты на этом устройстве. Повторите попытку, когда браузер восстановит доступ к хранилищу.","Could not read projects on this device. Retry when the browser can access storage again.")}),
   D.jsx(Pt,{variant:"secondary",onClick:refreshProjects,children:p("Загрузить проекты снова","Retry loading projects")})
 ]}):null,!catalogueRoute.catalogue&&e.length?D.jsxs("section",{className:"mb-10",children:[D.jsxs("h2",{id:"baddyy-projects-heading",tabIndex:-1,className:"mb-3 text-sm font-bold uppercase tracking-wider text-slate-400",children:[p("Мои проекты","My projects")," ",D.jsxs("span",{className:"text-slate-600",children:["(",e.length,"/",i.limits.projects===1/0?"∞":i.limits.projects,")"]})]}),D.jsx("ul",{className:"grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3",children:e.map(m=>D.jsxs("li",{className:"rounded-xl bg-slate-900 p-4 ring-1 ring-slate-800",children:[D.jsxs("button",{type:"button",className:"w-full text-left",onClick:()=>Gm(m.id),children:[D.jsx("p",{className:"font-semibold text-white",children:m.name}),D.jsxs("p",{className:"text-xs text-slate-400",children:[hn.find(h=>h.id===m.templateId)?.name[a]??m.templateId," · ",new Date(m.updatedAt).toLocaleString()]})]}),D.jsxs("div",{className:"mt-3 flex gap-2",children:[D.jsx(Pt,{size:"sm",onClick:()=>Gm(m.id),children:p("Открыть","Open")}),D.jsx(Pt,{size:"sm",variant:"ghost",onClick:()=>rE(m.id),children:p("Копия","Copy")}),D.jsx(DeleteProjectButton,{runtime:Me,jsx:D,Button:Pt,Dialog:Jo,project:m,lang:a,remove:nE})]})]},m.id))})]}):null,D.jsx(BaddyyCatalogue,{runtime:Me,jsx:D,route:catalogueRoute,templates:M8,niches:mw,lang:a,projects:e,openProject:Gm,createProject:oA,Demo:zE})]}),l?D.jsx(FE,{onClose:()=>d(!1)}):null]})}const mw=[{id:"b2b",ru:"B2B",en:"B2B"},{id:"saas",ru:"SaaS / IT",en:"SaaS / IT"},{id:"ecommerce",ru:"Интернет-магазин",en:"E-commerce"},{id:"realestate",ru:"Недвижимость",en:"Real estate"},{id:"agency",ru:"Агентство / услуги",en:"Agency / services"},{id:"horeca",ru:"HoReCa",en:"HoReCa"},{id:"medical",ru:"Медицина",en:"Medical"},{id:"landing",ru:"Лендинг",en:"Landing page"},{id:"education",ru:"Образование",en:"Education"},{id:"media",ru:"Медиа / база знаний",en:"Media / knowledge base"},{id:"events",ru:"Мероприятия",en:"Events"},{id:"portfolio",ru:"Портфолио",en:"Portfolio"},{id:"linkinbio",ru:"Мультиссылка",en:"Link in bio"}];function FE({onClose:e}){const a=It(v=>v.lang),i=It(v=>v.ai),[o,l]=Me.useState(""),[d,p]=Me.useState(!1),[m,h]=Me.useState(""),g=(v,y)=>a==="ru"?v:y;return D.jsxs(Jo,{title:g("Сайт по описанию","Site from a description"),onClose:e,children:[D.jsx(sA,{label:g("Опишите компанию, услуги, аудиторию и цель сайта","Describe the company, services, audience and the goal of the site"),hint:`${g("ИИ-сервер","AI server")}: ${i.baseUrl} · ${i.model||g("модель не выбрана — откройте проект → ИИ","no model — open a project → AI")}`,children:v=>D.jsx(lA,{id:v,rows:6,value:o,onChange:y=>l(y.target.value),placeholder:g("Например: стоматология в Казани, 3 врача, имплантация и детская стоматология, запись онлайн…","E.g. a dental clinic in Austin, 3 dentists, implants and kids’ dentistry, online booking…")})}),m?D.jsx("p",{className:"mb-3 rounded-lg bg-rose-500/10 p-3 text-sm text-rose-200",role:"alert",children:m}):null,D.jsxs("div",{className:"flex gap-2",children:[D.jsx(Pt,{disabled:d||o.trim().length<20||!i.model,onClick:async()=>{p(!0),h("");try{const v=await Z8(new D2(i,eE().platform.http),o,{locale:a==="ru"?"ru":"en",locales:a==="ru"?["ru","en"]:["en","ru"]});await Yo(v)&&e()}catch(v){h(v instanceof tn?v.hint(a):v.message)}finally{p(!1)}},children:d?g("Генерация… (до пары минут)","Generating… (up to a couple of minutes)"):g("Создать сайт","Create site")}),D.jsx(Pt,{variant:"ghost",onClick:e,children:g("Отмена","Cancel")})]}),D.jsx("p",{className:yn("mt-3 text-[11px] text-slate-500"),children:g("Результат всегда проверяется схемой site.json и Design Guardrails; недопустимые секции отбрасываются.","The result is always validated by the site.json schema and Design Guardrails; invalid sections are dropped.")})]})}const OE=Me.lazy(()=>y2(async()=>{const{Editor:e}=await import("./Editor-DXPfCzpz.js");return{Editor:e}},[],import.meta.url).then(({Editor:e})=>({default:e})));function BE(){const e=It(d=>d.ready),a=It(d=>d.screen),i=It(d=>d.toast);return Me.useEffect(()=>{tE().catch(()=>{document.getElementById("baddyy-startup-retry")?.removeAttribute("hidden")})},[]),e?D.jsxs(D.Fragment,{children:[a==="editor"?D.jsx(Me.Suspense,{fallback:D.jsx("p",{role:"status",className:"p-6 text-slate-300",children:"webstudio Baddyy…"}),children:D.jsx(OE,{})}):D.jsx(NE,{}),D.jsx(AE,{}),D.jsx(uE,{}),i?D.jsx("div",{className:"fixed bottom-20 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-slate-800 px-4 py-3 text-sm text-white shadow-2xl ring-1 ring-slate-700 md:bottom-6",role:"status",children:i}):null]}):null}h2.createRoot(document.getElementById("root")).render(D.jsx(Me.StrictMode,{children:D.jsx(BE,{})}));export{Xz as $,ZE as A,Pt as B,wC as C,WP as D,UE as E,sA as F,VE as G,WE as H,jz as I,RE as J,XE as K,IE as L,E0 as M,Hi as N,ff as O,ra as P,CE as Q,Rz as R,cl as S,lA as T,Jz as U,Yz as V,Gz as W,Iz as X,xE as Y,fE as Z,Mz as _,v6 as a,Nz as a$,Wz as a0,Uz as a1,Vz as a2,m0 as a3,Bz as a4,Hz as a5,u6 as a6,Wa as a7,v0 as a8,Jc as a9,va as aA,$r as aB,yE as aC,rA as aD,Oz as aE,iA as aF,ad as aG,z2 as aH,Fz as aI,Ri as aJ,tz as aK,gz as aL,D2 as aM,tn as aN,Uv as aO,cz as aP,Xv as aQ,lz as aR,Zo as aS,pz as aT,Ez as aU,w2 as aV,y2 as aW,yz as aX,fz as aY,bz as aZ,hz as a_,Zz as aa,uz as ab,mz as ac,RC as ad,GE as ae,MC as af,q0 as ag,ud as ah,gt as ai,O as aj,mf as ak,sl as al,oz as am,Jo as an,nz as ao,sz as ap,bn as aq,az as ar,Tz as as,HE as at,dz as au,Go as av,S6 as aw,Sz as ax,sE as ay,gn as az,Pz as b,z0 as b$,h0 as b0,TC as b1,PC as b2,CC as b3,hC as b4,M8 as b5,p0 as b6,AC as b7,pC as b8,df as b9,td as bA,ez as bB,JE as bC,H0 as bD,tt as bE,b0 as bF,g6 as bG,ve as bH,ht as bI,jC as bJ,aA as bK,se as bL,UP as bM,Qe as bN,GC as bO,Ro as bP,z as bQ,y6 as bR,rz as bS,W8 as bT,Do as bU,k0 as bV,O0 as bW,f as bX,f0 as bY,x6 as bZ,y0 as b_,ZP as ba,VP as bb,vC as bc,Hv as bd,xC as be,kC as bf,C6 as bg,EC as bh,vr as bi,uC as bj,SC as bk,yC as bl,Wv as bm,d6 as bn,dC as bo,cC as bp,j0 as bq,FC as br,bC as bs,gC as bt,fC as bu,zC as bv,u0 as bw,hn as bx,mC as by,hf as bz,$E as c,pf as c0,Fi as c1,md as c2,DC as c3,iz as c4,Ho as c5,ZC as c6,il as c7,p6 as c8,_t as c9,ol as ca,lf as cb,gf as cc,Rt as cd,b6 as ce,aw as cf,P6 as cg,OC as ch,Qt as ci,m6 as cj,UC as ck,X8 as cl,HC as cm,BC as cn,pd as co,Vv as cp,Kn as cq,IP as cr,zz as cs,vz as ct,iE as cu,Cz as cv,wz as cw,Az as cx,kz as cy,xz as cz,N0 as d,oE as e,Cd as f,eE as g,QE as h,LE as i,D as j,uf as k,YE as l,KE as m,yn as n,qz as o,Dz as p,Mm as q,Me as r,SE as s,_E as t,It as u,Xe as v,g0 as w,gd as x,Gv as y,ME as z};
+
+// Stable ESM contract consumed by the project storage and standalone HTML exporter.
+export {sl as validateSite, CE as enumeratePages, v6 as renderPage, SE as siteStyles, xE as siteScript, Mz as siteAssets, iE as saveCurrentProject};
+
+
+export async function importPortableProject(transfer) {
+  const api = globalThis.BaddyyTransfer;
+  const {content,snapshots} = api.parse(transfer);
+  const archive = snapshots.main;
+  let site;
+  if (archive && api.sameContent(archive.projection,content)) {
+    const result = sl(archive.data);
+    if (!result.ok) throw new Error('Invalid saved Site: ' + result.issues[0]?.message);
+    site = applyLegacyDefaults(archive.data,result.site);
+  } else {
+    site = W8([content.language],content.name);
+    site.theme.colors.primary = content.color;
+    site.pages[0].sections = content.blocks.map((block,index) => ({
+      id:'portable-'+index,type:'hero',variant:'centered',
+      props:{heading:{[content.language]:block.title},subheading:{[content.language]:block.body}}
+    }));
+    const result = sl(site);
+    if (!result.ok) throw new Error('Invalid portable Site: ' + result.issues[0]?.message);
+    site = result.site;
+  }
+  site.portableTransfer = transfer;
+  return Yo(site);
+}

@@ -1,4 +1,4 @@
-import { g as getState, aq as notify } from '../index-BIh05mbW.js';
+import { g as getState, aq as notify, importPortableProject } from '../index-BIh05mbW.js';
 import { ProjectArchiveError, readProjectArchive } from './project-archive.js';
 
 const messages = {
@@ -57,7 +57,7 @@ export function installProjectArchiveImport() {
   if (!root) return;
   const picker = document.createElement('input');
   picker.type = 'file';
-  picker.accept = '.zip,application/zip,application/x-zip-compressed';
+  picker.accept = '.zip,.json,application/json,application/zip,application/x-zip-compressed';
   picker.hidden = true;
   document.body.append(picker);
 
@@ -88,13 +88,21 @@ export function installProjectArchiveImport() {
     updateButton();
     try {
       if (file.size > 64 * 1024 * 1024) throw new ProjectArchiveError('size');
-      const source = /\.json$/i.test(file.name)
-        ? await readProjectFile(file)
-        : await readProjectArchive(new Uint8Array(await file.arrayBuffer()));
-      if (!handOffToJsonImport(root, source)) notify(copy().invalid);
+      if (/\.json$/i.test(file.name) || file.type === 'application/json') {
+        const api = globalThis.BaddyyTransfer;
+        const data = await api.load(file);
+        if (data?.format === api.format) {
+          await importPortableProject(api.parse(data));
+        } else if (!handOffToJsonImport(root, await readProjectFile(file))) {
+          notify(copy().invalid);
+        }
+      } else {
+        const source = await readProjectArchive(new Uint8Array(await file.arrayBuffer()));
+        if (!handOffToJsonImport(root, source)) notify(copy().invalid);
+      }
     } catch (error) {
       const message = error instanceof ProjectArchiveError ? copy()[error.code] : null;
-      notify(message || copy().invalid);
+      notify(message || error.message || copy().invalid);
     } finally {
       busy = false;
       updateButton();

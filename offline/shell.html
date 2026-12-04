@@ -13,11 +13,13 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap row"><button class="logo" id="home" type="button"><b aria-hidden="true">B</b><span>webstudio baddyy</span></button><nav class="row" aria-label="Навигация"><button id="catalog" type="button">В каталог</button><button id="language" type="button" lang="en">EN</button><button id="plans" type="button">Тарифы</button></nav></div></header>
+<header class="top"><div class="wrap row"><button class="logo" id="home" type="button"><b aria-hidden="true">B</b><span>webstudio baddyy</span></button><nav class="row" aria-label="Навигация"><button id="catalog" type="button">В каталог</button><button id="language" type="button" lang="en">EN</button><button id="transfer-in" type="button">Импорт / Import</button><button id="plans" type="button">Тарифы</button></nav></div></header>
+<input id="transfer-file" type="file" accept=".json,application/json" hidden>
 <main class="wrap app" id="app" tabindex="-1"></main>
 <dialog class="dialog" id="info" aria-labelledby="info-title"><h2 id="info-title"></h2><p id="info-copy"></p><div class="row"><button type="button" id="info-close">Закрыть</button></div></dialog>
 @@CATALOGUE@@
 <script>
+@@TRANSFER@@
 @@RUNTIME@@
 </script>
 </body>

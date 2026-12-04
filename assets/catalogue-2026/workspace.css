@@ -62,3 +62,13 @@
  }
  #root .app-workspace-shell button {touch-action:manipulation}
 }
+
+.baddyy-project-errors {
+  min-width: 0;
+  max-height: min(28dvh, 12rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.baddyy-project-errors:not(:empty) {margin-block: .65rem}
+.baddyy-project-errors ul {padding-inline-start: 1.25rem; list-style: disc}

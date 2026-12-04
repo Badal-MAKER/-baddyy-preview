@@ -124,10 +124,46 @@ try {
     const editor = projectData.getByRole('textbox');
     const state = JSON.parse(await editor.inputValue());
     assert.deepEqual(state.contentData.pages[0].sections[0].props,legacy.props);
+    const apply = projectData.getByRole('button',{name:'Apply',exact:true});
+    await editor.fill('{');
+    await apply.click();
+    await projectData.getByRole('alert').getByText('Invalid JSON:',{exact:false}).waitFor();
+    assert.equal(await editor.getAttribute('aria-invalid'),'true');
+    const invalid = structuredClone(state);
+    invalid.contentData.pages[0].sections = Array.from({length:25}, (_, i) => ({
+      id:'invalid-'+i,type:'unknown-'+i,variant:'invalid',props:{}
+    }));
+    await editor.fill(JSON.stringify(invalid));
+    await apply.click();
+    const issues = projectData.locator('.baddyy-project-errors');
+    await issues.locator('li').first().waitFor();
+    assert.ok(await issues.locator('li').count() >= 20);
+    assert.equal(await issues.evaluate(el => document.activeElement === el &&
+      el.scrollHeight > el.clientHeight && document.documentElement.scrollWidth <= 390),true);
+    await source.keyboard.press('Escape');
+    await projectData.waitFor({state:'hidden'});
+    await source.waitForFunction(() => document.activeElement?.dataset.toolLabel === 'data');
+    await source.getByRole('button',{name:'Project data',exact:true}).click();
+    assert.deepEqual(JSON.parse(await editor.inputValue()),state);
     state.contentData.pages[0].sections[0].props.nodes[0].description.en = 'Updated legacy node';
     await editor.fill(JSON.stringify(state));
-    await projectData.getByRole('button',{name:'Apply',exact:true}).click();
+    await source.evaluate(async () => {
+      const {g} = await import('/assets/index-BIh05mbW.js');
+      const storage = g().platform.storage;
+      const original = storage.saveProject;
+      storage.saveProject = async () => {
+        await new Promise(resolve => setTimeout(resolve,600));
+        storage.saveProject = original;
+        throw new Error('Simulated write error');
+      };
+    });
+    await apply.click();
+    await source.keyboard.press('Escape');
+    await projectData.getByRole('alert').getByText('Project save could not be confirmed.',{exact:false}).waitFor();
+    assert.equal(await editor.inputValue(),JSON.stringify(state));
+    await apply.click();
     await projectData.waitFor({state:'hidden'});
+    await source.waitForFunction(() => document.activeElement?.dataset.toolLabel === 'data');
     const saved = await source.evaluate(async id => {
       const {g} = await import('/assets/index-BIh05mbW.js');
       const started = Date.now();
@@ -153,6 +189,67 @@ try {
       const site = b5.find(item => item.id === 'horeca-atelier').build({locales:['en','ru']});
       return await prepareProjectHTML(site,'en','simple');
     });
+    const single = await source.evaluate(async () => {
+      const {b5,bn,bX:h} = await import('/assets/index-BIh05mbW.js');
+      const {buildProjectHTML} = await import('/assets/catalogue-2026/workspace-export.js');
+      const {readProjectRecord,materializeProjectState,applyLegacyDefaults,workspaceCoreExport} = await import('/assets/catalogue-2026/project-state.js');
+      const site = b5.find(item => item.id === 'orbit-pulse-explorer').build({locales:['en']});
+      const media = 'data:image/svg+xml;base64,' + btoa(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><desc>' +
+        'image'.repeat(250) + '</desc></svg>');
+      const original = bn.hero;
+      let html;
+      try {
+        bn.hero = () => h('section',null,
+          h('a',{href:'#image-target'},'Jump to image'),
+          h('img',{src:media,alt:'First test image'}),
+          h('img',{src:media,alt:'Second test image',id:'image-target'}));
+        html = buildProjectHTML(site,'en');
+      } finally {
+        bn.hero = original;
+      }
+      const invalid = [
+        () => readProjectRecord('{',site.id,'beginner'),
+        () => readProjectRecord('{"projectStateVersion":2}',site.id,'beginner'),
+        () => materializeProjectState(null),
+        () => workspaceCoreExport('notAWorkspaceExport')
+      ].map(run => {
+        try { run(); } catch (error) { return error.message; }
+      });
+      const merged = applyLegacyDefaults(
+        JSON.parse('{"rows":[{"custom":"keep","value":1},{"extra":true}],"__proto__":{"workspaceSafe":true}}'),
+        {rows:[{value:2}],defaults:[1,2]});
+      return {html, occurrences:html.split(media).length-1, invalid,
+        rows:merged.rows, defaults:merged.defaults,
+        safePrototype:Object.getPrototypeOf(merged) === Object.prototype &&
+          Object.hasOwn(merged,'__proto__') && merged.__proto__.workspaceSafe && !({}).workspaceSafe};
+    });
+    assert.equal(single.occurrences,1);
+    assert.match(single.invalid[0],/Invalid stored project JSON/);
+    assert.match(single.invalid[1],/Unsupported projectStateVersion/);
+    assert.match(single.invalid[2],/templateId/);
+    assert.match(single.invalid[3],/notAWorkspaceExport/);
+    assert.deepEqual(single.rows,[{custom:'keep',value:2},{extra:true}]);
+    assert.deepEqual(single.defaults,[1,2]);
+    assert.equal(single.safePrototype,true);
+    const hosted = await context.newPage();
+    hosted.on('pageerror',error => errors.push(error.message));
+    await hosted.route(url+'/export-check', route => route.fulfill({contentType:'text/html',body:booking}));
+    await hosted.goto(url+'/export-check');
+    const hostedFrame = hosted.frameLocator('iframe[title="Website"]');
+    const hostedLink = hostedFrame.getByRole('link',{name:'Continue booking',exact:true});
+    await hostedLink.waitFor();
+    const hostedTime = hostedFrame.locator('.bd-food-booking select').first();
+    await hostedTime.selectOption(await hostedTime.locator('option').nth(1).getAttribute('value'));
+    await hostedLink.click();
+    await hosted.waitForURL(loc => loc.origin === url && loc.hash.includes('/reserve?'));
+    await hosted.goBack();
+    await hostedLink.evaluate(link => new Promise((resolve,reject) => {
+      if (document.activeElement === link) return resolve();
+      const timer=setTimeout(()=>reject(new Error('Hosted export did not restore focus')),3000);
+      link.addEventListener('focus',()=>{clearTimeout(timer);resolve()},{once:true});
+    }));
+    await hosted.close();
     await context.setOffline(true);
     const destination = await context.newPage();
     destination.on('pageerror',error => errors.push(error.message));
@@ -168,7 +265,25 @@ try {
     await frame.getByRole('link',{name:'Continue booking',exact:true}).waitFor({state:'detached'});
     assert.deepEqual(await controls.evaluateAll(list => list.map(select => select.value)),[time,'4',set]);
     await destination.goBack();
-    await frame.getByRole('link',{name:'Continue booking',exact:true}).waitFor();
+    const opener = frame.getByRole('link',{name:'Continue booking',exact:true});
+    await opener.waitFor();
+    await opener.evaluate(link => new Promise((resolve,reject) => {
+      if (document.activeElement === link) return resolve();
+      const timer = setTimeout(() => reject(new Error('Booking link focus was not restored')),3000);
+      link.addEventListener('focus', () => { clearTimeout(timer); resolve(); }, {once:true});
+    }));
+    assert.deepEqual(await controls.evaluateAll(list => list.map(select => select.value)),[time,'4',set]);
+    await destination.setContent(single.html);
+    const screenshotTarget = frame.getByAltText('Second test image');
+    await screenshotTarget.waitFor();
+    assert.equal(await screenshotTarget.evaluate(async image => {
+      await image.decode();
+      return image.naturalWidth;
+    }),1);
+    await screenshotTarget.evaluate(image => { image.dataset.sentinel = 'preserved'; });
+    await frame.getByRole('link',{name:'Jump to image'}).click();
+    await destination.waitForURL(loc => loc.hash.endsWith('#image-target'));
+    assert.equal(await screenshotTarget.getAttribute('data-sentinel'),'preserved');
     assert.deepEqual(errors,[]);
     await context.close();
     console.log('Legacy record migration, module edit, reopen and offline booking query passed');
