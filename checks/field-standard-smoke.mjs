@@ -13,7 +13,7 @@ export async function checkFieldStandard(browser,base) {
     const open=page.getByRole('button',{name:'View demo: FIELD STANDARD',exact:true});
     const cover=page.locator('.baddyy-template-card').filter({has:open}).getByRole('img');
     await cover.scrollIntoViewIfNeeded();
-    assert.equal(await cover.evaluate(async image=>{await image.decode();return image.naturalHeight;}),806);
+    assert.equal(await cover.evaluate(async image=>{await image.decode();return image.naturalHeight;}),480);
     await open.click();
     const demo=page.getByRole('dialog',{name:'Demo: FIELD STANDARD'});
     const phone=demo.getByRole('button',{name:'Phone 390'});

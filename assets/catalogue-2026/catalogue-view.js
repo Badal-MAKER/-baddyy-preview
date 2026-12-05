@@ -255,8 +255,8 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         const description = template.description[lang];
         return hs('li', {className:'baddyy-template-card', children:[
           metadata && h('img', {src:`./assets/catalogue-2026/thumbnails/${encodeURIComponent(template.id)}.webp`+
-            (template.id==='field-standard'?'?release=store-preview':''),
-            ...(template.id==='field-standard'?{className:'baddyy-full-site-thumbnail',width:960,height:806,
+            (template.id==='field-standard'?'?release=catalogue-fit':''),
+            ...(template.id==='field-standard'?{width:960,height:480,
               alt:t('Главная магазина FIELD STANDARD: меню, кобальтовая витрина и новинки','FIELD STANDARD homepage: navigation, cobalt hero and new arrivals')}:{width:640,height:320,alt:''}),
             decoding:'async', loading:'lazy'}),
           hs('div', {className:'baddyy-card-body', children:[
