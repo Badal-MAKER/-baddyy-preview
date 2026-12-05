@@ -29,6 +29,8 @@
 .pr-stay .pr-hero-copy{background:var(--pr-primary);color:white}
 .pr-hero-note{background:var(--pr-secondary);padding:1rem}
 .pr-hero-note h2{font-size:clamp(1.15rem,2.6vw,2.5rem)}
+.pr-stay[lang=ru] .pr-hero-copy h1{font-size:clamp(2.5rem,4.75vw,5.9rem);line-height:1;letter-spacing:-.065em}
+.pr-stay[lang=ru] .pr-hero-note h2{font-size:clamp(1.05rem,1.75vw,1.6rem);overflow-wrap:anywhere}
 .pr-hero-note p{padding-top:.7rem;border-top:1px solid currentColor}
 .pr-hero>img{height:100%;min-height:0}
 .pr-quick{display:flex;align-items:end;flex-wrap:wrap;gap:1rem;padding:1.05rem clamp(1rem,3vw,3rem);border-block:1px solid #15151540}
