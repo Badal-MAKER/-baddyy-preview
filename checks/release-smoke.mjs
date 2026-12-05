@@ -306,7 +306,7 @@ try {
 
   const approved = await browser.newPage({locale:'en-US', viewport:{width:390,height:844}});
   for (const [name,niche] of [['CURRENTS / 27','events'],['VESPER LAB','ecommerce']]) {
-    await approved.goto(app.url + '/?view=templates&niche=' + niche);
+    await approved.goto(app.url + '/?view=templates&niche=' + niche + '&q=' + encodeURIComponent(name));
     await approved.getByRole('button',{name:'View demo: '+name,exact:true}).click();
     const demo = approved.getByRole('dialog');
     await demo.getByRole('button',{name:'Phone 390',exact:true}).click();
