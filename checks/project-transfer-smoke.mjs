@@ -128,7 +128,12 @@ try {
     };
   });
   const pixel = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jrRkAAAAASUVORK5CYII=';
-  await offline.locator('#app input[type=file]').first().setInputFiles({
+  // The panel lists fields in pages of 20; the hero photo can sit on a later page.
+  const imageInput = offline.locator('#app input[type=file]').first();
+  for (let page = 0; page < 10 && !(await imageInput.count()); page++) {
+    await offline.getByRole('button',{name:'Next fields',exact:true}).click();
+  }
+  await imageInput.setInputFiles({
     name:'pixel.png',mimeType:'image/png',buffer:Buffer.from(pixel,'base64')
   });
   await offline.getByRole('button',{name:'Export',exact:true}).click();
