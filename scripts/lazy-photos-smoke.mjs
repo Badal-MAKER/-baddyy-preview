@@ -124,7 +124,9 @@ try {
     const doc = await frame.getAttribute('srcdoc');
     assert.ok(doc && !doc.includes(PLACEHOLDER), id + ': demo still holds a photo placeholder');
     const broken = await dialog.frameLocator('iframe').locator('img').evaluateAll((images) =>
-      Promise.all(images.map((img) => (img.complete ? Promise.resolve() : new Promise((r) => { img.onload = img.onerror = r; }))
+      // loading="lazy" вне экрана WebKit не грузит вовсе: переводим в eager; ожидание каждой картинки ограничено.
+      Promise.all(images.map((img) => { if (img.loading === 'lazy') img.loading = 'eager'; return img; }).map((img) => (img.complete ? Promise.resolve()
+        : new Promise((r) => { img.onload = img.onerror = r; setTimeout(r, 15000); }))
         .then(() => (img.currentSrc && img.naturalWidth === 0 ? img.currentSrc.slice(0, 60) : null)))));
     assert.deepEqual(broken.filter(Boolean), [], id + ': broken images in demo');
     // Только фото этого шаблона: у шаблона без фото — ни одного запроса.
