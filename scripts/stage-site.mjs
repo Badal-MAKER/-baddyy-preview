@@ -45,14 +45,17 @@ export function stageSite({ root, main, out, clean = true }) {
     let code = bytes.toString('utf8').replaceAll('**/assets/catalogue-2026/start.js*', `**/assets/${entry}`)
       .replace(/\*\*\/assets\/index-[\w-]+\.js/g, `**/assets/${entry}`);
     // Adapt the published fixtures to the current release while preserving the legacy fingerprint.
-    code = code.replaceAll(/All 26[4-7] templates/g, 'All 268 templates')
-      .replaceAll(/1–6 of 26[4-7]/g, '1–6 of 268')
-      .replaceAll(/\.size, 26[4-7]\)/g, '.size, 268)');
+    code = code.replaceAll(/All (?:26[4-9]|270) templates/g, 'All 270 templates')
+      .replaceAll(/1–6 of (?:26[4-9]|270)/g, '1–6 of 270')
+      .replaceAll(/\.size, (?:26[4-9]|270)\)/g, '.size, 270)');
     if (name === 'release-smoke.mjs') {
-      code = code.replaceAll(/'B2B (?:19|20|21)'/g, "'B2B 22'")
+      code = code.replace(
+        /\['COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM','DOCKFIELD'\]/,
+        "['DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM']",
+      ).replaceAll(/'B2B (?:19|20|21)'/g, "'B2B 22'")
         .replaceAll(/'(1–6|7–12) of (?:19|20|21)'/g, "'$1 of 22'")
-        .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy)')*\]\.includes\(id\)/,
-          "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy'].includes(id)")
+        .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline)')*\]\.includes\(id\)/,
+          "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline'].includes(id)")
         // History restoration can move focus between selectText and sequential typing.
         .replace(/await search\.selectText\(\);\s+await search\.pressSequentially\('definitely-no-such-template'\);/,
           "await search.fill('definitely-no-such-template');");

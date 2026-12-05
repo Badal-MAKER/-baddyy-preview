@@ -3,6 +3,10 @@ export const storePreviewWidth = 1280;
 export const storePreviewHeight = 640;
 const revision = 'demo-cover-2';
 export const storeCoverRoutes = {
+  'common-hours': 'common-hours',
+  'common-hours-ru': 'common-hours/ru',
+  dockline: 'dockline',
+  'dockline-ru': 'dockline/ru',
   'fieldstand-exhibits': 'fieldstand-exhibits',
   'fieldstand-exhibits-ru': 'fieldstand-exhibits/ru',
   'gridform-energy': 'gridform-energy',
