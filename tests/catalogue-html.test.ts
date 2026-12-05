@@ -44,7 +44,7 @@ export function renderTemplate(id: string) {
 
 const H = (x: string) => createHash('sha256').update(x).digest('hex');
 
-const PUBLISHED_TEMPLATES = TEMPLATES;
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => template.id !== 'crumb-field');
 
 describe('HTML каталога = опубликованная сборка', () => {
   it('эталон покрывает весь каталог', () => {

@@ -24,6 +24,7 @@ import { registerForgefield } from './forgefield/template.js';
 import { registerFieldStandard } from './field-standard/template.js';
 import { registerObjectMobile } from './object-mobile/template.js';
 import { registerPrism } from './prism-beauty/template.js';
+import { registerCrumb } from './crumb-field/template.js';
 
 export function editionTemplates(core) {
   return createEdition(core.bL, core.bN, core.bJ);
@@ -56,4 +57,5 @@ export function registerStorePacks(core) {
   registerFieldStandard(core);
   registerObjectMobile(core);
   registerPrism(core);
+  registerCrumb(core);
 }

@@ -21,13 +21,18 @@ export function templateSite(tpl: TemplateInfo, lang: 'ru' | 'en'): Site {
 /** Links inside the demo switch pages (same site) and never navigate the frame. */
 const DEMO_JS = `document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();parent.postMessage({wbDemo:1,href:a.getAttribute('href')},'*');},true);document.addEventListener('submit',function(e){e.preventDefault();},true);`;
 
-export function pageDoc(site: Site, pageIndex: number, withScript: boolean, search = '', detail?: DetailPage): string {
+export function pageDoc(site: Site, pageIndex: number, withScript: boolean, search = '', detail?: DetailPage, locale = site.meta.defaultLocale, frameState = ''): string {
   const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
   const assetUrl = (path: string) => {
     const asset = site.assets.find(item => item.path === path);
     return asset ? 'data:' + asset.mime + ';base64,' + asset.data : path;
   };
-  const html = renderDocument(site, page, { target: 'preview', locale: site.meta.defaultLocale, editable: false, inlineCss: siteCss(site), assetUrl }, detail);
+  let html = renderDocument(site, page, { target: 'preview', locale, editable: false, inlineCss: siteCss(site), assetUrl }, detail);
+  if (site.meta.templateId === 'crumb-field' && withScript) {
+    const state = frameState.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    html = html.replace('data-crumb-field=""', 'data-crumb-field="" data-export-state="' + state + '"');
+    html = html.replace('</head>', '<script>document.addEventListener("crumb-state",function(event){parent.postMessage({wbDemo:1,crumbState:event.detail},"*")},true);</script></head>');
+  }
   // The site script runs in the demo too (quiz, search, schedule filter, shop builder); storage is unavailable in the
   // sandboxed frame, so it works in memory. DEMO_JS keeps links and submits inside the demo.
   return withScript ? html.replace('</body>', `<script>${DEMO_JS}</script><script data-demo-search="${encodeURIComponent(search)}">${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
@@ -63,7 +68,9 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const lang = useApp((s) => s.lang);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const site = templateSite(tpl, lang);
-  const locale = site.meta.defaultLocale;
+  const [locale, setLocale] = useState(site.meta.defaultLocale);
+  const frameState = useRef('');
+  const [initialFrameState, setInitialFrameState] = useState('');
   const [{ pageIndex, search, detail }, setView] = useState<{ pageIndex: number; search: string; detail?: DetailPage }>(() => ({
     pageIndex: Math.max(0, site.pages.findIndex(page => page.slug === initialPage.replace(/^\/|\/$/g, ''))), search: '',
   }));
@@ -72,8 +79,13 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const [device, setDevice] = useState<number>(() => (matchMedia('(max-width: 767px)').matches ? 390 : 1280));
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
-      const d = e.data as { wbDemo?: number; href?: unknown } | null;
-      if (e.source !== iframe.current?.contentWindow || e.origin !== 'null' || !d?.wbDemo || typeof d.href !== 'string') return;
+      const d = e.data as { wbDemo?: number; href?: unknown; crumbState?: unknown } | null;
+      if (e.source !== iframe.current?.contentWindow || e.origin !== 'null' || !d?.wbDemo) return;
+      if (tpl.id === 'crumb-field' && typeof d.crumbState === 'string' && d.crumbState.length <= 16384) {
+        frameState.current = d.crumbState;
+        return;
+      }
+      if (typeof d.href !== 'string') return;
       if (!d.href.startsWith('/') || d.href.startsWith('//')) return;
       const destination = new URL(d.href, location.origin);
       if (destination.origin !== location.origin) return;
@@ -86,6 +98,16 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
         link.click();
         return;
       }
+      if (tpl.id === 'crumb-field') {
+        for (const targetLocale of site.meta.locales) {
+          const index = site.pages.findIndex(p => (pagePath(site, p.slug, targetLocale, 'preview').replace(/\/$/, '') || '/') === path);
+          if (index < 0) continue;
+          setInitialFrameState(frameState.current);
+          setLocale(targetLocale);
+          setView({ pageIndex: index, search: destination.search });
+          return;
+        }
+      }
       const item = details.find(x => `/${x.page.slug}` === path || pagePath(site, x.page.slug, locale, 'preview').replace(/\/$/, '') === path);
       if (item) { setView({ pageIndex: -1, search: destination.search, detail: item }); return; }
       const i = site.pages.findIndex((p) => pagePath(site, p.slug, locale, 'preview').replace(/\/$/, '') === path || `/${p.slug}` === path);
@@ -93,8 +115,8 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
     };
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
-  }, [site, details, locale]);
-  const doc = useMemo(() => pageDoc(site, pageIndex, true, search, detail), [site, pageIndex, search, detail]);
+  }, [site, details, locale, tpl.id]);
+  const doc = useMemo(() => pageDoc(site, pageIndex, true, search, detail, locale, initialFrameState), [site, pageIndex, search, detail, locale, initialFrameState]);
   const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
   const pageName = (p: Site['pages'][number]) => (p.slug ? t(p.title, locale).split(' — ')[0] : T('Главная', 'Home'));
   const pageText = (page.slug ? t(page.description, locale) : '') || tpl.description[lang];
@@ -102,7 +124,7 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
     <DemoShell name={tpl.name[lang]} label={`${T('Демо', 'Demo')}: ${tpl.name[lang]}`} onClose={onClose} onUse={onUse} device={device} setDevice={setDevice}
       pageSelect={
         <label className="baddyy-field-demo-page">{T('Страница демо', 'Preview page')}
-          <select value={detail ? 'detail' : String(pageIndex)} onChange={(e) => { if (e.target.value !== 'detail') setView({ pageIndex: Number(e.target.value), search: '' }); }}>
+          <select value={detail ? 'detail' : String(pageIndex)} onChange={(e) => { if (e.target.value !== 'detail') { setInitialFrameState(frameState.current); setView({ pageIndex: Number(e.target.value), search: '' }); } }}>
             {site.pages.map((p, i) => <option key={p.id} value={String(i)}>{pageName(p)}</option>)}
             {detail ? <option value="detail">{t(detail.page.title, locale).split(' — ')[0]}</option> : null}
           </select>
@@ -110,7 +132,7 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
       }
       footer={<p><strong>{pageName(page)} · </strong>{pageText}{tip ? <> {tip}</> : null} <span className="baddyy-field-demo-note">{T('Пример данных, формы не отправляются.', 'Sample data; forms are not submitted.')}</span></p>}
       frame={(width, height, scale) => (
-        <iframe key={JSON.stringify([lang, pageIndex, search, detail?.page.id])} ref={iframe} title={T('Демо шаблона', 'Template demo')} sandbox="allow-scripts" srcDoc={doc}
+        <iframe key={JSON.stringify([lang, locale, pageIndex, search, detail?.page.id])} ref={iframe} title={T('Демо шаблона', 'Template demo')} sandbox={tpl.id === 'crumb-field' ? 'allow-scripts allow-forms' : 'allow-scripts'} srcDoc={doc}
           style={{ width, height, transform: `scale(${scale})` }} />
       )}
     />

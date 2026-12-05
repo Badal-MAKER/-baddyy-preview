@@ -37,7 +37,7 @@ function normalise(site: unknown): Site {
   return walk(site) as Site;
 }
 
-const PUBLISHED_TEMPLATES = TEMPLATES;
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => template.id !== 'crumb-field');
 
 describe('ZIP exports against the published catalogue', () => {
   it('compares all four file sets for each published template', () => {

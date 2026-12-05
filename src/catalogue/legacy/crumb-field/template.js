@@ -1,0 +1,156 @@
+import { makeCrumbRenderer } from './render.js';
+import { runCrumb } from './browser.js';
+import { css } from './styles.js';
+import { photos } from './photos.js';
+
+const id = 'crumb-field';
+const photoPath = key => '/assets/img/crumb-' + key + '.webp';
+const routes = [
+  ['menu','Menu','Меню','Browse the local bakery menu.','Посмотрите меню выбранного кафе.'],
+  ['locations','Cafés','Кафе','Find your neighbourhood bakery.','Найдите ближайшую пекарню.'],
+  ['pickup','Pickup & delivery','Самовывоз и доставка','Choose a café, fulfilment method and time.','Выберите кафе, способ получения и время.'],
+  ['lunch','Build your lunch','Соберите обед','Pair two dishes with a side.','Выберите два блюда и гарнир.'],
+  ['bag','Your bag','Корзина','Review and update your order.','Проверьте состав заказа.'],
+  ['checkout','Guest checkout','Гостевое оформление','Enter sample contact details and place a demo order.','Введите пробные контакты и оформите демо-заказ.'],
+  ['confirmation','Order confirmation','Подтверждение заказа','Find your order number and pickup details.','Узнайте номер заказа и условия получения.'],
+  ['status','Order status','Статус заказа','Follow your demo order from kitchen to handoff.','Проследите путь заказа от кухни до выдачи.'],
+  ['catering','Catering','Кейтеринг','Plan a bakery spread for your guests.','Соберите угощение для гостей.'],
+  ['rewards','Field Rewards','Бонусы Field','Explore the demo rewards programme.','Посмотрите условия демо-программы лояльности.'],
+  ['account','Your account','Ваш аккаунт','Find orders, favourites and your demo membership.','Откройте заказы, избранное и демо-абонемент.'],
+  ['history','Order history','История заказов','See orders placed on this device.','Посмотрите заказы, оформленные на этом устройстве.'],
+  ['favorites','Favourites','Избранное','Return to your saved dishes.','Вернитесь к сохранённым блюдам.'],
+  ['gifts','Gift cards','Подарочные карты','Create a demo digital gift card.','Создайте пробную цифровую подарочную карту.'],
+  ['help','Help & FAQ','Помощь и вопросы','Get help with ordering, allergens and fulfilment.','Узнайте об оформлении, аллергенах и получении заказа.'],
+  ['contact','Contact','Контакты','Find café addresses and support.','Найдите адреса кафе и связь с поддержкой.'],
+];
+const categories = [
+  ['sandwiches','Sandwiches','Сэндвичи','Oven-baked bread and generous fillings.','Хлеб из печи и щедрые начинки.','hero'],
+  ['soups','Soups','Супы','Seasonal soups from our kitchen.','Сезонные супы из нашей кухни.','soup'],
+  ['bakery','Bakery & sweets','Выпечка и десерты','Flaky pastries baked every morning.','Слоёная выпечка каждое утро.','bakery'],
+  ['drinks','Drinks','Напитки','Espresso and milk, served hot or iced.','Эспрессо и молоко, горячие или со льдом.','drink'],
+];
+const dishes = [
+  ['garden-chicken','Garden Chicken Ciabatta','Чиабатта с курицей и рукколой','Roast chicken, arugula, tomatoes and lemon dressing.','Печёная курица, руккола, томаты и лимонная заправка.', 'sandwiches',9.5,'hero','market','Wheat, eggs','Пшеница, яйца'],
+  ['roasted-pepper','Roasted Pepper Ciabatta','Чиабатта с печёным перцем','Sweet peppers, white bean spread and arugula.','Сладкий перец, паста из белой фасоли и руккола.', 'sandwiches',8.75,'hero','','Wheat','Пшеница'],
+  ['tomato-soup','Tomato & Oregano Soup','Томатный суп с орегано','Slow-roasted tomatoes, oregano and toasted bread.','Запечённые томаты, орегано и гренки.', 'soups',5.95,'soup','','Wheat','Пшеница'],
+  ['almond-pastry','Almond Morning Croissant','Миндальный круассан','Butter pastry filled with almond cream.','Слоёное тесто на сливочном масле с миндальным кремом.', 'bakery',3.95,'bakery','','Wheat, milk, eggs, almonds','Пшеница, молоко, яйца, миндаль'],
+  ['oat-latte','Maple Oat Latte','Овсяный латте с клёном','Espresso, oat drink and a hint of maple.','Эспрессо, овсяный напиток и немного кленового сиропа.', 'drinks',4.75,'drink','','Oats','Овёс'],
+];
+const cafes = [
+  ['market','Market Street','Маркет-стрит','24 Market Street','Маркет-стрит, 24','08:00–18:00','08:00–18:00','11:30,12:00,12:30,13:00,14:00',true,0],
+  ['riverside','Riverside','Риверсайд','8 Riverside Walk','Риверсайд-уок, 8','09:00–17:00','09:00–17:00','11:45,12:00,13:15,14:00',true,0.5],
+  ['orchard','Orchard Lane','Орчард-лейн','16 Orchard Lane','Орчард-лейн, 16','Closed today','Сегодня закрыто','',false,0],
+];
+export const crumbPageCount = 1+routes.length+categories.length+dishes.length+cafes.length;
+
+const field = (key,en,ru,type='text',localized=false) => ({key,label:{en,ru},type,localized});
+const title = field('title','Name','Название','text',true);
+const summary = field('summary','Description','Описание','richtext',true);
+
+export function crumbDraft(L) {
+  const photo = (key,en,ru) => ({src:photoPath(key),alt:L(en,ru)});
+  const collection = (key,en,ru,fields,items) => ({
+    id:'crumb-'+key, kind:'generic', label:L(en,ru), fields,
+    items:items.map(([slug,data])=>({id:slug,slug,draft:false,data})),
+  });
+  const page = (slug,en,ru,desc,descRu,view=slug,key) => ({
+    slug,title:[en,ru],description:[desc,descRu],
+    sections:[['hero',{variant:id,props:{
+      crumbView:view,crumbItem:key,heading:L(en,ru),subheading:L(desc,descRu),
+      ...(view==='home'?{
+        image:photo('hero','Ciabatta on a ceramic plate','Чиабатта на керамической тарелке'),
+        crumbLunch:photo('pair','Sandwich and soup','Сэндвич и суп'),
+        crumbCTA:L('Order pickup','Заказать самовывоз'),
+        crumbLunchTitle:L('Create your perfect pair.','Соберите свой обед.'),
+        crumbLunchCopy:L('Choose a half sandwich, a cup of soup and a side.','Выберите половину сэндвича, суп и гарнир.'),
+      }:{}),
+    }}]],
+  });
+  const home = page('','Good food, close to home.','Вкусно. И рядом с домом.',
+    'Craft sandwiches, seasonal soups and fresh bakes from our bakery café.',
+    'Сэндвичи на свежем хлебе, сезонные супы и выпечка из нашей пекарни.','home');
+  return {
+    id,name:'CRUMB & FIELD',preset:'paper',noHeader:true,forms:[],org:{email:'',phone:''},
+    themePatch:{colors:{background:'#FAF5E8',surface:'#FFFCF4',text:'#202C17',primary:'#53692E',secondary:'#E9EAD5',accent:'#E2EF66',muted:'#4B5544'}},
+    nav:routes.slice(0,4).map(([slug,en,ru])=>['/'+slug,en,ru]),
+    pages:[home,...routes.map(args=>page(...args)),
+      ...categories.map(([key,en,ru,d,r])=>page('menu-'+key,en,ru,d,r,'category',key)),
+      ...dishes.map(([key,en,ru,d,r])=>page('dish-'+key,en,ru,d,r,'dish',key)),
+      ...cafes.map(([key,en,ru,address,addressRu])=>page('cafe-'+key,en,ru,'Bakery café at '+address+'.','Кафе-пекарня по адресу '+addressRu+'.','cafe',key)),
+    ],
+    collections:[
+      collection('categories','Menu categories','Категории меню',[title,summary,field('image','Photo','Фото','image')],
+        categories.map(([key,en,ru,d,r,image])=>[key,{title:L(en,ru),summary:L(d,r),image:photo(image,en,ru)}])),
+      collection('dishes','Dishes & drinks','Блюда и напитки',[
+        title,summary,field('category','Category slug','Ключ категории'),field('price','Price, USD','Цена, USD','number'),
+        field('image','Photo','Фото','image'),field('allergens','Allergens','Аллергены','text',true),
+        field('cafes','Café slugs, comma separated (blank = all)','Ключи кафе через запятую (пусто = все)'),
+        field('active','Available','Доступно','boolean'),
+        field('variants','Variants, Name | surcharge, one per line','Варианты, название | доплата, по строкам','richtext',true),
+        field('extras','Extras, Name | surcharge, one per line','Добавки, название | доплата, по строкам','richtext',true),
+      ],dishes.map(([key,en,ru,d,r,category,price,art,places,a,b])=>[key,{
+        title:L(en,ru),summary:L(d,r),category,price,image:photo(art,en,ru),allergens:L(a,b),cafes:places,active:true,
+        variants:category==='drinks'?L('Hot | 0\nIced | 0.5','Горячий | 0\nСо льдом | 0.5'):L('Classic | 0\nLarge | 2','Обычная | 0\nБольшая | 2'),
+        extras:category==='drinks'?L('Extra espresso | 1','Дополнительный эспрессо | 1'):L('Herb dressing | 0.75','Соус с травами | 0.75'),
+      }])),
+      collection('cafes','Cafés & fulfilment','Кафе и получение',[
+        title,field('address','Address','Адрес','text',true),field('hours','Hours','Часы','text',true),
+        field('slots','Times, comma separated','Интервалы через запятую'),field('delivery','Delivery enabled','Доставка доступна','boolean'),
+        field('surcharge','Local price adjustment, USD','Местная надбавка, USD','number'),
+        field('services','Services and pickup instructions','Услуги и правила выдачи','richtext',true),
+      ],cafes.map(([key,en,ru,a,b,h,i,slots,delivery,surcharge])=>[key,{
+        title:L(en,ru),address:L(a,b),hours:L(h,i),slots,delivery,surcharge,
+        services:L('Counter pickup. Give the team your order number.','Самовывоз у стойки. Назовите номер заказа.'),
+      }])),
+      collection('sets','Catering sets','Наборы кейтеринга',[title,summary,field('price','Price per person','Цена за гостя','number'),
+        field('minimum','Minimum guests','Минимум гостей','number'),field('lead','Lead time, days','Подготовка, дней','number')],[
+        ['field-board',{title:L('Field Lunch Board','Обеденный сет Field'),summary:L('Ciabatta halves, seasonal soup and little almond pastries.','Половинки чиабатты, сезонный суп и мини-круассаны.'),price:15,minimum:8,lead:2}],
+        ['morning-board',{title:L('Bakery Breakfast','Завтрак из пекарни'),summary:L('Croissants, fruit and a flask of coffee.','Круассаны, фрукты и термос кофе.'),price:11,minimum:6,lead:1}],
+      ]),
+      collection('choices','Lunch options','Настройки обеда',[title,field('group','Group: side or extra','Группа: side или extra'),field('price','Surcharge, USD','Доплата, USD','number')],[
+        ['bread',{title:L('Country bread','Деревенский хлеб'),group:'side',price:0}],
+        ['salad',{title:L('Leaf salad','Листовой салат'),group:'side',price:1.5}],
+        ['cheese',{title:L('Extra cheese','Дополнительный сыр'),group:'extra',price:1}],
+      ]),
+      collection('rules','Ordering & rewards rules','Правила заказа и бонусов',[title,summary,field('price','Amount','Сумма','number')],[
+        ['pair',{title:L('Lunch pair discount','Скидка на обед'),price:2.5}],
+        ['delivery',{title:L('Demo delivery fee','Демо-тариф доставки'),summary:L('Demo delivery addresses use ZIP 10001 or 10002.','Для демо-доставки используйте индекс 10001 или 10002.'),price:3.5}],
+        ['points',{title:L('Field Rewards','Бонусы Field'),summary:L('Earn 1 demo point per whole dollar on food.','Получите 1 демо-балл за каждый целый доллар стоимости блюд.'),price:1}],
+        ['pass',{title:L('Bakery Pass','Абонемент Bakery Pass'),summary:L('Four demo coffees over 30 days. Activate or cancel on this device.','Четыре пробных кофе за 30 дней. Подключение и отмена на этом устройстве.'),price:12}],
+      ]),
+    ],
+  };
+}
+
+export function registerCrumb(core) {
+  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate}=core;
+  if (catalogue.some(entry=>entry.id===id)) return;
+  const script='(()=>{const run=('+runCrumb.toString()+');if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();})();';
+  const original=renderers.hero;
+  const render=makeCrumbRenderer(h,raw,css,script);
+  renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):original(section,ctx);
+  sections.hero.variants.push(id);
+  for(const spec of [
+    ['crumbCTA','Order button','Кнопка заказа','text'],
+    ['crumbLunchTitle','Lunch headline','Заголовок сборщика','text'],
+    ['crumbLunchCopy','Lunch description','Описание сборщика','text'],
+    ['crumbLunch','Lunch photo','Фото обеда','image'],
+  ]){
+    const [key,en,ru,kind]=spec;
+    sections.hero.fields.push({key,label:{en,ru},kind,localized:kind==='text',variants:[id]});
+  }
+  const entry={
+    id,category:'horeca',name:{en:'CRUMB & FIELD',ru:'CRUMB & FIELD'},
+    description:{en:'Bakery café with local menus, a lunch pair builder and guest checkout.',ru:'Пекарня с локальными меню, сборщиком обеда и гостевым оформлением.'},
+    build(settings){
+      const locale=settings?.locales?.[0]==='ru'?'ru':'en';
+      const site=build(crumbDraft,{...settings,locales:[locale,locale==='ru'?'en':'ru']});
+      site.layout.footer=null;
+      for(const [key,data] of Object.entries(photos)) site.assets.push({path:photoPath(key),mime:'image/webp',data});
+      return validate(site);
+    },
+  };
+  const index=catalogue.findIndex(item=>item.category==='horeca');
+  catalogue.splice(index<0?catalogue.length:index,0,entry);
+  if(templates!==catalogue) templates.unshift(entry);
+}

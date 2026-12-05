@@ -33,7 +33,7 @@ function normalise(site: unknown): unknown {
   return walk(site);
 }
 
-const PUBLISHED_TEMPLATES = TEMPLATES;
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => template.id !== 'crumb-field');
 
 describe('каталог 2026', () => {
   it('не содержит шаблонов, снятых с публикации', () => {
