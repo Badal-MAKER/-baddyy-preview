@@ -1,4 +1,5 @@
 import { g as getState, b5 as templates } from './core';
+import { storeCover } from './store-previews.js';
 
 const copy = {
   ru: {
@@ -109,18 +110,23 @@ function syncHome(root, language) {
   if (!preview) {
     preview = document.createElement('a');
     preview.className = 'baddyy-home-preview';
-    preview.href = './?demo=template%3Acommerce-pace&demoPage=kit';
-    preview.dataset.baddyyPreview = 'commerce-pace';
-    preview.dataset.demoPage = 'kit';
+    preview.href = './?demo=template%3Aprism-beauty&demoPage=finder';
+    preview.dataset.baddyyPreview = 'prism-beauty';
+    preview.dataset.demoPage = 'finder';
     preview.id = 'home-template-demo';
     preview.tabIndex = 0;
 
+    // Homepage of the PRISM BEAUTY demo, the same high-resolution cover as its catalogue card.
+    const cover = storeCover('prism-beauty', language);
     const image = document.createElement('img');
-    image.src = './assets/catalogue-2026/thumbnails/commerce-pace.webp';
+    image.src = cover.src;
+    image.srcset = cover.srcSet;
+    image.sizes = '(min-width: 820px) min(45vw, 560px), 90vw';
     image.alt = '';
-    image.width = 640;
-    image.height = 320;
+    image.width = cover.width;
+    image.height = cover.height;
     image.decoding = 'async';
+    image.fetchPriority = 'high';
 
     const caption = document.createElement('span');
     caption.className = 'baddyy-home-preview-caption';
@@ -131,8 +137,8 @@ function syncHome(root, language) {
     hero.append(preview);
   }
   const caption = preview.lastElementChild;
-  replaceText(caption.firstElementChild, ru ? 'PACE DISTRICT · Магазин' : 'PACE DISTRICT · Store');
-  replaceText(caption.lastElementChild, ru ? 'Подобрать экипировку →' : 'Find your kit →');
+  replaceText(caption.firstElementChild, ru ? 'PRISM BEAUTY · Магазин' : 'PRISM BEAUTY · Store');
+  replaceText(caption.lastElementChild, ru ? 'Подобрать уход →' : 'Find your routine →');
   // Match the keyboard order to the visual order of the start actions.
   if (toggle && preview.nextElementSibling !== toggle) toggle.before(preview);
   if (recent && recent.nextElementSibling !== preview) preview.before(recent);
