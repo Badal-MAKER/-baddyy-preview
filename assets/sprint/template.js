@@ -60,7 +60,16 @@ const products = [
   ]
 ];
 
-export const sprintScript = '(' + runSprint.toString() + ')();';
+export const sprintPages = [
+  ['', 'The daily shop.', 'Покупки на каждый день.', 'Food, home and personal care in one basket.', 'Продукты, товары для дома и уход в одной корзине.'],
+  ['food', 'Food & groceries', 'Продукты', 'Stock up on everyday groceries.', 'Выберите продукты на каждый день.'],
+  ['home', 'Household', 'Для дома', 'Browse household essentials.', 'Выберите повседневные товары для дома.'],
+  ['care', 'Personal care', 'Уход', 'Browse personal care essentials.', 'Выберите товары для ухода.'],
+  ['delivery', 'Delivery', 'Доставка', 'Choose an available delivery window at the top of the shop.', 'Выберите удобное окно доставки в верхней части магазина.'],
+  ['basket', 'Basket', 'Корзина', 'Review quantities and place a demonstration order.', 'Проверьте количество товаров и оформите демо-заказ.'],
+  ['buy-again', 'Buy again', 'Купить снова', 'Add the items from your most recent demo order.', 'Добавьте товары из последнего демо-заказа.'],
+];
+export const sprintScript = '(() => {const run = ('+runSprint.toString()+');if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();})();';
 
 export function registerSprint(core) {
   const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate} = core;
@@ -71,8 +80,6 @@ export function registerSprint(core) {
   renderers.hero = (section, ctx) => section.variant === 'sprint' ? render(section, ctx) : renderHero(section, ctx);
   sections.hero.variants.push('sprint');
 
-  const title = ['The daily shop.', 'Покупки на каждый день.'];
-  const copy = ['Food, home and personal care in one basket.', 'Продукты, товары для дома и уход в одной корзине.'];
   const template = {
     id:'sprint', category:'ecommerce', name:{en:'SPRINT',ru:'SPRINT'},
     description:{
@@ -80,7 +87,19 @@ export function registerSprint(core) {
       ru:'Магазин повседневных товаров с быстрым заказом, окном доставки и повтором покупок.'
     },
     build(settings) {
-      const site = build(t => ({
+      const site = build(t => sprintDraft(t),settings);
+      site.assets.push({path:'/assets/sprint-art.webp',mime:'image/webp',data:art});
+      return validate(site);
+    }
+  };
+  const first = catalogue.findIndex(item => item.category === template.category);
+  catalogue.splice(first === -1 ? catalogue.length : first, 0, template);
+  templates.unshift(template);
+}
+
+export const sprintArt=art;
+export function sprintDraft(t) {
+  return {
         id:'sprint',name:'SPRINT',preset:'paper',adminPreset:'catalog',org:{email:'',phone:''},
         themePatch:{colors:{background:'#ffffff',surface:'#ffffff',text:'#11121a',primary:'#1616d8',muted:'#444752',secondary:'#f3f4f7',accent:'#e94506'},fonts:{heading:'system-sans',body:'system-sans'},container:1440},
         collections:[{
@@ -98,16 +117,11 @@ export function registerSprint(core) {
           }))
         }],
         nav:[],header:{variant:'default',attrs:{className:'sprint-outer-header',data:{}},props:{}},footer:{variant:'minimal',props:{text:t('SPRINT')}},
-        pages:[{slug:'',title,description:copy,sections:[['hero',{variant:'sprint',props:{
-          heading:t(...title),subheading:t(...copy),eyebrow:t('SPRINT','SPRINT'),
-          image:{src:'/assets/sprint-art.webp',alt:t('SPRINT product photography','Фотографии товаров SPRINT'),width:1536,height:1024}
-        }}]]}]
-      }),settings);
-      site.assets.push({path:'/assets/sprint-art.webp',mime:'image/webp',data:art});
-      return validate(site);
-    }
+        pages:sprintPages.map(([slug,en,ru,desc,descRu])=>({
+          slug,title:[en,ru],description:[desc,descRu],sections:[['hero',{variant:'sprint',props:{
+            sprintPage:slug,sprintRoutes:true,heading:t(en,ru),subheading:t(desc,descRu),eyebrow:t('SPRINT','SPRINT'),
+            image:{src:'/assets/sprint-art.webp',alt:t('SPRINT product photography','Фотографии товаров SPRINT'),width:1536,height:1024}
+          }}]]
+        }))
   };
-  const first = catalogue.findIndex(item => item.category === template.category);
-  catalogue.splice(first === -1 ? catalogue.length : first, 0, template);
-  templates.unshift(template);
 }

@@ -15,9 +15,10 @@ export function runSprint() {
     const money = cents => new Intl.NumberFormat(root.dataset.locale === 'ru' ? 'ru-RU' : 'en-US',{
       style:'currency',currency:'USD'
     }).format(cents/100);
-    let category = 'all';
+    let category = root.dataset.startCategory || 'all';
     let order = {items:Object.create(null),last:{},slot:'0'};
-    const key = 'sprint-shop-v1:' + location.pathname;
+    const legacyKey = 'sprint-shop-v1:' + location.pathname;
+    const key = root.dataset.shopId ? 'sprint-shop-v2:' + root.dataset.shopId : legacyKey;
     const limit = id => Number(byId.get(id)?.dataset.limit || 0);
     function sanitize(items) {
       const result = Object.create(null);
@@ -29,7 +30,7 @@ export function runSprint() {
       return result;
     }
     try {
-      const saved = JSON.parse(localStorage.getItem(key));
+      const saved = JSON.parse(root.dataset.exportState ?? (localStorage.getItem(key) || localStorage.getItem(legacyKey)));
       if (saved && typeof saved === 'object') {
         order = {items:sanitize(saved.items),last:sanitize(saved.last),slot:saved.slot};
       }
@@ -40,6 +41,10 @@ export function runSprint() {
 
     function save() {
       order.slot = slot.value;
+      if (root.hasAttribute('data-export-state')) {
+        root.dispatchEvent(new CustomEvent('sprint-state',{detail:JSON.stringify(order)}));
+        return;
+      }
       try {
         localStorage.setItem(key, JSON.stringify(order));
       } catch {
@@ -56,7 +61,7 @@ export function runSprint() {
         if (!product.hidden) matches++;
       }
       const message = root.querySelector('[data-no-results]');
-      message.hidden = matches > 0;
+      message.hidden = matches > 0 || root.querySelector('.sprint-grid').hidden;
       message.textContent = noResults;
     }
 

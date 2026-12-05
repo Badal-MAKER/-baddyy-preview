@@ -9,6 +9,9 @@ export const sprintCSS = `
 .sprint :focus-visible{outline:3px solid #4f4fff;outline-offset:2px}
 .sprint-bar,.sprint-layout{display:grid;gap:clamp(12px,2vw,24px)}
 .sprint-bar{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sprint-pages{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 0;font-size:.88rem}
+.sprint-pages a{color:#1616b8;text-underline-offset:3px;padding:4px 0}
+.sprint-pages a[aria-current=page]{font-weight:750}
 .sprint-wordmark{font-size:clamp(26px,4vw,42px);font-weight:950;letter-spacing:-.07em;color:var(--blue);text-decoration:none}
 .sprint-bar input,.sprint-bar select{border:1px solid #858796;background:#fff;color:#11121a;border-radius:0;padding:8px;min-height:44px}
 .sprint-bar label{display:grid;font-size:.8rem}

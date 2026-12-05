@@ -12,12 +12,20 @@ export async function checkSprint(browser, url) {
     page.setDefaultTimeout(12000);
     const errors = [];
     page.on('pageerror',error => errors.push(error.message));
-    await page.goto(url + '/?view=templates&niche=ecommerce');
+    await page.goto(url + '/?view=templates&niche=ecommerce&q=sprint');
     await page.getByRole('button',{name:'View demo: SPRINT',exact:true}).click();
     const demo = page.getByRole('dialog',{name:'Demo: SPRINT',exact:true});
     const frame = demo.frameLocator('iframe');
     await demo.getByRole('button',{name:'Phone 390',exact:true}).click();
     await verifyShop(frame);
+    const primary = frame.getByRole('navigation',{name:'Store pages'});
+    await primary.getByRole('link',{name:'Care',exact:true}).click();
+    await frame.getByRole('heading',{name:'Personal care',level:1}).waitFor();
+    assert.equal(await frame.locator('[data-product]:visible').count(),1);
+    await primary.getByRole('link',{name:'Delivery'}).click();
+    assert.equal(await frame.getByLabel('Delivery window').inputValue(),'1');
+    await primary.getByRole('link',{name:'Basket',exact:true}).click();
+    await frame.locator('[data-total]').getByText('$9.90',{exact:true}).waitFor();
     await demo.getByRole('button',{name:'Use template',exact:true}).click();
     await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();
     await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).waitFor();
@@ -43,6 +51,10 @@ export async function checkSprint(browser, url) {
       ? exported.frameLocator('iframe[title="Website"]') : exported;
     await verifyShop(shop);
     await shop.locator('[data-product="coffee"]').getByText('Unavailable').waitFor();
+    await shop.getByRole('navigation',{name:'Store pages'}).getByRole('link',{name:'Delivery'}).click();
+    assert.equal(await shop.getByLabel('Delivery window').inputValue(),'1');
+    await shop.getByRole('navigation',{name:'Store pages'}).getByRole('link',{name:'Basket',exact:true}).click();
+    await shop.locator('[data-total]').getByText('$9.90',{exact:true}).waitFor();
     assert.deepEqual(requests.filter(url => /^https?:/.test(url)),[]);
     assert.deepEqual(errors,[]);
   } finally {

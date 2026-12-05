@@ -29,6 +29,7 @@ function navigate(pages, token, embeddedMedia) {
   let forgefieldState = '';
   let fieldStandardState = '';
   let objectMobileState = '';
+  let sprintState = '';
 
   function scroll(returnPoint = null) {
     // A sandboxed srcdoc without allow-same-origin has an opaque origin.
@@ -73,7 +74,7 @@ function navigate(pages, token, embeddedMedia) {
       : html;
     next.srcdoc = hydrated.replace('data-baddyy-export-search="' + token + '"',
       'data-demo-search="' + encodeURIComponent(route.search) + '" data-baddyy-initial="' +
-      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState, fieldStandardState, objectMobileState})) + '"');
+      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState, fieldStandardState, objectMobileState, sprintState})) + '"');
     frame.replaceWith(next);
     frame = next;
   }
@@ -94,6 +95,11 @@ function navigate(pages, token, embeddedMedia) {
     if (typeof event.data.objectMobileState === 'string' && event.data.objectMobileState.length <= 16384 &&
         byPath.get(activeKey?.split('?')[0])?.html.includes('data-object-mobile=')) {
       objectMobileState = event.data.objectMobileState;
+      return;
+    }
+    if (typeof event.data.sprintState === 'string' && event.data.sprintState.length <= 16384 &&
+        byPath.get(activeKey?.split('?')[0])?.html.includes('data-sprint=')) {
+      sprintState = event.data.sprintState;
       return;
     }
     const {path, search, hash, linkIndex, scrollTop, choices} = event.data;
@@ -177,6 +183,14 @@ function frameNavigation(token, paths, current) {
     objectMobile.addEventListener('object-mobile-state', event => {
       if (typeof event.detail === 'string' && event.detail.length <= 16384)
         parent.postMessage({token, objectMobileState:event.detail}, targetParent);
+    });
+  }
+  const sprint = document.querySelector('[data-sprint]');
+  if (sprint) {
+    sprint.dataset.exportState = initial.sprintState || '{}';
+    sprint.addEventListener('sprint-state', event => {
+      if (typeof event.detail === 'string' && event.detail.length <= 16384)
+        parent.postMessage({token, sprintState:event.detail}, targetParent);
     });
   }
   if (initial.anchor || initial.returnPoint) {
