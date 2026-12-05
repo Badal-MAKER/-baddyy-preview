@@ -4,6 +4,7 @@
 import { assertSite, BOUND_VARIANTS, buildTemplate, contactForm, h, raw, RENDERERS, SECTION_TYPES, SECTIONS, TEMPLATES, type TemplateInfo } from '../core';
 import { editionTemplates, registerPacks, registerStorePacks, type LegacyCore } from './legacy/register.js';
 import { fieldstandExhibits, gridformEnergy } from './b2b-projects';
+import { propertyTemplates } from './property';
 import { volumeStudio } from './volume';
 import { registerTrade, tradeDesk } from './trade';
 import { learnify, registerLearnify } from './learnify';
@@ -58,7 +59,7 @@ export function installCatalogue(): void {
   const core: LegacyCore = { b5: list, bx: list, S: SECTIONS, bn: RENDERERS, bX: h, cd: raw, bL: buildTemplate, bJ: assertSite, bN: contactForm };
   const before = new Map(SECTION_TYPES.map((type) => [type, new Set(SECTIONS[type].variants)]));
   registerStorePacks(core);
-  [volumeStudio, gridformEnergy, fieldstandExhibits].forEach(prependRelease);
+  [volumeStudio, gridformEnergy, fieldstandExhibits, ...propertyTemplates].forEach(prependRelease);
   for (const type of SECTION_TYPES) {
     const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));
     if (added.length) BOUND_VARIANTS[type] = new Set([...(BOUND_VARIANTS[type] ?? []), ...added]);

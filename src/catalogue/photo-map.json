@@ -126,6 +126,12 @@
  "catalogue-five-desk-light-shop": [
   "src/catalogue/legacy/catalogue-2026/photos/ecommerce.js"
  ],
+ "dockline": [
+  "src/catalogue/property/dockline-photos.js"
+ ],
+ "common-hours": [
+  "src/catalogue/property/common-hours-photos.js"
+ ],
  "courtyard-homes": [
   "src/catalogue/legacy/realty-studios/photos.js"
  ],

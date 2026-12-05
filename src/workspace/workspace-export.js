@@ -392,7 +392,7 @@ function createExportAssembly(site, {paths, locale}) {
       escapeHTML(site.meta.name || 'Website'),
       '</title><style>body{margin:0}iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}</style></head>',
       '<body><iframe sandbox="allow-scripts allow-popups',
-      documents.some(page=>page.html.includes('data-forgefield='))?' allow-downloads':'',
+      documents.some(page=>/data-(?:forgefield|property-config)=/.test(page.html))?' allow-downloads':'',
       documents.some(page=>/data-(?:crumb-field|volume-studio|b2b-project)=/.test(page.html))?' allow-forms':'',
       '" title="Website"></iframe><script>(',
       navigate.toString(), ')(['
