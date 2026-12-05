@@ -80,13 +80,13 @@ async function checkStorageStalls(browser, url) {
   await context.route(/^https:/, route => route.abort());
   try {
     const page = await context.newPage();
-    await page.route('**/assets/index-Dmhz_j5y.js', route => route.abort());
+    await page.route('**/assets/index-CXQ92gIO.js', route => route.abort());
     await page.goto(url, {waitUntil:'domcontentloaded'});
     const startup = page.locator('#baddyy-startup');
     await startup.getByText('Opening Baddyy…', {exact:true}).waitFor();
     assert.equal(await page.locator('body').evaluate(body=>getComputedStyle(body).backgroundColor),'rgb(255, 255, 255)');
     await startup.getByRole('link',{name:/Retry/}).waitFor({timeout:10000});
-    await page.unroute('**/assets/index-Dmhz_j5y.js');
+    await page.unroute('**/assets/index-CXQ92gIO.js');
 
     await page.addInitScript(() => {
       const open = IDBFactory.prototype.open;
@@ -255,7 +255,13 @@ try {
   const exampleLink = page.getByRole('link', { name: 'See an example ZIP', exact: true });
   const proofPage = await page.request.get(new URL(await exampleLink.getAttribute('href'), app.url).href);
   assert.equal(proofPage.status(), 200);
-  assert.match(await proofPage.text(), /baddyy-pace-district\.zip/);
+  assert.match(await proofPage.text(), /baddyy-prism-beauty\.zip/);
+  const prismZip = await page.request.get(app.url + '/examples/baddyy-prism-beauty.zip');
+  assert.equal(prismZip.status(), 200);
+  assert.equal((await prismZip.body()).subarray(0, 4).toString('hex'), '504b0304');
+  const prismFinder = await page.request.get(app.url + '/examples/prism-beauty-html/ru/finder/');
+  assert.equal(prismFinder.status(), 200);
+  assert.match(await prismFinder.text(), /<h1>Подбор ухода/);
   const exampleZip = await page.request.get(app.url + '/examples/baddyy-html-example.zip');
   assert.equal(exampleZip.status(), 200);
   assert.equal((await exampleZip.body()).subarray(0, 4).toString('hex'), '504b0304');
