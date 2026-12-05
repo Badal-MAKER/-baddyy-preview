@@ -7,7 +7,7 @@ export async function checkPrismBeauty(browser,base){
   const url=slug=>base+'/prism-beauty/'+slug;
   try{
     await page.goto(url(''));
-    await page.getByRole('link',{name:'Shop by my skin need'}).click();
+    await page.getByRole('link',{name:'Shop by My Skin Need'}).click();
     const filters=page.locator('[data-pb-form=filters]');
     await filters.getByLabel('Skin need').selectOption('hydration');
     await filters.getByLabel('Ingredient').selectOption('hyaluronic-acid');

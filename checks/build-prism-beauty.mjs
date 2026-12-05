@@ -1,6 +1,6 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const root='prism-beauty';
-const photoKeys=['water-cream','vitamin-serum','barrier-cream','daily-cleanser','rose-mist','body-lotion','hero'];
+const photoKeys=['water-cream','vitamin-serum','barrier-cream','daily-cleanser','rose-mist','body-lotion','hero','hero-dropper','hero-cream','hero-tube','hero-mist','hero-lotion','soft-lip-tint'];
 const photos=Object.fromEntries(await Promise.all(photoKeys.map(async key=>[key,(await readFile(root+'/media/'+key+'.webp')).toString('base64')])));
 await writeFile('assets/prism-beauty/photos.js','export const photos='+JSON.stringify(photos)+';\n');
 const {prismDraft,script}=await import('../assets/prism-beauty/template.js');
