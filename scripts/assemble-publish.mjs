@@ -18,7 +18,7 @@ import { stageSite } from './stage-site.mjs';
 const argv = process.argv.slice(2);
 const keyAt = argv.indexOf('--key');
 const key = keyAt >= 0 ? argv[keyAt + 1]?.trim() : undefined;
-const target = argv.find((arg, i) => !arg.startsWith('--') && i !== keyAt + 1);
+const target = argv.find((arg, i) => !arg.startsWith('--') && (keyAt < 0 || i !== keyAt + 1));
 if (!target) { console.error('usage: node scripts/assemble-publish.mjs <checkout of main> [--key <public key b64>]'); process.exit(2); }
 const root = resolve(import.meta.dirname, '..');
 const main = resolve(target);
