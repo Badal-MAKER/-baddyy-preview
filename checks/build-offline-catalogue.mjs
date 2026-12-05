@@ -36,7 +36,7 @@ try {
     window.captureCatalogue = (await import('/assets/index-BIh05mbW.js')).captureCatalogue;
   });
   const templates = await tab.evaluate(() => window.captureCatalogue());
-  assert.equal(new Set(templates.map(template => template.id)).size, 265);
+  assert.equal(new Set(templates.map(template => template.id)).size, 266);
   assert.equal(new Set(templates.map(template => template.category)).size, 13);
   const { gzipSync } = await import('node:zlib');
   const art = new Map();
