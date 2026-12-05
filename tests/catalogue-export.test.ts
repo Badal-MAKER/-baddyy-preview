@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { TEMPLATES, type Site } from '../src/core';
 import '../src/catalogue';
+import { SOURCE_AHEAD } from './source-ahead.mjs';
 import { prepareExportFiles, type ExportTarget } from '../src/export';
 
 const targets = ['html', 'php', 'next', 'php-update'] as const;
@@ -46,6 +47,8 @@ describe('ZIP exports against the published catalogue', () => {
     const dump = process.env.EXPORT_DUMP;
     if (dump) mkdirSync(dump, {recursive:true});
     for (const [index, template] of PUBLISHED_TEMPLATES.entries()) {
+      // Шаблоны с русской версией, которой нет в main, сверяются по английской части: tests/catalogue-ahead.test.ts.
+      if (SOURCE_AHEAD.includes(template.id)) continue;
       const site = normalise(template.build({locales:['ru','en']}));
       const details: Partial<Record<Target,[string,string][]>> = {};
       for (const kind of targets) {

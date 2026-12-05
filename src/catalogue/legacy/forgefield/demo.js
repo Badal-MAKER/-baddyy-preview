@@ -1,4 +1,5 @@
 import { forgefieldPages } from './template.js';
+import { keepFrameOutOfHistory } from '../store-frame.js';
 
 export function ForgefieldDemo({runtime,jsx,lang,initialPage,onClose,onUse}) {
   const {jsx:h,jsxs:hs}=jsx;
@@ -21,7 +22,7 @@ export function ForgefieldDemo({runtime,jsx,lang,initialPage,onClose,onUse}) {
         children:widthOptions.map((value,index)=>h('button',{type:'button',className:'rounded border px-3 py-2','aria-pressed':width===value,
           onClick:()=>setWidth(value),children:t(['Phone','Tablet','Desktop'][index],['Телефон','Планшет','Компьютер'][index])+' '+value},value))}),
       h('div',{style:{overflow:'auto',background:'#101e61'},children:h('iframe',{title:t('Template demo','Демо шаблона'),
-        src:'./forgefield/'+(slug?slug+'/':''),style:{display:'block',width,height:'65vh',border:0,margin:'auto'}})}),
+        src:'./forgefield/'+(lang==='ru'?'ru/':'')+(slug?slug+'/':''),onLoad:event=>keepFrameOutOfHistory(event.currentTarget),style:{display:'block',width,height:'65vh',border:0,margin:'auto'}})}),
       hs('div',{className:'flex flex-wrap justify-end gap-2 mt-3',children:[
         h('button',{type:'button',className:'rounded border px-3 py-2',onClick:onClose,children:t('Close','Закрыть')}),
         h('button',{type:'button',className:'rounded bg-blue-700 text-white px-3 py-2',onClick:onUse,children:t('Use template','Использовать шаблон')}),

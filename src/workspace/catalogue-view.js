@@ -1,5 +1,6 @@
 import { sprintPages } from '../catalogue/legacy/sprint/template.js';
 import { pages as objectPages } from '../catalogue/legacy/object-mobile/catalogue.js';
+import { ru as objectRu } from '../catalogue/legacy/object-mobile/ru.js';
 import { FieldStandardDemo } from '../catalogue/legacy/field-standard/demo.js';
 import { pages as fieldPages } from '../catalogue/legacy/field-standard/catalogue.js';
 import { ForgefieldDemo } from '../catalogue/legacy/forgefield/demo.js';
@@ -135,9 +136,8 @@ export function useCatalogueRoute(React, templates) {
   function closeDemo() {
     if (history.state?.baddyyDemo) {
       pending.current = history.state.origin;
-      // The live store has its own iframe history. Close it without stepping through that history.
-      if (['field-standard','object-mobile','sprint'].includes(demo?.id)) navigate({ demo: '' }, { replace: true });
-      else history.back();
+      // Store demos keep their iframe out of the tab history (legacy/store-frame.js), so every demo closes the same way.
+      history.back();
       return;
     }
     navigate({ view: 'templates', niche: demo.category, demo: '', page: '', q: '' },
@@ -286,7 +286,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         ]}),
       !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
     ]}),
-    route.demo && h(['field-standard','object-mobile','sprint'].includes(route.demo.id) ? FieldStandardDemo : route.demo.id==='forgefield' ? ForgefieldDemo : Demo, {runtime, jsx, lang, store:route.demo.id==='sprint'?{id:lang==='ru'?'sprint/ru':'sprint',name:'SPRINT',pages:sprintPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='object-mobile'?{pages:objectPages,id:'object-mobile',name:'OBJECT MOBILE'}:undefined,tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
+    route.demo && h(['field-standard','object-mobile','sprint'].includes(route.demo.id) ? FieldStandardDemo : route.demo.id==='forgefield' ? ForgefieldDemo : Demo, {runtime, jsx, lang, store:route.demo.id==='sprint'?{id:lang==='ru'?'sprint/ru':'sprint',name:'SPRINT',pages:sprintPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='object-mobile'?{pages:lang==='ru'?objectPages.map(([slug,title,description,...rest])=>[slug,objectRu(title),objectRu(description),...rest]):objectPages,id:lang==='ru'?'object-mobile/ru':'object-mobile',name:'OBJECT MOBILE'}:undefined,tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
       onUse:() => useTemplate(route.demo)}, route.demo.id),
     selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
       onClose:() => selectTemplate(null), onChoose:selectMode}, selectedTemplate.id)

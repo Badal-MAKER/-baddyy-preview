@@ -1,0 +1,46 @@
+// Статические страницы демо магазинов (public/<магазин>/ и …/ru/) — их открывает окно «Демо» в iframe.
+// 1) public совпадает с выводом scripts/build-store-demos.mjs (после правки шаблона: node scripts/build-store-demos.mjs);
+// 2) у каждой английской страницы есть русская пара с lang="ru" — число страниц в карточке верно для обоих языков;
+// 3) в русских страницах нет английского текста (scripts/ru-leftovers.mjs); латиницей остаются марки и аббревиатуры.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { englishStrings } from '../scripts/ru-leftovers.mjs';
+
+const root = join(import.meta.dirname, '..');
+const STORES: Record<string, string[]> = {
+  sprint: [],
+  forgefield: ['FORGEFIELD', 'Forgefield', 'SKU', 'demo', 'FF'],
+  'field-standard': ['FIELD', 'STANDARD', 'Common', 'Track', 'Mile', 'Studio', 'Carry', 'System', 'Mesh', 'Runner', 'Suede', 'Archive', 'Transit', 'Vent', 'EU'],
+  'object-mobile': ['OBJECT', 'MOBILE', 'OLED', 'USB', 'Bluetooth', 'AAC', 'SBC', 'TPU', 'PD'],
+};
+const files = (dir: string): string[] => readdirSync(dir).flatMap((name) => {
+  const path = join(dir, name);
+  return statSync(path).isDirectory() ? files(path) : [path];
+});
+const generated = mkdtempSync(join(tmpdir(), 'store-demos-'));
+afterAll(() => rmSync(generated, { recursive: true, force: true }));
+
+describe('статические страницы демо магазинов', () => {
+  it('public совпадает с выводом генератора', () => {
+    execFileSync(process.execPath, [join(root, 'scripts/build-store-demos.mjs'), generated], { stdio: 'pipe' });
+    for (const store of Object.keys(STORES)) {
+      const list = (dir: string) => files(join(dir, store)).map((file) => relative(dir, file)).sort();
+      expect(list(join(root, 'public')), store).toEqual(list(generated));
+      const stale = list(generated).filter((file) => !readFileSync(join(generated, file)).equals(readFileSync(join(root, 'public', file))));
+      expect(stale, 'node scripts/build-store-demos.mjs').toEqual([]);
+    }
+  }, 120000);
+
+  it.each(Object.entries(STORES))('%s: у каждой страницы есть русская версия без английского текста', (store, allow) => {
+    const dir = join(root, 'public', store);
+    const pages = (base: string) => files(base).filter((file) => file.endsWith('index.html')).map((file) => relative(base, file).replace(/index\.html$/, ''));
+    const en = pages(dir).filter((path) => !path.startsWith('ru/')).sort();
+    const ru = pages(join(dir, 'ru')).sort();
+    expect(ru).toEqual(en);
+    for (const path of ru) expect(readFileSync(join(dir, 'ru', path, 'index.html'), 'utf8'), path).toMatch(/<html lang="ru"/);
+    expect([...englishStrings(join(dir, 'ru'), allow).keys()]).toEqual([]);
+  });
+});

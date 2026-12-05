@@ -1,32 +1,36 @@
 export function runObjectMobile() {
   for(const root of document.querySelectorAll('[data-object-mobile]:not([data-ready])')) {
     root.dataset.ready='true';
+    const ru=String(root.closest('[lang]')?.lang||'').startsWith('ru');
+    const t=(en,text)=>ru?text:en;
+    const memory=size=>ru?String(size).replace(/(\d)\.(\d)/g,'$1,$2').replace(/ GB\b/g,' ГБ').replace(/ TB\b/g,' ТБ'):size;
     const one=selector=>root.querySelector(selector);
     const all=selector=>Array.from(root.querySelectorAll(selector));
     const config=JSON.parse(one('[data-fs-config]').textContent);
     const key='object-mobile-v1:'+config.key;
     const products=new Map(config.products.map(item=>[item.id,item]));
+    const colour=name=>config.colours?.[name]||name;
     const current={bag:[],saved:[],alerts:[],filters:{},reduced:{},choices:{},look:{},details:{},receipt:null,overrides:{},compare:[],device:''};
     try { Object.assign(current,JSON.parse(root.dataset.exportState ?? sessionStorage.getItem(key))||{}); } catch {}
     const status=message=>{one('[data-fs-status]').textContent=message;};
     function save() {
       const data=JSON.stringify(current);
-      if(data.length>16384) {status('This demo session is full. Remove some saved items first.');return false;}
+      if(data.length>16384) {status(t('This demo session is full. Remove some saved items first.','Демо-сессия заполнена. Удалите часть сохранённых товаров.'));return false;}
       if(root.hasAttribute('data-export-state')) {
         root.dispatchEvent(new CustomEvent('object-mobile-state',{detail:data}));
         return true;
       }
       try {sessionStorage.setItem(key,data);return true;}
-      catch {status('This browser cannot save your session. Keep this page open to retain it.');return false;}
+      catch {status(t('This browser cannot save your session. Keep this page open to retain it.','Этот браузер не может сохранить сессию. Не закрывайте страницу, чтобы не потерять данные.'));return false;}
     }
     const devicePicker=one('[data-om-model]');
     if(config.device) current.device=config.device;
     const compatibility=id=>{
       const item=products.get(id);
-      if(item?.category==='phones')return ['yes','Smartphone'];
-      if(!current.device)return ['unknown','Choose your exact model to verify compatibility.'];
+      if(item?.category==='phones')return ['yes',t('Smartphone','Смартфон')];
+      if(!current.device)return ['unknown',t('Choose your exact model to verify compatibility.','Выберите свою модель, чтобы проверить совместимость.')];
       const rule=item?.compat.find(row=>row[0]===current.device);
-      return rule?[rule[1],rule[2]]:['unknown','Compatibility has not been verified for this model.'];
+      return rule?[rule[1],rule[2]]:['unknown',t('Compatibility has not been verified for this model.','Совместимость с этой моделью не проверена.')];
     };
     const eligible=id=>['yes','limited'].includes(compatibility(id)[0]);
     const format=amount=>'$'+(Math.round(amount*100)/100).toFixed(2);
@@ -43,13 +47,13 @@ export function runObjectMobile() {
       const base=item?.variants.find(v=>v.color===color&&v.size===size)?.stock||0;
       return item?.available?Math.min(base,current.reduced[sku(id,color,size)]??base):0;
     };
-    const refreshHeader=()=>{one('[data-fs-bag-link]').textContent='Bag ('+cartCount()+')';};
+    const refreshHeader=()=>{one('[data-fs-bag-link]').textContent=t('Bag (','Корзина (')+cartCount()+')';};
     const updateSaves=()=>{
       for(const b of all('[data-fs-action=save-item]')){
         const active=current.saved.includes(b.dataset.item);
         b.setAttribute('aria-pressed',String(active));
         b.dataset.unsavedLabel ||= b.textContent;
-        b.textContent=active?'Saved':b.dataset.unsavedLabel;
+        b.textContent=active?t('Saved','В избранном'):b.dataset.unsavedLabel;
       }
       if(config.view==='wishlist'){
         all('[data-fs-card]').forEach(card=>{card.hidden=!current.saved.includes(card.dataset.fsCard);});
@@ -63,17 +67,17 @@ export function runObjectMobile() {
         if(!eligible(line.id)){status(compatibility(line.id)[1]);return;}
         const prior=next.find(x=>sku(x.id,x.color,x.size)===sku(line.id,line.color,line.size));
         if((prior?.qty||0)+1>stock(line.id,line.color,line.size)){
-          status('That variant is unavailable in the requested quantity. Change the size or review your bag.');
+          status(t('That variant is unavailable in the requested quantity. Change the size or review your bag.','Этого варианта нет в нужном количестве. Выберите другой вариант или проверьте корзину.'));
           return;
         }
         if(prior) prior.qty++;
         else if(next.length<25) next.push({...line,qty:1,price:price(line.id)});
-        else {status('The demonstration bag is limited to 25 variants.');return;}
+        else {status(t('The demonstration bag is limited to 25 variants.','В демо-корзине не больше 25 вариантов.'));return;}
       }
       current.bag=next;
       save();
       refreshHeader();
-      status(lines.length===1?'Added to bag.':'Selected items added to bag.');
+      status(lines.length===1?t('Added to bag.','Добавлено в корзину.'):t('Selected items added to bag.','Выбранные товары добавлены в корзину.'));
     }
     const choiceFor=box=>current.choices[box.dataset.fsChoice];
     const include=box=>box.querySelector('[data-fs-include]')?.checked;
@@ -81,7 +85,7 @@ export function runObjectMobile() {
       const total=one('[data-fs-look-total]');
       if(!total)return;
       const boxes=all('[data-fs-choice]').filter(include);
-      total.textContent='Selected total: '+format(boxes.reduce((sum,box)=>sum+price(box.dataset.fsChoice),0));
+      total.textContent=t('Selected total: ','Итого за выбранное: ')+format(boxes.reduce((sum,box)=>sum+price(box.dataset.fsChoice),0));
     }
     const choiceBoxes=all('[data-fs-choice]');
     for(const box of choiceBoxes) {
@@ -103,7 +107,7 @@ export function runObjectMobile() {
       if(addButton) addButton.disabled=!available;
       const notify=box.querySelector('[data-fs-action=notify]');
       if(notify) notify.hidden=!option||stock(item,option.color,option.size)>0;
-      if(announce) box.querySelector('[data-fs-choice-status]').textContent=available?'Available in this demo.':(!eligible(item)?compatibility(item)[1]:'This variant is unavailable. Choose another option or save an availability alert.');
+      if(announce) box.querySelector('[data-fs-choice-status]').textContent=available?t('Available in this demo.','В наличии в этом демо.'):(!eligible(item)?compatibility(item)[1]:t('This variant is unavailable. Choose another option or save an availability alert.','Этого варианта нет в наличии. Выберите другой или подпишитесь на поступление.'));
     }
     choiceBoxes.forEach(box=>showChoice(box,Boolean(choiceFor(box))));
     const fitOnly=one('[data-om-fit-only]');
@@ -112,7 +116,7 @@ export function runObjectMobile() {
       for(const label of all('[data-om-fit]')){
         const [level,reason]=compatibility(label.dataset.omFit);
         label.dataset.status=level;
-        label.textContent=({yes:'Compatible',limited:'Works with limits',no:'Incompatible',unknown:'Unverified'})[level]+' · '+reason;
+        label.textContent=(ru?{yes:'Совместим',limited:'Работает с ограничениями',no:'Несовместим',unknown:'Не проверено'}:{yes:'Compatible',limited:'Works with limits',no:'Incompatible',unknown:'Unverified'})[level]+' · '+reason;
       }
       if(fitOnly)for(const card of all('[data-fs-card]'))card.hidden=fitOnly.checked&&!eligible(card.dataset.fsCard);
       for(const box of choiceBoxes){
@@ -137,23 +141,23 @@ export function runObjectMobile() {
       for(const control of all('[data-fs-action=compare]')){
         const active=current.compare.includes(control.dataset.item);
         control.setAttribute('aria-pressed',String(active));
-        control.textContent=active?'Remove from compare':'Add to compare';
+        control.textContent=active?t('Remove from compare','Убрать из сравнения'):t('Add to compare','Добавить к сравнению');
       }
       if(!comparison)return;
       const models=current.compare.map(id=>products.get(id)).filter(Boolean);
       comparison.replaceChildren();
-      if(models.length<2){comparison.append(node('p','Choose at least two phones from the catalogue.'));return;}
+      if(models.length<2){comparison.append(node('p',t('Choose at least two phones from the catalogue.','Выберите в каталоге хотя бы два телефона.')));return;}
       const wrap=node('div',null,{class:'om-table'});
-      const table=node('table',null,{'aria-label':'Smartphone comparison'});
+      const table=node('table',null,{'aria-label':t('Smartphone comparison','Сравнение смартфонов')});
       const head=table.createTHead().insertRow();
-      head.append(node('th','Specification',{scope:'col'}));
+      head.append(node('th',t('Specification','Характеристика'),{scope:'col'}));
       for(const model of models){
         const th=node('th',null,{scope:'col'});
-        th.append(node('a',model.title,{href:model.href}),node('button','Remove',{type:'button','data-fs-action':'compare','data-item':model.id}));
+        th.append(node('a',model.title,{href:model.href}),node('button',t('Remove','Убрать'),{type:'button','data-fs-action':'compare','data-item':model.id}));
         head.append(th);
       }
       const body=table.createTBody();
-      for(const [index,title] of ['Display','Panel','Battery capacity','Storage','Charging','Price'].entries()){
+      for(const [index,title] of (ru?['Экран','Матрица','Ёмкость аккумулятора','Память','Зарядка','Цена']:['Display','Panel','Battery capacity','Storage','Charging','Price']).entries()){
         const values=models.map(model=>index===5?format(model.price):model.spec[index]||'—');
         if(differences.checked&&new Set(values).size===1)continue;
         const row=body.insertRow();row.append(node('th',title,{scope:'row'}),...values.map(value=>node('td',value)));
@@ -185,7 +189,7 @@ export function runObjectMobile() {
           if(!card.hidden) visible++;
           grid.append(card);
         }
-        one('[data-fs-count]').textContent=visible+' items';
+        one('[data-fs-count]').textContent=visible+t(' items',' товаров');
         one('[data-fs-empty]').hidden=visible!==0;
       }
       const saveFilters=()=>{
@@ -213,7 +217,7 @@ export function runObjectMobile() {
     function drawBag() {
       if(!bag)return;
       bag.replaceChildren();
-      if(!current.bag.length) bag.append(node('p','Your bag is empty.'));
+      if(!current.bag.length) bag.append(node('p',t('Your bag is empty.','Корзина пуста.')));
       current.bag.forEach((line,index)=>{
         const item=products.get(line.id);
         const quantity=stock(line.id,line.color,line.size);
@@ -221,24 +225,24 @@ export function runObjectMobile() {
         const row=node('article',null,{class:'fs-bag-line'});
         if(item?.image) row.append(node('img',null,{src:item.image,alt:item.title}));
         const fields=node('div');
-        fields.append(item?node('a',item.title,{href:item.href}):node('strong','Removed product'),
-          node('p',line.color+(line.size==='-'?' · One size':' · '+line.size)+' · '+format(price(line.id))),
-          node('p','Quantity: '+line.qty));
+        fields.append(item?node('a',item.title,{href:item.href}):node('strong',t('Removed product','Товар удалён')),
+          node('p',colour(line.color)+(line.size==='-'?t(' · One size',' · Один вариант'):' · '+memory(line.size))+' · '+format(price(line.id))),
+          node('p',t('Quantity: ','Количество: ')+line.qty));
         if(!eligible(line.id))fields.append(node('p',compatibility(line.id)[1],{role:'alert',class:'fs-error'}));
-        if(line.price!==price(line.id))fields.append(node('p','Price changed from '+format(line.price)+' to '+format(price(line.id))+'.',{role:'alert',class:'fs-error'}));
-        if(invalid) fields.append(node('p','Stock changed: '+quantity+' available. Adjust this line before checkout.',{role:'alert',class:'fs-error'}));
+        if(line.price!==price(line.id))fields.append(node('p',t('Price changed from ','Цена изменилась с ')+format(line.price)+t(' to ',' на ')+format(price(line.id))+'.',{role:'alert',class:'fs-error'}));
+        if(invalid) fields.append(node('p',t('Stock changed: ','Остаток изменился: ')+quantity+t(' available. Adjust this line before checkout.',' шт. Измените строку перед оформлением.'),{role:'alert',class:'fs-error'}));
         if(config.view==='bag') {
           const addControl=(action,label)=>fields.append(node('button',label,{type:'button',class:'fs-quiet','data-fs-action':action,'data-index':index}));
           addControl('less','−');
           if(line.qty<quantity)addControl('more','+');
-          addControl('remove','Remove');
-          if(!invalid) addControl('simulate-stock','Simulate stock change');
-          if(line.price!==price(line.id))addControl('accept-price','Accept updated price');
-          else if(item)addControl('simulate-price','Simulate price change');
+          addControl('remove',t('Remove','Удалить'));
+          if(!invalid) addControl('simulate-stock',t('Simulate stock change','Смоделировать изменение остатка'));
+          if(line.price!==price(line.id))addControl('accept-price',t('Accept updated price','Принять новую цену'));
+          else if(item)addControl('simulate-price',t('Simulate price change','Смоделировать изменение цены'));
         }
         row.append(fields);bag.append(row);
       });
-      one('[data-fs-total]').textContent=current.bag.length?'Subtotal '+format(subtotal())+' · Delivery '+format(shipping())+' · Total '+format(subtotal()+shipping()):'';
+      one('[data-fs-total]').textContent=current.bag.length?t('Subtotal ','Товары ')+format(subtotal())+t(' · Delivery ',' · Доставка ')+format(shipping())+t(' · Total ',' · Итого ')+format(subtotal()+shipping()):'';
       const checkoutLink=one('[data-fs-to-checkout]');
       if(checkoutLink)checkoutLink.hidden=!current.bag.length||hasConflict();
       refreshHeader();
@@ -255,7 +259,7 @@ export function runObjectMobile() {
       const pay=event=>{
         event.preventDefault();
         if(!form.reportValidity()||!remember())return;
-        if(!current.bag.length||hasConflict()) {status('Review your bag before paying.');return;}
+        if(!current.bag.length||hasConflict()) {status(t('Review your bag before paying.','Проверьте корзину перед оплатой.'));return;}
         const error=one('[data-fs-payment-error]');
         error.hidden=!form.elements.failure.checked;
         if(!error.hidden)return;
@@ -276,10 +280,10 @@ export function runObjectMobile() {
     const receipt=one('[data-fs-receipt]');
     if(receipt) {
       const order=current.receipt;
-      if(!order)receipt.append(node('p','No demonstration order yet.'));
+      if(!order)receipt.append(node('p',t('No demonstration order yet.','Демо-заказов пока нет.')));
       else {
-        receipt.append(node('strong','Demo order '+order.id),node('p','Total '+format(order.total)));
-        for(const line of order.lines)receipt.append(node('p',line.title+' × '+line.qty+' · '+line.color+(line.size==='-'?'':' · '+line.size)));
+        receipt.append(node('strong',t('Demo order ','Демо-заказ ')+order.id),node('p',t('Total ','Итого ')+format(order.total)));
+        for(const line of order.lines)receipt.append(node('p',line.title+' × '+line.qty+' · '+colour(line.color)+(line.size==='-'?'':' · '+memory(line.size))));
       }
     }
     root.addEventListener('click',event=>{
@@ -295,7 +299,7 @@ export function runObjectMobile() {
         case 'compare':
           if(current.compare.includes(id))current.compare=current.compare.filter(item=>item!==id);
           else if(current.compare.length<3)current.compare.push(id);
-          else {status('Compare up to three smartphones.');break;}
+          else {status(t('Compare up to three smartphones.','Сравнить можно не больше трёх смартфонов.'));break;}
           save();showComparison();status(current.compare.length+' phone(s) selected.');break;
         case 'variant':
           current.choices[box.dataset.fsChoice]={id:box.dataset.fsChoice,color:b.dataset.color,size:b.dataset.size};
@@ -309,13 +313,13 @@ export function runObjectMobile() {
           if(!option)break;
           const value=sku(id,option.color,option.size);
           if(!current.alerts.includes(value))current.alerts.push(value);
-          if(save())status('Alert saved for this demo session. No email is sent.');
+          if(save())status(t('Alert saved for this demo session. No email is sent.','Подписка сохранена в этой демо-сессии. Письма не отправляются.'));
           break;
         }
         case 'gallery': one('[data-fs-main-image]').src=b.dataset.image;break;
         case 'add-look': {
           const selected=choiceBoxes.filter(include);
-          if(!selected.length||selected.some(choice=>!choiceFor(choice))) {status('Choose a colour and size for each included item.');break;}
+          if(!selected.length||selected.some(choice=>!choiceFor(choice))) {status(t('Choose a colour and size for each included item.','Выберите вариант для каждой добавленной вещи.'));break;}
           add(selected.map(choiceFor));break;
         }
         case 'more':

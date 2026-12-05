@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { RETIRED_TEMPLATES, TEMPLATES } from '../src/core';
 import '../src/catalogue';
+import { SOURCE_AHEAD } from './source-ahead.mjs';
 
 interface GoldenRow { id: string; category: string; sha256: string }
 const golden = JSON.parse(readFileSync(new URL('./golden/live-catalogue.json', import.meta.url), 'utf8')) as { templates: GoldenRow[] };
@@ -51,7 +52,8 @@ describe('каталог 2026', () => {
     expect(PUBLISHED_TEMPLATES.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
   });
 
-  it.each(PUBLISHED_TEMPLATES.map((t) => [t.id, t] as const))('%s совпадает с эталоном', (id, t) => {
+  // Шаблоны с русской версией, которой нет в main, сверяются по английской части: tests/catalogue-ahead.test.ts.
+  it.each(PUBLISHED_TEMPLATES.filter((t) => !SOURCE_AHEAD.includes(t.id)).map((t) => [t.id, t] as const))('%s совпадает с эталоном', (id, t) => {
     const site = t.build({ locales: ['ru', 'en'] });
     const hash = createHash('sha256').update(JSON.stringify(normalise(site))).digest('hex');
     expect(t.category).toBe(goldenById.get(id)?.category);

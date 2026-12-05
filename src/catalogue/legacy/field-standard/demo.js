@@ -1,8 +1,13 @@
 import { pages as fieldPages } from './catalogue.js';
+import { ru } from './ru.js';
+import { keepFrameOutOfHistory } from '../store-frame.js';
 
 export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,store}) {
   const {jsx:h,jsxs:hs}=jsx;
-  const {pages=fieldPages,id='field-standard',name='FIELD STANDARD'}=store||{};
+  // Русская версия: свои статические страницы (field-standard/ru/…) и переведённые названия в списке страниц.
+  const ruStore=lang==='ru'&&!store;
+  const {pages=ruStore?fieldPages.map(([path,title,description,...rest])=>[path,ru(title),ru(description),...rest]):fieldPages,
+    id=ruStore?'field-standard/ru':'field-standard',name='FIELD STANDARD'}=store||{};
   const widthOptions=[390,768,1280];
   const [width,setWidth]=runtime.useState(()=>matchMedia('(max-width: 767px)').matches?390:1280);
   const dialog=runtime.useRef(null);
@@ -13,15 +18,19 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
   const slug=pages.some(([path])=>path===initialPage)?initialPage:'';
   const [visible,setVisible]=runtime.useState(slug);
   const [,screenTitle,screenDescription,view]=pages.find(([path])=>path===visible)||pages[0];
-  const actions={
-    home:'Shop New In',catalog:'Filter by size',search:'Search by name or brand',brands:'Open a brand',brand:'Open a product',
-    product:'Choose a colour and size',releases:'Open a release',launch:'Select an available variant or save an alert',
-    seasonal:'Open Shop the Look','shop-the-look':'Select variants and review the total',wishlist:'Open a saved product',
-    bag:'Review sizes and quantity',checkout:'Submit a demonstration payment',confirmation:'Track your order',
-    tracking:'Review delivery status',account:'Review the latest order',delivery:'Review shipping costs',
-    returns:'Review return eligibility','size-guide':'Compare your measurements',
-  };
+  const actions=Object.fromEntries(Object.entries({
+    home:['Shop New In','Откройте новинки'],catalog:['Filter by size','Отфильтруйте по размеру'],search:['Search by name or brand','Найдите товар по названию или бренду'],
+    brands:['Open a brand','Откройте бренд'],brand:['Open a product','Откройте товар'],product:['Choose a colour and size','Выберите цвет и размер'],
+    releases:['Open a release','Откройте релиз'],launch:['Select an available variant or save an alert','Выберите доступный вариант или подпишитесь на поступление'],
+    seasonal:['Open Shop the Look','Откройте «Собрать образ»'],'shop-the-look':['Select variants and review the total','Выберите варианты и проверьте сумму'],
+    wishlist:['Open a saved product','Откройте сохранённый товар'],bag:['Review sizes and quantity','Проверьте размеры и количество'],
+    checkout:['Submit a demonstration payment','Отправьте демо-оплату'],confirmation:['Track your order','Отследите заказ'],
+    tracking:['Review delivery status','Проверьте статус доставки'],account:['Review the latest order','Проверьте последний заказ'],
+    delivery:['Review shipping costs','Проверьте стоимость доставки'],returns:['Review return eligibility','Проверьте условия возврата'],
+    'size-guide':['Compare your measurements','Сравните свои мерки'],
+  }).map(([view,[en,ru]])=>[view,lang==='ru'?ru:en]));
   const onFrameLoad=event=>{
+    keepFrameOutOfHistory(event.currentTarget);
     try {
       const path=event.currentTarget.contentWindow.location.pathname;
       const part=path.split('/'+id+'/')[1]||'';

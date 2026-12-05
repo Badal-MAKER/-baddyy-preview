@@ -1,0 +1,343 @@
+{
+ "source": "main 557c24f (index-BIh05mbW.js + assets/* packs)",
+ "templates": [
+  {
+   "id": "forgefield",
+   "siteEn": "9cd5cc6af3390c1b55bec8ccf26a1125dfae82b5fec46a40a54de670814b546f",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "3e7977c7b8a102131fc9097e40bbdcba0d8dfe82b9173e8aa68475df0944f7e6"
+    },
+    {
+     "path": "/systems",
+     "sha256": "b09351af305c2af95a35ff3f42c745f70aed8664062a0808857925f1ccb46f47"
+    },
+    {
+     "path": "/pallet",
+     "sha256": "22b055d30e4c8cdabb1dc99123e8c3d6a44964add03a28d833052092f3fdf0e7"
+    },
+    {
+     "path": "/depallet",
+     "sha256": "d8c39e8b6b86d26c080154bf0aea83195784c4ad66d424527ceadc59379ee386"
+    },
+    {
+     "path": "/pack",
+     "sha256": "a9fef837553dd7c63b23c5e706dde0e0635e61b3867c4500515f30d5c86b7a51"
+    },
+    {
+     "path": "/configure",
+     "sha256": "548d0cfc9ff3cb32cba507742f851131c98ad93b58bbafd50b91cce97a3f1fe8"
+    },
+    {
+     "path": "/specification",
+     "sha256": "b1b5662ecc170e819a2c58467202120f4496a1c85901caf4af1c528956876afd"
+    },
+    {
+     "path": "/layout",
+     "sha256": "9694539774413ee633502fd9e33f97734dabf4ba458da3a11f4cc6e39bf15871"
+    },
+    {
+     "path": "/requirements",
+     "sha256": "575ef55ce8adae134c7f86f48521a4e86de30eb7c60792508b1dc3463c5d09d4"
+    },
+    {
+     "path": "/resources",
+     "sha256": "e7e4c61a445f2b270f0a6571825db4c5d0b87d3cce456585aa1def06715ccf98"
+    },
+    {
+     "path": "/service",
+     "sha256": "1cbd92298408fa526ce74cfd623eb291426b61e3be08d3280899c6aea1c18550"
+    },
+    {
+     "path": "/food-plant-case",
+     "sha256": "9b87d1f64d11e68c9bec81a7aed0aa42c00a134f7dddbc3c25643f52d3514517"
+    },
+    {
+     "path": "/food-beverage",
+     "sha256": "8c161c18eb53df8d72e94e6e3209d7a661ceb3081c676bf6afdde663752e41fc"
+    },
+    {
+     "path": "/high-mix-palletizing",
+     "sha256": "c843c676d2cd7e21baa1345148a2473990e0bf3fe635a145881a1f6c6b295916"
+    },
+    {
+     "path": "/distribution-case",
+     "sha256": "e6097606f981d2d2e6fbe8ff9006c28d9334d014c945f711bebd9475de358e6b"
+    },
+    {
+     "path": "/request-quote",
+     "sha256": "760c1d69ca4274ca1bf0e74dbee86cf945481c5c1252ec8af948a25a04797433"
+    },
+    {
+     "path": "/confirmation",
+     "sha256": "423dbed40c03bb3ef52987489eedc95f330396c0ffdedf794428898d977aab0c"
+    }
+   ]
+  },
+  {
+   "id": "field-standard",
+   "siteEn": "e93169ae46ea7d11d20ba11f6783fefc4ea2d583d35546a8e2b92ac288ccba60",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "85336c6147cdc843c5451146c82cddffc35cc817d0a377fb3c1e76002b7b2c30"
+    },
+    {
+     "path": "/new-in",
+     "sha256": "94a8ba60ca2e1b4544c95d9c957222c2ff8d56afa40537802d9c6db81d40f87b"
+    },
+    {
+     "path": "/clothing",
+     "sha256": "8843c8c30cbe1f721199523d57eb888deeb2481623d08a998bb63ed1b0a97d59"
+    },
+    {
+     "path": "/footwear",
+     "sha256": "636cbb288e03882c88a4931a329fa7a5eced6cbd8681710e7dcd1ea4f0cdb1ea"
+    },
+    {
+     "path": "/accessories",
+     "sha256": "8176dc49e80903c7715d913b60d6f2510e9948846afb21c789c72292d8628162"
+    },
+    {
+     "path": "/brands",
+     "sha256": "a52f39bc09f06bce552a0e9988679dfc805f61248fcf15d0ba19f3b936336038"
+    },
+    {
+     "path": "/releases",
+     "sha256": "9e12123dca05323ec2d59b3bd76003bc5a23161404d85165962e7bca22998a02"
+    },
+    {
+     "path": "/brand-common-track",
+     "sha256": "ba346985075e1f083c10c748e851c7e6bccfca5b4fa20957f58753930f82972a"
+    },
+    {
+     "path": "/brand-mile-studio",
+     "sha256": "6a96255d3743eebfbd577c7de1c01e16516385ca0a49f4c27b6a88f4f7886344"
+    },
+    {
+     "path": "/brand-carry-system",
+     "sha256": "b2ec8ce1d8286ba341425f7213724975637181505ec8cf27057b9b2344e39bff"
+    },
+    {
+     "path": "/product-mesh-runner",
+     "sha256": "61660aced4d44fe3c6cfe736a489fbaaf5cef50407525747e9466a1a726e2478"
+    },
+    {
+     "path": "/product-retro-runner",
+     "sha256": "fe3b5d5aace95cd94144032f185086386ae2fc3ac28b6572219effa76a4ecb86"
+    },
+    {
+     "path": "/product-track-jacket",
+     "sha256": "7ed9a282235127c2efb21124b70dc6f22c3ab2e7e82a9cacfdb275dfaab66a17"
+    },
+    {
+     "path": "/product-running-shorts",
+     "sha256": "ed55a14d19df46ddb41350ee95e7b0fbdfd34a9850d50af54a3541b348d2ccde"
+    },
+    {
+     "path": "/product-sense-cap",
+     "sha256": "ccc172311509cbd7e7fa62dcba6cb2ae568614bd2e9b56e2e157e9eaa3c2b7e5"
+    },
+    {
+     "path": "/product-crossbody",
+     "sha256": "d67f592ed8d90e88c1eef867a8830a4e6664d9a2042ea4d7090f72ca6020c69b"
+    },
+    {
+     "path": "/product-archive-runner",
+     "sha256": "05883381fd917c8ec3d79e3b0c2b156efddc6a438a3c346cadd80f81e93af25e"
+    },
+    {
+     "path": "/launch-mesh-runner",
+     "sha256": "f1bea73d11c0b8019976413223b289735b3b75e98e648076096bdde83b205a1d"
+    },
+    {
+     "path": "/launch-sense-cap",
+     "sha256": "b4b01023174b6b53c3936bc37fe571d735ed2004f32b4b0ce029c05ddc6b6eb0"
+    },
+    {
+     "path": "/launch-archive-runner",
+     "sha256": "fc08dcdd15dea1ccb60d74728b9912d98077be2b458f4f255bdd09ef7f6ec045"
+    },
+    {
+     "path": "/search",
+     "sha256": "96eb640b1a438f77215d71839e4c10944ffc9eee0e7c971b2065371cc4d90288"
+    },
+    {
+     "path": "/new-and-noteworthy",
+     "sha256": "4cb7608b557d4d6bf68ac9c241ef5baa5a42015e6873676ba0da0c90c2dc4327"
+    },
+    {
+     "path": "/seasonal",
+     "sha256": "9656c8653396bd0549dea9b4e74f865cf1a46970024ca1b7e3d13f4dd54aef35"
+    },
+    {
+     "path": "/shop-the-look",
+     "sha256": "4fb883e3d7e30304711b1b36e4bb9e2044f0c7795b4be02b0a078f1d42c1f174"
+    },
+    {
+     "path": "/wishlist",
+     "sha256": "ebb13d8a1c18a0cfe5471c3a2c179c593a50265d910e3b8039c775a002837bb0"
+    },
+    {
+     "path": "/bag",
+     "sha256": "5191b228b1e188e7d1d4d90c7f1bd36f58478bd40d71f52f7428687f4ee31ec4"
+    },
+    {
+     "path": "/checkout",
+     "sha256": "fe1f5d8de7f5857ee5d863dae7b18153bfb1ccfdaca7c182a1d5e3207e626527"
+    },
+    {
+     "path": "/confirmation",
+     "sha256": "30be19a50ace34fa295e0dd23051e0c7900aa9cddc0cd19dd16b62983304a9a8"
+    },
+    {
+     "path": "/tracking",
+     "sha256": "1065bb18e72e9be96944afbcd093b85340403dec3b438466cdf5212fa876ef1a"
+    },
+    {
+     "path": "/account",
+     "sha256": "cad3c3456ffe44aeac9111e951a519b9d91555b1d076d7c7b88a30c74db0ceb0"
+    },
+    {
+     "path": "/delivery",
+     "sha256": "3455721932b2ab5daf14fcb441e38fbb11131d5a7aabef87698b87601e4ad006"
+    },
+    {
+     "path": "/returns",
+     "sha256": "9d759c7f3e1b2ea36ac855418da350e2bee447bb532eed52e4ec9ba13c784ed4"
+    },
+    {
+     "path": "/size-guide",
+     "sha256": "8df88e17b8b75d380f24b1f456a298f8dd6807d9023dcef7ae3fb58dffa155e2"
+    }
+   ]
+  },
+  {
+   "id": "object-mobile",
+   "siteEn": "8740a9b32a9617b0b86b5e373165bf47d663a1e7cd79f74d054727b84b414cf3",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "e2b4734501089435aad52168eeb84fc969ba7c65a0cca4fde2306efb3fa70802"
+    },
+    {
+     "path": "/phones",
+     "sha256": "4e74bbf3d869bad0f352ae507946c85f4a1fb3fbe2fd4190913a6d0cea6e05e3"
+    },
+    {
+     "path": "/cases",
+     "sha256": "82ab58ab1e0991c46987242f3b2010e264ac1cd4c6a753828a4496ace4801921"
+    },
+    {
+     "path": "/charging",
+     "sha256": "e5eb3f8bdf2287bb5ecfa7e92a25addb96197606eb1025ac6e283baacaaeb367"
+    },
+    {
+     "path": "/audio",
+     "sha256": "862e712eec20f3bbac6bbbdc01fa58796a721b4549318cf20d51020a5b3ba0e6"
+    },
+    {
+     "path": "/new-in",
+     "sha256": "1181883f8c7ef5cecde8decd51456e433c61a7e7267c55a9a71625dc242ef0ca"
+    },
+    {
+     "path": "/product-o3",
+     "sha256": "0f8a6b3ea4d550cc13dc113c0ac7a5f1a7306384a0cd5490dc19622c33039600"
+    },
+    {
+     "path": "/product-o1",
+     "sha256": "e25dc9577a54f4f7eca83287e884064a11ce56ed9f4f8502d0b07f57390331c0"
+    },
+    {
+     "path": "/product-o2",
+     "sha256": "aa93d891450a4c01983989226a694f8dc6b1adb57b57b7d0f9a6fd47bcec8c64"
+    },
+    {
+     "path": "/product-clear-case",
+     "sha256": "dd80037cec91f8f0696091e245318efec980f824a9ca5aaf85590832e4939be9"
+    },
+    {
+     "path": "/product-silicone-case",
+     "sha256": "e17999dc9393fe3fe71f4575a2c125171036586a82cdc91941e634467f4aba8c"
+    },
+    {
+     "path": "/product-charger",
+     "sha256": "0cb67b5398c247389231e06716c9d7b93b3becdffa243e45a980f3ec19f635aa"
+    },
+    {
+     "path": "/product-cable",
+     "sha256": "e2d5f4f72dcb342cff2adece764aa0617010865b04d06102452b56a5830018f7"
+    },
+    {
+     "path": "/product-buds",
+     "sha256": "23e7177b7b8b4773d09a00147f89f6b36daf5cd23041dedddaa70d1eb2d9eb3f"
+    },
+    {
+     "path": "/seasonal",
+     "sha256": "37b6bd407fb40dedcae9d383fa8cf08d4dd6689e1d6aaff4936fb1ee3d91b99c"
+    },
+    {
+     "path": "/shop-the-look",
+     "sha256": "fcaba22e420860af12da4eb3d117cefa015f5461ddad8e9d153f59ed58465261"
+    },
+    {
+     "path": "/compare",
+     "sha256": "c7b8319dd834e5ac1d233e535d83f16bf9e7304b9928d62ff6b016009dc7b208"
+    },
+    {
+     "path": "/compatibility",
+     "sha256": "9439d110728cca55f98a7ab89369077ce7e26c8c4e2867cc3b16e6d055634bcc"
+    },
+    {
+     "path": "/accessories-o1",
+     "sha256": "5f450237e884fbe80b24baa4ecc105a2d241f6f02a4b58c8fd5c98c2f98719f4"
+    },
+    {
+     "path": "/accessories-o2",
+     "sha256": "afe5f8e87723f730d506e5b72b38ec995d4dd1f10bd75f085f07373c01742cd7"
+    },
+    {
+     "path": "/search",
+     "sha256": "d399dc4cd91a706d36ff32b4f7fe869a2f8e431810fe57aaf4c8f60dadfed699"
+    },
+    {
+     "path": "/wishlist",
+     "sha256": "4a1087218b6cb412b542eb03257a33ddb4c70ae6ab7cf7281093e88a566792b1"
+    },
+    {
+     "path": "/bag",
+     "sha256": "e250b8f35adda1ca306f911796cb2312c21956abcffebc154728e229e001ff4f"
+    },
+    {
+     "path": "/checkout",
+     "sha256": "bcd66493f9b5045748cb1d55dcdb1d0398a4c8b351535c0f9cffc8e7bd5de120"
+    },
+    {
+     "path": "/confirmation",
+     "sha256": "afe18a64e3e75bd10ff14d80dcab0042319f987240aadc3f96d0e24682721fe2"
+    },
+    {
+     "path": "/tracking",
+     "sha256": "132c252236583ad62390a325d4998eaa15edeae3cd7c53c69b113b6836a7a848"
+    },
+    {
+     "path": "/account",
+     "sha256": "b176fa1ce2967eeca954d011f24530f33a54359ad60c479c583a6c1acae4125c"
+    },
+    {
+     "path": "/delivery",
+     "sha256": "a745581ac7b3539549d055817c368681fb12ab5f393087b77c45b99e74210c43"
+    },
+    {
+     "path": "/returns",
+     "sha256": "dbcaf58fee84c4665af23b91db87a12f9fa10f67c368eed0a5b30892787feee2"
+    },
+    {
+     "path": "/warranty",
+     "sha256": "736577cd009aef114b89fbce9e236389f61b54e62b8fc5a601d77a109314b7e4"
+    }
+   ]
+  }
+ ]
+}

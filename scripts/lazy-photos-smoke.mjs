@@ -121,7 +121,10 @@ try {
     await dialog.waitFor();
     const frame = dialog.locator('iframe');
     await frame.waitFor({ timeout: 60000 });
-    const doc = await frame.getAttribute('srcdoc');
+    // Демо магазинов (FORGEFIELD, FIELD STANDARD, OBJECT MOBILE, SPRINT) — статические страницы через src, остальные — srcdoc.
+    const srcdoc = await frame.getAttribute('srcdoc');
+    const doc = srcdoc
+      ?? (await frame.getAttribute('src') && await dialog.frameLocator('iframe').locator('html').evaluate((html) => html.outerHTML, null, { timeout: 60000 }));
     assert.ok(doc && !doc.includes(PLACEHOLDER), id + ': demo still holds a photo placeholder');
     const broken = await dialog.frameLocator('iframe').locator('img').evaluateAll((images) =>
       // loading="lazy" вне экрана WebKit не грузит вовсе: переводим в eager; ожидание каждой картинки ограничено.
@@ -130,7 +133,8 @@ try {
         .then(() => (img.currentSrc && img.naturalWidth === 0 ? img.currentSrc.slice(0, 60) : null)))));
     assert.deepEqual(broken.filter(Boolean), [], id + ': broken images in demo');
     // Только фото этого шаблона: у шаблона без фото — ни одного запроса.
-    assert.equal(loaded.size > 0, templates[id].length > 0, id + ': photo requests ' + loaded.size);
+    // Статические страницы магазинов берут фото из своей папки, а не из /assets/photos/: для них хватает проверки битых картинок.
+    if (srcdoc !== null) assert.equal(loaded.size > 0, templates[id].length > 0, id + ': photo requests ' + loaded.size);
     assert.deepEqual(errors, [], id + ': page errors');
     checked++;
     await page.close();

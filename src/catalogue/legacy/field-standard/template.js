@@ -3,11 +3,12 @@ import { makeFieldRenderer } from './render.js';
 import { runFieldStandard } from './browser.js';
 import { fieldCSS } from './styles.js';
 import { fieldPhotos } from './photos.js';
+import { ru } from './ru.js';
 
 export const fieldScript='(() => {const run=('+runFieldStandard.toString()+');if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();})();';
 const id='field-standard';
 const photoPath=key=>'/assets/img/field-'+key+'.webp';
-const image=(L,key,alt)=>({src:photoPath(key),alt:L(alt,alt)});
+const image=(L,key,alt)=>({src:photoPath(key),alt:L(alt,ru(alt))});
 const definitions={
   products:[
     ['title','Product name','text',true],['summary','Product introduction','text',true],['brand','Brand slug','text'],
@@ -19,11 +20,11 @@ const definitions={
   edits:[['title','Collection title','text',true],['summary','Collection description','text',true],['products','Comma-separated product slugs','text']],
 };
 function makeCollection(L,key,label,records) {
-  return {id:'field-'+key,kind:'generic',label:L(label,label),
-    fields:definitions[key].map(([key,label,type,localized])=>({key,label:L(label,label),type,localized:Boolean(localized),required:['title','summary'].includes(key)})),
+  return {id:'field-'+key,kind:'generic',label:L(label,ru(label)),
+    fields:definitions[key].map(([key,label,type,localized])=>({key,label:L(label,ru(label)),type,localized:Boolean(localized),required:['title','summary'].includes(key)})),
     items:records.map(record=>({id:record.id,slug:record.id,draft:false,data:Object.fromEntries(
       definitions[key].filter(([field])=>field==='image'||(field==='detailImage'&&Object.hasOwn(fieldPhotos,record.photo+'-detail'))||Object.hasOwn(record,field)).map(([field,,type,localized])=>[
-        field,type==='image'?image(L,record.photo+(field==='detailImage'?'-detail':''),record.title):localized?L(record[field],record[field]):record[field],
+        field,type==='image'?image(L,record.photo+(field==='detailImage'?'-detail':''),record.title):localized?L(record[field],ru(record[field])):record[field],
       ]))})),
   };
 }
@@ -33,9 +34,9 @@ export function fieldDraft(L) {
     themePatch:{colors:{background:'#ffffff',surface:'#f2f1ef',text:'#111214',primary:'#1742f5',muted:'#545961',secondary:'#edf1ff',accent:'#1742f5'}},
     nav:nav.map(([slug,en,ru])=>['/'+slug,en,ru]),
     pages:pages.map(([slug,title,description,view,item])=>({
-      slug,title:[title,title],description:[description,description],
+      slug,title:[title,ru(title)],description:[description,ru(description)],
       sections:[['hero',{variant:id,props:{
-        fieldView:view,fieldSlug:slug,fieldItem:item,heading:L(title,title),subheading:L(description,description),
+        fieldView:view,fieldSlug:slug,fieldItem:item,heading:L(title,ru(title)),subheading:L(description,ru(description)),
         ...(view==='home'?{image:image(L,'hero','Track jacket from the seasonal collection'),fieldHeroSecond:image(L,'runner','Off-white mesh runner'),
           fieldCTA:L('Shop New In','Смотреть новинки'),fieldColour:'#1742f5',fieldHeroProduct:'mesh-runner'}:{}),
       }}]],
