@@ -32,6 +32,7 @@ function navigate(pages, token, embeddedMedia) {
   let sprintState = '';
   let prismState = '';
   let crumbState = '';
+  let volumeState = '';
 
   function scroll(returnPoint = null) {
     // A sandboxed srcdoc without allow-same-origin has an opaque origin.
@@ -76,7 +77,7 @@ function navigate(pages, token, embeddedMedia) {
       : html;
     next.srcdoc = hydrated.replace('data-baddyy-export-search="' + token + '"',
       'data-demo-search="' + encodeURIComponent(route.search) + '" data-baddyy-initial="' +
-      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState, fieldStandardState, objectMobileState, sprintState, prismState, crumbState})) + '"');
+      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState, fieldStandardState, objectMobileState, sprintState, prismState, crumbState, volumeState})) + '"');
     frame.replaceWith(next);
     frame = next;
   }
@@ -97,6 +98,11 @@ function navigate(pages, token, embeddedMedia) {
     if (typeof event.data.objectMobileState === 'string' && event.data.objectMobileState.length <= 16384 &&
         byPath.get(activeKey?.split('?')[0])?.html.includes('data-object-mobile=')) {
       objectMobileState = event.data.objectMobileState;
+      return;
+    }
+    if (typeof event.data.volumeState === 'string' && event.data.volumeState.length <= 65536 &&
+        byPath.get(activeKey?.split('?')[0])?.html.includes('data-volume-studio=')) {
+      volumeState = event.data.volumeState;
       return;
     }
     if (typeof event.data.crumbState === 'string' && event.data.crumbState.length <= 16384 &&
@@ -195,6 +201,14 @@ function frameNavigation(token, paths, current) {
     objectMobile.addEventListener('object-mobile-state', event => {
       if (typeof event.detail === 'string' && event.detail.length <= 16384)
         parent.postMessage({token, objectMobileState:event.detail}, targetParent);
+    });
+  }
+  const volume = document.querySelector('[data-volume-studio]');
+  if (volume) {
+    volume.dataset.exportState = initial.volumeState || '{}';
+    volume.addEventListener('wb-demo-state', event => {
+      if (typeof event.detail === 'string' && event.detail.length <= 65536)
+        parent.postMessage({token, volumeState:event.detail}, targetParent);
     });
   }
   const crumb = document.querySelector('[data-crumb-field]');
@@ -365,7 +379,7 @@ function createExportAssembly(site, {paths, locale}) {
       '</title><style>body{margin:0}iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}</style></head>',
       '<body><iframe sandbox="allow-scripts allow-popups',
       documents.some(page=>page.html.includes('data-forgefield='))?' allow-downloads':'',
-      documents.some(page=>page.html.includes('data-crumb-field='))?' allow-forms':'',
+      documents.some(page=>/data-(?:crumb-field|volume-studio)=/.test(page.html))?' allow-forms':'',
       '" title="Website"></iframe><script>(',
       navigate.toString(), ')(['
     ];

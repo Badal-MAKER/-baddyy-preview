@@ -21,6 +21,8 @@ export function templateSite(tpl: TemplateInfo, lang: 'ru' | 'en'): Site {
 /** Links inside the demo switch pages (same site) and never navigate the frame. */
 const DEMO_JS = (captureNavigation: boolean) => `document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();parent.postMessage({wbDemo:1,href:a.getAttribute('href')},'*');},${captureNavigation});document.addEventListener('submit',function(e){e.preventDefault();},true);`;
 
+const statefulDemo = (id: string | undefined) => id === 'crumb-field' || id === 'volume-studio';
+
 export function pageDoc(site: Site, pageIndex: number, withScript: boolean, search = '', detail?: DetailPage, locale = site.meta.defaultLocale, frameState = ''): string {
   const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
   const assetUrl = (path: string) => {
@@ -28,14 +30,19 @@ export function pageDoc(site: Site, pageIndex: number, withScript: boolean, sear
     return asset ? 'data:' + asset.mime + ';base64,' + asset.data : path;
   };
   let html = renderDocument(site, page, { target: 'preview', locale, editable: false, inlineCss: siteCss(site), assetUrl }, detail);
-  if (site.meta.templateId === 'crumb-field' && withScript) {
+  if (statefulDemo(site.meta.templateId) && withScript) {
     const state = frameState.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-    html = html.replace('data-crumb-field=""', 'data-crumb-field="" data-export-state="' + state + '"');
-    html = html.replace('</head>', '<script>document.addEventListener("crumb-state",function(event){parent.postMessage({wbDemo:1,crumbState:event.detail},"*")},true);</script></head>');
+    if (site.meta.templateId === 'volume-studio') {
+      html = html.replace('data-volume-studio=""', 'data-volume-studio="" data-export-state="' + state + '"');
+      html = html.replace('</head>', '<script>document.addEventListener("wb-demo-state",function(event){parent.postMessage({wbDemo:1,volumeState:event.detail},"*")},true);</script></head>');
+    } else {
+      html = html.replace('data-crumb-field=""', 'data-crumb-field="" data-export-state="' + state + '"');
+      html = html.replace('</head>', '<script>document.addEventListener("crumb-state",function(event){parent.postMessage({wbDemo:1,crumbState:event.detail},"*")},true);</script></head>');
+    }
   }
   // The site script runs in the demo too (quiz, search, schedule filter, shop builder); storage is unavailable in the
   // sandboxed frame, so it works in memory. DEMO_JS keeps links and submits inside the demo.
-  return withScript ? html.replace('</body>', `<script>${DEMO_JS(site.meta.templateId !== 'crumb-field')}</script><script data-demo-search="${encodeURIComponent(search)}">${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
+  return withScript ? html.replace('</body>', `<script>${DEMO_JS(!statefulDemo(site.meta.templateId))}</script><script data-demo-search="${encodeURIComponent(search)}">${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
 }
 
 const DEVICES = [[390, 'Телефон', 'Phone'], [768, 'Планшет', 'Tablet'], [1280, 'Компьютер', 'Desktop']] as const;
@@ -79,8 +86,12 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const [device, setDevice] = useState<number>(() => (matchMedia('(max-width: 767px)').matches ? 390 : 1280));
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
-      const d = e.data as { wbDemo?: number; href?: unknown; crumbState?: unknown } | null;
+      const d = e.data as { wbDemo?: number; href?: unknown; crumbState?: unknown; volumeState?: unknown } | null;
       if (e.source !== iframe.current?.contentWindow || e.origin !== 'null' || !d?.wbDemo) return;
+      if (tpl.id === 'volume-studio' && typeof d.volumeState === 'string' && d.volumeState.length <= 65536) {
+        frameState.current = d.volumeState;
+        return;
+      }
       if (tpl.id === 'crumb-field' && typeof d.crumbState === 'string' && d.crumbState.length <= 16384) {
         frameState.current = d.crumbState;
         return;
@@ -98,7 +109,7 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
         link.click();
         return;
       }
-      if (tpl.id === 'crumb-field') {
+      if (statefulDemo(tpl.id)) {
         for (const targetLocale of site.meta.locales) {
           const index = site.pages.findIndex(p => (pagePath(site, p.slug, targetLocale, 'preview').replace(/\/$/, '') || '/') === path);
           if (index < 0) continue;
@@ -132,7 +143,7 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
       }
       footer={<p><strong>{pageName(page)} · </strong>{pageText}{tip ? <> {tip}</> : null} <span className="baddyy-field-demo-note">{T('Пример данных, формы не отправляются.', 'Sample data; forms are not submitted.')}</span></p>}
       frame={(width, height, scale) => (
-        <iframe key={JSON.stringify([lang, locale, pageIndex, search, detail?.page.id])} ref={iframe} title={T('Демо шаблона', 'Template demo')} sandbox={tpl.id === 'crumb-field' ? 'allow-scripts allow-forms' : 'allow-scripts'} srcDoc={doc}
+        <iframe key={JSON.stringify([lang, locale, pageIndex, search, detail?.page.id])} ref={iframe} title={T('Демо шаблона', 'Template demo')} sandbox={statefulDemo(tpl.id) ? 'allow-scripts allow-forms' : 'allow-scripts'} srcDoc={doc}
           style={{ width, height, transform: `scale(${scale})` }} />
       )}
     />

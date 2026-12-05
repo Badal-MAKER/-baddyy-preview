@@ -1,5 +1,8 @@
 {
  "forgefield": [],
+ "volume-studio": [
+  "src/catalogue/volume/photos.js"
+ ],
  "mendeleev-trade": [],
  "b2b-meridian-commodities": [
   "src/catalogue/legacy/meridian/documents.js",
