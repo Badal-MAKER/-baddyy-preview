@@ -19,7 +19,7 @@ export function templateSite(tpl: TemplateInfo, lang: 'ru' | 'en'): Site {
 }
 
 /** Links inside the demo switch pages (same site) and never navigate the frame. */
-const DEMO_JS = `document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();parent.postMessage({wbDemo:1,href:a.getAttribute('href')},'*');},true);document.addEventListener('submit',function(e){e.preventDefault();},true);`;
+const DEMO_JS = (captureNavigation: boolean) => `document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();parent.postMessage({wbDemo:1,href:a.getAttribute('href')},'*');},${captureNavigation});document.addEventListener('submit',function(e){e.preventDefault();},true);`;
 
 export function pageDoc(site: Site, pageIndex: number, withScript: boolean, search = '', detail?: DetailPage, locale = site.meta.defaultLocale, frameState = ''): string {
   const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
@@ -35,7 +35,7 @@ export function pageDoc(site: Site, pageIndex: number, withScript: boolean, sear
   }
   // The site script runs in the demo too (quiz, search, schedule filter, shop builder); storage is unavailable in the
   // sandboxed frame, so it works in memory. DEMO_JS keeps links and submits inside the demo.
-  return withScript ? html.replace('</body>', `<script>${DEMO_JS}</script><script data-demo-search="${encodeURIComponent(search)}">${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
+  return withScript ? html.replace('</body>', `<script>${DEMO_JS(site.meta.templateId !== 'crumb-field')}</script><script data-demo-search="${encodeURIComponent(search)}">${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
 }
 
 const DEVICES = [[390, 'Телефон', 'Phone'], [768, 'Планшет', 'Tablet'], [1280, 'Компьютер', 'Desktop']] as const;
