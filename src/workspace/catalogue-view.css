@@ -183,59 +183,47 @@
   }
 }
 
-/* Подвал сайта (как у Wix): вступление, пять групп ссылок — аккордеон на телефоне, колонки от 820px, Instagram, правовые ссылки. */
-.baddyy-footer {
-  margin-top:8px; padding:56px max(5vw,16px) calc(28px + env(safe-area-inset-bottom)); color:#0b0d12;
-  border-top:1px solid #0c14281a;
-  background:
-    radial-gradient(50% 60% at 0% 100%, #85bbee38 0%, #85bbee00 100%),
-    radial-gradient(44% 56% at 100% 100%, #c4f29a40 0%, #c4f29a00 100%),
-    radial-gradient(40% 40% at 70% 0%, #bde7b326 0%, #bde7b300 100%),
-    #fbfdff;
-}
+/* Подвал «Бенто» (вариант A): строка бренда, пять цветных плиток «Сияния» — по одной на раздел, ссылки раскрываются чипсами. */
+.baddyy-footer { margin-top:8px; padding:24px max(5vw,16px) calc(18px + env(safe-area-inset-bottom)); color:#0b0d12; background:#f6fafd; border-top:1px solid #0c14281a; }
 .baddyy-footer > * { max-width:72rem; margin-inline:auto; }
-.baddyy-footer a { color:inherit; text-decoration:none; text-underline-offset:3px; }
-.baddyy-footer a:hover { text-decoration:underline; }
-.baddyy-footer :is(a, button):focus-visible { outline:2px solid #0b0d12; outline-offset:3px; border-radius:4px; }
-.baddyy-footer-intro { padding-bottom:28px; }
-.baddyy-footer-brand { margin:0 0 12px; font-size:clamp(26px, 4vw, 34px); font-weight:600; letter-spacing:-.03em; line-height:1.1; }
-.baddyy-footer-intro p:last-child { margin:0; max-width:62ch; font-size:16px; line-height:1.65; color:#2a3342; }
-.baddyy-footer-groups { border-top:1px solid #0c14281f; }
-.baddyy-footer-group { border-bottom:1px solid #0c14281f; }
-.baddyy-footer-group h2 { margin:0; font-size:18px; font-weight:500; letter-spacing:-.01em; }
-.baddyy-footer-group button {
-  display:flex; width:100%; min-height:60px; align-items:center; justify-content:space-between; gap:16px;
-  padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer;
-}
-.baddyy-footer-sign { position:relative; width:16px; height:16px; flex:none; }
-.baddyy-footer-sign::before, .baddyy-footer-sign::after {
-  content:""; position:absolute; left:0; top:7px; width:16px; height:2px; border-radius:2px; background:currentColor; transition:transform .2s ease;
-}
-.baddyy-footer-sign::after { transform:rotate(90deg); }
-.baddyy-footer-group button[aria-expanded="true"] .baddyy-footer-sign::after { transform:rotate(0); }
-.baddyy-footer-group ul { margin:0; padding:0 0 18px; list-style:none; }
-.baddyy-footer-group li a { display:inline-block; padding:8px 0; font-size:16px; color:#2a3342; }
-.baddyy-footer-bottom { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; padding-top:28px; }
-.baddyy-footer-meta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; width:100%; }
-.baddyy-footer-meta p { margin:0; flex:1; min-width:12rem; font-size:15px; color:#2a3342; }
-.baddyy-footer-social {
-  display:inline-grid; place-items:center; width:44px; height:44px; border-radius:50%;
-  background:#0b0d12; color:#fff !important; transition:background .2s ease;
-}
+.baddyy-footer a { color:inherit; text-decoration:none; }
+.baddyy-footer :is(a, button):focus-visible { outline:2px solid #0b0d12; outline-offset:3px; }
+.baddyy-footer-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.baddyy-footer-head p { margin:0; }
+.baddyy-footer-word { font-size:30px; font-weight:800; letter-spacing:-.05em; line-height:1; }
+.baddyy-footer-tag { font-size:13px; line-height:1.35; color:#2a3342; }
+.baddyy-footer-social { display:grid; place-items:center; flex:none; width:44px; height:44px; margin-left:auto; border-radius:50%; background:#0b0d12; color:#fff !important; transition:background .2s; }
 .baddyy-footer-social:hover { background:#2a2e38; }
-.baddyy-footer-legal { display:flex; flex-wrap:wrap; gap:4px 20px; margin:0; padding:0; list-style:none; }
-.baddyy-footer-legal a { display:inline-block; padding:6px 0; font-size:14px; color:#2a3342; text-decoration:underline; }
-.baddyy-footer-copy { margin:0; font-size:14px; color:#4a4e63; }
-@media (prefers-reduced-motion:reduce) { .baddyy-footer-sign::before, .baddyy-footer-sign::after { transition:none; } }
+.baddyy-footer-tiles { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.baddyy-footer-tile {
+  position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:12px; min-height:88px; padding:13px 14px;
+  border:0; border-radius:18px; color:#0b0d12; font:inherit; text-align:left; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease;
+}
+.baddyy-footer-tile:hover { transform:translateY(-2px); box-shadow:0 12px 24px -18px #1e3c7899; }
+.baddyy-footer-tile::after { content:"↗"; position:absolute; top:11px; right:13px; font-size:16px; line-height:1; transition:transform .2s ease; }
+.baddyy-footer-tile[aria-expanded="true"]::after { content:"×"; font-size:20px; top:9px; }
+.baddyy-footer-tile[aria-expanded="true"] { box-shadow:inset 0 0 0 2px #0b0d12; }
+.baddyy-footer-tile-title { padding-right:20px; font-size:16px; font-weight:650; }
+.baddyy-footer-tile-count { font-size:13px; color:#1c2431; }
+.baddyy-footer-tile[data-group="product"] { background:linear-gradient(140deg,#85bbee,#a3ced8); }
+.baddyy-footer-tile[data-group="solutions"] { background:linear-gradient(140deg,#bde7b3,#c4f29a); }
+.baddyy-footer-tile[data-group="resources"] { background:linear-gradient(140deg,#95bef0,#bde7b3); }
+.baddyy-footer-tile[data-group="support"] { background:linear-gradient(140deg,#c4f29a,#e7f7c8); }
+.baddyy-footer-tile[data-group="company"] { grid-column:1 / -1; min-height:64px; background:linear-gradient(90deg,#a3ced8,#85bbee 60%,#95bef0); }
+.baddyy-footer-sheet { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:12px; list-style:none; border-radius:18px; background:#fff; box-shadow:inset 0 0 0 1px #0c14281a; }
+.baddyy-footer-sheet a { display:inline-flex; align-items:center; min-height:36px; padding:0 13px; border-radius:999px; background:#eef4fb; font-size:14px; color:#1c2431; }
+.baddyy-footer-sheet a:hover { background:#dfeaf7; }
+.baddyy-footer-base { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 16px; margin-top:16px; }
+.baddyy-footer-legal { display:flex; flex-wrap:wrap; gap:0 16px; margin:0; padding:0; list-style:none; }
+.baddyy-footer-legal a { display:inline-block; padding:6px 0; font-size:13px; color:#2a3342; text-decoration:underline; text-underline-offset:3px; }
+.baddyy-footer-copy { margin:0; font-size:13px; color:#4a4e63; }
+@media (prefers-reduced-motion:reduce) { .baddyy-footer-tile, .baddyy-footer-tile::after, .baddyy-footer-social { transition:none; } .baddyy-footer-tile:hover { transform:none; } }
 @media (min-width:820px) {
-  .baddyy-footer { margin-top:24px; padding-top:80px; }
-  .baddyy-footer-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:32px; padding-bottom:48px; }
-  .baddyy-footer-groups { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:32px; padding-top:40px; border-top:1px solid #0c14281f; }
-  .baddyy-footer-group { border:0; }
-  .baddyy-footer-group h2 { margin-bottom:14px; font-size:15px; font-weight:600; }
-  .baddyy-footer-group li a { padding:5px 0; font-size:15px; }
-  .baddyy-footer-bottom { margin-top:40px; border-top:1px solid #0c14281f; }
-  .baddyy-footer-meta { width:auto; flex:1 1 auto; }
+  .baddyy-footer { margin-top:24px; padding-top:36px; }
+  .baddyy-footer-word { font-size:34px; }
+  .baddyy-footer-tiles { grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px; }
+  .baddyy-footer-tile { min-height:118px; padding:16px; }
+  .baddyy-footer-tile[data-group="company"] { grid-column:auto; min-height:118px; }
 }
 
 /* Уведомление о cookie и хранении данных: один раз, не перекрывает работу. */
