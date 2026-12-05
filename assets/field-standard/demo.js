@@ -1,7 +1,8 @@
-import { pages } from './catalogue.js';
+import { pages as fieldPages } from './catalogue.js';
 
-export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse}) {
+export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,store}) {
   const {jsx:h,jsxs:hs}=jsx;
+  const {pages=fieldPages,id='field-standard',name='FIELD STANDARD'}=store||{};
   const widthOptions=[390,768,1280];
   const [width,setWidth]=runtime.useState(()=>matchMedia('(max-width: 767px)').matches?390:1280);
   const dialog=runtime.useRef(null);
@@ -23,7 +24,7 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse}) 
   const onFrameLoad=event=>{
     try {
       const path=event.currentTarget.contentWindow.location.pathname;
-      const part=path.split('/field-standard/')[1]||'';
+      const part=path.split('/'+id+'/')[1]||'';
       setVisible(part.replace(/(?:index\.html)?\/$|index\.html$/,''));
     } catch {}
   };
@@ -44,13 +45,13 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse}) 
   const changePage=event=>{
     const next=event.currentTarget.value;
     setVisible(next);
-    iframe.current.contentWindow.location.replace(new URL('./field-standard/'+(next?next+'/':''),document.baseURI).href);
+    iframe.current.contentWindow.location.replace(new URL('./'+id+'/'+(next?next+'/':''),document.baseURI).href);
   };
-  return hs('dialog',{ref:dialog,'aria-label':'Demo: FIELD STANDARD',className:'baddyy-workspace-dialog baddyy-field-demo',
+  return hs('dialog',{ref:dialog,'aria-label':'Demo: '+name,className:'baddyy-workspace-dialog baddyy-field-demo',
     onCancel:event=>{event.preventDefault();onClose();},
     children:[
       hs('header',{className:'baddyy-field-demo-title',children:[
-        h('h2',{children:'FIELD STANDARD'}),
+        h('h2',{children:name}),
         h('button',{type:'button',className:'baddyy-workspace-close',onClick:onClose,
           'aria-label':t('Close','Закрыть'),title:t('Close demo','Закрыть демо'),children:'×'}),
       ]}),
@@ -64,10 +65,10 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse}) 
       h('div',{ref:stage,className:'baddyy-field-demo-stage',children:
         h('div',{className:'baddyy-field-demo-viewport',style:{width:Math.min(bounds.width,width),height:bounds.height},
           children:h('iframe',{ref:iframe,title:t('Template demo','Демо шаблона'),
-            src:'./field-standard/'+(slug?slug+'/':''),onLoad:onFrameLoad,
+            src:'./'+id+'/'+(slug?slug+'/':''),onLoad:onFrameLoad,
             style:{width,height:Math.ceil(bounds.height/scale),transform:'scale('+scale+')'}})})}),
       hs('footer',{className:'baddyy-field-demo-footer',children:[
-        hs('p',{children:[h('strong',{children:screenTitle+' · '}),screenDescription,' ',actions[view]+'.']}),
+        hs('p',{children:[h('strong',{children:screenTitle+' · '}),screenDescription,' ',actions[view]?actions[view]+'.':'']}),
         h('button',{type:'button',className:'baddyy-workspace-choice',onClick:onUse,children:t('Use template','Использовать шаблон')}),
       ]}),
     ]});

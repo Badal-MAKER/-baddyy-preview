@@ -1,3 +1,4 @@
+import { registerObjectMobile } from '../object-mobile/template.js';
 import { registerFieldStandard } from '../field-standard/template.js';
 import { registerForgefield } from '../forgefield/template.js';
 import { registerTrade } from '../trade/template.js';
@@ -79,5 +80,6 @@ registerLearnify(app);
 registerTrade(app);
 registerForgefield(app);
 registerFieldStandard(app);
+registerObjectMobile(app);
 
 mountWorkspace();
