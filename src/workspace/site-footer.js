@@ -1,15 +1,15 @@
 /**
  * Site footer of the Baddyy home and catalogue (web build only): a short company intro, five link groups
- * (accordion on phones, columns from 820px), Instagram, legal links and ©; plus the one-time notice about
+ * (colour tiles that unfold into a link panel), Instagram, legal links and ©; plus the one-time notice about
  * browser storage. Link targets are the static info pages built by scripts/build-info-pages.mjs.
  */
 import { SITE_CONTACTS } from './site-contacts.js';
+import { animatable, morphEase } from './morph.js';
 
 /** Instagram glyph (simple outline), shared with the static info pages. */
 export const INSTAGRAM_PATH = 'M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Zm5.1-9.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z';
 
 const NOTICE_KEY = 'baddyy-storage-notice-v1';
-const WIDE = '(min-width: 820px)';
 
 /** Landing names of the niches for the "Solutions" group (search phrases people actually type). */
 const SOLUTIONS = {
@@ -32,19 +32,6 @@ const safeStorage = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode: notice shows again next time */ } },
 };
-
-function useWide(runtime) {
-  const query = typeof matchMedia === 'function' ? matchMedia(WIDE) : null;
-  const [wide, setWide] = runtime.useState(() => !!query?.matches);
-  runtime.useEffect(() => {
-    if (!query) return undefined;
-    const sync = () => setWide(query.matches);
-    query.addEventListener('change', sync);
-    sync();
-    return () => query.removeEventListener('change', sync);
-  }, []);
-  return wide;
-}
 
 export function infoLink(lang, slug, hash = '') {
   return (lang === 'ru' ? './ru/' : './') + slug + '/' + hash;
@@ -106,32 +93,83 @@ const linkCount = (lang, n) => lang === 'ru'
   ? `${n} ${({ one: 'ссылка', few: 'ссылки', many: 'ссылок' })[new Intl.PluralRules('ru').select(n)] || 'ссылок'}`
   : `${n} ${n === 1 ? 'link' : 'links'}`;
 
-/** Compact "bento" footer: brand row, five colour tiles (one per link group) that open their links as chips, legal row. */
+/**
+ * Compact "bento" footer: brand row, five colour tiles (one per link group), legal row.
+ * «Морф»: a tapped tile spreads over the whole tile area and becomes a panel of the same colour with its links;
+ * × (or Esc) folds the panel back into the tile. Without animation support, or with reduced motion, it just opens.
+ */
 export function BaddyyFooter({ runtime, jsx, lang, route, niches, templates }) {
   const { jsx: h, jsxs: hs } = jsx;
   const t = (ru, en) => lang === 'ru' ? ru : en;
-  const wide = useWide(runtime);
   const [open, setOpen] = runtime.useState(-1);
+  const nav = runtime.useRef(null);
+  const panel = runtime.useRef(null);
+  const origin = runtime.useRef(null);
+  const closing = runtime.useRef(false);
+  const returnTo = runtime.useRef(-1);
   const groups = footerGroups({ lang, route, niches, templates });
   const year = Math.max(new Date().getFullYear(), SITE_CONTACTS.founded);
   const link = ({ href, label, onClick }) => h('li', { children: h('a', { href, onClick, children: label }) }, label);
-  // The opened group's links appear right under its row: after the pair on phones, after all five tiles from 820px.
-  const sheetAfter = open < 0 ? -1 : wide ? groups.length - 1 : Math.min(open % 2 ? open : open + 1, groups.length - 1);
-  const cells = [];
-  groups.forEach((group, i) => {
-    cells.push(hs('button', {
-      type: 'button', className: 'baddyy-footer-tile', 'data-group': group.id,
-      'aria-expanded': open === i, 'aria-controls': 'footer-' + group.id,
-      onClick: () => setOpen(open === i ? -1 : i),
-      children: [h('span', { className: 'baddyy-footer-tile-title', children: group.title }),
-        h('span', { className: 'baddyy-footer-tile-count', children: linkCount(lang, group.links.length) })],
-    }, group.id));
-    if (i === sheetAfter) {
-      const current = groups[open];
-      cells.push(h('ul', { id: 'footer-' + current.id, className: 'baddyy-footer-sheet', 'aria-label': current.title,
-        children: current.links.map(link) }, 'sheet'));
+  const tileOf = i => nav.current?.querySelector(`.baddyy-footer-tile[data-group="${groups[i].id}"]`);
+  const clipTo = rect => {
+    const p = panel.current.getBoundingClientRect();
+    const n = nav.current.getBoundingClientRect();
+    const top = n.top + rect.top - p.top, left = n.left + rect.left - p.left;
+    return `inset(${Math.max(0, top)}px ${Math.max(0, p.width - left - rect.width)}px ${Math.max(0, p.height - top - rect.height)}px ${Math.max(0, left)}px round 18px)`;
+  };
+  const openGroup = i => {
+    const tile = tileOf(i);
+    const n = nav.current?.getBoundingClientRect();
+    const r = tile?.getBoundingClientRect();
+    origin.current = n && r ? { top: r.top - n.top, left: r.left - n.left, width: r.width, height: r.height } : null;
+    setOpen(i);
+  };
+  const close = async () => {
+    if (open < 0 || closing.current) return;
+    const i = open;
+    closing.current = true;
+    if (panel.current && origin.current && animatable()) {
+      await panel.current.animate([{ clipPath: 'inset(0px round 18px)' }, { clipPath: clipTo(origin.current) }],
+        { duration: 380, easing: morphEase, fill: 'forwards' }).finished.catch(() => {});
     }
-  });
+    closing.current = false;
+    returnTo.current = i;
+    setOpen(-1);
+  };
+  runtime.useLayoutEffect(() => {
+    if (open < 0) {
+      if (returnTo.current >= 0) tileOf(returnTo.current)?.focus({ preventScroll: true });
+      returnTo.current = -1;
+      return;
+    }
+    if (!panel.current) return;
+    panel.current.querySelector('.baddyy-footer-close')?.focus({ preventScroll: true });
+    if (origin.current && animatable()) {
+      panel.current.animate([{ clipPath: clipTo(origin.current) }, { clipPath: 'inset(0px round 18px)' }],
+        { duration: 460, easing: morphEase });
+    }
+  }, [open]);
+  const current = open >= 0 ? groups[open] : null;
+  const cells = groups.map((group, i) => hs('button', {
+    type: 'button', className: 'baddyy-footer-tile', 'data-group': group.id,
+    'aria-expanded': open === i, 'aria-controls': 'footer-' + group.id, inert: current ? true : undefined,
+    onClick: () => openGroup(i),
+    children: [h('span', { className: 'baddyy-footer-tile-title', children: group.title }),
+      h('span', { className: 'baddyy-footer-tile-count', children: linkCount(lang, group.links.length) })],
+  }, group.id));
+  if (current) cells.push(hs('div', {
+    id: 'footer-' + current.id, ref: panel, className: 'baddyy-footer-panel', 'data-group': current.id,
+    role: 'region', 'aria-label': current.title,
+    onKeyDown: event => { if (event.key === 'Escape') { event.stopPropagation(); close(); } },
+    children: [
+      hs('div', { className: 'baddyy-footer-panel-head', children: [
+        h('p', { className: 'baddyy-footer-panel-title', children: current.title }),
+        h('button', { type: 'button', className: 'baddyy-footer-close', 'aria-label': t('Закрыть', 'Close'), onClick: close, children: '×' }),
+      ]}),
+      h('ul', { className: 'baddyy-footer-sheet', children: current.links.map(({ href, label, onClick }, i) =>
+        h('li', { style: { '--i': i }, children: h('a', { href, onClick, children: label }) }, label)) }),
+    ],
+  }, 'panel'));
   return hs('footer', { className: 'baddyy-footer', children: [
     hs('div', { className: 'baddyy-footer-head', children: [
       h('p', { className: 'baddyy-footer-word', children: 'baddyy' }),
@@ -139,7 +177,7 @@ export function BaddyyFooter({ runtime, jsx, lang, route, niches, templates }) {
         SITE_CONTACTS.office[lang === 'ru' ? 'ru' : 'en'].split(',')[0] + ' · ' + t('с ', 'since ') + SITE_CONTACTS.founded] }),
       h(Instagram, { h, lang }),
     ]}),
-    h('nav', { className: 'baddyy-footer-tiles', 'aria-label': t('Разделы сайта', 'Site sections'), children: cells }),
+    h('nav', { ref: nav, className: 'baddyy-footer-tiles', 'aria-label': t('Разделы сайта', 'Site sections'), children: cells }),
     hs('div', { className: 'baddyy-footer-base', children: [
       hs('ul', { className: 'baddyy-footer-legal', 'aria-label': t('Правовая информация', 'Legal'), children: [
         link({ href: infoLink(lang, 'terms'), label: t('Условия', 'Terms of Use') }),

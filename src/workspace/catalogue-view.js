@@ -8,6 +8,7 @@ import { FieldStandardDemo } from '../catalogue/legacy/field-standard/demo.js';
 import { pages as fieldPages } from '../catalogue/legacy/field-standard/catalogue.js';
 import { forgefieldPages } from '../catalogue/legacy/forgefield/template.js';
 import { WorkspaceMode, applyWorkspaceMode } from './workspace-mode.js';
+import { morphOpen, morphSettle, morphHome } from './morph.js';
 import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
 import { previewMetadata as agencyPreviews } from '../catalogue/legacy/agency/preview-metadata.js';
 import { previewMetadata as realtyPreviews } from '../catalogue/legacy/realty-studios/preview-metadata.js';
@@ -210,6 +211,7 @@ const retryImage = event => {
   if (src) setTimeout(() => { img.src = src + (src.includes('?') ? '&' : '?') + 'retry=1'; }, 700);
 };
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plainClick = event => !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
 function HomeFan({ runtime, jsx, route, featured, lang }) {
   const { jsx: h, jsxs: hs } = jsx;
@@ -305,7 +307,11 @@ function HomeShelf({ runtime, jsx, route, templates, niches, counts, lang }) {
         ...niches.map((niche, i) => {
           const id = cover(niche.id);
           const count = counts.get(niche.id);
-          return h('li', {children:hs('a', {href:route.nicheLink(niche.id).href, onClick:event => route.openNiche(event, niche.id),
+          return h('li', {children:hs('a', {href:route.nicheLink(niche.id).href, 'data-niche':niche.id,
+            onClick:event => {
+              if (plainClick(event)) morphOpen(event.currentTarget, {color:shelfColors[i % shelfColors.length], image:id && near ? thumbnail(id) : null, niche:niche.id});
+              route.openNiche(event, niche.id);
+            },
             style:{'--c':shelfColors[i % shelfColors.length]}, children:[
               h('span', {className:'baddyy-shelf-pic', children:id && h('img', {src:near ? thumbnail(id) : undefined, width:640, height:320, alt:'', decoding:'async', onError:retryImage})}),
               hs('span', {className:'baddyy-shelf-text', children:[
@@ -314,7 +320,8 @@ function HomeShelf({ runtime, jsx, route, templates, niches, counts, lang }) {
               ]})
             ]})}, niche.id);
         }),
-        h('li', {className:'baddyy-shelf-all', children:hs('button', {type:'button', className:'baddyy-all-templates', onClick:route.openCatalogue,
+        h('li', {className:'baddyy-shelf-all', children:hs('button', {type:'button', className:'baddyy-all-templates',
+          onClick:event => { morphOpen(event.currentTarget, {color:'#0b0d12'}); route.openCatalogue(); },
           'aria-label':t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), children:[
             h('b', {children:templates.length}), h('span', {children:t('Все шаблоны →', 'All templates →')})
           ]})}, 'all')
@@ -340,6 +347,11 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
   const tip = route.demo && examples.find(([, title]) => titled([route.demo], title));
   const counts = new Map(niches.map(({id}) => [id, templates.filter(template => belongsTo(template, id)).length]));
   const action = (label, click, props = {}) => h('button', { type: 'button', onClick: click, ...props, children: label });
+  const nicheIndex = niches.findIndex(({id}) => id === validNiche);
+  const coverColor = nicheIndex < 0 ? '#0b0d12' : shelfColors[nicheIndex % shelfColors.length];
+  const coverArt = nicheIndex < 0 ? 'orbit-pulse-explorer'
+    : (templates.some(template => template.id === shelfCovers[validNiche]) ? shelfCovers[validNiche] : templates.find(template => belongsTo(template, validNiche))?.id);
+  runtime.useEffect(() => { if (route.catalogue && !route.demo) morphSettle(); }, [route.catalogue, validNiche]);
 
   const [selectedTemplate, selectTemplate] = runtime.useState(null);
   const [creating, setCreating] = runtime.useState(false);
@@ -375,7 +387,11 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
   return hs(Fragment, {children: [
     ...(homeSections || []),
     route.catalogue && hs('section', { id: 'templates', className: 'baddyy-catalogue', 'aria-labelledby':'templates-title', children: [
-      route.catalogue && action(t('На главную', 'Back to home'), route.home, {className:'baddyy-catalogue-back'}),
+      route.catalogue && hs('div', {className:'baddyy-cat-cover', style:{'--c':coverColor}, children:[
+        action(t('← На главную', '← Back to home'), () => morphHome(route.home), {className:'baddyy-catalogue-back'}),
+        coverArt && h('span', {className:'baddyy-cat-cover-art', 'aria-hidden':'true', style:{backgroundImage:`url("${thumbnail(coverArt)}")`}}),
+        h('span', {className:'baddyy-cat-cover-name', 'aria-hidden':'true', children:validNiche ? niches.find(({id}) => id === validNiche)[lang] : t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`)})
+      ]}),
       h('h2', {id:'templates-title', tabIndex:-1, children: route.catalogue ?
         t('Каталог шаблонов', 'Template catalogue') : t('Шаблоны по категориям', 'Browse by category')}),
       !route.catalogue && h('nav', {'aria-label':t('Категории шаблонов','Template categories'),

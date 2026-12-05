@@ -310,3 +310,67 @@
 }
 /* Колода и «Полка» на всю ширину: перекрываем общее ограничение 1240px для секций главной (main-overrides.css). */
 #root main:has(> .baddyy-deck) > section:is(.baddyy-catalogue.baddyy-deck, .baddyy-home-shelf.baddyy-home-shelf) { width:100%; max-width:none; padding-inline:0; }
+
+/* «Морф»: the tapped shelf card grows into this cover band, and the band shrinks back into it. */
+.baddyy-morph { position:fixed; z-index:60; left:0; top:0; overflow:hidden; pointer-events:none; border-radius:18px; will-change:left,top,width,height; }
+.baddyy-morph img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+.baddyy-catalogue:not(.baddyy-deck) #templates-title { scroll-margin-top:640px; }
+.baddyy-cat-cover {
+  position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start;
+  height:150px; margin:0 0 18px; padding:14px; border-radius:24px; background:var(--c,#0b0d12); color:#0b0d12; isolation:isolate;
+}
+.baddyy-cat-cover[style*="#0b0d12"] { color:#fff; }
+.baddyy-catalogue .baddyy-cat-cover .baddyy-catalogue-back {
+  position:relative; z-index:2; min-height:44px; padding:8px 16px; border:0; border-radius:999px;
+  background:#ffffffe6; color:#0b0d12; box-shadow:0 6px 18px #0c142826; font-weight:700; cursor:pointer;
+}
+.baddyy-cat-cover .baddyy-catalogue-back:hover { background:#fff; }
+.baddyy-cat-cover .baddyy-catalogue-back:focus-visible { outline:3px solid #0b0d12; outline-offset:3px; }
+.baddyy-cat-cover-art {
+  position:absolute; z-index:0; right:-4%; top:22px; width:min(52%,380px); aspect-ratio:2/1; border-radius:14px;
+  background:#fff center top / cover no-repeat; box-shadow:0 18px 40px #0c142840; transform:rotate(-6deg);
+}
+.baddyy-cat-cover-name {
+  position:relative; z-index:1; max-width:56%; padding:6px 12px; border-radius:999px; background:#0b0d12; color:#fff;
+  font-size:14px; font-weight:700; line-height:1.25;
+}
+.baddyy-cat-cover[style*="#0b0d12"] .baddyy-cat-cover-name { background:#fff; color:#0b0d12; }
+@media (min-width:820px) {
+  .baddyy-cat-cover { height:220px; padding:22px 26px; border-radius:32px; }
+  .baddyy-cat-cover-art { right:5%; top:34px; width:min(40%,440px); }
+  .baddyy-cat-cover-name { font-size:17px; padding:8px 16px; }
+}
+@keyframes baddyy-rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+.baddyy-catalogue:not(.baddyy-deck) .baddyy-card-grid > li { animation:baddyy-rise .5s cubic-bezier(.3,0,.1,1) both; }
+.baddyy-catalogue:not(.baddyy-deck) .baddyy-card-grid > li:nth-child(2) { animation-delay:.06s; }
+.baddyy-catalogue:not(.baddyy-deck) .baddyy-card-grid > li:nth-child(3) { animation-delay:.12s; }
+.baddyy-catalogue:not(.baddyy-deck) .baddyy-card-grid > li:nth-child(4) { animation-delay:.18s; }
+.baddyy-catalogue:not(.baddyy-deck) .baddyy-card-grid > li:nth-child(5) { animation-delay:.24s; }
+.baddyy-catalogue:not(.baddyy-deck) .baddyy-card-grid > li:nth-child(n+6) { animation-delay:.3s; }
+@media (prefers-reduced-motion:reduce) { .baddyy-catalogue:not(.baddyy-deck) .baddyy-card-grid > li { animation:none; } }
+
+/* Footer «Морф»: the panel lies over all tiles (rows stretch to fit its links). */
+.baddyy-footer-panel {
+  grid-column:1 / -1; grid-row:1 / span 3; z-index:1; display:flex; flex-direction:column; gap:12px;
+  min-height:100%; padding:16px; border-radius:18px; background:linear-gradient(140deg,#85bbee,#a3ced8);
+}
+.baddyy-footer-panel[data-group="solutions"] { background:linear-gradient(140deg,#bde7b3,#c4f29a); }
+.baddyy-footer-panel[data-group="resources"] { background:linear-gradient(140deg,#95bef0,#bde7b3); }
+.baddyy-footer-panel[data-group="support"] { background:linear-gradient(140deg,#c4f29a,#e7f7c8); }
+.baddyy-footer-panel[data-group="company"] { background:linear-gradient(90deg,#a3ced8,#85bbee 60%,#95bef0); }
+.baddyy-footer-panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.baddyy-footer-panel-title { margin:0; font-size:20px; font-weight:700; letter-spacing:-.01em; }
+.baddyy-footer-close {
+  display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; border:0; border-radius:50%;
+  background:#0b0d12; color:#fff; font-size:24px; line-height:1; cursor:pointer;
+}
+.baddyy-footer-panel .baddyy-footer-sheet { padding:0; background:none; box-shadow:none; }
+.baddyy-footer-panel .baddyy-footer-sheet a { background:#ffffffd9; }
+.baddyy-footer-panel .baddyy-footer-sheet a:hover { background:#fff; }
+@keyframes baddyy-chip-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.baddyy-footer-panel .baddyy-footer-sheet li { animation:baddyy-chip-in .36s cubic-bezier(.3,0,.1,1) both; animation-delay:calc(.16s + var(--i,0) * 30ms); }
+@media (min-width:820px) {
+  .baddyy-footer-panel { grid-row:1 / span 1; padding:20px 22px; }
+  .baddyy-footer-panel-title { font-size:24px; }
+}
+@media (prefers-reduced-motion:reduce) { .baddyy-footer-panel .baddyy-footer-sheet li { animation:none; } }
