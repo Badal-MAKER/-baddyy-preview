@@ -11,7 +11,7 @@ const layer = (from, banned) => ({
 });
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-windows', 'dist-mobile', 'node_modules', 'src-tauri', 'android', 'ios', 'coverage', '.e2e', 'src/export/assets/**', 'src/export/generated/**', 'src/catalogue/legacy/**/*.js', 'src/workspace/**/*.js', '.main-checks', 'offline/**/*.js', 'public/{forgefield,field-standard,object-mobile,sprint,prism-beauty}/**/*.js'] },
+  { ignores: ['dist', 'dist-windows', 'dist-mobile', 'node_modules', 'src-tauri', 'android', 'ios', 'coverage', '.e2e', 'src/export/assets/**', 'src/export/generated/**', 'src/catalogue/legacy/**/*.js', 'src/workspace/**/*.js', '.main-checks', 'offline/**/*.js', 'public/{forgefield,field-standard,object-mobile,sprint,prism-beauty}/**/*.js', 'public/examples/**/*.js'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
