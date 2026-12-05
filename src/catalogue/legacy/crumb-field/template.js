@@ -1,5 +1,5 @@
 import { makeCrumbRenderer } from './render.js';
-import { runCrumb } from './browser.js';
+import browserSource from './browser.js?raw';
 import { css } from './styles.js';
 import { photos } from './photos.js';
 
@@ -125,7 +125,7 @@ export function crumbDraft(L) {
 export function registerCrumb(core) {
   const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate}=core;
   if (catalogue.some(entry=>entry.id===id)) return;
-  const script='(()=>{const run=('+runCrumb.toString()+');if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();})();';
+  const script='(()=>{'+browserSource.replace(/^export /,'')+'\nif(document.readyState==="loading")document.addEventListener("DOMContentLoaded",runCrumb,{once:true});else runCrumb();})();';
   const original=renderers.hero;
   const render=makeCrumbRenderer(h,raw,css,script);
   renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):original(section,ctx);
