@@ -1,3 +1,4 @@
+import { registerForgefield } from '../forgefield/template.js';
 import { registerTrade } from '../trade/template.js';
 import { registerLearnify } from '../learnify/template.js';
 import { mountWorkspace } from "./workspace.js";
@@ -75,5 +76,6 @@ registerSprint(app);
 registerClarity(app);
 registerLearnify(app);
 registerTrade(app);
+registerForgefield(app);
 
 mountWorkspace();

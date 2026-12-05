@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { chromium, webkit } from 'playwright';
 import { checkSprint } from './sprint-smoke.mjs';
 import { checkTradeDesk } from './trade-desk-smoke.mjs';
+import { checkForgefield } from './forgefield-smoke.mjs';
 import { checkLearnify } from './learnify-smoke.mjs';
 import { checkClarity } from './clarity-smoke.mjs';
 
@@ -226,6 +227,7 @@ try {
   await checkClarity(browser, app.url);
   await checkLearnify(browser, app.url, true);
   await checkTradeDesk(browser, app.url, true);
+  await checkForgefield(browser, app.url, true);
   console.log('SPRINT catalogue, editor, cart, delivery and offline HTML at 390 px verified');
   for (const width of [320, 360, 390, 430, 768, 1280]) {
     const compact = await browser.newPage({ locale: 'en-US', viewport: { width, height: 780 } });
