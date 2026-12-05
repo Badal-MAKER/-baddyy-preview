@@ -16,6 +16,7 @@ import { autoFix, runQaCycle, audit, type CycleResult, type Report } from '../qa
 import { responsiveCheck } from './Canvas';
 import { buildProjectTransfer } from './project-transfer';
 import { LegalDoc } from './Legal';
+import { FieldEditor } from './Inspector';
 import { UrlDialog } from './PageDialogs';
 import { auditOptionsFor, exportOptionsFor, FeatureLockedError, LimitError } from './gates';
 import { billing, captureSavedExport, getState, openLicense, openPaywall, requireFeature, rollback, saveSettings, select, setPage, snapshotNow, toast, update, useApp, setLocale } from './store';
@@ -118,9 +119,14 @@ export function DataPanel() {
   const site = useApp((s) => s.site)!;
   const locale = useApp((s) => s.locale);
   const mode = useApp((s) => s.mode);
+  const lang = useApp((s) => s.lang);
   const [colId, setColId] = useState(site.collections[0]?.id ?? '');
   const col = site.collections.find((c) => c.id === colId);
-  const setCol = (next: typeof col) => update({ ...site, collections: site.collections.map((c) => (c.id === colId ? next! : c)) });
+  const setCol = (next: typeof col) => {
+    const current = getState().site;
+    if (!next || current?.id !== site.id) return;
+    update({ ...current, collections: current.collections.map((c) => (c.id === colId ? next : c)) });
+  };
   return (
     <div>
       <Section title={T('Коллекции (каталог, новости)', 'Collections (catalogue, news)')}>
@@ -131,10 +137,18 @@ export function DataPanel() {
               <details key={it.id} className="rounded-lg bg-slate-950/60 ring-1 ring-slate-800">
                 <summary className="flex cursor-pointer justify-between gap-2 px-3 py-2 text-xs text-slate-200"><span className="truncate">{t(it.data.title as Record<string, string>, locale) || it.slug}</span>{it.draft ? <Badge tone="amber">draft</Badge> : null}</summary>
                 <div className="px-3 pb-3">
-                  {col.fields.filter((f) => f.type !== 'image').map((f) => {
+                  {col.fields.map((f) => {
                     const v = it.data[f.key];
+                    const setValue = (value: unknown) => setCol({ ...col, items: col.items.map((item, j) => (
+                      j === i ? { ...item, data: { ...item.data, [f.key]: value } } : item
+                    )) });
+                    if (f.type === 'image' || (f.type === 'boolean' && !f.localized)) {
+                      const label = t(f.label, locale) || f.key;
+                      return <FieldEditor key={f.key} def={{ key: f.key, kind: f.type, label: { en: label, ru: label } }}
+                        value={f.type === 'boolean' ? v === true || v === 'true' : v} onChange={setValue} site={site} locale={locale} lang={lang} pro={mode === 'pro'} />;
+                    }
                     const val = f.localized ? ((v as Record<string, string> | undefined)?.[locale] ?? '') : v === undefined ? '' : String(v);
-                    const set = (nv: string) => setCol({ ...col, items: col.items.map((x, j) => (j !== i ? x : { ...x, data: { ...x.data, [f.key]: f.localized ? { ...((x.data[f.key] as Record<string, string>) ?? {}), [locale]: nv } : f.type === 'number' ? (nv === '' ? undefined : Number(nv)) : nv } })) });
+                    const set = (nv: string) => setValue(f.localized ? { ...((v as Record<string, string>) ?? {}), [locale]: nv } : f.type === 'number' ? (nv === '' ? undefined : Number(nv)) : nv);
                     return <Field key={f.key} label={t(f.label, locale) || f.key}>{(id) => (f.type === 'richtext' ? <Textarea id={id} rows={5} value={val} onChange={(e) => set(e.target.value)} /> : f.type === 'select' ? <Select id={id} value={val} onChange={(e) => set(e.target.value)}><option value="" />{(f.options ?? []).map((o) => <option key={o}>{o}</option>)}</Select> : <Input id={id} value={val} onChange={(e) => set(e.target.value)} />)}</Field>;
                   })}
                   <div className="flex gap-2">

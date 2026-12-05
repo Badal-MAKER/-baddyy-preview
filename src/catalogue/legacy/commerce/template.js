@@ -1,11 +1,11 @@
 import {stores} from './briefs.js';
 import {makeCommerceRenderer} from './render.js';
 import {makeCommerceState} from './state.js';
-import {runCommerce} from './browser.js';
+import commerceBrowser from './browser.js?raw';
 import {commerceCSS} from './styles.js';
 
 const variant = 'commerce';
-export const commerceScript = '('+runCommerce.toString()+')('+makeCommerceState.toString()+');';
+export const commerceScript = '('+commerceBrowser.trim().replace(/^export /,'')+')('+makeCommerceState.toString()+');';
 
 export function registerCommerce(core) {
   const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate,bN:defaultForm}=core;

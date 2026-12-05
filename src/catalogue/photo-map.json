@@ -205,6 +205,9 @@
  "catalogue-five-lighting-design": [
   "src/catalogue/legacy/catalogue-2026/photos/agency.js"
  ],
+ "crumb-field": [
+  "src/catalogue/legacy/crumb-field/photos.js"
+ ],
  "horeca-atelier": [
   "src/catalogue/legacy/horeca/photos.js"
  ],

@@ -3,6 +3,8 @@ export const storePreviewWidth = 1280;
 export const storePreviewHeight = 640;
 const revision = 'demo-cover-2';
 export const storeCoverRoutes = {
+  'crumb-field': 'crumb-field',
+  'crumb-field-ru': 'crumb-field/ru',
   'prism-beauty': 'prism-beauty',
   'object-mobile': 'object-mobile',
   'field-standard': 'field-standard',
@@ -11,7 +13,7 @@ export const storeCoverRoutes = {
 };
 
 export function storeCover(template, lang) {
-  const key = template === 'sprint' && lang === 'ru' ? 'sprint-ru' : template;
+  const key = lang === 'ru' && (template === 'sprint' || template === 'crumb-field') ? template + '-ru' : template;
   if (!Object.hasOwn(storeCoverRoutes, key)) return null;
   const path = './assets/catalogue-2026/thumbnails/' + key;
   return {
