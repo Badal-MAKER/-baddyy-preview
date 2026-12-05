@@ -13,7 +13,9 @@ export async function checkFieldStandard(browser,base) {
     const open=page.getByRole('button',{name:'View demo: FIELD STANDARD',exact:true});
     const cover=page.locator('.baddyy-template-card').filter({has:open}).getByRole('img');
     await cover.scrollIntoViewIfNeeded();
-    assert.equal(await cover.evaluate(async image=>{await image.decode();return image.naturalHeight;}),480);
+    const shown=await cover.evaluate(async image=>{await image.decode();return {src:image.currentSrc,width:image.naturalWidth,height:image.naturalHeight};});
+    assert.match(shown.src,/\/thumbnails\/field-standard(-1280|-2560)?\.webp\?v=/);
+    assert.ok(Math.abs(shown.width/shown.height-2)<0.02,JSON.stringify(shown));
     await open.click();
     const demo=page.getByRole('dialog',{name:'Demo: FIELD STANDARD'});
     const phone=demo.getByRole('button',{name:'Phone 390'});

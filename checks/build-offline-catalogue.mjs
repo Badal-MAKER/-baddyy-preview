@@ -10,18 +10,7 @@ process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = "1";
 const root = process.cwd();
 const bundlePath = 'assets/index-BIh05mbW.js';
 const original = await readFile(bundlePath, 'utf8');
-const captureExport = `
-export function captureCatalogue(index) {
-  if (index == null) return M8.map(({id,category,name,description}) => ({id,category,name,description}));
-  const template = M8[index];
-  const site=bd(template,'ru');
-  const locale = site.meta.defaultLocale;
-  return CE(site,'preview').filter(entry => entry.locale === locale).map(({page,detail})=>({
-    id:page.id,slug:page.slug,title:page.title,
-    html:cA(site,site.pages.indexOf(page),false,'',detail).replace('</body>', () =>
-      '<script data-demo-search="">' + xE + '</' + 'script></body>')
-  }));
-}`;
+const captureExport = '';
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;

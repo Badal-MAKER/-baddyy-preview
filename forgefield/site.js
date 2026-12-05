@@ -1,6 +1,9 @@
 (() => {const run = (function runForgefield() {
   for (const root of document.querySelectorAll('[data-forgefield]:not([data-ready])')) {
     root.dataset.ready = 'true';
+    // Язык сайта: <html lang> страницы (экспорт и демо-страницы задают его для каждой локали).
+    const ru = String(root.closest('[lang]')?.lang || '').startsWith('ru');
+    const t = (en, rus) => ru ? rus : en;
     const find = selector => root.querySelector(selector);
     const status = message => { find('[data-ff-status]').textContent = message; };
     const key = 'forgefield-demo-v1';
@@ -12,27 +15,32 @@
         return true;
       }
       try { sessionStorage.setItem(key,JSON.stringify(state)); return true; }
-      catch { status('Browser storage is unavailable. Download the current work before leaving this page.'); return false; }
+      catch { status(t('Browser storage is unavailable. Download the current work before leaving this page.','Хранилище браузера недоступно. Скачайте текущую работу, прежде чем уйти со страницы.')); return false; }
     }
     const families = {
-      pallet: ['FF-P24','Palletizer, guarded cell and pallet conveyor',24,35,4,3.5],
-      depallet: ['FF-D18','Depalletizer, guarded cell and discharge conveyor',18,30,4.5,3.5],
-      pack: ['FF-C32','Case packer, infeed and guarded discharge',32,18,3.5,3],
+      pallet: ['FF-P24',t('Palletizer, guarded cell and pallet conveyor','Палетайзер, ограждённая ячейка и паллетный конвейер'),24,35,4,3.5],
+      depallet: ['FF-D18',t('Depalletizer, guarded cell and discharge conveyor','Депалетайзер, ограждённая ячейка и отводящий конвейер'),18,30,4.5,3.5],
+      pack: ['FF-C32',t('Case packer, infeed and guarded discharge','Упаковщик в короба, подача и ограждённый вывод'),32,18,3.5,3],
     };
-    const units = {rate:'cases/min',length:'mm long',width:'mm wide',height:'mm high',weight:'kg',palletLength:'mm pallet length',palletWidth:'mm pallet width',floorLength:'m floor length',floorWidth:'m floor width'};
+    const units = ru
+      ? {rate:'коробов/мин',length:'мм длина груза',width:'мм ширина груза',height:'мм высота груза',weight:'кг',palletLength:'мм длина паллеты',palletWidth:'мм ширина паллеты',floorLength:'м длина площадки',floorWidth:'м ширина площадки'}
+      : {rate:'cases/min',length:'mm long',width:'mm wide',height:'mm high',weight:'kg',palletLength:'mm pallet length',palletWidth:'mm pallet width',floorLength:'m floor length',floorWidth:'m floor width'};
     function evaluate(draft = {}) {
       if (!Object.hasOwn(families,draft.family) || Object.keys(units).some(name=>!(Number(draft[name])>0 && Number.isFinite(Number(draft[name]))))) return null;
       const [model,components,rate,weight,floorLength,floorWidth] = families[draft.family];
       const limits = {rate,weight,length:800,width:600,height:550};
       const issues = Object.entries(limits).filter(([k,max])=>Number(draft[k])>max)
-        .map(([k,max])=>draft[k]+' '+units[k]+' exceeds the demo limit. Use '+max+' '+units[k]+' or less, or ask for a custom system.');
+        .map(([k,max])=>t(draft[k]+' '+units[k]+' exceeds the demo limit. Use '+max+' '+units[k]+' or less, or ask for a custom system.',
+          draft[k]+' '+units[k]+' — больше демо-лимита. Укажите не более '+max+' '+units[k]+' или запросите индивидуальную систему.'));
       for(const [field,min] of Object.entries({floorLength,floorWidth,palletLength:800,palletWidth:600})) {
-        if(Number(draft[field])<min) issues.push('Available '+draft[field]+' '+units[field]+'. Provide at least '+min+' '+units[field]+' or request a custom layout.');
+        if(Number(draft[field])<min) issues.push(t('Available '+draft[field]+' '+units[field]+'. Provide at least '+min+' '+units[field]+' or request a custom layout.',
+          'Указано '+draft[field]+' '+units[field]+'. Нужно не менее '+min+' '+units[field]+', или запросите индивидуальную планировку.'));
       }
       for(const [field,max] of Object.entries({palletLength:1300,palletWidth:1200})) {
-        if(Number(draft[field])>max) issues.push('Available '+draft[field]+' '+units[field]+'. Select '+max+' '+units[field]+' or less.');
+        if(Number(draft[field])>max) issues.push(t('Available '+draft[field]+' '+units[field]+'. Select '+max+' '+units[field]+' or less.',
+          'Указано '+draft[field]+' '+units[field]+'. Выберите не более '+max+' '+units[field]+'.'));
       }
-      if(Number(draft.length)>Number(draft.palletLength)||Number(draft.width)>Number(draft.palletWidth)) issues.push('The load overhangs the pallet. Increase pallet size within the limits or reduce the load footprint.');
+      if(Number(draft.length)>Number(draft.palletLength)||Number(draft.width)>Number(draft.palletWidth)) issues.push(t('The load overhangs the pallet. Increase pallet size within the limits or reduce the load footprint.','Груз выступает за паллету. Увеличьте паллету в допустимых пределах или уменьшите площадь груза.'));
       return {model,components,issues,rate,weight,floorLength,floorWidth};
     }
     const config = find('[data-ff-config]');
@@ -80,7 +88,7 @@
       onSubmit(config,()=>{
         changed();
         const result=evaluate(state.draft);
-        if(!result) {status('Enter a positive value in each field.');return;}
+        if(!result) {status(t('Enter a positive value in each field.','Введите положительное значение в каждое поле.'));return;}
         if(result.issues.length) {
           find('[data-ff-reasons]').replaceChildren(...result.issues.map(message=>{
             const item=document.createElement('li');
@@ -97,15 +105,16 @@
     }
     const current = JSON.stringify(state.approved)===JSON.stringify(state.draft) ? evaluate(state.approved) : null;
     const approved = current && !current.issues.length ? current : null;
-    const specText = approved ? ['DEMO · PRELIMINARY SPECIFICATION',approved.model,approved.components,
-      'Illustrative limits: '+approved.rate+' cases/min; '+approved.weight+' kg; footprint from '+approved.floorLength+' × '+approved.floorWidth+' m.',
-      'Load limit: 800 × 600 × 550 mm. Pallet range: 800 × 600 to 1300 × 1200 mm.',
-      'Project inputs:',...Object.entries(units).map(([name,unit])=>state.approved[name]+' '+unit)].join('\n') : 'No current compatible specification. Check the configuration first.';
-    if(find('[data-ff-spec]')) find('[data-ff-spec]').textContent=state.consult && request ? 'Engineering consultation · current inputs attached to the demo request.' : specText;
-    if(find('[data-ff-receipt]')) find('[data-ff-receipt]').textContent=state.receipt ? 'Reference '+state.receipt.id+'\n'+state.receipt.summary : 'No demo receipt yet. Submit a demo request first.';
+    const specText = approved ? [t('DEMO · PRELIMINARY SPECIFICATION','ДЕМО · ПРЕДВАРИТЕЛЬНАЯ СПЕЦИФИКАЦИЯ'),approved.model,approved.components,
+      t('Illustrative limits: '+approved.rate+' cases/min; '+approved.weight+' kg; footprint from '+approved.floorLength+' × '+approved.floorWidth+' m.',
+        'Ориентировочные пределы: '+approved.rate+' коробов/мин; '+approved.weight+' кг; площадь от '+approved.floorLength+' × '+approved.floorWidth+' м.'),
+      t('Load limit: 800 × 600 × 550 mm. Pallet range: 800 × 600 to 1300 × 1200 mm.','Предел груза: 800 × 600 × 550 мм. Паллеты: от 800 × 600 до 1300 × 1200 мм.'),
+      t('Project inputs:','Исходные данные проекта:'),...Object.entries(units).map(([name,unit])=>state.approved[name]+' '+unit)].join('\n') : t('No current compatible specification. Check the configuration first.','Нет актуальной подходящей спецификации. Сначала проверьте конфигурацию.');
+    if(find('[data-ff-spec]')) find('[data-ff-spec]').textContent=state.consult && request ? t('Engineering consultation · current inputs attached to the demo request.','Инженерная консультация · текущие параметры приложены к демо-заявке.') : specText;
+    if(find('[data-ff-receipt]')) find('[data-ff-receipt]').textContent=state.receipt ? t('Reference ','Номер ')+state.receipt.id+'\n'+state.receipt.summary : t('No demo receipt yet. Submit a demo request first.','Демо-квитанции пока нет. Сначала отправьте демо-заявку.');
     if(request) {
       fill(request,state.contact);
-      if(state.service && !request.elements.notes.value) request.elements.notes.value='Service: '+state.service;
+      if(state.service && !request.elements.notes.value) request.elements.notes.value=t('Service: ','Сервис: ')+state.service;
       const remember = () => {
         const {simulateFailure,...contact}=readForm(request);
         state.contact=contact;
@@ -113,7 +122,7 @@
       };
       find('[data-ff-enquiry]').addEventListener('click',()=>{
         state.consult=true;
-        if(save()) status('Engineering enquiry selected. Current inputs will be attached.');
+        if(save()) status(t('Engineering enquiry selected. Current inputs will be attached.','Выбран инженерный запрос. Текущие параметры будут приложены.'));
       });
       request.addEventListener('input',remember);
       onSubmit(request,()=>{
@@ -124,10 +133,10 @@
         }
         find('[data-ff-error]').hidden=true;
         if(!approved && !state.consult && !state.service) {
-          status('Check a compatible configuration or use Ask an engineer for a custom project.');
+          status(t('Check a compatible configuration or use Ask an engineer for a custom project.','Проверьте подходящую конфигурацию или нажмите «Спросить инженера» для индивидуального проекта.'));
           return;
         }
-        state.receipt={id:'FF-'+Date.now().toString(36).toUpperCase(),summary:approved ? specText : 'Engineering enquiry',inputs:state.draft||{},contact:state.contact,checklist:state.checks||{}};
+        state.receipt={id:'FF-'+Date.now().toString(36).toUpperCase(),summary:approved ? specText : t('Engineering enquiry','Инженерный запрос'),inputs:state.draft||{},contact:state.contact,checklist:state.checks||{}};
         if(save()) {
           pageLink('confirm').hidden=false;
           go('confirm');
@@ -155,7 +164,7 @@
       switch(button.dataset.ffAction) {
         case 'spec':
           if(approved) download('forgefield-specification.txt',specText,'text/plain');
-          else status('Check a compatible configuration before downloading a specification.');
+          else status(t('Check a compatible configuration before downloading a specification.','Проверьте подходящую конфигурацию, прежде чем скачивать спецификацию.'));
           break;
         case 'layout': {
           const drawing=find('svg').cloneNode(true);
@@ -164,10 +173,10 @@
           break;
         }
         case 'requirements':
-          if(save()) status('Checklist saved for this session.');
+          if(save()) status(t('Checklist saved for this session.','Чек-лист сохранён в текущей сессии.'));
           break;
         case 'draft':
-          if(save()) status('Request draft saved for this session.');
+          if(save()) status(t('Request draft saved for this session.','Черновик заявки сохранён в текущей сессии.'));
           break;
       }
     });
