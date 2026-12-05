@@ -274,8 +274,19 @@ try {
   const categories = page.getByRole('navigation', {name:'Template categories'});
   const categoryLinks = categories.getByRole('link');
   assert.equal(await categoryLinks.count(), 13);
-  const counts = await categories.locator('.baddyy-niche-count').allTextContents();
-  assert.equal(counts.reduce((total, value) => total + Number(value), 0), 264);
+  const memberships = await page.evaluate(async () => {
+    const { b5: templates } = await import('/assets/index-BIh05mbW.js');
+    return templates.map(({category, secondaryCategory}) => ({category, secondaryCategory}));
+  });
+  const counts = await categoryLinks.evaluateAll(links => links.map(link => ({
+    niche: new URL(link.href).searchParams.get('niche'),
+    count: Number(link.querySelector('.baddyy-niche-count').textContent)
+  })));
+  for (const {niche, count} of counts) {
+    assert.ok(niche);
+    assert.equal(count, memberships.filter(template =>
+      template.category === niche || template.secondaryCategory === niche).length, niche);
+  }
   const inventory = await page.evaluate(async () => {
     const { b5: templates } = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id).sort();
