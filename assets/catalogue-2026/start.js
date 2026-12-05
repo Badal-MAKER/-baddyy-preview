@@ -1,1 +1,1 @@
-import '../index-B5gKb222.js';
+import '../index-DPtFlgeU.js';

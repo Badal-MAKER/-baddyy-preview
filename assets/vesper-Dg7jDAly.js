@@ -1,0 +1,1 @@
+import{r as o}from"./photo-loader-Dj_zQHwP.js";const t=await Promise.all([new URL("photos/16b79aa942323ead.webp",import.meta.url).href].map(o)),a={width:1050,height:700,source:"https://www.pexels.com/photo/7796455/",base64:t[0]};export{a as __default};
