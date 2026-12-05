@@ -48,7 +48,7 @@ const title = field('title','Name','Название','text',true);
 const summary = field('summary','Description','Описание','richtext',true);
 
 export function crumbDraft(L) {
-  const photo = (key,en,ru) => ({src:photoPath(key),alt:L(en,ru)});
+  const photo = (key,en,ru) => ({src:photoPath(key),alt:L(en,ru),width:key==='drink'?409:887,height:key==='drink'?302:443});
   const collection = (key,en,ru,fields,items) => ({
     id:'crumb-'+key, kind:'generic', label:L(en,ru), fields,
     items:items.map(([slug,data])=>({id:slug,slug,draft:false,data})),

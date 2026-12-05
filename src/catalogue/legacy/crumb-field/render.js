@@ -24,10 +24,10 @@ export function makeCrumbRenderer(h,raw,css,script) {
     }));
     const categories=list('categories');
     const dishes=list('dishes').map(x=>({
-      ...x,allergens:str(x.allergens),cafes:values(x.cafes),variants:options(x.variants),extras:options(x.extras),
+      ...x,active:x.active!==false&&x.active!=='false',allergens:str(x.allergens),cafes:values(x.cafes),variants:options(x.variants),extras:options(x.extras),
     }));
     const cafes=list('cafes').map(x=>({
-      ...x,address:str(x.address),hours:str(x.hours),services:str(x.services),slots:values(x.slots),
+      ...x,delivery:x.delivery===true||x.delivery==='true',address:str(x.address),hours:str(x.hours),services:str(x.services),slots:values(x.slots),
     }));
     const sets=list('sets');
     const rules=list('rules');

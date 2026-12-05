@@ -47,7 +47,7 @@ async function uploadImage(): Promise<{ src: string; width: number; height: numb
   return { src: path, ...dims };
 }
 
-function FieldEditor({ def, value, onChange, site, locale, lang, pro }: { def: FieldDef; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean }) {
+export function FieldEditor({ def, value, onChange, site, locale, lang, pro }: { def: FieldDef; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean }) {
   const label = def.label[lang];
   if (def.pro && !pro) return null;
   switch (def.kind) {
