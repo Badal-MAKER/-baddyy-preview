@@ -1,0 +1,1 @@
+import{r as a}from"./store-D_LGwYu0.js";const t=await Promise.all([new URL("photos/850c38aaef6699f2.webp",import.meta.url).href,new URL("photos/8423f41bc05ec705.webp",import.meta.url).href].map(a)),o={iva:{width:1400,height:788,data:t[0]},meridian:{width:933,height:1400,data:t[1]}};export{o as clinicPhotos};
