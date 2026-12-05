@@ -138,3 +138,5 @@
 @media (min-width:820px) {
   #root main > section.baddyy-home-hero > .baddyy-home-preview { grid-row:1 / span 9; }
 }
+
+.baddyy-template-card img.baddyy-full-site-thumbnail{aspect-ratio:auto;object-fit:contain}

@@ -3,10 +3,13 @@ import { pages } from './catalogue.js';
 export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse}) {
   const {jsx:h,jsxs:hs}=jsx;
   const widthOptions=[390,768,1280];
-  const [width,setWidth]=runtime.useState(1280);
+  const [width,setWidth]=runtime.useState(()=>matchMedia('(max-width: 767px)').matches?390:1280);
   const dialog=runtime.useRef(null);
+  const stage=runtime.useRef(null);
+  const iframe=runtime.useRef(null);
+  const [bounds,setBounds]=runtime.useState({width:0,height:0});
   const t=(en,ru)=>lang==='ru'?ru:en;
-  const [slug,setSlug]=runtime.useState(pages.some(([path])=>path===initialPage)?initialPage:'');
+  const slug=pages.some(([path])=>path===initialPage)?initialPage:'';
   const [visible,setVisible]=runtime.useState(slug);
   const [,screenTitle,screenDescription,view]=pages.find(([path])=>path===visible)||pages[0];
   const actions={
@@ -18,32 +21,54 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse}) 
     returns:'Review return eligibility','size-guide':'Compare your measurements',
   };
   const onFrameLoad=event=>{
-    const path=event.currentTarget.contentWindow.location.pathname;
-    const part=path.split('/field-standard/')[1]||'';
-    setVisible(part.replace(/(?:index\.html)?\/$|index\.html$/,''));
+    try {
+      const path=event.currentTarget.contentWindow.location.pathname;
+      const part=path.split('/field-standard/')[1]||'';
+      setVisible(part.replace(/(?:index\.html)?\/$|index\.html$/,''));
+    } catch {}
   };
   runtime.useEffect(()=>{
     const element=dialog.current;
     element.showModal();
-    return ()=>element.close();
+    const surface=stage.current;
+    const measure=()=>setBounds({width:surface.clientWidth,height:surface.clientHeight});
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(surface);
+    return ()=>{
+      observer.disconnect();
+      element.close();
+    };
   },[]);
-  return hs('dialog',{ref:dialog,'aria-label':'Demo: FIELD STANDARD',className:'baddyy-workspace-dialog',
-    onCancel:event=>{event.preventDefault();onClose();},style:{width:'min(95vw, 1370px)',maxWidth:'none'},
+  const scale=Math.min(1,bounds.width/width)||1;
+  const changePage=event=>{
+    const next=event.currentTarget.value;
+    setVisible(next);
+    iframe.current.contentWindow.location.replace(new URL('./field-standard/'+(next?next+'/':''),document.baseURI).href);
+  };
+  return hs('dialog',{ref:dialog,'aria-label':'Demo: FIELD STANDARD',className:'baddyy-workspace-dialog baddyy-field-demo',
+    onCancel:event=>{event.preventDefault();onClose();},
     children:[
-      h('h2',{children:'FIELD STANDARD'}),
-      h('p',{children:t('Interactive shop demo. Orders and alerts stay in this browser session.','Демо магазина. Заказы и уведомления остаются в текущей сессии браузера.')}),
-      hs('div',{'aria-label':t('Width','Ширина'),role:'group',className:'flex flex-wrap gap-2 my-3',
-        children:widthOptions.map((value,index)=>h('button',{type:'button',className:'rounded border px-3 py-2','aria-pressed':width===value,
-          onClick:()=>setWidth(value),children:t(['Phone','Tablet','Desktop'][index],['Телефон','Планшет','Компьютер'][index])+' '+value},value))}),
-      hs('label',{children:[t('Preview page','Страница демо'),
-        h('select',{value:visible,onChange:event=>setSlug(event.currentTarget.value),className:'rounded border text-slate-950 px-2 py-1 my-2',
+      hs('header',{className:'baddyy-field-demo-title',children:[
+        h('h2',{children:'FIELD STANDARD'}),
+        h('button',{type:'button',className:'baddyy-workspace-close',onClick:onClose,
+          'aria-label':t('Close','Закрыть'),title:t('Close demo','Закрыть демо'),children:'×'}),
+      ]}),
+      hs('div',{'aria-label':t('Width','Ширина'),role:'group',className:'baddyy-field-demo-widths',
+        children:widthOptions.map((value,index)=>h('button',{type:'button','aria-pressed':width===value,
+          'aria-label':t(['Phone','Tablet','Desktop'][index],['Телефон','Планшет','Компьютер'][index])+' '+value,
+          onClick:()=>setWidth(value),children:t(['Phone','Tablet','Desktop'][index],['Телефон','Планшет','Компьютер'][index])},value))}),
+      hs('label',{className:'baddyy-field-demo-page',children:[t('Preview page','Страница демо'),
+        h('select',{value:visible,onChange:changePage,
           children:pages.map(([path,title])=>h('option',{value:path,children:path?title:t('Home','Главная')},path))})]}),
-      h('div',{style:{overflow:'auto',background:'#101e61'},children:h('iframe',{title:t('Template demo','Демо шаблона'),
-        src:'./field-standard/'+(slug?slug+'/':''),onLoad:onFrameLoad,style:{display:'block',width,height:'65vh',border:0,margin:'auto'}})}),
-      hs('p',{className:'mt-3 text-sm',children:[h('strong',{children:screenTitle+' · '}),screenDescription,' ',actions[view]+'.']}),
-      hs('div',{className:'flex flex-wrap justify-end gap-2 mt-3',children:[
-        h('button',{type:'button',className:'rounded border px-3 py-2',onClick:onClose,children:t('Close','Закрыть')}),
-        h('button',{type:'button',className:'rounded bg-blue-700 text-white px-3 py-2',onClick:onUse,children:t('Use template','Использовать шаблон')}),
+      h('div',{ref:stage,className:'baddyy-field-demo-stage',children:
+        h('div',{className:'baddyy-field-demo-viewport',style:{width:Math.min(bounds.width,width),height:bounds.height},
+          children:h('iframe',{ref:iframe,title:t('Template demo','Демо шаблона'),
+            src:'./field-standard/'+(slug?slug+'/':''),onLoad:onFrameLoad,
+            style:{width,height:Math.ceil(bounds.height/scale),transform:'scale('+scale+')'}})})}),
+      hs('footer',{className:'baddyy-field-demo-footer',children:[
+        hs('p',{children:[h('strong',{children:screenTitle+' · '}),screenDescription,' ',actions[view]+'.']}),
+        h('button',{type:'button',className:'baddyy-workspace-choice',onClick:onUse,children:t('Use template','Использовать шаблон')}),
       ]}),
     ]});
 }
