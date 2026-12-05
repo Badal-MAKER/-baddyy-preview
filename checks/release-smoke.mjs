@@ -80,13 +80,13 @@ async function checkStorageStalls(browser, url) {
   await context.route(/^https:/, route => route.abort());
   try {
     const page = await context.newPage();
-    await page.route('**/assets/index-C2Af4m8O.js', route => route.abort());
+    await page.route('**/assets/index-BpGCEdzs.js', route => route.abort());
     await page.goto(url, {waitUntil:'domcontentloaded'});
     const startup = page.locator('#baddyy-startup');
     await startup.getByText('Opening Baddyy…', {exact:true}).waitFor();
     assert.equal(await page.locator('body').evaluate(body=>getComputedStyle(body).backgroundColor),'rgb(255, 255, 255)');
     await startup.getByRole('link',{name:/Retry/}).waitFor({timeout:10000});
-    await page.unroute('**/assets/index-C2Af4m8O.js');
+    await page.unroute('**/assets/index-BpGCEdzs.js');
 
     await page.addInitScript(() => {
       const open = IDBFactory.prototype.open;
@@ -263,10 +263,11 @@ try {
   assert.equal(await page.locator('iframe').count(), 0);
   assert.ok(previews.size <= 6);
   const heroDemo = page.locator('#home-template-demo');
-  assert.match(await heroDemo.locator('img').getAttribute('src'), /commerce-pace\.webp$/);
+  assert.match(await heroDemo.locator('img').getAttribute('src'), /\/thumbnails\/prism-beauty\.webp\?v=/);
+  assert.match(await heroDemo.innerText(), /PRISM BEAUTY · Store[\s\S]*Find your routine/);
   await heroDemo.click();
-  const heroDialog = page.getByRole('dialog', {name:'Demo: PACE DISTRICT', exact:true});
-  await heroDialog.frameLocator('iframe').getByRole('heading', {name:'Find your kit', exact:true}).waitFor();
+  const heroDialog = page.getByRole('dialog', {name:'Demo: PRISM BEAUTY', exact:true});
+  await heroDialog.frameLocator('iframe').getByRole('heading', {name:'Skin Finder', exact:true}).waitFor();
   await heroDialog.getByLabel('Close', {exact:true}).click();
   await heroDialog.waitFor({state:'hidden'});
   await page.waitForFunction(() => document.activeElement?.id === 'home-template-demo');
