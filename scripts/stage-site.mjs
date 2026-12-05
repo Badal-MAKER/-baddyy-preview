@@ -44,18 +44,18 @@ export function stageSite({ root, main, out, clean = true }) {
     // After a publish main's checks already name an earlier hashed entry; point that at this build's entry too.
     let code = bytes.toString('utf8').replaceAll('**/assets/catalogue-2026/start.js*', `**/assets/${entry}`)
       .replace(/\*\*\/assets\/index-[\w-]+\.js/g, `**/assets/${entry}`);
-    // Source includes two additions to the legacy inventory used by main's release fixtures.
-    if (name.endsWith('.mjs')) {
-      code = code.replaceAll(/All 26[45] templates/g, 'All 266 templates')
-        .replaceAll(/1–6 of 26[45]/g, '1–6 of 266')
-        .replaceAll(/\.size, 26[45]\)/g, '.size, 266)');
-      code = code.replace(/('prism-beauty'(?:,'crumb-field')?)\]\.includes\(id\)/, match =>
-        match.includes("'crumb-field'") ? match.replace('].includes(id)', ",'volume-studio'].includes(id)")
-          : match.replace('].includes(id)', ",'crumb-field','volume-studio'].includes(id)"));
-    }
-    // VOLUME STUDIO joined B2B: main's release fixtures still count the 19 B2B templates before it.
+    // Adapt the published fixtures to the current release while preserving the legacy fingerprint.
+    code = code.replaceAll(/All 26[4-7] templates/g, 'All 268 templates')
+      .replaceAll(/1–6 of 26[4-7]/g, '1–6 of 268')
+      .replaceAll(/\.size, 26[4-7]\)/g, '.size, 268)');
     if (name === 'release-smoke.mjs') {
-      code = code.replaceAll("'B2B 19'", "'B2B 20'").replaceAll(/'(1–6|7–12) of 19'/g, "'$1 of 20'");
+      code = code.replaceAll(/'B2B (?:19|20|21)'/g, "'B2B 22'")
+        .replaceAll(/'(1–6|7–12) of (?:19|20|21)'/g, "'$1 of 22'")
+        .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy)')*\]\.includes\(id\)/,
+          "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy'].includes(id)")
+        // History restoration can move focus between selectText and sequential typing.
+        .replace(/await search\.selectText\(\);\s+await search\.pressSequentially\('definitely-no-such-template'\);/,
+          "await search.fill('definitely-no-such-template');");
     }
     // build-offline-catalogue appends captureCatalogue written against main's minified names; core exports it here.
     if (name === 'build-offline-catalogue.mjs') code = code.replace(/const captureExport = `[\s\S]*?`;/, "const captureExport = '';");

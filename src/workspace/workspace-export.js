@@ -33,6 +33,7 @@ function navigate(pages, token, embeddedMedia) {
   let prismState = '';
   let crumbState = '';
   let volumeState = '';
+  let projectState = '';
 
   function scroll(returnPoint = null) {
     // A sandboxed srcdoc without allow-same-origin has an opaque origin.
@@ -77,7 +78,7 @@ function navigate(pages, token, embeddedMedia) {
       : html;
     next.srcdoc = hydrated.replace('data-baddyy-export-search="' + token + '"',
       'data-demo-search="' + encodeURIComponent(route.search) + '" data-baddyy-initial="' +
-      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState, fieldStandardState, objectMobileState, sprintState, prismState, crumbState, volumeState})) + '"');
+      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState, fieldStandardState, objectMobileState, sprintState, prismState, crumbState, volumeState, projectState})) + '"');
     frame.replaceWith(next);
     frame = next;
   }
@@ -98,6 +99,11 @@ function navigate(pages, token, embeddedMedia) {
     if (typeof event.data.objectMobileState === 'string' && event.data.objectMobileState.length <= 16384 &&
         byPath.get(activeKey?.split('?')[0])?.html.includes('data-object-mobile=')) {
       objectMobileState = event.data.objectMobileState;
+      return;
+    }
+    if (typeof event.data.projectState === 'string' && event.data.projectState.length <= 262144 &&
+        byPath.get(activeKey?.split('?')[0])?.html.includes('data-b2b-project=')) {
+      projectState = event.data.projectState;
       return;
     }
     if (typeof event.data.volumeState === 'string' && event.data.volumeState.length <= 65536 &&
@@ -201,6 +207,14 @@ function frameNavigation(token, paths, current) {
     objectMobile.addEventListener('object-mobile-state', event => {
       if (typeof event.detail === 'string' && event.detail.length <= 16384)
         parent.postMessage({token, objectMobileState:event.detail}, targetParent);
+    });
+  }
+  const project = document.querySelector('[data-b2b-project]');
+  if (project) {
+    project.dataset.exportState = initial.projectState || '{}';
+    project.addEventListener('baddyy-b2b-state', event => {
+      if (typeof event.detail === 'string' && event.detail.length <= 262144)
+        parent.postMessage({token, projectState:event.detail}, targetParent);
     });
   }
   const volume = document.querySelector('[data-volume-studio]');
@@ -379,7 +393,7 @@ function createExportAssembly(site, {paths, locale}) {
       '</title><style>body{margin:0}iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}</style></head>',
       '<body><iframe sandbox="allow-scripts allow-popups',
       documents.some(page=>page.html.includes('data-forgefield='))?' allow-downloads':'',
-      documents.some(page=>/data-(?:crumb-field|volume-studio)=/.test(page.html))?' allow-forms':'',
+      documents.some(page=>/data-(?:crumb-field|volume-studio|b2b-project)=/.test(page.html))?' allow-forms':'',
       '" title="Website"></iframe><script>(',
       navigate.toString(), ')(['
     ];

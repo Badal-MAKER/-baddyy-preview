@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { detailPages, pagePath, renderDocument, t, type DetailPage, type Site, type TemplateInfo } from '../core';
 import { SITE_JS, siteCss } from '../export/files';
+import { isB2bProjectTemplate } from '../catalogue/b2b-projects';
 import { ensurePhotos } from '../catalogue/photo-loader';
 import { useApp } from './store';
 
@@ -21,7 +22,7 @@ export function templateSite(tpl: TemplateInfo, lang: 'ru' | 'en'): Site {
 /** Links inside the demo switch pages (same site) and never navigate the frame. */
 const DEMO_JS = (captureNavigation: boolean) => `document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();parent.postMessage({wbDemo:1,href:a.getAttribute('href')},'*');},${captureNavigation});document.addEventListener('submit',function(e){e.preventDefault();},true);`;
 
-const statefulDemo = (id: string | undefined) => id === 'crumb-field' || id === 'volume-studio';
+const statefulDemo = (id: string | undefined) => id === 'crumb-field' || id === 'volume-studio' || isB2bProjectTemplate(id);
 
 export function pageDoc(site: Site, pageIndex: number, withScript: boolean, search = '', detail?: DetailPage, locale = site.meta.defaultLocale, frameState = ''): string {
   const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
@@ -35,7 +36,10 @@ export function pageDoc(site: Site, pageIndex: number, withScript: boolean, sear
   html = html.replace('</head>', '<style>.wb-hero :is(h1,h2){overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}</style></head>');
   if (statefulDemo(site.meta.templateId) && withScript) {
     const state = frameState.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-    if (site.meta.templateId === 'volume-studio') {
+    if (isB2bProjectTemplate(site.meta.templateId)) {
+      html = html.replace('data-b2b-project=""', 'data-b2b-project="" data-export-state="' + state + '"');
+      html = html.replace('</head>', '<script>document.addEventListener("baddyy-b2b-state",function(event){parent.postMessage({wbDemo:1,projectState:event.detail},"*")},true);</script></head>');
+    } else if (site.meta.templateId === 'volume-studio') {
       html = html.replace('data-volume-studio=""', 'data-volume-studio="" data-export-state="' + state + '"');
       html = html.replace('</head>', '<script>document.addEventListener("wb-demo-state",function(event){parent.postMessage({wbDemo:1,volumeState:event.detail},"*")},true);</script></head>');
     } else {
@@ -90,8 +94,12 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const [device, setDevice] = useState<number>(() => (matchMedia('(max-width: 767px)').matches ? 390 : 1280));
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
-      const d = e.data as { wbDemo?: number; href?: unknown; crumbState?: unknown; volumeState?: unknown } | null;
+      const d = e.data as { wbDemo?: number; href?: unknown; crumbState?: unknown; volumeState?: unknown; projectState?: unknown } | null;
       if (e.source !== iframe.current?.contentWindow || e.origin !== 'null' || !d?.wbDemo) return;
+      if (isB2bProjectTemplate(tpl.id) && typeof d.projectState === 'string' && d.projectState.length <= 262144) {
+        frameState.current = d.projectState;
+        return;
+      }
       if (tpl.id === 'volume-studio' && typeof d.volumeState === 'string' && d.volumeState.length <= 65536) {
         frameState.current = d.volumeState;
         return;

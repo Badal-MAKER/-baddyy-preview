@@ -1,8 +1,14 @@
 {
- "forgefield": [],
+ "fieldstand-exhibits": [
+  "src/catalogue/b2b-projects/fieldstand-photos.js"
+ ],
+ "gridform-energy": [
+  "src/catalogue/b2b-projects/gridform-photos.js"
+ ],
  "volume-studio": [
   "src/catalogue/volume/photos.js"
  ],
+ "forgefield": [],
  "mendeleev-trade": [],
  "b2b-meridian-commodities": [
   "src/catalogue/legacy/meridian/documents.js",

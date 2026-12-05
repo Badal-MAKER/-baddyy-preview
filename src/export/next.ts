@@ -3,6 +3,7 @@
  * lead API and an optional /admin. The site is rendered by the SAME core renderer the studio uses
  * (its sources are copied into lib/core), so admin edits of content/site.json render identically.
  */
+import { addB2bProjectsToNext } from '../catalogue/b2b-projects';
 import { addVolumeToNext } from '../catalogue/volume';
 import { addTradeToNext } from '../catalogue/trade';
 import { addLearnifyToNext } from '../catalogue/learnify';
@@ -113,6 +114,7 @@ export function exportNext(site: Site, opts: ExportOptions): ExportResult {
   addLearnifyToNext(files, site);
   addTradeToNext(files, site);
   addVolumeToNext(files, site);
+  addB2bProjectsToNext(files, site);
   addForgefieldToNext(files, site);
   addFieldStandardToNext(files, site);
   addObjectMobileToNext(files, site);
