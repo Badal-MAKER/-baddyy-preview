@@ -1,6 +1,6 @@
 {
  "source": "main 7b96e1e (index-BIh05mbW.js + assets/* packs)",
- "generated": "2026-12-05T09:52:47.783Z",
+ "generated": "2026-12-05T11:11:27.165Z",
  "count": 264,
  "templates": [
   {
@@ -437,15 +437,15 @@
     "en": "PRISM BEAUTY",
     "ru": "PRISM BEAUTY"
    },
-   "pages": 29,
-   "sections": 29,
+   "pages": 33,
+   "sections": 33,
    "sectionTypes": [
     "hero:prism-beauty"
    ],
    "collections": 5,
    "forms": 0,
-   "sha256": "36bc3dd12a80f8c6e82104be5b3cb0e666cebd32f7a14488ae4bce25d9d8bd00",
-   "bytes": 74376
+   "sha256": "abffe57e5b1126a16b7009cff563d16f405a946202a1a25565e4610844b2ba0b",
+   "bytes": 122221
   },
   {
    "id": "object-mobile",

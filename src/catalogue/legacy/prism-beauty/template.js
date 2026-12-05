@@ -25,13 +25,14 @@ export function prismDraft(L){
   }
   return {
     id,name:'PRISM BEAUTY',preset:'paper',noHeader:true,forms:[],org:{email:'',phone:''},
-    themePatch:{colors:{background:'#ffffff',surface:'#faf7ff',text:'#14151d',primary:'#43dedd',muted:'#484756',secondary:'#eadcff',accent:'#43dedd'}},
+    themePatch:{colors:{background:'#ffffff',surface:'#faf7ff',text:'#14151d',primary:'#02cfcd',muted:'#484756',secondary:'#e2c5fd',accent:'#02cfcd'}},
     nav:nav.map(([slug,en,ru])=>['/'+slug,en,ru]),
     pages:pages.map(([slug,en,ru,d,r,view,key])=>({slug,title:[en,ru],description:[d,r],
       sections:[['hero',{variant:id,props:{prismSlug:slug,prismView:view,prismItem:key,heading:L(en,ru),subheading:L(d,r),
-        prismPromo:L('This week’s edit · Find your everyday routine','Подборка недели · Найдите ежедневный уход'),
+        prismPromo:L('This Week’s Offers','Предложения недели'),
         ...(view==='home'?{image:photo(L,'hero','Selection of skincare products','Подборка средств для ухода'),
-          prismCTA:L('Shop by my skin need','Подобрать уход')}:{}),
+          prismCTA:L('Shop by My Skin Need','Подобрать уход'),prismNote:L('Personalized picks for your routine','Подборка для вашего ухода'),
+          ...Object.fromEntries(['dropper','cream','tube','mist','lotion'].map((key,i)=>['prismPhoto'+i,photo(L,'hero-'+key,['Blue serum','Face cream','Skincare tube','Face mist','Body lotion'][i],['Синяя сыворотка','Крем для лица','Средство в тюбике','Мист для лица','Лосьон для тела'][i])]))}:{}),
       }}]]})),
     collections:[
       collection('products','PRISM products','Товары PRISM',productFields,products.map(([key,en,ru,brand,category,needs,ingredients,price,variants,d,r,inci])=>
@@ -50,6 +51,8 @@ export function registerPrism(core){
   sections.hero.variants.push(id);
   sections.hero.fields.push(
     {key:'prismCTA',label:{en:'Main button label',ru:'Текст главной кнопки'},kind:'text',variants:[id],localized:true},
+    {key:'prismNote',label:{en:'Hero note',ru:'Примечание на главной'},kind:'text',variants:[id],localized:true},
+    ...['Serum','Cream','Tube','Mist','Lotion'].map((en,i)=>({key:'prismPhoto'+i,label:{en,ru:['Сыворотка','Крем','Тюбик','Мист','Лосьон'][i]},kind:'image',variants:[id]})),
     {key:'prismPromo',label:{en:'Promotional strip',ru:'Текст акционной полосы'},kind:'text',variants:[id],localized:true},
   );
   const template={

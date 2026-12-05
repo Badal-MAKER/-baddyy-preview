@@ -16,7 +16,7 @@ const STORES: Record<string, string[]> = {
   'field-standard': ['FIELD', 'STANDARD', 'Common', 'Track', 'Mile', 'Studio', 'Carry', 'System', 'Mesh', 'Runner', 'Suede', 'Archive', 'Transit', 'Vent', 'EU'],
   'object-mobile': ['OBJECT', 'MOBILE', 'OLED', 'USB', 'Bluetooth', 'AAC', 'SBC', 'TPU', 'PD'],
   // Составы — по INCI, латиницей, как на российской маркировке косметики.
-  'prism-beauty': ['PRISM', 'BEAUTY', 'Veil', 'Lab', 'Day', 'Works', 'Aqua', 'glycerin', 'ceramide', 'coco', 'glucoside', 'rosa', 'damascena', 'flower', 'water', 'ascorbyl', 'sodium', 'hyaluronate'],
+  'prism-beauty': ['PRISM', 'BEAUTY', 'Veil', 'Lab', 'Day', 'Works', 'Aqua', 'glycerin', 'ceramide', 'coco', 'glucoside', 'rosa', 'damascena', 'flower', 'water', 'ascorbyl', 'sodium', 'hyaluronate', 'Ricinus', 'communis', 'seed', 'oil', 'candelilla', 'wax', 'color', 'pigments'],
 };
 const files = (dir: string): string[] => readdirSync(dir).flatMap((name) => {
   const path = join(dir, name);

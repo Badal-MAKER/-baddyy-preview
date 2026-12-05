@@ -405,20 +405,20 @@
    "id": "prism-beauty",
    "exports": {
     "html": {
-     "files": 79,
-     "sha256": "f89732d909c4e18b513ac036f0224993ba922f472202ea0cd796971ae91a2f8a"
+     "files": 93,
+     "sha256": "fc786fec6d257592bf47ba50e76de6601c61ee9948665f98f4dba735242955aa"
     },
     "php": {
-     "files": 90,
-     "sha256": "a4e09fa0fab8cb9a7217c57a772159bcdbe86e831ffd5a7ed9f29ab883d0fe40"
+     "files": 104,
+     "sha256": "8e1c1b36de1f37c6f4e271291602e86882827d145a020c136f272d294b16f4af"
     },
     "next": {
-     "files": 58,
-     "sha256": "fc69f4889cf64e363ead22eabea705b09f9d970124ca89b2240936a267888ff6"
+     "files": 64,
+     "sha256": "67b6f54bb4da73dcde2de60941c56a6f8e61b4c1f8ad3b9761178aca29c3505c"
     },
     "php-update": {
-     "files": 89,
-     "sha256": "5bb1a7cd81e2079c5b0fa300f755568a166613a190fc391f36dfdf0a5af1af07"
+     "files": 103,
+     "sha256": "e577c16e27699769eda769527ee1bdfc62e9592f73614c0831f833a7f8e26db8"
     }
    }
   },

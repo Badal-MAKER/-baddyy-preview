@@ -25,7 +25,9 @@ export function runPrism(){
     const shipping=()=>subtotal()>=50||!state.bag.length?0:5;
     const textNode=(tag,copy)=>Object.assign(document.createElement(tag),{textContent:copy});
     const bagSummary=()=>{
-      qs('[data-pb-bag]').textContent=t('Bag','Корзина')+' ('+countBag()+')';
+      const bag=qs('[data-pb-bag]');
+      bag.setAttribute('aria-label',t('Bag','Корзина')+' ('+countBag()+')');
+      bag.innerHTML='<span aria-hidden="true" class="pb-bag-icon"></span><span class="pb-bag-count">'+countBag()+'</span>';
       const total=qs('[data-pb-total]');
       if(total)total.textContent=state.bag.length?t('Subtotal','Товары')+' '+money(subtotal())+' · '+t('Delivery','Доставка')+' '+money(shipping())+' · '+t('Total','Итог')+' '+money(subtotal()+shipping()):t('Your bag is empty.','Корзина пуста.');
     };
@@ -37,6 +39,13 @@ export function runPrism(){
       }
     };
     const filters=qs('[data-pb-form=filters]');
+    const sort=qs('[data-pb-sort]');
+    if(view==='home'){
+      const compact=matchMedia('(max-width:620px)');
+      const fitFilters=()=>{qs('.pb-filters').open=!compact.matches;};
+      fitFilters();
+      compact.addEventListener('change',fitFilters);
+    }
     let suggestion='';
     const filterFields=['query','need','ingredient','brand','budget'];
     const test=(x,f)=>[
@@ -47,6 +56,7 @@ export function runPrism(){
     function applyFilters(){
       const f=Object.fromEntries(new FormData(filters));
       state.filters[slug]=f;
+      sort.value=f.sort;
       const cards=all('[data-pb-card]');
       const entries=cards.map(card=>({card,item:product(card.dataset.pbCard)}));
       if(f.sort==='low')entries.sort((a,b)=>a.item.price-b.item.price);
@@ -74,6 +84,7 @@ export function runPrism(){
       if(view==='finder'&&cfg.needs.some(x=>x.id===need))filters.elements.need.value=need;
       const query=new URLSearchParams(location.search).get('q');
       if(slug==='search'&&query)filters.elements.query.value=query;
+      sort.addEventListener('change',()=>{filters.elements.sort.value=sort.value;applyFilters();});
       applyFilters();
       const position=state.positions[slug];
       if(Number.isFinite(position))requestAnimationFrame(()=>window.scrollTo(0,position));

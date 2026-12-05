@@ -1,4 +1,5 @@
-import { pages as prismPages } from '../catalogue/legacy/prism-beauty/catalogue.js';
+import { storeCover } from './store-previews.js';
+import { actions as prismActions, pages as prismPages } from '../catalogue/legacy/prism-beauty/catalogue.js';
 import { sprintPages } from '../catalogue/legacy/sprint/template.js';
 import { pages as objectPages } from '../catalogue/legacy/object-mobile/catalogue.js';
 import { ru as objectRu } from '../catalogue/legacy/object-mobile/ru.js';
@@ -256,12 +257,13 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         const name = template.name[lang];
         const metadata = previewMetadata[template.id];
         const description = template.description[lang];
+        const cover = storeCover(template.id, lang);
         return hs('li', {className:'baddyy-template-card', children:[
-          metadata && h('img', {src:`./assets/catalogue-2026/thumbnails/${encodeURIComponent(template.id)}.webp`+
-            (template.id==='field-standard'?'?release=full-width-preview':''),
-            ...(template.id==='field-standard'?{width:960,height:480,
-              alt:t('Главная магазина FIELD STANDARD: меню, кобальтовая витрина и новинки','FIELD STANDARD homepage: navigation, cobalt hero and new arrivals')}:{width:640,height:320,alt:''}),
-            decoding:'async', loading:'lazy'}),
+          metadata && h('img', {
+            ...(cover || {src:'./assets/catalogue-2026/thumbnails/'+encodeURIComponent(template.id)+'.webp',width:640,height:320}),
+            alt:cover ? t('Главная страница демо: ', 'Demo homepage: ') + name : '',
+            decoding:'async', loading:'lazy',
+          }),
           hs('div', {className:'baddyy-card-body', children:[
             template.badge && h('p', {className:'baddyy-card-count', children:template.badge[lang]}),
             h('h3', {children:name}),
@@ -287,7 +289,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         ]}),
       !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
     ]}),
-    route.demo && h(['field-standard','object-mobile','sprint','prism-beauty','forgefield'].includes(route.demo.id) ? FieldStandardDemo : Demo, {runtime, jsx, lang, store:route.demo.id==='forgefield'?{id:lang==='ru'?'forgefield/ru':'forgefield',name:'FORGEFIELD',pages:forgefieldPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='prism-beauty'?{id:lang==='ru'?'prism-beauty/ru':'prism-beauty',name:'PRISM BEAUTY',pages:prismPages.map(([slug,en,ru,desc,descRu,view])=>[slug,t(ru,en),t(descRu,desc),view])}:route.demo.id==='sprint'?{id:lang==='ru'?'sprint/ru':'sprint',name:'SPRINT',pages:sprintPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='object-mobile'?{pages:lang==='ru'?objectPages.map(([slug,title,description,...rest])=>[slug,objectRu(title),objectRu(description),...rest]):objectPages,id:lang==='ru'?'object-mobile/ru':'object-mobile',name:'OBJECT MOBILE'}:undefined,tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
+    route.demo && h(['field-standard','object-mobile','sprint','prism-beauty','forgefield'].includes(route.demo.id) ? FieldStandardDemo : Demo, {runtime, jsx, lang, store:route.demo.id==='forgefield'?{id:lang==='ru'?'forgefield/ru':'forgefield',name:'FORGEFIELD',pages:forgefieldPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='prism-beauty'?{id:lang==='ru'?'prism-beauty/ru':'prism-beauty',name:'PRISM BEAUTY',actions:Object.fromEntries(Object.entries(prismActions).map(([view,[en,ru]])=>[view,t(ru,en)])),pages:prismPages.map(([slug,en,ru,desc,descRu,view])=>[slug,t(ru,en),t(descRu,desc),view])}:route.demo.id==='sprint'?{id:lang==='ru'?'sprint/ru':'sprint',name:'SPRINT',pages:sprintPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='object-mobile'?{pages:lang==='ru'?objectPages.map(([slug,title,description,...rest])=>[slug,objectRu(title),objectRu(description),...rest]):objectPages,id:lang==='ru'?'object-mobile/ru':'object-mobile',name:'OBJECT MOBILE'}:undefined,tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
       onUse:() => useTemplate(route.demo)}, route.demo.id),
     selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
       onClose:() => selectTemplate(null), onChoose:selectMode}, selectedTemplate.id)

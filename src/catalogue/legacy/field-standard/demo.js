@@ -1,6 +1,7 @@
 import { pages as fieldPages } from './catalogue.js';
 import { ru } from './ru.js';
 import { keepFrameOutOfHistory } from '../store-frame.js';
+import { storePreviewWidth } from '../../../workspace/store-previews.js';
 
 export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,store}) {
   const {jsx:h,jsxs:hs}=jsx;
@@ -8,8 +9,8 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
   const ruStore=lang==='ru'&&!store;
   const {pages=ruStore?fieldPages.map(([path,title,description,...rest])=>[path,ru(title),ru(description),...rest]):fieldPages,
     id=ruStore?'field-standard/ru':'field-standard',name='FIELD STANDARD'}=store||{};
-  const widthOptions=[390,768,1280];
-  const [width,setWidth]=runtime.useState(()=>matchMedia('(max-width: 767px)').matches?390:1280);
+  const widthOptions=[390,768,storePreviewWidth];
+  const [width,setWidth]=runtime.useState(()=>matchMedia('(max-width: 767px)').matches?390:storePreviewWidth);
   const dialog=runtime.useRef(null);
   const stage=runtime.useRef(null);
   const iframe=runtime.useRef(null);
@@ -18,7 +19,7 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
   const slug=pages.some(([path])=>path===initialPage)?initialPage:'';
   const [visible,setVisible]=runtime.useState(slug);
   const [,screenTitle,screenDescription,view]=pages.find(([path])=>path===visible)||pages[0];
-  const actions=Object.fromEntries(Object.entries({
+  const actions=store?.actions||Object.fromEntries(Object.entries({
     home:['Shop New In','Откройте новинки'],catalog:['Filter by size','Отфильтруйте по размеру'],search:['Search by name or brand','Найдите товар по названию или бренду'],
     brands:['Open a brand','Откройте бренд'],brand:['Open a product','Откройте товар'],product:['Choose a colour and size','Выберите цвет и размер'],
     releases:['Open a release','Откройте релиз'],launch:['Select an available variant or save an alert','Выберите доступный вариант или подпишитесь на поступление'],
