@@ -289,6 +289,10 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         ]}),
       !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
     ]}),
+    !route.catalogue && hs('section', {className:'baddyy-home-ready', 'aria-labelledby':'ready-title', children:[
+      h('h2', {id:'ready-title', children:t('Вот так выглядит готовый сайт.', 'This is what a finished site looks like.')}),
+      action(t('Выбрать шаблон', 'Choose a template'), route.openCatalogue)
+    ]}),
     route.demo && h(['field-standard','object-mobile','sprint','prism-beauty','forgefield'].includes(route.demo.id) ? FieldStandardDemo : Demo, {runtime, jsx, lang, store:route.demo.id==='forgefield'?{id:lang==='ru'?'forgefield/ru':'forgefield',name:'FORGEFIELD',pages:forgefieldPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='prism-beauty'?{id:lang==='ru'?'prism-beauty/ru':'prism-beauty',name:'PRISM BEAUTY',actions:Object.fromEntries(Object.entries(prismActions).map(([view,[en,ru]])=>[view,t(ru,en)])),pages:prismPages.map(([slug,en,ru,desc,descRu,view])=>[slug,t(ru,en),t(descRu,desc),view])}:route.demo.id==='sprint'?{id:lang==='ru'?'sprint/ru':'sprint',name:'SPRINT',pages:sprintPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='object-mobile'?{pages:lang==='ru'?objectPages.map(([slug,title,description,...rest])=>[slug,objectRu(title),objectRu(description),...rest]):objectPages,id:lang==='ru'?'object-mobile/ru':'object-mobile',name:'OBJECT MOBILE'}:undefined,tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
       onUse:() => useTemplate(route.demo)}, route.demo.id),
     selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
