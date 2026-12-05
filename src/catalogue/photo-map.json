@@ -1,5 +1,11 @@
 {
  "forgefield": [],
+ "fieldstand-exhibits": [
+  "src/catalogue/b2b-projects/fieldstand-photos.js"
+ ],
+ "gridform-energy": [
+  "src/catalogue/b2b-projects/gridform-photos.js"
+ ],
  "volume-studio": [
   "src/catalogue/volume/photos.js"
  ],

@@ -44,7 +44,7 @@ export function renderTemplate(id: string) {
 
 const H = (x: string) => createHash('sha256').update(x).digest('hex');
 
-const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['crumb-field','volume-studio'].includes(template.id));
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['crumb-field','volume-studio','fieldstand-exhibits','gridform-energy'].includes(template.id));
 
 describe('HTML каталога = опубликованная сборка', () => {
   it('эталон покрывает весь каталог', () => {

@@ -3,6 +3,7 @@
 // в сжатой сборке (b5, bx, S, bn, bX, cd, bL, bJ, bN), поэтому их файлы перенесены без изменений.
 import { assertSite, BOUND_VARIANTS, buildTemplate, contactForm, h, raw, RENDERERS, SECTION_TYPES, SECTIONS, TEMPLATES, type TemplateInfo } from '../core';
 import { editionTemplates, registerPacks, registerStorePacks, type LegacyCore } from './legacy/register.js';
+import { fieldstandExhibits, gridformEnergy } from './b2b-projects';
 import { volumeStudio } from './volume';
 import { registerTrade, tradeDesk } from './trade';
 import { learnify, registerLearnify } from './learnify';
@@ -49,7 +50,7 @@ export function installCatalogue(): void {
   registerTrade();
   const list = buildCatalogue();
   // Как в main (assets/*/template.js): каждый новый шаблон встаёт первым в своей категории.
-  for (const t of [clarityClinic, learnify, tradeDesk, volumeStudio]) {
+  for (const t of [clarityClinic, learnify, tradeDesk, volumeStudio, gridformEnergy, fieldstandExhibits]) {
     const first = list.findIndex((x) => x.category === t.category);
     list.splice(first < 0 ? list.length : first, 0, t);
   }

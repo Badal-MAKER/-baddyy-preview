@@ -3,6 +3,10 @@ export const storePreviewWidth = 1280;
 export const storePreviewHeight = 640;
 const revision = 'demo-cover-2';
 export const storeCoverRoutes = {
+  'fieldstand-exhibits': 'fieldstand-exhibits',
+  'fieldstand-exhibits-ru': 'fieldstand-exhibits/ru',
+  'gridform-energy': 'gridform-energy',
+  'gridform-energy-ru': 'gridform-energy/ru',
   'volume-studio': 'volume-studio',
   'volume-studio-ru': 'volume-studio/ru',
   'crumb-field': 'crumb-field',
@@ -15,7 +19,7 @@ export const storeCoverRoutes = {
 };
 
 export function storeCover(template, lang) {
-  const key = lang === 'ru' && (template === 'sprint' || template === 'crumb-field' || template === 'volume-studio') ? template + '-ru' : template;
+  const key = lang === 'ru' && (template === 'sprint' || template === 'crumb-field' || template === 'volume-studio' || template === 'fieldstand-exhibits' || template === 'gridform-energy') ? template + '-ru' : template;
   if (!Object.hasOwn(storeCoverRoutes, key)) return null;
   const path = './assets/catalogue-2026/thumbnails/' + key;
   return {
