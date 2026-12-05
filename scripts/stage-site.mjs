@@ -52,7 +52,10 @@ export function stageSite({ root, main, out, clean = true }) {
       code = code.replaceAll(/'B2B (?:19|20|21)'/g, "'B2B 22'")
         .replaceAll(/'(1–6|7–12) of (?:19|20|21)'/g, "'$1 of 22'")
         .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy)')*\]\.includes\(id\)/,
-          "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy'].includes(id)");
+          "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy'].includes(id)")
+        // History restoration can move focus between selectText and sequential typing.
+        .replace(/await search\.selectText\(\);\s+await search\.pressSequentially\('definitely-no-such-template'\);/,
+          "await search.fill('definitely-no-such-template');");
     }
     // build-offline-catalogue appends captureCatalogue written against main's minified names; core exports it here.
     if (name === 'build-offline-catalogue.mjs') code = code.replace(/const captureExport = `[\s\S]*?`;/, "const captureExport = '';");
