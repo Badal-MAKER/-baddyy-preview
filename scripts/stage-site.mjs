@@ -41,7 +41,9 @@ export function stageSite({ root, main, out, clean = true }) {
     if (!name.endsWith('.mjs')) { writeFileSync(file, bytes); continue; }
     // main loads the app from assets/catalogue-2026/start.js; the source app module is the hashed Vite entry.
     // Only this request pattern differs (release-smoke aborts it to test the startup fallback).
-    let code = bytes.toString('utf8').replaceAll('**/assets/catalogue-2026/start.js*', `**/assets/${entry}`);
+    // After a publish main's checks already name an earlier hashed entry; point that at this build's entry too.
+    let code = bytes.toString('utf8').replaceAll('**/assets/catalogue-2026/start.js*', `**/assets/${entry}`)
+      .replace(/\*\*\/assets\/index-[\w-]+\.js/g, `**/assets/${entry}`);
     // build-offline-catalogue appends captureCatalogue written against main's minified names; core exports it here.
     if (name === 'build-offline-catalogue.mjs') code = code.replace(/const captureExport = `[\s\S]*?`;/, "const captureExport = '';");
     writeFileSync(file, code);
