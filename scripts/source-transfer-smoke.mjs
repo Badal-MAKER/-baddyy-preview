@@ -122,9 +122,13 @@ try {
   const frame = dialog.frameLocator('iframe');
   await frame.locator('main').waitFor();
   const historyLength = await templatePage.evaluate(() => history.length);
-  // Как в main: кнопки страниц демо подписаны заголовками страниц.
-  await dialog.getByRole('button', { name: /^Contact/ }).first().click();
+  // Страницы демо выбираются в списке «Preview page», как в демо FIELD STANDARD / PRISM BEAUTY.
+  const pageList = dialog.getByLabel('Preview page');
+  const contact = await pageList.locator('option').evaluateAll(options => options.find(option => /^Contact/.test(option.textContent))?.value);
+  assert.ok(contact);
+  await pageList.selectOption(contact);
   await frame.locator('main').waitFor();
+  assert.match(await dialog.locator('footer strong').textContent(), /^Contact/);
   assert.equal(await templatePage.evaluate(() => history.length), historyLength);
   await templatePage.goBack();
   await dialog.waitFor({ state: 'hidden' });

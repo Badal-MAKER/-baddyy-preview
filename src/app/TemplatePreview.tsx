@@ -8,7 +8,7 @@ import { detailPages, pagePath, renderDocument, t, type DetailPage, type Site, t
 import { SITE_JS, siteCss } from '../export/files';
 import { ensurePhotos } from '../catalogue/photo-loader';
 import { useApp } from './store';
-import { Button, Modal, cls } from './ui';
+
 
 const cache = new Map<string, Site>();
 /** The template as a site in the UI language (built once per template and language). */
@@ -52,11 +52,10 @@ export function TemplateDemo(props: DemoProps) {
   if (status?.id === props.tpl.id && status.ok) return <DemoView {...props} />;
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   return (
-    <Modal title={`${T('Демо', 'Demo')}: ${props.tpl.name[lang]}`} onClose={props.onClose} wide>
-      <p role="status" className="p-8 text-center text-sm text-slate-400">
+    <DemoShell name={props.tpl.name[lang]} label={`${T('Демо', 'Demo')}: ${props.tpl.name[lang]}`} onClose={props.onClose} device={1280} setDevice={() => {}}
+      status={<p role="status" className="baddyy-field-demo-status">
         {failed ? T('Не удалось загрузить фото шаблона. Проверьте соединение и откройте демо снова.', 'Could not load the template photos. Check the connection and open the demo again.') : T('Загружаем фото шаблона…', 'Loading template photos…')}
-      </p>
-    </Modal>
+      </p>} />
   );
 }
 
@@ -64,21 +63,13 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const lang = useApp((s) => s.lang);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const site = templateSite(tpl, lang);
+  const locale = site.meta.defaultLocale;
   const [{ pageIndex, search, detail }, setView] = useState<{ pageIndex: number; search: string; detail?: DetailPage }>(() => ({
     pageIndex: Math.max(0, site.pages.findIndex(page => page.slug === initialPage.replace(/^\/|\/$/g, ''))), search: '',
   }));
   const details = useMemo(() => detailPages(site), [site]);
   const iframe = useRef<HTMLIFrameElement>(null);
-  const [device, setDevice] = useState<number>(1280);
-  const wrap = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(0);
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setW(e!.contentRect.width));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const [device, setDevice] = useState<number>(() => (matchMedia('(max-width: 767px)').matches ? 390 : 1280));
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       const d = e.data as { wbDemo?: number; href?: unknown } | null;
@@ -95,41 +86,82 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
         link.click();
         return;
       }
-      const item = details.find(x => `/${x.page.slug}` === path || pagePath(site, x.page.slug, site.meta.defaultLocale, 'preview').replace(/\/$/, '') === path);
+      const item = details.find(x => `/${x.page.slug}` === path || pagePath(site, x.page.slug, locale, 'preview').replace(/\/$/, '') === path);
       if (item) { setView({ pageIndex: -1, search: destination.search, detail: item }); return; }
-      const i = site.pages.findIndex((p) => pagePath(site, p.slug, site.meta.defaultLocale, 'preview').replace(/\/$/, '') === path || `/${p.slug}` === path);
+      const i = site.pages.findIndex((p) => pagePath(site, p.slug, locale, 'preview').replace(/\/$/, '') === path || `/${p.slug}` === path);
       if (i >= 0) setView({ pageIndex: i, search: destination.search });
     };
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
-  }, [site, details]);
+  }, [site, details, locale]);
   const doc = useMemo(() => pageDoc(site, pageIndex, true, search, detail), [site, pageIndex, search, detail]);
-  const scale = w ? Math.min(1, w / device) : 1;
+  const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
+  const pageName = (p: Site['pages'][number]) => (p.slug ? t(p.title, locale).split(' — ')[0] : T('Главная', 'Home'));
+  const pageText = (page.slug ? t(page.description, locale) : '') || tpl.description[lang];
   return (
-    <Modal title={`${T('Демо', 'Demo')}: ${tpl.name[lang]}`} onClose={onClose} wide>
-      <p className="text-sm text-slate-300">{tpl.description[lang]}</p>
-      {tip ? <p className="mt-2 text-sm">{tip}</p> : null}
-      <p className="mt-1 text-xs text-slate-400">{T('Демо использует пример данных. Формы не отправляются.', 'Demo data is for illustration. Forms are not submitted.')}</p>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <div className="flex flex-wrap gap-1" role="group" aria-label={T('Страница демо', 'Demo page')}>
-          {site.pages.map((p, i) => (
-            <button key={p.id} type="button" onClick={() => setView({ pageIndex: i, search: '' })} aria-pressed={pageIndex === i} className={cls('min-h-9 rounded-md px-2.5 text-xs font-medium ring-1', pageIndex === i ? 'bg-indigo-600 text-white ring-indigo-500' : 'text-slate-300 ring-slate-700')}>{p.slug ? t(p.title, site.meta.defaultLocale).split(' — ')[0] : T('Главная', 'Home')}</button>
-          ))}
-        </div>
-        <span className="flex-1" />
-        <div className="flex gap-1" role="group" aria-label={T('Ширина', 'Width')}>
-          {DEVICES.map(([px, ru, en]) => <button key={px} type="button" onClick={() => setDevice(px)} aria-pressed={device === px} className={cls('min-h-9 rounded-md px-2.5 text-xs font-medium ring-1', device === px ? 'bg-slate-700 text-white ring-slate-500' : 'text-slate-300 ring-slate-700')}>{lang === 'ru' ? ru : en} {px}</button>)}
-        </div>
+    <DemoShell name={tpl.name[lang]} label={`${T('Демо', 'Demo')}: ${tpl.name[lang]}`} onClose={onClose} onUse={onUse} device={device} setDevice={setDevice}
+      pageSelect={
+        <label className="baddyy-field-demo-page">{T('Страница демо', 'Preview page')}
+          <select value={detail ? 'detail' : String(pageIndex)} onChange={(e) => { if (e.target.value !== 'detail') setView({ pageIndex: Number(e.target.value), search: '' }); }}>
+            {site.pages.map((p, i) => <option key={p.id} value={String(i)}>{pageName(p)}</option>)}
+            {detail ? <option value="detail">{t(detail.page.title, locale).split(' — ')[0]}</option> : null}
+          </select>
+        </label>
+      }
+      footer={<p><strong>{pageName(page)} · </strong>{pageText}{tip ? <> {tip}</> : null} <span className="baddyy-field-demo-note">{T('Пример данных, формы не отправляются.', 'Sample data; forms are not submitted.')}</span></p>}
+      frame={(width, height, scale) => (
+        <iframe key={JSON.stringify([lang, pageIndex, search, detail?.page.id])} ref={iframe} title={T('Демо шаблона', 'Template demo')} sandbox="allow-scripts" srcDoc={doc}
+          style={{ width, height, transform: `scale(${scale})` }} />
+      )}
+    />
+  );
+}
+
+type ShellProps = {
+  name: string; label: string; onClose: () => void; onUse?: () => void; device: number; setDevice: (n: number) => void;
+  pageSelect?: ReactNode; footer?: ReactNode; frame?: (width: number, height: number, scale: number) => ReactNode; status?: ReactNode;
+};
+/** One demo window for every template, the same as the FIELD STANDARD / PRISM BEAUTY store demos:
+ * title and close, three equal width buttons, a page list, the scaled page and a footer with "Use template". */
+function DemoShell({ name, label, onClose, onUse, device, setDevice, pageSelect, footer, frame, status }: ShellProps) {
+  const lang = useApp((s) => s.lang);
+  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [bounds, setBounds] = useState({ width: 0, height: 0 });
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null;
+    const el = dialog.current!;
+    if (!el.open) el.showModal();
+    const surface = stage.current!;
+    const measure = () => setBounds({ width: surface.clientWidth, height: surface.clientHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(surface);
+    return () => { ro.disconnect(); el.close(); prev?.focus?.(); };
+  }, []);
+  const scale = Math.min(1, bounds.width / device) || 1;
+  return (
+    <dialog ref={dialog} aria-label={label} className="baddyy-workspace-dialog baddyy-field-demo" onCancel={(e) => { e.preventDefault(); onClose(); }}>
+      <header className="baddyy-field-demo-title">
+        <h2>{name}</h2>
+        <button type="button" className="baddyy-workspace-close" onClick={onClose} aria-label="Close" title={T('Закрыть демо', 'Close demo')}>×</button>
+      </header>
+      <div role="group" aria-label={T('Ширина', 'Width')} className="baddyy-field-demo-widths">
+        {DEVICES.map(([px, ru, en]) => <button key={px} type="button" aria-pressed={device === px} aria-label={`${lang === 'ru' ? ru : en} ${px}`} onClick={() => setDevice(px)}>{lang === 'ru' ? ru : en}</button>)}
       </div>
-      <div ref={wrap} className="mt-3 h-[60vh] overflow-hidden rounded-lg bg-slate-950 ring-1 ring-slate-800">
-        <div className="mx-auto h-full" style={{ width: device * scale }}>
-          <iframe key={JSON.stringify([lang, pageIndex, search, detail?.page.id])} ref={iframe} title={T('Демо шаблона', 'Template demo')} sandbox="allow-scripts" srcDoc={doc} className="origin-top-left border-0 bg-white" style={{ width: device, height: `calc(60vh / ${scale})`, transform: `scale(${scale})` }} />
-        </div>
+      {pageSelect ?? <span />}
+      <div ref={stage} className="baddyy-field-demo-stage">
+        {status ?? (frame && bounds.height ? (
+          <div className="baddyy-field-demo-viewport" style={{ width: Math.min(bounds.width, device), height: bounds.height }}>
+            {frame(device, Math.ceil(bounds.height / scale), scale)}
+          </div>
+        ) : null)}
       </div>
-      <div className="mt-4 flex flex-wrap justify-end gap-2">
-        <Button variant="ghost" onClick={onClose}>{T('Закрыть', 'Close')}</Button>
-        <Button onClick={onUse}>{T('Использовать шаблон', 'Use template')}</Button>
-      </div>
-    </Modal>
+      <footer className="baddyy-field-demo-footer">
+        {footer ?? <span />}
+        {onUse ? <button type="button" className="baddyy-workspace-choice" onClick={onUse}>{T('Использовать шаблон', 'Use template')}</button> : null}
+      </footer>
+    </dialog>
   );
 }

@@ -4,7 +4,7 @@ import { pages as objectPages } from '../catalogue/legacy/object-mobile/catalogu
 import { ru as objectRu } from '../catalogue/legacy/object-mobile/ru.js';
 import { FieldStandardDemo } from '../catalogue/legacy/field-standard/demo.js';
 import { pages as fieldPages } from '../catalogue/legacy/field-standard/catalogue.js';
-import { ForgefieldDemo } from '../catalogue/legacy/forgefield/demo.js';
+import { forgefieldPages } from '../catalogue/legacy/forgefield/template.js';
 import { WorkspaceMode, applyWorkspaceMode } from './workspace-mode.js';
 import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
 import { previewMetadata as agencyPreviews } from '../catalogue/legacy/agency/preview-metadata.js';
@@ -287,7 +287,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         ]}),
       !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
     ]}),
-    route.demo && h(['field-standard','object-mobile','sprint','prism-beauty'].includes(route.demo.id) ? FieldStandardDemo : route.demo.id==='forgefield' ? ForgefieldDemo : Demo, {runtime, jsx, lang, store:route.demo.id==='prism-beauty'?{id:lang==='ru'?'prism-beauty/ru':'prism-beauty',name:'PRISM BEAUTY',pages:prismPages.map(([slug,en,ru,desc,descRu,view])=>[slug,t(ru,en),t(descRu,desc),view])}:route.demo.id==='sprint'?{id:lang==='ru'?'sprint/ru':'sprint',name:'SPRINT',pages:sprintPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='object-mobile'?{pages:lang==='ru'?objectPages.map(([slug,title,description,...rest])=>[slug,objectRu(title),objectRu(description),...rest]):objectPages,id:lang==='ru'?'object-mobile/ru':'object-mobile',name:'OBJECT MOBILE'}:undefined,tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
+    route.demo && h(['field-standard','object-mobile','sprint','prism-beauty','forgefield'].includes(route.demo.id) ? FieldStandardDemo : Demo, {runtime, jsx, lang, store:route.demo.id==='forgefield'?{id:lang==='ru'?'forgefield/ru':'forgefield',name:'FORGEFIELD',pages:forgefieldPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='prism-beauty'?{id:lang==='ru'?'prism-beauty/ru':'prism-beauty',name:'PRISM BEAUTY',pages:prismPages.map(([slug,en,ru,desc,descRu,view])=>[slug,t(ru,en),t(descRu,desc),view])}:route.demo.id==='sprint'?{id:lang==='ru'?'sprint/ru':'sprint',name:'SPRINT',pages:sprintPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='object-mobile'?{pages:lang==='ru'?objectPages.map(([slug,title,description,...rest])=>[slug,objectRu(title),objectRu(description),...rest]):objectPages,id:lang==='ru'?'object-mobile/ru':'object-mobile',name:'OBJECT MOBILE'}:undefined,tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
       onUse:() => useTemplate(route.demo)}, route.demo.id),
     selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
       onClose:() => selectTemplate(null), onChoose:selectMode}, selectedTemplate.id)
