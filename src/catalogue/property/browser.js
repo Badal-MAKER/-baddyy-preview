@@ -519,7 +519,18 @@ function mountProperty(root) {
       if(!state.compare.length){message(t('Choose properties first.','Сначала выберите объекты.'));return;}
       const params={items:state.compare.join(','),...(dock?{fit:JSON.stringify(state.criteria)}:{start:state.filters.start,end:state.filters.end})};
       const path=href('compare',params);
-      const url=location.protocol.startsWith('http')?new URL(path,location.href).href:path;
+      const host=document.querySelector('[data-property-demo-host]')?.dataset.propertyDemoHost;
+      let url=location.protocol.startsWith('http')?new URL(path,location.href).href:path;
+      if(host){
+        const target=new URL(decodeURIComponent(host));
+        target.search='';
+        target.hash='';
+        target.searchParams.set('view','templates');
+        target.searchParams.set('niche','realestate');
+        target.searchParams.set('demo','template:'+c.id);
+        target.searchParams.set('demoPage','compare?'+new URLSearchParams(params));
+        url=target.href;
+      }
       navigator.clipboard?.writeText(url)?.catch(()=>{});
       const field=el('input',null,{value:url,readonly:true,'aria-label':t('Comparison link','Ссылка на сравнение')});
       put('status',field);field.select();return;
