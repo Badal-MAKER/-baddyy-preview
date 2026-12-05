@@ -47,7 +47,8 @@ export function pageDoc(site: Site, pageIndex: number, withScript: boolean, sear
   }
   // The site script runs in the demo too (quiz, search, schedule filter, shop builder); storage is unavailable in the
   // sandboxed frame, so it works in memory. DEMO_JS keeps links and submits inside the demo.
-  return withScript ? html.replace('</body>', `<script>${DEMO_JS(!statefulDemo(site.meta.templateId))}</script><script data-demo-search="${encodeURIComponent(search)}">${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
+  const demoHost = isPropertyTemplate(site.meta.templateId) && typeof location !== 'undefined' ? ` data-property-demo-host="${encodeURIComponent(location.href)}"` : '';
+  return withScript ? html.replace('</body>', `<script>${DEMO_JS(!statefulDemo(site.meta.templateId))}</script><script data-demo-search="${encodeURIComponent(search)}"${demoHost}>${SITE_JS.replace(/<\/script/gi, '<\\/script')}</script></body>`) : html;
 }
 
 const DEVICES = [[390, 'Телефон', 'Phone'], [768, 'Планшет', 'Tablet'], [1280, 'Компьютер', 'Desktop']] as const;
@@ -83,9 +84,13 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const [locale, setLocale] = useState(site.meta.defaultLocale);
   const frameState = useRef('');
   const [initialFrameState, setInitialFrameState] = useState('');
-  const [{ pageIndex, search, detail }, setView] = useState<{ pageIndex: number; search: string; detail?: DetailPage }>(() => ({
-    pageIndex: Math.max(0, site.pages.findIndex(page => page.slug === initialPage.replace(/^\/|\/$/g, ''))), search: '',
-  }));
+  const [{ pageIndex, search, detail }, setView] = useState<{ pageIndex: number; search: string; detail?: DetailPage }>(() => {
+    const [slug, query] = isPropertyTemplate(tpl.id) ? initialPage.split('?', 2) : [initialPage];
+    return {
+      pageIndex: Math.max(0, site.pages.findIndex(page => page.slug === (slug ?? '').replace(/^\/|\/$/g, ''))),
+      search: query && query.length <= 4096 ? '?' + query : '',
+    };
+  });
   const details = useMemo(() => detailPages(site), [site]);
   const iframe = useRef<HTMLIFrameElement>(null);
   const [device, setDevice] = useState<number>(() => (matchMedia('(max-width: 767px)').matches ? 390 : 1280));
