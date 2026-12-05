@@ -49,7 +49,7 @@ const title = field('title','Name','Название','text',true);
 const summary = field('summary','Description','Описание','richtext',true);
 
 export function crumbDraft(L) {
-  const sizes={drink:[409,302],cafe:[1672,468],catering:[1672,469],pepper:[1536,510],board:[1536,508]};
+  const sizes={drink:[409,302],cafe:[1672,468],catering:[1672,469],pepper:[1536,510],board:[1536,508],'market-cafe':[1440,480],'orchard-cafe':[1440,480]};
   const photo = (key,en,ru) => {
     const [width,height]=sizes[key]||[887,443];
     return {src:photoPath(key),alt:L(en,ru),width,height};
@@ -106,8 +106,8 @@ export function crumbDraft(L) {
         field('extras','Extras, Name | surcharge, one per line','Добавки, название | доплата, по строкам','richtext',true),
       ],dishes.map(([key,en,ru,d,r,category,price,art,places,a,b])=>[key,{
         title:L(en,ru),summary:L(d,r),category,price,image:photo(art,en,ru),allergens:L(a,b),cafes:places,active:true,
-        variants:category==='drinks'?L('Hot | 0\nIced | 0.5','Горячий | 0\nСо льдом | 0.5'):L('Classic | 0\nLarge | 2','Обычная | 0\nБольшая | 2'),
-        extras:category==='drinks'?L('Extra espresso | 1','Дополнительный эспрессо | 1'):L('Herb dressing | 0.75','Соус с травами | 0.75'),
+        variants:category==='drinks'?L('Hot | 0\nIced | 0.5','Горячий | 0\nСо льдом | 0.5'):category==='sandwiches'?L('Whole | 0\nHalf | -2','Целая | 0\nПоловина | -2'):L('Classic | 0\nLarge | 2','Обычная | 0\nБольшая | 2'),
+        extras:category==='drinks'?L('Extra espresso | 1','Дополнительный эспрессо | 1'):category==='sandwiches'?L('Herb dressing | 0.75\nCheese | 1\nAvocado | 1.5\nExtra roasted pepper | 0.75','Соус с травами | 0.75\nСыр | 1\nАвокадо | 1.5\nДополнительный печёный перец | 0.75'):L('Herb dressing | 0.75','Соус с травами | 0.75'),
       }])),
       collection('cafes','Cafés & fulfilment','Кафе и получение',[
         title,field('address','Address','Адрес','text',true),field('hours','Hours','Часы','text',true),
@@ -115,13 +115,14 @@ export function crumbDraft(L) {
         field('surcharge','Local price adjustment, USD','Местная надбавка, USD','number'),
         field('services','Services and pickup instructions','Услуги и правила выдачи','richtext',true),field('image','Location photo','Фото кафе','image'),
       ],cafes.map(([key,en,ru,a,b,h,i,slots,delivery,surcharge])=>[key,{
-        title:L(en,ru),address:L(a,b),hours:L(h,i),slots,delivery,surcharge,image:photo('cafe',en,ru),
+        title:L(en,ru),address:L(a,b),hours:L(h,i),slots,delivery,surcharge,image:photo({market:'market-cafe',orchard:'orchard-cafe'}[key]||'cafe',en,ru),
         services:L('Counter pickup. Give the team your order number.','Самовывоз у стойки. Назовите номер заказа.'),
       }])),
       collection('sets','Catering sets','Наборы кейтеринга',[title,summary,field('price','Price per person','Цена за гостя','number'),
         field('minimum','Minimum guests','Минимум гостей','number'),field('lead','Lead time, days','Подготовка, дней','number'),field('image','Set photo','Фото набора','image')],[
         ['field-board',{title:L('Field Lunch Board','Обеденный сет Field'),summary:L('Ciabatta halves, seasonal soup and little almond pastries.','Половинки чиабатты, сезонный суп и мини-круассаны.'),price:15,minimum:8,lead:2,image:photo('board','Field Lunch Board','Обеденный сет Field')}],
         ['morning-board',{title:L('Bakery Breakfast','Завтрак из пекарни'),summary:L('Croissants, fruit and a flask of coffee.','Круассаны, фрукты и термос кофе.'),price:11,minimum:6,lead:1,image:photo('bakery','Bakery Breakfast','Завтрак из пекарни')}],
+        ['seasonal-board',{title:L('Seasonal Lunch','Сезонный обед'),summary:L('Roasted pepper ciabatta and the soup of the season.','Чиабатта с печёным перцем и сезонный суп.'),price:13,minimum:8,lead:2,image:photo('pepper','Seasonal Lunch','Сезонный обед')}],
       ]),
       collection('choices','Lunch options','Настройки обеда',[title,field('group','Group: side or extra','Группа: side или extra'),field('price','Surcharge, USD','Доплата, USD','number')],[
         ['bread',{title:L('Country bread','Деревенский хлеб'),group:'side',price:0}],

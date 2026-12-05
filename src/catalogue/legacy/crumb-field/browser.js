@@ -48,9 +48,14 @@ export function runCrumb() {
   const pairPrice=pair=>Math.max(0,pairItems(pair).reduce((sum,x)=>sum+charge(x),0)-
     number(rule('pair')?.price)+number(choice(pair.side)?.price)+number(choice(pair.extra)?.price));
   const validPair=pair=>pairItems(pair).every(item=>visibleDish(item))&&!!choice(pair.side);
+  const dishExtras=(line,item=dish(line.id))=>{
+    const ids=line.extras||[line.extra];
+    return (item?.extras||[]).filter(extra=>ids.includes(extra.id));
+  };
+  const dishLine=data=>({type:'dish',id:key,variant:data.get('variant'),extras:data.getAll('extra')});
   const dishPrice=line=>{
     const item=dish(line.id);
-    return charge(item)+number(item?.variants.find(x=>x.id===line.variant)?.price)+number(item?.extras.find(x=>x.id===line.extra)?.price);
+    return Math.max(0,charge(item)+number(item?.variants.find(x=>x.id===line.variant)?.price)+dishExtras(line,item).reduce((sum,extra)=>sum+extra.price,0));
   };
   const linePrice=line=>line.type==='pair'?pairPrice(line.pair):dishPrice(line);
   const validLine=line=>line.type==='pair'?validPair(line.pair):visibleDish(dish(line.id));
@@ -58,7 +63,7 @@ export function runCrumb() {
   const total=()=>subtotal()+(state.bag.length&&state.method==='delivery'?number(rule('delivery')?.price):0);
   const orderName=line=>line.type==='pair'
     ?[...pairItems(line.pair),choice(line.pair.side),choice(line.pair.extra)].filter(Boolean).map(x=>x.title).join(' + ')
-    :[dish(line.id)?.title,dish(line.id)?.variants.find(x=>x.id===line.variant)?.title,dish(line.id)?.extras.find(x=>x.id===line.extra)?.title].filter(Boolean).join(' · ');
+    :[dish(line.id)?.title,dish(line.id)?.variants.find(x=>x.id===line.variant)?.title,...dishExtras(line).map(extra=>extra.title)].filter(Boolean).join(' · ');
   const node=(tag,text,cls)=>{
     const element=document.createElement(tag);
     if(text) element.textContent=text;
@@ -129,8 +134,7 @@ export function runCrumb() {
     const dishForm=form('dish');
     const item=dish(key);
     if(!dishForm||!item) return;
-    const fields=dishForm.elements;
-    out('dish-price',money(dishPrice({id:key,variant:fields.variant.value,extra:fields.extra.value})));
+    out('dish-price',money(dishPrice(dishLine(new FormData(dishForm)))));
     dishForm.querySelector('[type=submit]').disabled=!visibleDish(item);
     const favorite=$('[data-cf-action=favorite]');
     favorite.setAttribute('aria-pressed',String(state.favorites.includes(key)));
@@ -153,7 +157,7 @@ export function runCrumb() {
         if(!candidate) continue;
         row.append(button(t('Replace with ','Заменить на ')+candidate.title,()=>{
           if(line.type==='pair') line.pair[name]=candidate.id;
-          else {line.id=candidate.id;line.variant=candidate.variants[0]?.id||'';line.extra='';}
+          else {line.id=candidate.id;line.variant=candidate.variants[0]?.id||'';line.extras=[];delete line.extra;}
           save();
           refreshBag();
         }));
@@ -204,6 +208,7 @@ export function runCrumb() {
     const label=money(set.price)+t(' per guest · ',' за гостя · ')+money(set.price*guests)+
       t(' total · Minimum ',' всего · Минимум ')+minimum+t(' guests · Lead time ',' гостей · Подготовка ')+set.lead+t(' days',' дн.');
     out('catering-price',label);
+    for(const control of all('[data-cf-action=catering-set]')) control.setAttribute('aria-pressed',String(control.dataset.set===set.id));
     return {set,guests,minimum,label};
   }
   function renderOrder(){
@@ -216,8 +221,22 @@ export function runCrumb() {
       ?[t('Accepted','Принят'),t('In the kitchen','На кухне'),t('Out for delivery','В пути'),t('Delivered','Доставлен')]
       :[t('Accepted','Принят'),t('In the kitchen','На кухне'),t('Ready for pickup','Готов к выдаче'),t('Collected','Получен')];
     out('tracking',order?t('Demo update · ','Демо-уведомление · ')+statuses[order.stage]:'');
+    const timeline=slot('timeline');
+    if(timeline){
+      timeline.replaceChildren(...(order?statuses.map((label,index)=>{
+        const step=node('li',label,index<order.stage?'cf-step-complete':'');
+        if(index===order.stage) step.setAttribute('aria-current','step');
+        return step;
+      }):[]));
+      timeline.hidden=!order;
+    }
+    const pickupReady=order?.method==='pickup'&&order.stage===2;
+    out('tracking-title',pickupReady?t('Ready for pickup','Заказ готов'):(statuses[order?.stage]||''));
     const advance=$('[data-cf-action=advance]');
-    if(advance) advance.disabled=!order||order.stage>=statuses.length-1;
+    if(advance){
+      advance.disabled=!order||order.stage>=statuses.length-1;
+      advance.textContent=pickupReady?t('Collect order','Забрать заказ'):t('Advance demo status','Следующий статус в демо');
+    }
     const history=slot('history');
     if(history){
       history.replaceChildren(...state.history.map(row=>node('p',[row.id,row.date,row.cafe,money(row.total)].join(' · '))));
@@ -260,11 +279,19 @@ export function runCrumb() {
     const link=event.target.closest('a');
     if(link?.dataset.cfSelectCafe) {state.pendingCafe=link.dataset.cfSelectCafe;save();}
     if(link?.dataset.cfMethod) {state.pendingMethod=link.dataset.cfMethod;save();}
-    const action=event.target.closest('[data-cf-action]')?.dataset.cfAction;
+    const control=event.target.closest('[data-cf-action]');
+    const action=control?.dataset.cfAction;
     if(action==='favorite'){
       state.favorites=state.favorites.includes(key)?state.favorites.filter(id=>id!==key):[...state.favorites,key];
       save();
       renderDish();
+    }
+    if(action==='catering-set'){
+      const setup=form('catering');
+      setup.elements.set.value=control.dataset.set;
+      cateringCost();
+      if(setup.elements.date.value<setup.elements.date.min) setup.elements.date.value=setup.elements.date.min;
+      setup.elements.set.focus();
     }
     if(action==='pass'){state.pass=!state.pass;save();renderAccount();}
     if(action==='advance'&&state.history[0]){state.history[0].stage++;save();renderOrder();}
@@ -299,14 +326,15 @@ export function runCrumb() {
     const kind=current.dataset.cfForm;
     if(!kind) return;
     event.preventDefault();
-    const fields=Object.fromEntries(new FormData(current));
+    const data=new FormData(current);
+    const fields=Object.fromEntries(data);
     if(kind==='search'){
       state.query=fields.q;
       save();
       follow('nav a[href*="menu"]');
     }
     if(kind==='pair'&&validPair(state.pair)) add({type:'pair',pair:{...state.pair}});
-    if(kind==='dish'&&visibleDish(dish(key))) add({type:'dish',id:key,variant:fields.variant,extra:fields.extra});
+    if(kind==='dish'&&visibleDish(dish(key))) add(dishLine(data));
     if(kind==='pickup'){
       if(!availableTimes(fields.cafe,fields.method,fields.date).includes(fields.time)){
         out('pickup-notice',t('Choose an available time.','Выберите доступное время.'));

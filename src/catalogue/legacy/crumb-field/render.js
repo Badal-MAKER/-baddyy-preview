@@ -16,16 +16,16 @@ export function makeCrumbRenderer(h,raw,css,script) {
     const img=(value,alt)=>value?.src?h('img',{src:ctx.asset(value.src),alt:str(value.alt)||alt}):null;
     const slot=(name,tag='div',attributes)=>h(tag,{'data-cf-slot':name,...attributes});
     const values=value=>String(value||'').split(',').map(x=>x.trim()).filter(Boolean);
-    const options=value=>str(value).split(/\r?\n/).map((row,index)=>{
+    const options=(value,minimum=0)=>str(value).split(/\r?\n/).map((row,index)=>{
       const [label,price]=row.split('|');
-      return {id:String(index),title:label.trim(),price:Math.max(0,Number(price)||0)};
+      return {id:String(index),title:label.trim(),price:Math.max(minimum,Number(price)||0)};
     }).filter(x=>x.title);
     const list=name=>(ctx.site.collections.find(x=>x.id==='crumb-'+name)?.items||[]).filter(x=>!x.draft).map(x=>({
       ...x.data,id:x.slug,title:str(x.data.title),summary:str(x.data.summary),
     }));
     const categories=list('categories');
     const dishes=list('dishes').map(x=>({
-      ...x,active:x.active!==false&&x.active!=='false',allergens:str(x.allergens),cafes:values(x.cafes),variants:options(x.variants),extras:options(x.extras),
+      ...x,active:x.active!==false&&x.active!=='false',allergens:str(x.allergens),cafes:values(x.cafes),variants:options(x.variants,-10000),extras:options(x.extras),
     }));
     const cafes=list('cafes').map(x=>({
       ...x,delivery:x.delivery===true||x.delivery==='true',address:str(x.address),hours:str(x.hours),services:str(x.services),slots:values(x.slots),
@@ -41,6 +41,10 @@ export function makeCrumbRenderer(h,raw,css,script) {
     const description=()=>h('p',ctx.field(section,'subheading'),ctx.text(section,'subheading',p.subheading));
     const input=(name,label,attrs={})=>h('label',null,label,h('input',{name,...attrs}));
     const select=(name,label,rows=[])=>h('label',null,label,h('select',{name,required:!rows.some(row=>row.id==='')},rows.map(x=>h('option',{value:x.id},x.title))));
+    const optionGroup=(name,label,rows,type)=>rows.length?h('fieldset',{class:'cf-option-group'},
+      h('legend',null,label),div('cf-option-list '+(type==='radio'?'cf-radio-pills':'cf-addon-checks'),rows.map((row,index)=>
+        h('label',null,h('input',{name,type,value:row.id,checked:type==='radio'&&index===0}),
+          h('span',null,row.title,row.price?' · '+(row.price>0?'+':'−')+money(Math.abs(row.price)):''))))):null;
     const cta=label=>str(p.crumbCTA)||label;
     const submit=label=>h('button',{type:'submit',class:primary},view==='home'?label:cta(label));
     const form=(name,...children)=>h('form',{'data-cf-form':name,class:'cf-form'},...children);
@@ -72,6 +76,7 @@ export function makeCrumbRenderer(h,raw,css,script) {
           link('pickup',t('Choose this café','Выбрать кафе'),primary,{'data-cf-select-cafe':x.id})))));
     const shortLink=(route,label,symbol)=>link(route,[icon(symbol,'cf-icon'),h('strong',null,label),h('span',{'aria-hidden':'true'},'→')],'cf-navigation-card');
 
+    const giftPreview=()=>div('cf-gift-card',icon('leaf','cf-mark'),h('strong',null,'CRUMB & FIELD'),h('span',null,t('Gift card','Подарочная карта')));
     const pair=()=>div(view==='lunch'?'cf-lunch cf-lunch-standalone':'cf-lunch',
       div('cf-lunch-intro',h('p',{class:'cf-kicker'},t('BUILD YOUR LUNCH','СОБЕРИТЕ ОБЕД')),
         h('h2',ctx.field(section,'crumbLunchTitle'),str(p.crumbLunchTitle)||t('Create your perfect pair.','Соберите свой обед.')),
@@ -113,7 +118,7 @@ export function makeCrumbRenderer(h,raw,css,script) {
         div('cf-panel cf-product-details',
           h('h2',null,t('Ingredients & allergens','Состав и аллергены')),h('p',null,item.summary),
           detail('shield',item.allergens),h('p',{'data-cf-availability':item.id,class:'cf-availability'}),
-          form('dish',select('variant',t('Variant','Вариант'),item.variants),select('extra',t('Extra','Добавка'),[{id:'',title:t('None','Без добавки')},...item.extras]),
+          form('dish',optionGroup('variant',t('Variant','Вариант'),item.variants,'radio'),optionGroup('extra',t('Extras','Добавки'),item.extras,'checkbox'),
             div('cf-form-action',slot('dish-price','output'),submit(t('Add to bag','В корзину')))),
           action('favorite',t('Save to favourites','В избранное'),{'aria-pressed':'false'}))):null,
       locations:()=>[div('cf-filter',input('search',t('Search by café or address','Поиск по кафе или адресу'),{type:'search','data-cf-search':'locations'})),
@@ -145,13 +150,17 @@ export function makeCrumbRenderer(h,raw,css,script) {
           detail('lock',t('Demo payment · no card details required.','Демо-оплата · данные карты не нужны.')))),
       confirmation:()=>div('cf-receipt',icon('check','cf-receipt-icon'),slot('receipt'),
         link('status',cta(t('Track order','Следить за заказом')),primary),link('help',t('Order help','Помощь с заказом'))),
-      status:()=>div('cf-receipt',icon('clock','cf-receipt-icon'),slot('receipt'),slot('tracking','p',{role:'status'}),
-        action('advance',t('Advance demo status','Следующий статус в демо')),link('help',t('Get help','Помощь'))),
+      status:()=>div('cf-tracking-layout',
+        div('cf-panel cf-tracking-panel',slot('tracking-title','h2'),slot('receipt'),slot('tracking','p',{role:'status'}),
+          slot('timeline','ol',{'aria-label':t('Order progress','Ход заказа')}),
+          div('cf-tracking-actions',action('advance',t('Advance demo status','Следующий статус в демо'),{class:primary}),link('help',t('Get help','Помощь')))),
+        div('cf-tracking-art',img(categories.find(x=>x.id==='bakery')?.image,t('Bakery pastry','Выпечка')))),
       catering:()=>div('cf-transaction cf-catering',
-        div('cf-set-grid',sets.map(x=>h('article',{class:'cf-card'},img(x.image,x.title),
+        div('cf-set-grid',sets.map((x,index)=>h('article',{class:'cf-card'+(index?' cf-set-compact':'')},img(x.image,x.title),
           div('cf-card-copy',h('h2',null,x.title),h('p',null,x.summary),
             h('strong',null,money(x.price),t(' per guest',' за гостя')),
-            h('p',null,t('Guests from ','Гостей от '),x.minimum,' · ',x.lead,t(' days’ notice',' дн. подготовки')))))),
+            h('p',null,t('Guests from ','Гостей от '),x.minimum,' · ',x.lead,t(' days’ notice',' дн. подготовки')),
+            action('catering-set',t('Choose set','Выбрать набор'),{'data-set':x.id,'aria-pressed':'false','aria-label':t('Choose set: ','Выбрать набор: ')+x.title}))))),
         form('catering',h('h2',null,t('Plan your catering','Спланируйте кейтеринг')),
           div('cf-field-pair',select('set',t('Your spread','Набор'),sets),input('guests',t('Guests','Гости'),{type:'number',min:1,max:250,value:8,required:true})),
           div('cf-field-pair',input('date',t('Event date','Дата события'),{type:'date',required:true}),
@@ -161,9 +170,14 @@ export function makeCrumbRenderer(h,raw,css,script) {
           link('catering-confirmation',t('Catering request','Заявка на кейтеринг'),'',{'data-cf-catering-confirm':'',hidden:true}))),
       'catering-confirmation':()=>div('cf-receipt',icon('check','cf-receipt-icon'),status('catering-receipt'),
         link('catering',t('Back to catering','Назад к кейтерингу'),primary)),
-      rewards:()=>div('cf-transaction',div('cf-panel',h('h2',null,t('Earn points at our cafés','Копите баллы в наших кафе')),
-        h('p',null,rules.find(x=>x.id==='points')?.summary),link('account',cta(t('Open your account','Открыть аккаунт')),primary)),
-        panel(t('Your points','Ваши баллы'),status('points'))),
+      rewards:()=>div('cf-transaction cf-rewards-layout',
+        div('cf-navigation-grid',div('cf-member-card',icon('leaf','cf-mark'),h('strong',null,'CRUMB & FIELD'),
+          h('p',null,t('Field Rewards','Бонусы Field')),status('points')),
+          panel(t('Earn points at our cafés','Копите баллы в наших кафе'),h('p',null,rules.find(x=>x.id==='points')?.summary),
+            link('account',cta(t('Open your account','Открыть аккаунт')),primary))),
+        div('cf-navigation-grid',shortLink('favorites',t('Favourites','Избранное'),'heart'),
+          shortLink('history',t('Order history','История заказов'),'clock'),
+          link('gifts',giftPreview(),'cf-gift-link'))),
       account:()=>div('cf-transaction',
         div('cf-navigation-grid',shortLink('history',t('Order history','История заказов'),'clock'),
           shortLink('favorites',t('Favourites','Избранное'),'heart'),shortLink('rewards',t('Rewards','Бонусы'),'star')),
@@ -176,7 +190,7 @@ export function makeCrumbRenderer(h,raw,css,script) {
           input('recipient',t('Recipient email','Почта получателя'),{type:'email',required:true,maxlength:120}),
           select('amount',t('Gift amount','Номинал'),[15,25,50].map(x=>({id:x,title:money(x)}))),
           submit(t('Create demo gift card','Создать демо-карту')),status('gift-receipt')),
-        div('cf-gift-card',icon('leaf','cf-mark'),h('strong',null,'CRUMB & FIELD'),h('span',null,t('Gift card','Подарочная карта')))),
+        giftPreview()),
       help:()=>div('cf-faq',
         h('details',null,h('summary',null,t('What if my café changes?','Что произойдёт при смене кафе?')),
           h('p',null,t('The menu, price and time are checked again. Review any suggested replacements in your bag.','Меню, цена и время проверяются повторно. Посмотрите предложенные замены в корзине.'))),

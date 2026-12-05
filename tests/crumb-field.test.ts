@@ -12,7 +12,7 @@ describe('CRUMB & FIELD', () => {
     const site = template.build({ locales: [locale, other] });
     expect(site.meta.defaultLocale).toBe(locale);
     expect(site.meta.locales).toEqual([locale, other]);
-    expect(site.assets).toHaveLength(9);
+    expect(site.assets).toHaveLength(11);
 
     const dishes = site.collections.find(collection => collection.id === 'crumb-dishes')!;
     const firstDish = dishes.items[0]!;
