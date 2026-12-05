@@ -7,6 +7,7 @@ import { PLANS } from '../billing';
 import { blankTemplate, emptyCanvas, TEMPLATES, type TemplateInfo } from '../core';
 import { BaddyyCatalogue, useCatalogueRoute } from '../workspace/catalogue-view.js';
 import { DeleteProjectButton } from '../workspace/delete-project-button.js';
+import { BaddyyFooter, StorageNotice } from '../workspace/site-footer.js';
 import { createFromTemplate, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, refreshProjects, requireFeature, setPreferences, toast, useApp } from './store';
 import { Badge, Button, Field, Modal, Textarea, cls } from './ui';
 import { TemplateDemo } from './TemplatePreview';
@@ -92,6 +93,8 @@ export function Projects() {
         <BaddyyCatalogue runtime={React} jsx={jsxRuntime} route={catalogueRoute} templates={TEMPLATES} niches={NICHES} lang={lang} projects={projects}
           openProject={openProject} createProject={createFromTemplate} Demo={TemplateDemo} />
       </main>
+      {__WB_SHELL__ === 'web' ? <BaddyyFooter runtime={React} jsx={jsxRuntime} lang={lang} route={catalogueRoute} niches={NICHES} templates={TEMPLATES} /> : null}
+      {__WB_SHELL__ === 'web' && !catalogueRoute.demo ? <StorageNotice runtime={React} jsx={jsxRuntime} lang={lang} /> : null}
       {aiOpen ? <AiBrief onClose={() => setAiOpen(false)} /> : null}
     </div>
   );

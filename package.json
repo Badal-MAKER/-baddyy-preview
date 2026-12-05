@@ -1,7 +1,7 @@
 {
   "name": "webstudio-baddyy",
   "productName": "webstudio Baddyy",
-  "description": "webstudio Baddyy \u2014 offline website studio: templates, local AI assistant, /admin, HTML / PHP / Next.js export and a Google-grade QA auditor.",
+  "description": "webstudio Baddyy — offline website studio: templates, local AI assistant, /admin, HTML / PHP / Next.js export and a Google-grade QA auditor.",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -34,7 +34,8 @@
     "build:all": "npm run build && npm run build:windows && npm run build:mobile && node scripts/check-bundles.mjs",
     "check:bundles": "node scripts/check-bundles.mjs",
     "license": "node scripts/issue-license.mjs",
-    "e2e:scenarios": "npm run build && node scripts/e2e-scenarios.mjs"
+    "e2e:scenarios": "npm run build && node scripts/e2e-scenarios.mjs",
+    "build:info": "node scripts/build-info-pages.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
