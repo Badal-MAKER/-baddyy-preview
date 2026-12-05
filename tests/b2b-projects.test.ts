@@ -10,6 +10,13 @@ const cases = [
 ] as const;
 
 describe('B2B project templates', () => {
+  it('lists newer releases before FORGEFIELD', () => {
+    const b2b = TEMPLATES.filter(template => template.category === 'b2b');
+    expect(b2b.slice(0, 4).map(template => template.id)).toEqual([
+      'fieldstand-exhibits', 'gridform-energy', 'volume-studio', 'forgefield',
+    ]);
+  });
+
   it.each(cases)('%s has bilingual detail pages, editable content and exports its project flow', (id, detail, flow, pages) => {
     const template = TEMPLATES.find(x => x.id === id)!;
     expect(template.category).toBe('b2b');

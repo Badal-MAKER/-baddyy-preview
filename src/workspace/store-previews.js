@@ -14,19 +14,23 @@ export const storeCoverRoutes = {
   'prism-beauty': 'prism-beauty',
   'object-mobile': 'object-mobile',
   'field-standard': 'field-standard',
+  forgefield: 'forgefield',
+  'forgefield-ru': 'forgefield/ru',
   sprint: 'sprint',
   'sprint-ru': 'sprint/ru',
 };
 
 export function storeCover(template, lang) {
-  const key = lang === 'ru' && (template === 'sprint' || template === 'crumb-field' || template === 'volume-studio' || template === 'fieldstand-exhibits' || template === 'gridform-energy') ? template + '-ru' : template;
+  const russian = template + '-ru';
+  const key = lang === 'ru' && Object.hasOwn(storeCoverRoutes, russian) ? russian : template;
   if (!Object.hasOwn(storeCoverRoutes, key)) return null;
   const path = './assets/catalogue-2026/thumbnails/' + key;
+  const version = template === 'forgefield' ? 'demo-cover-3' : revision;
   return {
-    src: path + '.webp?v=' + revision,
-    srcSet: path + '.webp?v=' + revision + ' 640w, ' +
-      path + '-1280.webp?v=' + revision + ' 1280w, ' +
-      path + '-2560.webp?v=' + revision + ' 2560w',
+    src: path + '.webp?v=' + version,
+    srcSet: path + '.webp?v=' + version + ' 640w, ' +
+      path + '-1280.webp?v=' + version + ' 1280w, ' +
+      path + '-2560.webp?v=' + version + ' 2560w',
     sizes: '(max-width: 599px) 90vw, (max-width: 999px) 45vw, 360px',
     width: 640,
     height: 320,
