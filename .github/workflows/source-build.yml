@@ -73,6 +73,7 @@ jobs:
       - run: node scripts/lazy-photos-smoke.mjs ${{ matrix.browser }}
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+          LAZY_SMOKE_TRACE: 1
   server-smoke:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

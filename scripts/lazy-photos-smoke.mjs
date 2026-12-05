@@ -39,8 +39,15 @@ const server = createServer(async (req, res) => {
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const url = 'http://127.0.0.1:' + server.address().port + '/';
+// Сторожевой таймер: зависание (например, без таймаута в page.evaluate) завершает процесс с этапом, а не съедает задачу CI.
+let stage = 'launch';
+const step = (name) => { stage = name; if (process.env.LAZY_SMOKE_TRACE) console.log('…', name); };
+const watchdog = setTimeout(() => { console.error(`lazy-photos-smoke: no progress, stuck at "${stage}"`); process.exit(1); },
+  Number(process.env.LAZY_SMOKE_TIMEOUT_MS || 20 * 60e3));
+watchdog.unref();
 const browser = await engine.launch();
 try {
+  step('home');
   // 1. Главная: без фото шаблонов, размер передачи в бюджете.
   const home = await browser.newPage({ locale: 'en-US' });
   const photos = []; let bytes = 0;
@@ -50,8 +57,10 @@ try {
     // Текст хостинг отдаёт в gzip (GitHub Pages, Vercel); изображения — как есть.
     if (body) bytes += /^(text|application\/(javascript|json|manifest))/.test(response.headers()['content-type'] ?? '') ? gzipSync(body).length : body.length;
   });
-  await home.goto(url, { waitUntil: 'networkidle' });
+  await home.goto(url, { waitUntil: 'load' });
+  step('home: catalogue button');
   await home.getByRole('button', { name: /^All \d+ templates$/ }).waitFor();
+  await home.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
   assert.deepEqual(photos, [], 'home page must not load template photos');
   console.log(`Home: ${(bytes / 1e6).toFixed(2)} MB transferred (text gzip), 0 template photos`);
   const core = (await readdir(join(root, 'assets'))).find((name) => /^core-[\w-]+\.js$/.test(name));
@@ -78,6 +87,7 @@ try {
   // Карта фото от движка не зависит: chromium проходит все шаблоны, webkit — выборку (полный проход > 40 мин в CI).
   const sweep = only ?? (process.argv[2] === 'webkit' ? sample : Object.keys(templates));
   for (const id of sweep) {
+    step('probe ' + id);
     const page = await probe.newPage();
     await page.route(url + '__probe.html', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>probe</title>' }));
     await page.goto(url + '__probe.html');
@@ -100,6 +110,7 @@ try {
   const list = sample;
   let checked = 0;
   for (const id of list) {
+    step('demo ' + id);
     const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 } });
     const loaded = new Set();
     const errors = [];
@@ -124,6 +135,7 @@ try {
   }
   console.log(`Demo dialogs with on-demand photos verified for ${checked} templates: ${list.join(', ')}`);
 
+  step('create project');
   // 4. Создание проекта из шаблона с фото: проект открывается, в сохранённом сайте нет заполнителей.
   const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 } });
   const first = only?.find((id) => templates[id]?.length) ?? 'property-varenne';
