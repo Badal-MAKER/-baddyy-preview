@@ -15,6 +15,7 @@ const routes = [
   ['confirmation','Order confirmation','Подтверждение заказа','Find your order number and pickup details.','Узнайте номер заказа и условия получения.'],
   ['status','Order status','Статус заказа','Follow your demo order from kitchen to handoff.','Проследите путь заказа от кухни до выдачи.'],
   ['catering','Catering','Кейтеринг','Plan a bakery spread for your guests.','Соберите угощение для гостей.'],
+  ['catering-confirmation','Catering request','Заявка на кейтеринг','Review your selected spread and the sample quote.','Проверьте выбранный набор и демонстрационный расчёт.'],
   ['rewards','Field Rewards','Бонусы Field','Explore the demo rewards programme.','Посмотрите условия демо-программы лояльности.'],
   ['account','Your account','Ваш аккаунт','Find orders, favourites and your demo membership.','Откройте заказы, избранное и демо-абонемент.'],
   ['history','Order history','История заказов','See orders placed on this device.','Посмотрите заказы, оформленные на этом устройстве.'],
@@ -31,7 +32,7 @@ const categories = [
 ];
 const dishes = [
   ['garden-chicken','Garden Chicken Ciabatta','Чиабатта с курицей и рукколой','Roast chicken, arugula, tomatoes and lemon dressing.','Печёная курица, руккола, томаты и лимонная заправка.', 'sandwiches',9.5,'hero','market','Wheat, eggs','Пшеница, яйца'],
-  ['roasted-pepper','Roasted Pepper Ciabatta','Чиабатта с печёным перцем','Sweet peppers, white bean spread and arugula.','Сладкий перец, паста из белой фасоли и руккола.', 'sandwiches',8.75,'hero','','Wheat','Пшеница'],
+  ['roasted-pepper','Roasted Pepper Ciabatta','Чиабатта с печёным перцем','Sweet peppers, white bean spread and arugula.','Сладкий перец, паста из белой фасоли и руккола.', 'sandwiches',8.75,'pepper','','Wheat','Пшеница'],
   ['tomato-soup','Tomato & Oregano Soup','Томатный суп с орегано','Slow-roasted tomatoes, oregano and toasted bread.','Запечённые томаты, орегано и гренки.', 'soups',5.95,'soup','','Wheat','Пшеница'],
   ['almond-pastry','Almond Morning Croissant','Миндальный круассан','Butter pastry filled with almond cream.','Слоёное тесто на сливочном масле с миндальным кремом.', 'bakery',3.95,'bakery','','Wheat, milk, eggs, almonds','Пшеница, молоко, яйца, миндаль'],
   ['oat-latte','Maple Oat Latte','Овсяный латте с клёном','Espresso, oat drink and a hint of maple.','Эспрессо, овсяный напиток и немного кленового сиропа.', 'drinks',4.75,'drink','','Oats','Овёс'],
@@ -48,15 +49,30 @@ const title = field('title','Name','Название','text',true);
 const summary = field('summary','Description','Описание','richtext',true);
 
 export function crumbDraft(L) {
-  const photo = (key,en,ru) => ({src:photoPath(key),alt:L(en,ru),width:key==='drink'?409:887,height:key==='drink'?302:443});
+  const sizes={drink:[409,302],cafe:[1672,468],catering:[1672,469],pepper:[1536,510],board:[1536,508]};
+  const photo = (key,en,ru) => {
+    const [width,height]=sizes[key]||[887,443];
+    return {src:photoPath(key),alt:L(en,ru),width,height};
+  };
   const collection = (key,en,ru,fields,items) => ({
     id:'crumb-'+key, kind:'generic', label:L(en,ru), fields,
     items:items.map(([slug,data])=>({id:slug,slug,draft:false,data})),
   });
+  const primaryActions={
+    dish:['Add to bag','В корзину'],lunch:['Add to bag','В корзину'],cafe:['Order here','Заказать здесь'],
+    pickup:['Save and continue to menu','Сохранить и открыть меню'],bag:['Guest checkout','Гостевое оформление'],
+    checkout:['Pay in demo','Оплатить в демо'],confirmation:['Track order','Следить за заказом'],
+    catering:['Send demo request','Отправить демо-заявку'],rewards:['Open your account','Открыть аккаунт'],
+    gifts:['Create demo gift card','Создать демо-карту'],
+  };
   const page = (slug,en,ru,desc,descRu,view=slug,key) => ({
     slug,title:[en,ru],description:[desc,descRu],
     sections:[['hero',{variant:id,props:{
       crumbView:view,crumbItem:key,heading:L(en,ru),subheading:L(desc,descRu),
+      ...(primaryActions[view]?{crumbCTA:L(...primaryActions[view])}:{}),
+      ...(['locations','catering','lunch','rewards','gifts'].includes(view)?{
+        image:photo({locations:'cafe',catering:'catering',lunch:'pair',rewards:'bakery',gifts:'drink'}[view],en,ru),
+      }:{}),
       ...(view==='home'?{
         image:photo('hero','Ciabatta on a ceramic plate','Чиабатта на керамической тарелке'),
         crumbLunch:photo('pair','Sandwich and soup','Сэндвич и суп'),
@@ -97,15 +113,15 @@ export function crumbDraft(L) {
         title,field('address','Address','Адрес','text',true),field('hours','Hours','Часы','text',true),
         field('slots','Times, comma separated','Интервалы через запятую'),field('delivery','Delivery enabled','Доставка доступна','boolean'),
         field('surcharge','Local price adjustment, USD','Местная надбавка, USD','number'),
-        field('services','Services and pickup instructions','Услуги и правила выдачи','richtext',true),
+        field('services','Services and pickup instructions','Услуги и правила выдачи','richtext',true),field('image','Location photo','Фото кафе','image'),
       ],cafes.map(([key,en,ru,a,b,h,i,slots,delivery,surcharge])=>[key,{
-        title:L(en,ru),address:L(a,b),hours:L(h,i),slots,delivery,surcharge,
+        title:L(en,ru),address:L(a,b),hours:L(h,i),slots,delivery,surcharge,image:photo('cafe',en,ru),
         services:L('Counter pickup. Give the team your order number.','Самовывоз у стойки. Назовите номер заказа.'),
       }])),
       collection('sets','Catering sets','Наборы кейтеринга',[title,summary,field('price','Price per person','Цена за гостя','number'),
-        field('minimum','Minimum guests','Минимум гостей','number'),field('lead','Lead time, days','Подготовка, дней','number')],[
-        ['field-board',{title:L('Field Lunch Board','Обеденный сет Field'),summary:L('Ciabatta halves, seasonal soup and little almond pastries.','Половинки чиабатты, сезонный суп и мини-круассаны.'),price:15,minimum:8,lead:2}],
-        ['morning-board',{title:L('Bakery Breakfast','Завтрак из пекарни'),summary:L('Croissants, fruit and a flask of coffee.','Круассаны, фрукты и термос кофе.'),price:11,minimum:6,lead:1}],
+        field('minimum','Minimum guests','Минимум гостей','number'),field('lead','Lead time, days','Подготовка, дней','number'),field('image','Set photo','Фото набора','image')],[
+        ['field-board',{title:L('Field Lunch Board','Обеденный сет Field'),summary:L('Ciabatta halves, seasonal soup and little almond pastries.','Половинки чиабатты, сезонный суп и мини-круассаны.'),price:15,minimum:8,lead:2,image:photo('board','Field Lunch Board','Обеденный сет Field')}],
+        ['morning-board',{title:L('Bakery Breakfast','Завтрак из пекарни'),summary:L('Croissants, fruit and a flask of coffee.','Круассаны, фрукты и термос кофе.'),price:11,minimum:6,lead:1,image:photo('bakery','Bakery Breakfast','Завтрак из пекарни')}],
       ]),
       collection('choices','Lunch options','Настройки обеда',[title,field('group','Group: side or extra','Группа: side или extra'),field('price','Surcharge, USD','Доплата, USD','number')],[
         ['bread',{title:L('Country bread','Деревенский хлеб'),group:'side',price:0}],
@@ -131,7 +147,7 @@ export function registerCrumb(core) {
   renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):original(section,ctx);
   sections.hero.variants.push(id);
   for(const spec of [
-    ['crumbCTA','Order button','Кнопка заказа','text'],
+    ['crumbCTA','Primary button label','Текст главной кнопки','text'],
     ['crumbLunchTitle','Lunch headline','Заголовок сборщика','text'],
     ['crumbLunchCopy','Lunch description','Описание сборщика','text'],
     ['crumbLunch','Lunch photo','Фото обеда','image'],

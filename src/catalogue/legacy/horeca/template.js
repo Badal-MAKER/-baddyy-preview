@@ -1,11 +1,11 @@
 import {venues} from './content.js';
 import {foodPhotos} from './photos.js';
 import {makeHorecaRenderer} from './render.js';
-import {runHoreca} from './browser.js';
+import horecaBrowser from './browser.js?raw';
 import {horecaCSS} from './styles.js';
 
 const variant='horeca-service';
-export const horecaScript='('+runHoreca.toString()+')();';
+export const horecaScript='('+horecaBrowser.trim().replace(/^export /,'')+')();';
 
 export function registerHoreca(core){
   const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate,bN:defaultForm}=core;

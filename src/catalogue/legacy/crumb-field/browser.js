@@ -165,6 +165,7 @@ export function runCrumb() {
     renderBag();
     out('count',state.bag.length);
     out('order-total',t('Total ','Итого ')+money(total()));
+    out('bag-context',context());
     const checkout=slot('checkout-link');
     if(checkout) checkout.hidden=!state.bag.length||!state.bag.every(validLine);
     if(view==='bag'&&state.changes.includes('price'))
@@ -228,6 +229,7 @@ export function runCrumb() {
     if(!checkout) return;
     for(const name of ['name','email','phone']) checkout.elements[name].value=state.contact[name]||'';
     out('checkout-context',ready()?context():t('Choose fulfilment and an available time before paying.','Перед оплатой выберите получение и свободное время.'));
+    checkout.querySelector('[type=submit]').disabled=!state.bag.length||!state.bag.every(validLine)||!ready();
     if(!state.bag.length) out('checkout-notice',t('The bag is empty.','Корзина пуста.'));
   };
   function renderAccount(){
@@ -290,7 +292,7 @@ export function runCrumb() {
       renderPair();
     }
     if(target.form?.dataset.cfForm==='dish') renderDish();
-    if(target.form?.dataset.cfForm==='pickup') updatePickup();
+    if(target.form?.dataset.cfForm==='pickup'&&['method','cafe','date','time'].includes(target.name)) updatePickup();
   });
   root.addEventListener('submit',event=>{
     const current=event.target;
@@ -342,7 +344,9 @@ export function runCrumb() {
         out('catering-receipt',t('Increase the guest count to the set minimum.','Увеличьте число гостей до минимума для набора.'));
         return;
       }
-      out('catering-receipt',t('Demo request received · ','Демо-заявка принята · ')+quote.set.title+' · '+fields.date+' · '+methodName(fields.method)+' · '+quote.label);
+      state.catering={set:quote.set.id,guests:quote.guests,date:fields.date,method:fields.method,total:quote.set.price*quote.guests};
+      save();
+      follow('[data-cf-catering-confirm]');
     }
     if(kind==='gift') out('gift-receipt',t('Demo card created · ','Демо-карта создана · ')+money(number(fields.amount))+t(' · No email was sent.',' · Письмо не отправлено.'));
   });
@@ -372,6 +376,14 @@ export function runCrumb() {
     const empty=slot('favorites-empty');
     empty.hidden=all('[data-cf-dish]').some(card=>!card.hidden);
     empty.textContent=t('No favourites saved yet.','Пока нет избранных блюд.');
+  }
+  if(view==='catering-confirmation'){
+    const quote=state.catering;
+    const set=sets.find(item=>item.id===quote?.set);
+    out('catering-receipt',quote
+      ?[t('Demo request received','Демо-заявка принята'),set?.title,quote.date,methodName(quote.method),
+        quote.guests+t(' guests',' гостей'),money(quote.total)].filter(Boolean).join(' · ')
+      :t('Plan your event to receive a quote.','Заполните заявку, чтобы получить расчёт.'));
   }
   renderPair();
   renderDish();

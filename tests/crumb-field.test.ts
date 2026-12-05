@@ -12,7 +12,7 @@ describe('CRUMB & FIELD', () => {
     const site = template.build({ locales: [locale, other] });
     expect(site.meta.defaultLocale).toBe(locale);
     expect(site.meta.locales).toEqual([locale, other]);
-    expect(site.assets).toHaveLength(5);
+    expect(site.assets).toHaveLength(9);
 
     const dishes = site.collections.find(collection => collection.id === 'crumb-dishes')!;
     const firstDish = dishes.items[0]!;
@@ -23,7 +23,7 @@ describe('CRUMB & FIELD', () => {
     expect(preview).toContain('hreflang="' + other + '"');
 
     const files = exportHtml(site, { badge: false, admin: false });
-    for (const slug of ['menu-sandwiches', 'cafe-riverside', 'catering', page.slug]) {
+    for (const slug of ['menu-sandwiches', 'cafe-riverside', 'catering', 'catering-confirmation', page.slug]) {
       const primary = files.get(slug + '/index.html');
       const translated = files.get(other + '/' + slug + '/index.html');
       expect(primary).toMatch(/<title>[^<]+<\/title>/);
