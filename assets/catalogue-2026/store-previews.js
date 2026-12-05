@@ -1,0 +1,26 @@
+// The catalogue covers and the desktop demo share the same browser viewport.
+export const storePreviewWidth = 1280;
+export const storePreviewHeight = 640;
+const revision = 'demo-cover-2';
+export const storeCoverRoutes = {
+  'prism-beauty': 'prism-beauty',
+  'object-mobile': 'object-mobile',
+  'field-standard': 'field-standard',
+  sprint: 'sprint',
+  'sprint-ru': 'sprint/ru',
+};
+
+export function storeCover(template, lang) {
+  const key = template === 'sprint' && lang === 'ru' ? 'sprint-ru' : template;
+  if (!Object.hasOwn(storeCoverRoutes, key)) return null;
+  const path = './assets/catalogue-2026/thumbnails/' + key;
+  return {
+    src: path + '.webp?v=' + revision,
+    srcSet: path + '.webp?v=' + revision + ' 640w, ' +
+      path + '-1280.webp?v=' + revision + ' 1280w, ' +
+      path + '-2560.webp?v=' + revision + ' 2560w',
+    sizes: '(max-width: 599px) 90vw, (max-width: 999px) 45vw, 360px',
+    width: 640,
+    height: 320,
+  };
+}

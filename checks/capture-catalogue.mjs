@@ -5,6 +5,7 @@ import { resolve, sep } from 'node:path';
 import { once } from 'node:events';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { storeCoverRoutes } from '../assets/catalogue-2026/store-previews.js';
 
 process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = "1";
 
@@ -48,7 +49,7 @@ try {
     window.captureCatalogue = (await import('/assets/index-BIh05mbW.js')).captureCatalogue;
   });
   const templates = await tab.evaluate(() => window.captureCatalogue());
-  assert.equal(new Set(templates.map(template => template.id)).size, 263);
+  assert.equal(new Set(templates.map(template => template.id)).size, 264);
   assert.equal(new Set(templates.map(template => template.category)).size, 13);
   await mkdir(folder + '/thumbnails', {recursive:true});
   const metadata = {};
@@ -62,6 +63,8 @@ try {
         assert.match(id, /^[a-z0-9-]+$/i);
         const {html, pages, terms} = await tab.evaluate(index => window.captureCatalogue(index), index);
         assert.ok(pages > 0, id);
+        metadata[id] = { pages, terms };
+        if (Object.hasOwn(storeCoverRoutes,id)) continue;
         await preview.setContent(html, {waitUntil:'domcontentloaded', timeout:20000});
         await preview.evaluate(async () => {
           const ready = Promise.all([document.fonts.ready,
@@ -71,7 +74,6 @@ try {
         });
         await sharp(await preview.screenshot({animations:'disabled', timeout:10000})).resize(640,320)
           .webp({quality:72}).toFile(folder + '/thumbnails/' + id + '.webp');
-        metadata[id] = { pages, terms };
       }
     } finally {
       await preview.close();

@@ -1,10 +1,11 @@
+import { storePreviewWidth } from '../catalogue-2026/store-previews.js';
 import { pages as fieldPages } from './catalogue.js';
 
 export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,store}) {
   const {jsx:h,jsxs:hs}=jsx;
   const {pages=fieldPages,id='field-standard',name='FIELD STANDARD'}=store||{};
-  const widthOptions=[390,768,1280];
-  const [width,setWidth]=runtime.useState(()=>matchMedia('(max-width: 767px)').matches?390:1280);
+  const widthOptions=[390,768,storePreviewWidth];
+  const [width,setWidth]=runtime.useState(()=>matchMedia('(max-width: 767px)').matches?390:storePreviewWidth);
   const dialog=runtime.useRef(null);
   const stage=runtime.useRef(null);
   const iframe=runtime.useRef(null);
@@ -13,7 +14,7 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
   const slug=pages.some(([path])=>path===initialPage)?initialPage:'';
   const [visible,setVisible]=runtime.useState(slug);
   const [,screenTitle,screenDescription,view]=pages.find(([path])=>path===visible)||pages[0];
-  const actions={
+  const actions=store?.actions||{
     home:'Shop New In',catalog:'Filter by size',search:'Search by name or brand',brands:'Open a brand',brand:'Open a product',
     product:'Choose a colour and size',releases:'Open a release',launch:'Select an available variant or save an alert',
     seasonal:'Open Shop the Look','shop-the-look':'Select variants and review the total',wishlist:'Open a saved product',

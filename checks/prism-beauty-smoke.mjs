@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
 export async function checkPrismBeauty(browser,base){
-  const page=await browser.newPage({locale:'en-US',viewport:{width:390,height:844},acceptDownloads:true});
+  const page=await browser.newPage({locale:'en-US',viewport:{width:390,height:844},deviceScaleFactor:3,acceptDownloads:true});
   page.setDefaultTimeout(12000);
   const url=slug=>base+'/prism-beauty/'+slug;
   try{
@@ -43,9 +43,20 @@ export async function checkPrismBeauty(browser,base){
     await page.getByText(/PB-.+Demo order received/).waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await page.goto(base+'/?view=templates&niche=ecommerce&q=prism%20beauty');
+    const cover=page.getByRole('img',{name:'Demo homepage: PRISM BEAUTY'});
+    await cover.waitFor();
+    assert.match(await cover.getAttribute('srcset'),/prism-beauty-1280\.webp.+1280w/);
+    const image=await cover.evaluate(async img=>{
+      await img.decode();
+      return {url:img.currentSrc,ratio:img.naturalWidth/img.naturalHeight};
+    });
+    assert.ok(Math.abs(image.ratio-2)<0.02);
+    assert.match(image.url,/prism-beauty-(1280|2560)\.webp/);
     await page.getByRole('button',{name:'View demo: PRISM BEAUTY'}).click();
     const demo=page.getByRole('dialog',{name:'Demo: PRISM BEAUTY'});
     await demo.frameLocator('iframe').getByRole('heading',{name:'Find what fits your skin'}).waitFor();
+    await demo.getByRole('button',{name:'Desktop 1280'}).click();
+    assert.equal(await demo.frameLocator('iframe').locator('html').evaluate(()=>innerWidth),1280);
     await demo.getByLabel('Preview page').selectOption('finder');
     await demo.frameLocator('iframe').getByRole('heading',{name:'Skin Finder',exact:true}).waitFor();
     await demo.getByRole('button',{name:'Use template'}).click();
