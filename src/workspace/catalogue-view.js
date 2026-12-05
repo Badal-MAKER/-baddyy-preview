@@ -185,6 +185,145 @@ function matches(templates, niches, query, niche, lang) {
   }).sort((a, b) => b.score - a.score).map(item => item.template);
 }
 
+// Главная: веер избранных шаблонов и «Полка» категорий (вариант A, утверждён владельцем).
+const fanSubtitles = {
+  'ORBIT PULSE EXPLORER': ['Интерактивный глобус', 'Interactive globe'],
+  'ALLOY DESK': ['B2B-калькулятор партии', 'B2B batch calculator'],
+  'IVA CLINIC': ['Запись в клинику', 'Clinic booking'],
+  'SIGNAL FORM': ['Конфигуратор аудио', 'Audio configurator'],
+  'WAYWORD': ['Бриф для агентства', 'Agency brief']
+};
+const shelfCovers = {
+  ecommerce:'ecommerce-custom-framing', realestate:'realestate-coliving', agency:'agency-packaging-studio',
+  education:'education-ensemble-lessons', landing:'landing-design-kit', linkinbio:'linkinbio-artist-edition',
+  horeca:'horeca-chefs-table', b2b:'b2b-meridian-commodities', medical:'medical-physio-intake',
+  events:'events-industry-conference', media:'media-books-edition', saas:'saas-release-desk', portfolio:'portfolio-interiors-edition'
+};
+const shelfColors = ['#c4f29a','#95bef0','#bde7b3','#a3ced8','#e7f7c8','#dceefa','#c4f29a','#85bbee','#bde7b3','#a3ced8','#95bef0','#dceefa','#e7f7c8'];
+const thumbnail = id => './assets/catalogue-2026/thumbnails/' + encodeURIComponent(id) + '.webp';
+// Однократная повторная загрузка картинки после сбоя сети (на iPhone иногда оставался знак «?»).
+const retryImage = event => {
+  const img = event.currentTarget;
+  if (img.dataset.retried) return;
+  img.dataset.retried = '1';
+  const src = img.getAttribute('src');
+  if (src) setTimeout(() => { img.src = src + (src.includes('?') ? '&' : '?') + 'retry=1'; }, 700);
+};
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function HomeFan({ runtime, jsx, route, featured, lang }) {
+  const { jsx: h, jsxs: hs } = jsx;
+  const t = (ru, en) => lang === 'ru' ? ru : en;
+  const [front, setFront] = runtime.useState(0);
+  const start = runtime.useRef(null);
+  const n = featured.length;
+  const step = delta => setFront(current => (current + delta + n) % n);
+  const keys = event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      step(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  };
+  return hs('div', {className:'baddyy-fan-wrap', role:'region', 'aria-roledescription':t('карусель','carousel'),
+    'aria-label':t('Избранные шаблоны: стрелки влево и вправо листают','Featured templates: left and right arrows browse'), onKeyDown:keys, children:[
+    h('ul', {className:'baddyy-card-grid baddyy-home-featured baddyy-fan',
+      onPointerDown:event => { start.current = event.clientX; },
+      onPointerUp:event => {
+        const from = start.current;
+        start.current = null;
+        if (from !== null && Math.abs(event.clientX - from) > 40) step(event.clientX < from ? 1 : -1);
+      },
+      children:featured.map((template, i) => {
+        let o = (i - front + n) % n;
+        if (o > n / 2) o -= n;
+        const isFront = o === 0;
+        const name = template.name[lang];
+        const sub = Object.entries(fanSubtitles).find(([title]) => Object.values(template.name).includes(title));
+        const demo = event => {
+          event.stopPropagation();
+          if (isFront) route.openDemo(template, event.currentTarget);
+          else setFront(i);
+        };
+        return hs('li', {className:'baddyy-template-card', 'data-front':isFront ? '' : undefined, 'data-far':Math.abs(o) > 1 ? '' : undefined,
+          style:{'--o':o, '--a':Math.abs(o), zIndex:10 - Math.abs(o)},
+          onClick:event => isFront ? event.currentTarget.querySelector('.baddyy-demo-button')?.click() : setFront(i),
+          children:[
+            h('img', {src:thumbnail(template.id), width:640, height:320, alt:'', decoding:'async', loading:'lazy', draggable:false, onError:retryImage}),
+            hs('div', {className:'baddyy-card-body', children:[
+              hs('div', {children:[h('h3', {children:name}), sub && h('p', {children:t(sub[1][0], sub[1][1])})]}),
+              h('button', {type:'button', id:'demo-' + template.id, className:'baddyy-demo-button', tabIndex:isFront ? 0 : -1,
+                'aria-label':t('Смотреть демо: ', 'View demo: ') + name, onClick:demo, children:t('Демо →', 'Demo →')})
+            ]})
+          ]}, template.id);
+      })}),
+    hs('div', {className:'baddyy-fan-controls', children:[
+      h('button', {type:'button', 'aria-label':t('Предыдущий шаблон','Previous template'), onClick:() => step(-1), children:'←'}),
+      h('span', {className:'baddyy-fan-dots', 'aria-hidden':'true', children:featured.map((template, i) =>
+        h('i', {className:i === front ? 'on' : undefined}, template.id))}),
+      h('button', {type:'button', 'aria-label':t('Следующий шаблон','Next template'), onClick:() => step(1), children:'→'})
+    ]})
+  ]});
+}
+
+function HomeShelf({ runtime, jsx, route, templates, niches, counts, lang }) {
+  const { jsx: h, jsxs: hs } = jsx;
+  const t = (ru, en) => lang === 'ru' ? ru : en;
+  const list = runtime.useRef(null);
+  const [near, setNear] = runtime.useState(false);
+  runtime.useEffect(() => {
+    const node = list.current;
+    if (!node || near) return undefined;
+    if (typeof IntersectionObserver !== 'function') { setNear(true); return undefined; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { setNear(true); observer.disconnect(); }
+    }, { rootMargin:'300px 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [near]);
+  const scroll = direction => {
+    const node = list.current;
+    if (node) node.scrollBy({ left:direction * node.clientWidth * .8, behavior:reducedMotion() ? 'auto' : 'smooth' });
+  };
+  const word = count => lang === 'ru'
+    ? ({one:'шаблон', few:'шаблона'}[new Intl.PluralRules('ru').select(count)] || 'шаблонов')
+    : (count === 1 ? 'template' : 'templates');
+  const cover = id => shelfCovers[id] && templates.some(template => template.id === shelfCovers[id]) ? shelfCovers[id]
+    : templates.find(template => belongsTo(template, id) && previewMetadata[template.id])?.id;
+  return hs('section', {className:'baddyy-home-shelf', 'aria-labelledby':'categories-title', children:[
+    hs('div', {className:'baddyy-shelf-head', children:[
+      hs('div', {children:[
+        h('h2', {id:'categories-title', children:t('Шаблоны по категориям', 'Browse by category')}),
+        h('p', {children:t(`${niches.length} ниш — от магазина до портфолио`, `${niches.length} niches, from online stores to portfolios`)})
+      ]}),
+      hs('div', {className:'baddyy-shelf-arrows', children:[
+        h('button', {type:'button', 'aria-label':t('Прокрутить категории назад','Scroll categories back'), onClick:() => scroll(-1), children:'←'}),
+        h('button', {type:'button', 'aria-label':t('Прокрутить категории вперёд','Scroll categories forward'), onClick:() => scroll(1), children:'→'})
+      ]})
+    ]}),
+    h('nav', {'aria-label':t('Категории шаблонов','Template categories'), children:
+      hs('ul', {className:'baddyy-shelf', ref:list, children:[
+        ...niches.map((niche, i) => {
+          const id = cover(niche.id);
+          const count = counts.get(niche.id);
+          return h('li', {children:hs('a', {href:route.nicheLink(niche.id).href, onClick:event => route.openNiche(event, niche.id),
+            style:{'--c':shelfColors[i % shelfColors.length]}, children:[
+              h('span', {className:'baddyy-shelf-pic', children:id && h('img', {src:near ? thumbnail(id) : undefined, width:640, height:320, alt:'', decoding:'async', onError:retryImage})}),
+              hs('span', {className:'baddyy-shelf-text', children:[
+                h('b', {children:niche[lang]}),
+                hs('small', {children:[h('span', {className:'baddyy-niche-count', children:count}), h('span', {'aria-hidden':'true', children:' ' + word(count)})]})
+              ]})
+            ]})}, niche.id);
+        }),
+        h('li', {className:'baddyy-shelf-all', children:hs('button', {type:'button', className:'baddyy-all-templates', onClick:route.openCatalogue,
+          'aria-label':t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), children:[
+            h('b', {children:templates.length}), h('span', {children:t('Все шаблоны →', 'All templates →')})
+          ]})}, 'all')
+      ]})
+    }),
+    h('p', {className:'baddyy-shelf-hint', 'aria-hidden':'true', children:t('Листайте вбок →', 'Swipe sideways →')})
+  ]});
+}
+
 export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, projects, openProject, createProject, Demo }) {
   const { jsx: h, jsxs: hs, Fragment } = jsx;
   const t = (ru, en) => lang === 'ru' ? ru : en;
@@ -222,10 +361,20 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
     }
   };
 
+  const continueEditing = recent && h('div', {className:'baddyy-continue', children:
+    action(t('Продолжить редактирование', 'Continue editing') + ' · ' + recent.name, () => openProject(recent.id))});
+  const homeSections = !route.catalogue && [
+    hs('section', { id: 'templates', className: 'baddyy-catalogue baddyy-deck', 'aria-labelledby':'templates-title', children: [
+      continueEditing,
+      hs('p', {className:'baddyy-deck-eyebrow', children:[h('i', {'aria-hidden':'true'}), t('Избранные шаблоны','Featured templates')]}),
+      h('h2', {id:'templates-title', tabIndex:-1, children:t('Выберите карту. Каждая — готовый сайт.', 'Pick a card. Each one is a finished site.')}),
+      h(HomeFan, {runtime, jsx, route, featured, lang})
+    ]}, 'templates'),
+    h(HomeShelf, {runtime, jsx, route, templates, niches, counts, lang}, 'shelf')
+  ];
   return hs(Fragment, {children: [
-    !route.catalogue && recent && h('section', {className:'baddyy-continue', children:
-      action(t('Продолжить редактирование', 'Continue editing') + ' · ' + recent.name, () => openProject(recent.id))}),
-    hs('section', { id: 'templates', className: 'baddyy-catalogue', 'aria-labelledby':'templates-title', children: [
+    ...(homeSections || []),
+    route.catalogue && hs('section', { id: 'templates', className: 'baddyy-catalogue', 'aria-labelledby':'templates-title', children: [
       route.catalogue && action(t('На главную', 'Back to home'), route.home, {className:'baddyy-catalogue-back'}),
       h('h2', {id:'templates-title', tabIndex:-1, children: route.catalogue ?
         t('Каталог шаблонов', 'Template catalogue') : t('Шаблоны по категориям', 'Browse by category')}),
