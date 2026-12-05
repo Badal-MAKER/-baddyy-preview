@@ -30,6 +30,9 @@ export function pageDoc(site: Site, pageIndex: number, withScript: boolean, sear
     return asset ? 'data:' + asset.mime + ';base64,' + asset.data : path;
   };
   let html = renderDocument(site, page, { target: 'preview', locale, editable: false, inlineCss: siteCss(site), assetUrl }, detail);
+  // Demo only: long words (Russian especially) in narrow hero columns wrap instead of pushing the page sideways.
+  // Exports keep the published catalogue's markup and CSS byte for byte (tests/golden).
+  html = html.replace('</head>', '<style>.wb-hero :is(h1,h2){overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}</style></head>');
   if (statefulDemo(site.meta.templateId) && withScript) {
     const state = frameState.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     if (site.meta.templateId === 'volume-studio') {
@@ -75,7 +78,8 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const lang = useApp((s) => s.lang);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const site = templateSite(tpl, lang);
-  const [locale, setLocale] = useState(site.meta.defaultLocale);
+  // Open in the app's language whenever the template has it: some templates keep Russian as their default locale.
+  const [locale, setLocale] = useState(() => (site.meta.locales.includes(lang) ? lang : site.meta.defaultLocale));
   const frameState = useRef('');
   const [initialFrameState, setInitialFrameState] = useState('');
   const [{ pageIndex, search, detail }, setView] = useState<{ pageIndex: number; search: string; detail?: DetailPage }>(() => ({
@@ -109,15 +113,15 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
         link.click();
         return;
       }
-      if (statefulDemo(tpl.id)) {
-        for (const targetLocale of site.meta.locales) {
-          const index = site.pages.findIndex(p => (pagePath(site, p.slug, targetLocale, 'preview').replace(/\/$/, '') || '/') === path);
-          if (index < 0) continue;
-          setInitialFrameState(frameState.current);
-          setLocale(targetLocale);
-          setView({ pageIndex: index, search: destination.search });
-          return;
-        }
+      // A page of any locale (the site's en/ru switcher links to /ru/… and /…): switch the demo's locale too.
+      // Only the stateful demos carry their in-memory state across the switch.
+      for (const targetLocale of site.meta.locales) {
+        const index = site.pages.findIndex(p => (pagePath(site, p.slug, targetLocale, 'preview').replace(/\/$/, '') || '/') === path);
+        if (index < 0) continue;
+        if (statefulDemo(tpl.id)) setInitialFrameState(frameState.current);
+        setLocale(targetLocale);
+        setView({ pageIndex: index, search: destination.search });
+        return;
       }
       const item = details.find(x => `/${x.page.slug}` === path || pagePath(site, x.page.slug, locale, 'preview').replace(/\/$/, '') === path);
       if (item) { setView({ pageIndex: -1, search: destination.search, detail: item }); return; }
