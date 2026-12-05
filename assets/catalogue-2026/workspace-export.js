@@ -27,6 +27,7 @@ function navigate(pages, token, embeddedMedia) {
   let ready = false;
   let anchor = '';
   let forgefieldState = '';
+  let fieldStandardState = '';
 
   function scroll(returnPoint = null) {
     // A sandboxed srcdoc without allow-same-origin has an opaque origin.
@@ -71,7 +72,7 @@ function navigate(pages, token, embeddedMedia) {
       : html;
     next.srcdoc = hydrated.replace('data-baddyy-export-search="' + token + '"',
       'data-demo-search="' + encodeURIComponent(route.search) + '" data-baddyy-initial="' +
-      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState})) + '"');
+      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState, fieldStandardState})) + '"');
     frame.replaceWith(next);
     frame = next;
   }
@@ -82,6 +83,11 @@ function navigate(pages, token, embeddedMedia) {
     if (typeof event.data.forgefieldState === 'string' && event.data.forgefieldState.length <= 16384 &&
         byPath.get(activeKey?.split('?')[0])?.html.includes('data-forgefield=')) {
       forgefieldState = event.data.forgefieldState;
+      return;
+    }
+    if (typeof event.data.fieldStandardState === 'string' && event.data.fieldStandardState.length <= 16384 &&
+        byPath.get(activeKey?.split('?')[0])?.html.includes('data-field-standard=')) {
+      fieldStandardState = event.data.fieldStandardState;
       return;
     }
     const {path, search, hash, linkIndex, scrollTop, choices} = event.data;
@@ -149,6 +155,14 @@ function frameNavigation(token, paths, current) {
     forgefield.addEventListener('forgefield-state', event => {
       if (typeof event.detail === 'string' && event.detail.length <= 16384)
         parent.postMessage({token, forgefieldState:event.detail}, targetParent);
+    });
+  }
+  const fieldStandard = document.querySelector('[data-field-standard]');
+  if (fieldStandard) {
+    fieldStandard.dataset.exportState = initial.fieldStandardState || '{}';
+    fieldStandard.addEventListener('field-standard-state', event => {
+      if (typeof event.detail === 'string' && event.detail.length <= 16384)
+        parent.postMessage({token, fieldStandardState:event.detail}, targetParent);
     });
   }
   if (initial.anchor || initial.returnPoint) {

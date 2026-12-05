@@ -1,3 +1,5 @@
+import { FieldStandardDemo } from '../field-standard/demo.js';
+import { pages as fieldPages } from '../field-standard/catalogue.js';
 import { ForgefieldDemo } from '../forgefield/demo.js';
 import { WorkspaceMode, applyWorkspaceMode } from './workspace-mode.js';
 import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
@@ -7,7 +9,7 @@ import { previewMetadata as linkBioPreviews } from '../linkbio-studios/preview-m
 import { previewMetadata as educationPreviews } from '../education-studios/preview-metadata.js';
 import { previewMetadata as landingPreviews } from '../landing-studios/preview-metadata.js';
 import { previewMetadata as approvedPreviews } from '../approved-studios/preview-metadata.js';
-const previewMetadata = {forgefield:{pages:17,terms:['FORGEFIELD','автоматизация','палетирование','робот','automation','palletizing','industrial','equipment']},'mendeleev-trade':{pages:5,terms:['Mendeleev Trade','торговля','расчёты','эскроу','коридоры','инспекции','escrow','settlement','risk map','corridors']},learnify:{pages:8,terms:['образование','обучение','курсы','наставники','треки','education','learning','course','mentors','tracks']},'clarity-clinic':{pages:24,terms:['врач','запись','кардиология','дерматология','педиатрия','МРТ','чекап','doctor','clinic','booking','cardiology','dermatology','pediatrics','MRI','check-up']},sprint:{pages:1,terms:['магазин','продукты','корзина','доставка','grocery','basket','delivery']},'orbit-pulse-explorer':{pages:1,terms:['глобус','атлас','аудио','география','globe','atlas']},'pop-arcade-studio':{pages:1,terms:['комикс','аркада','мини-игра','студия','кейсы','comic','arcade']},'vortex-labs':{pages:1,terms:['стайлер','фен','укладка','конфигуратор','hair dryer','styler']},...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews, 'phase-shift':{pages:1,terms:['Сдвиг фазы','конференция','воркшоп','регистрация','workshop']}, 'lime-current':{pages:1,terms:['уход','косметика','сыворотка','корзина','skincare']}};
+const previewMetadata = {'field-standard':{pages:fieldPages.length,terms:['FIELD STANDARD','интернет-магазин','одежда','кроссовки','спортивная одежда','fashion','apparel','sneakers','sportswear']},forgefield:{pages:17,terms:['FORGEFIELD','автоматизация','палетирование','робот','automation','palletizing','industrial','equipment']},'mendeleev-trade':{pages:5,terms:['Mendeleev Trade','торговля','расчёты','эскроу','коридоры','инспекции','escrow','settlement','risk map','corridors']},learnify:{pages:8,terms:['образование','обучение','курсы','наставники','треки','education','learning','course','mentors','tracks']},'clarity-clinic':{pages:24,terms:['врач','запись','кардиология','дерматология','педиатрия','МРТ','чекап','doctor','clinic','booking','cardiology','dermatology','pediatrics','MRI','check-up']},sprint:{pages:1,terms:['магазин','продукты','корзина','доставка','grocery','basket','delivery']},'orbit-pulse-explorer':{pages:1,terms:['глобус','атлас','аудио','география','globe','atlas']},'pop-arcade-studio':{pages:1,terms:['комикс','аркада','мини-игра','студия','кейсы','comic','arcade']},'vortex-labs':{pages:1,terms:['стайлер','фен','укладка','конфигуратор','hair dryer','styler']},...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews, 'phase-shift':{pages:1,terms:['Сдвиг фазы','конференция','воркшоп','регистрация','workshop']}, 'lime-current':{pages:1,terms:['уход','косметика','сыворотка','корзина','skincare']}};
 
 const pageSize = 6;
 const examples = [
@@ -277,7 +279,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         ]}),
       !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
     ]}),
-    route.demo && h(route.demo.id==='forgefield' ? ForgefieldDemo : Demo, {runtime, jsx, lang, tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
+    route.demo && h(route.demo.id==='field-standard' ? FieldStandardDemo : route.demo.id==='forgefield' ? ForgefieldDemo : Demo, {runtime, jsx, lang, tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
       onUse:() => useTemplate(route.demo)}, route.demo.id),
     selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
       onClose:() => selectTemplate(null), onChoose:selectMode}, selectedTemplate.id)

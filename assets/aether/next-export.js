@@ -1,3 +1,4 @@
+import { addFieldStandardToNext } from '../field-standard/next-export.js';
 import { addForgefieldToNext } from '../forgefield/next-export.js';
 import { addTradeToNext } from '../trade/next-export.js';
 import { addLearnifyToNext } from '../learnify/next-export.js';
@@ -30,6 +31,7 @@ export function addAetherToNext(files, site) {
   addLearnifyToNext(files,site);
   addTradeToNext(files,site);
   addForgefieldToNext(files,site);
+  addFieldStandardToNext(files,site);
   if(!hasAether) return;
   const library=files.get(libraryPath);
   const hook='  if (s.hidden) return null;';

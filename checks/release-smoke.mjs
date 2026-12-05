@@ -1,3 +1,4 @@
+import { checkFieldStandard } from './field-standard-smoke.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -227,6 +228,7 @@ try {
   await checkClarity(browser, app.url);
   await checkLearnify(browser, app.url, true);
   await checkTradeDesk(browser, app.url, true);
+  await checkFieldStandard(browser, app.url);
   await checkForgefield(browser, app.url, true);
   console.log('SPRINT catalogue, editor, cart, delivery and offline HTML at 390 px verified');
   for (const width of [320, 360, 390, 430, 768, 1280]) {
