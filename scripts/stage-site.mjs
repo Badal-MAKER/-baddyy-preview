@@ -53,6 +53,10 @@ export function stageSite({ root, main, out, clean = true }) {
         match.includes("'crumb-field'") ? match.replace('].includes(id)', ",'volume-studio'].includes(id)")
           : match.replace('].includes(id)', ",'crumb-field','volume-studio'].includes(id)"));
     }
+    // VOLUME STUDIO joined B2B: main's release fixtures still count the 19 B2B templates before it.
+    if (name === 'release-smoke.mjs') {
+      code = code.replaceAll("'B2B 19'", "'B2B 20'").replaceAll(/'(1–6|7–12) of 19'/g, "'$1 of 20'");
+    }
     // build-offline-catalogue appends captureCatalogue written against main's minified names; core exports it here.
     if (name === 'build-offline-catalogue.mjs') code = code.replace(/const captureExport = `[\s\S]*?`;/, "const captureExport = '';");
     writeFileSync(file, code);
