@@ -1,3 +1,3 @@
-export * from './core-CBm6hnDI.js';
-import { ensurePhotos } from './core-CBm6hnDI.js';
+export * from './core-DIFiTq9B.js';
+import { ensurePhotos } from './core-DIFiTq9B.js';
 await ensurePhotos();
