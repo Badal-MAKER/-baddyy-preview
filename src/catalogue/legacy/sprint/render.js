@@ -23,10 +23,14 @@ export function renderSprint(h, raw, css, script,
     const photo = (x,y,w,height,priority) => art ? h('div',{class:'sprint-image',style:style({aspectRatio:`${w}/${height}`})},
       h('img',{src:art,alt:'',width:1536,height:1024,loading:priority?'eager':'lazy',
         style:style({width:`${153600/w}%`,left:`${-100*x/w}%`,top:`${-100*y/height}%`})})) : null;
+    const page=p.sprintPage||'';
+    const catalogue=!['delivery','basket','buy-again'].includes(page);
+    const links=[['','Shop','Магазин'],['food','Groceries','Продукты'],['home','Household','Для дома'],
+      ['care','Care','Уход'],['delivery','Delivery','Доставка'],['basket','Basket','Корзина'],['buy-again','Buy again','Купить снова']];
     const products = ctx.site.collections.find(group => group.id === 'products')?.items || [];
     const groups = [['all','All products','Все товары'],['food','Food & groceries','Продукты'],['home','Household','Для дома'],['care','Personal care','Уход']];
     return h('section',{class:'sprint','data-sprint':'','data-locale':ru?'ru':'en',
-      'data-messages':JSON.stringify(messages.map(([en,russian])=>t(en,russian))),
+      'data-shop-id':ctx.site.id,'data-start-category':catalogue&&page?page:'all','data-messages':JSON.stringify(messages.map(([en,russian])=>t(en,russian))),
       'data-wb-section':ctx.editable?section.id:undefined},
       css ? h('style',null,raw(css)) : null,
       h('header',{class:'sprint-bar'},
@@ -35,14 +39,16 @@ export function renderSprint(h, raw, css, script,
         h('label',null,t('Delivery window','Окно доставки'),
           h('select',{'data-slot':''},...['18:00–20:00','20:00–22:00','10:00–12:00'].map((time,i)=>
             h('option',{value:String(i)},(i<2?t('Today','Сегодня'):t('Tomorrow','Завтра'))+' '+time))))),
+      p.sprintRoutes?h('nav',{class:'sprint-pages','aria-label':t('Store pages','Страницы магазина')},
+        ...links.map(([slug,en,ru])=>h('a',{href:ctx.href('/'+slug),'aria-current':page===slug?'page':undefined},t(en,ru)))):null,
       h('div',{class:'sprint-layout'},
-        h('nav',{'aria-label':t('Departments','Разделы')},...groups.map(([id,en,russian])=>
-          h('button',{type:'button','data-category':id,'aria-pressed':String(id==='all')},t(en,russian)))),
+        h('nav',{hidden:!catalogue,'aria-label':t('Departments','Разделы')},...groups.map(([id,en,russian])=>
+          h('button',{type:'button','data-category':id,'aria-pressed':String(id===(catalogue&&page?page:'all'))},t(en,russian)))),
         h('div',{class:'sprint-main',id:'sprint-catalogue'},
-          h('div',{class:'sprint-banner'},heading,photo(750,203,189,145,true)),
-          h('h2',null,t('Essentials','Самое нужное')),
+          h('div',{class:'sprint-banner'},heading,(!page||catalogue)?photo(750,203,189,145,true):null),
+          catalogue?h('h2',null,t('Essentials','Самое нужное')):null,
           h('p',ctx.field(section,'subheading'),ctx.text(section,'subheading',p.subheading)),
-          h('div',{class:'sprint-grid'},...products.filter(item => !item.draft).map(({id,slug,data}) => {
+          h('div',{class:'sprint-grid',hidden:!catalogue},...products.filter(item => !item.draft).map(({id,slug,data}) => {
             const name = ctx.str(data.title);
             const pack = ctx.str(data.pack);
             const price = Math.round(Number(data.price) * 100);
@@ -52,7 +58,7 @@ export function renderSprint(h, raw, css, script,
             const image = data.image?.src ? h('img',{
               class:'sprint-product-image',src:ctx.asset(data.image.src),alt:ctx.str(data.image.alt),loading:'lazy'
             }) : Object.hasOwn(crops,slug) ? photo(...crops[slug],false) : null;
-            return h('article',{'data-product':id,'data-group':data.group,'data-price':limit?price:0,
+            return h('article',{hidden:catalogue&&Boolean(page)&&data.group!==page,'data-product':id,'data-group':data.group,'data-price':limit?price:0,
               'data-limit':limit,'data-name':name},
               image,h('h3',null,name),h('p',null,pack),
               h('div',{class:'sprint-price'},h('strong',null,Number.isSafeInteger(price)&&price>=0?money(price):'—'),
@@ -60,7 +66,7 @@ export function renderSprint(h, raw, css, script,
                   h('span',null,t('Unavailable','Нет в наличии'))));
           })),
           h('p',{'data-no-results':'',hidden:true},t('No products match your search.','По вашему запросу нет товаров.')),
-          h('div',{class:'sprint-repeat'},h('h2',null,t('Buy again','Купить снова')),
+          h('div',{class:'sprint-repeat',hidden:!catalogue&&page!=='buy-again'},h('h2',null,t('Buy again','Купить снова')),
             h('p',{'data-repeat-description':''},t('Your latest demo order will appear here.','Здесь появится ваш последний демо-заказ.')),
             h('button',{type:'button','data-repeat':'',hidden:true},t('Add last order','Добавить прошлый заказ')))),
         h('aside',{id:'sprint-basket','aria-labelledby':'sprint-basket-title',tabindex:'-1'},

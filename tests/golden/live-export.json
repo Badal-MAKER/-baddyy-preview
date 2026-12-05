@@ -1,7 +1,28 @@
 {
  "source": "main 7b96e1e (Editor-DXPfCzpz.js Gr/Jr)",
- "count": 260,
+ "count": 263,
  "templates": [
+  {
+   "id": "forgefield",
+   "exports": {
+    "html": {
+     "files": 48,
+     "sha256": "628935e6709d40273b78a6df3d6e8ba3d08cb471b84076c5b8aa44e945c441d6"
+    },
+    "php": {
+     "files": 59,
+     "sha256": "ee813f57dbc04a86cbc37b61d98e9c0d2430c8f8f088fe77278c8304d18b7b53"
+    },
+    "next": {
+     "files": 51,
+     "sha256": "5858cf6eb799ee0eef8a00285e2db77b90af311e0510bec44deabccfe1ae7610"
+    },
+    "php-update": {
+     "files": 58,
+     "sha256": "0b21b4723e9a8053323b9f7a2f6f43b84e046edb32f970fefbe3a78805b9fd9e"
+    }
+   }
+  },
   {
    "id": "mendeleev-trade",
    "exports": {
@@ -381,23 +402,65 @@
    }
   },
   {
+   "id": "object-mobile",
+   "exports": {
+    "html": {
+     "files": 81,
+     "sha256": "8b0b3b6c7c213b3d75b33a6e8ffab40c72dbc3c433833723361aa10d91d0bf10"
+    },
+    "php": {
+     "files": 92,
+     "sha256": "09120bc48307e6ce26985c4bd1740b7069017bba01cf36320fd43deb4d3ad1bf"
+    },
+    "next": {
+     "files": 58,
+     "sha256": "7ccf1599225d7362cc2d070a13e296d696c780909014dcc8750dec1a4a060a67"
+    },
+    "php-update": {
+     "files": 91,
+     "sha256": "6fd66ed1a4c54557b9f80d9d745bc09064d5e7870f3355ebabc61c3f53e1046e"
+    }
+   }
+  },
+  {
+   "id": "field-standard",
+   "exports": {
+    "html": {
+     "files": 90,
+     "sha256": "7e118a0cd131961965ad97962ba5e06d5151d73e26dba18f4021cac3bab6cae1"
+    },
+    "php": {
+     "files": 101,
+     "sha256": "097b74cb0215db55327cebabc4beba1ee65e85c035ed808e2417004df35fd1af"
+    },
+    "next": {
+     "files": 61,
+     "sha256": "8928dafb590c9cf5b26af935477daaef022cd4bac94db2062bd2c4b6554c009c"
+    },
+    "php-update": {
+     "files": 100,
+     "sha256": "d90ff13396ce41c38c09466531ef3f81a69f0b9f5ba5388f95e032cace43acc8"
+    }
+   }
+  },
+  {
    "id": "sprint",
    "exports": {
     "html": {
-     "files": 17,
-     "sha256": "3856be68b62ec2db05eeaa9ea64e87ae93437501551b70b48aa451f1ade53f10"
+     "files": 29,
+     "sha256": "e74b64ae0bd3c8162af96897d0748f98dd55e3c05cc047c92bbe95e768a62df4"
     },
     "php": {
-     "files": 28,
-     "sha256": "908a392a330b2ff93b27deaae7bdf7b80f7755727c2cd2334e86e662c493c4ff"
+     "files": 40,
+     "sha256": "c3ba17f273daf923cf747cc4ec72992bd1737b681dff328a1bb1f9e1148ed347"
     },
     "next": {
      "files": 52,
-     "sha256": "5b4288ce0e4a85a49f824ee6aa9ab469079057c14b1adadf717bf7d2f03c8262"
+     "sha256": "49b750839a93d18e072e22359a650db75b75ba2c751c8812f7dff78f0c6a2a40"
     },
     "php-update": {
-     "files": 27,
-     "sha256": "c152313aa343a67595dfe13050e446a301e83bf8037568c7b2aade61fed2398e"
+     "files": 39,
+     "sha256": "d81e344ee1f7bf035123f05dca14e161a108e567da205c1dbd8ce30a11297bf0"
     }
    }
   },

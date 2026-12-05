@@ -14,3 +14,4 @@ export interface LegacyCore {
 }
 export function editionTemplates(core: LegacyCore): TemplateInfo[];
 export function registerPacks(core: LegacyCore): void;
+export function registerStorePacks(core: LegacyCore): void;

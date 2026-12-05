@@ -26,6 +26,10 @@ function navigate(pages, token, embeddedMedia) {
   let activeKey;
   let ready = false;
   let anchor = '';
+  let forgefieldState = '';
+  let fieldStandardState = '';
+  let objectMobileState = '';
+  let sprintState = '';
 
   function scroll(returnPoint = null) {
     // A sandboxed srcdoc without allow-same-origin has an opaque origin.
@@ -70,7 +74,7 @@ function navigate(pages, token, embeddedMedia) {
       : html;
     next.srcdoc = hydrated.replace('data-baddyy-export-search="' + token + '"',
       'data-demo-search="' + encodeURIComponent(route.search) + '" data-baddyy-initial="' +
-      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null})) + '"');
+      encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState, fieldStandardState, objectMobileState, sprintState})) + '"');
     frame.replaceWith(next);
     frame = next;
   }
@@ -78,6 +82,26 @@ function navigate(pages, token, embeddedMedia) {
   addEventListener('hashchange', open);
   addEventListener('message', event => {
     if (event.origin !== 'null' || event.source !== frame.contentWindow || event.data?.token !== token) return;
+    if (typeof event.data.forgefieldState === 'string' && event.data.forgefieldState.length <= 16384 &&
+        byPath.get(activeKey?.split('?')[0])?.html.includes('data-forgefield=')) {
+      forgefieldState = event.data.forgefieldState;
+      return;
+    }
+    if (typeof event.data.fieldStandardState === 'string' && event.data.fieldStandardState.length <= 16384 &&
+        byPath.get(activeKey?.split('?')[0])?.html.includes('data-field-standard=')) {
+      fieldStandardState = event.data.fieldStandardState;
+      return;
+    }
+    if (typeof event.data.objectMobileState === 'string' && event.data.objectMobileState.length <= 16384 &&
+        byPath.get(activeKey?.split('?')[0])?.html.includes('data-object-mobile=')) {
+      objectMobileState = event.data.objectMobileState;
+      return;
+    }
+    if (typeof event.data.sprintState === 'string' && event.data.sprintState.length <= 16384 &&
+        byPath.get(activeKey?.split('?')[0])?.html.includes('data-sprint=')) {
+      sprintState = event.data.sprintState;
+      return;
+    }
     const {path, search, hash, linkIndex, scrollTop, choices} = event.data;
     if (!byPath.has(path)) return;
     if (typeof search !== 'string' || (search && !search.startsWith('?')) || search.includes('#') ||
@@ -137,6 +161,38 @@ function frameNavigation(token, paths, current) {
   const initial = JSON.parse(decodeURIComponent(source.dataset.baddyyInitial || '{}'));
   const parentOrigin = initial.parentOrigin;
   const targetParent = parentOrigin === 'null' ? '*' : parentOrigin;
+  const forgefield = document.querySelector('[data-forgefield]');
+  if (forgefield) {
+    forgefield.dataset.exportState = initial.forgefieldState || '{}';
+    forgefield.addEventListener('forgefield-state', event => {
+      if (typeof event.detail === 'string' && event.detail.length <= 16384)
+        parent.postMessage({token, forgefieldState:event.detail}, targetParent);
+    });
+  }
+  const fieldStandard = document.querySelector('[data-field-standard]');
+  if (fieldStandard) {
+    fieldStandard.dataset.exportState = initial.fieldStandardState || '{}';
+    fieldStandard.addEventListener('field-standard-state', event => {
+      if (typeof event.detail === 'string' && event.detail.length <= 16384)
+        parent.postMessage({token, fieldStandardState:event.detail}, targetParent);
+    });
+  }
+  const objectMobile = document.querySelector('[data-object-mobile]');
+  if (objectMobile) {
+    objectMobile.dataset.exportState = initial.objectMobileState || '{}';
+    objectMobile.addEventListener('object-mobile-state', event => {
+      if (typeof event.detail === 'string' && event.detail.length <= 16384)
+        parent.postMessage({token, objectMobileState:event.detail}, targetParent);
+    });
+  }
+  const sprint = document.querySelector('[data-sprint]');
+  if (sprint) {
+    sprint.dataset.exportState = initial.sprintState || '{}';
+    sprint.addEventListener('sprint-state', event => {
+      if (typeof event.detail === 'string' && event.detail.length <= 16384)
+        parent.postMessage({token, sprintState:event.detail}, targetParent);
+    });
+  }
   if (initial.anchor || initial.returnPoint) {
     addEventListener('load', () => restore(initial), {once:true});
   }
@@ -279,7 +335,9 @@ function createExportAssembly(site, {paths, locale}) {
       '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>',
       escapeHTML(site.meta.name || 'Website'),
       '</title><style>body{margin:0}iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}</style></head>',
-      '<body><iframe sandbox="allow-scripts allow-popups" title="Website"></iframe><script>(',
+      '<body><iframe sandbox="allow-scripts allow-popups',
+      documents.some(page=>page.html.includes('data-forgefield='))?' allow-downloads':'',
+      '" title="Website"></iframe><script>(',
       navigate.toString(), ')(['
     ];
     documents.forEach((page, i) => parts.push(i ? ',' : '', serialize(page)));

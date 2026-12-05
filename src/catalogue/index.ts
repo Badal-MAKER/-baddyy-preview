@@ -2,7 +2,7 @@
 // подключённые к движку исходников. Пакеты получают объект core с теми же полями, что и
 // в сжатой сборке (b5, bx, S, bn, bX, cd, bL, bJ, bN), поэтому их файлы перенесены без изменений.
 import { assertSite, BOUND_VARIANTS, buildTemplate, contactForm, h, raw, RENDERERS, SECTION_TYPES, SECTIONS, TEMPLATES, type TemplateInfo } from '../core';
-import { editionTemplates, registerPacks, type LegacyCore } from './legacy/register.js';
+import { editionTemplates, registerPacks, registerStorePacks, type LegacyCore } from './legacy/register.js';
 import { registerTrade, tradeDesk } from './trade';
 import { learnify, registerLearnify } from './learnify';
 import { clarityClinic, registerClarity } from './clarity';
@@ -51,6 +51,14 @@ export function installCatalogue(): void {
   for (const t of [clarityClinic, learnify, tradeDesk]) {
     const first = list.findIndex((x) => x.category === t.category);
     list.splice(first < 0 ? list.length : first, 0, t);
+  }
+  // Как в main (assets/catalogue-2026/start.js): после Trade — FORGEFIELD, FIELD STANDARD, OBJECT MOBILE, каждый первым в нише.
+  const core: LegacyCore = { b5: list, bx: list, S: SECTIONS, bn: RENDERERS, bX: h, cd: raw, bL: buildTemplate, bJ: assertSite, bN: contactForm };
+  const before = new Map(SECTION_TYPES.map((type) => [type, new Set(SECTIONS[type].variants)]));
+  registerStorePacks(core);
+  for (const type of SECTION_TYPES) {
+    const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));
+    if (added.length) BOUND_VARIANTS[type] = new Set([...(BOUND_VARIANTS[type] ?? []), ...added]);
   }
   TEMPLATES.splice(0, TEMPLATES.length, ...list);
 }

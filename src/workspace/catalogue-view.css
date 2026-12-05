@@ -12,7 +12,7 @@
 .baddyy-filters :is(input, select) { width:100%; min-height:44px; border:1px solid var(--line); border-radius:10px; padding:8px; font-size:16px; }
 .baddyy-card-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin:14px 0; }
 .baddyy-template-card { display:flex; flex-direction:column; min-width:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
-.baddyy-template-card img { width:100%; height:auto; aspect-ratio:2; object-fit:cover; background:var(--soft); }
+.baddyy-template-card img { width:100%; height:auto; aspect-ratio:2 / 1; object-fit:cover; background:var(--soft); }
 .baddyy-card-body { display:flex; flex:1; flex-direction:column; gap:5px; padding:12px; overflow-wrap:anywhere; }
 .baddyy-card-body h3 { font-size:17px; font-weight:700; }
 .baddyy-card-body p { color:var(--muted); line-height:1.4; }

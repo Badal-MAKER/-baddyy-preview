@@ -1,8 +1,25 @@
 {
  "source": "main 7b96e1e (index-BIh05mbW.js + assets/* packs)",
- "generated": "2026-12-04T21:23:54.514Z",
- "count": 260,
+ "generated": "2026-12-05T09:03:26.834Z",
+ "count": 263,
  "templates": [
+  {
+   "id": "forgefield",
+   "category": "b2b",
+   "name": {
+    "en": "FORGEFIELD",
+    "ru": "FORGEFIELD"
+   },
+   "pages": 17,
+   "sections": 17,
+   "sectionTypes": [
+    "hero:forgefield"
+   ],
+   "collections": 0,
+   "forms": 0,
+   "sha256": "a83999b20f77bc5645a967c5822b4befbf32822705880af81915664f30a43561",
+   "bytes": 14316
+  },
   {
    "id": "mendeleev-trade",
    "category": "b2b",
@@ -414,21 +431,55 @@
    "bytes": 77441
   },
   {
+   "id": "object-mobile",
+   "category": "ecommerce",
+   "name": {
+    "en": "OBJECT MOBILE",
+    "ru": "OBJECT MOBILE"
+   },
+   "pages": 30,
+   "sections": 30,
+   "sectionTypes": [
+    "hero:object-mobile"
+   ],
+   "collections": 3,
+   "forms": 0,
+   "sha256": "655e6454306ffb10a49807a35addf91cf7c674c4dd12ebb8b8e446849a36ad7d",
+   "bytes": 91651
+  },
+  {
+   "id": "field-standard",
+   "category": "ecommerce",
+   "name": {
+    "en": "FIELD STANDARD",
+    "ru": "FIELD STANDARD"
+   },
+   "pages": 33,
+   "sections": 33,
+   "sectionTypes": [
+    "hero:field-standard"
+   ],
+   "collections": 3,
+   "forms": 0,
+   "sha256": "45a6b65238c2c0ecb41f77390f24eabce7107d6848233ddb32bfc17411fd888e",
+   "bytes": 169322
+  },
+  {
    "id": "sprint",
    "category": "ecommerce",
    "name": {
     "en": "SPRINT",
     "ru": "SPRINT"
    },
-   "pages": 1,
-   "sections": 1,
+   "pages": 7,
+   "sections": 7,
    "sectionTypes": [
     "hero:sprint"
    ],
    "collections": 1,
    "forms": 1,
-   "sha256": "88a94d2b54a4d6b1143a7ed5573f077f0151b321521ca9e773eb83d8ba3ce8b2",
-   "bytes": 182243
+   "sha256": "b32220f0c11e2fca5b91036f4d1fe776ec788d6f06924d4cf252ecaa775854a8",
+   "bytes": 186995
   },
   {
    "id": "vortex-labs",

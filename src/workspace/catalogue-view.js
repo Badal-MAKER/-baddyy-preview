@@ -1,3 +1,8 @@
+import { sprintPages } from '../catalogue/legacy/sprint/template.js';
+import { pages as objectPages } from '../catalogue/legacy/object-mobile/catalogue.js';
+import { FieldStandardDemo } from '../catalogue/legacy/field-standard/demo.js';
+import { pages as fieldPages } from '../catalogue/legacy/field-standard/catalogue.js';
+import { ForgefieldDemo } from '../catalogue/legacy/forgefield/demo.js';
 import { WorkspaceMode, applyWorkspaceMode } from './workspace-mode.js';
 import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
 import { previewMetadata as agencyPreviews } from '../catalogue/legacy/agency/preview-metadata.js';
@@ -6,7 +11,7 @@ import { previewMetadata as linkBioPreviews } from '../catalogue/legacy/linkbio-
 import { previewMetadata as educationPreviews } from '../catalogue/legacy/education-studios/preview-metadata.js';
 import { previewMetadata as landingPreviews } from '../catalogue/legacy/landing-studios/preview-metadata.js';
 import { previewMetadata as approvedPreviews } from '../catalogue/legacy/approved-studios/preview-metadata.js';
-const previewMetadata = {'mendeleev-trade':{pages:5,terms:['Mendeleev Trade','торговля','расчёты','эскроу','коридоры','инспекции','escrow','settlement','risk map','corridors']},learnify:{pages:8,terms:['образование','обучение','курсы','наставники','треки','education','learning','course','mentors','tracks']},'clarity-clinic':{pages:24,terms:['врач','запись','кардиология','дерматология','педиатрия','МРТ','чекап','doctor','clinic','booking','cardiology','dermatology','pediatrics','MRI','check-up']},sprint:{pages:1,terms:['магазин','продукты','корзина','доставка','grocery','basket','delivery']},'orbit-pulse-explorer':{pages:1,terms:['глобус','атлас','аудио','география','globe','atlas']},'pop-arcade-studio':{pages:1,terms:['комикс','аркада','мини-игра','студия','кейсы','comic','arcade']},'vortex-labs':{pages:1,terms:['стайлер','фен','укладка','конфигуратор','hair dryer','styler']},...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews, 'phase-shift':{pages:1,terms:['Сдвиг фазы','конференция','воркшоп','регистрация','workshop']}, 'lime-current':{pages:1,terms:['уход','косметика','сыворотка','корзина','skincare']}};
+const previewMetadata = {'object-mobile':{pages:objectPages.length,terms:['OBJECT MOBILE','смартфоны','аксессуары','чехлы','smartphones','phones','charging']},'field-standard':{pages:fieldPages.length,terms:['FIELD STANDARD','интернет-магазин','одежда','кроссовки','спортивная одежда','fashion','apparel','sneakers','sportswear']},forgefield:{pages:17,terms:['FORGEFIELD','автоматизация','палетирование','робот','automation','palletizing','industrial','equipment']},'mendeleev-trade':{pages:5,terms:['Mendeleev Trade','торговля','расчёты','эскроу','коридоры','инспекции','escrow','settlement','risk map','corridors']},learnify:{pages:8,terms:['образование','обучение','курсы','наставники','треки','education','learning','course','mentors','tracks']},'clarity-clinic':{pages:24,terms:['врач','запись','кардиология','дерматология','педиатрия','МРТ','чекап','doctor','clinic','booking','cardiology','dermatology','pediatrics','MRI','check-up']},sprint:{pages:sprintPages.length,terms:['магазин','продукты','корзина','доставка','grocery','basket','delivery']},'orbit-pulse-explorer':{pages:1,terms:['глобус','атлас','аудио','география','globe','atlas']},'pop-arcade-studio':{pages:1,terms:['комикс','аркада','мини-игра','студия','кейсы','comic','arcade']},'vortex-labs':{pages:1,terms:['стайлер','фен','укладка','конфигуратор','hair dryer','styler']},...cataloguePreviews, ...agencyPreviews, ...realtyPreviews, ...linkBioPreviews, ...educationPreviews, ...landingPreviews, ...approvedPreviews, 'phase-shift':{pages:1,terms:['Сдвиг фазы','конференция','воркшоп','регистрация','workshop']}, 'lime-current':{pages:1,terms:['уход','косметика','сыворотка','корзина','skincare']}};
 
 const pageSize = 6;
 const examples = [
@@ -130,7 +135,9 @@ export function useCatalogueRoute(React, templates) {
   function closeDemo() {
     if (history.state?.baddyyDemo) {
       pending.current = history.state.origin;
-      history.back();
+      // The live store has its own iframe history. Close it without stepping through that history.
+      if (['field-standard','object-mobile','sprint'].includes(demo?.id)) navigate({ demo: '' }, { replace: true });
+      else history.back();
       return;
     }
     navigate({ view: 'templates', niche: demo.category, demo: '', page: '', q: '' },
@@ -249,8 +256,11 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         const metadata = previewMetadata[template.id];
         const description = template.description[lang];
         return hs('li', {className:'baddyy-template-card', children:[
-          metadata && h('img', {src:`./assets/catalogue-2026/thumbnails/${encodeURIComponent(template.id)}.webp`,
-            alt:'', width:640, height:320, decoding:'async', loading:'lazy'}),
+          metadata && h('img', {src:`./assets/catalogue-2026/thumbnails/${encodeURIComponent(template.id)}.webp`+
+            (template.id==='field-standard'?'?release=full-width-preview':''),
+            ...(template.id==='field-standard'?{width:960,height:480,
+              alt:t('Главная магазина FIELD STANDARD: меню, кобальтовая витрина и новинки','FIELD STANDARD homepage: navigation, cobalt hero and new arrivals')}:{width:640,height:320,alt:''}),
+            decoding:'async', loading:'lazy'}),
           hs('div', {className:'baddyy-card-body', children:[
             template.badge && h('p', {className:'baddyy-card-count', children:template.badge[lang]}),
             h('h3', {children:name}),
@@ -276,7 +286,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         ]}),
       !route.catalogue && action(t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), route.openCatalogue, {className:'baddyy-all-templates'})
     ]}),
-    route.demo && h(Demo, {tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
+    route.demo && h(['field-standard','object-mobile','sprint'].includes(route.demo.id) ? FieldStandardDemo : route.demo.id==='forgefield' ? ForgefieldDemo : Demo, {runtime, jsx, lang, store:route.demo.id==='sprint'?{id:lang==='ru'?'sprint/ru':'sprint',name:'SPRINT',pages:sprintPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='object-mobile'?{pages:objectPages,id:'object-mobile',name:'OBJECT MOBILE'}:undefined,tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
       onUse:() => useTemplate(route.demo)}, route.demo.id),
     selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
       onClose:() => selectTemplate(null), onChoose:selectMode}, selectedTemplate.id)

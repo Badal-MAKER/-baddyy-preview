@@ -1,8 +1,217 @@
 {
  "source": "main 7b96e1e (index-BIh05mbW.js + assets/* packs)",
- "count": 260,
- "documents": 3504,
+ "count": 263,
+ "documents": 3676,
  "templates": [
+  {
+   "id": "forgefield",
+   "documents": [
+    {
+     "path": "/",
+     "locale": "ru",
+     "sha256": "810f38a25b75d17d607e2a10a1c2ad477f867dfdb904aaeda9aaf76ca8809942",
+     "bytes": 145707
+    },
+    {
+     "path": "/",
+     "locale": "en",
+     "sha256": "1b5da1fc4d745f87bee5f538553bb299ba333b8e59e20f40fbad7d3fec82cdf6",
+     "bytes": 145742
+    },
+    {
+     "path": "/systems",
+     "locale": "ru",
+     "sha256": "e8a586eed684e71bacb6536e57115a078024e79bc94277b6a73ace94b5c50ae2",
+     "bytes": 533176
+    },
+    {
+     "path": "/systems",
+     "locale": "en",
+     "sha256": "104aed50adb0a61b66d7a11b480bc25d004dbdbc98c6a7f1ebbc9ab0ab7e3096",
+     "bytes": 533226
+    },
+    {
+     "path": "/pallet",
+     "locale": "ru",
+     "sha256": "8b9b7943024a18feb0067bd209c364cfbc591885669562496970a9c46bfa6479",
+     "bytes": 145169
+    },
+    {
+     "path": "/pallet",
+     "locale": "en",
+     "sha256": "5cb7642f8bc13e7a6d4618118489e21dc05435c952e3875db18a134c005f84e8",
+     "bytes": 145243
+    },
+    {
+     "path": "/depallet",
+     "locale": "ru",
+     "sha256": "37830062d2869e9710cabd6f06b80b463f712e3231cb0b7bb6c2daf9a2722919",
+     "bytes": 145123
+    },
+    {
+     "path": "/depallet",
+     "locale": "en",
+     "sha256": "0343fbe147d608c5af09d7dc0114e3029beedf01bb4f20b97af1d19fef24a618",
+     "bytes": 145197
+    },
+    {
+     "path": "/pack",
+     "locale": "ru",
+     "sha256": "b6b1068a24f752f2d7aa3b996f327b03bcc38355925d7fdf7135ba5c76051f3d",
+     "bytes": 145121
+    },
+    {
+     "path": "/pack",
+     "locale": "en",
+     "sha256": "517e08f3f6c256e94474a8ac4779230f07a695c3841f831ad3422a36e1f02ed4",
+     "bytes": 145186
+    },
+    {
+     "path": "/configure",
+     "locale": "ru",
+     "sha256": "ea35baa3a0fc08d204fed96e2ad950907606a40e62a3b7b7a3ab48a1fc691c71",
+     "bytes": 146410
+    },
+    {
+     "path": "/configure",
+     "locale": "en",
+     "sha256": "44306415b884d070d59146b8f004132d36fa6839f191d277d4507be5d99abb95",
+     "bytes": 146479
+    },
+    {
+     "path": "/specification",
+     "locale": "ru",
+     "sha256": "f28875fe29534db8add67c527603dad21e526ba85d289d21875824f008195e79",
+     "bytes": 145250
+    },
+    {
+     "path": "/specification",
+     "locale": "en",
+     "sha256": "3196f7c1e0f17040c201589c845bedd815b0fa05464cb7d79d4055f1daef9bb3",
+     "bytes": 145321
+    },
+    {
+     "path": "/layout",
+     "locale": "ru",
+     "sha256": "edac78b95b76bfed6eb850857fb77ad97680c1b4ac4f9a2e1a4ac3ec62fe7e71",
+     "bytes": 145842
+    },
+    {
+     "path": "/layout",
+     "locale": "en",
+     "sha256": "8126e993069927f19e2475f6663fc9d432342f7173996c51ecc88043eb640744",
+     "bytes": 145889
+    },
+    {
+     "path": "/requirements",
+     "locale": "ru",
+     "sha256": "3db81757dc40b9d7c1766d75df165e7c626d5be7a7559c3a2acdc5b91577af22",
+     "bytes": 145578
+    },
+    {
+     "path": "/requirements",
+     "locale": "en",
+     "sha256": "37b7976595692f5a0bed6ab07d7febfa32a1a11c8af07759ea0478f2d3c6b96e",
+     "bytes": 145640
+    },
+    {
+     "path": "/resources",
+     "locale": "ru",
+     "sha256": "da05e384b854a0c17c2dd15f637eeb5419b0c3a677e35e987b847adf5b644c0e",
+     "bytes": 145181
+    },
+    {
+     "path": "/resources",
+     "locale": "en",
+     "sha256": "8e1f92658727a5c31d8a7df975a3281c4a7f5c972d7097bbe7f81d020fb8b0d4",
+     "bytes": 145249
+    },
+    {
+     "path": "/service",
+     "locale": "ru",
+     "sha256": "fba90b93aaf776e862e8112eb37ca9776a6917a78e2ccd0f43934de9264b2cc3",
+     "bytes": 145632
+    },
+    {
+     "path": "/service",
+     "locale": "en",
+     "sha256": "d4f4bde71d931977ec23c47c6157012bedd3404a0cd5e116acea9b967f9fd879",
+     "bytes": 145697
+    },
+    {
+     "path": "/food-plant-case",
+     "locale": "ru",
+     "sha256": "374ec82a6273b48cafff695ddea6b20053eef7fe201dfb61452d151527dcca1a",
+     "bytes": 145307
+    },
+    {
+     "path": "/food-plant-case",
+     "locale": "en",
+     "sha256": "d919a560963eebee2f12a233eb36a59ca51bb28e7827d61a82325b0382416d0d",
+     "bytes": 145376
+    },
+    {
+     "path": "/food-beverage",
+     "locale": "ru",
+     "sha256": "c34dcd8edf7a2d5f03994a087c2289dcc9ec293babf15cc9b8fab49f4bfa9859",
+     "bytes": 145300
+    },
+    {
+     "path": "/food-beverage",
+     "locale": "en",
+     "sha256": "b32b7fcc7c6a7d7c37c1c96716ba9a80c918afa3b5cfbcf096a5db7ff3dd582c",
+     "bytes": 145383
+    },
+    {
+     "path": "/high-mix-palletizing",
+     "locale": "ru",
+     "sha256": "9a6d63529f8e713942f0f21e2593fa2aaa93300d3a7e47fce3dccccf9fc0618e",
+     "bytes": 145350
+    },
+    {
+     "path": "/high-mix-palletizing",
+     "locale": "en",
+     "sha256": "13ac8e2e0c9f9c3e41abeee91b3205e29963f75df062df28812b244e1b8aa4fa",
+     "bytes": 145370
+    },
+    {
+     "path": "/distribution-case",
+     "locale": "ru",
+     "sha256": "acc310f12de81ec80220e50183a0fd82db9b82b1015a92284eaec09e6edb2a07",
+     "bytes": 145353
+    },
+    {
+     "path": "/distribution-case",
+     "locale": "en",
+     "sha256": "ee0464ab9e1d42a4d4691b3b3457af2a611b54c2acab960d70fb674bcaf15ae1",
+     "bytes": 145448
+    },
+    {
+     "path": "/request-quote",
+     "locale": "ru",
+     "sha256": "47fd883b89ebdc542c3d0e19711d4b6ba25f0f7a1ce24743872eafd21ce41cd8",
+     "bytes": 146011
+    },
+    {
+     "path": "/request-quote",
+     "locale": "en",
+     "sha256": "3a5e147d7f6b2b1ab2df69d5f59eda82855260f3a46c2f72434bdc9941a85074",
+     "bytes": 146046
+    },
+    {
+     "path": "/confirmation",
+     "locale": "ru",
+     "sha256": "0b8a7e60aec36921b9bd5025d520ad698ce9a21d78653f9e2da6fceb9196b67c",
+     "bytes": 144900
+    },
+    {
+     "path": "/confirmation",
+     "locale": "en",
+     "sha256": "e675e10899255bce5e3464971fd7318e746c9096ce6388af9d49038eef29075c",
+     "bytes": 144956
+    }
+   ]
+  },
   {
    "id": "mendeleev-trade",
    "documents": [
@@ -1738,19 +1947,857 @@
    ]
   },
   {
+   "id": "object-mobile",
+   "documents": [
+    {
+     "path": "/",
+     "locale": "ru",
+     "sha256": "40cd39cae10f5dee37e3eaf0016b958e9e975f1707df111da083024e4e7d735e",
+     "bytes": 31630
+    },
+    {
+     "path": "/",
+     "locale": "en",
+     "sha256": "96d97700ad83c98e68218026fa102ed70099aefeec5200189903d62d260fea5f",
+     "bytes": 31713
+    },
+    {
+     "path": "/phones",
+     "locale": "ru",
+     "sha256": "de4a26adbc467c97d8c604b991d8827a6551b4a57d9014a5809420d421ab1862",
+     "bytes": 31720
+    },
+    {
+     "path": "/phones",
+     "locale": "en",
+     "sha256": "93df609e9d6036967df1b2de9ff6612a7deea408145049d0e2bb7ab23cb19295",
+     "bytes": 31787
+    },
+    {
+     "path": "/cases",
+     "locale": "ru",
+     "sha256": "dae2cb784485cfe918ff95d52d1520d1d732a8429e68e36db89a4125c38621e9",
+     "bytes": 31714
+    },
+    {
+     "path": "/cases",
+     "locale": "en",
+     "sha256": "94f881d1b99c96a0e0b46f7c43306a304e270bf1dfe07998947fd60ee50a5270",
+     "bytes": 31781
+    },
+    {
+     "path": "/charging",
+     "locale": "ru",
+     "sha256": "446f551afb6c94e2838befb731f4a3159803c250047c2f650a876357551a81d3",
+     "bytes": 31732
+    },
+    {
+     "path": "/charging",
+     "locale": "en",
+     "sha256": "93b4da1b7b16b1eca7d5b59967ecfd01413a6b057a2c70bc4db78f6d73950b9d",
+     "bytes": 31799
+    },
+    {
+     "path": "/audio",
+     "locale": "ru",
+     "sha256": "6c9fd1966a8276285c10286c54f46f44a5c6a86ae7e7499da062d8444695e662",
+     "bytes": 31714
+    },
+    {
+     "path": "/audio",
+     "locale": "en",
+     "sha256": "366f9e4fbeb5200a2023578f2242574d6889f8090e18d3ca9ffe403b34d3d687",
+     "bytes": 31781
+    },
+    {
+     "path": "/new-in",
+     "locale": "ru",
+     "sha256": "a95cac4db79e47a7199731dbe758d69f9e01081c1ffb106857f99ffe315d5e3e",
+     "bytes": 31720
+    },
+    {
+     "path": "/new-in",
+     "locale": "en",
+     "sha256": "7eccda26dcf78aa81263d0e1a4ff1fef754a21cc4e8d588087d44058f860bc10",
+     "bytes": 31787
+    },
+    {
+     "path": "/product-o3",
+     "locale": "ru",
+     "sha256": "331513768d0f1729844b9050396e2f8bee5038f6e5524990252c0e9f50d5cba7",
+     "bytes": 30629
+    },
+    {
+     "path": "/product-o3",
+     "locale": "en",
+     "sha256": "a768dcb40b51581ecbb2e80970b069b20dfcaee199bd67d0750a8d0ce90787b7",
+     "bytes": 30699
+    },
+    {
+     "path": "/product-o1",
+     "locale": "ru",
+     "sha256": "5f73f9cd3f65c9e9d812d56186e90b7361d99149398f6d0ed57f8e0b75f35204",
+     "bytes": 30614
+    },
+    {
+     "path": "/product-o1",
+     "locale": "en",
+     "sha256": "8176dc59394ab15506be1915f2df1bdc6cb83b6c381755c79abc4e4ad7c8702b",
+     "bytes": 30684
+    },
+    {
+     "path": "/product-o2",
+     "locale": "ru",
+     "sha256": "a79516f2dd0a45039c99df8bd6688ad48b1b5d86b603fe674aa7baa9f4409bbf",
+     "bytes": 30593
+    },
+    {
+     "path": "/product-o2",
+     "locale": "en",
+     "sha256": "ddde403ae3867ae4fc18b32c8f7c0e3256f786c7674965e1cc6268145dac5d0d",
+     "bytes": 30663
+    },
+    {
+     "path": "/product-clear-case",
+     "locale": "ru",
+     "sha256": "9f26d1ccb7202f6d054098044181c7c6e794f8de110c3f25d17488c56d25ce8e",
+     "bytes": 30608
+    },
+    {
+     "path": "/product-clear-case",
+     "locale": "en",
+     "sha256": "4828f3272b4438e153a49f78c08d9ea88a5b2aa3f660a42d85265c2079de329b",
+     "bytes": 30678
+    },
+    {
+     "path": "/product-silicone-case",
+     "locale": "ru",
+     "sha256": "28942df8f8ebd3d4ac4d0d907339a149bdb5b73a167c7741028a7680e4f32463",
+     "bytes": 30578
+    },
+    {
+     "path": "/product-silicone-case",
+     "locale": "en",
+     "sha256": "5e7e434464ee7a55ef5e631272f3ace5d0aa4b780e8616144bd6b30c825e4416",
+     "bytes": 30648
+    },
+    {
+     "path": "/product-charger",
+     "locale": "ru",
+     "sha256": "59e0f46d619b11aab4cba20439b6ec0384e8ce94f8a4c8a8839cd9e69cc5d7d7",
+     "bytes": 30611
+    },
+    {
+     "path": "/product-charger",
+     "locale": "en",
+     "sha256": "03d703188e1e7cff9cac52bd1b2da635e76a07b68e6d250e6e3ab40ccba4d65d",
+     "bytes": 30681
+    },
+    {
+     "path": "/product-cable",
+     "locale": "ru",
+     "sha256": "393b274a396f9dcc7c5cc19ecde5c7b8138f55768fdb336f1ee7682ddbce6526",
+     "bytes": 30569
+    },
+    {
+     "path": "/product-cable",
+     "locale": "en",
+     "sha256": "f85b2ecf1ea32f18913c78f9759f2ea98bfc5abdeb2ea849e1dacea987a49207",
+     "bytes": 30639
+    },
+    {
+     "path": "/product-buds",
+     "locale": "ru",
+     "sha256": "b01ea35e3f123fe00d35088647203474b0dd7afd10f3bd40698aae6232183803",
+     "bytes": 30659
+    },
+    {
+     "path": "/product-buds",
+     "locale": "en",
+     "sha256": "4324de1783920513aa7f0fce1f40f062a47e1422dcc15844e3ca05c5023a05cb",
+     "bytes": 30729
+    },
+    {
+     "path": "/seasonal",
+     "locale": "ru",
+     "sha256": "69d6738cc74adf7403042d2b3cf5b1053389e9f663be4e01f0d952fb25da936d",
+     "bytes": 30705
+    },
+    {
+     "path": "/seasonal",
+     "locale": "en",
+     "sha256": "09d950b8905c932b5e57a6657ecba76ee238f91f2c0da132832a308b27b18e72",
+     "bytes": 30775
+    },
+    {
+     "path": "/shop-the-look",
+     "locale": "ru",
+     "sha256": "b0de25f238ad40bb2c57dc2ebb3d0cffb81da226b640cfa78c5a0ce27a79625b",
+     "bytes": 30913
+    },
+    {
+     "path": "/shop-the-look",
+     "locale": "en",
+     "sha256": "797b591d57649ce0843c1d6f85c02edeb10dfd1779d83a9af90d100683d54db5",
+     "bytes": 30980
+    },
+    {
+     "path": "/compare",
+     "locale": "ru",
+     "sha256": "2f191e39c1161cc8e405123922ceb1abd2ca14e2a27bc1658d311583f680f776",
+     "bytes": 30735
+    },
+    {
+     "path": "/compare",
+     "locale": "en",
+     "sha256": "3a005323e20e827c3a970d68aada87ac4d9909b322ed61980740706cd69c2b3a",
+     "bytes": 30805
+    },
+    {
+     "path": "/compatibility",
+     "locale": "ru",
+     "sha256": "7e9481606855a0cc6031087955918c042b7423df3dcd1040274a4053c49401bf",
+     "bytes": 30942
+    },
+    {
+     "path": "/compatibility",
+     "locale": "en",
+     "sha256": "dc7c73836d4d223310ba2061bb77d97aa3b4e192056eb6b2ec201e9df707fe24",
+     "bytes": 31009
+    },
+    {
+     "path": "/accessories-o1",
+     "locale": "ru",
+     "sha256": "187ca8610b203640069cd04318335cf3b1b5fa3505625acecddefeea4ba8aad3",
+     "bytes": 30926
+    },
+    {
+     "path": "/accessories-o1",
+     "locale": "en",
+     "sha256": "4341d54768c06b1e1ff2d5ecad70de5a8368553117d0037f4c807505ae8811d6",
+     "bytes": 30993
+    },
+    {
+     "path": "/accessories-o2",
+     "locale": "ru",
+     "sha256": "6671f4d66c4c1ff266aed4f2d5d080fb9252648dfd5ca5d69ed43b792b97f7b3",
+     "bytes": 30920
+    },
+    {
+     "path": "/accessories-o2",
+     "locale": "en",
+     "sha256": "c5f301f42aff7b692accd3e830976bb27945a4ee09f65d75a4c2d121be5199df",
+     "bytes": 30987
+    },
+    {
+     "path": "/search",
+     "locale": "ru",
+     "sha256": "c47e8d6197d4b00333f97496ad979abcac6abbb1cdbbe218a7de4a4f58273c12",
+     "bytes": 31739
+    },
+    {
+     "path": "/search",
+     "locale": "en",
+     "sha256": "b93b4123ec5541941b6bbe0e125bf67b8c64a4d6f35b774fc4faff29cd6ff0ee",
+     "bytes": 31806
+    },
+    {
+     "path": "/wishlist",
+     "locale": "ru",
+     "sha256": "a0373aefb9b414063ee6e2433f0f155cf59b4caf73e9ea4a6dbc88ee8a749fbc",
+     "bytes": 30698
+    },
+    {
+     "path": "/wishlist",
+     "locale": "en",
+     "sha256": "41d199718a5bdf951dc5c0d088ebf363418c3fb23b9098d421fc2cf9fcc137d8",
+     "bytes": 30768
+    },
+    {
+     "path": "/bag",
+     "locale": "ru",
+     "sha256": "a16640d4838b530af17533fc302962603138e13dfa69804014c365ebe1611f3e",
+     "bytes": 30765
+    },
+    {
+     "path": "/bag",
+     "locale": "en",
+     "sha256": "a83b4c829c8c79ff5a200f0a0ad046d0cd5a2ed5a978fbdfffc5307bb351f633",
+     "bytes": 30838
+    },
+    {
+     "path": "/checkout",
+     "locale": "ru",
+     "sha256": "285624bb910d90740f028893abea98fae5b8c20a48da101ce13b08281444cbe2",
+     "bytes": 31644
+    },
+    {
+     "path": "/checkout",
+     "locale": "en",
+     "sha256": "973d7b98ffa5b1a155d8ac3790db1dc40199d7b75194bdcba9a041d03241e7dc",
+     "bytes": 31717
+    },
+    {
+     "path": "/confirmation",
+     "locale": "ru",
+     "sha256": "3f0d9f52857882283e1308ad136d49dd3a6ad2a4c2c4bc99faac6364e253936c",
+     "bytes": 30677
+    },
+    {
+     "path": "/confirmation",
+     "locale": "en",
+     "sha256": "4125291a3881f49dec59c198039a6db7675852a0535ebfb0cbd0615568a2cf14",
+     "bytes": 30750
+    },
+    {
+     "path": "/tracking",
+     "locale": "ru",
+     "sha256": "d1496effff9a370fa04949a5fc7ea94191ab25e8045c5cc5bf94b6730e2bc626",
+     "bytes": 30732
+    },
+    {
+     "path": "/tracking",
+     "locale": "en",
+     "sha256": "56d167c60d02022332e035580261679ac058ea9661fb28cf3b77dbd2ad767ed8",
+     "bytes": 30802
+    },
+    {
+     "path": "/account",
+     "locale": "ru",
+     "sha256": "73930065f61f89359ee499c4c0db4df4a30a5834654d8d62721fa4ad6df08717",
+     "bytes": 30664
+    },
+    {
+     "path": "/account",
+     "locale": "en",
+     "sha256": "353cfef4fab29f8c831104e42e3cf081f36daf46595adf61fea9e50a3c50b60c",
+     "bytes": 30734
+    },
+    {
+     "path": "/delivery",
+     "locale": "ru",
+     "sha256": "cfb45a91409170381bf02d9f4fdec959fad12adbe8036158cfe8b11ede842054",
+     "bytes": 30712
+    },
+    {
+     "path": "/delivery",
+     "locale": "en",
+     "sha256": "53289db4081b7214f7be6777a3a7272f65fab9369bee26f5972ce2e00a451e33",
+     "bytes": 30785
+    },
+    {
+     "path": "/returns",
+     "locale": "ru",
+     "sha256": "b40a359de9a6705a16c09e3972c3e0175c189325bb227f9d8ff947054a94a724",
+     "bytes": 30756
+    },
+    {
+     "path": "/returns",
+     "locale": "en",
+     "sha256": "1c05e9e000160177fe025eaaf6346fd10598ac6d9c7917721983eabe24dcb00f",
+     "bytes": 30829
+    },
+    {
+     "path": "/warranty",
+     "locale": "ru",
+     "sha256": "0cf4dd5c25fcb8766426daf798485f7fa81acc27005da513599cdca0add1e91e",
+     "bytes": 30696
+    },
+    {
+     "path": "/warranty",
+     "locale": "en",
+     "sha256": "83fef0c21f2991c7bf7b840f5a4894e73b214d3884da9c0c3e247a4f20a0632e",
+     "bytes": 30766
+    }
+   ]
+  },
+  {
+   "id": "field-standard",
+   "documents": [
+    {
+     "path": "/",
+     "locale": "ru",
+     "sha256": "45aa67e26e4d4a3d0ab99e68c91456c822cdb2b5f6344ff4955fd90f7e3b7670",
+     "bytes": 25372
+    },
+    {
+     "path": "/",
+     "locale": "en",
+     "sha256": "42b3e4a6648bb0f997bf3f36d572e4f97da3591ea7efa45fcbd56659b79135aa",
+     "bytes": 25456
+    },
+    {
+     "path": "/new-in",
+     "locale": "ru",
+     "sha256": "37d21bce769dfa41b578e41b82c6831bfbfe0433e12e62245eabdfb3a12d76cb",
+     "bytes": 25511
+    },
+    {
+     "path": "/new-in",
+     "locale": "en",
+     "sha256": "b52429e936641eb0629cf30665ea3a24c448141f173548b8b78b30a27b994242",
+     "bytes": 25585
+    },
+    {
+     "path": "/clothing",
+     "locale": "ru",
+     "sha256": "de0a012832ae5c1ec7f9fcd0ee5813e75c8884cc1ba546fe08a2ce9713603909",
+     "bytes": 25535
+    },
+    {
+     "path": "/clothing",
+     "locale": "en",
+     "sha256": "d4245ef32019b475b981a2e65604bfab635fbe98b10135fb86179a8906572525",
+     "bytes": 25609
+    },
+    {
+     "path": "/footwear",
+     "locale": "ru",
+     "sha256": "ebfed2dd5a4b5c3a5f6670ed72a13efb3184ec64f6dc17653a7a701d0183ea41",
+     "bytes": 25508
+    },
+    {
+     "path": "/footwear",
+     "locale": "en",
+     "sha256": "e0cec3b73e6e5c88c290842348c7cdcf5c803d4359e3ee687d72a0694e988c8f",
+     "bytes": 25582
+    },
+    {
+     "path": "/accessories",
+     "locale": "ru",
+     "sha256": "6fb7035a35d05adf3c4c746fe1b0cb5784abe9e225b726b9c15c34a7d3051421",
+     "bytes": 25499
+    },
+    {
+     "path": "/accessories",
+     "locale": "en",
+     "sha256": "245c9b4907c0a8d28733a3e3a0d03b3f0048c0e6dabd1211f7b929e534af89b5",
+     "bytes": 25573
+    },
+    {
+     "path": "/brands",
+     "locale": "ru",
+     "sha256": "d9ca4c3bdcce8d06175393df0caa35403fc1898111611092bb97a85807023b68",
+     "bytes": 24384
+    },
+    {
+     "path": "/brands",
+     "locale": "en",
+     "sha256": "2e9e22f9ae1fab5f1125047f5336323ec98be8373824fb0246164ca849d90438",
+     "bytes": 24458
+    },
+    {
+     "path": "/releases",
+     "locale": "ru",
+     "sha256": "3605c22f778315abaa3e7f5d909d7ad94d097f3ac6293abf5a15091f6119b968",
+     "bytes": 24440
+    },
+    {
+     "path": "/releases",
+     "locale": "en",
+     "sha256": "b2f69f825e60b7e5a7e3f742d1ea83ac3b75a92706c6047cb02c4db8ebf006a8",
+     "bytes": 24514
+    },
+    {
+     "path": "/brand-common-track",
+     "locale": "ru",
+     "sha256": "c2d18abd24eedc8ba8de07d0a79cd66e398359fb37c79b0a90bcebaba1a9ae1c",
+     "bytes": 25442
+    },
+    {
+     "path": "/brand-common-track",
+     "locale": "en",
+     "sha256": "e13f05b9428b78f868610925dc1ec3cc7e19dda993e8c5fa9c8cfc2440883e42",
+     "bytes": 25516
+    },
+    {
+     "path": "/brand-mile-studio",
+     "locale": "ru",
+     "sha256": "fd78e2715b791fe139ed7f59cfa39a5e662dbf1fe8d44e2a01127c8216fdecb8",
+     "bytes": 25433
+    },
+    {
+     "path": "/brand-mile-studio",
+     "locale": "en",
+     "sha256": "06cb49b4590d1ef7f90338c2f3247a158c4b4c4790f5551329800b1d7aa03e6f",
+     "bytes": 25507
+    },
+    {
+     "path": "/brand-carry-system",
+     "locale": "ru",
+     "sha256": "040cf6c207c8acc098bd22881e2cf150d7aa9b95f9e5b8b910a01fc0420bddb4",
+     "bytes": 25412
+    },
+    {
+     "path": "/brand-carry-system",
+     "locale": "en",
+     "sha256": "2556821b363529b22450b4be5db4240d68bffce96a78a7c9a16db8d92b39eb8a",
+     "bytes": 25486
+    },
+    {
+     "path": "/product-mesh-runner",
+     "locale": "ru",
+     "sha256": "07a9fde3dc92f9d84b7c0b06475d304d6a68083dc963ae0d3f407796b864a032",
+     "bytes": 24308
+    },
+    {
+     "path": "/product-mesh-runner",
+     "locale": "en",
+     "sha256": "466900e12cc4e826bbd62264e21f8cbf1fd2637ef16bac4db3e6d58a670ddd5b",
+     "bytes": 24385
+    },
+    {
+     "path": "/product-retro-runner",
+     "locale": "ru",
+     "sha256": "c9f10323df51b02d038644d7b8d8109a8be79811e7115224ae602f2b16f2c977",
+     "bytes": 24338
+    },
+    {
+     "path": "/product-retro-runner",
+     "locale": "en",
+     "sha256": "6c9db80f8b95369ed8072304c8ad2f7eb9b306a4be89e4ec990d4cc143dd1926",
+     "bytes": 24415
+    },
+    {
+     "path": "/product-track-jacket",
+     "locale": "ru",
+     "sha256": "5a4b85b93d67d0a1edb4ed3a77378aee3018460ae3600d3b447ee80218ae03d2",
+     "bytes": 24323
+    },
+    {
+     "path": "/product-track-jacket",
+     "locale": "en",
+     "sha256": "f630ff82ee2e77d03a99413e22ad703d7c3140fd2d262638804af0932824dac8",
+     "bytes": 24400
+    },
+    {
+     "path": "/product-running-shorts",
+     "locale": "ru",
+     "sha256": "478b6c7a0dbbf5630cfbcb19f4c80faf4b6622e21135a2a3e2ad260f0bcf3f87",
+     "bytes": 24371
+    },
+    {
+     "path": "/product-running-shorts",
+     "locale": "en",
+     "sha256": "660035b2473c6dd92cce0d1d00d736e0ea1751fd702aeb83af2ac58a06fd5c4c",
+     "bytes": 24448
+    },
+    {
+     "path": "/product-sense-cap",
+     "locale": "ru",
+     "sha256": "11cc66c693bcdb0c54682984a709d688832168c300b24d7dedee81dabfc46e55",
+     "bytes": 24302
+    },
+    {
+     "path": "/product-sense-cap",
+     "locale": "en",
+     "sha256": "7694a5aaf1daf182a4024aa4867630d902d13b821d8ab8654b78403396fa0640",
+     "bytes": 24379
+    },
+    {
+     "path": "/product-crossbody",
+     "locale": "ru",
+     "sha256": "f4abbe05bf21f1b4ff36a6d3d79fa54d16c433dd3775d3b571c051a6a481fa50",
+     "bytes": 24296
+    },
+    {
+     "path": "/product-crossbody",
+     "locale": "en",
+     "sha256": "7acfb2af1185ce7701de58de3ce61c8d279d0a1da4273f9029e5dce26dd1ec1d",
+     "bytes": 24373
+    },
+    {
+     "path": "/product-archive-runner",
+     "locale": "ru",
+     "sha256": "fd16ba605ace7b803acbb82e197b4abd44163beb33b1ac71851994dc7d2ed176",
+     "bytes": 24344
+    },
+    {
+     "path": "/product-archive-runner",
+     "locale": "en",
+     "sha256": "ff0a23663116c9e0dc7283ffd76d0e93f015138052e7989995de959906084ee6",
+     "bytes": 24421
+    },
+    {
+     "path": "/launch-mesh-runner",
+     "locale": "ru",
+     "sha256": "3145e08c2a79b7c5650f6dd1861d84a33de2c885507b22b2f53fac87c38afcc1",
+     "bytes": 24433
+    },
+    {
+     "path": "/launch-mesh-runner",
+     "locale": "en",
+     "sha256": "2ffd2ed2f416ae9c8c840659c325183488e25eb5585de82ff53d9cce3d431c8b",
+     "bytes": 24510
+    },
+    {
+     "path": "/launch-sense-cap",
+     "locale": "ru",
+     "sha256": "4a8d9c250db6de3ba4ae011535f1f5aa0903c4ca6ce44a49b6d277f1aea8b906",
+     "bytes": 24427
+    },
+    {
+     "path": "/launch-sense-cap",
+     "locale": "en",
+     "sha256": "6e5158c61ff0d153c4122e53a7aac98d514549cc0bf5818bfc29e47faeeea769",
+     "bytes": 24504
+    },
+    {
+     "path": "/launch-archive-runner",
+     "locale": "ru",
+     "sha256": "925f391b56eb692c3842b5fce45cb4f2daa096558bfc7d233ff427f7aeb81471",
+     "bytes": 24469
+    },
+    {
+     "path": "/launch-archive-runner",
+     "locale": "en",
+     "sha256": "b158ff50a737657187f955d1a8bfea222ee42b0d0c1d66aeccadcc784263f956",
+     "bytes": 24546
+    },
+    {
+     "path": "/search",
+     "locale": "ru",
+     "sha256": "9f38b897bb89faf7bea24eddab5df9e5a1a62f0479c3c52567673db9eccb547e",
+     "bytes": 25410
+    },
+    {
+     "path": "/search",
+     "locale": "en",
+     "sha256": "f53d9cba0fbbc6dd9b7992638dcb50296bf6125204fc56543c08240ec1276faf",
+     "bytes": 25484
+    },
+    {
+     "path": "/new-and-noteworthy",
+     "locale": "ru",
+     "sha256": "eb4485819540e231dda412940d920cf2228e317ad2af8ab45b43840c03e84509",
+     "bytes": 25468
+    },
+    {
+     "path": "/new-and-noteworthy",
+     "locale": "en",
+     "sha256": "eca2311b6e1c0776b02a1df3a418dce861a061d67c0dc818ca7052ff5a65b9c3",
+     "bytes": 25542
+    },
+    {
+     "path": "/seasonal",
+     "locale": "ru",
+     "sha256": "7aa4a4ea844b2dc5fbec7b03cf1a5ff957c80f770a635544f494549406833255",
+     "bytes": 24443
+    },
+    {
+     "path": "/seasonal",
+     "locale": "en",
+     "sha256": "dcd69fef2f85695518b68f04f13224618c10777ecd48b09f67ade20f8a6b93a7",
+     "bytes": 24520
+    },
+    {
+     "path": "/shop-the-look",
+     "locale": "ru",
+     "sha256": "9111f1dec9aa787e5a8268ba2e42c73ed2b0557f50d73343e669338134645652",
+     "bytes": 24475
+    },
+    {
+     "path": "/shop-the-look",
+     "locale": "en",
+     "sha256": "53f3a3fca482d087511bac0a4f5648c8fcbd5b687c19d99b8f552703faa5701b",
+     "bytes": 24549
+    },
+    {
+     "path": "/wishlist",
+     "locale": "ru",
+     "sha256": "b5232b9afff0f1dc96366ea5f15a48a4823aa65ea4f285969130bf5d898e5a72",
+     "bytes": 24356
+    },
+    {
+     "path": "/wishlist",
+     "locale": "en",
+     "sha256": "f8806c7c825bb4c98d491d917d5cdbb99bfa3731af2d2ea5309f175d16d5cd59",
+     "bytes": 24433
+    },
+    {
+     "path": "/bag",
+     "locale": "ru",
+     "sha256": "9c18f195d8a7aa847484c9c8fa5651961dc888a18248d239e2eb40a6e6917cb9",
+     "bytes": 24444
+    },
+    {
+     "path": "/bag",
+     "locale": "en",
+     "sha256": "ab9d92ef16814b19e86648958554aba147fe0e89ca6b3819b27c9b0fc9c6bedf",
+     "bytes": 24524
+    },
+    {
+     "path": "/checkout",
+     "locale": "ru",
+     "sha256": "20bf1c791de0cb18995580c7946936175811719f0f161f59624c79988821eb7e",
+     "bytes": 25344
+    },
+    {
+     "path": "/checkout",
+     "locale": "en",
+     "sha256": "ee458bfb22f985705849ddbb0caf00a12211c728f9fa8efb69ef22167c21f215",
+     "bytes": 25424
+    },
+    {
+     "path": "/confirmation",
+     "locale": "ru",
+     "sha256": "5ca7d74c69bcf712e571c0dc865012f7cd84458017a4f736f3a736947c032f24",
+     "bytes": 24407
+    },
+    {
+     "path": "/confirmation",
+     "locale": "en",
+     "sha256": "ddcfa8ae2b3d0efb10ae44c522c7f9682b8cb31a6f2d3634bb2c4f6005f6f4e9",
+     "bytes": 24487
+    },
+    {
+     "path": "/tracking",
+     "locale": "ru",
+     "sha256": "6e5f0960cd46a4e8fe39e7fc89d85895c6d1dfdfd2df02b2c5d713b69f838b43",
+     "bytes": 24432
+    },
+    {
+     "path": "/tracking",
+     "locale": "en",
+     "sha256": "9d08c11797779fe201e006c79e8f0b1fccf4f3fe56829d2e2248e9973dc15b97",
+     "bytes": 24509
+    },
+    {
+     "path": "/account",
+     "locale": "ru",
+     "sha256": "b5e056b16a5d14912e5f094d5888f16a2409dd4682b4ea3b9d99686b7194cc1c",
+     "bytes": 24391
+    },
+    {
+     "path": "/account",
+     "locale": "en",
+     "sha256": "a7c55785dde94db552be417eb66a37675f0632725baccb0cf091b1349f3b8700",
+     "bytes": 24468
+    },
+    {
+     "path": "/delivery",
+     "locale": "ru",
+     "sha256": "35dcf51c88c6e5ff4a3173d300c4e60b2ceec1a330c41bf590d1e8727c6dbd25",
+     "bytes": 24424
+    },
+    {
+     "path": "/delivery",
+     "locale": "en",
+     "sha256": "ae35a061bf72649555195621d1ca0b167b44ada0f4fffa460cf315239a887ba0",
+     "bytes": 24504
+    },
+    {
+     "path": "/returns",
+     "locale": "ru",
+     "sha256": "6e7da96d1ce1550ae23c4023ddce40109cf7ebc710ceebd801acf98a91bf1880",
+     "bytes": 24462
+    },
+    {
+     "path": "/returns",
+     "locale": "en",
+     "sha256": "b1419ff362dd870ee70ce3c44dbe08dc501a9c0d0f344418796aa3c08a0f399d",
+     "bytes": 24542
+    },
+    {
+     "path": "/size-guide",
+     "locale": "ru",
+     "sha256": "a6d5dc31a15911e4fc72638f0ccdb7cc87b8fd9f6ead33263494348c61a7cb22",
+     "bytes": 24711
+    },
+    {
+     "path": "/size-guide",
+     "locale": "en",
+     "sha256": "fbe096c28f059ffdb901ff15ac53b97bbbb80890e370fccd7b89ac1cf33d92bf",
+     "bytes": 24788
+    }
+   ]
+  },
+  {
    "id": "sprint",
    "documents": [
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "d8dfba555fac2883f592d1074d525a60d29c3063efe14071ddd8f3916e848562",
-     "bytes": 16296
+     "sha256": "cc1215b3a55e82abe90f20bdd6c7ad4b0898f2845888f5971538f3836eea26d1",
+     "bytes": 17376
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "24f425300265a7ea65b2fed8467573e3314f140140b0ab636792c29808ed2ec6",
-     "bytes": 16268
+     "sha256": "3b046a17b54d72ddd0d446e4e5d8dfdc0d18c447e0e1a842c123fde44560d46f",
+     "bytes": 17358
+    },
+    {
+     "path": "/food",
+     "locale": "ru",
+     "sha256": "d52729d72188fbf562b02ed21c91d8d238abb4f6c89281abfd66a05e41d662da",
+     "bytes": 17057
+    },
+    {
+     "path": "/food",
+     "locale": "en",
+     "sha256": "1f9764e44520845732279a26541c215893170d1f7c0dfea1c11bd4d8cd3fa04a",
+     "bytes": 17111
+    },
+    {
+     "path": "/home",
+     "locale": "ru",
+     "sha256": "27913f9420b531b03fa6a55a71c5fb0cdabe7e988b6fd868284db6f15019ab71",
+     "bytes": 17072
+    },
+    {
+     "path": "/home",
+     "locale": "en",
+     "sha256": "5a033b294bc3e4272aa417cee3962bc0eb84d566023e369266f437ed16d043dd",
+     "bytes": 17069
+    },
+    {
+     "path": "/care",
+     "locale": "ru",
+     "sha256": "4bbfa7bf3d4209b7969e625f18b85521a50fd5d5ccfa5ff465f5536a214eb98a",
+     "bytes": 17024
+    },
+    {
+     "path": "/care",
+     "locale": "en",
+     "sha256": "a366df2fb46a37d47af0cc73d2de7eb1e99907a9c07b84ff95872abd7866949b",
+     "bytes": 17093
+    },
+    {
+     "path": "/delivery",
+     "locale": "ru",
+     "sha256": "6be53bd9ea819306296ac8ec1bb909eb7f824441dac27540310de92a2d49f18b",
+     "bytes": 16927
+    },
+    {
+     "path": "/delivery",
+     "locale": "en",
+     "sha256": "97f13ef97abfebba251f80645bf8b280bf76607c78587f911e7c5661d5f916bb",
+     "bytes": 16962
+    },
+    {
+     "path": "/basket",
+     "locale": "ru",
+     "sha256": "6e060c3d42a8d6a3514d51f16599ca1517ecdb04e505aa758534cce18d1777fc",
+     "bytes": 16901
+    },
+    {
+     "path": "/basket",
+     "locale": "en",
+     "sha256": "6c3915484431e315d1af88ea2c84bfa35bd5c0673879064e18cd381a3ba1681d",
+     "bytes": 16921
+    },
+    {
+     "path": "/buy-again",
+     "locale": "ru",
+     "sha256": "73d4a22bb10dc3b24ffa715861c2468625bfb7d200c92f26f572959518c250f3",
+     "bytes": 16894
+    },
+    {
+     "path": "/buy-again",
+     "locale": "en",
+     "sha256": "0b1d93e99b9812cec50b70d1b89e3a4599cbf8c10b0c85d4ee6da54631860fd1",
+     "bytes": 16926
     }
    ]
   },

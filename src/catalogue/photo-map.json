@@ -1,4 +1,5 @@
 {
+ "forgefield": [],
  "mendeleev-trade": [],
  "b2b-meridian-commodities": [
   "src/catalogue/legacy/meridian/documents.js",
@@ -51,6 +52,12 @@
  ],
  "catalogue-five-studio-availability": [
   "src/catalogue/legacy/catalogue-2026/photos/saas.js"
+ ],
+ "object-mobile": [
+  "src/catalogue/legacy/object-mobile/photos.js"
+ ],
+ "field-standard": [
+  "src/catalogue/legacy/field-standard/photos.js"
  ],
  "sprint": [
   "src/catalogue/legacy/sprint/art.js"

@@ -169,3 +169,15 @@
   `assets/` main остаются (кешированный index.html продолжит работать).
 - Ограничение: коммит, отправленный `GITHUB_TOKEN`, не запускает workflow main (`Baddyy release checks`) — поэтому
   release-smoke выполняется внутри публикации до отправки. Сборка GitHub Pages из ветки запускается как обычно.
+
+## Перенос: FORGEFIELD, FIELD STANDARD, OBJECT MOBILE и магазин SPRINT из main (13c0520)
+
+- Пакеты `assets/{forgefield,field-standard,object-mobile}` и обновлённый `assets/sprint` перенесены в
+  `src/catalogue/legacy/` без изменений; регистрация — `registerStorePacks` после Trade, как в `start.js` main
+  (каждый шаблон первым в своей нише). Next.js-экспорт: `addForgefieldToNext`/`addFieldStandardToNext`/
+  `addObjectMobileToNext` в `src/export/next.ts`.
+- Интерфейс: `catalogue-view.js` — файл main с путями пакетов `../catalogue/legacy/…`; `workspace-export.js`,
+  `catalogue-view.css`, `workspace.css` — как в main. Статические страницы магазинов (`public/{forgefield,
+  field-standard,object-mobile,sprint}/`, их грузит демо в iframe) и миниатюры взяты из main.
+- Эталоны `tests/golden/live-*.json` пересняты с main 13c0520: изменились только эти четыре шаблона, остальные 260
+  совпадают байт в байт, порядок каталога прежний. Карта фото пересоздана.
