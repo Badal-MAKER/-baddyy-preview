@@ -3,7 +3,7 @@
  * Шаг 4: фото шаблонов загружаются по требованию. Проверяет production-сборку (`dist`) без прокладок проверок main:
  *   1. главная не запрашивает ни одного файла assets/photos/ и укладывается в бюджет передачи (текст в gzip,
  *      по умолчанию 1.5 МБ);
- *   2. каждый шаблон на чистой странице: `ensurePhotos(id)` по карте и сборка без заполнителей;
+ *   2. каждый шаблон (webkit — выборка по нишам) на чистой странице: `ensurePhotos(id)` по карте и сборка без заполнителей;
  *   3. демо через интерфейс (`?demo=<id>`, по шаблону на нишу и шаблон без фото): нет заполнителей, изображения
  *      декодируются, фото запрошены только у шаблона с фото;
  *   4. «Использовать шаблон» создаёт проект с настоящими фото.
@@ -54,15 +54,30 @@ try {
   await home.getByRole('button', { name: /^All \d+ templates$/ }).waitFor();
   assert.deepEqual(photos, [], 'home page must not load template photos');
   console.log(`Home: ${(bytes / 1e6).toFixed(2)} MB transferred (text gzip), 0 template photos`);
+  const core = (await readdir(join(root, 'assets'))).find((name) => /^core-[\w-]+\.js$/.test(name));
   const templates = JSON.parse(await readFile(new URL('../src/catalogue/photo-map.json', import.meta.url), 'utf8'));
   await home.close();
 
+  // Выборка: по одному шаблону на нишу и шаблон без фото (демо через интерфейс; на webkit — и шаг 2).
+  const sample = only ?? await (async () => {
+    const page = await browser.newPage();
+    await page.goto(url);
+    const ids = await page.evaluate(async (core) => {
+      const api = await import('/assets/' + core);
+      const seen = new Set(); const pick = [];
+      for (const t of api.b5) if (!seen.has(t.category)) { seen.add(t.category); pick.push(t.id); }
+      return pick;
+    }, core);
+    await page.close();
+    return [...new Set([...ids, Object.keys(templates).find((id) => !templates[id].length)])];
+  })();
   // 2. Все шаблоны: чистая страница, только ядро (assets/core-*.js), фото одного шаблона по карте, сборка без заполнителей.
   //    Отдельная страница на шаблон: ранее загруженные модули не скрывают ошибку карты.
-  const core = (await readdir(join(root, 'assets'))).find((name) => /^core-[\w-]+\.js$/.test(name));
   const probe = await browser.newContext();
   const failures = [];
-  for (const id of only ?? Object.keys(templates)) {
+  // Карта фото от движка не зависит: chromium проходит все шаблоны, webkit — выборку (полный проход > 40 мин в CI).
+  const sweep = only ?? (process.argv[2] === 'webkit' ? sample : Object.keys(templates));
+  for (const id of sweep) {
     const page = await probe.newPage();
     await page.route(url + '__probe.html', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>probe</title>' }));
     await page.goto(url + '__probe.html');
@@ -79,21 +94,9 @@ try {
   }
   await probe.close();
   assert.deepEqual(failures, []);
-  console.log(`On-demand photos verified for ${(only ?? Object.keys(templates)).length} templates (fresh page each)`);
+  console.log(`On-demand photos verified for ${sweep.length} templates (fresh page each)`);
 
-  // 3. Демо через интерфейс: по одному шаблону с фото на нишу и шаблон без фото.
-  const sample = only ?? await (async () => {
-    const page = await browser.newPage();
-    await page.goto(url);
-    const ids = await page.evaluate(async (core) => {
-      const api = await import('/assets/' + core);
-      const seen = new Set(); const pick = [];
-      for (const t of api.b5) if (!seen.has(t.category)) { seen.add(t.category); pick.push(t.id); }
-      return pick;
-    }, core);
-    await page.close();
-    return [...new Set([...ids, Object.keys(templates).find((id) => !templates[id].length)])];
-  })();
+  // 3. Демо через интерфейс по выборке.
   const list = sample;
   let checked = 0;
   for (const id of list) {
