@@ -23,6 +23,7 @@ import { registerSprint } from './sprint/template.js';
 import { registerForgefield } from './forgefield/template.js';
 import { registerFieldStandard } from './field-standard/template.js';
 import { registerObjectMobile } from './object-mobile/template.js';
+import { registerPrism } from './prism-beauty/template.js';
 
 export function editionTemplates(core) {
   return createEdition(core.bL, core.bN, core.bJ);
@@ -54,4 +55,5 @@ export function registerStorePacks(core) {
   registerForgefield(core);
   registerFieldStandard(core);
   registerObjectMobile(core);
+  registerPrism(core);
 }

@@ -202,3 +202,14 @@
   проходить по истории iframe; лишняя запись каталога и переходы внутри iframe давали несколько «пустых» нажатий
   «Назад». Теперь ссылки внутри демо открываются через `location.replace` (`src/catalogue/legacy/store-frame.js`),
   история вкладки не растёт, и демо магазина закрывается `history.back()`, как остальные.
+
+## Перенос: PRISM BEAUTY из main (9844bd4)
+
+- Пакет `assets/prism-beauty` → `src/catalogue/legacy/prism-beauty/` без изменений; `registerPrism` — после OBJECT MOBILE
+  в `registerStorePacks`, `addPrismToNext` — в `src/export/next.ts`; `workspace-export.js` — файл main; правки
+  `catalogue-view.js` и `field-standard/demo.js` — как в main. Миниатюра и статические страницы (`public/prism-beauty/`,
+  en + ru, 29 + 29) — генератор `scripts/build-store-demos.mjs` (перенос `checks/build-prism-beauty.mjs`), вывод побайтно
+  как в main.
+- Отличие от main: в русском интерфейсе демо открывает `prism-beauty/ru/` (в main открывались английские страницы,
+  хотя русские уже были). Эталоны `live-*.json` пересняты с main 9844bd4: добавлен только prism-beauty, остальные
+  263 шаблона и порядок прежние.

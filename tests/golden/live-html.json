@@ -1,7 +1,7 @@
 {
  "source": "main 7b96e1e (index-BIh05mbW.js + assets/* packs)",
- "count": 263,
- "documents": 3676,
+ "count": 264,
+ "documents": 3734,
  "templates": [
   {
    "id": "forgefield",
@@ -1943,6 +1943,359 @@
      "locale": "en",
      "sha256": "21ab334a5dc06b9c5d7ee04b3cfc77c3128017ee2613e4306b14555b449f35f1",
      "bytes": 6484
+    }
+   ]
+  },
+  {
+   "id": "prism-beauty",
+   "documents": [
+    {
+     "path": "/",
+     "locale": "en",
+     "sha256": "d476e5d5fd5b7cd850e0f283afdb9445e9174b6eaa152571455d9aa3f1f5e9d9",
+     "bytes": 21141
+    },
+    {
+     "path": "/",
+     "locale": "ru",
+     "sha256": "24ec8a3a6d339566212fcefc1fe3a5380b708e89a23e3ae4d614e84c750ea5ed",
+     "bytes": 21220
+    },
+    {
+     "path": "/finder",
+     "locale": "en",
+     "sha256": "ff94dd2399da99cfc577c3bd5257883e709ced441043b7acc4ab2e239aae4b59",
+     "bytes": 21632
+    },
+    {
+     "path": "/finder",
+     "locale": "ru",
+     "sha256": "1943df1abde28e32ca8210d42a025b95346a16fb8ad3038b171eec089257427f",
+     "bytes": 21762
+    },
+    {
+     "path": "/skincare",
+     "locale": "en",
+     "sha256": "18ad4f9cd0122c25f8383c236783443fe4d46055ce86636d84488aa87d1c0b7c",
+     "bytes": 21555
+    },
+    {
+     "path": "/skincare",
+     "locale": "ru",
+     "sha256": "91a55c5d23aaf262876ad720d7604cf7ec6d3bece951b1c55cbc51bcff66c256",
+     "bytes": 21698
+    },
+    {
+     "path": "/body",
+     "locale": "en",
+     "sha256": "17e258dcc4e7eadc5c337d4c2880c5228c8cd2b5b9e03489366c51c3d8df1cc5",
+     "bytes": 21488
+    },
+    {
+     "path": "/body",
+     "locale": "ru",
+     "sha256": "69ec3dd655fb1f308a094062e9976fd5201c6874cb7f3a624b5b229d461f1c80",
+     "bytes": 21598
+    },
+    {
+     "path": "/search",
+     "locale": "en",
+     "sha256": "39cbadb42b06fa48759fc8a05fb0f90589fbfd725e8ff6eb181f04f2ed016017",
+     "bytes": 21485
+    },
+    {
+     "path": "/search",
+     "locale": "ru",
+     "sha256": "880408893ecc302899a0aeb8b02f63f4d7956560d931acf69e580d311f411413",
+     "bytes": 21610
+    },
+    {
+     "path": "/brands",
+     "locale": "en",
+     "sha256": "0d5ebe87f3ce3b7ea3d0246e2b5bd06bed2620afd7fb5b3f7ac38f2e285528bb",
+     "bytes": 20407
+    },
+    {
+     "path": "/brands",
+     "locale": "ru",
+     "sha256": "c441da3e7b11c296f8bf423e9e8c692ce05f9f4a3586d8240b29ab7294f7e54b",
+     "bytes": 20493
+    },
+    {
+     "path": "/ingredients",
+     "locale": "en",
+     "sha256": "6c11a63714036d00203831af5c8b24b9ce788545ae1db3135ac005e62d57e6ba",
+     "bytes": 20492
+    },
+    {
+     "path": "/ingredients",
+     "locale": "ru",
+     "sha256": "c9fdcb05e5a7a95e16394efb72daf6efb7b2a9e733170ffc1858b63f6f03a727",
+     "bytes": 20538
+    },
+    {
+     "path": "/guides",
+     "locale": "en",
+     "sha256": "b09b0959b670859fb21718fb016d20047e336ecb87fecfb622c5787ffabb71d6",
+     "bytes": 20491
+    },
+    {
+     "path": "/guides",
+     "locale": "ru",
+     "sha256": "3b9a6bfa9065c4e92867e8ff680844cf6bc198f5e08041aeb99545e4db039180",
+     "bytes": 20570
+    },
+    {
+     "path": "/brand-veil-lab",
+     "locale": "en",
+     "sha256": "ccd6f525593ce3e881314b6efdc451f7d7ee4ebc9cdc5a6360cbace7ed814926",
+     "bytes": 21541
+    },
+    {
+     "path": "/brand-veil-lab",
+     "locale": "ru",
+     "sha256": "c0ca3926188bd3a0a6cb869c83b524a4d3d6ac41090e43d8c6f34d97316fe55e",
+     "bytes": 21669
+    },
+    {
+     "path": "/brand-day-works",
+     "locale": "en",
+     "sha256": "b6f6b990ce7f1699e2dec38d725255ddf758dd7d8db54b6b56def0344ef24139",
+     "bytes": 21527
+    },
+    {
+     "path": "/brand-day-works",
+     "locale": "ru",
+     "sha256": "e47f4d6eef590932877622dd1fc204c5c6c0a18832834d2e1629243fb3626230",
+     "bytes": 21639
+    },
+    {
+     "path": "/ingredient-hyaluronic-acid",
+     "locale": "en",
+     "sha256": "5da76af53365f8fe710de383ef779b2182d4d86672eee1b1ce80cf67f2e4e9f6",
+     "bytes": 21636
+    },
+    {
+     "path": "/ingredient-hyaluronic-acid",
+     "locale": "ru",
+     "sha256": "928cca374290e9009965760b0cf78095f2d69d8cd42e56adf78177292c8f53fe",
+     "bytes": 21712
+    },
+    {
+     "path": "/ingredient-vitamin-c",
+     "locale": "en",
+     "sha256": "e1526e8ca21c511c3324849c2f693c9ebac917995ee71b238700d42d87381b6c",
+     "bytes": 21568
+    },
+    {
+     "path": "/ingredient-vitamin-c",
+     "locale": "ru",
+     "sha256": "b9279ce8552d309bf829b20ca05c3a88624fc7da73d5f52bd955e0c868aca0bb",
+     "bytes": 21641
+    },
+    {
+     "path": "/ingredient-ceramides",
+     "locale": "en",
+     "sha256": "588c8f0b681e19371b23e27b0c6a890b7b4338645adad9ada2458396fe76adbd",
+     "bytes": 21556
+    },
+    {
+     "path": "/ingredient-ceramides",
+     "locale": "ru",
+     "sha256": "6c17db2708d6e779efd4c9efb86a91345849bd54d23aa35cbe9ea9422a5247d8",
+     "bytes": 21654
+    },
+    {
+     "path": "/ingredient-glycerin",
+     "locale": "en",
+     "sha256": "ab712eb55702bd5b07d4dd71b18688ab096629f8b6942ebda772f89cfb87e00f",
+     "bytes": 21550
+    },
+    {
+     "path": "/ingredient-glycerin",
+     "locale": "ru",
+     "sha256": "23eee4738a3fc83b7b26f950e41566eec592744b23d94f1576256e7032889e21",
+     "bytes": 21675
+    },
+    {
+     "path": "/guide-build-a-routine",
+     "locale": "en",
+     "sha256": "ea952d69d83ae8e48c816c0adfb8f6dcbb7fb27eb9ef1ce18ded0a6d0b1ab254",
+     "bytes": 20870
+    },
+    {
+     "path": "/guide-build-a-routine",
+     "locale": "ru",
+     "sha256": "aca97a18c9862c211fb23ef4008156189509ded3afb9afca5ca4fc1461aadd0e",
+     "bytes": 20935
+    },
+    {
+     "path": "/guide-read-a-label",
+     "locale": "en",
+     "sha256": "bd314d22141189a854577f9b719c0348f8a648be7cc513380f49677fba2bcc4f",
+     "bytes": 20851
+    },
+    {
+     "path": "/guide-read-a-label",
+     "locale": "ru",
+     "sha256": "3a8adcadd10da4c4174745342ec43831306d7e0300d9f2c40ac0eed6518f818f",
+     "bytes": 20910
+    },
+    {
+     "path": "/product-water-cream",
+     "locale": "en",
+     "sha256": "857194155d1e2c850d323f062ca787f4155678915633cd07212fd0d1c0682bf3",
+     "bytes": 20575
+    },
+    {
+     "path": "/product-water-cream",
+     "locale": "ru",
+     "sha256": "befd97f351fd0f1687e078b1a5aaa617f869893b8f8974dc60e044846544a807",
+     "bytes": 20659
+    },
+    {
+     "path": "/product-vitamin-serum",
+     "locale": "en",
+     "sha256": "be6b3db444ae1dc21c0eaf649d40edeb605d66ed06cbf6c4d3f93240967c31ee",
+     "bytes": 20588
+    },
+    {
+     "path": "/product-vitamin-serum",
+     "locale": "ru",
+     "sha256": "204f9b7e5abc1567125f4da4256f33f55065fc3de97100c23625accef60fd8ae",
+     "bytes": 20664
+    },
+    {
+     "path": "/product-barrier-cream",
+     "locale": "en",
+     "sha256": "4611bb232b4d647ccef0ddb35459036e0c74213839800138b3dfd1c6c03d7351",
+     "bytes": 20505
+    },
+    {
+     "path": "/product-barrier-cream",
+     "locale": "ru",
+     "sha256": "6b2bbe7b0fea60cb0cfdc2742d32ef5c11b9afb701bd9a1d2a05e1175ddfa780",
+     "bytes": 20602
+    },
+    {
+     "path": "/product-daily-cleanser",
+     "locale": "en",
+     "sha256": "8385c9d78d3f108a04bc1ba35b7c4e2ec5ec49364d90bbf5da596f7725e074fe",
+     "bytes": 20491
+    },
+    {
+     "path": "/product-daily-cleanser",
+     "locale": "ru",
+     "sha256": "3e3d4e341bd9f9bbabcf793b7100ca2b7255e2761be468cd6e9d9d82f037b74d",
+     "bytes": 20646
+    },
+    {
+     "path": "/product-rose-mist",
+     "locale": "en",
+     "sha256": "33cb45b2c996751ec008c9fa4cee6df7b7fc3909c2a84f2b6b03ca3099f25263",
+     "bytes": 20508
+    },
+    {
+     "path": "/product-rose-mist",
+     "locale": "ru",
+     "sha256": "6b7fe069d8480b2f0a0b7320df7f495074c6e6600952358cca9765ed408c1426",
+     "bytes": 20575
+    },
+    {
+     "path": "/product-body-lotion",
+     "locale": "en",
+     "sha256": "fbc8830d4eeaf1a1e7ff4c3077b39eb888f6125de7eb41291f93dcbd3cf9538a",
+     "bytes": 20516
+    },
+    {
+     "path": "/product-body-lotion",
+     "locale": "ru",
+     "sha256": "12c012825f5a5f610b5782310f0acd4c048e4920177da9464bb4b2b2f22629f9",
+     "bytes": 20671
+    },
+    {
+     "path": "/wishlist",
+     "locale": "en",
+     "sha256": "51c8a9291742bac3f7b6bacf35ba836224557b3dd02665b402c302e0baab2542",
+     "bytes": 20504
+    },
+    {
+     "path": "/wishlist",
+     "locale": "ru",
+     "sha256": "cc225c8dcaca3a7c92816ebc0f98a862489a7a5fe81a41dbe11223dd1dc0715c",
+     "bytes": 20621
+    },
+    {
+     "path": "/bag",
+     "locale": "en",
+     "sha256": "ed74c8856f93fb408f6b91bf983f9fcd036d81c0551205d01253d15b50de2fb0",
+     "bytes": 20582
+    },
+    {
+     "path": "/bag",
+     "locale": "ru",
+     "sha256": "ac1fd5020c7d2bea621e8e416dc3ca7462480e16e54e73851b834acd063e79d6",
+     "bytes": 20691
+    },
+    {
+     "path": "/checkout",
+     "locale": "en",
+     "sha256": "40e9af064df7a5eca1edc2bf110e0d1b9b37ffdf08b628708ff2a563fa387199",
+     "bytes": 21107
+    },
+    {
+     "path": "/checkout",
+     "locale": "ru",
+     "sha256": "e44668eeb9739fbd0a5336873658451a388440106222052a7dc5b33e1c03b420",
+     "bytes": 21226
+    },
+    {
+     "path": "/confirmation",
+     "locale": "en",
+     "sha256": "92344bb0c50c2accb4163884eebec766c28fa34f9600cd14da1141de19648b24",
+     "bytes": 20546
+    },
+    {
+     "path": "/confirmation",
+     "locale": "ru",
+     "sha256": "fef5e6305b929853d8cec2747d7a7a3ede22a3902238f6ddd8f0dda7375f7921",
+     "bytes": 20682
+    },
+    {
+     "path": "/tracking",
+     "locale": "en",
+     "sha256": "98b8dc85142b633dbb2960d9689a4f929d8729caddff16b93e79f272fbc05f74",
+     "bytes": 20439
+    },
+    {
+     "path": "/tracking",
+     "locale": "ru",
+     "sha256": "ec5e669eb899bbc72d3853cfe0c9c4cf1db9a7e045a16451b817d8ce9509e27b",
+     "bytes": 20521
+    },
+    {
+     "path": "/delivery",
+     "locale": "en",
+     "sha256": "29c6fa44f1416df8780f7dd26cb744d7952de706cc1de255b60a216644d80e69",
+     "bytes": 20520
+    },
+    {
+     "path": "/delivery",
+     "locale": "ru",
+     "sha256": "607e2632546dd64cd1171656f81c3c1e6524c0382dd5f1230f90a014569ac656",
+     "bytes": 20598
+    },
+    {
+     "path": "/returns",
+     "locale": "en",
+     "sha256": "01dacdd81916696be9206c7f5f72a9a4a8262733fab8b5b483ae7e2701782ebd",
+     "bytes": 20577
+    },
+    {
+     "path": "/returns",
+     "locale": "ru",
+     "sha256": "e0b941376320e98bc5d7e8ea024a5e0cc74be6986bcc8b1161c8ff63870b1af0",
+     "bytes": 20637
     }
    ]
   },

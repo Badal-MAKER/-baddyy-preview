@@ -1,6 +1,6 @@
 {
  "source": "main 7b96e1e (Editor-DXPfCzpz.js Gr/Jr)",
- "count": 263,
+ "count": 264,
  "templates": [
   {
    "id": "forgefield",
@@ -398,6 +398,27 @@
     "php-update": {
      "files": 37,
      "sha256": "b7f5ccc88598d25b52d91ad51adfd17a38e6afe8ad507602b3b40ec3b536c8e9"
+    }
+   }
+  },
+  {
+   "id": "prism-beauty",
+   "exports": {
+    "html": {
+     "files": 79,
+     "sha256": "f89732d909c4e18b513ac036f0224993ba922f472202ea0cd796971ae91a2f8a"
+    },
+    "php": {
+     "files": 90,
+     "sha256": "a4e09fa0fab8cb9a7217c57a772159bcdbe86e831ffd5a7ed9f29ab883d0fe40"
+    },
+    "next": {
+     "files": 58,
+     "sha256": "fc69f4889cf64e363ead22eabea705b09f9d970124ca89b2240936a267888ff6"
+    },
+    "php-update": {
+     "files": 89,
+     "sha256": "5bb1a7cd81e2079c5b0fa300f755568a166613a190fc391f36dfdf0a5af1af07"
     }
    }
   },

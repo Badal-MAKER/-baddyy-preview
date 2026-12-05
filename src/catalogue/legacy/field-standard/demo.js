@@ -34,7 +34,7 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
     try {
       const path=event.currentTarget.contentWindow.location.pathname;
       const part=path.split('/'+id+'/')[1]||'';
-      setVisible(part.replace(/(?:index\.html)?\/$|index\.html$/,''));
+      setVisible((id==='prism-beauty'?part.replace(/^ru(?:\/|$)/,''):part).replace(/(?:index\.html)?\/$|index\.html$/,''));
     } catch {}
   };
   runtime.useEffect(()=>{

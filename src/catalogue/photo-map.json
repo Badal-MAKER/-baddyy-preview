@@ -53,6 +53,9 @@
  "catalogue-five-studio-availability": [
   "src/catalogue/legacy/catalogue-2026/photos/saas.js"
  ],
+ "prism-beauty": [
+  "src/catalogue/legacy/prism-beauty/photos.js"
+ ],
  "object-mobile": [
   "src/catalogue/legacy/object-mobile/photos.js"
  ],

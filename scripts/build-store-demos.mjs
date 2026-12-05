@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Статические страницы демо магазинов (их открывает окно «Демо» в iframe): public/{sprint,forgefield,field-standard,
- * object-mobile}/ и русские версии в …/ru/. Перенесено из checks/build-*.mjs ветки main; английские страницы
+ * object-mobile,prism-beauty}/ и русские версии в …/ru/. Перенесено из checks/build-*.mjs ветки main; английские страницы
  * совпадают с main байт в байт, русские добавлены здесь. Проверка актуальности: tests/store-demos.test.ts.
  *   node scripts/build-store-demos.mjs [папка-вывода]   (по умолчанию public)
  */
@@ -22,6 +22,10 @@ import { objectDraft, objectScript } from '../src/catalogue/legacy/object-mobile
 import { makeObjectRenderer } from '../src/catalogue/legacy/object-mobile/render.js';
 import { objectCSS, objectTheme } from '../src/catalogue/legacy/object-mobile/styles.js';
 import { objectPhotos } from '../src/catalogue/legacy/object-mobile/photos.js';
+import { prismDraft, script as prismScript } from '../src/catalogue/legacy/prism-beauty/template.js';
+import { makeRenderer as makePrismRenderer } from '../src/catalogue/legacy/prism-beauty/render.js';
+import { css as prismCSS } from '../src/catalogue/legacy/prism-beauty/styles.js';
+import { photos as prismPhotos } from '../src/catalogue/legacy/prism-beauty/photos.js';
 
 const out = resolve(process.argv[2] || join(import.meta.dirname, '../public'));
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -105,10 +109,47 @@ async function shop({ store, name, draft, script, css, photos, makeRenderer, noi
   }
 }
 
+// PRISM BEAUTY — перенос checks/build-prism-beauty.mjs ветки main (двуязычный с самого начала: hreflang-ссылки,
+// черновик с L → {en,ru}, свой h(), отбрасывающий false).
+async function prism() {
+  const store = 'prism-beauty';
+  await rm(join(out, store), { recursive: true, force: true });
+  await Promise.all(Object.entries(prismPhotos).map(([key, value]) => write(join(out, store, 'media', key + '.webp'), Buffer.from(value, 'base64'))));
+  const ph = (tag, attrs, ...children) => {
+    const attributes = Object.entries(attrs || {}).filter(([, v]) => v !== undefined && v !== null && v !== false)
+      .map(([k, v]) => ' ' + k + (v === true ? '' : '="' + escape(v) + '"')).join('');
+    const markup = children.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false).map((x) => (typeof x === 'object' ? x.html : escape(x))).join('');
+    return raw('<' + tag + attributes + '>' + (['img', 'input'].includes(tag) ? '' : markup + '</' + tag + '>'));
+  };
+  const site = { ...prismDraft((en, ru) => ({ en, ru })), id: 'prism-public-demo' };
+  await write(join(out, store, 'site.css'), 'html,body{margin:0}\n' + prismCSS);
+  await write(join(out, store, 'site.js'), prismScript);
+  const render = makePrismRenderer(ph, raw, '', '');
+  const privatePages = new Set(['search', 'wishlist', 'bag', 'checkout', 'confirmation', 'tracking']);
+  for (const locale of ['en', 'ru']) {
+    const index = locale === 'ru' ? 1 : 0;
+    for (const p of site.pages) {
+      const prefix = '../'.repeat(Number(Boolean(p.slug)) + index) || './';
+      const localizedPath = (slug, language) => prefix + (language === 'ru' ? 'ru/' : '') + (slug ? slug + '/' : '');
+      const str = (value) => (typeof value === 'object' && value !== null ? value[locale] ?? value.en : value);
+      const context = { site, locale, href: (path) => localizedPath(path.slice(1), locale), languageLink: (language, slug) => localizedPath(slug, language),
+        asset: (path) => prefix + 'media/' + path.split('/').at(-1).replace(/^prism-/, ''), str, field: () => null, text: (_section, _key, value) => str(value) };
+      const body = render({ props: p.sections[0][1].props }, context);
+      const alternates = ['en', 'ru', 'x-default'].map((lang) => '<link rel="alternate" hreflang="' + lang + '" href="' + localizedPath(p.slug, lang) + '">').join('');
+      const robots = privatePages.has(p.slug) ? '<meta name="robots" content="noindex,follow">' : '';
+      const html = '<!doctype html>\n<html lang="' + locale + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        + '<title>' + escape(p.title[index]) + ' | PRISM BEAUTY</title><meta name="description" content="' + escape(p.description[index]) + '">' + robots + alternates
+        + '<link rel="stylesheet" href="' + prefix + 'site.css"><script defer src="' + prefix + 'site.js"></script></head><body>' + body.html + '</body></html>\n';
+      await write(join(out, store, locale === 'ru' ? 'ru' : '', p.slug, 'index.html'), html);
+    }
+  }
+}
+
 await sprint();
 await forgefield();
 await shop({ store: 'field-standard', name: 'FIELD STANDARD', draft: fieldDraft, script: fieldScript, css: fieldCSS, photos: fieldPhotos, makeRenderer: makeFieldRenderer,
   noindex: ['search', 'wishlist', 'bag', 'checkout', 'confirmation', 'tracking', 'account'] });
 await shop({ store: 'object-mobile', name: 'OBJECT MOBILE', draft: objectDraft, script: objectScript, css: objectCSS + objectTheme, photos: objectPhotos, makeRenderer: makeObjectRenderer,
   noindex: ['search', 'wishlist', 'bag', 'checkout', 'confirmation', 'tracking', 'account', 'compare', 'compatibility', 'shop-the-look'] });
+await prism();
 console.log('Store demo pages written to ' + out);

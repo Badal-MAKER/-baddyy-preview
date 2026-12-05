@@ -1,7 +1,7 @@
 {
  "source": "main 7b96e1e (index-BIh05mbW.js + assets/* packs)",
- "generated": "2026-12-05T09:03:26.834Z",
- "count": 263,
+ "generated": "2026-12-05T09:52:47.783Z",
+ "count": 264,
  "templates": [
   {
    "id": "forgefield",
@@ -429,6 +429,23 @@
    "forms": 1,
    "sha256": "1c1e07a42a729628f8dcb6640c211d90b1a019d308bf30b0c3343c6c945ee514",
    "bytes": 77441
+  },
+  {
+   "id": "prism-beauty",
+   "category": "ecommerce",
+   "name": {
+    "en": "PRISM BEAUTY",
+    "ru": "PRISM BEAUTY"
+   },
+   "pages": 29,
+   "sections": 29,
+   "sectionTypes": [
+    "hero:prism-beauty"
+   ],
+   "collections": 5,
+   "forms": 0,
+   "sha256": "36bc3dd12a80f8c6e82104be5b3cb0e666cebd32f7a14488ae4bce25d9d8bd00",
+   "bytes": 74376
   },
   {
    "id": "object-mobile",

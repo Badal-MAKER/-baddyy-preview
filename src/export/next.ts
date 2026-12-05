@@ -10,6 +10,7 @@ import { addAetherToNext } from '../catalogue/legacy/aether/next-export.js';
 import { addForgefieldToNext } from '../catalogue/legacy/forgefield/next-export.js';
 import { addFieldStandardToNext } from '../catalogue/legacy/field-standard/next-export.js';
 import { addObjectMobileToNext } from '../catalogue/legacy/object-mobile/next-export.js';
+import { addPrismToNext } from '../catalogue/legacy/prism-beauty/next-export.js';
 import { serializeSite, type Site } from '../core';
 import ADMIN_ACTIONS from './assets/next/admin-actions.ts?raw';
 import ADMIN_CSV from './assets/next/admin-csv.ts?raw';
@@ -113,6 +114,7 @@ export function exportNext(site: Site, opts: ExportOptions): ExportResult {
   addForgefieldToNext(files, site);
   addFieldStandardToNext(files, site);
   addObjectMobileToNext(files, site);
+  addPrismToNext(files, site);
 
   files.set('package.json', JSON.stringify({
     name: site.meta.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site',
