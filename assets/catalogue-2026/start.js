@@ -1,3 +1,4 @@
+import { registerPrism } from '../prism-beauty/template.js';
 import { registerObjectMobile } from '../object-mobile/template.js';
 import { registerFieldStandard } from '../field-standard/template.js';
 import { registerForgefield } from '../forgefield/template.js';
@@ -81,5 +82,7 @@ registerTrade(app);
 registerForgefield(app);
 registerFieldStandard(app);
 registerObjectMobile(app);
+
+registerPrism(app);
 
 mountWorkspace();

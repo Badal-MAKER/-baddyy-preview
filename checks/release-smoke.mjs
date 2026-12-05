@@ -1,3 +1,4 @@
+import { checkPrismBeauty } from "./prism-beauty-smoke.mjs";
 import { checkObjectMobile } from './object-mobile-smoke.mjs';
 import { checkFieldStandard } from './field-standard-smoke.mjs';
 import assert from 'node:assert/strict';
@@ -50,7 +51,7 @@ async function openHomeTools(page) {
 
 async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'All 263 templates', exact: true }).waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'All 264 templates', exact: true }).waitFor({ timeout: 30000 });
   assert.equal(await page.locator('.baddyy-home-featured').getByRole('button', { name: /^View demo:/ }).count(), 5);
   await page.waitForFunction(() => {
     const img = document.querySelector('header .baddyy-logo img');
@@ -231,6 +232,7 @@ try {
   await checkTradeDesk(browser, app.url, true);
   await checkFieldStandard(browser, app.url);
   await checkObjectMobile(browser, app.url);
+  await checkPrismBeauty(browser, app.url);
   await checkForgefield(browser, app.url, true);
   console.log('SPRINT catalogue, editor, cart, delivery and offline HTML at 390 px verified');
   for (const width of [320, 360, 390, 430, 768, 1280]) {
@@ -278,16 +280,16 @@ try {
     const { b5: templates } = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id).sort();
   });
-  assert.equal(new Set(inventory).size, 263);
+  assert.equal(new Set(inventory).size, 264);
   assert.ok(inventory.includes('clarity-clinic'));
   assert.ok(inventory.includes('learnify'));
   assert.ok(inventory.includes('mendeleev-trade'));
-  const fingerprint = createHash('sha256').update(inventory.filter(id => !['clarity-clinic','learnify','mendeleev-trade','forgefield','field-standard','object-mobile'].includes(id)).join('\n')).digest('hex');
+  const fingerprint = createHash('sha256').update(inventory.filter(id => !['clarity-clinic','learnify','mendeleev-trade','forgefield','field-standard','object-mobile','prism-beauty'].includes(id)).join('\n')).digest('hex');
   assert.equal(fingerprint, '50966210b96d58a5a45429564e4e5f11479dc3ef9b15437ba0301bf7a95b020a');
   assert.equal((await page.request.get(app.url + '/assets/catalogue-2026/thumbnails/clinic.webp')).status(), 404);
   const retiredDemo = await browser.newPage({locale:'en-US'});
   await retiredDemo.goto(app.url + '/?demo=template%3Aclinic', {waitUntil:'domcontentloaded'});
-  await retiredDemo.getByRole('button', {name:'All 263 templates', exact:true}).waitFor();
+  await retiredDemo.getByRole('button', {name:'All 264 templates', exact:true}).waitFor();
   assert.equal(await retiredDemo.getByRole('dialog').count(), 0);
   await retiredDemo.close();
 
@@ -378,7 +380,7 @@ try {
   await search.waitFor();
   assert.equal(await niches.locator('option').count(), 14);
   assert.equal(await page.locator('#templates li').count(), 6);
-  await page.getByText('1–6 of 263', {exact:true}).waitFor();
+  await page.getByText('1–6 of 264', {exact:true}).waitFor();
   await niches.selectOption('b2b');
   await page.getByText('1–6 of 19', {exact:true}).waitFor();
   await page.getByRole('button', {name:'Next', exact:true}).click();
@@ -618,7 +620,7 @@ try {
   assert.equal(retiredProject.meta.templateId, 'clinic');
   const restored = await browser.newPage({locale:'en-US'});
   await restored.goto(app.url, {waitUntil:'domcontentloaded'});
-  await restored.getByRole('button', {name:'All 263 templates', exact:true}).waitFor();
+  await restored.getByRole('button', {name:'All 264 templates', exact:true}).waitFor();
   await restored.evaluate(async project => {
     const { g: getState } = await import('/assets/index-BIh05mbW.js');
     const storage = getState().platform.storage;

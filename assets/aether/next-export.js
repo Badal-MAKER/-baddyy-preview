@@ -1,3 +1,4 @@
+import { addPrismToNext } from '../prism-beauty/next-export.js';
 import { addObjectMobileToNext } from '../object-mobile/next-export.js';
 import { addFieldStandardToNext } from '../field-standard/next-export.js';
 import { addForgefieldToNext } from '../forgefield/next-export.js';
@@ -34,6 +35,7 @@ export function addAetherToNext(files, site) {
   addForgefieldToNext(files,site);
   addFieldStandardToNext(files,site);
   addObjectMobileToNext(files,site);
+  addPrismToNext(files,site);
   if(!hasAether) return;
   const library=files.get(libraryPath);
   const hook='  if (s.hidden) return null;';
