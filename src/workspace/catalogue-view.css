@@ -139,7 +139,8 @@
   #root main > section.baddyy-home-hero > .baddyy-home-preview { grid-row:1 / span 9; }
 }
 
-/* Фон главной «Готово» (вариант 1, утверждён владельцем). Оттенки сняты пикселями с референса владельца:
+/* Фон главной «Сияние» (вариант 3, утверждён владельцем): под текстом чистое белое сияние,
+   оттенки блока «Готово» горят по краям первого экрана. Финальный блок — насыщенная сетка «Готово». Оттенки сняты пикселями с референса владельца:
    васильковый #71afea, светло-васильковый #85bbee, голубой #95bef0, аква #99c9da, шалфей #a8d8bf,
    салатовое свечение #c4f29a, мятно-салатовый #bde7b3, белая дымка #f1f5fe / #dde9f6.
    На телефоне пятна идут сверху вниз, чтобы в первом экране были все цвета; ниже каталог светлеет до белого,
@@ -147,12 +148,13 @@
 #root main > section.baddyy-home-hero {
   position:relative; isolation:isolate; border-bottom:0;
   background:
-    radial-gradient(110% 34% at 0% 0%, #71afea 0%, #71afea00 100%),
-    radial-gradient(70% 20% at 100% 8%, #bde7b3 0%, #bde7b300 100%),
-    radial-gradient(85% 18% at 35% 44%, #c4f29a 0%, #c4f29a00 100%),
-    radial-gradient(90% 26% at 100% 72%, #95bef0 0%, #95bef000 100%),
-    radial-gradient(90% 18% at 0% 100%, #f1f5fe 0%, #f1f5fe00 100%),
-    linear-gradient(170deg, #85bbee 0%, #99c9da 38%, #a8d8bf 62%, #dde9f6 100%);
+    radial-gradient(75% 16% at 40% 26%, #fff 0%, #fff0 100%),
+    radial-gradient(90% 18% at 0% 0%, #85bbee 0%, #85bbee00 100%),
+    radial-gradient(80% 16% at 100% 6%, #bde7b3 0%, #bde7b300 100%),
+    radial-gradient(90% 18% at 0% 50%, #a3ced8 0%, #a3ced800 100%),
+    radial-gradient(90% 18% at 100% 66%, #95bef0 0%, #95bef000 100%),
+    radial-gradient(100% 18% at 40% 100%, #c4f29a 0%, #c4f29a00 100%),
+    #f6fafd;
 }
 #root main > section.baddyy-home-hero > #start-title { font-weight:600; letter-spacing:-.04em; color:#0b0d12; }
 #root main > section.baddyy-home-hero > #start-title + p { color:#1c2431; }
@@ -161,11 +163,11 @@
 #root main > section.baddyy-home-hero > .grid > button { border-radius:999px; }
 #root main > section.baddyy-home-hero > .grid > button:first-child { background:#0b0d12; color:#fff; }
 #root main > section.baddyy-home-hero > .grid > button:first-child:hover { background:#2a2e38; }
-#root main > section.baddyy-home-hero > .grid > button:nth-child(2) { background:#ffffffb3; border-color:#ffffffe6; color:#0b0d12; }
+#root main > section.baddyy-home-hero > .grid > button:nth-child(2) { background:#ffffffcc; border:1px solid #0c142833; color:#0b0d12; }
 #root main > section.baddyy-home-hero > .grid > button:focus-visible { outline:2px solid #0b0d12; outline-offset:3px; }
 .baddyy-home-preview { border-color:#ffffffe6; border-radius:18px; box-shadow:0 26px 50px -30px #1e3c7873, 0 0 0 1px #0c14280d; }
 #root main > section.baddyy-home-hero ~ .baddyy-catalogue {
-  border-image:linear-gradient(180deg, #dcefff 0, #eef5ff 180px, #fbfdff 420px, #fff 640px) fill 0 // 0 100vmax;
+  border-image:linear-gradient(180deg, #e8f2fc 0, #f1f7fe 200px, #fbfdff 440px, #fff 640px) fill 0 // 0 100vmax;
 }
 #root main > section.baddyy-home-hero ~ .baddyy-catalogue .baddyy-home-niches { background:#ffffff8c; box-shadow:inset 0 0 0 1px #ffffffe6; }
 #root main:has(> section.baddyy-home-ready) { padding-bottom:0; }
@@ -189,12 +191,13 @@
 @media (min-width:820px) {
   #root main > section.baddyy-home-hero {
     background:
-      radial-gradient(40% 62% at 18% 14%, #71afea 0%, #71afea00 100%),
-      radial-gradient(30% 46% at 98% 2%, #bde7b3 0%, #bde7b300 100%),
-      radial-gradient(36% 50% at 44% 76%, #c4f29a 0%, #c4f29a00 100%),
-      radial-gradient(32% 52% at 92% 66%, #95bef0 0%, #95bef000 100%),
-      radial-gradient(30% 40% at 0% 100%, #f1f5fe 0%, #f1f5fe00 100%),
-      linear-gradient(160deg, #85bbee 0%, #99c9da 45%, #a8d8bf 72%, #dde9f6 100%);
+      radial-gradient(38% 52% at 30% 46%, #fff 0%, #fff0 100%),
+      radial-gradient(32% 56% at 0% 0%, #85bbee 0%, #85bbee00 100%),
+      radial-gradient(30% 50% at 100% 0%, #bde7b3 0%, #bde7b300 100%),
+      radial-gradient(34% 50% at 62% 104%, #c4f29a 0%, #c4f29a00 100%),
+      radial-gradient(30% 52% at 100% 88%, #95bef0 0%, #95bef000 100%),
+      radial-gradient(26% 40% at 0% 92%, #a3ced8 0%, #a3ced800 100%),
+      #f6fafd;
   }
   #root main:has(> section.baddyy-home-ready) > section.baddyy-home-ready {
     padding:110px max(5vw,16px); margin-top:72px;
