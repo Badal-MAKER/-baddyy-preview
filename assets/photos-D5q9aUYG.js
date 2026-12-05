@@ -1,0 +1,1 @@
+import{r as t}from"./store-08MpdgA7.js";const e=await Promise.all([new URL("photos/302a40db482ca6c3.webp",import.meta.url).href].map(t)),o={"lime-current":{path:"/assets/img/lime-current.webp",width:764,height:508,data:e[0]}};export{o as photos};
