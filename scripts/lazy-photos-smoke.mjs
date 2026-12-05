@@ -23,8 +23,10 @@ const engine = playwright[process.argv[2] === 'webkit' ? 'webkit' : 'chromium'];
 const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice(7).split(',');
 const root = resolve(import.meta.dirname, '../dist');
 const PLACEHOLDER = 'UklGRgAAAABXRUJQVlA4IA==';
-// Сейчас главная ≈1.40 МБ (JS ядра и шаблонов без фото); бюджет ловит регресс. Цель ≈1 МБ — после ленивой загрузки кода шаблонов.
-const HOME_BUDGET = Number(process.env.BADDYY_HOME_BUDGET || 1.5e6);
+// Сейчас главная ≈1.50 МБ (JS ядра и шаблонов без фото; было ≈1.40 МБ до магазинов FORGEFIELD, FIELD STANDARD,
+// OBJECT MOBILE, PRISM BEAUTY и SPRINT-магазина из main, их код грузится сразу, как в main); бюджет ловит регресс.
+// Цель ≈1 МБ — после ленивой загрузки кода шаблонов.
+const HOME_BUDGET = Number(process.env.BADDYY_HOME_BUDGET || 1.6e6);
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 
