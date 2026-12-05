@@ -40,6 +40,8 @@ export default defineConfig(({ mode }) => ({
         ...Object.fromEntries(['workspace-export', 'project-archive', 'project-state'].map((name) => [name, fileURLToPath(new URL(`./src/workspace/${name}.js`, import.meta.url))])),
       },
       preserveEntrySignatures: 'exports-only',
+      // Keep the public workspace core entry distinct from Rollup's shared engine chunk.
+      output: { chunkFileNames: chunk => chunk.name === 'core' ? 'assets/engine-[hash].js' : 'assets/[name]-[hash].js' },
     },
   },
 }));

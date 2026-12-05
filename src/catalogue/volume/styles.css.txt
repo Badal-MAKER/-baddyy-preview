@@ -5,7 +5,7 @@
 .volume-studio *{box-sizing:border-box}
 .volume-studio [hidden]{display:none!important}
 .volume-studio :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.volume-studio img{display:block;width:100%;object-fit:cover}
+.volume-studio img{display:block;width:100%;height:auto;object-fit:cover}
 .volume-studio a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .volume-studio h1,.volume-studio h2,.volume-studio h3,.vs-brand{font-family:'Volume Oswald',Impact,'Arial Narrow','DejaVu Sans Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:1.03;margin:0;overflow-wrap:anywhere}
 .volume-studio h1{font-size:clamp(2.2rem,5.7cqw,5.8rem)}

@@ -13,7 +13,7 @@ export function createVolumeRenderer(h, raw, css, script) {
     const a=(url,label,c)=>h('a',{href:ctx.href(url),class:c},label);
     const btn=(label,attrs={})=>h('button',{type:'button',class:'vs-button',...attrs},label);
     const money=n=>new Intl.NumberFormat(ctx.locale,{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(n)||0);
-    const img=(value,attrs={})=>value?.src?h('img',{src:ctx.asset(value.src),alt:ctx.str(value.alt),...attrs}):null;
+    const img=(value,attrs={})=>value?.src?h('img',{src:ctx.asset(value.src),alt:ctx.str(value.alt),width:value.width,height:value.height,...attrs}):null;
     const titleTag=ctx.h1Used?'h2':'h1';
     ctx.h1Used=true;
     const headline=()=>h(titleTag,ctx.field(section,'heading'),ctx.text(section,'heading',p.heading));

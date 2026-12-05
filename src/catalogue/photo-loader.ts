@@ -23,11 +23,19 @@ export function assertPhotosLoaded(site: unknown) {
   if (JSON.stringify(site).includes(PHOTO_PLACEHOLDER)) throw new Error('Template photos are not loaded yet');
 }
 
+const templateResources = new Map<string, string>();
 const loaders = new Map<string, () => Promise<void>>();
 const loading = new Map<string, Promise<void>>();
 
 export function registerPhotoModule(key: string, load: () => Promise<void>) {
   loaders.set(key, load);
+}
+
+/** Lazily install a template-specific renderer before resolving its embedded media. */
+export function registerTemplateResource(templateId: string, init: () => Promise<void>) {
+  const key = `template:${templateId}`;
+  templateResources.set(templateId, key);
+  loaders.set(key, init);
 }
 
 /** Переносит загруженные данные в объекты заглушки на месте (их могли запомнить при запуске); строки заменяются. */
@@ -64,6 +72,8 @@ function load(key: string): Promise<void> {
  */
 export async function ensurePhotos(templateId?: string): Promise<void> {
   const mapped = templateId ? (photoMap as Record<string, string[]>)[templateId] : undefined;
+  const resources = templateId && mapped ? [templateResources.get(templateId)] : [...templateResources.values()];
+  await Promise.all(resources.filter((key): key is string => !!key).map(load));
   const keys = mapped ?? [...loaders.keys()];
   await Promise.all(keys.filter((key) => loaders.has(key)).map(load));
 }

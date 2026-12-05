@@ -44,12 +44,14 @@ export function stageSite({ root, main, out, clean = true }) {
     // After a publish main's checks already name an earlier hashed entry; point that at this build's entry too.
     let code = bytes.toString('utf8').replaceAll('**/assets/catalogue-2026/start.js*', `**/assets/${entry}`)
       .replace(/\*\*\/assets\/index-[\w-]+\.js/g, `**/assets/${entry}`);
-    // main can still be the release before CRUMB & FIELD. Preserve its legacy inventory fingerprint.
-    if (['release-smoke.mjs', 'server-export-smoke.mjs', 'capture-catalogue.mjs', 'build-offline-catalogue.mjs', 'export-corpus.mjs'].includes(name)) {
-      code = code.replaceAll('All 264 templates', 'All 265 templates')
-        .replaceAll('1–6 of 264', '1–6 of 265')
-        .replaceAll('.size, 264)', '.size, 265)')
-        .replace("'prism-beauty'].includes(id)", "'prism-beauty','crumb-field'].includes(id)");
+    // Source includes two additions to the legacy inventory used by main's release fixtures.
+    if (name.endsWith('.mjs')) {
+      code = code.replaceAll(/All 26[45] templates/g, 'All 266 templates')
+        .replaceAll(/1–6 of 26[45]/g, '1–6 of 266')
+        .replaceAll(/\.size, 26[45]\)/g, '.size, 266)');
+      code = code.replace(/('prism-beauty'(?:,'crumb-field')?)\]\.includes\(id\)/, match =>
+        match.includes("'crumb-field'") ? match.replace('].includes(id)', ",'volume-studio'].includes(id)")
+          : match.replace('].includes(id)', ",'crumb-field','volume-studio'].includes(id)"));
     }
     // build-offline-catalogue appends captureCatalogue written against main's minified names; core exports it here.
     if (name === 'build-offline-catalogue.mjs') code = code.replace(/const captureExport = `[\s\S]*?`;/, "const captureExport = '';");
