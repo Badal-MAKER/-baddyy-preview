@@ -32,7 +32,7 @@ export function Projects() {
         <span className="hidden sm:inline-flex"><Badge tone={ent.active ? 'green' : 'slate'}>{PLANS.find((p) => p.id === ent.plan)?.name[lang]}</Badge></span>
         <Button size="sm" variant="secondary" onClick={() => openPaywall()}>{T('Тарифы', 'Plans')}</Button>
         {platform?.supportsLicenseKeys ? <Button size="sm" variant="ghost" onClick={() => openLicense(true)}>{T('Ключ', 'Key')}</Button> : null}
-        <Button size="sm" variant="ghost" onClick={() => void setPreferences({ lang: lang === 'ru' ? 'en' : 'ru' })} aria-label={lang === 'ru' ? 'EN — English' : 'RU — Русский'}>{lang === 'ru' ? 'EN' : 'RU'}</Button>
+        <Button size="sm" variant="ghost" onClick={() => void setPreferences({ lang: lang === 'ru' ? 'en' : 'ru' })} aria-label="Language">{lang === 'ru' ? 'EN' : 'RU'}</Button>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">

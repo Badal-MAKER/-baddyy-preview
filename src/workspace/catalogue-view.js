@@ -326,7 +326,7 @@ function HomeShelf({ runtime, jsx, route, templates, niches, counts, lang }) {
         }),
         h('li', {className:'baddyy-shelf-all', children:hs('button', {type:'button', className:'baddyy-all-templates',
           onClick:event => { morphOpen(event.currentTarget, {color:'#0b0d12'}); route.openCatalogue(); },
-          children:[
+          'aria-label':t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), children:[
             h('b', {children:templates.length}), h('span', {children:t('Все шаблоны →', 'All templates →')})
           ]})}, 'all')
       ]})
