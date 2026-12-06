@@ -80,13 +80,13 @@ async function checkStorageStalls(browser, url) {
   await context.route(/^https:/, route => route.abort());
   try {
     const page = await context.newPage();
-    await page.route('**/assets/index-BanCiHon.js', route => route.abort());
+    await page.route('**/assets/index-Cp-5vgSf.js', route => route.abort());
     await page.goto(url, {waitUntil:'domcontentloaded'});
     const startup = page.locator('#baddyy-startup');
     await startup.getByText('Opening Baddyy…', {exact:true}).waitFor();
     assert.equal(await page.locator('body').evaluate(body=>getComputedStyle(body).backgroundColor),'rgb(255, 255, 255)');
     await startup.getByRole('link',{name:/Retry/}).waitFor({timeout:10000});
-    await page.unroute('**/assets/index-BanCiHon.js');
+    await page.unroute('**/assets/index-Cp-5vgSf.js');
 
     await page.addInitScript(() => {
       const open = IDBFactory.prototype.open;
@@ -535,12 +535,12 @@ try {
 
   await menu.click();
   await page.getByRole('textbox', { name: 'Item label', exact: true }).first().fill(menuLabel);
-  // Simple start (Free): pages and sections are not added or duplicated; hiding a section is allowed and must survive a reload.
+  // Simple start: page actions stay out of the way; «+ Page» is shown and switches on Flexible editing (free on every plan). Hiding a section must survive a reload.
   const pageButtons = page.locator('ul').filter({ has: page.getByRole('group', { name: 'Page actions', exact: true }) }).locator(':scope > li > button');
   await pageButtons.first().waitFor();
   const initialPages = await pageButtons.count();
   assert.equal(await page.getByRole('button', { name: 'Duplicate page', exact: true }).count(), 0);
-  assert.equal(await page.getByRole('button', { name: '+ Page', exact: true }).count(), 0);
+  assert.equal(await page.getByRole('button', { name: '+ Page', exact: true }).count(), 1);
   const heroRow = page.getByRole('button', { name: /^Hero/ }).first();
   const hideSection = page.getByRole('checkbox', { name: 'Hide section', exact: true });
   await heroRow.click();

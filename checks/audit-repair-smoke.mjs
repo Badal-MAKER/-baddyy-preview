@@ -37,15 +37,12 @@ try {
   await action.waitFor();
   assert.ok(await action.evaluate(el => Math.min(el.getBoundingClientRect().width,el.getBoundingClientRect().height) >= 44));
   await action.click();
-  // Flexible editing is part of Pro and Studio: on Free the card says so and opens the plans instead of switching.
+  // Both editing modes are free on every plan: the Flexible card says so and no plans dialog opens.
   const chooser = page.getByRole('dialog',{name:'Choose an editing mode'});
-  await chooser.getByText('Pro and Studio plans · structure and styles',{exact:true}).waitFor();
-  await chooser.getByRole('button',{name:'See Pro plans',exact:true}).click();
+  await chooser.getByText('Structure, styles and sections · free',{exact:true}).waitFor();
+  assert.equal(await chooser.getByRole('button',{name:'Choose Flexible editing',exact:true}).count(),1);
+  assert.equal(await chooser.getByRole('button',{name:'See Pro plans',exact:true}).count(),0);
   const plans = page.getByRole('dialog',{name:/plans/i});
-  await plans.waitFor();
-  await page.keyboard.press('Escape');
-  await plans.waitFor({state:'hidden'});
-  await action.click();
   await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();
   const tabs = page.getByRole('navigation',{name:'Editor',exact:true});
   await tabs.waitFor();
@@ -53,23 +50,24 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),390);
 
   await page.getByRole('button',{name:'Flexible editing',exact:true}).click();
-  await plans.waitFor();
-  assert.equal(await page.getByRole('button',{name:'Simple start',exact:true}).getAttribute('aria-pressed'),'true');
-  await page.keyboard.press('Escape');
-  await plans.waitFor({state:'hidden'});
+  await page.waitForFunction(() => document.querySelector('[data-edit-mode="pro"]')?.getAttribute('aria-pressed') === 'true');
+  assert.equal(await plans.count(),0);
+  await page.getByRole('button',{name:'Simple start',exact:true}).click();
+  await page.waitForFunction(() => document.querySelector('[data-edit-mode="beginner"]')?.getAttribute('aria-pressed') === 'true');
 
   const [file] = await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download HTML',exact:true}).click()]);
   const markup = await readFile(await file.path(),'utf8');
   assert.match(markup,/^<!doctype html>/);
   assert.match(markup,/ORBIT PULSE EXPLORER/);
 
-  // Simple start: no adding pages or sections, with a note that points to Flexible editing.
+  // Simple start: adding pages or sections is one tap away and switches on Flexible editing (free).
   await tabs.getByRole('button',{name:'Structure',exact:true}).click();
-  await page.getByText(/Features marked 🔒 are in Flexible editing/).waitFor();
-  assert.equal(await page.getByRole('button',{name:'+ Page 🔒',exact:true}).count(),1);
-  assert.equal(await page.getByRole('button',{name:'+ Add section 🔒',exact:true}).count(),1);
-  assert.equal(await page.getByRole('button',{name:'+ Page',exact:true}).count(),0);
-  assert.equal(await page.getByRole('button',{name:'+ Add section',exact:true}).count(),0);
+  await page.getByText(/Flexible editing: it is free and turns on with one tap/).waitFor();
+  assert.equal(await page.getByRole('button',{name:'+ Page',exact:true}).count(),1);
+  await page.getByRole('button',{name:'+ Add section',exact:true}).click();
+  await page.waitForFunction(() => document.querySelector('[data-edit-mode="pro"]')?.getAttribute('aria-pressed') === 'true');
+  assert.equal(await plans.count(),0);
+  await page.keyboard.press('Escape');
 
   await page.getByRole('button',{name:'← Catalogue',exact:true}).click();
   await page.waitForURL(url=>url.searchParams.get('view') === 'templates');
@@ -77,7 +75,7 @@ try {
   assert.equal(await page.locator('#start-title').count(),0);
   assert.deepEqual(dialogs,[]);
   assert.ok(!hosts.has('fonts.googleapis.com'));
-  process.stdout.write('Orbit secondary category, 44px, Flexible editing locked on Free, Simple start limits, HTML and catalogue return passed\n');
+  process.stdout.write('Orbit secondary category, 44px, both editing modes free, Simple start → Flexible in one tap, HTML and catalogue return passed\n');
 } finally {
   await browser.close();
   server.close();
