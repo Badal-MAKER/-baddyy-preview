@@ -11,7 +11,10 @@ export function runSprint() {
     const checkout = root.querySelector('[data-checkout]');
     const repeat = root.querySelector('[data-repeat]');
     const status = root.querySelector('[data-status]');
-    const [empty, remove, add, noResults, confirmed, repeated] = JSON.parse(root.dataset.messages);
+    const [empty, remove, add, noResults, confirmed, repeated, failed] = JSON.parse(root.dataset.messages);
+    // Exported site: the basket form sends the order (lead contract v1); the preview keeps the demo order.
+    const orderForm = checkout.form && checkout.form.hasAttribute('data-lead') ? checkout.form : null;
+    let sending = false;
     const money = cents => new Intl.NumberFormat(root.dataset.locale === 'ru' ? 'ru-RU' : 'en-US',{
       style:'currency',currency:'USD'
     }).format(cents/100);
@@ -104,7 +107,7 @@ export function runSprint() {
       root.querySelector('[data-count]').textContent = count;
       root.querySelector('[data-empty]').hidden = count > 0;
       root.querySelector('[data-empty]').textContent = empty;
-      checkout.disabled = count === 0;
+      checkout.disabled = count === 0 || sending;
       repeat.hidden = !Object.keys(order.last).length;
       root.querySelector('[data-repeat-description]').hidden = !repeat.hidden;
       for (const product of products) {
@@ -140,6 +143,7 @@ export function runSprint() {
         else delete order.items[id];
         status.textContent = '';
       } else if (button === checkout && Object.keys(order.items).length) {
+        if (orderForm) return;
         order.last = {...order.items};
         order.items = Object.create(null);
         status.textContent = confirmed + ' ' + slot.selectedOptions[0].textContent;
@@ -153,6 +157,38 @@ export function runSprint() {
       } else return;
       save();
       renderBasket();
+    });
+    if (orderForm) orderForm.addEventListener('submit',event => {
+      event.preventDefault();
+      if (sending || !Object.keys(order.items).length || typeof window.baddyyLead !== 'function') return;
+      const value = name => orderForm.elements[name] ? orderForm.elements[name].value.trim() : '';
+      const items = {...order.items};
+      let total = 0;
+      const lines = Object.entries(items).map(([id,quantity]) => {
+        const product = byId.get(id);
+        const price = Number(product.dataset.price) * quantity;
+        total += price;
+        return product.dataset.name + ' × ' + quantity + ' · ' + money(price);
+      });
+      const when = slot.selectedOptions[0].textContent;
+      sending = true;
+      status.textContent = '';
+      renderBasket();
+      window.baddyyLead(orderForm,{name:value('name'),email:value('email'),phone:value('phone'),address:value('address'),postcode:value('postcode'),
+        order:lines.concat(slot.closest('label').firstChild.textContent + ': ' + when).join('\n'),total:money(total),
+        _raw:JSON.stringify({items,slot:slot.value,currency:'USD'})}).then(() => {
+        order.last = items;
+        order.items = Object.create(null);
+        status.textContent = confirmed + ' ' + when;
+        save();
+      },() => {
+        status.textContent = failed;
+      }).then(() => {
+        sending = false;
+        renderBasket();
+        status.tabIndex = -1;
+        status.focus({preventScroll:true});
+      });
     });
     search.addEventListener('input',filter);
     slot.addEventListener('change',save);

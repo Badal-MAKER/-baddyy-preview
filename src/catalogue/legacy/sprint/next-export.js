@@ -1,6 +1,7 @@
 import { renderSprint } from './render.js';
 import { sprintCSS } from './styles.js';
 import { sprintScript } from './template.js';
+import { withLeadClient } from '../../lead-script';
 
 export function addSprintToNext(files, site) {
   if (!site.pages.some(page => page.sections.some(section =>
@@ -18,5 +19,5 @@ export function addSprintToNext(files, site) {
   files.set('lib/core/sections/sprint.d.mts',
     "import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function renderSprint(section: Section, context: RenderCtx): VNode;\n");
   files.set('app/globals.css',files.get('app/globals.css')+'\n'+sprintCSS);
-  files.set('public/site.js',files.get('public/site.js')+'\n;'+sprintScript+'\n');
+  files.set('public/site.js',files.get('public/site.js')+'\n;'+withLeadClient(sprintScript)+'\n');
 }

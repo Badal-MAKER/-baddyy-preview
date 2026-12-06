@@ -40,6 +40,9 @@ html,body{margin:0}
 .sprint aside li div{display:flex;align-items:center;gap:8px}
 .sprint aside li button{min-width:44px}
 .sprint [data-checkout]{width:100%}
+.sprint-order{display:grid;gap:8px;margin:8px 0}
+.sprint-order label{display:grid;gap:4px}
+.sprint-order input{border:1px solid #858796;background:#fff;color:#11121a;border-radius:0;padding:8px;min-height:44px}
 .sprint-repeat{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
 .sprint .sprint-mobile-basket{display:none}
 .sprint [data-status]:empty{margin:0}

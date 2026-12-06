@@ -16,6 +16,11 @@ export function renderSprint(h, raw, css, script,
     const p = section.props;
     const ru = String(ctx.locale || '').startsWith('ru');
     const t = (en, russian) => ru ? russian : en;
+    // Lead contract v1: on an exported site the basket sends the order to /admin (no online payment).
+    const lead = ctx.lead ? ctx.lead('order-request') : null;
+    const said = lead ? messages.map(([en,russian]) => en === 'Demo order confirmed.' ?
+      ['Order sent. We will confirm it by email. Delivery window:','Заказ отправлен, подтвердим его по электронной почте. Окно доставки:'] : [en,russian])
+      .concat([['The order was not sent. Your basket is still here — please try again.','Заказ не отправлен. Корзина сохранена — попробуйте ещё раз.']]) : messages;
     const money = cents => new Intl.NumberFormat(ru ? 'ru-RU' : 'en-US',{style:'currency',currency:'USD'}).format(cents/100);
     const heading = h(ctx.h1Used ? 'h2' : 'h1',ctx.field(section,'heading'),ctx.text(section,'heading',p.heading));
     ctx.h1Used = true;
@@ -30,7 +35,7 @@ export function renderSprint(h, raw, css, script,
     const products = ctx.site.collections.find(group => group.id === 'products')?.items || [];
     const groups = [['all','All products','Все товары'],['food','Food & groceries','Продукты'],['home','Household','Для дома'],['care','Personal care','Уход']];
     return h('section',{class:'sprint','data-sprint':'','data-locale':ru?'ru':'en',
-      'data-shop-id':ctx.site.id,'data-start-category':catalogue&&page?page:'all','data-messages':JSON.stringify(messages.map(([en,russian])=>t(en,russian))),
+      'data-shop-id':ctx.site.id,'data-start-category':catalogue&&page?page:'all','data-messages':JSON.stringify(said.map(([en,russian])=>t(en,russian))),
       'data-wb-section':ctx.editable?section.id:undefined},
       css ? h('style',null,raw(css)) : null,
       h('header',{class:'sprint-bar'},
@@ -67,14 +72,21 @@ export function renderSprint(h, raw, css, script,
           })),
           h('p',{'data-no-results':'',hidden:true},t('No products match your search.','По вашему запросу нет товаров.')),
           h('div',{class:'sprint-repeat',hidden:!catalogue&&page!=='buy-again'},h('h2',null,t('Buy again','Купить снова')),
-            h('p',{'data-repeat-description':''},t('Your latest demo order will appear here.','Здесь появится ваш последний демо-заказ.')),
+            h('p',{'data-repeat-description':''},lead?t('Your last order from this browser will appear here.','Здесь появится ваш последний заказ из этого браузера.'):t('Your latest demo order will appear here.','Здесь появится ваш последний демо-заказ.')),
             h('button',{type:'button','data-repeat':'',hidden:true},t('Add last order','Добавить прошлый заказ')))),
         h('aside',{id:'sprint-basket','aria-labelledby':'sprint-basket-title',tabindex:'-1'},
           h('h2',{id:'sprint-basket-title'},t('Basket','Корзина'),' (',h('span',{'data-count':''},'0'),')'),
           h('ul',{'data-lines':''}),h('p',{'data-empty':''},t('Basket is empty.','Корзина пуста.')),
           h('p',{class:'sprint-subtotal'},t('Subtotal','Подытог'),h('strong',{'data-total':''},money(0))),
+          ...(lead ? [h('form',{class:'sprint-order','data-sprint-order':'',...lead.attrs},...lead.hidden,
+            ...[['name',t('Contact name','Контактное лицо'),'text',140,true,'name'],['email',t('Email','Эл. почта'),'email',160,true,'email'],
+              ['phone',t('Phone','Телефон'),'tel',40,false,'tel'],['address',t('Delivery address','Адрес доставки'),'text',240,true,'street-address'],
+              ['postcode',t('Postal code','Почтовый индекс'),'text',40,true,'postal-code']].map(([name,label,type,max,required,auto]) =>
+              h('label',null,label,h('input',{type,name,maxlength:max,required,autocomplete:auto}))),
+            h('button',{type:'submit',disabled:true,'data-checkout':''},t('Send order','Отправить заказ')),
+            h('p',null,t('Payment is not taken online. We will confirm availability, delivery and payment by email.','Оплата на сайте не принимается. Наличие, доставку и оплату подтвердим по электронной почте.')))] : [
           h('button',{type:'button',disabled:true,'data-checkout':''},t('Place demo order','Оформить демо-заказ')),
-          h('p',null,t('Demonstration only. No payment or shipment.', 'Демонстрация. Без оплаты и отправки.')),
+          h('p',null,t('Demonstration only. No payment or shipment.', 'Демонстрация. Без оплаты и отправки.'))]),
           h('p',{'data-status':'',role:'status',class:'sprint-status'}))),
       h('button',{type:'button',class:'sprint-mobile-basket','data-view-basket':''},t('View basket','Открыть корзину'),' · ',h('span',{'data-mobile-total':''},money(0))),
       script ? h('script',null,raw(script)) : null);

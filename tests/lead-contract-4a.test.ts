@@ -63,6 +63,19 @@ const shop = (prefix: string, line: object, extra: string[]): Omit<Case, 'id'> =
 const CASES: Case[] = [
   { id: 'field-standard', ...shop('field-standard-v1:', { id: 'mesh-runner', qty: 1, color: 'Chalk', size: '41' }, ['Mesh Runner 02 × 1 · Chalk · 41 · £145.00', 'Total £145.00']) },
   { id: 'object-mobile', ...shop('object-mobile-v1:', { id: 'o3', qty: 1, color: 'Silver', size: '512 GB', price: 949 }, ['O3 Smartphone × 1 · Silver · 512 GB · $949.00']) },
+  {
+    id: 'sprint', form: 'order-request', path: '/',
+    send: async (page) => {
+      await page.click('[data-add=olive]');
+      await page.click('[data-add=olive]');
+      await page.click('[data-add=coffee]');
+      for (const [name, value] of [['name', 'Sam Grocer'], ['email', 'sam@example.com'], ['phone', '+1 555 0100'], ['address', '2 Market Road'], ['postcode', 'SP1 1NT']] as const)
+        await page.fill(`[data-sprint-order] [name=${name}]`, value);
+      await page.click('[data-sprint-order] button[type=submit]');
+      await page.waitForSelector('[data-status]:has-text("Order sent")');
+    },
+    csv: ['Sam Grocer', 'sam@example.com', '+1 555 0100', '2 Market Road', 'Extra Virgin Olive Oil × 2 · $19.80', 'Coffee Beans × 1 · $12.90', 'Delivery window: Today 18:00–20:00', '$32.70'],
+  },
 ];
 
 describe('step 4a: the studio preview keeps the demo, exports are honest', () => {
@@ -76,7 +89,7 @@ describe('step 4a: the studio preview keeps the demo, exports are honest', () =>
     expect(php).toContain(`data-lead="${c.form}"`);
     expect(php).toContain('wb_csrf_token()');
     // Visible markup only: the page script keeps the demo branch for the studio preview.
-    expect(php.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/Simulate|Pay in demo|fictional details|DEMONSTRATION/);
+    expect(php.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/Simulate|Pay in demo|fictional details|DEMONSTRATION|Demonstration only|demo order/i);
   });
 });
 

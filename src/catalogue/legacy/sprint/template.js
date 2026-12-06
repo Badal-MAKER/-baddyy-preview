@@ -66,28 +66,29 @@ export const sprintPages = [
   ['home', 'Household', 'Для дома', 'Browse household essentials.', 'Выберите повседневные товары для дома.'],
   ['care', 'Personal care', 'Уход', 'Browse personal care essentials.', 'Выберите товары для ухода.'],
   ['delivery', 'Delivery', 'Доставка', 'Choose an available delivery window at the top of the shop.', 'Выберите удобное окно доставки в верхней части магазина.'],
-  ['basket', 'Basket', 'Корзина', 'Review quantities and place a demonstration order.', 'Проверьте количество товаров и оформите демо-заказ.'],
-  ['buy-again', 'Buy again', 'Купить снова', 'Add the items from your most recent demo order.', 'Добавьте товары из последнего демо-заказа.'],
+  ['basket', 'Basket', 'Корзина', 'Review quantities and send your order.', 'Проверьте количество товаров и отправьте заказ.'],
+  ['buy-again', 'Buy again', 'Купить снова', 'Add the items from your most recent order.', 'Добавьте товары из последнего заказа.'],
 ];
 export const sprintScript = '(() => {const run = ('+runSprint.toString()+');if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();})();';
 
 export function registerSprint(core) {
-  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate} = core;
+  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate,lead} = core;
   if (catalogue.some(template => template.id === 'sprint')) return;
 
   const renderHero = renderers.hero;
-  const render = renderSprint(h, raw, sprintCSS, sprintScript);
+  const render = renderSprint(h, raw, sprintCSS, lead.withClient(sprintScript));
   renderers.hero = (section, ctx) => section.variant === 'sprint' ? render(section, ctx) : renderHero(section, ctx);
   sections.hero.variants.push('sprint');
 
   const template = {
-    id:'sprint', category:'ecommerce', name:{en:'SPRINT',ru:'SPRINT'},
+    id:'sprint', category:'ecommerce', lead:{formId:lead.orderFormId}, name:{en:'SPRINT',ru:'SPRINT'},
     description:{
       en:'Daily essentials shop with quick add, a delivery window and repeat orders.',
       ru:'Магазин повседневных товаров с быстрым заказом, окном доставки и повтором покупок.'
     },
     build(settings) {
-      const site = build(t => sprintDraft(t),settings);
+      // Lead contract v1: the exported basket sends the shared order form (no online payment).
+      const site = build(t => ({...sprintDraft(t),forms:[lead.orderForm(t,{address:true,phone:true})]}),settings);
       site.assets.push({path:'/assets/sprint-art.webp',mime:'image/webp',data:art});
       return validate(site);
     }
