@@ -10,6 +10,11 @@ export function makeCrumbRenderer(h,raw,css,script) {
     const str=value=>ctx.str(value)||'';
     // Lead contract v1: exported site → the checkout sends the order (order-request) to /admin.
     const order=ctx.lead?ctx.lead('order-request'):null;
+    // Lead contract v1: on the exported site catering and gift cards are requests to /admin; demo-only features
+    // (status simulation, points balance, pass toggle) stay in the studio preview.
+    const cateringLead=ctx.lead?ctx.lead('catering-request'):null;
+    const giftLead=ctx.lead?ctx.lead('gift-card-request'):null;
+    const live=Boolean(order);
     const url=slug=>ctx.href('/'+slug);
     const link=(slug,label,cls,attrs)=>h('a',{href:url(slug),class:cls,...attrs},label);
     const div=(cls,...children)=>h('div',{class:cls},...children);
@@ -50,6 +55,8 @@ export function makeCrumbRenderer(h,raw,css,script) {
     const cta=label=>str(p.crumbCTA)||label;
     const submit=label=>h('button',{type:'submit',class:primary},view==='home'?label:cta(label));
     const form=(name,...children)=>h('form',{'data-cf-form':name,class:'cf-form'},...children);
+    const leadForm=(name,binding,...children)=>binding?h('form',{'data-cf-form':name,class:'cf-form',...binding.attrs},...binding.hidden,...children):form(name,...children);
+    const plainSubmit=label=>h('button',{type:'submit',class:primary},label);
     const status=(name)=>slot(name,'p',{role:'status','aria-live':'polite'});
     const contact=()=>[
       input('name',t('Name','Имя'),{required:true,autocomplete:'name',maxlength:90}),
@@ -151,8 +158,12 @@ export function makeCrumbRenderer(h,raw,css,script) {
           link('pickup',t('Choose fulfilment and time','Указать получение и время')),
           detail('lock',order?t('No online payment · we confirm the order and the amount by email.','Оплата на сайте не принимается · заказ и сумму подтвердим по электронной почте.'):t('Demo payment · no card details required.','Демо-оплата · данные карты не нужны.')))),
       confirmation:()=>div('cf-receipt',icon('check','cf-receipt-icon'),slot('receipt'),
-        link('status',cta(t('Track order','Следить за заказом')),primary),link('help',t('Order help','Помощь с заказом'))),
-      status:()=>div('cf-tracking-layout',
+        live?link('status',t('Order status','Статус заказа'),primary):link('status',cta(t('Track order','Следить за заказом')),primary),link('help',t('Order help','Помощь с заказом'))),
+      status:()=>live?div('cf-tracking-layout',
+        div('cf-panel cf-tracking-panel',slot('tracking-title','h2'),slot('receipt'),
+          h('p',null,t('We will confirm your order, the amount and the time by phone or email. Order status is not tracked online.','Мы подтвердим заказ, сумму и время по телефону или электронной почте. Статус заказа онлайн не отслеживается.')),
+          div('cf-tracking-actions',link('history',t('Orders on this device','Заказы на этом устройстве'),primary),link('help',t('Get help','Помощь')))),
+        div('cf-tracking-art',img(categories.find(x=>x.id==='bakery')?.image,t('Bakery pastry','Выпечка')))):div('cf-tracking-layout',
         div('cf-panel cf-tracking-panel',slot('tracking-title','h2'),slot('receipt'),slot('tracking','p',{role:'status'}),
           slot('timeline','ol',{'aria-label':t('Order progress','Ход заказа')}),
           div('cf-tracking-actions',action('advance',t('Advance demo status','Следующий статус в демо'),{class:primary}),link('help',t('Get help','Помощь')))),
@@ -163,41 +174,47 @@ export function makeCrumbRenderer(h,raw,css,script) {
             h('strong',null,money(x.price),t(' per guest',' за гостя')),
             h('p',null,t('Guests from ','Гостей от '),x.minimum,' · ',x.lead,t(' days’ notice',' дн. подготовки')),
             action('catering-set',t('Choose set','Выбрать набор'),{'data-set':x.id,'aria-pressed':'false','aria-label':t('Choose set: ','Выбрать набор: ')+x.title}))))),
-        form('catering',h('h2',null,t('Plan your catering','Спланируйте кейтеринг')),
+        leadForm('catering',cateringLead,h('h2',null,t('Plan your catering','Спланируйте кейтеринг')),
           div('cf-field-pair',select('set',t('Your spread','Набор'),sets),input('guests',t('Guests','Гости'),{type:'number',min:1,max:250,value:8,required:true})),
           div('cf-field-pair',input('date',t('Event date','Дата события'),{type:'date',required:true}),
             select('method',t('Fulfilment','Получение'),[{id:'pickup',title:t('Pickup','Самовывоз')},{id:'delivery',title:t('Delivery','Доставка')}])),
           ...contact(),h('label',null,t('Event details and special requests','Подробности и пожелания'),h('textarea',{name:'notes',maxlength:500})),
-          slot('catering-price','output'),submit(t('Send demo request','Отправить демо-заявку')),status('catering-receipt'),
+          slot('catering-price','output'),cateringLead?plainSubmit(t('Send request','Отправить заявку')):submit(t('Send demo request','Отправить демо-заявку')),status('catering-receipt'),
+          cateringLead?h('p',null,t('The price is an estimate: we confirm the menu, availability and payment by email.','Цена предварительная: меню, возможность и оплату подтвердим по электронной почте.')):null,
           link('catering-confirmation',t('Catering request','Заявка на кейтеринг'),'',{'data-cf-catering-confirm':'',hidden:true}))),
       'catering-confirmation':()=>div('cf-receipt',icon('check','cf-receipt-icon'),status('catering-receipt'),
         link('catering',t('Back to catering','Назад к кейтерингу'),primary)),
       rewards:()=>div('cf-transaction cf-rewards-layout',
         div('cf-navigation-grid',div('cf-member-card',icon('leaf','cf-mark'),h('strong',null,'CRUMB & FIELD'),
-          h('p',null,t('Field Rewards','Бонусы Field')),status('points')),
+          h('p',null,t('Field Rewards','Бонусы Field')),live?null:status('points')),
           panel(t('Earn points at our cafés','Копите баллы в наших кафе'),h('p',null,rules.find(x=>x.id==='points')?.summary),
-            link('account',cta(t('Open your account','Открыть аккаунт')),primary))),
+            live?h('p',null,t('Points are recorded at the café counter. Ask our team about your balance.','Баллы начисляются на кассе в кафе. Узнать баланс можно у наших сотрудников.')):null,
+            live?link('locations',t('Find a café','Найти кафе'),primary):link('account',cta(t('Open your account','Открыть аккаунт')),primary))),
         div('cf-navigation-grid',shortLink('favorites',t('Favourites','Избранное'),'heart'),
           shortLink('history',t('Order history','История заказов'),'clock'),
           link('gifts',giftPreview(),'cf-gift-link'))),
       account:()=>div('cf-transaction',
         div('cf-navigation-grid',shortLink('history',t('Order history','История заказов'),'clock'),
           shortLink('favorites',t('Favourites','Избранное'),'heart'),shortLink('rewards',t('Rewards','Бонусы'),'star')),
-        panel(t('Bakery Pass','Абонемент Bakery Pass'),h('p',null,rules.find(x=>x.id==='pass')?.summary),status('pass'),
-          action('pass',t('Toggle demo pass','Подключить или отменить абонемент')))),
+        panel(t('Bakery Pass','Абонемент Bakery Pass'),h('p',null,rules.find(x=>x.id==='pass')?.summary),
+          ...(live?[h('p',null,t('Ask at any of our cafés to join the pass.','Подключить абонемент можно в любом нашем кафе.'))]:[status('pass'),
+          action('pass',t('Toggle demo pass','Подключить или отменить абонемент'))]))),
       history:()=>div('cf-panel',slot('history')),
       favorites:()=>[cards(dishes),slot('favorites-empty','p',{class:'cf-empty',role:'status',hidden:true})],
       gifts:()=>div('cf-transaction',
-        form('gift',h('h2',null,t('Send a bakery treat','Подарите угощение')),
+        leadForm('gift',giftLead,h('h2',null,t('Send a bakery treat','Подарите угощение')),
           input('recipient',t('Recipient email','Почта получателя'),{type:'email',required:true,maxlength:120}),
           select('amount',t('Gift amount','Номинал'),[15,25,50].map(x=>({id:x,title:money(x)}))),
-          submit(t('Create demo gift card','Создать демо-карту')),status('gift-receipt')),
+          ...(giftLead?[...contact(),h('label',null,t('Message for the recipient','Сообщение получателю'),h('textarea',{name:'notes',maxlength:500})),
+            h('p',null,t('We will email you the payment details; the card is sent to the recipient after payment.','Мы пришлём реквизиты для оплаты на вашу почту; карта уйдёт получателю после оплаты.')),
+            plainSubmit(t('Request gift card','Заказать подарочную карту'))]:[submit(t('Create demo gift card','Создать демо-карту'))]),
+          status('gift-receipt')),
         giftPreview()),
       help:()=>div('cf-faq',
         h('details',null,h('summary',null,t('What if my café changes?','Что произойдёт при смене кафе?')),
           h('p',null,t('The menu, price and time are checked again. Review any suggested replacements in your bag.','Меню, цена и время проверяются повторно. Посмотрите предложенные замены в корзине.'))),
         h('details',null,h('summary',null,t('Where are allergens listed?','Где указаны аллергены?')),
-          h('p',null,t('Open a dish page to see ingredients and demo allergen information.','Откройте карточку блюда, чтобы увидеть состав и демонстрационные сведения об аллергенах.'))),
+          h('p',null,t('Open a dish page to see ingredients and allergen information.','Откройте карточку блюда, чтобы увидеть состав и сведения об аллергенах.'))),
         h('details',null,h('summary',null,t('What if payment fails?','Что делать при ошибке оплаты?')),
           h('p',null,t('Your bag and contact details remain available for retry.','Корзина и контакты сохранятся для повторной попытки.'))),
         link('contact',t('Contact the café','Связаться с кафе'))),
@@ -205,7 +222,7 @@ export function makeCrumbRenderer(h,raw,css,script) {
     };
     const slug=view==='home'?'':view==='dish'?'dish-'+key:view==='cafe'?'cafe-'+key:view==='category'?'menu-'+key:view;
     const config=JSON.stringify({
-      ru,view,key,site:ctx.site.id,cafes,dishes,sets,choices:list('choices'),rules,
+      ru,view,key,site:ctx.site.id,cafes,dishes,sets,choices:list('choices'),rules,live,
     }).replace(/</g,'\\u003c').replace(/&/g,'\\u0026');
     const nav=[link('menu',t('Menu','Меню')),link('locations',t('Locations','Кафе')),link('catering',t('Catering','Кейтеринг')),link('rewards',t('Rewards','Бонусы'))];
     return h('section',{class:'crumb-field',lang:t('en','ru'),'data-crumb-field':'','data-wb-section':ctx.editable?section.id:undefined},
@@ -227,9 +244,9 @@ export function makeCrumbRenderer(h,raw,css,script) {
         views[view]?.(),status('notice')),
       h('footer',{class:'cf-footer'},
         h('nav',{'aria-label':t('Help and account','Помощь и аккаунт')},link('help','FAQ'),link('contact',t('Contact','Контакты')),
-          link('account',t('Account','Аккаунт')),link('gifts',t('Gift cards','Подарочные карты')),link('lunch',t('Lunch builder','Сборщик обеда'))),
+          link('account',live?t('My orders','Мои заказы'):t('Account','Аккаунт')),link('gifts',t('Gift cards','Подарочные карты')),link('lunch',t('Lunch builder','Сборщик обеда'))),
         h('p',null,order?t('Orders are confirmed by email. Prices and times are subject to confirmation.','Заказы подтверждаем по электронной почте. Цены и время уточняются при подтверждении.'):t('Demo · Prices, times, stock and points are examples. Payments and notifications are simulated.','Демо · Цены, время, остатки и баллы приведены для примера. Оплата и уведомления симулируются.')),
-        h('details',null,h('summary',null,t('About this screen','Об этом экране')),
+        live?null:h('details',null,h('summary',null,t('About this screen','Об этом экране')),
           h('p',null,str(p.subheading)),h('p',null,t(...(screenNotes[view]||screenNotes.home))))),
       h('script',{type:'application/json','data-cf-config':''},raw(config)),h('script',null,raw(script)));
   };

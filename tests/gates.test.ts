@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { entitlementsFor, FeatureLockedError, type PlanId } from '../src/billing';
 import { addLocale, templateById } from '../src/core';
-import { exportOptionsFor, LimitError } from '../src/app/gates';
+import { exportOptionsFor } from '../src/app/gates';
 import { exportNext } from '../src/export/next';
 
 const ent = (plan: PlanId) => entitlementsFor({ plan, source: 'sandbox', updatedAt: '' });
@@ -21,9 +21,9 @@ describe('export gates', () => {
     const r = exportNext(site(), exportOptionsFor(site(), ent('studio_yearly'), 'next'));
     expect(String(r.files.get('lib/config.ts'))).toContain('"adminBrand": "Acme CMS"');
   });
-  it('language limit applies to exports of imported projects (audit F-BILL-4)', () => {
+  it('Free has no language limit (billing v1): a multilingual project exports on every tier', () => {
     const many = addLocale(addLocale(site(), 'de'), 'fr');
-    expect(() => exportOptionsFor(many, ent('free'), 'html')).toThrow(LimitError);
+    expect(() => exportOptionsFor(many, ent('free'), 'html')).not.toThrow();
     expect(() => exportOptionsFor(many, ent('pro_monthly'), 'html')).not.toThrow();
   });
 });

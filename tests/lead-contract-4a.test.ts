@@ -132,6 +132,27 @@ const CASES: Case[] = [
     csv: ['order-request', 'Cora Crumb', 'cora@example.com', '+1 555 0123', 'Oat'],
   },
   {
+    id: 'crumb-field', key: 'crumb-field catering', form: 'catering-request', path: '/catering/',
+    send: async (page) => {
+      for (const [name, value] of [['name', 'Cate Ring'], ['email', 'cate@example.com'], ['notes', 'Office lunch, 2 vegans']] as const)
+        await page.fill(`[data-cf-form=catering] [name=${name}]`, value);
+      await page.click('[data-cf-form=catering] button[type=submit]');
+      await page.waitForURL(/\/catering-confirmation\/?$/);
+      await page.waitForSelector('[data-cf-slot=catering-receipt]:has-text("Request sent")');
+    },
+    csv: ['catering-request', 'Field Lunch Board', 'Cate Ring', 'cate@example.com', 'Office lunch, 2 vegans', 'Pickup'],
+  },
+  {
+    id: 'crumb-field', key: 'crumb-field gift card', form: 'gift-card-request', path: '/gifts/',
+    send: async (page) => {
+      for (const [name, value] of [['recipient', 'friend@example.com'], ['name', 'Gill Giver'], ['email', 'gill@example.com']] as const)
+        await page.fill(`[data-cf-form=gift] [name=${name}]`, value);
+      await page.click('[data-cf-form=gift] button[type=submit]');
+      await page.waitForSelector('[data-cf-slot=gift-receipt]:has-text("Request sent")');
+    },
+    csv: ['gift-card-request', 'friend@example.com', 'Gill Giver', 'gill@example.com', '$15.00'],
+  },
+  {
     id: 'pop-arcade-studio', form: 'brief', path: '/',
     send: async (page) => {
       await page.fill('#name', 'Пётр Пиксель');

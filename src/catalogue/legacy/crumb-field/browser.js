@@ -1,7 +1,7 @@
 export function runCrumb() {
   const root=document.querySelector('[data-crumb-field]');
   if (!root) return;
-  const {ru,view,key,site,cafes,dishes,sets,choices,rules}=JSON.parse(root.querySelector('[data-cf-config]').textContent);
+  const {ru,view,key,site,cafes,dishes,sets,choices,rules,live}=JSON.parse(root.querySelector('[data-cf-config]').textContent);
   const t=(en,translation)=>ru?translation:en;
   const $=selector=>root.querySelector(selector);
   const all=selector=>Array.from(root.querySelectorAll(selector));
@@ -231,7 +231,7 @@ export function runCrumb() {
       timeline.hidden=!order;
     }
     const pickupReady=order?.method==='pickup'&&order.stage===2;
-    out('tracking-title',pickupReady?t('Ready for pickup','Заказ готов'):(statuses[order?.stage]||''));
+    out('tracking-title',live?(order?t('Order received','Заказ получен'):t('No order yet','Заказа пока нет')):pickupReady?t('Ready for pickup','Заказ готов'):(statuses[order?.stage]||''));
     const advance=$('[data-cf-action=advance]');
     if(advance){
       advance.disabled=!order||order.stage>=statuses.length-1;
@@ -240,7 +240,7 @@ export function runCrumb() {
     const history=slot('history');
     if(history){
       history.replaceChildren(...state.history.map(row=>node('p',[row.id,row.date,row.cafe,money(row.total)].join(' · '))));
-      if(!state.history.length) history.append(node('p',t('You have no demo orders yet.','У вас пока нет демо-заказов.')));
+      if(!state.history.length) history.append(node('p',live?t('No orders on this device yet.','На этом устройстве пока нет заказов.'):t('You have no demo orders yet.','У вас пока нет демо-заказов.')));
     }
   }
   const goCheckout=()=>{
@@ -341,7 +341,7 @@ export function runCrumb() {
         return;
       }
       if(fields.method==='delivery'&&(!fields.address.trim()||!validZip(fields.zip))){
-        out('pickup-notice',t('This address is outside the demo area. Try ZIP 10001 or 10002.','Адрес вне зоны демо-доставки. Попробуйте индекс 10001 или 10002.'));
+        out('pickup-notice',t('We deliver only to ZIP 10001 or 10002.','Доставляем только по индексам 10001 и 10002.'));
         return;
       }
       const previous=state.cafe;
@@ -393,11 +393,47 @@ export function runCrumb() {
         out('catering-receipt',t('Increase the guest count to the set minimum.','Увеличьте число гостей до минимума для набора.'));
         return;
       }
-      state.catering={set:quote.set.id,guests:quote.guests,date:fields.date,method:fields.method,total:quote.set.price*quote.guests};
+      const request={set:quote.set.id,guests:quote.guests,date:fields.date,method:fields.method,total:quote.set.price*quote.guests};
+      // Lead contract v1: on the exported site the catering request goes to /admin.
+      if(current.dataset.lead&&typeof window.baddyyLead==='function'){
+        const button=current.querySelector('[type=submit]');
+        if(button?.disabled) return;
+        if(button) button.disabled=true;
+        out('catering-receipt',t('Sending your request…','Отправляем заявку…'));
+        window.baddyyLead(current,{set:quote.set.title,guests:String(quote.guests),date:fields.date||'',method:methodName(fields.method),
+          name:fields.name||'',email:fields.email||'',notes:fields.notes||'',estimate:money(request.total),
+          _raw:JSON.stringify(request)}).then(()=>{
+          if(button) button.disabled=false;
+          state.catering={...request,sent:true};save();
+          follow('[data-cf-catering-confirm]');
+        },()=>{
+          if(button) button.disabled=false;
+          out('catering-receipt',t('The request was not sent. Your details are still here — please try again.','Заявка не отправлена. Данные сохранены — попробуйте ещё раз.'));
+        });
+        return;
+      }
+      state.catering=request;
       save();
       follow('[data-cf-catering-confirm]');
     }
-    if(kind==='gift') out('gift-receipt',t('Demo card created · ','Демо-карта создана · ')+money(number(fields.amount))+t(' · No email was sent.',' · Письмо не отправлено.'));
+    if(kind==='gift'){
+      if(current.dataset.lead&&typeof window.baddyyLead==='function'){
+        const button=current.querySelector('[type=submit]');
+        if(button?.disabled) return;
+        if(button) button.disabled=true;
+        out('gift-receipt',t('Sending your request…','Отправляем заявку…'));
+        window.baddyyLead(current,{amount:money(number(fields.amount)),recipient:fields.recipient||'',name:fields.name||'',email:fields.email||'',notes:fields.notes||''}).then(()=>{
+          if(button) button.disabled=false;
+          current.reset();
+          out('gift-receipt',t('Request sent. We will email you the payment details.','Заявка отправлена. Реквизиты для оплаты пришлём на вашу почту.'));
+        },()=>{
+          if(button) button.disabled=false;
+          out('gift-receipt',t('The request was not sent. Please try again.','Заявка не отправлена. Попробуйте ещё раз.'));
+        });
+        return;
+      }
+      out('gift-receipt',t('Demo card created · ','Демо-карта создана · ')+money(number(fields.amount))+t(' · No email was sent.',' · Письмо не отправлено.'));
+    }
   });
   for(const item of dishes){
     for(const element of all('[data-cf-availability]')) if(element.dataset.cfAvailability===item.id)
@@ -430,8 +466,8 @@ export function runCrumb() {
     const quote=state.catering;
     const set=sets.find(item=>item.id===quote?.set);
     out('catering-receipt',quote
-      ?[t('Demo request received','Демо-заявка принята'),set?.title,quote.date,methodName(quote.method),
-        quote.guests+t(' guests',' гостей'),money(quote.total)].filter(Boolean).join(' · ')
+      ?[quote.sent?t('Request sent','Заявка отправлена'):t('Demo request received','Демо-заявка принята'),set?.title,quote.date,methodName(quote.method),
+        quote.guests+t(' guests',' гостей'),money(quote.total),quote.sent?t('Estimate · we confirm the menu and price by email','Предварительно · меню и цену подтвердим по почте'):null].filter(Boolean).join(' · ')
       :t('Plan your event to receive a quote.','Заполните заявку, чтобы получить расчёт.'));
   }
   renderPair();

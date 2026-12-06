@@ -13,14 +13,14 @@ const routes = [
   ['bag','Your bag','Корзина','Review and update your order.','Проверьте состав заказа.'],
   ['checkout','Guest checkout','Гостевое оформление','Enter your contact details and send the order.','Введите контакты и отправьте заказ.'],
   ['confirmation','Order confirmation','Подтверждение заказа','Find your order number and pickup details.','Узнайте номер заказа и условия получения.'],
-  ['status','Order status','Статус заказа','Follow your order from kitchen to handoff.','Проследите путь заказа от кухни до выдачи.'],
+  ['status','Order status','Статус заказа','What happens after you send your order.','Что происходит после отправки заказа.'],
   ['catering','Catering','Кейтеринг','Plan a bakery spread for your guests.','Соберите угощение для гостей.'],
-  ['catering-confirmation','Catering request','Заявка на кейтеринг','Review your selected spread and the sample quote.','Проверьте выбранный набор и демонстрационный расчёт.'],
-  ['rewards','Field Rewards','Бонусы Field','Explore the demo rewards programme.','Посмотрите условия демо-программы лояльности.'],
-  ['account','Your account','Ваш аккаунт','Find orders, favourites and your demo membership.','Откройте заказы, избранное и демо-абонемент.'],
+  ['catering-confirmation','Catering request','Заявка на кейтеринг','Review your selected spread and the estimated price.','Проверьте выбранный набор и предварительный расчёт.'],
+  ['rewards','Field Rewards','Бонусы Field','How our rewards programme works.','Как устроена наша программа лояльности.'],
+  ['account','Orders & favourites','Заказы и избранное','Your orders, favourites and the Bakery Pass.','Ваши заказы, избранное и абонемент Bakery Pass.'],
   ['history','Order history','История заказов','See orders placed on this device.','Посмотрите заказы, оформленные на этом устройстве.'],
   ['favorites','Favourites','Избранное','Return to your saved dishes.','Вернитесь к сохранённым блюдам.'],
-  ['gifts','Gift cards','Подарочные карты','Create a demo digital gift card.','Создайте пробную цифровую подарочную карту.'],
+  ['gifts','Gift cards','Подарочные карты','Order a digital gift card for someone special.','Закажите цифровую подарочную карту в подарок.'],
   ['help','Help & FAQ','Помощь и вопросы','Get help with ordering, allergens and fulfilment.','Узнайте об оформлении, аллергенах и получении заказа.'],
   ['contact','Contact','Контакты','Find café addresses and support.','Найдите адреса кафе и связь с поддержкой.'],
 ];
@@ -131,13 +131,29 @@ export function crumbDraft(L) {
       ]),
       collection('rules','Ordering & rewards rules','Правила заказа и бонусов',[title,summary,field('price','Amount','Сумма','number')],[
         ['pair',{title:L('Lunch pair discount','Скидка на обед'),price:2.5}],
-        ['delivery',{title:L('Demo delivery fee','Демо-тариф доставки'),summary:L('Demo delivery addresses use ZIP 10001 or 10002.','Для демо-доставки используйте индекс 10001 или 10002.'),price:3.5}],
-        ['points',{title:L('Field Rewards','Бонусы Field'),summary:L('Earn 1 demo point per whole dollar on food.','Получите 1 демо-балл за каждый целый доллар стоимости блюд.'),price:1}],
-        ['pass',{title:L('Bakery Pass','Абонемент Bakery Pass'),summary:L('Four demo coffees over 30 days. Activate or cancel on this device.','Четыре пробных кофе за 30 дней. Подключение и отмена на этом устройстве.'),price:12}],
+        ['delivery',{title:L('Delivery fee','Тариф доставки'),summary:L('We deliver to ZIP 10001 and 10002.','Доставляем по индексам 10001 и 10002.'),price:3.5}],
+        ['points',{title:L('Field Rewards','Бонусы Field'),summary:L('Earn 1 point per whole dollar on food.','Получайте 1 балл за каждый целый доллар стоимости блюд.'),price:1}],
+        ['pass',{title:L('Bakery Pass','Абонемент Bakery Pass'),summary:L('Four coffees over 30 days.','Четыре кофе за 30 дней.'),price:12}],
       ]),
     ],
   };
 }
+
+// Lead contract v1: catering and gift cards are requests to /admin on the exported site (flat labelled fields).
+const requestForms=L=>{
+  const f=(name,en,ru,type='text',required=false,maxLength=160)=>({name,type,label:L(en,ru),required,maxLength});
+  const sent=[L('Request sent. We will reply by email.','Заявка отправлена. Ответим по электронной почте.')];
+  return [
+    {id:'catering-request',submitLabel:L('Send request','Отправить заявку'),successMessage:sent[0],endpoint:'',notifyEmail:'',fields:[
+      f('set','Catering set','Набор'),f('guests','Guests','Гости','text',true,10),f('date','Event date','Дата события','date',true,20),
+      f('method','Fulfilment','Получение','text',false,40),f('name','Name','Имя','text',true,90),f('email','Email','Электронная почта','email',true,120),
+      f('notes','Event details','Подробности','textarea',false,500),f('estimate','Estimate to confirm','Предварительная сумма','text',false,60)]},
+    {id:'gift-card-request',submitLabel:L('Request gift card','Заказать подарочную карту'),successMessage:sent[0],endpoint:'',notifyEmail:'',fields:[
+      f('amount','Gift amount','Номинал','text',true,20),f('recipient','Recipient email','Почта получателя','email',true,120),
+      f('name','Name','Имя','text',true,90),f('email','Email','Электронная почта','email',true,120),
+      f('notes','Message for the recipient','Сообщение получателю','textarea',false,500)]},
+  ];
+};
 
 export function registerCrumb(core) {
   const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate,lead}=core;
@@ -163,7 +179,7 @@ export function registerCrumb(core) {
     description:{en:'Bakery café with local menus, a lunch pair builder and guest checkout.',ru:'Пекарня с локальными меню, сборщиком обеда и гостевым оформлением.'},
     build(settings){
       const locale=settings?.locales?.[0]==='ru'?'ru':'en';
-      const site=build(L=>({...crumbDraft(L),forms:[lead.orderForm(L,{phone:true})]}),{...settings,locales:[locale,locale==='ru'?'en':'ru']});
+      const site=build(L=>({...crumbDraft(L),forms:[lead.orderForm(L,{phone:true}),...requestForms(L)]}),{...settings,locales:[locale,locale==='ru'?'en':'ru']});
       site.layout.footer=null;
       for(const [key,data] of Object.entries(photos)) site.assets.push({path:photoPath(key),mime:'image/webp',data});
       return validate(site);
