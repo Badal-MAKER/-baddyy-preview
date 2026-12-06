@@ -67,7 +67,8 @@ function syncHome(root, language) {
   const hero = title.closest('section');
   const ru = language === 'ru';
   const proof = hero.querySelector('.baddyy-zip-example');
-  if (proof?.getAttribute('href') !== './example-prism.html') proof?.setAttribute('href', './example-prism.html');
+  const proofHref = './example-prism.html?lang=' + (ru ? 'ru' : 'en');
+  if (proof?.getAttribute('href') !== proofHref) proof?.setAttribute('href', proofHref);
   replaceText(proof, ru ? 'Посмотреть пример ZIP' : 'See an example ZIP');
   hero.classList.add('baddyy-home-hero');
   replaceText(title, ru ? 'Соберите сайт.\nЗаберите исходники.' : 'Build a site.\nKeep the code.');

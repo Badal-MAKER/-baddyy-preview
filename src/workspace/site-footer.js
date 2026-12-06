@@ -54,7 +54,7 @@ export function footerGroups({ lang, route, niches, templates }) {
       href: route.nicheLink(id).href, label: t(...SOLUTIONS[id]), onClick: event => route.openNiche(event, id),
     }))},
     { id: 'resources', title: t('Ресурсы', 'Resources'), links: [
-      { href: './example-prism.html', label: t('Пример готового сайта в ZIP', 'Finished site example (ZIP)') },
+      { href: './example-prism.html?lang=' + (t('ru', 'en')), label: t('Пример готового сайта в ZIP', 'Finished site example (ZIP)') },
       page('help', 'Как создать сайт: пошагово', 'How to build a website, step by step', '#start'),
       page('help', 'Как опубликовать сайт', 'How to publish your website', '#publish'),
       page('help', 'SEO-чеклист перед запуском', 'Pre-launch SEO checklist', '#seo'),
