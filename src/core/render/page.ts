@@ -1,4 +1,5 @@
 /** Full-page rendering: <head> metadata, JSON-LD, body layout and collection detail pages. */
+import { applyPhotoFraming, photoFraming } from './photo-fit';
 import { artSvg, isBuiltinArt, svgDataUri } from '../art';
 import type { Collection, CollectionItem, LText, Page, Section, Site } from '../schema';
 import { t } from '../schema';
@@ -176,6 +177,7 @@ export function renderPage(site: Site, page: Page, opts: RenderOptions, detail?:
     h('main', { id: 'main' }, main),
     layoutSection(site.layout.footer),
   ];
+  applyPhotoFraming(body, photoFraming(site, ctx.asset));
   return { meta: pageMeta(site, page, ctx.locale, opts.target), body, jsonLd: structuredData(site, page, ctx.locale, opts.target, detail), ctx };
 }
 

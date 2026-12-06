@@ -4,7 +4,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { defaultAssetUrl, detailPages, isObj, renderDocument, setText, type Site } from '../core';
-import { requestFocus } from './focus';
+import { requestFocus, setSlotAspects } from './focus';
 import { siteCss } from '../export/files';
 import { getState, select, setPanel, toast, update, useApp } from './store';
 
@@ -64,7 +64,10 @@ const EDITOR_JS = `
     }
     if (d.type === 'overflow') send({ type: 'overflow', value: document.documentElement.scrollWidth > innerWidth + 1, width: innerWidth });
   });
-  send({ type: 'ready' });
+  // Frame proportions of every photo, so the crop dialog can offer «Fit the block».
+  function frames(){ var list = []; document.querySelectorAll('img').forEach(function(i){ var s = i.getAttribute('src') || ''; if (s && i.clientWidth > 20 && i.clientHeight > 20) list.push({ k: s.length + ':' + s.slice(-96), w: i.clientWidth, h: i.clientHeight }); }); send({ type: 'frames', list: list }); }
+  window.addEventListener('load', frames); var ft; window.addEventListener('resize', function(){ clearTimeout(ft); ft = setTimeout(frames, 200); });
+  send({ type: 'ready' }); setTimeout(frames, 300);
 })();`;
 
 const EDITOR_CSS = `[data-wb-section] img{cursor:pointer}[data-wb-section] img:hover{outline:3px dashed rgba(99,102,241,.75);outline-offset:-3px}[data-wb-field]{cursor:text}[data-wb-field]:focus-visible{outline:2px solid #6366F1;outline-offset:2px}[data-wb-field]:hover{outline:2px dashed rgba(99,102,241,.6);outline-offset:2px}[contenteditable]{outline:2px solid #6366F1!important;outline-offset:2px;background:rgba(99,102,241,.06)}[data-wb-section]{position:relative}[data-wb-section]:hover{box-shadow:inset 0 0 0 1px rgba(99,102,241,.35)}.wb-selected{box-shadow:inset 0 0 0 2px #6366F1!important}img[data-wb-field]{cursor:pointer}`;
@@ -74,7 +77,8 @@ function openPhoto(site: Site, d: { id?: string; field?: string; src?: string })
   const ru = getState().lang === 'ru';
   if (d.field) {
     const [secId, path] = d.field.split('|');
-    if (secId && path) { select(secId); requestFocus({ panel: 'inspector', path }); return; }
+    // kit images mark their alt text (`image.alt`); the field itself is `image`.
+    if (secId && path) { select(secId); requestFocus({ panel: 'inspector', path: path.replace(/\.alt$/, '') }); return; }
   }
   const src = d.src ?? '';
   const resolve = defaultAssetUrl(site, 'preview');
@@ -139,6 +143,7 @@ export function Canvas() {
       }
       if (d.type === 'scroll') scrollY.current = d.y ?? 0;
       if (d.type === 'select' && d.id) select(d.id);
+      if (d.type === 'frames') setSlotAspects((e.data as { list?: { k: string; w: number; h: number }[] }).list ?? []);
       if (d.type === 'photo' && st.site) openPhoto(st.site, d as { id?: string; field?: string; src?: string });
       if (d.type === 'edit-start') { editing.current = true; setFrozen(html); }
       if ((d.type === 'text' || d.type === 'commit') && d.field && st.site) {

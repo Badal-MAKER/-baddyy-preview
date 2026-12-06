@@ -6,7 +6,8 @@ import {
   addBlock, addColumn, BLOCK_KINDS, MAX_COLUMNS, moveBlockInColumn, moveBlockToColumn, readColumns, removeBlock, removeColumn, type Block, type BlockKind,
   confirmDemo, isDemo, defaultAssetUrl,
 } from '../core';
-import { FOCUS_EVENT, peekFocus, revealPath } from './focus';
+import { FOCUS_EVENT, peekFocus, revealPath, slotAspect } from './focus';
+import { CropDialog } from './CropDialog';
 import { getState, select, toast, update, useApp } from './store';
 import { Badge, Button, Field, Input, Section as Group, Select, Textarea, cls } from './ui';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
@@ -17,23 +18,26 @@ const probeCache = new Map<string, Set<string>>();
 
 function lt(v: unknown, locale: string): string { return isObj(v) && typeof v[locale] === 'string' ? (v[locale] as string) : ''; }
 
-/** Upload an image into the project: stored as base64 asset with real intrinsic size (CLS-safe). */
-async function uploadImage(): Promise<{ src: string; width: number; height: number } | null> {
+/** Pick a photo file and return it as a data URL (phone photos up to 20 MB; they are re-encoded on save). */
+async function pickImage(lang: 'ru' | 'en'): Promise<{ dataUrl: string; name: string; svg: boolean } | null> {
   const st = getState();
   const f = await st.platform!.pickFile(['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml', '.png', '.jpg', '.jpeg', '.webp', '.svg']);
   if (!f) return null;
-  if (f.bytes.length > 4 * 1024 * 1024) { await workspaceDialog('Max 4 MB per image', { notice: true }); return null; }
-  let mime = f.mime.startsWith('image/') ? f.mime : 'image/jpeg';
+  if (f.bytes.length > 20 * 1024 * 1024) { await workspaceDialog(lang === 'ru' ? 'Фото больше 20 МБ. Выберите файл поменьше.' : 'The photo is over 20 MB. Choose a smaller file.', { notice: true }); return null; }
+  const mime = f.mime.startsWith('image/') ? f.mime : 'image/jpeg';
   let bin = '';
   for (let i = 0; i < f.bytes.length; i += 0x8000) bin += String.fromCharCode(...f.bytes.subarray(i, i + 0x8000));
-  let data = btoa(bin);
-  const load = (src: string) => new Promise<HTMLImageElement | null>((resolve) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => resolve(null); img.src = src; });
-  const img = await load(`data:${mime};base64,${data}`);
+  return { dataUrl: `data:${mime};base64,${btoa(bin)}`, name: f.name, svg: mime === 'image/svg+xml' };
+}
+
+/** Store a photo as a project asset: rasters are resized to ≤ 2400 px and re-encoded (WebP, JPEG fallback). */
+async function saveImage(dataUrl: string, name: string): Promise<{ src: string; width: number; height: number }> {
+  let mime = dataUrl.slice(5, dataUrl.indexOf(';'));
+  let data = dataUrl.slice(dataUrl.indexOf(',') + 1);
+  const img = await new Promise<HTMLImageElement | null>((resolve) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = () => resolve(null); i.src = dataUrl; });
   let dims = { width: img?.naturalWidth || 1600, height: img?.naturalHeight || 1000 };
-  // Raster images are resized to ≤ 2400 px and re-encoded (WebP, JPEG fallback) so a 3 MB photo does not
-  // bloat site.json and every export (audit F15). SVG stays as is.
   const MAX = 2400;
-  if (img && mime !== 'image/svg+xml' && (f.bytes.length > 400_000 || Math.max(dims.width, dims.height) > MAX)) {
+  if (img && mime !== 'image/svg+xml' && (data.length > 540_000 || Math.max(dims.width, dims.height) > MAX)) {
     const k = Math.min(1, MAX / Math.max(dims.width, dims.height));
     const c = document.createElement('canvas');
     c.width = Math.round(dims.width * k); c.height = Math.round(dims.height * k);
@@ -44,13 +48,72 @@ async function uploadImage(): Promise<{ src: string; width: number; height: numb
     data = url.slice(url.indexOf(',') + 1);
     dims = { width: c.width, height: c.height };
   }
-  const ext = mime === 'image/webp' ? 'webp' : mime === 'image/jpeg' ? 'jpg' : (f.name.split('.').pop() ?? 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const path = `/assets/uploads/${slugify(f.name.replace(/\.[^.]+$/, '')) || 'image'}-${Date.now().toString(36)}.${ext}`;
+  const ext = mime === 'image/webp' ? 'webp' : mime === 'image/jpeg' ? 'jpg' : mime === 'image/svg+xml' ? 'svg' : (name.split('.').pop() ?? 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = `/assets/uploads/${slugify(name.replace(/\.[^.]+$/, '')) || 'image'}-${Date.now().toString(36)}.${ext}`;
   const site = getState().site!;
   // Transient: the caller sets the image field next, so asset + field are one undo step.
   update({ ...site, assets: [...site.assets, { path, mime, data }] }, { guard: false, transient: true });
   return { src: path, ...dims };
 }
+
+type Img = Record<string, unknown>;
+
+/** Photo field: preview with focal point, replace (with crop), crop, remove, fill / whole photo, alt text. */
+function ImageField({ label, value, onChange, site, locale, lang, pro, path }: { label: string; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean; path?: string }) {
+  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const img = isObj(value) ? (value as Img) : null;
+  const [crop, setCrop] = useState<{ src: string; name: string; fresh: boolean } | null>(null);
+  let thumb = '';
+  try { thumb = img ? defaultAssetUrl(site, 'preview')(String(img.src)) : ''; } catch { thumb = ''; }
+  const aspect = thumb ? slotAspect(thumb) : undefined;
+  const fit = img?.fit === 'contain' ? 'contain' : 'cover';
+  const focus = isObj(img?.focus) ? (img!.focus as { x: number; y: number }) : { x: 50, y: 50 };
+  const keep = (extra: Img) => ({ ...(img ?? {}), ...extra, alt: img?.alt ?? {} });
+  const replace = async () => {
+    const picked = await pickImage(lang);
+    if (!picked) return;
+    if (picked.svg) { onChange(keep({ ...(await saveImage(picked.dataUrl, picked.name)), focus: undefined })); return; }
+    setCrop({ src: picked.dataUrl, name: picked.name, fresh: true });
+  };
+  return (
+    <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path}>
+      <legend className="px-1 text-xs font-semibold text-slate-300">📷 {label}</legend>
+      {img && thumb ? (
+        <>
+          <button type="button" className="relative mb-1 block w-full overflow-hidden rounded-md bg-slate-800 ring-1 ring-slate-700" style={{ aspectRatio: String(aspect ? clampAspect(aspect) : 16 / 10) }}
+            onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); onChange(keep({ focus: { x: Math.round(((e.clientX - r.left) / r.width) * 100), y: Math.round(((e.clientY - r.top) / r.height) * 100) } })); }}
+            aria-label={T('Точка фокуса: нажмите на главное место фото', 'Focal point: tap the most important part of the photo')}>
+            <img src={thumb} alt="" className="h-full w-full" style={{ objectFit: fit, objectPosition: `${focus.x}% ${focus.y}%` }} />
+            {fit === 'cover' ? <span aria-hidden="true" className="absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-indigo-600 shadow" style={{ left: `${focus.x}%`, top: `${focus.y}%` }} /> : null}
+          </button>
+          <p className="mb-2 text-[11px] text-slate-400">{fit === 'cover' ? T('Так фото выглядит в блоке. Нажмите на главное место — оно всегда останется в кадре на телефоне и компьютере.', 'This is how the block shows the photo. Tap the key part and it stays in frame on phones and computers.') : T('Фото показано целиком, без обрезки.', 'The whole photo is shown, nothing is cropped.')} {String(img.width)}×{String(img.height)} px{pro ? ` · ${String(img.src)}` : ''} {isBuiltinArt(String(img.src)) ? <Badge>{T('иллюстрация', 'illustration')}</Badge> : null}</p>
+        </>
+      ) : img ? null : <p className="mb-2 text-xs text-slate-400">{T('Фото нет — блок показывается без него.', 'No photo — the block is shown without one.')}</p>}
+      <div className="mb-2 flex flex-wrap gap-2">
+        <Button size="sm" variant="secondary" onClick={() => void replace()}>{img ? T('Заменить фото', 'Replace photo') : T('Добавить фото', 'Add photo')}</Button>
+        {img && thumb ? <Button size="sm" variant="secondary" onClick={() => setCrop({ src: thumb, name: String(img.src).split('/').pop() ?? 'photo', fresh: false })}>{T('Кадрировать', 'Crop')}</Button> : null}
+        {img ? <Button size="sm" variant="ghost" onClick={() => { onChange(undefined); toast(T('Фото удалено. Вернуть — кнопка ↶ вверху.', 'Photo removed. Undo with ↶ at the top.')); }}>{T('Удалить фото', 'Remove photo')}</Button> : <Button size="sm" variant="ghost" onClick={() => onChange({ src: '/assets/img/wb-abstract-1.svg', width: 1600, height: 1000, alt: {} })}>{T('Вставить иллюстрацию', 'Insert illustration')}</Button>}
+      </div>
+      {img ? (
+        <div className="mb-2 flex rounded-lg bg-slate-900 p-0.5 ring-1 ring-slate-800" role="group" aria-label={T('Как фото вписано в блок', 'How the photo fits the block')}>
+          {([['cover', T('Заполнить блок', 'Fill the block')], ['contain', T('Фото целиком', 'Whole photo')]] as const).map(([id, text]) => (
+            <button key={id} type="button" aria-pressed={fit === id} onClick={() => onChange(keep({ fit: id === 'cover' ? undefined : 'contain' }))} className={cls('flex-1 rounded-md px-2 py-1.5 text-xs font-semibold', fit === id ? 'bg-indigo-600 text-white' : 'text-slate-300')}>{text}</button>
+          ))}
+        </div>
+      ) : null}
+      <p className="mb-2 text-[11px] text-slate-400">{T('JPG, PNG, WebP или SVG до 20 МБ. После выбора фото откроется кадрирование под размер блока.', 'JPG, PNG, WebP or SVG up to 20 MB. After you pick a photo, cropping opens at the block’s proportions.')}</p>
+      {img ? <Field label={lang === 'ru' ? 'Alt-описание (для Google и незрячих)' : 'Alt text (Google & screen readers)'} count={{ n: lt(img.alt, locale).length, max: 125 }}>{(id) => <Input id={id} value={lt(img.alt, locale)} onChange={(e) => onChange({ ...img, alt: { ...(isObj(img.alt) ? img.alt : {}), [locale]: e.target.value } })} />}</Field> : null}
+      {img && pro ? <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={img.priority === true} onChange={(e) => onChange({ ...img, priority: e.target.checked })} />LCP: fetchpriority=high</label> : null}
+      {crop ? (
+        <CropDialog src={crop.src} slotAspect={aspect} lang={lang} onClose={() => setCrop(null)}
+          onKeep={crop.fresh ? async () => { const saved = await saveImage(crop.src, crop.name); setCrop(null); onChange(keep({ ...saved, focus: undefined })); } : undefined}
+          onApply={async (r) => { const saved = await saveImage(r.dataUrl, crop.name.replace(/\.[^.]+$/, '') + '-crop.webp'); setCrop(null); onChange(keep({ ...saved, width: r.width, height: r.height, focus: undefined, fit: undefined })); toast(T('Кадр применён. Вернуть прежний — кнопка ↶.', 'Crop applied. Undo with ↶.')); }} />
+      ) : null}
+    </fieldset>
+  );
+}
+
+const clampAspect = (a: number) => Math.min(3, Math.max(0.5, a));
 
 export function FieldEditor({ def, value, onChange, site, locale, lang, pro, path }: { def: FieldDef; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean; path?: string }) {
   const label = def.label[lang];
@@ -94,30 +157,8 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
         </fieldset>
       );
     }
-    case 'image': {
-      const img = isObj(value) ? value : null;
-      const T = (r: string, e: string) => (lang === 'ru' ? r : e);
-      let thumb = '';
-      try { thumb = img ? defaultAssetUrl(site, 'preview')(String(img.src)) : ''; } catch { thumb = ''; }
-      return (
-        <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path}>
-          <legend className="px-1 text-xs font-semibold text-slate-300">📷 {label}</legend>
-          {img ? (
-            <div className="mb-2 flex items-center gap-3">
-              {thumb ? <img src={thumb} alt="" className="h-16 w-24 shrink-0 rounded-md bg-slate-800 object-cover ring-1 ring-slate-700" /> : null}
-              <p className="min-w-0 text-[11px] text-slate-400">{pro ? <span className="block truncate">{String(img.src)}</span> : null}{String(img.width)}×{String(img.height)} px {isBuiltinArt(String(img.src)) ? <Badge>{T('иллюстрация', 'illustration')}</Badge> : null}</p>
-            </div>
-          ) : <p className="mb-2 text-xs text-slate-400">{T('Фото нет — секция показывается без него.', 'No photo — the section is shown without one.')}</p>}
-          <div className="mb-2 flex flex-wrap gap-2">
-            <Button size="sm" variant="secondary" onClick={async () => { const up = await uploadImage(); if (up) onChange({ ...(img ?? {}), ...up, alt: img?.alt ?? {} }); }}>{img ? T('Заменить фото', 'Replace photo') : T('Добавить фото', 'Add photo')}</Button>
-            {img ? <Button size="sm" variant="ghost" onClick={() => { onChange(undefined); toast(T('Фото удалено. Вернуть — кнопка ↶ вверху.', 'Photo removed. Undo with ↶ at the top.')); }}>{T('Удалить фото', 'Remove photo')}</Button> : <Button size="sm" variant="ghost" onClick={() => onChange({ src: '/assets/img/wb-abstract-1.svg', width: 1600, height: 1000, alt: {} })}>{T('Вставить иллюстрацию', 'Insert illustration')}</Button>}
-          </div>
-          <p className="mb-2 text-[11px] text-slate-400">{T('JPG, PNG, WebP или SVG до 4 МБ. Большие фото уменьшаются автоматически.', 'JPG, PNG, WebP or SVG up to 4 MB. Large photos are resized automatically.')}</p>
-          {img ? <Field label={lang === 'ru' ? 'Alt-описание (для Google и незрячих)' : 'Alt text (Google & screen readers)'} count={{ n: lt(img.alt, locale).length, max: 125 }}>{(id) => <Input id={id} value={lt(img.alt, locale)} onChange={(e) => onChange({ ...img, alt: { ...(isObj(img.alt) ? img.alt : {}), [locale]: e.target.value } })} />}</Field> : null}
-          {img && pro ? <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={img.priority === true} onChange={(e) => onChange({ ...img, priority: e.target.checked })} />LCP: fetchpriority=high</label> : null}
-        </fieldset>
-      );
-    }
+    case 'image':
+      return <ImageField label={label} value={value} onChange={onChange} site={site} locale={locale} lang={lang} pro={pro} path={path} />;
     case 'list': {
       const list = Array.isArray(value) ? (value as unknown[]) : [];
       const max = def.maxItems ?? 12;

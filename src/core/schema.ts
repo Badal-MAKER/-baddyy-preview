@@ -21,6 +21,10 @@ export const Image = z.object({
   height: z.number().int().positive().default(900),
   /** LCP candidate: loads eagerly with fetchpriority=high. */
   priority: z.boolean().optional(),
+  /** How the photo fills its frame: crop to fill (default layouts) or show the whole photo. */
+  fit: z.enum(['cover', 'contain']).optional(),
+  /** Focal point in percent (0–100): the part that stays in frame when the layout crops the photo. */
+  focus: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional(),
 });
 export type Image = z.infer<typeof Image>;
 

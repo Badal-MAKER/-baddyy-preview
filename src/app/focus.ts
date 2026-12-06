@@ -31,3 +31,13 @@ export function revealPath(path: string, tries = 12): void {
   setTimeout(() => el.classList.remove('wb-focus-flash'), 2200);
   el.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
 }
+
+// Proportions of each photo's frame as laid out on the canvas (reported by the preview), so cropping
+// can offer «Fit the block». Keyed by the rendered src (data: URIs are long, so length + tail).
+const aspects = new Map<string, number>();
+const keyOf = (src: string) => `${src.length}:${src.slice(-96)}`;
+/** Entries come from the canvas as { k: length + ':' + last 96 chars of src, w, h } (see Canvas EDITOR_JS). */
+export function setSlotAspects(list: { k: string; w: number; h: number }[]): void {
+  for (const x of list) if (x.w > 20 && x.h > 20 && typeof x.k === 'string') aspects.set(x.k, x.w / x.h);
+}
+export function slotAspect(src: string): number | undefined { return aspects.get(keyOf(src)); }
