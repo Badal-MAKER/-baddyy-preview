@@ -41,6 +41,7 @@ export function ThemePanel() {
   return (
     <div>
       <Section title={T('Дизайн-темы', 'Design themes')}>
+        <p className="mb-2 text-[11px] text-slate-400">{T('Тема меняет цвета и шрифты всего сайта сразу. Тексты и фото не меняются; вернуть прежнюю тему можно кнопкой ↶.', 'A theme changes colours and fonts across the whole site. Text and photos stay; undo with ↶.')}</p>
         <div className="grid grid-cols-2 gap-2">
           {THEME_PRESETS.map((p) => (
             <button key={p.id} type="button" onClick={() => update(applyPreset(site, p.id))} className={cls('rounded-xl p-2 text-left ring-1 transition hover:ring-indigo-400', site.theme.preset === p.id ? 'ring-2 ring-indigo-500' : 'ring-slate-800')} style={{ background: p.theme.colors.background }}>
@@ -52,19 +53,19 @@ export function ThemePanel() {
       </Section>
       {/* Как main: шрифты, форма кнопок и интервалы доступны в обоих режимах; токены — только в Профи. */}
       <Section title={T('Стили всего сайта', 'Site-wide styles')}>
-        {(['heading', 'body'] as const).map((k) => <Field key={k} label={`font ${k}`}>{(id) => <Select id={id} value={site.theme.fonts[k]} onChange={(e) => update(setTheme(site, { fonts: { ...site.theme.fonts, [k]: e.target.value as FontId } }))}>{Object.keys(FONT_STACKS).map((f) => <option key={f}>{f}</option>)}</Select>}</Field>)}
+        {(['heading', 'body'] as const).map((k) => <Field key={k} label={k === 'heading' ? T('Шрифт заголовков', 'Heading font') : T('Шрифт текста', 'Body font')}>{(id) => <Select id={id} value={site.theme.fonts[k]} onChange={(e) => update(setTheme(site, { fonts: { ...site.theme.fonts, [k]: e.target.value as FontId } }))}>{Object.keys(FONT_STACKS).map((f) => <option key={f}>{f}</option>)}</Select>}</Field>)}
           <Field label={T('Форма основных кнопок', 'Main button shape')}>{(id) => <Select id={id} value={site.theme.buttonRadius ?? ''} onChange={(e) => update(setTheme(site, { buttonRadius: (e.target.value || undefined) as Site['theme']['buttonRadius'] }))}><option value="">{T('Как в теме', 'Match theme')}</option>{['none', 'sm', 'md', 'lg', 'full'].map((r) => <option key={r}>{r}</option>)}</Select>}</Field>
-          <Field label="spacing">{(id) => <Select id={id} value={site.theme.spacing} onChange={(e) => update(setTheme(site, { spacing: e.target.value as Site['theme']['spacing'] }))}>{['compact', 'comfortable', 'spacious'].map((r) => <option key={r}>{r}</option>)}</Select>}</Field>
+          <Field label={T('Воздух между секциями', 'Space between sections')}>{(id) => <Select id={id} value={site.theme.spacing} onChange={(e) => update(setTheme(site, { spacing: e.target.value as Site['theme']['spacing'] }))}>{([['compact', 'Плотно', 'Compact'], ['comfortable', 'Обычно', 'Comfortable'], ['spacious', 'Просторно', 'Spacious']] as const).map(([r, ru, en]) => <option key={r} value={r}>{T(ru, en)}</option>)}</Select>}</Field>
       </Section>
       {mode === 'pro' ? (
-        <Section title={T('Токены (Профи)', 'Tokens (Pro)')}>
+        <Section title={T('Цвета и размеры сайта (Гибкая настройка)', 'Site colours and sizes (Flexible editing)')}>
           {(Object.keys(site.theme.colors) as (keyof Site['theme']['colors'])[]).map((k) => (
             <Field key={k} label={k}>{(id) => (
               <div className="flex gap-2"><input id={id} type="color" className="h-10 w-12 rounded border border-slate-700 bg-slate-900" value={site.theme.colors[k]} onChange={(e) => update(setTheme(site, { colors: { ...site.theme.colors, [k]: e.target.value.toUpperCase() } }))} /><Input aria-label={`${k} hex`} value={site.theme.colors[k]} onChange={(e) => /^#[0-9a-fA-F]{6}$/.test(e.target.value) && update(setTheme(site, { colors: { ...site.theme.colors, [k]: e.target.value.toUpperCase() } }))} /></div>
             )}</Field>
           ))}
-          <Field label="radius">{(id) => <Select id={id} value={site.theme.radius} onChange={(e) => update(setTheme(site, { radius: e.target.value as Site['theme']['radius'] }))}>{['none', 'sm', 'md', 'lg', 'full'].map((r) => <option key={r}>{r}</option>)}</Select>}</Field>
-          <Field label={`container: ${site.theme.container}px`}>{(id) => <input id={id} type="range" min={960} max={1440} step={20} className="w-full accent-indigo-500" value={site.theme.container} onChange={(e) => update(setTheme(site, { container: Number(e.target.value) }))} />}</Field>
+          <Field label={T('Скругление углов', 'Corner radius')}>{(id) => <Select id={id} value={site.theme.radius} onChange={(e) => update(setTheme(site, { radius: e.target.value as Site['theme']['radius'] }))}>{['none', 'sm', 'md', 'lg', 'full'].map((r) => <option key={r}>{r}</option>)}</Select>}</Field>
+          <Field label={`${T('Ширина содержимого', 'Content width')}: ${site.theme.container}px`}>{(id) => <input id={id} type="range" min={960} max={1440} step={20} className="w-full accent-indigo-500" value={site.theme.container} onChange={(e) => update(setTheme(site, { container: Number(e.target.value) }))} />}</Field>
         </Section>
       ) : null}
       <Section title={T('Контраст WCAG AA', 'WCAG AA contrast')}>
@@ -84,16 +85,17 @@ export function SeoPanel() {
   const page = site.pages.find((p) => p.id === pageId) ?? site.pages[0]!;
   const [busy, setBusy] = useState(false);
   const [urlOpen, setUrlOpen] = useState(false);
+  const seoPro = useApp((s) => s.mode) === 'pro';
   const title = page.title[locale] ?? '';
   const desc = page.description[locale] ?? '';
   return (
     <div>
       <Section title={`SEO · /${page.slug}`}>
-        <Field label="Title" count={{ n: seoTitle(site, title).length, min: 30, max: 60 }} hint={`${T('В Google', 'In Google')}: ${seoTitle(site, title)}`}>{(id) => <Input id={id} value={title} onChange={(e) => update(updatePage(site, page.id, { title: { ...page.title, [locale]: e.target.value } }))} />}</Field>
-        <Field label="Description" count={{ n: desc.length, min: 120, max: 160 }}>{(id) => <Textarea id={id} value={desc} onChange={(e) => update(updatePage(site, page.id, { description: { ...page.description, [locale]: e.target.value } }))} />}</Field>
-        <div className="mb-3 flex items-center justify-between gap-2 text-sm text-slate-200"><span>URL: <code className="text-indigo-200">/{page.slug}</code></span>{page.slug ? <Button size="sm" variant="secondary" onClick={() => setUrlOpen(true)}>{T('Изменить URL', 'Change URL')}</Button> : null}</div>
+        <Field label={T('Заголовок в Google (Title)', 'Title')} count={{ n: seoTitle(site, title).length, min: 30, max: 60 }} hint={`${T('В Google', 'In Google')}: ${seoTitle(site, title)}`}>{(id) => <Input id={id} value={title} onChange={(e) => update(updatePage(site, page.id, { title: { ...page.title, [locale]: e.target.value } }))} />}</Field>
+        <Field label={T('Описание в Google (Description)', 'Description')} count={{ n: desc.length, min: 120, max: 160 }}>{(id) => <Textarea id={id} value={desc} onChange={(e) => update(updatePage(site, page.id, { description: { ...page.description, [locale]: e.target.value } }))} />}</Field>
+        <div className="mb-3 flex items-center justify-between gap-2 text-sm text-slate-200"><span>URL: <code className="text-indigo-200">/{page.slug}</code></span>{page.slug && seoPro ? <Button size="sm" variant="secondary" onClick={() => setUrlOpen(true)}>{T('Изменить URL', 'Change URL')}</Button> : null}</div>
         {urlOpen ? <UrlDialog page={page} T={T} onClose={() => setUrlOpen(false)} /> : null}
-        <label className="mb-3 flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="accent-indigo-500" checked={page.noindex} onChange={(e) => update(updatePage(site, page.id, { noindex: e.target.checked }))} />noindex</label>
+        <label className="mb-3 flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="accent-indigo-500" checked={page.noindex} onChange={(e) => update(updatePage(site, page.id, { noindex: e.target.checked }))} />{T('Не показывать страницу в поиске (noindex)', 'Hide this page from search engines (noindex)')}</label>
         <Gate feature="ai.basic">
           <Button size="sm" variant="secondary" disabled={busy} onClick={async () => {
             setBusy(true);

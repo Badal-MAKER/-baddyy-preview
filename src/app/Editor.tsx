@@ -48,20 +48,20 @@ function Structure() {
     <div className="flex h-full flex-col">
       <div className="border-b border-slate-800 p-3">
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Страницы', 'Pages')}</p>
-        <ul className="space-y-1">
+        <ul className="max-h-[38vh] space-y-1 overflow-y-auto pr-1">
           {site.pages.map((p, pi) => (
             <li key={p.id} className="rounded-lg">
               <button type="button" onClick={() => setPage(p.id)} aria-current={p.id === page.id ? 'page' : undefined} className={cls('w-full truncate rounded-lg px-3 py-1.5 text-left text-sm', p.id === page.id ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800/60')}>{t(p.title, locale) || '/'} <span className="text-[11px] text-slate-500">/{p.slug}</span></button>
               {p.id === page.id ? (
                 <div className="mt-1 flex flex-wrap gap-0.5 pl-2" role="group" aria-label={T('Действия со страницей', 'Page actions')}>
-                  <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'rename', pageId: p.id })} aria-label={T('Переименовать страницу', 'Rename page')} title={T('Переименовать', 'Rename')}>✎</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'rename', pageId: p.id })} aria-label={T('Переименовать страницу', 'Rename page')} title={T('Переименовать страницу', 'Rename page')}>✎</Button>
                   {p.slug ? <>
-                    {pro ? <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'url', pageId: p.id })} aria-label={T('Изменить URL', 'Change URL')} title="URL">🔗</Button> : null}
-                    <Button size="sm" variant="ghost" disabled={pi <= 1} onClick={() => update(movePage(site, p.id, -1))} aria-label={T('Страницу выше', 'Move page up')}>↑</Button>
-                    <Button size="sm" variant="ghost" disabled={pi === site.pages.length - 1} onClick={() => update(movePage(site, p.id, 1))} aria-label={T('Страницу ниже', 'Move page down')}>↓</Button>
+                    {pro ? <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'url', pageId: p.id })} aria-label={T('Изменить URL', 'Change URL')} title={T('Изменить адрес страницы', 'Change page URL')}>🔗</Button> : null}
+                    <Button size="sm" variant="ghost" disabled={pi <= 1} onClick={() => update(movePage(site, p.id, -1))} aria-label={T('Страницу выше', 'Move page up')} title={T('Страницу выше в списке и меню', 'Move page up')}>↑</Button>
+                    <Button size="sm" variant="ghost" disabled={pi === site.pages.length - 1} onClick={() => update(movePage(site, p.id, 1))} aria-label={T('Страницу ниже', 'Move page down')} title={T('Страницу ниже в списке и меню', 'Move page down')}>↓</Button>
                   </> : null}
-                  {pro ? <Button size="sm" variant="ghost" onClick={() => { const r = duplicatePage(site, p.id); update(r.site); setPage(r.id); }} aria-label={T('Дублировать страницу', 'Duplicate page')} title={T('Дублировать', 'Duplicate')}>⧉</Button> : null}
-                  {pro && p.slug ? <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'delete', pageId: p.id })} aria-label={T('Удалить страницу', 'Delete page')} title={T('Удалить', 'Delete')}>✕</Button> : null}
+                  {pro ? <Button size="sm" variant="ghost" onClick={() => { const r = duplicatePage(site, p.id); update(r.site); setPage(r.id); }} aria-label={T('Дублировать страницу', 'Duplicate page')} title={T('Дублировать страницу', 'Duplicate page')}>⧉</Button> : null}
+                  {pro && p.slug ? <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'delete', pageId: p.id })} aria-label={T('Удалить страницу', 'Delete page')} title={T('Удалить страницу', 'Delete page')}>✕</Button> : null}
                 </div>
               ) : null}
             </li>
@@ -71,7 +71,8 @@ function Structure() {
         {pro ? <Button size="sm" variant="ghost" className="mt-1" onClick={async () => { const name = await workspaceDialog(T('Название страницы', 'Page name'), { text: true }) as string; if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button> : null}
       </div>
       <div className="flex-1 overflow-y-auto p-3">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Секции', 'Sections')}</p>
+        <p className="mb-1 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Секции страницы', 'Page sections')}</p>
+        <p className="mb-2 text-[11px] text-slate-400">{T('Выберите секцию, чтобы изменить её тексты, фото и видимость в «Свойствах».', 'Pick a section to edit its text, photos and visibility in Properties.')}</p>
         <ul className="space-y-1">
           {site.layout.header ? row(site.layout.header.id, SECTIONS.header.label[lang], T('общая для всех страниц', 'shared on all pages')) : null}
           {page.sections.map((s) => row(s.id, SECTIONS[s.type].label[lang], `${isDemo(s) ? `⚑ ${T('демо', 'demo')} · ` : ''}${t(s.props.heading as Record<string, string>, locale) || s.variant}`, s.hidden))}
@@ -132,11 +133,11 @@ export function Editor() {
           ? <Button size="sm" variant="danger" onClick={() => void flushSave()} title={T('Изменения остаются в редакторе. Повторите сохранение.', 'Your changes stay in the editor. Retry saving.')}>{T('Не сохранено — повторить', 'Not saved — retry')}</Button>
           : <Badge tone="slate"><span role="status" aria-live="polite">{saving === 'saving' ? T('сохранение…', 'saving…') : T('сохранено', 'saved')}</span></Badge>}
         <span className="flex-1" />
-        <div className="flex rounded-lg bg-slate-900 p-0.5 ring-1 ring-slate-800" role="group" aria-label="Mode">
-          <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'beginner' ? 'bg-indigo-600 text-white' : 'text-slate-300')} onClick={() => setMode('beginner')} aria-pressed={mode === 'beginner'}>{T('Новичок', 'Beginner')}</button>
-          <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'pro' ? 'bg-indigo-600 text-white' : 'text-slate-300')} onClick={() => setMode('pro')} aria-pressed={mode === 'pro'}>{T('Профи', 'Pro')}</button>
+        <div className="flex rounded-lg bg-slate-900 p-0.5 ring-1 ring-slate-800" role="group" aria-label={T('Режим редактирования', 'Editing mode')}>
+          <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'beginner' ? 'bg-indigo-600 text-white' : 'text-slate-300')} data-edit-mode="beginner" onClick={() => setMode('beginner')} aria-pressed={mode === 'beginner'} title={T('Тексты, фото, кнопки, темы, порядок и видимость секций', 'Text, photos, buttons, themes, section order and visibility')}>{T('Простой старт', 'Simple start')}</button>
+          <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'pro' ? 'bg-indigo-600 text-white' : 'text-slate-300')} data-edit-mode="pro" onClick={() => setMode('pro')} aria-pressed={mode === 'pro'} title={T('Плюс страницы, секции, раскладки, отступы, цвета и JSON. Тарифы Pro и Studio', 'Adds pages, sections, layouts, spacing, colours and JSON. Pro and Studio plans')}>{T('Гибкая настройка', 'Flexible editing')}</button>
         </div>
-        <select aria-label="Locale" className="rounded-lg bg-slate-900 px-2 py-1 text-xs ring-1 ring-slate-800" value={locale} onChange={(e) => setLocale(e.target.value)}>{site.meta.locales.map((l) => <option key={l}>{l}</option>)}</select>
+        <select aria-label={T('Язык содержимого', 'Content language')} title={T('Язык текстов, которые вы сейчас правите', 'Language of the text you are editing')} className="rounded-lg bg-slate-900 px-2 py-1 text-xs ring-1 ring-slate-800" value={locale} onChange={(e) => setLocale(e.target.value)}>{site.meta.locales.map((l) => <option key={l}>{l}</option>)}</select>
         <div className="flex gap-0.5" role="group" aria-label="Device">
           {([390, 768, 1280] as const).map((d) => <Button key={d} size="sm" variant={device === d ? 'secondary' : 'ghost'} onClick={() => setDevice(d)} aria-pressed={device === d} aria-label={`${d === 390 ? T('Телефон', 'Phone') : d === 768 ? T('Планшет', 'Tablet') : T('Компьютер', 'Desktop')} ${d}px`} title={`${d}px`}>{d === 390 ? '📱' : d === 768 ? '▭' : '🖥'}</Button>)}
         </div>

@@ -76,7 +76,7 @@ export function pages(lang, c) {
       sections: [
         { h2: 'Сравнение планов', html: `<div class="plans">
 <section><h3>Бесплатный</h3><p class="price">$0</p><ul><li>2 проекта, 2 языка на сайт</li><li>Экспорт HTML5 + Tailwind CSS + JS</li><li>ИИ на вашей модели: тексты, SEO-метатеги, alt</li><li>Полный QA-аудит по правилам Google</li><li>Мастер публикации и домена, ZIP</li></ul></section>
-<section><h3>Pro</h3><p class="price">$9.99 / мес<br><small>или $79.99 / год</small></p><ul><li>25 проектов, любое число языков</li><li>Всё из бесплатного плана</li><li>Режим «Профи»</li><li>Экспорт HTML + PHP/SQLite</li><li>Сайт по описанию и перевод с ИИ</li><li>Auto-Fix с повторной проверкой</li><li>Без пометки «Made with webstudio Baddyy»</li></ul></section>
+<section><h3>Pro</h3><p class="price">$9.99 / мес<br><small>или $79.99 / год</small></p><ul><li>25 проектов, любое число языков</li><li>Всё из бесплатного плана</li><li>Режим «Гибкая настройка»</li><li>Экспорт HTML + PHP/SQLite</li><li>Сайт по описанию и перевод с ИИ</li><li>Auto-Fix с повторной проверкой</li><li>Без пометки «Made with webstudio Baddyy»</li></ul></section>
 <section><h3>Studio</h3><p class="price">$24.99 / мес<br><small>или $199.99 / год</small></p><ul><li>Без ограничения проектов и языков</li><li>Всё из Pro</li><li>Экспорт проекта Next.js</li><li>Админка /admin</li><li>White-label админки для клиентов</li></ul></section>
 <section><h3>Навсегда</h3><p class="price">$349.99<br><small>разовая покупка</small></p><ul><li>Все функции Studio для одного пользователя</li><li>Обновления версий 1.x</li><li>Без продления</li></ul></section>
 </div><p class="note">Цены указаны в долларах США для ориентира. App Store и Google Play показывают итоговую цену в вашей валюте с учётом налогов.</p>` },
@@ -260,7 +260,7 @@ export function pages(lang, c) {
       sections: [
         { h2: 'Compare plans', html: `<div class="plans">
 <section><h3>Free</h3><p class="price">$0</p><ul><li>2 projects, 2 languages per site</li><li>Export HTML5 + Tailwind CSS + JS</li><li>AI on your model: copy, SEO meta, alt text</li><li>Full QA audit by Google's rules</li><li>Publishing &amp; domain wizard, ZIP</li></ul></section>
-<section><h3>Pro</h3><p class="price">$9.99 / month<br><small>or $79.99 / year</small></p><ul><li>25 projects, unlimited languages</li><li>Everything in Free</li><li>Pro mode</li><li>Export HTML + PHP/SQLite</li><li>AI site from a brief and translation</li><li>Auto-Fix with re-check</li><li>No "Made with webstudio Baddyy" badge</li></ul></section>
+<section><h3>Pro</h3><p class="price">$9.99 / month<br><small>or $79.99 / year</small></p><ul><li>25 projects, unlimited languages</li><li>Everything in Free</li><li>Flexible editing mode</li><li>Export HTML + PHP/SQLite</li><li>AI site from a brief and translation</li><li>Auto-Fix with re-check</li><li>No "Made with webstudio Baddyy" badge</li></ul></section>
 <section><h3>Studio</h3><p class="price">$24.99 / month<br><small>or $199.99 / year</small></p><ul><li>Unlimited projects and languages</li><li>Everything in Pro</li><li>Next.js project export</li><li>/admin panel</li><li>White-label admin for clients</li></ul></section>
 <section><h3>Lifetime</h3><p class="price">$349.99<br><small>one-time purchase</small></p><ul><li>All Studio features for one user</li><li>1.x version updates</li><li>No renewal</li></ul></section>
 </div><p class="note">Prices are reference prices in US dollars. The App Store and Google Play show the final price in your currency, including taxes.</p>` },

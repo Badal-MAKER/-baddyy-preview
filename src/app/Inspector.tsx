@@ -9,6 +9,10 @@ import {
 import { getState, select, update, useApp } from './store';
 import { Badge, Button, Field, Input, Section as Group, Select, Textarea, cls } from './ui';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
+import { unusedFields } from './field-probe';
+
+// One probe per section layout and language: typing in a field does not change which fields a layout reads.
+const probeCache = new Map<string, Set<string>>();
 
 function lt(v: unknown, locale: string): string { return isObj(v) && typeof v[locale] === 'string' ? (v[locale] as string) : ''; }
 
@@ -208,25 +212,35 @@ export function Inspector() {
   const pro = mode === 'pro';
   const found = sectionId ? findSection(site, sectionId) : undefined;
   const [json, setJson] = useState<{ id: string; text: string; error?: string } | null>(null);
-  if (!found) return <p className="p-4 text-sm text-slate-400">{lang === 'ru' ? 'Выберите секцию на холсте или в списке слева. Кликните по тексту на холсте, чтобы изменить его.' : 'Select a section on the canvas or in the list. Click any text on the canvas to edit it.'}</p>;
+  if (!found) return <p className="p-4 text-sm text-slate-400">{lang === 'ru' ? 'Выберите секцию: нажмите на неё на холсте или в списке «Секции страницы» (на телефоне — вкладка «Структура»). Текст можно править прямо на холсте: кликните по нему.' : 'Pick a section: tap it on the canvas or in the Page sections list (on phones, the Structure tab). You can also click any text on the canvas to edit it.'}</p>;
   const s = found.section;
   const meta = SECTIONS[s.type];
   const layouts = selectableVariants(s.type, s.variant);
   const set = (patch: Partial<Section>) => update(updateSection(getState().site!, s.id, patch));
   const setProp = (key: string, v: unknown) => update(setSectionProp(getState().site!, s.id, key, v));
+  const probeKey = `${s.id}|${s.type}|${s.variant}|${locale}`;
+  let unused = probeCache.get(probeKey);
+  if (!unused) {
+    const page = found.loc.where === 'page' ? site.pages[found.loc.pageIndex]! : (site.pages.find((p) => p.id === getState().pageId) ?? site.pages[0]!);
+    unused = unusedFields(site, page, s, meta.fields, locale);
+    if (probeCache.size > 200) probeCache.clear();
+    probeCache.set(probeKey, unused);
+  }
+  const fields = meta.fields.filter((f) => (!f.variants || f.variants.includes(s.variant)) && !unused.has(f.key));
+  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const myNotes = notes.filter((n) => n.path.includes(s.id) || (found.loc.where === 'page' && n.path.startsWith(`pages.${found.loc.pageIndex}.sections.${found.loc.index}`)));
 
   return (
     <div>
       <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
-        <div><p className="text-sm font-semibold text-white">{meta.label[lang]}</p><p className="text-[11px] text-slate-500">{s.type} · {s.id}</p></div>
+        <div><p className="text-sm font-semibold text-white">{meta.label[lang]}</p><p className="text-[11px] text-slate-500">{found.loc.where === 'layout' ? T('Общая для всех страниц', 'Shared on all pages') : pro ? `${s.type} · ${s.id}` : T('Секция страницы', 'Page section')}</p></div>
         {found.loc.where === 'page' ? (
           <div className="flex gap-1">
-            <Button size="sm" variant="ghost" aria-label="Up" onClick={() => update(moveSection(site, s.id, -1))}>↑</Button>
-            <Button size="sm" variant="ghost" aria-label="Down" onClick={() => update(moveSection(site, s.id, 1))}>↓</Button>
+            <Button size="sm" variant="ghost" aria-label={T('Секцию выше', 'Move section up')} title={T('Секцию выше', 'Move section up')} onClick={() => update(moveSection(site, s.id, -1))}>↑</Button>
+            <Button size="sm" variant="ghost" aria-label={T('Секцию ниже', 'Move section down')} title={T('Секцию ниже', 'Move section down')} onClick={() => update(moveSection(site, s.id, 1))}>↓</Button>
             {pro ? <>
-              <Button size="sm" variant="ghost" aria-label="Duplicate" onClick={() => update(duplicateSection(site, s.id))}>⧉</Button>
-              <Button size="sm" variant="ghost" aria-label="Delete" onClick={() => { update(removeSection(site, s.id)); select(null); }}>🗑</Button>
+              <Button size="sm" variant="ghost" aria-label={T('Дублировать секцию', 'Duplicate section')} title={T('Дублировать секцию', 'Duplicate section')} onClick={() => update(duplicateSection(site, s.id))}>⧉</Button>
+              <Button size="sm" variant="ghost" aria-label={T('Удалить секцию', 'Delete section')} title={T('Удалить секцию (можно отменить ↶)', 'Delete section (undo with ↶)')} onClick={() => { update(removeSection(site, s.id)); select(null); }}>🗑</Button>
             </> : null}
           </div>
         ) : null}
@@ -239,20 +253,22 @@ export function Inspector() {
       ) : null}
       {myNotes.length ? <div className="space-y-1 border-b border-slate-800 px-4 py-3">{myNotes.slice(0, 6).map((n, i) => <p key={i} className={cls('text-[11px]', n.level === 'fixed' ? 'text-emerald-300' : 'text-amber-300')}>{n.level === 'fixed' ? '✓' : '!'} {n.message}</p>)}</div> : null}
       <Group title={lang === 'ru' ? 'Содержимое' : 'Content'}>
-        {pro && layouts.length > 1 ? <Field label={lang === 'ru' ? 'Вариант раскладки' : 'Layout variant'}>{(id) => <Select id={id} value={s.variant} onChange={(e) => set({ variant: e.target.value })}>{layouts.map((v) => <option key={v}>{v}</option>)}</Select>}</Field> : null}
-        {meta.fields.filter((f) => !f.variants || f.variants.includes(s.variant)).map((f) => <FieldEditor key={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
+        <p className="mb-3 text-[11px] text-slate-400">{T('Изменения сразу видны на холсте. Текст можно править и прямо на холсте — кликните по нему.', 'Changes show on the canvas at once. You can also click any text on the canvas to edit it there.')}</p>
+        {pro && layouts.length > 1 ? <Field label={lang === 'ru' ? 'Вариант раскладки' : 'Layout variant'} hint={T('Меняет расположение блоков. Тексты и фото сохраняются.', 'Changes how blocks are arranged. Text and photos are kept.')}>{(id) => <Select id={id} value={s.variant} onChange={(e) => set({ variant: e.target.value })}>{layouts.map((v) => <option key={v} value={v}>{variantName(v, s.variant, lang)}</option>)}</Select>}</Field> : null}
+        {fields.map((f) => <FieldEditor key={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
       </Group>
       <Group title={lang === 'ru' ? 'Оформление' : 'Style'}>
-        <Field label={lang === 'ru' ? 'Фон' : 'Background'}>{(id) => <Select id={id} value={s.style.background} onChange={(e) => set({ style: { ...s.style, background: e.target.value as Section['style']['background'] } })}>{['background', 'surface', 'primary', 'secondary', 'dark'].map((b) => <option key={b}>{b}</option>)}</Select>}</Field>
+        <Field label={lang === 'ru' ? 'Фон' : 'Background'}>{(id) => <Select id={id} value={s.style.background} onChange={(e) => set({ style: { ...s.style, background: e.target.value as Section['style']['background'] } })}>{BG.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>
         {pro && meta.columns[1] > 1 && s.type !== 'columns' ? <Field label={`${lang === 'ru' ? 'Колонки на десктопе' : 'Desktop columns'}: ${s.style.columns}`} hint={lang === 'ru' ? 'На телефонах сетка автоматически перестраивается в 1–2 колонки.' : 'On phones the grid collapses to 1–2 columns automatically.'}>{(id) => <input id={id} type="range" className="w-full accent-indigo-500" min={pro ? 1 : meta.columns[0]} max={pro ? 6 : meta.columns[1]} value={s.style.columns} onChange={(e) => set({ style: { ...s.style, columns: Number(e.target.value) } })} />}</Field> : null}
         {pro ? (
           <>
-            <Field label={lang === 'ru' ? 'Вертикальные отступы' : 'Vertical padding'}>{(id) => <Select id={id} value={s.style.paddingY} onChange={(e) => set({ style: { ...s.style, paddingY: e.target.value as Section['style']['paddingY'] } })}>{['none', 'sm', 'md', 'lg', 'xl'].map((b) => <option key={b}>{b}</option>)}</Select>}</Field>
-            <Field label={lang === 'ru' ? 'Выравнивание' : 'Alignment'}>{(id) => <Select id={id} value={s.style.align} onChange={(e) => set({ style: { ...s.style, align: e.target.value as 'left' | 'center' } })}><option>left</option><option>center</option></Select>}</Field>
-            <Field label={lang === 'ru' ? 'Уровень заголовка' : 'Heading level'}>{(id) => <Select id={id} value={String(s.style.headingLevel ?? '')} onChange={(e) => set({ style: { ...s.style, headingLevel: e.target.value ? (Number(e.target.value) as 1 | 2 | 3) : undefined } })}><option value="">auto</option><option value="1">H1</option><option value="2">H2</option><option value="3">H3</option></Select>}</Field>
+            <Field label={lang === 'ru' ? 'Вертикальные отступы' : 'Vertical padding'}>{(id) => <Select id={id} value={s.style.paddingY} onChange={(e) => set({ style: { ...s.style, paddingY: e.target.value as Section['style']['paddingY'] } })}>{PAD.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>
+            <Field label={lang === 'ru' ? 'Выравнивание' : 'Alignment'}>{(id) => <Select id={id} value={s.style.align} onChange={(e) => set({ style: { ...s.style, align: e.target.value as 'left' | 'center' } })}><option value="left">{T('По левому краю', 'Left')}</option><option value="center">{T('По центру', 'Centre')}</option></Select>}</Field>
+            <Field label={lang === 'ru' ? 'Уровень заголовка' : 'Heading level'}>{(id) => <Select id={id} value={String(s.style.headingLevel ?? '')} onChange={(e) => set({ style: { ...s.style, headingLevel: e.target.value ? (Number(e.target.value) as 1 | 2 | 3) : undefined } })}><option value="">{T('Автоматически', 'Automatic')}</option><option value="1">H1</option><option value="2">H2</option><option value="3">H3</option></Select>}</Field>
           </>
         ) : null}
         <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={s.hidden} onChange={(e) => set({ hidden: e.target.checked })} />{lang === 'ru' ? 'Скрыть секцию' : 'Hide section'}</label>
+        <p className="mb-3 mt-1 text-[11px] text-slate-400">{T('Скрытая секция остаётся в проекте, но не попадает на сайт. Снимите галочку, чтобы вернуть.', 'A hidden section stays in the project but is left off the site. Untick to bring it back.')}</p>
         {pro ? <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={!!s.style.responsive?.phone?.hidden} onChange={(e) => set({ style: { ...s.style, responsive: { ...s.style.responsive, phone: { ...s.style.responsive?.phone, hidden: e.target.checked || undefined } } } })} />{lang === 'ru' ? 'Скрыть на телефоне' : 'Hide on phones'}</label> : null}
       </Group>
       {pro ? (
@@ -277,6 +293,17 @@ export function Inspector() {
       ) : null}
     </div>
   );
+}
+
+const BG: [string, string, string][] = [['background', 'Основной фон', 'Page background'], ['surface', 'Светлая подложка', 'Surface'], ['primary', 'Основной цвет', 'Primary colour'], ['secondary', 'Дополнительный цвет', 'Secondary colour'], ['dark', 'Тёмный', 'Dark']];
+const PAD: [string, string, string][] = [['none', 'Без отступов', 'None'], ['sm', 'Маленькие', 'Small'], ['md', 'Средние', 'Medium'], ['lg', 'Большие', 'Large'], ['xl', 'Очень большие', 'Extra large']];
+
+/** Layout ids are technical (`split`, `fieldstand-exhibits`); the template's own layout is named as such. */
+function variantName(v: string, current: string, lang: 'ru' | 'en'): string {
+  const own = /-/.test(v) && v !== 'default';
+  const name = v.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  if (own && v === current) return lang === 'ru' ? `${name} — раскладка шаблона` : `${name} — template layout`;
+  return name;
 }
 
 function setSectionProp(site: Site, id: string, key: string, v: unknown): Site {

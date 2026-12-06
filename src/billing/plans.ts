@@ -52,7 +52,7 @@ export const baseProductId = (id: string): string => id.split(':')[0] ?? id;
 export const planByProduct = (productId: string): Plan | undefined => PLANS.find((p) => p.productId && p.productId === baseProductId(productId));
 
 export const FEATURE_LABELS: Record<Feature, { ru: string; en: string }> = {
-  'mode.pro': { ru: 'Режим «Профи»: сетки, токены, атрибуты, JSON, параметры экспорта', en: 'Pro mode: grids, tokens, attributes, JSON, export options' },
+  'mode.pro': { ru: 'Гибкая настройка: страницы и секции, раскладки, отступы, цвета сайта, атрибуты, JSON', en: 'Flexible editing: pages and sections, layouts, spacing, site colours, attributes, JSON' },
   'ai.basic': { ru: 'ИИ на вашей локальной модели (Ollama, LM Studio): тексты секций, SEO-метатеги, alt-описания', en: 'AI on your local model (Ollama, LM Studio): section texts, SEO meta, alt texts' },
   'ai.advanced': { ru: 'ИИ на локальной модели: сайт по описанию, перевод сайта, схема админки', en: 'AI on your local model: site from a brief, full-site translation, admin schema' },
   'export.html': { ru: 'Экспорт HTML5 + Tailwind CSS + JS', en: 'Export HTML5 + Tailwind CSS + JS' },

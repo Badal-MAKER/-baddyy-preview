@@ -4,7 +4,19 @@ import { restoreProjectState, showProjectData } from './project-state.js';
 import { downloadProject } from './workspace-export.js';
 
 const tabs = ['structure', 'canvas', 'panel'];
+// Same key as CATALOGUE_RETURN in catalogue-view.js (kept literal so the editor does not load the catalogue module).
+const CATALOGUE_RETURN = 'baddyy-catalogue-return';
 const initialized = new WeakSet();
+
+/** The catalogue view the open template came from (niche, search, page), so returning does not reset the filter. */
+function catalogueSearch() {
+  const next = new URLSearchParams({view: 'templates'});
+  try {
+    const saved = new URLSearchParams(sessionStorage.getItem(CATALOGUE_RETURN) || '');
+    for (const key of ['niche', 'q', 'page']) if (saved.get(key)) next.set(key, saved.get(key));
+  } catch {}
+  return '?' + next;
+}
 
 function mountTools(nav) {
   const shell = nav.parentElement;
@@ -13,10 +25,10 @@ function mountTools(nav) {
   shell.addEventListener('click', event => {
     const toggle = event.target.closest('button[aria-pressed]');
     if (!toggle || !toggle.closest('header')) return;
-    const label = toggle.textContent.trim();
-    if (!['Новичок', 'Профи', 'Beginner', 'Pro'].includes(label)) return;
+    const mode = toggle.dataset.editMode;
+    if (mode !== 'beginner' && mode !== 'pro') return;
     event.stopPropagation();
-    applyWorkspaceMode(label === 'Профи' || label === 'Pro' ? 'pro' : 'simple');
+    applyWorkspaceMode(mode === 'pro' ? 'pro' : 'simple');
   }, true);
   const tools = document.createElement('section');
   tools.dataset.baddyyEditorTools = '';
@@ -42,7 +54,7 @@ function mountTools(nav) {
   const go = catalogue => {
     closeProject();
     const destination = new URL(location.href);
-    destination.search = catalogue ? '?view=templates' : '';
+    destination.search = catalogue ? catalogueSearch() : '';
     destination.hash = '';
     try {
       history.replaceState(history.state, '', destination);

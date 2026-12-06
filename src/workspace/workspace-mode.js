@@ -66,6 +66,6 @@ export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose,
         h('button',{type:'button',className:'baddyy-workspace-close','aria-label':t('Закрыть','Close'),disabled:busy,onClick:onClose,children:'×'})
       ]}),
       hs('div',{className:'baddyy-workspace-mode-grid',children:[card(false),card(true)]}),
-      h('p',{className:'baddyy-workspace-note',children:t('Режим можно сменить в любой момент кнопками «Новичок» и «Профи» в редакторе. Проект при этом не меняется.','You can switch at any time with Beginner and Pro in the editor. Your project stays the same.')})
+      h('p',{className:'baddyy-workspace-note',children:t('Режим можно сменить в любой момент переключателем «Простой старт / Гибкая настройка» в верхней панели редактора. Проект при этом не меняется.','You can switch at any time with the Simple start / Flexible editing switch at the top of the editor. Your project stays the same.')})
     ]});
 }

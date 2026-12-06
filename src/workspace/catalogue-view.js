@@ -163,10 +163,15 @@ export function useCatalogueRoute(React, templates) {
     select: niche => navigate({ niche, page: '' }),
     paginate: page => navigate({ page: page === 1 ? '' : page }, { target: 'results-title' }),
     clear: () => navigate({ niche: '', q: '', page: '' }, { target: 'templates-title' }),
-    finishCreation: () => navigate({ view: '', niche: '', q: '', page: '', demo: '' }, { replace: true })
+    finishCreation: () => {
+      // «← В каталог» in the editor returns to the same niche, search and page the template was taken from.
+      try { sessionStorage.setItem(CATALOGUE_RETURN, location.search); } catch {}
+      navigate({ view: '', niche: '', q: '', page: '', demo: '' }, { replace: true });
+    }
   };
 }
 
+export const CATALOGUE_RETURN = 'baddyy-catalogue-return';
 const belongsTo = (template, niche) => template.category === niche || template.secondaryCategory === niche;
 
 function matches(templates, niches, query, niche, lang) {
