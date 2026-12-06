@@ -11,19 +11,21 @@ const items = [
 ];
 
 export function registerPhaseLime(core) {
-  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate} = core;
+  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate,lead} = core;
   if (catalogue.some(template => template.id === 'phase-shift')) return;
-  const render = renderer(h,raw,markup,studioCSS,studioScript);
+  const render = renderer(h,raw,markup,studioCSS,lead.withClient(studioScript));
   const baseHero = renderers.hero;
   renderers.hero = (section,ctx) => Object.hasOwn(markup,section.variant) ? render(section,ctx) : baseHero(section,ctx);
   sections.hero.variants.push(...items.map(item=>item.id));
   for (const {id,name,category,title,copy,eyebrow,nav,background,text,primary} of items) {
     const template = {
-      id,category,name:{ru:name,en:name},description:{ru:copy,en:category==='events'?'Conference programme and sample session registration.':'Skincare shop with size selection and a sample cart.'},
+      id,category,name:{ru:name,en:name},...(id==='lime-current'?{lead:{formId:lead.orderFormId}}:{}),description:{ru:copy,en:category==='events'?'Conference programme and sample session registration.':'Skincare shop with size selection and a sample cart.'},
       build(settings) {
         const photo=photos[id];
         const site=build(t=>({
           id,name,preset:'paper',org:{email:'',phone:''},
+          // Lead contract v1: LIME CURRENT sends the shared order form (no online payment).
+          ...(id==='lime-current'?{forms:[lead.orderForm(t,{address:true,phone:true})]}:{}),
           themePatch:{colors:{background,surface:background,text,primary,muted:text,secondary:background,accent:primary},fonts:{heading:'system-sans',body:'system-sans'},container:1280},
           nav:[['#'+nav[0],nav[1],nav[2]]],header:{variant:'default',props:{}},
           footer:{variant:'minimal',props:{text:t(name)}},

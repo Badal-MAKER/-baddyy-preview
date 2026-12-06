@@ -64,6 +64,20 @@ const CASES: Case[] = [
   { id: 'field-standard', ...shop('field-standard-v1:', { id: 'mesh-runner', qty: 1, color: 'Chalk', size: '41' }, ['Mesh Runner 02 × 1 · Chalk · 41 · £145.00', 'Total £145.00']) },
   { id: 'object-mobile', ...shop('object-mobile-v1:', { id: 'o3', qty: 1, color: 'Silver', size: '512 GB', price: 949 }, ['O3 Smartphone × 1 · Silver · 512 GB · $949.00']) },
   {
+    id: 'lime-current', form: 'order-request', path: '/',
+    send: async (page) => {
+      await page.click('#product button');
+      await page.selectOption('#volume', '30');
+      await page.click('#product button');
+      await page.click('#product button');
+      for (const [name, value] of [['name', 'Лиля Лаймова'], ['email', 'lily@example.com'], ['address', 'ул. Садовая, 5'], ['postcode', '190000']] as const)
+        await page.fill(`#order [name=${name}]`, value);
+      await page.click('#order [data-send]');
+      await page.waitForSelector('#order-status:has-text("Заказ отправлен")');
+    },
+    csv: ['Лиля Лаймова', 'lily@example.com', 'ул. Садовая, 5', 'Сыворотка «Лайм и овёс» 15 мл × 1', 'Сыворотка «Лайм и овёс» 30 мл × 2'],
+  },
+  {
     id: 'sprint', form: 'order-request', path: '/',
     send: async (page) => {
       await page.click('[data-add=olive]');
@@ -89,7 +103,7 @@ describe('step 4a: the studio preview keeps the demo, exports are honest', () =>
     expect(php).toContain(`data-lead="${c.form}"`);
     expect(php).toContain('wb_csrf_token()');
     // Visible markup only: the page script keeps the demo branch for the studio preview.
-    expect(php.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/Simulate|Pay in demo|fictional details|DEMONSTRATION|Demonstration only|demo order/i);
+    expect(php.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/Simulate|Pay in demo|fictional details|DEMONSTRATION|Demonstration only|demo order|Демонстрационная витрина|демо-заказ/i);
   });
 });
 

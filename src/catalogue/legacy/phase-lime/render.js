@@ -10,6 +10,18 @@ export function renderer(h,raw,markup,css,script) {
       copy:h('p',ctx.field(section,'subheading'),ctx.text(section,'subheading',p.subheading)),
       art:p.image?.src ? h('img',{src:ctx.asset(p.image.src),alt:ctx.str(p.image.alt),width:p.image.width,height:p.image.height}) : null,
     };
+    // Lead contract v1: on an exported site the bag sends the order to /admin (no online payment).
+    const lead = id === 'lime-current' && ctx.lead ? ctx.lead('order-request') : null;
+    if (id === 'lime-current') {
+      insertions['bag-note'] = lead ? 'Оплата на сайте не принимается. Наличие, доставку и оплату подтвердим по электронной почте.' :
+        'Демонстрационная витрина. Оплата и доставка не оформляются.';
+      insertions.order = lead ? h('form',{id:'order',class:'order',...lead.attrs},...lead.hidden,
+        ...[['name','Контактное лицо','text',140,true,'name'],['email','Эл. почта','email',160,true,'email'],['phone','Телефон','tel',40,false,'tel'],
+          ['address','Адрес доставки','text',240,true,'street-address'],['postcode','Почтовый индекс','text',40,true,'postal-code']]
+          .map(([name,label,type,maxlength,required,autocomplete]) => h('label',{class:'field'},label,h('input',{type,name,maxlength,required,autocomplete}))),
+        h('button',{class:'action',type:'submit',disabled:true,'data-send':''},'Отправить заказ'),
+        h('p',{id:'order-status',class:'status',role:'status',tabindex:'-1'})) : null;
+    }
     function node(entry) {
       if (typeof entry === 'string') return entry;
       const [tag,attrs,children] = entry;

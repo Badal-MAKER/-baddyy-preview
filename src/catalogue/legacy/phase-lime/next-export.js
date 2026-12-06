@@ -2,6 +2,7 @@ import { markup } from './markup.js';
 import { renderer } from './render.js';
 import { studioCSS } from './styles.js';
 import { studioScript } from './template.js';
+import { withLeadClient } from '../../lead-script';
 
 export function addPhaseLimeToNext(files,site) {
   const variants = ['phase-shift','lime-current'];
@@ -17,5 +18,5 @@ export function addPhaseLimeToNext(files,site) {
     "\nexport const renderPhaseLime = renderer(h, raw, "+JSON.stringify(markup)+", '', '');\n");
   files.set('lib/core/sections/phase-lime.d.mts',"import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function renderPhaseLime(section: Section, context: RenderCtx): VNode;\n");
   files.set('app/globals.css',files.get('app/globals.css')+'\n'+studioCSS);
-  files.set('public/site.js',files.get('public/site.js')+'\n;'+studioScript+'\n');
+  files.set('public/site.js',files.get('public/site.js')+'\n;'+withLeadClient(studioScript)+'\n');
 }

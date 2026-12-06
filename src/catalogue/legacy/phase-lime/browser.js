@@ -45,6 +45,9 @@ const products = new Map([
   ['30', {price:2400,quantity:0}]
 ]);
 const rub = new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
+// Exported site: the bag form sends the order (lead contract v1); the preview keeps the demo bag.
+const order = root.querySelector('#order[data-lead]');
+let sending = false;
 function updateBag() {
   let sum = 0;
   let units = 0;
@@ -65,7 +68,7 @@ function updateBag() {
       const row = Array.from(items.children).indexOf(line);
       updateBag();
       (items.children[row]?.querySelector('button') || items.lastElementChild?.querySelector('button') ||
-        root.querySelector('#bag-link')).focus();
+        root.querySelector('#volume')).focus();
       root.querySelector('#shop-status').textContent = 'Корзина обновлена.';
     });
     line.append(title,remove);
@@ -73,8 +76,41 @@ function updateBag() {
   }
   root.querySelector('#bag-empty').hidden = units > 0;
   root.querySelector('#total').value = rub.format(sum);
-  root.querySelector('#bag-link').textContent = 'Корзина ('+units+')';
+  // The published markup has no #bag-link (the header link belongs to the page): update it only if present.
+  const bagLink = root.querySelector('#bag-link');
+  if (bagLink) bagLink.textContent = 'Корзина ('+units+')';
+  if (order) order.querySelector('[data-send]').disabled = units === 0 || sending;
 }
+if (order) order.addEventListener('submit', event => {
+  event.preventDefault();
+  if (sending || typeof window.baddyyLead !== 'function') return;
+  const lines = [];
+  const chosen = {};
+  let sum = 0;
+  for (const [size, product] of products) {
+    if (!product.quantity) continue;
+    sum += product.price * product.quantity;
+    chosen[size] = product.quantity;
+    lines.push('Сыворотка «Лайм и овёс» '+size+' мл × '+product.quantity+' · '+rub.format(product.price * product.quantity));
+  }
+  if (!lines.length) return;
+  const value = name => order.elements[name] ? order.elements[name].value.trim() : '';
+  const status = order.querySelector('#order-status');
+  sending = true;
+  updateBag();
+  status.textContent = 'Отправляем заказ…';
+  window.baddyyLead(order,{name:value('name'),email:value('email'),phone:value('phone'),address:value('address'),postcode:value('postcode'),
+    order:lines.join('\n'),total:rub.format(sum),_raw:JSON.stringify({items:chosen,currency:'RUB'})}).then(() => {
+    for (const product of products.values()) product.quantity = 0;
+    status.textContent = 'Заказ отправлен. Наличие, доставку и оплату подтвердим по электронной почте.';
+  }, () => {
+    status.textContent = 'Заказ не отправлен. Корзина сохранена — попробуйте ещё раз.';
+  }).then(() => {
+    sending = false;
+    updateBag();
+    status.focus();
+  });
+});
 volume.addEventListener('change', () => { price.value = rub.format(products.get(volume.value).price); });
 root.querySelector('#product button').addEventListener('click', event => {
   event.preventDefault();

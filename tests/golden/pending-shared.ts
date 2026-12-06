@@ -14,7 +14,7 @@ import CONTEXT_OLD from './pending/context.ts.txt?raw';
  * re-baseline (Step 5), where the diff of each one is shown to the owner. Their behaviour is covered meanwhile by
  * tests/lead-contract-4a.test.ts. Every other template is still compared byte for byte.
  */
-export const PENDING_TEMPLATES: readonly string[] = ['field-standard', 'object-mobile', 'sprint'];
+export const PENDING_TEMPLATES: readonly string[] = ['field-standard', 'object-mobile', 'sprint', 'lime-current', 'phase-shift'];
 
 /** Shared sources that are copied into exports (also inside larger files, e.g. Next public/site.js): new → published copy. */
 const COPIED: [string, string][] = [[SITE_JS_NEW, SITE_JS_OLD], [CONTEXT_NEW, CONTEXT_OLD]];
