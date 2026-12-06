@@ -202,7 +202,10 @@ const shelfCovers = {
   events:'events-industry-conference', media:'media-books-edition', saas:'saas-release-desk', portfolio:'portfolio-interiors-edition'
 };
 const shelfColors = ['#c4f29a','#95bef0','#bde7b3','#a3ced8','#e7f7c8','#dceefa','#c4f29a','#85bbee','#bde7b3','#a3ced8','#95bef0','#dceefa','#e7f7c8'];
-const thumbnail = id => './assets/catalogue-2026/thumbnails/' + encodeURIComponent(id) + '.webp';
+// Catalogue covers follow the interface language: English in thumbnails/, Russian in thumbnails/ru/ (scripts/thumbnails);
+// templates with a demo cover (store-previews.js) use that cover, also per language.
+const thumbnail = (id, lang) => storeCover(id, lang)?.src ||
+  './assets/catalogue-2026/thumbnails/' + (lang === 'ru' ? 'ru/' : '') + encodeURIComponent(id) + '.webp?v=lang-1';
 // Однократная повторная загрузка картинки после сбоя сети (на iPhone иногда оставался знак «?»).
 const retryImage = event => {
   const img = event.currentTarget;
@@ -251,7 +254,7 @@ function HomeFan({ runtime, jsx, route, featured, lang }) {
           style:{'--o':o, '--a':Math.abs(o), zIndex:10 - Math.abs(o)},
           onClick:event => isFront ? event.currentTarget.querySelector('.baddyy-demo-button')?.click() : setFront(i),
           children:[
-            h('img', {src:thumbnail(template.id), width:640, height:320, alt:'', decoding:'async', loading:'lazy', draggable:false, onError:retryImage}),
+            h('img', {src:thumbnail(template.id, lang), width:640, height:320, alt:'', decoding:'async', loading:'lazy', draggable:false, onError:retryImage}),
             hs('div', {className:'baddyy-card-body', children:[
               hs('div', {children:[h('h3', {children:name}), sub && h('p', {children:t(sub[1][0], sub[1][1])})]}),
               h('button', {type:'button', id:'demo-' + template.id, className:'baddyy-demo-button', tabIndex:isFront ? 0 : -1,
@@ -310,11 +313,11 @@ function HomeShelf({ runtime, jsx, route, templates, niches, counts, lang }) {
           const count = counts.get(niche.id);
           return h('li', {children:hs('a', {href:route.nicheLink(niche.id).href, 'data-niche':niche.id,
             onClick:event => {
-              if (plainClick(event)) morphOpen(event.currentTarget, {color:shelfColors[i % shelfColors.length], image:id && near ? thumbnail(id) : null, niche:niche.id});
+              if (plainClick(event)) morphOpen(event.currentTarget, {color:shelfColors[i % shelfColors.length], image:id && near ? thumbnail(id, lang) : null, niche:niche.id});
               route.openNiche(event, niche.id);
             },
             style:{'--c':shelfColors[i % shelfColors.length]}, children:[
-              h('span', {className:'baddyy-shelf-pic', children:id && h('img', {src:near ? thumbnail(id) : undefined, width:640, height:320, alt:'', decoding:'async', onError:retryImage})}),
+              h('span', {className:'baddyy-shelf-pic', children:id && h('img', {src:near ? thumbnail(id, lang) : undefined, width:640, height:320, alt:'', decoding:'async', onError:retryImage})}),
               hs('span', {className:'baddyy-shelf-text', children:[
                 h('b', {children:niche[lang]}),
                 hs('small', {children:[h('span', {className:'baddyy-niche-count', children:count}), h('span', {'aria-hidden':'true', children:' ' + word(count)})]})
@@ -390,7 +393,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
     route.catalogue && hs('section', { id: 'templates', className: 'baddyy-catalogue', 'aria-labelledby':'templates-title', children: [
       route.catalogue && hs('div', {className:'baddyy-cat-cover', style:{'--c':coverColor}, children:[
         action(t('← На главную', '← Back to home'), () => morphHome(route.home), {className:'baddyy-catalogue-back'}),
-        coverArt && h('span', {className:'baddyy-cat-cover-art', 'aria-hidden':'true', style:{backgroundImage:`url("${thumbnail(coverArt)}")`}}),
+        coverArt && h('span', {className:'baddyy-cat-cover-art', 'aria-hidden':'true', style:{backgroundImage:`url("${thumbnail(coverArt, lang)}")`}}),
         h('span', {className:'baddyy-cat-cover-name', 'aria-hidden':'true', children:validNiche ? niches.find(({id}) => id === validNiche)[lang] : t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`)})
       ]}),
       h('h2', {id:'templates-title', tabIndex:-1, children: route.catalogue ?
@@ -427,7 +430,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         const cover = storeCover(template.id, lang);
         return hs('li', {className:'baddyy-template-card', children:[
           metadata && h('img', {
-            ...(cover || {src:'./assets/catalogue-2026/thumbnails/'+encodeURIComponent(template.id)+'.webp',width:640,height:320}),
+            ...(cover || {src:thumbnail(template.id, lang),width:640,height:320}),
             alt:cover ? t('Главная страница демо: ', 'Demo homepage: ') + name : '',
             decoding:'async', loading:'lazy',
           }),

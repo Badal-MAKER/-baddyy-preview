@@ -136,6 +136,13 @@ function syncHome(root, language) {
     preview.append(image, caption);
     hero.append(preview);
   }
+  // The cover follows the interface language (English or Russian demo homepage).
+  const coverNow = storeCover('prism-beauty', language);
+  const coverImage = preview.querySelector('img');
+  if (coverImage && coverImage.getAttribute('src') !== coverNow.src) {
+    coverImage.srcset = coverNow.srcSet;
+    coverImage.src = coverNow.src;
+  }
   const caption = preview.lastElementChild;
   replaceText(caption.firstElementChild, ru ? 'PRISM BEAUTY · Магазин' : 'PRISM BEAUTY · Store');
   replaceText(caption.lastElementChild, ru ? 'Подобрать уход →' : 'Find your routine →');

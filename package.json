@@ -35,7 +35,8 @@
     "check:bundles": "node scripts/check-bundles.mjs",
     "license": "node scripts/issue-license.mjs",
     "e2e:scenarios": "npm run build && node scripts/e2e-scenarios.mjs",
-    "build:info": "node scripts/build-info-pages.mjs"
+    "build:info": "node scripts/build-info-pages.mjs",
+    "thumbnails": "vitest run -c scripts/thumbnails/vitest.config.ts && node scripts/thumbnails/capture.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
