@@ -11,7 +11,7 @@ import {
 } from '../core';
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
 import { AccountProvider } from '../billing/providers/account';
-import { freeProject } from './project-access';
+import { displacedProject, editableProjects } from './project-access';
 import { detectLang, type UiLang } from './i18n';
 import { readProjectRecord } from './project-record';
 import { materializeProjectState, readProjectRecord as readStoredProject, readProjectState, writeProjectRecord, type ProjectState } from '../workspace/project-state.js';
@@ -28,7 +28,8 @@ export interface AppState {
   lang: UiLang;
   screen: 'projects' | 'editor';
   projects: ProjectMeta[];
-  freeSelection: string | null;
+  /** Projects the user chose to keep editable over the plan limit (most recent choice first). */
+  editableSelection: string[];
   storageUnavailable: boolean;
   site: EditableSite | null;
   /** Как в main (79102d1): содержимое, оформление и режим проекта хранятся раздельно (`projectStateVersion: 1`). */
@@ -50,7 +51,7 @@ export interface AppState {
 }
 
 let state: AppState = {
-  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], freeSelection: null, storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
+  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], editableSelection: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
   pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle',
   ent: entitlementsFor(FREE_STATE), paywall: { open: false }, licenseOpen: false,
   ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null,
@@ -142,8 +143,13 @@ export async function boot(): Promise<void> {
       return;
     }
     await loadPreferences();
-    const freeSelection = await s.get('free-project');
-    set({ freeSelection, platform, ready: true, projects, storageUnavailable: false });
+    // 'free-project' is the single choice saved by the first read-only version (Free only).
+    let editableSelection: string[] = [];
+    try { editableSelection = JSON.parse((await s.get('editable-projects')) || '[]'); } catch { /* corrupt: fall back to recency */ }
+    if (!Array.isArray(editableSelection)) editableSelection = [];
+    const legacy = await s.get('free-project');
+    if (legacy && !editableSelection.includes(legacy)) editableSelection.push(legacy);
+    set({ editableSelection: editableSelection.filter((x) => typeof x === 'string'), platform, ready: true, projects, storageUnavailable: false });
   }
   refreshProjects = () => {
     refreshing ??= readProjects().finally(() => { refreshing = null; });
@@ -231,15 +237,24 @@ export async function importProject(json: string): Promise<string | null> {
   }
 }
 
+/** Over the plan's project limit the extra projects open read-only (never locked, never deleted). */
 export function readOnlyProject(id: string, app = state): boolean {
-  return app.ent.tier === 'free' && app.projects.length > 1 && freeProject(app.projects, app.freeSelection) !== id;
+  const limit = app.ent.limits.projects;
+  return app.projects.length > limit && !editableProjects(app.projects, limit, app.editableSelection).has(id);
 }
 
-export async function chooseFreeProject(id: string) {
+/** The project that becomes read-only if `id` is chosen for editing. */
+export function displacedBy(id: string, app = state): string | null {
+  return displacedProject(app.projects, app.ent.limits.projects, app.editableSelection, id);
+}
+
+export async function chooseEditableProject(id: string) {
   if (!state.platform || !state.projects.some((project) => project.id === id)) return;
+  const selection = [id, ...editableProjects(state.projects, state.ent.limits.projects, state.editableSelection)].filter((x, i, all) => all.indexOf(x) === i)
+    .slice(0, state.ent.limits.projects);
   try {
-    await state.platform.storage.set('free-project', id);
-    set({ freeSelection: id });
+    await state.platform.storage.set('editable-projects', JSON.stringify(selection));
+    set({ editableSelection: selection });
     notifyProjects();
   } catch {
     toast(state.lang === 'ru' ? 'Не удалось сохранить выбор.' : 'Could not save the selection.');

@@ -46,3 +46,25 @@ describe('studio brand only where the plan shows it', () => {
     expect(decode(php.get('THIRD_PARTY_NOTICES.txt')!)).toMatch(/Feather[\s\S]*Lucide/);
   });
 });
+
+describe('Free export: every lead form says lead collection is on Pro (billing v1)', () => {
+  const LABEL: Record<string, string> = { en: 'Lead collection is available on Pro', ru: 'Приём заявок — в тарифе Pro' };
+  it.each([['en'], ['ru']] as const)('%s', (locale) => {
+    let forms = 0;
+    for (const t of TEMPLATES.filter((x) => x.id !== 'prism-beauty')) {
+      const site = t.build({ locales: [locale] });
+      for (const [p, v] of exportHtml(site, { badge: true, admin: false })) {
+        if (!p.endsWith('.html')) continue;
+        const html = decode(v);
+        const label = LABEL[/<html[^>]*\slang="([a-z]{2})/.exec(html)?.[1] ?? locale]!;
+        for (const m of html.matchAll(/<form\b[^>]*\s(?:data-lead|data-wb-form)=[^>]*>(<p class="wb-pro-note">[^<]*<\/p>)?/g)) {
+          forms++;
+          if (!/action="https?:/.test(m[0])) expect(m[1], `${t.id} ${p}`).toBe(`<p class="wb-pro-note">${label}</p>`);
+        }
+      }
+      // Paid plans: no note.
+      expect([...exportHtml(site, { badge: false, admin: false }).values()].some((v) => decode(v).includes('wb-pro-note'))).toBe(false);
+    }
+    expect(forms).toBeGreaterThan(250);
+  }, 300_000);
+});
