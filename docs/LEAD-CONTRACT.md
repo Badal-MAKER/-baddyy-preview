@@ -80,8 +80,8 @@
    PHP: версия = хеш `data/collections.json`, `texts.json`, `pages.json` сборки; хранилище помнит применённую (`sys.catalogue.version`, ставится при первом запуске). Если они различаются (или установка старая, без версии), администратор видит «Есть новая версия каталога из редактора — применить». Применение: автобэкап → позиции коллекций из экспорта заменяют сохранённые → правки текстов и SEO из `/admin` (`t.*`) удаляются; заявки, пользователи, интеграции и прочие настройки остаются.
    Next: версия = хеш `content/site.json`; запоминается при первой правке в `/admin` (`data/catalogue.json`). Применение: автобэкап → `content/site.json` заменяет `data/content.json` (с сохранением GA/GTM/webhook из `integrations.json`); заявки, пользователи, журнал — отдельные файлы и остаются.
    Эталон `live-export` обновлён: во всех 261 шаблоне изменились только `inc/bootstrap.php`, `admin/index.php` (PHP) и `lib/content.ts`, `/admin` (Next). Тест: `tests/lead-contract-catalogue.test.ts` (SQLite и JSON).
-7. Общий параметризованный тест по каталогу (`tests/lead-contract.test.ts`).
-8. `docs/ADDING-TEMPLATES.md`, `docs/DEPLOY-CHECKLIST.md`.
+7. ✅ Общий параметризованный тест по каталогу (`tests/lead-contract.test.ts`): во всех 270 шаблонах каждая `data-lead`-форма PHP-экспорта ссылается на форму из `forms.json` и несёт CSRF/`_ts`; у 14 шаблонов с `lead` объявленная форма есть на странице и POST её плоских полей в `api/form.php` даёт одну заявку с подписанными колонками CSV. Сквозной сценарий в Chromium добавлен для `crumb-field` (выбор кафе → блюдо → оформление → `/admin`); его страница оформления на живом сайте больше не показывает «Pay in demo» и «демо-заказ». Next-сборка — `RUN_NEXT_BUILD=1 tests/export-next.test.ts`.
+8. ✅ `docs/ADDING-TEMPLATES.md` (правила для авторов шаблонов), `docs/DEPLOY-CHECKLIST.md` (выкладка: почта только в PHP, в Next — Telegram/webhook, постоянный диск, бэкап `data/`).
 9. Приёмка; выкладка в `main` — только по прямому подтверждению владельца.
 
 `prism-beauty` не трогается (запрет владельца).

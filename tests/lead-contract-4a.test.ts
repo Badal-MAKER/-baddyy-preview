@@ -31,6 +31,7 @@ type Page = {
   waitForSelector(s: string): Promise<unknown>;
   waitForTimeout(ms: number): Promise<void>;
   content(): Promise<string>;
+  url(): string;
   textContent(s: string): Promise<string | null>;
   $$eval<T>(s: string, f: (els: HTMLButtonElement[]) => T): Promise<T>;
 };
@@ -104,6 +105,31 @@ const CASES: Case[] = [
       await page.waitForSelector('#order-status:has-text("Order sent")');
     },
     csv: ['order-request', 'Vic Vortex', 'vic@example.com', '3 Air Lane', 'Vortex S1 Air-Straight (Satin Magenta-Violet, VORTEX BOOST) × 1 · $380.00', 'Travel Case × 1 · $40.00', '$420.00'],
+  },
+  {
+    // Step 4b: crumb-field keeps its pickup/menu/bag flow; only the checkout form is the lead.
+    id: 'crumb-field', form: 'order-request', path: '/checkout/',
+    send: async (page) => {
+      const base = new URL(page.url()).origin;
+      const f = '[data-cf-form=pickup] ';
+      await page.goto(base + '/pickup/');
+      await page.selectOption(f + 'select[name=method]', 'pickup');
+      const date = new Date(Date.now() + 2 * 86_400_000).toISOString().slice(0, 10);
+      await page.fill(f + 'input[name=date]', date);
+      const times = await page.$$eval(f + 'select[name=time] option', (o) => o.map((x) => (x as unknown as HTMLOptionElement).value));
+      await page.selectOption(f + 'select[name=time]', times.find(Boolean)!);
+      await page.click(f + 'button[type=submit]');
+      await page.waitForURL(/\/menu\/?$/);
+      await page.goto(base + '/dish-oat-latte/');
+      await page.click('button:has-text("Add to bag")');
+      await page.goto(base + '/checkout/');
+      await page.waitForTimeout(3200);
+      for (const [name, value] of [['name', 'Cora Crumb'], ['email', 'cora@example.com'], ['phone', '+1 555 0123']] as const)
+        await page.fill(`[data-cf-form=checkout] [name=${name}]`, value);
+      await page.click('[data-cf-form=checkout] button[type=submit]');
+      await page.waitForURL(/\/confirmation\/?$/);
+    },
+    csv: ['order-request', 'Cora Crumb', 'cora@example.com', '+1 555 0123', 'Oat'],
   },
   {
     id: 'pop-arcade-studio', form: 'brief', path: '/',

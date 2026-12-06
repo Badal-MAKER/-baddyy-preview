@@ -145,7 +145,7 @@ export function makeCrumbRenderer(h,raw,css,script) {
       checkout:()=>div('cf-transaction',
         h('form',{'data-cf-form':'checkout',class:'cf-form',...(order?order.attrs:{})},...(order?order.hidden:[]),h('h2',null,t('Contact details','Контактные данные')),...contact(),input('phone',t('Phone','Телефон'),{type:'tel',required:true,autocomplete:'tel',maxlength:35}),
           order?null:h('label',null,h('input',{name:'fail',type:'checkbox'}),t('Simulate payment failure','Смоделировать ошибку оплаты')),
-          status('checkout-notice'),submit(order?t('Send order','Отправить заказ'):t('Pay in demo','Оплатить в демо')),link('bag',t('Review your bag','Проверить корзину')),
+          status('checkout-notice'),(order?h('button',{type:'submit',class:primary},t('Send order','Отправить заказ')):submit(t('Pay in demo','Оплатить в демо'))),link('bag',t('Review your bag','Проверить корзину')),
           link('confirmation',t('Confirmation','Подтверждение'),' ',{'data-cf-confirm':'',hidden:true})),
         panel(t('Order summary','Сводка заказа'),slot('order-total','output'),slot('checkout-context','p'),
           link('pickup',t('Choose fulfilment and time','Указать получение и время')),
