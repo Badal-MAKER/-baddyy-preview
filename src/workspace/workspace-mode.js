@@ -1,16 +1,10 @@
-import { aD as setNativePreferences, g as getState, av as openPaywall } from './core';
+import { aD as setNativePreferences } from './core';
 
 const orbit = 'orbit-pulse-explorer';
 const interactive = /^(?:pop-arcade|vortex|flagship-|commerce-|agency-|property-|medical-|currents-|vesper-|phase-|lime-|b2b-aether)/;
 
-/** «Гибкая настройка» входит в тарифы Pro и Studio (функция mode.pro): без неё открываем тарифы и режим не меняем. */
-export const canUseFlexible = () => getState().ent.can('mode.pro');
-
+/** Оба режима редактирования бесплатны на всех тарифах; тарифы ограничивают только экспорт, ИИ, число проектов и т. п. */
 export async function applyWorkspaceMode(mode) {
-  if (mode === 'pro' && !canUseFlexible()) {
-    openPaywall('mode.pro');
-    return false;
-  }
   await setNativePreferences({mode: mode === 'pro' ? 'pro' : 'beginner'});
   return true;
 }
@@ -47,15 +41,14 @@ export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose,
     t('Цвета сайта, скругления и ширина контейнера.', 'Site colors, corner radius and container width.'),
     t('Скрытие секций на телефоне, атрибуты и JSON.', 'Hide sections on phones, attributes and JSON.')
   ];
-  const locked = !canUseFlexible();
   const card = pro => hs('article', {className:'baddyy-workspace-mode-card', children:[
     h('p',{className:'baddyy-workspace-eyebrow',children:pro
-      ? (locked ? t('Тарифы Pro и Studio · структура и стили','Pro and Studio plans · structure and styles') : t('Структура, стили и блоки','Structure, styles and sections'))
+      ? t('Структура, стили и блоки · бесплатно','Structure, styles and sections · free')
       : t('Содержимое без риска сломать вёрстку','Content, with the layout kept safe')}),
     h('h3',{children:pro?t('Гибкая настройка','Flexible editing'):t('Простой старт','Simple start')}),
     h('ul',{children:(pro?advanced:simple).map(line=>h('li',{children:line},line))}),
     h('button',{type:'button',className:'baddyy-workspace-choice',disabled:busy,onClick:()=>onChoose(pro?'pro':'simple'),
-      children:pro?(locked?t('Посмотреть тарифы Pro','See Pro plans'):t('Выбрать Гибкую настройку','Choose Flexible editing')):t('Выбрать Простой старт','Choose Simple start')})
+      children:pro?t('Выбрать Гибкую настройку','Choose Flexible editing'):t('Выбрать Простой старт','Choose Simple start')})
   ]});
   return hs('dialog',{ref,className:'baddyy-workspace-dialog','aria-labelledby':'baddyy-workspace-title',
     onCancel:event=>{event.preventDefault();if(!busy)onClose();},

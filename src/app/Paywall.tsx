@@ -85,6 +85,7 @@ export function Paywall() {
             <h3 className="text-lg font-bold text-white">{g.title}</h3>
             <p className="text-xs text-slate-400">{lang === 'ru' ? 'Проектов' : 'Projects'}: {TIER_LIMITS[g.tier].projects === Infinity ? '∞' : TIER_LIMITS[g.tier].projects} · {lang === 'ru' ? 'языков' : 'languages'}: {TIER_LIMITS[g.tier].locales === Infinity ? '∞' : TIER_LIMITS[g.tier].locales}</p>
             <ul className="mt-3 flex-1 space-y-1.5 text-sm text-slate-200">
+              <li className="flex gap-2"><span className="text-emerald-400" aria-hidden="true">✓</span>{lang === 'ru' ? 'Оба режима редактирования: «Простой старт» и «Гибкая настройка»' : 'Both editing modes: Simple start and Flexible editing'}</li>
               {TIER_FEATURES[g.tier].map((f) => <li key={f} className="flex gap-2"><span className="text-emerald-400" aria-hidden="true">✓</span>{FEATURE_LABELS[f][lang]}</li>)}
             </ul>
             <div className="mt-4 space-y-2">

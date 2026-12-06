@@ -10,7 +10,7 @@ import { FOCUS_EVENT, highlightOnCanvas, PEEK_EVENT, peekFocus, revealPath, slot
 import { Picto, layoutName } from './pictos';
 import { ReadinessCard } from './readiness';
 import { CropDialog } from './CropDialog';
-import { getState, select, setMode, toast, update, useApp } from './store';
+import { getState, goFlexible, select, toast, update, useApp } from './store';
 import { Badge, Button, Field, Input, Section as Group, Select, Textarea, cls } from './ui';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { fieldOrder, orderFields, unusedFields } from './field-probe';
@@ -19,12 +19,12 @@ import { fieldOrder, orderFields, unusedFields } from './field-probe';
 const probeCache = new Map<string, Set<string>>();
 const orderCache = new Map<string, string[]>();
 
-/** A Simple-start control that lives in Flexible editing: visible with a lock, one tap explains and offers it. */
+/** A Simple-start control that lives in Flexible editing (free): visible, one tap switches the mode and shows it. */
 function Locked({ text, lang }: { text: string; lang: 'ru' | 'en' }) {
   return (
-    <button type="button" onClick={() => setMode('pro')} className="mb-2 flex w-full items-center justify-between gap-2 rounded-lg border border-dashed border-slate-700 px-3 py-2 text-left text-xs text-slate-400 hover:border-indigo-400 hover:text-slate-200"
-      title={lang === 'ru' ? 'Доступно в режиме «Гибкая настройка»' : 'Available in Flexible editing'}>
-      <span>🔒 {text}</span><span className="shrink-0 text-[11px] text-indigo-300">{lang === 'ru' ? 'Гибкая настройка' : 'Flexible editing'}</span>
+    <button type="button" onClick={goFlexible} className="mb-2 flex w-full items-center justify-between gap-2 rounded-lg border border-dashed border-slate-700 px-3 py-2 text-left text-xs text-slate-400 hover:border-indigo-400 hover:text-slate-200"
+      title={lang === 'ru' ? 'Откроется в режиме «Гибкая настройка» (бесплатно)' : 'Opens in Flexible editing (free)'}>
+      <span>{text}</span><span className="shrink-0 text-[11px] text-indigo-300">{lang === 'ru' ? 'Открыть →' : 'Open →'}</span>
     </button>
   );
 }
@@ -367,8 +367,8 @@ export function Inspector() {
               <Button size="sm" variant="ghost" aria-label={T('Дублировать секцию', 'Duplicate section')} title={T('Дублировать секцию', 'Duplicate section')} onClick={() => update(duplicateSection(site, s.id))}>⧉</Button>
               <Button size="sm" variant="ghost" aria-label={T('Удалить секцию', 'Delete section')} title={T('Удалить секцию (можно отменить ↶)', 'Delete section (undo with ↶)')} onClick={() => { update(removeSection(site, s.id)); select(null); }}>🗑</Button>
             </> : <>
-              <Button size="sm" variant="ghost" onClick={() => setMode('pro')} aria-label={T('Дублировать секцию — в «Гибкой настройке»', 'Duplicate section — in Flexible editing')} title={T('Дублировать — в «Гибкой настройке»', 'Duplicate — in Flexible editing')}>⧉🔒</Button>
-              <Button size="sm" variant="ghost" onClick={() => setMode('pro')} aria-label={T('Удалить секцию — в «Гибкой настройке»', 'Delete section — in Flexible editing')} title={T('Удалить — в «Гибкой настройке»', 'Delete — in Flexible editing')}>🗑🔒</Button>
+              <Button size="sm" variant="ghost" onClick={() => { goFlexible(); update(duplicateSection(site, s.id)); }} aria-label={T('Дублировать секцию', 'Duplicate section')} title={T('Дублировать секцию (включит «Гибкую настройку»)', 'Duplicate section (turns on Flexible editing)')}>⧉</Button>
+              <Button size="sm" variant="ghost" onClick={() => { goFlexible(); update(removeSection(site, s.id)); select(null); }} aria-label={T('Удалить секцию', 'Delete section')} title={T('Удалить секцию (можно отменить ↶; включит «Гибкую настройку»)', 'Delete section (undo with ↶; turns on Flexible editing)')}>🗑</Button>
             </>}
           </div>
         ) : null}

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { defaultAssetUrl, detailPages, duplicateSection, findSection, isObj, moveSection, removeSection, renderDocument, setText, updateSection, type Site } from '../core';
 import { HIGHLIGHT_EVENT, peekField, requestFocus, setSlotAspects } from './focus';
 import { siteCss } from '../export/files';
-import { getState, select, setMode, setPanel, toast, update, useApp } from './store';
+import { getState, goFlexible, select, setPanel, toast, update, useApp } from './store';
 
 const EDITOR_JS = `
 (function(){
@@ -33,8 +33,8 @@ const EDITOR_JS = `
       items.push(['↑', L('Секцию выше', 'Move section up'), act('up'), info.first]);
       items.push(['↓', L('Секцию ниже', 'Move section down'), act('down'), info.last]);
       items.push(['🙈 ' + L('Скрыть', 'Hide'), L('Скрыть секцию (вернуть — в «Свойствах» или кнопкой ↶)', 'Hide section (bring back in Properties or with ↶)'), act('hide')]);
-      items.push([cfg.pro ? '⧉' : '⧉🔒', cfg.pro ? L('Дублировать секцию', 'Duplicate section') : L('Дублировать — в «Гибкой настройке»', 'Duplicate — in Flexible editing'), act('dup')]);
-      items.push([cfg.pro ? '🗑' : '🗑🔒', cfg.pro ? L('Удалить секцию', 'Delete section') : L('Удалить — в «Гибкой настройке»', 'Delete — in Flexible editing'), act('del')]);
+      items.push(['⧉', L('Дублировать секцию', 'Duplicate section'), act('dup')]);
+      items.push(['🗑', L('Удалить секцию', 'Delete section'), act('del')]);
     }
     bar = makeBar(items);
     // Below a fixed or sticky site header that covers the top of this section.
@@ -190,7 +190,7 @@ function changedSections(prev: Site, next: Site): { ids: string[]; all: boolean 
   return ids.length > 4 ? { ids: [], all: true } : { ids, all: false };
 }
 
-/** Section toolbar actions from the canvas. Duplicate and delete belong to Flexible editing. */
+/** Section toolbar actions from the canvas. Duplicate and delete switch on Flexible editing (free) first. */
 function canvasAction(act: string, id: string, field?: string) {
   const st = getState();
   const site = st.site;
@@ -209,7 +209,7 @@ function canvasAction(act: string, id: string, field?: string) {
     toast(ru ? 'Секция скрыта и не попадёт на сайт. Вернуть — галочка «Скрыть секцию» в «Свойствах» или кнопка ↶.' : 'Section hidden; it is left off the site. Bring it back with “Hide section” in Properties or ↶.');
     return;
   }
-  if (st.mode !== 'pro') { setMode('pro'); return; }
+  goFlexible();
   if (act === 'dup') update(duplicateSection(site, id));
   if (act === 'del') { update(removeSection(site, id)); select(null); toast(ru ? 'Секция удалена. Вернуть — кнопка ↶.' : 'Section deleted. Undo with ↶.'); }
 }

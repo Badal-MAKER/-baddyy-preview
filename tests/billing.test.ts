@@ -18,7 +18,8 @@ describe('plans & entitlements', () => {
   });
   it('maps every plan to the promised features', () => {
     const e = (plan: BillingState['plan']) => entitlementsFor({ plan, source: 'sandbox', updatedAt: '' });
-    expect(e('free').can('mode.pro')).toBe(false);
+    // Both editing modes (Simple start and Flexible editing) are free on every plan: no plan sells editing.
+    expect(Object.values(TIER_FEATURES).flat().some((f) => String(f).startsWith('mode'))).toBe(false);
     expect(e('free').can('export.html')).toBe(true);
     expect(e('free').limits.projects).toBe(2);
     expect(e('pro_monthly').can('export.php')).toBe(true);

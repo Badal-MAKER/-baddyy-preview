@@ -4,7 +4,7 @@ import { addPage, addSection, duplicatePage, isDemo, movePage, SECTIONS, SECTION
 import { Canvas } from './Canvas';
 import { Inspector } from './Inspector';
 import { AiPanel, DataPanel, ExportPanel, PublishPanel, QaPanel, SeoPanel, SettingsPanel, ThemePanel } from './Panels';
-import { canRedo, canUndo, closeProject, flushSave, getState, redo, select, setDevice, setLocale, setMode, setPage, setPanel, undo, update, useApp, type Panel } from './store';
+import { canRedo, canUndo, closeProject, flushSave, getState, goFlexible, redo, select, setDevice, setLocale, setMode, setPage, setPanel, undo, update, useApp, type Panel } from './store';
 import { Badge, Button, Modal, cls } from './ui';
 import { PageDialogs, type PageDialog } from './PageDialogs';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
@@ -78,7 +78,7 @@ function Structure() {
         </ul>
         <Button size="sm" variant="ghost" className="mt-1" onClick={() => setPanel('settings')} title={T('Состав и порядок пунктов меню', 'Menu items and their order')}>☰ {T('Меню сайта', 'Site menu')}</Button>
         {pro ? <Button size="sm" variant="ghost" className="mt-1" onClick={async () => { const name = await workspaceDialog(T('Название страницы', 'Page name'), { text: true }) as string; if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button>
-          : <Button size="sm" variant="ghost" className="mt-1" onClick={() => setMode('pro')} title={T('Новые страницы — в «Гибкой настройке»', 'New pages — in Flexible editing')}>+ {T('Страница', 'Page')} 🔒</Button>}
+          : <Button size="sm" variant="ghost" className="mt-1" onClick={async () => { goFlexible(); const name = await workspaceDialog(T('Название страницы', 'Page name'), { text: true }) as string; if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }} title={T('Новая страница (включит «Гибкую настройку»)', 'New page (turns on Flexible editing)')}>+ {T('Страница', 'Page')}</Button>}
       </div>
       <div className="p-3 md:min-h-0 md:flex-1 md:overflow-y-auto">
         <p className="mb-1 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Секции страницы', 'Page sections')}</p>
@@ -91,8 +91,8 @@ function Structure() {
         {page.sections.length === 0 ? <p className="mt-2 rounded-lg bg-indigo-500/10 p-3 text-xs text-indigo-100">{T('Страница пустая. Начните с секции «Первый экран» — она даёт заголовок H1 и главную кнопку.', 'This page is empty. Start with a “Hero” section — it provides the H1 and the main button.')}</p> : null}
         {pro ? <Button size="sm" className="mt-3 w-full" onClick={() => setAdding(true)}>+ {T('Добавить секцию', 'Add section')}</Button> : (
           <>
-            <Button size="sm" variant="secondary" className="mt-3 w-full" onClick={() => setMode('pro')} title={T('Новые секции — в «Гибкой настройке»', 'New sections — in Flexible editing')}>+ {T('Добавить секцию', 'Add section')} 🔒</Button>
-            <p className="mt-2 rounded-lg bg-slate-800/60 p-3 text-xs text-slate-300">{T('Простой старт: меняйте тексты, фото, кнопки, порядок и видимость секций. Функции с 🔒 — в режиме «Гибкая настройка» (тарифы Pro и Studio).', 'Simple start: edit text, photos, buttons, section order and visibility. Features marked 🔒 are in Flexible editing (Pro and Studio plans).')}</p>
+            <Button size="sm" variant="secondary" className="mt-3 w-full" onClick={() => { goFlexible(); setAdding(true); }} title={T('Новая секция (включит «Гибкую настройку»)', 'New section (turns on Flexible editing)')}>+ {T('Добавить секцию', 'Add section')}</Button>
+            <p className="mt-2 rounded-lg bg-slate-800/60 p-3 text-xs text-slate-300">{T('Простой старт: меняйте тексты, фото, кнопки, порядок и видимость секций. Новые страницы, секции, раскладки и отступы — в «Гибкой настройке»: она бесплатна и включается одним нажатием.', 'Simple start: edit text, photos, buttons, section order and visibility. New pages, sections, layouts and spacing are in Flexible editing: it is free and turns on with one tap.')}</p>
           </>
         )}
       </div>

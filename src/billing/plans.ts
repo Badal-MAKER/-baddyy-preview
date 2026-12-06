@@ -3,7 +3,7 @@ export type PlanId = 'free' | 'pro_monthly' | 'pro_yearly' | 'studio_monthly' | 
 export type Tier = 'free' | 'pro' | 'studio';
 
 export type Feature =
-  | 'mode.pro' | 'ai.basic' | 'ai.advanced'
+  | 'ai.basic' | 'ai.advanced'
   | 'export.html' | 'export.php' | 'export.next'
   | 'admin' | 'admin.whiteLabel'
   | 'qa.audit' | 'qa.autofix'
@@ -25,8 +25,8 @@ export interface Plan {
 
 export const TIER_FEATURES: Record<Tier, Feature[]> = {
   free: ['ai.basic', 'export.html', 'qa.audit', 'publish.wizard', 'export.zip'],
-  pro: ['mode.pro', 'ai.basic', 'ai.advanced', 'export.html', 'export.php', 'qa.audit', 'qa.autofix', 'branding.remove', 'publish.wizard', 'export.zip'],
-  studio: ['mode.pro', 'ai.basic', 'ai.advanced', 'export.html', 'export.php', 'export.next', 'admin', 'admin.whiteLabel', 'qa.audit', 'qa.autofix', 'branding.remove', 'publish.wizard', 'export.zip'],
+  pro: ['ai.basic', 'ai.advanced', 'export.html', 'export.php', 'qa.audit', 'qa.autofix', 'branding.remove', 'publish.wizard', 'export.zip'],
+  studio: ['ai.basic', 'ai.advanced', 'export.html', 'export.php', 'export.next', 'admin', 'admin.whiteLabel', 'qa.audit', 'qa.autofix', 'branding.remove', 'publish.wizard', 'export.zip'],
 };
 
 export const TIER_LIMITS: Record<Tier, Limits> = {
@@ -52,7 +52,6 @@ export const baseProductId = (id: string): string => id.split(':')[0] ?? id;
 export const planByProduct = (productId: string): Plan | undefined => PLANS.find((p) => p.productId && p.productId === baseProductId(productId));
 
 export const FEATURE_LABELS: Record<Feature, { ru: string; en: string }> = {
-  'mode.pro': { ru: 'Гибкая настройка: страницы и секции, раскладки, отступы, цвета сайта, атрибуты, JSON', en: 'Flexible editing: pages and sections, layouts, spacing, site colours, attributes, JSON' },
   'ai.basic': { ru: 'ИИ на вашей локальной модели (Ollama, LM Studio): тексты секций, SEO-метатеги, alt-описания', en: 'AI on your local model (Ollama, LM Studio): section texts, SEO meta, alt texts' },
   'ai.advanced': { ru: 'ИИ на локальной модели: сайт по описанию, перевод сайта, схема админки', en: 'AI on your local model: site from a brief, full-site translation, admin schema' },
   'export.html': { ru: 'Экспорт HTML5 + Tailwind CSS + JS', en: 'Export HTML5 + Tailwind CSS + JS' },

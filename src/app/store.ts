@@ -96,8 +96,8 @@ export async function boot(): Promise<void> {
   const providers = platform.billingProviders();
   billing = new BillingService(providers[0]!, { load: () => s.get(KEY.billing), save: (v) => s.set(KEY.billing, v) }, providers.slice(1));
   billing.subscribe((ent) => {
-    // Entitlements changed (purchase, restore, licence, expiry): unlock instantly; downgrade Pro mode if lost.
-    set({ ent, mode: ent.can('mode.pro') ? state.mode : 'beginner' });
+    // Entitlements changed (purchase, restore, licence, expiry): unlock instantly. Both editing modes are free.
+    set({ ent });
   });
   let refreshing: Promise<void> | null = null;
   let preferencesLoaded = false;
@@ -111,7 +111,7 @@ export async function boot(): Promise<void> {
     set({
       ent, lang: settings.lang ?? state.lang,
       ai: { ...state.ai, baseUrl: platform.aiHint, ...(settings.ai ?? {}) },
-      mode: settings.mode === 'pro' && ent.can('mode.pro') ? 'pro' : 'beginner',
+      mode: settings.mode === 'pro' ? 'pro' : 'beginner',
     });
   }
   async function readProjects() {
@@ -390,12 +390,17 @@ export function rollback(id: string) {
 }
 
 export function setMode(mode: Mode) {
-  if (mode === 'pro' && !requireFeature('mode.pro')) return;
   void saveSettings({ mode });
   // Switching modes never rewrites the project: only the warnings are recomputed.
   if (state.site) set({ notes: applyGuardrails(state.site, mode, { policy: 'safe' }).notes.filter((n) => n.level === 'warning') });
 }
 
+/** From a Simple-start control that needs Flexible editing: switch (free on every plan) and say how to go back. */
+export function goFlexible() {
+  if (state.mode === 'pro') return;
+  setMode('pro');
+  toast(state.lang === 'ru' ? 'Включена «Гибкая настройка» — она бесплатна. Вернуться к «Простому старту» можно переключателем вверху.' : 'Flexible editing is on — it is free. Switch back to Simple start with the toggle at the top.');
+}
 export const select = (sectionId: string | null) => set({ sectionId, panel: sectionId ? 'inspector' : state.panel });
 export const setPage = (pageId: string) => set({ pageId, sectionId: null });
 export const setPanel = (panel: Panel) => set({ panel });
