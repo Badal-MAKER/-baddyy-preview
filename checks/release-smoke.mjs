@@ -80,13 +80,13 @@ async function checkStorageStalls(browser, url) {
   await context.route(/^https:/, route => route.abort());
   try {
     const page = await context.newPage();
-    await page.route('**/assets/index-BqdsVd2b.js', route => route.abort());
+    await page.route('**/assets/index-BBk28tvN.js', route => route.abort());
     await page.goto(url, {waitUntil:'domcontentloaded'});
     const startup = page.locator('#baddyy-startup');
     await startup.getByText('Opening Baddyy…', {exact:true}).waitFor();
     assert.equal(await page.locator('body').evaluate(body=>getComputedStyle(body).backgroundColor),'rgb(255, 255, 255)');
     await startup.getByRole('link',{name:/Retry/}).waitFor({timeout:10000});
-    await page.unroute('**/assets/index-BqdsVd2b.js');
+    await page.unroute('**/assets/index-BBk28tvN.js');
 
     await page.addInitScript(() => {
       const open = IDBFactory.prototype.open;
@@ -535,18 +535,27 @@ try {
 
   await menu.click();
   await page.getByRole('textbox', { name: 'Item label', exact: true }).first().fill(menuLabel);
-  const duplicates = page.getByRole('button', { name: 'Duplicate page', exact: true });
+  // Simple start (Free): pages and sections are not added or duplicated; hiding a section is allowed and must survive a reload.
   const pageButtons = page.locator('ul').filter({ has: page.getByRole('group', { name: 'Page actions', exact: true }) }).locator(':scope > li > button');
   await pageButtons.first().waitFor();
   const initialPages = await pageButtons.count();
-  await duplicates.click();
-  await pageButtons.nth(initialPages).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Duplicate page', exact: true }).count(), 0);
+  assert.equal(await page.getByRole('button', { name: '+ Page', exact: true }).count(), 0);
+  const heroRow = page.getByRole('button', { name: /^Hero/ }).first();
+  const hideSection = page.getByRole('checkbox', { name: 'Hide section', exact: true });
+  await heroRow.click();
+  assert.equal(await page.getByRole('button', { name: 'Duplicate', exact: true }).count(), 0);
+  await hideSection.check();
   await editorHeader.getByRole('status').getByText('saved', { exact: true }).waitFor();
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'My projects (1/2)', exact: true }).waitFor();
   await page.getByRole('button', { name: /^Continue editing ·/ }).click();
-  await pageButtons.nth(initialPages).waitFor();
-  assert.equal(await pageButtons.count(), initialPages + 1);
+  await pageButtons.first().waitFor();
+  assert.equal(await pageButtons.count(), initialPages);
+  await heroRow.click();
+  assert.equal(await hideSection.isChecked(), true);
+  await hideSection.uncheck();
+  await editorHeader.getByRole('status').getByText('saved', { exact: true }).waitFor();
   await theme.click();
   assert.equal(await font.inputValue(), 'system-serif');
   await menu.click();
@@ -574,7 +583,8 @@ try {
   assert.equal(passport.projectFile, 'src/site.json');
   assert.deepEqual(passport.files, paths);
   const project = JSON.parse(await readFile(join(exported, passport.projectFile), 'utf8'));
-  assert.equal(project.pages.length, initialPages + 1);
+  assert.equal(project.pages.length, initialPages);
+  assert.ok(project.pages.every(page => page.sections.every(section => !section.hidden)));
   assert.equal(project.pages.find(page => page.slug === '').description.en, description);
   assert.equal(project.theme.fonts.heading, 'system-serif');
   assert.equal(project.navigation[0].label.en, menuLabel);
