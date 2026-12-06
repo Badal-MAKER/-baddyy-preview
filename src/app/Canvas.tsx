@@ -3,9 +3,10 @@
  * click a section to select it. The iframe never navigates (links are intercepted).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { detailPages, renderDocument, setText } from '../core';
+import { defaultAssetUrl, detailPages, isObj, renderDocument, setText, type Site } from '../core';
+import { requestFocus } from './focus';
 import { siteCss } from '../export/files';
-import { getState, select, update, useApp } from './store';
+import { getState, select, setPanel, toast, update, useApp } from './store';
 
 const EDITOR_JS = `
 (function(){
@@ -26,6 +27,14 @@ const EDITOR_JS = `
   });
   document.addEventListener('click', function(e){
     var a = e.target.closest('a'); if (a) e.preventDefault();
+    // A photo opens the place where it is changed (section field or a Data record).
+    var img = e.target.closest('img, picture'); if (img && img.tagName === 'PICTURE') img = img.querySelector('img');
+    if (img && !editing) {
+      e.preventDefault(); e.stopPropagation();
+      var ps = img.closest('[data-wb-section]'), pf = img.getAttribute('data-wb-field');
+      send({ type: 'photo', id: ps ? ps.getAttribute('data-wb-section') : '', field: pf || '', src: img.getAttribute('src') || '' });
+      return;
+    }
     var f = e.target.closest('[data-wb-field]');
     if (f && f.tagName !== 'IMG') {
       if (editing === f) return;
@@ -58,7 +67,34 @@ const EDITOR_JS = `
   send({ type: 'ready' });
 })();`;
 
-const EDITOR_CSS = `[data-wb-field]{cursor:text}[data-wb-field]:focus-visible{outline:2px solid #6366F1;outline-offset:2px}[data-wb-field]:hover{outline:2px dashed rgba(99,102,241,.6);outline-offset:2px}[contenteditable]{outline:2px solid #6366F1!important;outline-offset:2px;background:rgba(99,102,241,.06)}[data-wb-section]{position:relative}[data-wb-section]:hover{box-shadow:inset 0 0 0 1px rgba(99,102,241,.35)}.wb-selected{box-shadow:inset 0 0 0 2px #6366F1!important}`;
+const EDITOR_CSS = `[data-wb-section] img{cursor:pointer}[data-wb-section] img:hover{outline:3px dashed rgba(99,102,241,.75);outline-offset:-3px}[data-wb-field]{cursor:text}[data-wb-field]:focus-visible{outline:2px solid #6366F1;outline-offset:2px}[data-wb-field]:hover{outline:2px dashed rgba(99,102,241,.6);outline-offset:2px}[contenteditable]{outline:2px solid #6366F1!important;outline-offset:2px;background:rgba(99,102,241,.06)}[data-wb-section]{position:relative}[data-wb-section]:hover{box-shadow:inset 0 0 0 1px rgba(99,102,241,.35)}.wb-selected{box-shadow:inset 0 0 0 2px #6366F1!important}img[data-wb-field]{cursor:pointer}`;
+
+/** Where a tapped canvas photo is edited: its section field, a collection record, or nowhere (template art). */
+function openPhoto(site: Site, d: { id?: string; field?: string; src?: string }) {
+  const ru = getState().lang === 'ru';
+  if (d.field) {
+    const [secId, path] = d.field.split('|');
+    if (secId && path) { select(secId); requestFocus({ panel: 'inspector', path }); return; }
+  }
+  const src = d.src ?? '';
+  const resolve = defaultAssetUrl(site, 'preview');
+  for (const col of site.collections) {
+    for (const f of col.fields.filter((x) => x.type === 'image')) {
+      for (const item of col.items) {
+        const v = item.data[f.key];
+        const own = isObj(v) ? String(v.src ?? '') : typeof v === 'string' ? v : '';
+        if (own && src && (src === own || src === resolve(own) || src.endsWith(own))) {
+          if (d.id) select(d.id);
+          setPanel('data');
+          requestFocus({ panel: 'data', collection: col.id, item: item.id, path: `${item.id}.${f.key}` });
+          return;
+        }
+      }
+    }
+  }
+  if (d.id) select(d.id);
+  toast(ru ? 'Это фото — часть оформления шаблона, в редакторе оно не меняется. Тексты и остальные фото секции — в «Свойствах».' : 'This photo is part of the template design and is not edited here. The section’s text and other photos are in Properties.');
+}
 
 /** Full preview HTML for a page (also used by the responsive QA check). */
 export function previewHtml(pageId: string, editable: boolean): string {
@@ -103,6 +139,7 @@ export function Canvas() {
       }
       if (d.type === 'scroll') scrollY.current = d.y ?? 0;
       if (d.type === 'select' && d.id) select(d.id);
+      if (d.type === 'photo' && st.site) openPhoto(st.site, d as { id?: string; field?: string; src?: string });
       if (d.type === 'edit-start') { editing.current = true; setFrozen(html); }
       if ((d.type === 'text' || d.type === 'commit') && d.field && st.site) {
         const [secId, path] = d.field.split('|');

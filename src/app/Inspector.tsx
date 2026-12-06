@@ -1,12 +1,13 @@
 /** Section inspector. Beginner: content fields. Pro: + layout, grid, spacing, attributes and raw JSON. */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   findSection, ICONS, touch, isBuiltinArt, isObj, moveSection, duplicateSection, removeSection, Section as SectionSchema, SECTIONS, selectableVariants, setPath,
   slugify, updateSection, type FieldDef, type Section, type Site,
   addBlock, addColumn, BLOCK_KINDS, MAX_COLUMNS, moveBlockInColumn, moveBlockToColumn, readColumns, removeBlock, removeColumn, type Block, type BlockKind,
-  confirmDemo, isDemo,
+  confirmDemo, isDemo, defaultAssetUrl,
 } from '../core';
-import { getState, select, update, useApp } from './store';
+import { FOCUS_EVENT, peekFocus, revealPath } from './focus';
+import { getState, select, toast, update, useApp } from './store';
 import { Badge, Button, Field, Input, Section as Group, Select, Textarea, cls } from './ui';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { unusedFields } from './field-probe';
@@ -51,7 +52,7 @@ async function uploadImage(): Promise<{ src: string; width: number; height: numb
   return { src: path, ...dims };
 }
 
-export function FieldEditor({ def, value, onChange, site, locale, lang, pro }: { def: FieldDef; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean }) {
+export function FieldEditor({ def, value, onChange, site, locale, lang, pro, path }: { def: FieldDef; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean; path?: string }) {
   const label = def.label[lang];
   if (def.pro && !pro) return null;
   switch (def.kind) {
@@ -95,14 +96,23 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro }: {
     }
     case 'image': {
       const img = isObj(value) ? value : null;
+      const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+      let thumb = '';
+      try { thumb = img ? defaultAssetUrl(site, 'preview')(String(img.src)) : ''; } catch { thumb = ''; }
       return (
-        <fieldset className="mb-3 rounded-lg border border-slate-800 p-3">
-          <legend className="px-1 text-xs font-semibold text-slate-300">{label}</legend>
-          {img ? <p className="mb-2 truncate text-[11px] text-slate-400">{String(img.src)} · {String(img.width)}×{String(img.height)} {isBuiltinArt(String(img.src)) ? <Badge>built-in</Badge> : null}</p> : <p className="mb-2 text-xs text-slate-500">—</p>}
+        <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path}>
+          <legend className="px-1 text-xs font-semibold text-slate-300">📷 {label}</legend>
+          {img ? (
+            <div className="mb-2 flex items-center gap-3">
+              {thumb ? <img src={thumb} alt="" className="h-16 w-24 shrink-0 rounded-md bg-slate-800 object-cover ring-1 ring-slate-700" /> : null}
+              <p className="min-w-0 text-[11px] text-slate-400">{pro ? <span className="block truncate">{String(img.src)}</span> : null}{String(img.width)}×{String(img.height)} px {isBuiltinArt(String(img.src)) ? <Badge>{T('иллюстрация', 'illustration')}</Badge> : null}</p>
+            </div>
+          ) : <p className="mb-2 text-xs text-slate-400">{T('Фото нет — секция показывается без него.', 'No photo — the section is shown without one.')}</p>}
           <div className="mb-2 flex flex-wrap gap-2">
-            <Button size="sm" variant="secondary" onClick={async () => { const up = await uploadImage(); if (up) onChange({ ...(img ?? {}), ...up, alt: img?.alt ?? {} }); }}>{lang === 'ru' ? 'Загрузить' : 'Upload'}</Button>
-            {img ? <Button size="sm" variant="ghost" onClick={() => onChange(undefined)}>{lang === 'ru' ? 'Убрать' : 'Remove'}</Button> : <Button size="sm" variant="ghost" onClick={() => onChange({ src: '/assets/img/wb-abstract-1.svg', width: 1600, height: 1000, alt: {} })}>{lang === 'ru' ? 'Иллюстрация' : 'Illustration'}</Button>}
+            <Button size="sm" variant="secondary" onClick={async () => { const up = await uploadImage(); if (up) onChange({ ...(img ?? {}), ...up, alt: img?.alt ?? {} }); }}>{img ? T('Заменить фото', 'Replace photo') : T('Добавить фото', 'Add photo')}</Button>
+            {img ? <Button size="sm" variant="ghost" onClick={() => { onChange(undefined); toast(T('Фото удалено. Вернуть — кнопка ↶ вверху.', 'Photo removed. Undo with ↶ at the top.')); }}>{T('Удалить фото', 'Remove photo')}</Button> : <Button size="sm" variant="ghost" onClick={() => onChange({ src: '/assets/img/wb-abstract-1.svg', width: 1600, height: 1000, alt: {} })}>{T('Вставить иллюстрацию', 'Insert illustration')}</Button>}
           </div>
+          <p className="mb-2 text-[11px] text-slate-400">{T('JPG, PNG, WebP или SVG до 4 МБ. Большие фото уменьшаются автоматически.', 'JPG, PNG, WebP or SVG up to 4 MB. Large photos are resized automatically.')}</p>
           {img ? <Field label={lang === 'ru' ? 'Alt-описание (для Google и незрячих)' : 'Alt text (Google & screen readers)'} count={{ n: lt(img.alt, locale).length, max: 125 }}>{(id) => <Input id={id} value={lt(img.alt, locale)} onChange={(e) => onChange({ ...img, alt: { ...(isObj(img.alt) ? img.alt : {}), [locale]: e.target.value } })} />}</Field> : null}
           {img && pro ? <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={img.priority === true} onChange={(e) => onChange({ ...img, priority: e.target.checked })} />LCP: fetchpriority=high</label> : null}
         </fieldset>
@@ -119,12 +129,12 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro }: {
               <summary className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-xs text-slate-300">
                 <span className="truncate">{i + 1}. {lt(isObj(item) ? (item.title ?? item.name ?? item.q ?? item.label ?? item.question ?? item.value ?? item.quote) : null, locale) || '—'}</span>
                 <span className="flex gap-1">
-                  <Button size="sm" variant="ghost" aria-label="Up" disabled={i === 0} onClick={(e) => { e.preventDefault(); const n = [...list]; [n[i - 1], n[i]] = [n[i]!, n[i - 1]!]; onChange(n); }}>↑</Button>
-                  <Button size="sm" variant="ghost" aria-label="Delete" onClick={(e) => { e.preventDefault(); onChange(list.filter((_, j) => j !== i)); }}>✕</Button>
+                  <Button size="sm" variant="ghost" aria-label={lang === 'ru' ? 'Выше' : 'Move up'} title={lang === 'ru' ? 'Выше' : 'Move up'} disabled={i === 0} onClick={(e) => { e.preventDefault(); const n = [...list]; [n[i - 1], n[i]] = [n[i]!, n[i - 1]!]; onChange(n); }}>↑</Button>
+                  <Button size="sm" variant="ghost" aria-label={lang === 'ru' ? 'Удалить пункт' : 'Delete item'} title={lang === 'ru' ? 'Удалить пункт' : 'Delete item'} onClick={(e) => { e.preventDefault(); onChange(list.filter((_, j) => j !== i)); }}>✕</Button>
                 </span>
               </summary>
               <div className="px-3 pb-2">
-                {(def.item ?? []).map((sub) => <FieldEditor key={sub.key} def={sub} value={isObj(item) ? item[sub.key] : undefined} onChange={(v) => onChange(list.map((x, j) => (j === i ? { ...(isObj(x) ? x : {}), [sub.key]: v } : x)))} site={site} locale={locale} lang={lang} pro={pro} />)}
+                {(def.item ?? []).map((sub) => <FieldEditor key={sub.key} path={path ? `${path}.${i}.${sub.key}` : undefined} def={sub} value={isObj(item) ? item[sub.key] : undefined} onChange={(v) => onChange(list.map((x, j) => (j === i ? { ...(isObj(x) ? x : {}), [sub.key]: v } : x)))} site={site} locale={locale} lang={lang} pro={pro} />)}
               </div>
             </details>
           ))}
@@ -212,7 +222,13 @@ export function Inspector() {
   const pro = mode === 'pro';
   const found = sectionId ? findSection(site, sectionId) : undefined;
   const [json, setJson] = useState<{ id: string; text: string; error?: string } | null>(null);
-  if (!found) return <p className="p-4 text-sm text-slate-400">{lang === 'ru' ? 'Выберите секцию: нажмите на неё на холсте или в списке «Секции страницы» (на телефоне — вкладка «Структура»). Текст можно править прямо на холсте: кликните по нему.' : 'Pick a section: tap it on the canvas or in the Page sections list (on phones, the Structure tab). You can also click any text on the canvas to edit it.'}</p>;
+  useEffect(() => {
+    const go = () => { const f = peekFocus(); if (f?.panel === 'inspector') revealPath(f.path); };
+    go();
+    window.addEventListener(FOCUS_EVENT, go);
+    return () => window.removeEventListener(FOCUS_EVENT, go);
+  }, [sectionId]);
+  if (!found) return <EditGuide lang={lang} pro={pro} />;
   const s = found.section;
   const meta = SECTIONS[s.type];
   const layouts = selectableVariants(s.type, s.variant);
@@ -255,7 +271,7 @@ export function Inspector() {
       <Group title={lang === 'ru' ? 'Содержимое' : 'Content'}>
         <p className="mb-3 text-[11px] text-slate-400">{T('Изменения сразу видны на холсте. Текст можно править и прямо на холсте — кликните по нему.', 'Changes show on the canvas at once. You can also click any text on the canvas to edit it there.')}</p>
         {pro && layouts.length > 1 ? <Field label={lang === 'ru' ? 'Вариант раскладки' : 'Layout variant'} hint={T('Меняет расположение блоков. Тексты и фото сохраняются.', 'Changes how blocks are arranged. Text and photos are kept.')}>{(id) => <Select id={id} value={s.variant} onChange={(e) => set({ variant: e.target.value })}>{layouts.map((v) => <option key={v} value={v}>{variantName(v, s.variant, lang)}</option>)}</Select>}</Field> : null}
-        {fields.map((f) => <FieldEditor key={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
+        {fields.map((f) => <FieldEditor key={f.key} path={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
       </Group>
       <Group title={lang === 'ru' ? 'Оформление' : 'Style'}>
         <Field label={lang === 'ru' ? 'Фон' : 'Background'}>{(id) => <Select id={id} value={s.style.background} onChange={(e) => set({ style: { ...s.style, background: e.target.value as Section['style']['background'] } })}>{BG.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>
@@ -304,6 +320,29 @@ function variantName(v: string, current: string, lang: 'ru' | 'en'): string {
   const name = v.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
   if (own && v === current) return lang === 'ru' ? `${name} — раскладка шаблона` : `${name} — template layout`;
   return name;
+}
+
+/** First thing people see in Properties: where each kind of change lives, in both modes. */
+function EditGuide({ lang, pro }: { lang: 'ru' | 'en'; pro: boolean }) {
+  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const steps: [string, string, string][] = [
+    ['✏️', T('Текст', 'Text'), T('Нажмите на любой текст на холсте и печатайте. Готово — нажмите в стороне.', 'Tap any text on the canvas and type. Tap elsewhere when done.')],
+    ['📷', T('Фото', 'Photos'), T('Нажмите на фото на холсте — откроется поле с кнопками «Заменить фото» и «Удалить фото».', 'Tap a photo on the canvas — its field opens with Replace photo and Remove photo.')],
+    ['☰', T('Секции', 'Sections'), T('Список «Секции страницы» (на телефоне — вкладка «Структура»): выберите секцию, чтобы поменять порядок, кнопки или скрыть её.', 'The Page sections list (on phones, the Structure tab): pick a section to reorder it, edit buttons or hide it.')],
+    ['🗂', T('Карточки и каталог', 'Cards and catalogue'), T('Товары, проекты, услуги и новости — во вкладке «Данные». Нажатие на фото карточки откроет её запись.', 'Products, projects, services and news live in Data. Tapping a card photo opens its record.')],
+    ['🎨', T('Цвета и шрифты', 'Colours and fonts'), T('Вкладка «Тема»: готовые темы и шрифты для всего сайта.', 'The Theme tab: ready themes and fonts for the whole site.')],
+    ['⬇️', T('Готовый сайт', 'Your site'), T('«Экспорт» скачивает сайт, «Домен» помогает его опубликовать.', 'Export downloads the site; Domain helps you publish it.')],
+  ];
+  if (pro) steps.splice(3, 0, ['➕', T('Страницы и секции', 'Pages and sections'), T('В «Структуре»: «+ Страница», «+ Добавить секцию», копирование и удаление. Раскладки и отступы — в свойствах секции.', 'In Structure: + Page, + Add section, duplicate and delete. Layouts and spacing are in section properties.')]);
+  return (
+    <div className="p-4">
+      <p className="mb-1 text-sm font-semibold text-white">{T('Как менять сайт', 'How to edit your site')}</p>
+      <p className="mb-3 text-xs text-slate-400">{T('Выберите секцию на холсте или в списке — здесь появятся её поля. Всё сохраняется само, любое действие отменяется кнопкой ↶.', 'Pick a section on the canvas or in the list and its fields appear here. Everything saves itself; undo anything with ↶.')}</p>
+      <ol className="space-y-2">
+        {steps.map(([icon, title, text]) => <li key={title} className="flex gap-2 rounded-lg bg-slate-800/50 p-2 text-xs text-slate-300"><span aria-hidden="true">{icon}</span><span><b className="text-slate-100">{title}.</b> {text}</span></li>)}
+      </ol>
+    </div>
+  );
 }
 
 function setSectionProp(site: Site, id: string, key: string, v: unknown): Site {

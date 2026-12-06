@@ -8,6 +8,10 @@ import { canRedo, canUndo, closeProject, flushSave, getState, redo, select, setD
 import { Badge, Button, Modal, cls } from './ui';
 import { PageDialogs, type PageDialog } from './PageDialogs';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
+import { FOCUS_EVENT } from './focus';
+
+const SHOW_PANEL = 'baddyy:show-panel';
+const phone = () => window.matchMedia('(max-width: 767px)').matches;
 
 const PANELS: { id: Panel; ru: string; en: string; pro?: boolean }[] = [
   { id: 'inspector', ru: 'Свойства', en: 'Properties' }, { id: 'theme', ru: 'Тема', en: 'Theme' }, { id: 'seo', ru: 'SEO', en: 'SEO' },
@@ -42,10 +46,10 @@ function Structure() {
   const page = site.pages.find((p) => p.id === pageId) ?? site.pages[0]!;
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const row = (id: string, label: string, sub: string, hidden?: boolean) => (
-    <li key={id}><button type="button" onClick={() => select(id)} className={cls('w-full rounded-lg px-3 py-2 text-left text-sm transition', sectionId === id ? 'bg-indigo-600/25 text-white ring-1 ring-indigo-500/60' : 'text-slate-300 hover:bg-slate-800', hidden && 'opacity-50')}><span className="block truncate">{label}</span><span className="block truncate text-[11px] text-slate-500">{sub}</span></button></li>
+    <li key={id}><button type="button" onClick={() => { select(id); if (phone()) window.dispatchEvent(new Event(SHOW_PANEL)); }} className={cls('w-full rounded-lg px-3 py-2 text-left text-sm transition', sectionId === id ? 'bg-indigo-600/25 text-white ring-1 ring-indigo-500/60' : 'text-slate-300 hover:bg-slate-800', hidden && 'opacity-50')}><span className="block truncate">{label}</span><span className="block truncate text-[11px] text-slate-500">{sub}</span></button></li>
   );
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <div className="border-b border-slate-800 p-3">
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Страницы', 'Pages')}</p>
         <ul className="max-h-[38vh] space-y-1 overflow-y-auto pr-1">
@@ -70,7 +74,7 @@ function Structure() {
         <Button size="sm" variant="ghost" className="mt-1" onClick={() => setPanel('settings')} title={T('Состав и порядок пунктов меню', 'Menu items and their order')}>☰ {T('Меню сайта', 'Site menu')}</Button>
         {pro ? <Button size="sm" variant="ghost" className="mt-1" onClick={async () => { const name = await workspaceDialog(T('Название страницы', 'Page name'), { text: true }) as string; if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button> : null}
       </div>
-      <div className="flex-1 overflow-y-auto p-3">
+      <div className="p-3 md:min-h-0 md:flex-1 md:overflow-y-auto">
         <p className="mb-1 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Секции страницы', 'Page sections')}</p>
         <p className="mb-2 text-[11px] text-slate-400">{T('Выберите секцию, чтобы изменить её тексты, фото и видимость в «Свойствах».', 'Pick a section to edit its text, photos and visibility in Properties.')}</p>
         <ul className="space-y-1">
@@ -114,6 +118,14 @@ export function Editor() {
   // On a phone the canvas starts at phone width (readable, real breakpoints); the switch stays available.
   useEffect(() => { if (window.innerWidth < 768 && getState().device === 1280) setDevice(390); }, []);
 
+  // A tapped photo or a section picked in Structure opens Properties on phones.
+  useEffect(() => {
+    const show = () => { if (phone()) setMobileTab('panel'); };
+    window.addEventListener(FOCUS_EVENT, show);
+    window.addEventListener(SHOW_PANEL, show);
+    return () => { window.removeEventListener(FOCUS_EVENT, show); window.removeEventListener(SHOW_PANEL, show); };
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement)?.closest?.('input,textarea,select')) return;
@@ -146,7 +158,7 @@ export function Editor() {
         <Button size="sm" onClick={() => { setPanel('export'); setMobileTab('panel'); }}>{T('Экспорт', 'Export')}</Button>
       </header>
       <div className="flex min-h-0 flex-1">
-        <aside className={cls('w-full shrink-0 border-r border-slate-800 bg-slate-900/40 md:block md:w-64', mobileTab === 'structure' ? 'block' : 'hidden')}><Structure /></aside>
+        <aside className={cls('min-h-0 w-full shrink-0 overflow-y-auto border-r border-slate-800 bg-slate-900/40 md:block md:w-64 md:overflow-hidden', mobileTab === 'structure' ? 'block' : 'hidden')}><Structure /></aside>
         <main className={cls('min-w-0 flex-1 md:block', mobileTab === 'canvas' ? 'block' : 'hidden')}><Canvas /></main>
         <aside className={cls('w-full shrink-0 flex-col border-l border-slate-800 bg-slate-900/40 md:flex md:w-[360px]', mobileTab === 'panel' ? 'flex' : 'hidden')}>
           <nav className="flex flex-wrap gap-1 border-b border-slate-800 p-2" aria-label="Panels">
@@ -156,7 +168,7 @@ export function Editor() {
         </aside>
       </div>
       <nav className="grid grid-cols-3 border-t border-slate-800 bg-slate-900 md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }} aria-label="Editor">
-        {([['structure', T('Структура', 'Structure')], ['canvas', T('Холст', 'Canvas')], ['panel', T('Панели', 'Panels')]] as const).map(([id, label]) => <button key={id} type="button" className={cls('py-3 text-xs font-semibold', mobileTab === id ? 'text-indigo-300' : 'text-slate-400')} onClick={() => setMobileTab(id)}>{label}</button>)}
+        {([['structure', T('Структура', 'Structure')], ['canvas', T('Холст', 'Canvas')], ['panel', T('Панели', 'Panels')]] as const).map(([id, label]) => <button key={id} type="button" aria-pressed={mobileTab === id} className={cls('py-3 text-xs font-semibold', mobileTab === id ? 'text-indigo-300' : 'text-slate-400')} onClick={() => setMobileTab(id)}>{label}</button>)}
       </nav>
     </div>
   );

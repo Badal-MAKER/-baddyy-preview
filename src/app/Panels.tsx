@@ -1,5 +1,6 @@
 /** Editor side panels. Every plan-gated action goes through `requireFeature` / <Gate> (entitlements). */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { FOCUS_EVENT, peekFocus, revealPath } from './focus';
 import {
   AiClient, AiError, AI_PRESETS, generateAdminSchema, generateAltTexts, generateSectionTexts, generateSeoMeta, langName, translateSite,
 } from '../ai';
@@ -123,7 +124,13 @@ export function DataPanel() {
   const locale = useApp((s) => s.locale);
   const mode = useApp((s) => s.mode);
   const lang = useApp((s) => s.lang);
-  const [colId, setColId] = useState(site.collections[0]?.id ?? '');
+  const [colId, setColId] = useState(() => { const f = peekFocus(); return f?.panel === 'data' ? f.collection : site.collections[0]?.id ?? ''; });
+  useEffect(() => {
+    const go = () => { const f = peekFocus(); if (f?.panel !== 'data') return; setColId(f.collection); revealPath(f.path); };
+    go();
+    window.addEventListener(FOCUS_EVENT, go);
+    return () => window.removeEventListener(FOCUS_EVENT, go);
+  }, []);
   const col = site.collections.find((c) => c.id === colId);
   const setCol = (next: typeof col) => {
     const current = getState().site;
@@ -133,6 +140,7 @@ export function DataPanel() {
   return (
     <div>
       <Section title={T('Коллекции (каталог, новости)', 'Collections (catalogue, news)')}>
+        <p className="mb-2 text-[11px] text-slate-400">{T('Карточки сайта — товары, проекты, услуги, новости. Откройте запись, чтобы поменять её тексты и фото. Быстрее всего — нажать на фото карточки на холсте.', 'Your site’s cards — products, projects, services, news. Open a record to change its text and photos. Quickest: tap a card photo on the canvas.')}</p>
         {site.collections.length ? <Select aria-label="Collection" value={colId} onChange={(e) => setColId(e.target.value)}>{site.collections.map((c) => <option key={c.id} value={c.id}>{t(c.label, locale) || c.id} ({c.items.length})</option>)}</Select> : <p className="text-xs text-slate-500">—</p>}
         {col ? (
           <div className="mt-3 space-y-2">
@@ -147,7 +155,7 @@ export function DataPanel() {
                     )) });
                     if (f.type === 'image' || (f.type === 'boolean' && !f.localized)) {
                       const label = t(f.label, locale) || f.key;
-                      return <FieldEditor key={f.key} def={{ key: f.key, kind: f.type, label: { en: label, ru: label } }}
+                      return <FieldEditor key={f.key} path={`${it.id}.${f.key}`} def={{ key: f.key, kind: f.type, label: { en: label, ru: label } }}
                         value={f.type === 'boolean' ? v === true || v === 'true' : v} onChange={setValue} site={site} locale={locale} lang={lang} pro={mode === 'pro'} />;
                     }
                     const val = f.localized ? ((v as Record<string, string> | undefined)?.[locale] ?? '') : v === undefined ? '' : String(v);
