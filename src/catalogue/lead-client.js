@@ -1,9 +1,30 @@
-// webstudio Baddyy — lead sender for catalogue templates with their own form scripts (VOLUME, B2B projects, CRUMB & FIELD).
-// The export marks the form with data-lead (form id from site.forms), data-lead-action (PHP api/form.php, Next /api/lead
-// or the form's own endpoint) and data-lead-csrf ('php': token in the page, 'fetch': token from GET). The studio preview
-// has no data-lead: baddyyLead returns null and the template keeps its demo flow.
+// webstudio Baddyy — lead sender for catalogue templates with their own form scripts (lead contract v1,
+// docs/LEAD-CONTRACT.md). The export marks the form with data-lead (form id from site.forms), data-lead-action
+// (PHP api/form.php, Next /api/lead or the form's own endpoint) and data-lead-csrf ('php': token in the page,
+// 'fetch': token from GET). The studio preview has no data-lead: baddyyLead returns null and the template keeps
+// its demo flow.
+//
+// Retry key: every request carries _key. It is kept in sessionStorage until the server confirms the request, so a
+// retry after a network failure (also after a reload) sends the same key and the server stores the lead only once.
+// Resolves to {ok: true, duplicate: boolean}; rejects with Error('off') when the form has no endpoint.
 window.baddyyLead = window.baddyyLead || (function () {
   var loaded = Math.floor(Date.now() / 1000);
+  var slot = function (id) { return 'wb-lead-key:' + location.pathname + ':' + id; };
+  var store = {
+    get: function (k) { try { return sessionStorage.getItem(k) || ''; } catch { return ''; } },
+    set: function (k, v) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch { /* storage blocked */ } },
+  };
+  var memory = {};
+  var newKey = function () {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+  };
+  var keyFor = function (id) {
+    var k = store.get(slot(id)) || memory[id] || newKey();
+    memory[id] = k; store.set(slot(id), k);
+    return k;
+  };
+  var done = function (id) { delete memory[id]; store.set(slot(id), ''); };
   return function (form, fields) {
     var id = form && form.getAttribute('data-lead');
     if (!id) return null;
@@ -14,6 +35,7 @@ window.baddyyLead = window.baddyyLead || (function () {
     Object.keys(fields || {}).forEach(function (key) { body.append(key, fields[key] == null ? '' : String(fields[key])); });
     body.append('_form', id);
     body.append('_ts', hidden('_ts') || String(loaded));
+    body.append('_key', keyFor(id));
     var trap = form.querySelector('input[name="website"]');
     body.append('website', trap ? trap.value : '');
     var mode = form.getAttribute('data-lead-csrf') || '';
@@ -27,7 +49,8 @@ window.baddyyLead = window.baddyyLead || (function () {
     }).then(function (r) {
       return r.json().catch(function () { return { ok: r.ok }; }).then(function (j) {
         if (!r.ok || j.ok === false) throw new Error(j.error || 'error');
-        return j;
+        done(id);
+        return { ok: true, duplicate: !!j.duplicate };
       });
     });
   };

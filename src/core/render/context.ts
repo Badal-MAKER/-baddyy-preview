@@ -1,6 +1,6 @@
-import type { LText, Page, Section, Site } from '../schema';
+import type { Form, LText, Page, Section, Site } from '../schema';
 import { t } from '../schema';
-import { raw, type AttrValue, type VNode } from './vnode';
+import { h, raw, type AttrValue, type VNode } from './vnode';
 
 /**
  * Where the markup goes:
@@ -38,6 +38,22 @@ export interface RenderCtx {
   str(value: LText | string | undefined): string;
   /** Heading level guard: exactly one H1 per page. */
   h1Used: boolean;
+  /**
+   * Lead contract v1 (docs/LEAD-CONTRACT.md): binds a template's own form to the site's lead pipeline.
+   * Null in the studio preview (the template keeps its demo flow) or when site.forms has no such form.
+   */
+  lead(formId: string): LeadBinding | null;
+}
+
+/** What a template puts on its own form to send real requests (lead-client.js reads these attributes). */
+export interface LeadBinding {
+  form: Form;
+  /** Always true: the page is a real export, texts must not call the request a demo. */
+  live: true;
+  /** data-lead, data-lead-action, data-lead-csrf — spread onto the <form>. */
+  attrs: Record<string, string>;
+  /** Hidden inputs to place inside the form: PHP CSRF token and load time, and the honeypot. */
+  hidden: VNode[];
 }
 
 export const phpString = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
@@ -111,6 +127,21 @@ export function createCtx(site: Site, page: Page, opts: RenderOptions): RenderCt
       const out: Record<string, string> = {};
       if (ctx.editable) out['data-wb-field'] = `${s.id}|${path}`;
       return out;
+    },
+    lead(formId) {
+      if (opts.target === 'preview') return null;
+      const form = site.forms.find((f) => f.id === formId);
+      if (!form) return null;
+      const php = opts.target === 'php';
+      const attrs: Record<string, string> = {
+        'data-lead': form.id,
+        'data-lead-action': php ? '/api/form.php' : opts.target === 'next' ? '/api/lead' : form.endpoint,
+      };
+      if (php) attrs['data-lead-csrf'] = 'php';
+      else if (opts.target === 'next') attrs['data-lead-csrf'] = 'fetch';
+      const hidden: VNode[] = [h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', hidden: true, 'aria-hidden': 'true' })];
+      if (php) hidden.unshift(raw('<input type="hidden" name="_csrf" value="<?= wb_e(wb_csrf_token()) ?>"><input type="hidden" name="_ts" value="<?= time() ?>">'));
+      return { form, live: true, attrs, hidden };
     },
   };
   return ctx;

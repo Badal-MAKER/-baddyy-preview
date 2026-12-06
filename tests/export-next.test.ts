@@ -58,7 +58,9 @@ const base = `http://127.0.0.1:${port}`;
 let server: ChildProcess | undefined;
 
 describe.runIf(RUN)('Next.js export (real build)', () => {
-  afterAll(() => { server?.kill(); });
+  // npx starts next-server as a child: stop the whole process group, or the server outlives the test and holds its port.
+  const stop = () => { try { if (server?.pid) process.kill(-server.pid); } catch { /* already stopped */ } };
+  afterAll(stop);
 
   it('npm install + next build succeed', () => {
     writeFileMap(dir, result.files, ['node_modules']);
@@ -69,7 +71,7 @@ describe.runIf(RUN)('Next.js export (real build)', () => {
   }, 900_000);
 
   it('serves pages, SEO routes, lead API and admin', async () => {
-    server = spawn('npx', ['next', 'start', '-p', String(port), '-H', '127.0.0.1'], { cwd: dir, stdio: 'ignore', env: { ...process.env, NODE_ENV: 'production', WB_INSECURE_COOKIES: '1' } });
+    server = spawn('npx', ['next', 'start', '-p', String(port), '-H', '127.0.0.1'], { cwd: dir, stdio: 'ignore', detached: true, env: { ...process.env, NODE_ENV: 'production', WB_INSECURE_COOKIES: '1' } });
     for (let i = 0; i < 100; i++) { try { await fetch(base + '/'); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
     const home = await (await fetch(base + '/')).text();
     expect(home).toContain('<h1');
@@ -144,9 +146,9 @@ describe.runIf(RUN)('Next.js export (real build)', () => {
     hero.props.heading.en = 'Edited in admin and kept';
     writeFileSync(join(dir, 'data/content.json'), JSON.stringify(seed)); // exactly what saveSite() writes
     expect(await (await fetch(base + '/')).text()).toContain('Edited in admin and kept');
-    server?.kill();
+    stop();
     await new Promise((r) => setTimeout(r, 800));
-    server = spawn('npx', ['next', 'start', '-p', String(port), '-H', '127.0.0.1'], { cwd: dir, stdio: 'ignore', env: { ...process.env, NODE_ENV: 'production', WB_INSECURE_COOKIES: '1' } });
+    server = spawn('npx', ['next', 'start', '-p', String(port), '-H', '127.0.0.1'], { cwd: dir, stdio: 'ignore', detached: true, env: { ...process.env, NODE_ENV: 'production', WB_INSECURE_COOKIES: '1' } });
     for (let i = 0; i < 100; i++) { try { await fetch(base + '/'); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
     expect(await (await fetch(base + '/')).text()).toContain('Edited in admin and kept');
   }, 120_000);

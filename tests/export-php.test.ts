@@ -7,6 +7,7 @@ import { templateById } from '../src/core';
 import '../src/catalogue';
 import { exportPhp } from '../src/export/php';
 import { writeFileMap } from './helpers/fs';
+import { freePort } from './helpers/port';
 
 const hasPhp = (() => { try { execFileSync('php', ['-v']); return true; } catch { return false; } })();
 const dir = resolve('.e2e/php');
@@ -144,11 +145,13 @@ describe.runIf(hasPhp)('PHP export: property request form → api/form.php → /
   for (const id of ['common-hours', 'dockline'] as const) {
     describe(id, () => {
       const pdir = resolve(`.e2e/php-${id}`);
-      const pport = 19000 + (id === 'dockline' ? 200 : 0) + Math.floor(Math.random() * 200);
-      const pbase = `http://127.0.0.1:${pport}`;
+      let pport = 0;
+      let pbase = '';
       let pserver: ChildProcess | undefined;
       let setupToken = '';
       beforeAll(async () => {
+        pport = await freePort();
+        pbase = `http://127.0.0.1:${pport}`;
         const site = templateById(id)!.build();
         site.meta.baseUrl = 'https://www.example.com';
         site.admin.enabled = true;
@@ -216,12 +219,14 @@ describe.runIf(hasPhp)('PHP export: template request forms (lead-client) → api
   for (const [id, formId] of [['volume-studio', 'volume-request'], ['fieldstand-exhibits', 'project-request'], ['gridform-energy', 'project-request']] as const) {
     describe(id, () => {
       const pdir = resolve(`.e2e/php-${id}`);
-      const pport = 19400 + Math.floor(Math.random() * 400);
-      const pbase = `http://127.0.0.1:${pport}`;
+      let pport = 0;
+      let pbase = '';
       let pserver: ChildProcess | undefined;
       let setupToken = '';
       let requestPath = '';
       beforeAll(async () => {
+        pport = await freePort();
+        pbase = `http://127.0.0.1:${pport}`;
         const site = templateById(id)!.build();
         site.meta.baseUrl = 'https://www.example.com';
         site.admin.enabled = true;
@@ -270,8 +275,8 @@ describe.runIf(hasPhp)('PHP export: template request forms (lead-client) → api
 /** Lead contract v1, step 2: retry key (_key, 24 h), notification status ok | failed | off in /admin and CSV, _raw hidden. */
 describe.runIf(hasPhp)('PHP export: lead contract v1 — retry key and notification status', () => {
   const pdir = resolve('.e2e/php-contract');
-  const pport = 19820 + Math.floor(Math.random() * 100);
-  const pbase = `http://127.0.0.1:${pport}`;
+  let pport = 0;
+  let pbase = '';
   const mailExit = join(pdir, '..', 'php-contract-mail-exit');
   let pserver: ChildProcess | undefined;
   let setupToken = '';
@@ -292,6 +297,8 @@ describe.runIf(hasPhp)('PHP export: lead contract v1 — retry key and notificat
     return { status: r.status, json: await r.json() };
   };
   beforeAll(async () => {
+        pport = await freePort();
+        pbase = `http://127.0.0.1:${pport}`;
     const site = templateById('volume-studio')!.build();
     site.meta.baseUrl = 'https://www.example.com';
     site.admin.enabled = true;

@@ -3,6 +3,13 @@
 // опубликованной версии (main). Все остальные файлы всех шаблонов по-прежнему сверяются байт в байт; любое
 // другое изменение (или иная версия этих файлов) роняет тест. При пересборке эталонов файл удаляется.
 import { NEXT_DATA_NOTE } from '../../src/export/next';
+import SITE_JS_NEW from '../../src/export/assets/site.js?raw';
+import CONTEXT_NEW from '../../src/core/render/context.ts?raw';
+import SITE_JS_OLD from './pending/site.js.txt?raw';
+import CONTEXT_OLD from './pending/context.ts.txt?raw';
+
+/** Shared sources that are copied into exports (also inside larger files, e.g. Next public/site.js): new → published copy. */
+const COPIED: [string, string][] = [[SITE_JS_NEW, SITE_JS_OLD], [CONTEXT_NEW, CONTEXT_OLD]];
 
 /** export path → { new sha256 (reviewed): published sha256 } */
 const SHARED: Record<string, Record<string, string>> = {
@@ -19,6 +26,7 @@ const SHARED: Record<string, Record<string, string>> = {
 export function publishedHash(target: string, path: string, content: string | Uint8Array, hash: (v: string | Uint8Array) => string): string {
   // Next.js README: the persistent-disk line (Step 2) is the only addition.
   if (target === 'next' && path === 'README.md' && typeof content === 'string') return hash(content.replace(NEXT_DATA_NOTE, ''));
+  if (typeof content === 'string') for (const [now, published] of COPIED) if (content.includes(now)) content = content.split(now).join(published);
   const own = hash(content);
   return SHARED[path]?.[own] ?? own;
 }

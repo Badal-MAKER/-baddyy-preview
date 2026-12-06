@@ -202,4 +202,4 @@ function splitSeo(src: string): [string, string] {
 }
 
 /** README line: where leads and runtime data live (lead contract v1). */
-export const NEXT_DATA_NOTE = '- Leads (`data/leads.json`), runtime edits and users are stored in `data/` (or `WB_DATA_DIR`). Hosting needs a persistent disk (VPS, Docker volume): on read-only or serverless hosting (e.g. Vercel) new leads are lost. Back up `data/` regularly.\n';
+export const NEXT_DATA_NOTE = '- Leads (`data/leads.json`), runtime edits and users are stored in `data/` (or `WB_DATA_DIR`). Hosting needs a persistent disk (VPS, Docker volume): on read-only or serverless hosting (e.g. Vercel) new leads are lost. Back up `data/` regularly.\n- Notifications: Telegram and/or webhook (set in /admin → Integrations). This export has no mail transport: a form with notifyEmail shows the e-mail notification as "Not delivered" in /admin; the lead itself is always saved.\n';
