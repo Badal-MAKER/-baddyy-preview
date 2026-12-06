@@ -18,6 +18,7 @@ if (import.meta.env.MODE === 'test') await loadRuntime();
 export const volumePageCount = 25;
 export const volumeStudio: TemplateInfo = {
   id, category: 'b2b', name: { en: 'VOLUME STUDIO', ru: 'VOLUME STUDIO' },
+  lead: { formId: 'volume-request' },
   description: {
     en: 'Film stages, equipment and production services with a complete shift planner.',
     ru: 'Павильоны, техника и услуги с конструктором съёмочной смены.',

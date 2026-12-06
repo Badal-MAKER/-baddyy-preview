@@ -31,13 +31,29 @@ export interface TemplateDecl {
   noHeader?: boolean;
 }
 
+/** Export formats a template supports (docs/LEAD-CONTRACT.md). */
+export type ExportTarget = 'html' | 'php' | 'next';
+export const ALL_EXPORTS: readonly ExportTarget[] = ['html', 'php', 'next'];
+
+/** Lead contract v1: the form in site.forms whose requests reach /admin (docs/LEAD-CONTRACT.md). */
+export interface TemplateLead {
+  formId: string;
+}
+
 export interface TemplateInfo {
   id: string;
   category: 'b2b' | 'saas' | 'ecommerce' | 'realestate' | 'agency' | 'horeca' | 'medical' | 'landing' | 'education' | 'media' | 'events' | 'portfolio' | 'linkinbio';
   name: { ru: string; en: string };
   description: { ru: string; en: string };
   build: (opts?: { locales?: string[]; name?: string }) => Site;
+  /** Lead contract v1: set on templates whose own scripts send requests (calculators, booking, orders). */
+  lead?: TemplateLead;
+  /** Supported export formats; omitted = all three. */
+  exports?: readonly ExportTarget[];
 }
+
+/** Export formats of a template (all three unless the template narrows them). */
+export const templateExports = (t: Pick<TemplateInfo, 'exports'>): readonly ExportTarget[] => t.exports ?? ALL_EXPORTS;
 
 export const contactForm = (L: Tx, extra: Form['fields'] = []): Form => ({
   id: 'contact',

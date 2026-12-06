@@ -19,6 +19,7 @@ export function isB2bProjectTemplate(id: string | undefined) {
 
 export const fieldstandExhibits: TemplateInfo = {
   id: fieldstandId, category: 'b2b', name: { en: 'FIELDSTAND EXHIBITS', ru: 'FIELDSTAND EXHIBITS' },
+  lead: { formId: 'project-request' },
   description: {
     en: 'Exhibition stand systems, project gallery and a staged project brief with a demo quote.',
     ru: 'Выставочные стенды, галерея проектов и пошаговый бриф с демонстрационной сметой.',
@@ -31,6 +32,7 @@ export const fieldstandExhibits: TemplateInfo = {
 
 export const gridformEnergy: TemplateInfo = {
   id: gridformId, category: 'b2b', name: { en: 'GRIDFORM ENERGY', ru: 'GRIDFORM ENERGY' },
+  lead: { formId: 'project-request' },
   description: {
     en: 'Commercial solar and storage with a multi-site scenario calculator and assessment requests.',
     ru: 'Солнечная генерация и накопители, сравнение объектов и заявки на обследование.',

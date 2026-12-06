@@ -19,6 +19,7 @@ export const propertyTemplates: TemplateInfo[] = [
   ['dockline', 'DOCKLINE', 'Industrial properties, a site requirements check and broker viewing requests.', 'Склады и производственные площадки, проверка требований и заявки на осмотр.'],
 ].map(([id,name,en,ru]) => ({
   id:id!,category:'realestate',name:{en:name!,ru:name!}, description:{en:en!,ru:ru!},
+  lead:{formId:'property-request'},
   build(options) {
     if (!runtime) throw new Error('Property template resources have not loaded');
     return runtime.buildProperty(id!, options);
