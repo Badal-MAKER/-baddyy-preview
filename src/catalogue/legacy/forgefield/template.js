@@ -59,8 +59,14 @@ export function registerForgefield(core) {
     },
   };
   const original=renderers.hero;
-  const render=createForgefieldRenderer(h,raw,css,lead.withClient(forgefieldScript),photo);
-  renderers.hero=(section,context)=>section.variant===id?render(section,context):original(section,context);
+  // The photo arrives after start-up (production loads template photos on demand), so the renderer is
+  // rebuilt once it changes instead of keeping the empty placeholder it saw at install time.
+  let render=null,seen=null;
+  renderers.hero=(section,context)=>{
+    if(section.variant!==id) return original(section,context);
+    if(seen!==photo){seen=photo;render=createForgefieldRenderer(h,raw,css,lead.withClient(forgefieldScript),photo);}
+    return render(section,context);
+  };
   sections.hero.variants.push(id);
   const first=catalogue.findIndex(item=>item.category==='b2b');
   catalogue.splice(first<0?catalogue.length:first,0,template);

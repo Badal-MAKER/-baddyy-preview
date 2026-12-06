@@ -6,7 +6,7 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { B64, isWebp, joinBase64, mediaExt, photoModule, PHOTO_PLACEHOLDER } from '../build/external-photos';
 import { PHOTO_PLACEHOLDER as RUNTIME_PLACEHOLDER } from '../src/catalogue/photo-loader';
-import { TEMPLATES } from '../src/core';
+import { renderDocument, TEMPLATES } from '../src/core';
 import '../src/catalogue';
 
 const root = join(import.meta.dirname, '..');
@@ -35,7 +35,10 @@ describe('photo map', () => {
     expect(owner.size).toBeGreaterThan(100);
     const map: Record<string, string[]> = {};
     for (const template of TEMPLATES) {
-      const json = JSON.stringify([template.build({ locales: ['ru', 'en'] }), template.build({ locales: ['en', 'ru'] })]);
+      const sites = [template.build({ locales: ['ru', 'en'] }), template.build({ locales: ['en', 'ru'] })];
+      // Rendered pages too: some templates keep a photo in their own layout code, not in the site data.
+      const pages = sites.flatMap((site) => site.pages.map((page) => renderDocument(site, page, { target: 'html', locale: site.meta.defaultLocale })));
+      const json = JSON.stringify(sites) + pages.join('');
       const used = new Set<string>();
       for (const run of json.match(/[A-Za-z0-9+/]{1000,}={0,2}/g) ?? []) { const key = owner.get(run); if (key) used.add(key); }
       map[template.id] = [...used].sort();

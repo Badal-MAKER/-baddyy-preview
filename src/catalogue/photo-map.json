@@ -8,7 +8,9 @@
  "volume-studio": [
   "src/catalogue/volume/photos.js"
  ],
- "forgefield": [],
+ "forgefield": [
+  "src/catalogue/legacy/forgefield/photo.js"
+ ],
  "mendeleev-trade": [],
  "b2b-meridian-commodities": [
   "src/catalogue/legacy/meridian/documents.js",
