@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { currentUser, users } from '@/lib/auth';
-import { getSite, listBackups, readJson, type LogEntry } from '@/lib/content';
+import { catalogueOutdated, getSite, listBackups, readJson, type LogEntry } from '@/lib/content';
 import { formLabels, integrations, LEAD_STATUSES, notifySummary, type Lead } from '@/lib/leads';
 import { CONFIG } from '@/lib/config';
 import type { LText, Section } from '@/lib/core/schema';
@@ -53,6 +53,7 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
   else if (ADMIN_ONLY.includes(p) && user.role !== 'admin') p = 'forbidden';
   const site = await getSite();
   const locales = site.meta.locales;
+  const outdated = user?.role === 'admin' && await catalogueOutdated();
 
   const shell = (title: string, body: React.ReactNode) => (
     <div className="adm">
@@ -72,6 +73,13 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
         <main className={user ? 'adm-main' : 'adm-main narrow'}>
           {ok ? <p className="flash" role="status">{T('Saved. A backup was created automatically.', 'Сохранено. Резервная копия создана автоматически.')}</p> : null}
           {err ? <p className="err" role="alert">{({ token: T('Invalid setup token.', 'Неверный код установки.'), auth: T('Wrong login or password.', 'Неверный логин или пароль.'), rate: T('Too many attempts. Try again in 15 minutes.', 'Слишком много попыток. Повторите через 15 минут.'), input: T('Check login (3–40 chars), password (12+) and role.', 'Проверьте логин (3–40 символов), пароль (12+) и роль.'), missing: T('Backup not found.', 'Бэкап не найден.') } as Record<string, string>)[err] ?? err}</p> : null}
+          {outdated ? (
+            <form action={A.catalogueApply} className="card notice">
+              <p><strong>{T('A new catalogue version from the editor is available', 'Есть новая версия каталога из редактора')}</strong></p>
+              <p className="muted">{T('A backup is made first. Leads, users and integrations are kept. Content edited in /admin (texts, prices, items, SEO) is replaced with the editor version.', 'Перед применением создаётся резервная копия. Заявки, пользователи и интеграции сохраняются. Содержимое, изменённое в /admin (тексты, цены, позиции, SEO), будет заменено версией из редактора.')}</p>
+              <button>{T('Apply', 'Применить')}</button>
+            </form>
+          ) : null}
           <h1>{title}</h1>
           {body}
         </main>

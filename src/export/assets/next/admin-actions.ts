@@ -6,7 +6,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
-import { backup, getSite, log, restoreBackup, saveSite, sha256, updateJson, writeJson } from '@/lib/content';
+import { applyCatalogue, backup, getSite, log, restoreBackup, saveSite, sha256, updateJson, writeJson } from '@/lib/content';
 import { currentUser, endSession, hashPassword, rateLimit, saveUsers, startSession, users, verifyPassword, type Role, type User } from '@/lib/auth';
 import { forwardLead, integrations, LEAD_STATUSES, type Lead } from '@/lib/leads';
 import { CONFIG } from '@/lib/config';
@@ -201,4 +201,13 @@ export async function backups(fd: FormData) {
   if (s(fd, 'action') === 'create') { await backup('manual'); await log(u.login, 'backup', 'manual'); }
   if (s(fd, 'action') === 'restore') { const ok = await restoreBackup(s(fd, 'name')); await log(u.login, 'restore', s(fd, 'name')); revalidatePath('/', 'layout'); if (!ok) redirect('/admin?p=backups&e=missing'); }
   redirect('/admin?p=backups&ok=1');
+}
+
+/** Lead contract v1, step 6: apply the exported catalogue (admin only, automatic backup first). */
+export async function catalogueApply() {
+  const u = await need('admin');
+  const name = await applyCatalogue();
+  await log(u.login, 'catalogue apply', name);
+  revalidatePath('/', 'layout');
+  redirect('/admin?ok=1');
 }

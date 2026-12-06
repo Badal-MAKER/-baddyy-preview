@@ -64,10 +64,41 @@ export async function saveSite(site: Site, user: string, action: string, detail 
   const r = parseSite(site);
   if (!r.ok) throw new Error('Refusing to save invalid content: ' + (r.issues[0]?.message ?? ''));
   await withLock('content.json', async () => {
+    // First /admin edit: remember which exported catalogue this content starts from (step 6).
+    if (!existsSync(LIVE())) await writeJson('catalogue.json', { version: await seedVersion() });
     await backup('auto');
     await writeJson('content.json', { ...r.site, meta: { ...r.site.meta, updatedAt: new Date().toISOString() } });
   });
   await log(user, action, detail);
+}
+
+// Lead contract v1, step 6 (owner's variant A). After the first /admin edit data/content.json replaces the
+// exported content, so a re-export does not reach the live site. /admin offers to apply the newer export.
+
+/** Version of the exported content (content/site.json). */
+export async function seedVersion(): Promise<string> { return sha256(await fs.readFile(SEED, 'utf8')).slice(0, 16); }
+
+/** True when /admin edits exist and were made on another (or an unknown) exported version. */
+export async function catalogueOutdated(): Promise<boolean> {
+  if (!existsSync(LIVE())) return false;
+  return (await readJson<{ version?: string }>('catalogue.json', {})).version !== await seedVersion();
+}
+
+/**
+ * Apply the exported content: automatic backup first, then content/site.json replaces data/content.json
+ * (all /admin content edits). Leads, users, integrations and logs are separate files and stay.
+ */
+export async function applyCatalogue(): Promise<string> {
+  return withLock('content.json', async () => {
+    const name = await backup('before-catalogue');
+    const r = parseSite(JSON.parse(await fs.readFile(SEED, 'utf8')));
+    if (!r.ok) throw new Error('content/site.json is invalid');
+    const keep = await readJson<{ gaId?: string; gtmId?: string; webhookUrl?: string }>('integrations.json', {});
+    const integrations = { ...r.site.integrations, ...(keep.gaId !== undefined ? { gaId: keep.gaId } : {}), ...(keep.gtmId !== undefined ? { gtmId: keep.gtmId } : {}), ...(keep.webhookUrl !== undefined ? { webhookUrl: keep.webhookUrl } : {}) };
+    await writeJson('content.json', { ...r.site, integrations });
+    await writeJson('catalogue.json', { version: await seedVersion() });
+    return name;
+  });
 }
 
 export async function backup(label: string): Promise<string> {

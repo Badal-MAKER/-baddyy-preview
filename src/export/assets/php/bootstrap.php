@@ -263,7 +263,7 @@ function wb_store(): WbStore {
     $fresh = !$json;
     $store = new WbJsonStore(WB_DATA . '/store.json');
   }
-  if ($fresh) wb_seed($store);
+  if ($fresh) { wb_seed($store); $store->set('sys.catalogue.version', wb_catalogue_version()); }
   return $store;
 }
 
@@ -275,6 +275,39 @@ function wb_seed(WbStore $s): void {
   }
   if ($s instanceof WbJsonStore) $s->seed($items);
   else foreach ($items as $item) $s->saveItem($item);
+}
+
+// ------------------------------------------------------------------ catalogue version (lead contract v1, step 6)
+// A re-export with data/ kept does not replace collections or /admin text edits. The export's catalogue
+// (collections, page texts, page list) has a version; /admin offers to apply a newer one.
+
+/** Version of the catalogue shipped by this build. */
+function wb_catalogue_version(): string {
+  $h = '';
+  foreach (['collections.json', 'texts.json', 'pages.json'] as $f) { $p = WB_DATA . '/' . $f; $h .= is_file($p) ? sha1_file($p) : '-'; }
+  return substr(sha1($h), 0, 16);
+}
+
+/** True when the store holds another (or an unknown, pre-versioning) catalogue than this build. */
+function wb_catalogue_outdated(): bool {
+  return wb_store()->get('sys.catalogue.version') !== wb_catalogue_version();
+}
+
+/**
+ * Apply the build's catalogue: automatic backup first, then collection items from the export replace the
+ * stored ones and /admin text and SEO edits (t.*) are removed. Leads, users, integrations and other settings stay.
+ * Returns the backup name.
+ */
+function wb_catalogue_apply(): string {
+  $backup = wb_backup('before-catalogue');
+  $s = wb_store();
+  foreach ((wb_json('collections.json') ?? []) as $c) {
+    foreach ($s->items($c['id']) as $it) $s->deleteItem($c['id'], $it['id']);
+    foreach ($c['items'] as $it) $s->saveItem(['id' => $it['id'], 'collection' => $c['id'], 'slug' => $it['slug'], 'data' => $it['data'], 'publishedAt' => $it['publishedAt'] ?? null, 'draft' => $it['draft'] ?? false]);
+  }
+  foreach (array_keys($s->overrides()) as $k) if (str_starts_with((string)$k, 't.')) $s->set((string)$k, null);
+  $s->set('sys.catalogue.version', wb_catalogue_version());
+  return $backup;
 }
 
 // ------------------------------------------------------------------ backups (auto-backup + rollback)
