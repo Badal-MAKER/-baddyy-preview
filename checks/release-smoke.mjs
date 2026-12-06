@@ -80,13 +80,13 @@ async function checkStorageStalls(browser, url) {
   await context.route(/^https:/, route => route.abort());
   try {
     const page = await context.newPage();
-    await page.route('**/assets/index-BBk28tvN.js', route => route.abort());
+    await page.route('**/assets/index-MkO9m_-W.js', route => route.abort());
     await page.goto(url, {waitUntil:'domcontentloaded'});
     const startup = page.locator('#baddyy-startup');
     await startup.getByText('Opening Baddyy…', {exact:true}).waitFor();
     assert.equal(await page.locator('body').evaluate(body=>getComputedStyle(body).backgroundColor),'rgb(255, 255, 255)');
     await startup.getByRole('link',{name:/Retry/}).waitFor({timeout:10000});
-    await page.unroute('**/assets/index-BBk28tvN.js');
+    await page.unroute('**/assets/index-MkO9m_-W.js');
 
     await page.addInitScript(() => {
       const open = IDBFactory.prototype.open;
@@ -460,7 +460,7 @@ try {
   const theme = page.getByRole('button', { name: 'Theme', exact: true });
   const seo = page.getByRole('button', { name: 'SEO', exact: true });
   const menu = page.getByRole('button', { name: /Site menu/ });
-  const font = page.getByRole('combobox', { name: 'font heading', exact: true });
+  const font = page.getByRole('combobox', { name: 'Heading font', exact: true });
   const description = 'Release check: edited search description.';
   const menuLabel = 'Release check navigation';
 

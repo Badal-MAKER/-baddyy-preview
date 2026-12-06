@@ -49,12 +49,12 @@ try {
   await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();
   const tabs = page.getByRole('navigation',{name:'Editor',exact:true});
   await tabs.waitFor();
-  assert.equal(await page.getByRole('button',{name:'Beginner',exact:true}).getAttribute('aria-pressed'),'true');
+  assert.equal(await page.getByRole('button',{name:'Simple start',exact:true}).getAttribute('aria-pressed'),'true');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),390);
 
-  await page.getByRole('button',{name:'Pro',exact:true}).click();
+  await page.getByRole('button',{name:'Flexible editing',exact:true}).click();
   await plans.waitFor();
-  assert.equal(await page.getByRole('button',{name:'Beginner',exact:true}).getAttribute('aria-pressed'),'true');
+  assert.equal(await page.getByRole('button',{name:'Simple start',exact:true}).getAttribute('aria-pressed'),'true');
   await page.keyboard.press('Escape');
   await plans.waitFor({state:'hidden'});
 
