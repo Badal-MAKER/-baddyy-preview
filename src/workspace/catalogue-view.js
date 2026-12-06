@@ -8,7 +8,7 @@ import { ru as objectRu } from '../catalogue/legacy/object-mobile/ru.js';
 import { FieldStandardDemo } from '../catalogue/legacy/field-standard/demo.js';
 import { pages as fieldPages } from '../catalogue/legacy/field-standard/catalogue.js';
 import { forgefieldPages } from '../catalogue/legacy/forgefield/template.js';
-import { WorkspaceMode, applyWorkspaceMode } from './workspace-mode.js';
+import { WorkspaceMode, applyWorkspaceMode, canUseFlexible } from './workspace-mode.js';
 import { morphOpen, morphSettle, morphHome } from './morph.js';
 import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
 import { previewMetadata as agencyPreviews } from '../catalogue/legacy/agency/preview-metadata.js';
@@ -363,6 +363,12 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
   const useTemplate = template => selectTemplate(template);
   const selectMode = async mode => {
     if (!selectedTemplate || inProgress.current) return;
+    // Без тарифа Pro/Studio закрываем окно выбора (оно в верхнем слое) и показываем тарифы, проект не создаём.
+    if (mode === 'pro' && !canUseFlexible()) {
+      selectTemplate(null);
+      await applyWorkspaceMode('pro');
+      return;
+    }
     inProgress.current = true;
     setCreating(true);
     try {

@@ -224,8 +224,10 @@ export function Inspector() {
           <div className="flex gap-1">
             <Button size="sm" variant="ghost" aria-label="Up" onClick={() => update(moveSection(site, s.id, -1))}>↑</Button>
             <Button size="sm" variant="ghost" aria-label="Down" onClick={() => update(moveSection(site, s.id, 1))}>↓</Button>
-            <Button size="sm" variant="ghost" aria-label="Duplicate" onClick={() => update(duplicateSection(site, s.id))}>⧉</Button>
-            <Button size="sm" variant="ghost" aria-label="Delete" onClick={() => { update(removeSection(site, s.id)); select(null); }}>🗑</Button>
+            {pro ? <>
+              <Button size="sm" variant="ghost" aria-label="Duplicate" onClick={() => update(duplicateSection(site, s.id))}>⧉</Button>
+              <Button size="sm" variant="ghost" aria-label="Delete" onClick={() => { update(removeSection(site, s.id)); select(null); }}>🗑</Button>
+            </> : null}
           </div>
         ) : null}
       </div>
@@ -237,12 +239,12 @@ export function Inspector() {
       ) : null}
       {myNotes.length ? <div className="space-y-1 border-b border-slate-800 px-4 py-3">{myNotes.slice(0, 6).map((n, i) => <p key={i} className={cls('text-[11px]', n.level === 'fixed' ? 'text-emerald-300' : 'text-amber-300')}>{n.level === 'fixed' ? '✓' : '!'} {n.message}</p>)}</div> : null}
       <Group title={lang === 'ru' ? 'Содержимое' : 'Content'}>
-        {layouts.length > 1 ? <Field label={lang === 'ru' ? 'Вариант раскладки' : 'Layout variant'}>{(id) => <Select id={id} value={s.variant} onChange={(e) => set({ variant: e.target.value })}>{layouts.map((v) => <option key={v}>{v}</option>)}</Select>}</Field> : null}
-        {meta.fields.map((f) => <FieldEditor key={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
+        {pro && layouts.length > 1 ? <Field label={lang === 'ru' ? 'Вариант раскладки' : 'Layout variant'}>{(id) => <Select id={id} value={s.variant} onChange={(e) => set({ variant: e.target.value })}>{layouts.map((v) => <option key={v}>{v}</option>)}</Select>}</Field> : null}
+        {meta.fields.filter((f) => !f.variants || f.variants.includes(s.variant)).map((f) => <FieldEditor key={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
       </Group>
       <Group title={lang === 'ru' ? 'Оформление' : 'Style'}>
         <Field label={lang === 'ru' ? 'Фон' : 'Background'}>{(id) => <Select id={id} value={s.style.background} onChange={(e) => set({ style: { ...s.style, background: e.target.value as Section['style']['background'] } })}>{['background', 'surface', 'primary', 'secondary', 'dark'].map((b) => <option key={b}>{b}</option>)}</Select>}</Field>
-        {meta.columns[1] > 1 && s.type !== 'columns' ? <Field label={`${lang === 'ru' ? 'Колонки на десктопе' : 'Desktop columns'}: ${s.style.columns}`} hint={lang === 'ru' ? 'На телефонах сетка автоматически перестраивается в 1–2 колонки.' : 'On phones the grid collapses to 1–2 columns automatically.'}>{(id) => <input id={id} type="range" className="w-full accent-indigo-500" min={pro ? 1 : meta.columns[0]} max={pro ? 6 : meta.columns[1]} value={s.style.columns} onChange={(e) => set({ style: { ...s.style, columns: Number(e.target.value) } })} />}</Field> : null}
+        {pro && meta.columns[1] > 1 && s.type !== 'columns' ? <Field label={`${lang === 'ru' ? 'Колонки на десктопе' : 'Desktop columns'}: ${s.style.columns}`} hint={lang === 'ru' ? 'На телефонах сетка автоматически перестраивается в 1–2 колонки.' : 'On phones the grid collapses to 1–2 columns automatically.'}>{(id) => <input id={id} type="range" className="w-full accent-indigo-500" min={pro ? 1 : meta.columns[0]} max={pro ? 6 : meta.columns[1]} value={s.style.columns} onChange={(e) => set({ style: { ...s.style, columns: Number(e.target.value) } })} />}</Field> : null}
         {pro ? (
           <>
             <Field label={lang === 'ru' ? 'Вертикальные отступы' : 'Vertical padding'}>{(id) => <Select id={id} value={s.style.paddingY} onChange={(e) => set({ style: { ...s.style, paddingY: e.target.value as Section['style']['paddingY'] } })}>{['none', 'sm', 'md', 'lg', 'xl'].map((b) => <option key={b}>{b}</option>)}</Select>}</Field>
@@ -251,6 +253,7 @@ export function Inspector() {
           </>
         ) : null}
         <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={s.hidden} onChange={(e) => set({ hidden: e.target.checked })} />{lang === 'ru' ? 'Скрыть секцию' : 'Hide section'}</label>
+        {pro ? <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={!!s.style.responsive?.phone?.hidden} onChange={(e) => set({ style: { ...s.style, responsive: { ...s.style.responsive, phone: { ...s.style.responsive?.phone, hidden: e.target.checked || undefined } } } })} />{lang === 'ru' ? 'Скрыть на телефоне' : 'Hide on phones'}</label> : null}
       </Group>
       {pro ? (
         <Group title={lang === 'ru' ? 'Атрибуты (Профи)' : 'Attributes (Pro)'}>

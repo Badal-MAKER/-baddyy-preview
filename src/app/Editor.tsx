@@ -35,6 +35,8 @@ function Structure() {
   const sectionId = useApp((s) => s.sectionId);
   const locale = useApp((s) => s.locale);
   const lang = useApp((s) => s.lang);
+  // «Простой старт»: только содержимое, порядок и видимость. Добавлять, удалять и дублировать страницы и секции — в «Гибкой настройке».
+  const pro = useApp((s) => s.mode) === 'pro';
   const [adding, setAdding] = useState(false);
   const [dialog, setDialog] = useState<PageDialog>(null);
   const page = site.pages.find((p) => p.id === pageId) ?? site.pages[0]!;
@@ -54,19 +56,19 @@ function Structure() {
                 <div className="mt-1 flex flex-wrap gap-0.5 pl-2" role="group" aria-label={T('Действия со страницей', 'Page actions')}>
                   <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'rename', pageId: p.id })} aria-label={T('Переименовать страницу', 'Rename page')} title={T('Переименовать', 'Rename')}>✎</Button>
                   {p.slug ? <>
-                    <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'url', pageId: p.id })} aria-label={T('Изменить URL', 'Change URL')} title="URL">🔗</Button>
+                    {pro ? <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'url', pageId: p.id })} aria-label={T('Изменить URL', 'Change URL')} title="URL">🔗</Button> : null}
                     <Button size="sm" variant="ghost" disabled={pi <= 1} onClick={() => update(movePage(site, p.id, -1))} aria-label={T('Страницу выше', 'Move page up')}>↑</Button>
                     <Button size="sm" variant="ghost" disabled={pi === site.pages.length - 1} onClick={() => update(movePage(site, p.id, 1))} aria-label={T('Страницу ниже', 'Move page down')}>↓</Button>
                   </> : null}
-                  <Button size="sm" variant="ghost" onClick={() => { const r = duplicatePage(site, p.id); update(r.site); setPage(r.id); }} aria-label={T('Дублировать страницу', 'Duplicate page')} title={T('Дублировать', 'Duplicate')}>⧉</Button>
-                  {p.slug ? <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'delete', pageId: p.id })} aria-label={T('Удалить страницу', 'Delete page')} title={T('Удалить', 'Delete')}>✕</Button> : null}
+                  {pro ? <Button size="sm" variant="ghost" onClick={() => { const r = duplicatePage(site, p.id); update(r.site); setPage(r.id); }} aria-label={T('Дублировать страницу', 'Duplicate page')} title={T('Дублировать', 'Duplicate')}>⧉</Button> : null}
+                  {pro && p.slug ? <Button size="sm" variant="ghost" onClick={() => setDialog({ kind: 'delete', pageId: p.id })} aria-label={T('Удалить страницу', 'Delete page')} title={T('Удалить', 'Delete')}>✕</Button> : null}
                 </div>
               ) : null}
             </li>
           ))}
         </ul>
         <Button size="sm" variant="ghost" className="mt-1" onClick={() => setPanel('settings')} title={T('Состав и порядок пунктов меню', 'Menu items and their order')}>☰ {T('Меню сайта', 'Site menu')}</Button>
-        <Button size="sm" variant="ghost" className="mt-1" onClick={async () => { const name = await workspaceDialog(T('Название страницы', 'Page name'), { text: true }) as string; if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button>
+        {pro ? <Button size="sm" variant="ghost" className="mt-1" onClick={async () => { const name = await workspaceDialog(T('Название страницы', 'Page name'), { text: true }) as string; if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button> : null}
       </div>
       <div className="flex-1 overflow-y-auto p-3">
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Секции', 'Sections')}</p>
@@ -76,9 +78,11 @@ function Structure() {
           {site.layout.footer ? row(site.layout.footer.id, SECTIONS.footer.label[lang], T('общая для всех страниц', 'shared on all pages')) : null}
         </ul>
         {page.sections.length === 0 ? <p className="mt-2 rounded-lg bg-indigo-500/10 p-3 text-xs text-indigo-100">{T('Страница пустая. Начните с секции «Первый экран» — она даёт заголовок H1 и главную кнопку.', 'This page is empty. Start with a “Hero” section — it provides the H1 and the main button.')}</p> : null}
-        <Button size="sm" className="mt-3 w-full" onClick={() => setAdding(true)}>+ {T('Добавить секцию', 'Add section')}</Button>
+        {pro ? <Button size="sm" className="mt-3 w-full" onClick={() => setAdding(true)}>+ {T('Добавить секцию', 'Add section')}</Button> : (
+          <p className="mt-3 rounded-lg bg-slate-800/60 p-3 text-xs text-slate-300">{T('Простой старт: меняйте тексты, фото, кнопки, порядок и видимость секций. Добавлять и удалять страницы и секции можно в режиме «Гибкая настройка» (тарифы Pro и Studio).', 'Simple start: edit text, photos, buttons, section order and visibility. Adding and removing pages and sections is part of Flexible editing (Pro and Studio plans).')}</p>
+        )}
       </div>
-      {adding ? (
+      {adding && pro ? (
         <Modal title={T('Библиотека секций', 'Section library')} onClose={() => setAdding(false)} wide>
           <p className="mb-3 text-xs text-slate-400">{T('Все секции совместимы со всеми шаблонами и адаптивны.', 'Every section works in every template and is responsive.')}</p>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
