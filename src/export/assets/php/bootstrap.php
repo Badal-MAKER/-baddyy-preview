@@ -62,7 +62,12 @@ interface WbStore {
   public function items(string $collection): array;
   public function saveItem(array $item): void;
   public function deleteItem(string $collection, string $id): void;
-  public function addLead(string $form, array $data): void;
+  /** Stores a lead and returns its id; $key is the client's retry key (lead contract v1). */
+  public function addLead(string $form, array $data, string $key = ''): string;
+  /** True when a lead with this form and retry key was stored within the last $seconds. */
+  public function leadByKey(string $form, string $key, int $seconds): bool;
+  /** Delivery status per channel: ['email' => 'ok'|'failed'|'off', 'telegram' => …, 'webhook' => …]. */
+  public function setLeadNotify(string $id, array $notify): void;
   public function leads(): array;
   public function deleteLead(string $id): void;
   public function setLeadStatus(string $id, string $status): void;
@@ -79,6 +84,11 @@ final class WbSqliteStore implements WbStore {
     $this->db->exec('CREATE TABLE IF NOT EXISTS items (id TEXT NOT NULL, collection TEXT NOT NULL, slug TEXT NOT NULL, data TEXT NOT NULL, published_at TEXT, draft INTEGER DEFAULT 0, PRIMARY KEY (collection, id))');
     $this->db->exec('CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, form TEXT, data TEXT, created_at TEXT, status TEXT DEFAULT \'new\')');
     $this->db->exec('CREATE TABLE IF NOT EXISTS hits (bucket TEXT, at INTEGER)');
+    // Lead contract v1: retry key and notification status (added to existing databases in place).
+    $cols = array_column($this->db->query('PRAGMA table_info(leads)')->fetchAll(), 'name');
+    if (!in_array('lead_key', $cols, true)) $this->db->exec('ALTER TABLE leads ADD COLUMN lead_key TEXT');
+    if (!in_array('notify', $cols, true)) $this->db->exec('ALTER TABLE leads ADD COLUMN notify TEXT');
+    $this->db->exec('CREATE INDEX IF NOT EXISTS leads_key ON leads (form, lead_key)');
   }
   public function file(): string { return $this->path; }
   public function get(string $key): ?string { $s = $this->db->prepare('SELECT v FROM kv WHERE k = ?'); $s->execute([$key]); $r = $s->fetchColumn(); return $r === false ? null : (string)$r; }
@@ -97,8 +107,18 @@ final class WbSqliteStore implements WbStore {
       ->execute([$it['id'], $it['collection'], $it['slug'], json_encode($it['data'], JSON_UNESCAPED_UNICODE), $it['publishedAt'] ?? null, !empty($it['draft']) ? 1 : 0]);
   }
   public function deleteItem(string $collection, string $id): void { $this->db->prepare('DELETE FROM items WHERE collection = ? AND id = ?')->execute([$collection, $id]); }
-  public function addLead(string $form, array $data): void { $this->db->prepare('INSERT INTO leads (id, form, data, created_at) VALUES (?, ?, ?, ?)')->execute([bin2hex(random_bytes(8)), $form, json_encode($data, JSON_UNESCAPED_UNICODE), gmdate('c')]); }
-  public function leads(): array { return array_map(fn($r) => ['id' => $r['id'], 'form' => $r['form'], 'data' => json_decode($r['data'], true) ?: [], 'createdAt' => $r['created_at'], 'status' => $r['status'] ?? 'new'], $this->db->query('SELECT * FROM leads ORDER BY created_at DESC')->fetchAll()); }
+  public function addLead(string $form, array $data, string $key = ''): string {
+    $id = bin2hex(random_bytes(8));
+    $this->db->prepare('INSERT INTO leads (id, form, data, created_at, lead_key) VALUES (?, ?, ?, ?, ?)')->execute([$id, $form, json_encode($data, JSON_UNESCAPED_UNICODE), gmdate('c'), $key === '' ? null : $key]);
+    return $id;
+  }
+  public function leadByKey(string $form, string $key, int $seconds): bool {
+    $s = $this->db->prepare('SELECT 1 FROM leads WHERE form = ? AND lead_key = ? AND created_at >= ? LIMIT 1');
+    $s->execute([$form, $key, gmdate('c', time() - $seconds)]);
+    return $s->fetchColumn() !== false;
+  }
+  public function setLeadNotify(string $id, array $notify): void { $this->db->prepare('UPDATE leads SET notify = ? WHERE id = ?')->execute([json_encode($notify), $id]); }
+  public function leads(): array { return array_map(fn($r) => ['id' => $r['id'], 'form' => $r['form'], 'data' => json_decode($r['data'], true) ?: [], 'createdAt' => $r['created_at'], 'status' => $r['status'] ?? 'new', 'key' => (string)($r['lead_key'] ?? ''), 'notify' => json_decode((string)($r['notify'] ?? ''), true) ?: null], $this->db->query('SELECT * FROM leads ORDER BY created_at DESC')->fetchAll()); }
   public function deleteLead(string $id): void { $this->db->prepare('DELETE FROM leads WHERE id = ?')->execute([$id]); }
   public function setLeadStatus(string $id, string $status): void { $this->db->prepare('UPDATE leads SET status = ? WHERE id = ?')->execute([$status, $id]); }
   public function hit(string $bucket, int $windowSec, int $max): bool {
@@ -187,9 +207,21 @@ final class WbJsonStore implements WbStore {
   public function deleteItem(string $collection, string $id): void {
     $this->change(function (array &$d) use ($collection, $id) { unset($d['items'][$collection . ':' . $id]); });
   }
-  public function addLead(string $form, array $data): void {
-    $this->change(function (array &$d) use ($form, $data) {
-      array_unshift($d['leads'], ['id' => bin2hex(random_bytes(8)), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c'), 'status' => 'new']);
+  public function addLead(string $form, array $data, string $key = ''): string {
+    $id = bin2hex(random_bytes(8));
+    $this->change(function (array &$d) use ($form, $data, $key, $id) {
+      array_unshift($d['leads'], ['id' => $id, 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c'), 'status' => 'new', 'key' => $key, 'notify' => null]);
+    });
+    return $id;
+  }
+  public function leadByKey(string $form, string $key, int $seconds): bool {
+    $since = gmdate('c', time() - $seconds);
+    foreach ($this->read()['leads'] as $lead) if (($lead['key'] ?? '') === $key && $lead['form'] === $form && $lead['createdAt'] >= $since) return true;
+    return false;
+  }
+  public function setLeadNotify(string $id, array $notify): void {
+    $this->change(function (array &$d) use ($id, $notify) {
+      foreach ($d['leads'] as &$lead) if ($lead['id'] === $id) $lead['notify'] = $notify;
     });
   }
   public function setLeadStatus(string $id, string $status): void {
@@ -394,23 +426,59 @@ function wb_analytics_body(): string {
   return preg_match('/^GTM-[A-Z0-9]{4,}$/', $id) ? '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' . $id . '" height="0" width="0" style="display:none;visibility:hidden" title="GTM"></iframe></noscript>' : '';
 }
 
-/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. */
+/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel. */
 function wb_forward_lead(string $form, array $data): array {
   $i = wb_integrations();
-  $res = [];
+  $res = ['telegram' => 'off', 'webhook' => 'off'];
+  $data = array_filter($data, fn($k) => !str_starts_with((string)$k, '_'), ARRAY_FILTER_USE_KEY);
   $text = '📩 ' . wb_config('name') . ' — ' . $form . "\n" . implode("\n", array_map(fn($k, $v) => $k . ': ' . $v, array_keys($data), $data));
   $post = function (string $url, string $body, string $type) {
     $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: $type\r\n", 'content' => $body, 'timeout' => 5, 'ignore_errors' => true]]);
     $r = @file_get_contents($url, false, $ctx);
     return $r !== false;
   };
+  if ($i['telegramToken'] !== '' || $i['telegramChat'] !== '') $res['telegram'] = 'failed';
   if ($i['telegramToken'] !== '' && $i['telegramChat'] !== '' && preg_match('/^\d+:[\w-]{20,}$/', $i['telegramToken'])) {
-    $res['telegram'] = $post('https://api.telegram.org/bot' . $i['telegramToken'] . '/sendMessage', http_build_query(['chat_id' => $i['telegramChat'], 'text' => mb_substr($text, 0, 4000)]), 'application/x-www-form-urlencoded');
+    $res['telegram'] = $post('https://api.telegram.org/bot' . $i['telegramToken'] . '/sendMessage', http_build_query(['chat_id' => $i['telegramChat'], 'text' => mb_substr($text, 0, 4000)]), 'application/x-www-form-urlencoded') ? 'ok' : 'failed';
   }
+  if ($i['webhookUrl'] !== '') $res['webhook'] = 'failed';
   if (preg_match('~^https://~', $i['webhookUrl'])) {
-    $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json');
+    $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json') ? 'ok' : 'failed';
   }
   return $res;
+}
+
+/** Notify the owner about a stored lead: e-mail (form notifyEmail) + Telegram/webhook. Returns the status per channel. */
+function wb_notify_lead(array $form, array $data): array {
+  $email = 'off';
+  $to = (string)($form['notifyEmail'] ?? '');
+  if ($to !== '') {
+    $email = 'failed';
+    if (filter_var($to, FILTER_VALIDATE_EMAIL) && function_exists('mail')) {
+      $labels = wb_form_labels($form);
+      $lines = [];
+      foreach ($data as $k => $v) if (!str_starts_with((string)$k, '_')) $lines[] = ($labels[$k] ?? $k) . ': ' . str_replace(["\r", "\n"], ' ', (string)$v);
+      $host = preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
+      // mail() returning true means the message was handed to the mail server, not that it was read.
+      if (mail($to, '=?UTF-8?B?' . base64_encode('New request: ' . wb_config('name')) . '?=', implode("\n", $lines), 'From: noreply@' . $host . "\r\nContent-Type: text/plain; charset=UTF-8")) $email = 'ok';
+    }
+  }
+  return ['email' => $email] + wb_forward_lead((string)$form['id'], $data);
+}
+
+/** Overall notification state: '' (unknown, older leads) | 'off' | 'failed' | 'ok'. */
+function wb_notify_summary(?array $notify): string {
+  if (!$notify) return '';
+  $set = array_filter($notify, fn($v) => $v !== 'off');
+  if (!$set) return 'off';
+  return in_array('failed', $set, true) ? 'failed' : 'ok';
+}
+
+/** Field labels of a form in the admin language: name => label. */
+function wb_form_labels(?array $form, ?string $locale = null): array {
+  $out = [];
+  foreach (($form['fields'] ?? []) as $f) { $l = trim((string)wb_l($f['label'] ?? '', $locale)); if ($l !== '') $out[$f['name']] = $l; }
+  return $out;
 }
 
 function wb_security_headers(): void {

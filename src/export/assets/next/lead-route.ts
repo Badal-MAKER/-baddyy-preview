@@ -1,9 +1,9 @@
 /** Lead endpoint: double-submit CSRF token, same-origin check, honeypot, time trap, rate limit, schema validation. */
 import { NextResponse, type NextRequest } from 'next/server';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { getSite, log, updateJson } from '@/lib/content';
+import { getSite, log, readJson, updateJson } from '@/lib/content';
 import { rateLimit } from '@/lib/auth';
-import { forwardLead, type Lead } from '@/lib/leads';
+import { notifyLead, type Lead } from '@/lib/leads';
 
 export const dynamic = 'force-dynamic';
 const COOKIE = 'wb_csrf';
@@ -24,7 +24,6 @@ export async function POST(req: NextRequest) {
   const origin = req.headers.get('origin');
   if (origin && new URL(origin).host !== req.headers.get('host')) return fail(403, 'origin');
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0]?.trim() || 'local';
-  if (!rateLimit(`lead:${ip}`, 10, 3600_000)) return fail(429, 'rate');
 
   const fd = await req.formData();
   const get = (k: string) => { const v = fd.get(k); return typeof v === 'string' ? v.trim() : ''; };
@@ -36,6 +35,13 @@ export async function POST(req: NextRequest) {
   const site = await getSite();
   const form = site.forms.find((f) => f.id === get('_form'));
   if (!form) return fail(404, 'form');
+
+  // Lead contract v1: a retry with the same key within 24 h is acknowledged without a second lead.
+  const key = /^[A-Za-z0-9-]{8,64}$/.test(get('_key')) ? get('_key') : '';
+  const since = new Date(Date.now() - 86400_000).toISOString();
+  const seen = (leads: Lead[]) => !!key && leads.some((l) => l.key === key && l.form === form.id && l.createdAt >= since);
+  if (seen(await readJson<Lead[]>('leads.json', []))) return NextResponse.json({ ok: true, duplicate: true });
+  if (!rateLimit(`lead:${ip}`, 10, 3600_000)) return fail(429, 'rate');
   const data: Record<string, string> = {};
   for (const f of form.fields) {
     let v = get(f.name);
@@ -54,9 +60,20 @@ export async function POST(req: NextRequest) {
   if (est) data.estimate = est.slice(0, 40);
   if ((Object.values(data).join(' ').match(/https?:\/\//gi) ?? []).length > 3) return fail(422, 'spam');
 
-  const lead: Lead = { id: randomBytes(8).toString('hex'), form: form.id, data, createdAt: new Date().toISOString(), status: 'new' };
-  await updateJson<Lead[]>('leads.json', [], (leads) => [lead, ...leads].slice(0, 20000));
+  // Optional machine-readable inputs of calculators (hidden in /admin, last column in CSV).
+  const raw = get('_raw');
+  if (raw) data._raw = raw.slice(0, 8000);
+
+  // The lead is stored first (a failed notification never loses it); the delivery status is added after.
+  const lead: Lead = { id: randomBytes(8).toString('hex'), form: form.id, data, createdAt: new Date().toISOString(), status: 'new', ...(key ? { key } : {}), notify: null };
+  let duplicate = false;
+  await updateJson<Lead[]>('leads.json', [], (leads) => {
+    if (seen(leads)) { duplicate = true; return leads; }
+    return [lead, ...leads].slice(0, 20000);
+  });
+  if (duplicate) return NextResponse.json({ ok: true, duplicate: true });
   await log('visitor', 'lead', form.id);
-  void forwardLead(site, lead);
+  const notify = await notifyLead(site, lead);
+  await updateJson<Lead[]>('leads.json', [], (leads) => leads.map((l) => (l.id === lead.id ? { ...l, notify } : l)));
   return NextResponse.json({ ok: true });
 }

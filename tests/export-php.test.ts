@@ -266,3 +266,78 @@ describe.runIf(hasPhp)('PHP export: template request forms (lead-client) → api
     });
   }
 });
+
+/** Lead contract v1, step 2: retry key (_key, 24 h), notification status ok | failed | off in /admin and CSV, _raw hidden. */
+describe.runIf(hasPhp)('PHP export: lead contract v1 — retry key and notification status', () => {
+  const pdir = resolve('.e2e/php-contract');
+  const pport = 19820 + Math.floor(Math.random() * 100);
+  const pbase = `http://127.0.0.1:${pport}`;
+  const mailExit = join(pdir, '..', 'php-contract-mail-exit');
+  let pserver: ChildProcess | undefined;
+  let setupToken = '';
+  let admin = '';
+  const req = async (path: string, body?: Record<string, string>) => {
+    const r = await fetch(pbase + path, { method: body ? 'POST' : 'GET', redirect: 'manual', headers: { cookie: admin, ...(body ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) }, body: body ? new URLSearchParams(body) : undefined });
+    const sc = r.headers.get('set-cookie'); if (sc) admin = sc.split(';')[0]!;
+    return { status: r.status, text: await r.text() };
+  };
+  const send = async (fields: Record<string, string>) => {
+    const page = await fetch(pbase + '/request/');
+    const html = await page.text();
+    const cookie = (page.headers.get('set-cookie') ?? '').split(';')[0]!;
+    const fd = new FormData();
+    for (const [k, v] of Object.entries({ name: 'Kay Key', company: 'Key Co', email: 'kay@example.com', notes: '', details: 'Summary', _form: 'volume-request',
+      _ts: String(Math.floor(Date.now() / 1000) - 10), website: '', _csrf: /name="_csrf" value="([a-f0-9]+)"/.exec(html)![1]!, ...fields })) fd.append(k, v);
+    const r = await fetch(pbase + '/api/form.php', { method: 'POST', body: fd, headers: { cookie, Accept: 'application/json', origin: pbase } });
+    return { status: r.status, json: await r.json() };
+  };
+  beforeAll(async () => {
+    const site = templateById('volume-studio')!.build();
+    site.meta.baseUrl = 'https://www.example.com';
+    site.admin.enabled = true;
+    site.forms = site.forms.map((f) => (f.id === 'volume-request' ? { ...f, notifyEmail: 'owner@example.com' } : f));
+    const r = exportPhp(site, { badge: false, admin: true });
+    setupToken = r.secrets[0]!.value;
+    writeFileMap(pdir, r.files);
+    writeFileSync(join(pdir, 'router.php'), ROUTER);
+    writeFileSync(mailExit, '1');
+    const sendmail = join(pdir, '..', 'php-contract-sendmail.sh');
+    writeFileSync(sendmail, `#!/bin/sh\ncat >/dev/null\nexit $(cat '${mailExit}')\n`, { mode: 0o755 });
+    pserver = spawn('php', ['-d', `sendmail_path=${sendmail}`, '-S', `127.0.0.1:${pport}`, '-t', pdir, join(pdir, 'router.php')], { stdio: 'ignore' });
+    for (let i = 0; i < 50; i++) { try { await (await fetch(pbase + '/')).arrayBuffer(); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
+    const token = /name="_csrf" value="([a-f0-9]+)"/.exec((await req('/admin/')).text)![1]!;
+    expect((await req('/admin/?p=setup', { _csrf: token, token: setupToken, login: 'owner', password: 'correct horse battery' })).status).toBe(303);
+  });
+  afterAll(() => { pserver?.kill(); });
+
+  it('a retry with the same _key is acknowledged without a second lead', async () => {
+    const key = 'retry-key-0001';
+    expect(await send({ _key: key, notes: 'first-try' })).toEqual({ status: 200, json: { ok: true } });
+    expect(await send({ _key: key, notes: 'first-try' })).toEqual({ status: 200, json: { ok: true, duplicate: true } });
+    expect(await send({ _key: 'retry-key-0002', notes: 'second-lead' })).toEqual({ status: 200, json: { ok: true } });
+    const csv = (await req('/admin/?p=leads_csv')).text;
+    expect(csv.split('first-try').length - 1).toBe(1);
+    expect(csv).toContain('second-lead');
+  });
+
+  it('records the notification status: failed mail is shown in /admin, ok after the mail server accepts', async () => {
+    expect((await send({ _key: 'mail-fails-01', notes: 'mail-fails', _raw: '{"crew":4}' })).status).toBe(200);
+    writeFileSync(mailExit, '0');
+    expect((await send({ _key: 'mail-works-01', notes: 'mail-works' })).status).toBe(200);
+    const leads = (await req('/admin/?p=leads')).text;
+    expect(leads).toMatch(/Notification not delivered for \d+ request\(s\)/);
+    expect(leads).toContain('<th>Notification</th>');
+    expect(leads).toContain('>Sent</td>');
+    expect(leads).toContain('>Not delivered</td>');
+    expect(leads).not.toContain('{&quot;crew&quot;:4}');
+    const failedOnly = (await req('/admin/?p=leads&notify=failed')).text;
+    expect(failedOnly).toContain('mail-fails');
+    expect(failedOnly).not.toContain('mail-works');
+    const csv = (await req('/admin/?p=leads_csv')).text;
+    const head = csv.split('\n')[0]!;
+    expect(head).toMatch(/^\uFEFF?date,form,status,notification,/);
+    expect(head.trim().endsWith('_raw')).toBe(true);
+    expect(csv).toMatch(/,failed,[^\n]*mail-fails/);
+    expect(csv).toMatch(/,ok,[^\n]*mail-works/);
+  });
+});

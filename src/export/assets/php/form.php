@@ -27,12 +27,18 @@ if ($origin !== '') {
 if (trim((string)($_POST['website'] ?? '')) !== '') wb_reply(200, ['ok' => true]); // silently drop bots
 $ts = (int)($_POST['_ts'] ?? 0);
 if ($ts <= 0 || time() - $ts < 3 || time() - $ts > 86400) wb_reply(422, ['ok' => false, 'error' => 'timing']);
-if (!wb_store()->hit('form:' . wb_ip_hash(), 3600, 10)) wb_reply(429, ['ok' => false, 'error' => 'rate']);
 
 $formId = (string)($_POST['_form'] ?? '');
 $form = null;
 foreach ((wb_json('forms.json') ?? []) as $f) if ($f['id'] === $formId) $form = $f;
 if (!$form) wb_reply(404, ['ok' => false, 'error' => 'form']);
+
+// Lead contract v1: a retry with the same key within 24 h is acknowledged without a second lead.
+$key = (string)($_POST['_key'] ?? '');
+if (!preg_match('/^[A-Za-z0-9-]{8,64}$/', $key)) $key = '';
+if ($key !== '' && wb_store()->leadByKey($formId, $key, 86400)) wb_reply(200, ['ok' => true, 'duplicate' => true]);
+
+if (!wb_store()->hit('form:' . wb_ip_hash(), 3600, 10)) wb_reply(429, ['ok' => false, 'error' => 'rate']);
 
 $data = [];
 foreach ($form['fields'] as $f) {
@@ -53,14 +59,12 @@ foreach ($form['fields'] as $f) {
 // Links in every field are a strong spam signal.
 if (preg_match_all('~https?://~i', implode(' ', $data)) > 3) wb_reply(422, ['ok' => false, 'error' => 'spam']);
 
-wb_store()->addLead($formId, $data);
-wb_forward_lead($formId, $data);
+// Optional machine-readable inputs of calculators (hidden in /admin, last column in CSV).
+$raw = trim((string)($_POST['_raw'] ?? ''));
+if ($raw !== '') $data['_raw'] = mb_substr($raw, 0, 8000);
 
-$to = (string)($form['notifyEmail'] ?? '');
-if ($to !== '' && filter_var($to, FILTER_VALIDATE_EMAIL) && function_exists('mail')) {
-  $lines = [];
-  foreach ($data as $k => $v) $lines[] = $k . ': ' . str_replace(["\r", "\n"], ' ', $v);
-  $host = preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
-  @mail($to, '=?UTF-8?B?' . base64_encode('New request: ' . wb_config('name')) . '?=', implode("\n", $lines), 'From: noreply@' . $host . "\r\nContent-Type: text/plain; charset=UTF-8");
-}
+// The lead is stored first: a failed notification never loses it. Its delivery status is shown in /admin.
+$id = wb_store()->addLead($formId, $data, $key);
+try { $notify = wb_notify_lead($form, $data); } catch (Throwable $e) { $notify = ['email' => 'failed', 'telegram' => 'failed', 'webhook' => 'failed']; }
+wb_store()->setLeadNotify($id, $notify);
 wb_reply(200, ['ok' => true]);

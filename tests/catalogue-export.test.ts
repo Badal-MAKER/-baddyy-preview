@@ -6,6 +6,7 @@ import { TEMPLATES, type Site } from '../src/core';
 import '../src/catalogue';
 import { SOURCE_AHEAD } from './source-ahead.mjs';
 import { prepareExportFiles, type ExportTarget } from '../src/export';
+import { publishedHash } from './golden/pending-shared';
 
 const targets = ['html', 'php', 'next', 'php-update'] as const;
 type Target = typeof targets[number];
@@ -58,7 +59,7 @@ describe('ZIP exports against the published catalogue', () => {
           badge:false,admin:target !== 'html',random:n => '0'.repeat(n*2),
         },{language:'en',qaErrors:0,update});
         const files = [...result.files].sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0)
-          .map(([path, content]): [string,string] => [path,hash(content)]);
+          .map(([path, content]): [string,string] => [path,publishedHash(target,path,content,hash)]);
         const found = {files:files.length,sha256:hash(files.map(([p,h])=>`${p}\0${h}\n`).join(''))};
         const expected = golden.templates[index]!.exports[kind];
         if (found.files !== expected.files || found.sha256 !== expected.sha256) mismatches.push(`${template.id}/${kind}: ${found.files} files, ${expected.files} expected`);

@@ -22,6 +22,9 @@ $I18N = [
   'en' => ['dashboard' => 'Dashboard', 'pages' => 'Texts', 'collections' => 'Content', 'seo' => 'SEO', 'leads' => 'Leads', 'orders' => 'Orders', 'integrations' => 'Integrations & analytics', 'users' => 'Users', 'backups' => 'Backups', 'log' => 'Change log', 'logout' => 'Log out', 'save' => 'Save', 'login' => 'Log in', 'password' => 'Password', 'user' => 'Login', 'saved' => 'Saved. A backup was created automatically.', 'new' => 'New', 'delete' => 'Delete', 'edit' => 'Edit', 'draft' => 'Draft', 'published' => 'Published', 'export_csv' => 'Export CSV', 'status' => 'Status', 'restore' => 'Restore', 'create_backup' => 'Create backup', 'role' => 'Role', 'categories' => 'Categories'],
   'ru' => ['dashboard' => 'Обзор', 'pages' => 'Тексты', 'collections' => 'Контент', 'seo' => 'SEO', 'leads' => 'Заявки', 'orders' => 'Заказы', 'integrations' => 'Интеграции и аналитика', 'users' => 'Пользователи', 'backups' => 'Бэкапы', 'log' => 'Журнал изменений', 'logout' => 'Выйти', 'save' => 'Сохранить', 'login' => 'Войти', 'password' => 'Пароль', 'user' => 'Логин', 'saved' => 'Сохранено. Резервная копия создана автоматически.', 'new' => 'Создать', 'delete' => 'Удалить', 'edit' => 'Изменить', 'draft' => 'Черновик', 'published' => 'Опубликовано', 'export_csv' => 'Выгрузить CSV', 'status' => 'Статус', 'restore' => 'Восстановить', 'create_backup' => 'Создать бэкап', 'role' => 'Роль', 'categories' => 'Рубрики'],
 ];
+// Lead contract v1: notification delivery status.
+$I18N['en'] += ['notify' => 'Notification', 'notify_ok' => 'Sent', 'notify_failed' => 'Not delivered', 'notify_off' => 'Not set up', 'notify_banner' => 'Notification not delivered for %d request(s). The requests are saved here; check Integrations and the form e-mail.'];
+$I18N['ru'] += ['notify' => 'Уведомление', 'notify_ok' => 'Отправлено', 'notify_failed' => 'Не доставлено', 'notify_off' => 'Не настроено', 'notify_banner' => 'Уведомление не доставлено по заявкам: %d. Заявки сохранены здесь; проверьте «Интеграции» и почту формы.'];
 function tr(string $k): string { global $I18N, $L; return $I18N[$L][$k] ?? $I18N['en'][$k] ?? $k; }
 
 $STATUSES = ['new' => ['New', 'Новая'], 'in_progress' => ['In progress', 'В работе'], 'confirmed' => ['Confirmed', 'Подтверждена'], 'paid' => ['Paid', 'Оплачен'], 'shipped' => ['Shipped', 'Отправлен'], 'done' => ['Done', 'Выполнена'], 'cancelled' => ['Cancelled', 'Отменена']];
@@ -218,10 +221,14 @@ if ($user && $page === 'leads_csv') {
   fwrite($out, "\xEF\xBB\xBF");
   $leads = wb_store()->leads();
   $keys = [];
+  $labels = [];
+  foreach ((wb_json('forms.json') ?? []) as $f) $labels += wb_form_labels($f, $L);
   foreach ($leads as $l) foreach (array_keys($l['data']) as $k) $keys[$k] = true;
+  // Service fields (_raw, …) go last; visible columns are titled with the form labels.
+  uksort($keys, fn($a, $b) => (int)str_starts_with((string)$a, '_') <=> (int)str_starts_with((string)$b, '_'));
   $safe = fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : (string)$v;
-  fputcsv($out, array_merge(['date', 'form', 'status'], array_keys($keys)));
-  foreach ($leads as $l) fputcsv($out, array_map($safe, array_merge([$l['createdAt'], $l['form'], $l['status'] ?? 'new'], array_map(fn($k) => $l['data'][$k] ?? '', array_keys($keys)))));
+  fputcsv($out, array_merge(['date', 'form', 'status', 'notification'], array_map(fn($k) => $labels[$k] ?? $k, array_keys($keys))));
+  foreach ($leads as $l) fputcsv($out, array_map($safe, array_merge([$l['createdAt'], $l['form'], $l['status'] ?? 'new', wb_notify_summary($l['notify'] ?? null)], array_map(fn($k) => $l['data'][$k] ?? '', array_keys($keys)))));
   wb_log($user['login'], 'leads export', count($leads) . ' rows');
   exit;
 }
@@ -370,16 +377,26 @@ switch ($page) {
     layout_start($leadsLabel);
     $leads = wb_store()->leads();
     $filter = (string)($_GET['status'] ?? '');
+    $notifyFilter = (string)($_GET['notify'] ?? '') === 'failed';
+    $formLabels = [];
+    foreach ((wb_json('forms.json') ?? []) as $f) $formLabels[$f['id']] = wb_form_labels($f, $L);
+    $failed = count(array_filter($leads, fn($l) => wb_notify_summary($l['notify'] ?? null) === 'failed'));
+    if ($failed) echo '<p class="card" role="status" style="border-color:#B91C1C">' . wb_e(sprintf(tr('notify_banner'), $failed)) . '</p>';
     echo '<p><a class="btn" href="?p=leads_csv">' . tr('export_csv') . '</a> ';
     foreach ($STATUSES as $k => $_) echo '<a class="pill" href="?p=leads&status=' . $k . '">' . wb_e($statusLabel($k)) . ' (' . count(array_filter($leads, fn($l) => ($l['status'] ?? 'new') === $k)) . ')</a> ';
-    echo '</p><table><tr><th>Date</th><th>Form</th><th>Data</th><th>' . tr('status') . '</th><th></th></tr>';
+    echo '<a class="pill" href="?p=leads&notify=failed">' . wb_e(tr('notify_failed')) . ' (' . $failed . ')</a> ';
+    echo '</p><table><tr><th>Date</th><th>Form</th><th>Data</th><th>' . tr('status') . '</th><th>' . tr('notify') . '</th><th></th></tr>';
     foreach ($leads as $l) {
       if ($filter && ($l['status'] ?? 'new') !== $filter) continue;
+      $summary = wb_notify_summary($l['notify'] ?? null);
+      if ($notifyFilter && $summary !== 'failed') continue;
       echo '<tr><td>' . wb_e(substr($l['createdAt'], 0, 16)) . '</td><td>' . wb_e($l['form']) . '</td><td>';
-      foreach ($l['data'] as $k => $v) echo '<div><span class="muted">' . wb_e($k) . ':</span> ' . nl2br(wb_e($v), false) . '</div>';
+      foreach ($l['data'] as $k => $v) if (!str_starts_with((string)$k, '_')) echo '<div><span class="muted">' . wb_e($formLabels[$l['form']][$k] ?? $k) . ':</span> ' . nl2br(wb_e($v), false) . '</div>';
+      $channels = implode(', ', array_map(fn($c, $v) => $c . ': ' . tr('notify_' . $v), array_keys($l['notify'] ?? []), $l['notify'] ?? []));
+      $notifyCell = '<td title="' . wb_e($channels) . '">' . ($summary === '' ? '—' : wb_e(tr('notify_' . $summary))) . '</td>';
       echo '</td><td><form method="post" action="?p=lead_status" class="inline">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><select name="status" aria-label="' . tr('status') . '" onchange="this.form.submit()">';
       foreach ($STATUSES as $k => $_) echo '<option value="' . $k . '"' . (($l['status'] ?? 'new') === $k ? ' selected' : '') . '>' . wb_e($statusLabel($k)) . '</option>';
-      echo '</select></form></td><td>' . ($isAdmin ? '<form method="post" action="?p=lead_delete" class="inline" data-baddyy-confirm="Delete?">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form>' : '') . '</td></tr>';
+      echo '</select></form></td>' . $notifyCell . '<td>' . ($isAdmin ? '<form method="post" action="?p=lead_delete" class="inline" data-baddyy-confirm="Delete?">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form>' : '') . '</td></tr>';
     }
     echo '</table>';
     layout_end(); break;
@@ -421,6 +438,8 @@ switch ($page) {
     layout_start(tr('dashboard'));
     $leads = wb_store()->leads();
     $new = count(array_filter($leads, fn($l) => ($l['status'] ?? 'new') === 'new'));
+    $failed = count(array_filter($leads, fn($l) => wb_notify_summary($l['notify'] ?? null) === 'failed'));
+    if ($failed) echo '<p class="card" role="status" style="border-color:#B91C1C"><a href="?p=leads&notify=failed">' . wb_e(sprintf(tr('notify_banner'), $failed)) . '</a></p>';
     $itemsCount = 0; foreach ($collections as $c) $itemsCount += count(wb_store()->items($c['id']));
     echo '<div class="grid"><div class="card"><div class="muted">' . wb_e($leadsLabel) . ' — ' . wb_e($statusLabel('new')) . '</div><div class="stat">' . $new . '</div><a href="?p=leads">→</a></div><div class="card"><div class="muted">' . tr('collections') . '</div><div class="stat">' . $itemsCount . '</div><a href="?p=collections">→</a></div><div class="card"><div class="muted">' . tr('backups') . '</div><div class="stat">' . count(wb_backups()) . '</div></div><div class="card"><div class="muted">Storage</div><div class="stat" style="font-size:1rem">' . (extension_loaded('pdo_sqlite') ? 'SQLite' : 'JSON') . '</div></div></div>';
     echo '<h2>' . tr('log') . '</h2><table><tr><th>When</th><th>User</th><th>Action</th></tr>';

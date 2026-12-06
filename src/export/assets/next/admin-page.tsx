@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { currentUser, users } from '@/lib/auth';
 import { getSite, listBackups, readJson, type LogEntry } from '@/lib/content';
-import { integrations, LEAD_STATUSES, type Lead } from '@/lib/leads';
+import { formLabels, integrations, LEAD_STATUSES, notifySummary, type Lead } from '@/lib/leads';
 import { CONFIG } from '@/lib/config';
 import type { LText, Section } from '@/lib/core/schema';
 import * as A from './actions';
@@ -13,6 +13,9 @@ type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
 
 const RU = CONFIG.adminLocale === 'ru';
+// Lead contract v1: notification delivery status.
+const NOTIFY: Record<string, string> = { ok: RU ? 'Отправлено' : 'Sent', failed: RU ? 'Не доставлено' : 'Not delivered', off: RU ? 'Не настроено' : 'Not set up' };
+const NOTIFY_BANNER = (n: number) => (RU ? `Уведомление не доставлено по заявкам: ${n}. Заявки сохранены здесь; проверьте «Интеграции» и почту формы.` : `Notification not delivered for ${n} request(s). The requests are saved here; check Integrations and the form e-mail.`);
 const T = (en: string, ru: string) => (RU ? ru : en);
 const STATUS: Record<string, string> = { new: T('New', 'Новая'), in_progress: T('In progress', 'В работе'), paid: T('Paid', 'Оплачен'), shipped: T('Shipped', 'Отправлен'), done: T('Done', 'Выполнена'), cancelled: T('Cancelled', 'Отменена') };
 const NAV: Record<string, string[]> = {
@@ -199,15 +202,20 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
     case 'leads': {
       const leads = await readJson<Lead[]>('leads.json', []);
       const filter = one(sp.status);
+      const notifyFilter = one(sp.notify) === 'failed';
+      const failed = leads.filter((l) => notifySummary(l.notify) === 'failed').length;
+      const labels = Object.fromEntries(site.forms.map((f) => [f.id, formLabels(site, f.id, RU ? 'ru' : 'en')]));
       return shell(LABEL.leads!, (
         <>
-          <p><a className="btn" href="/admin/leads.csv">{T('Export CSV', 'Выгрузить CSV')}</a> {LEAD_STATUSES.map((st) => <a key={st} className="pill" href={`/admin?p=leads&status=${st}`}>{STATUS[st]} ({leads.filter((l) => l.status === st).length})</a>)}</p>
-          <table><thead><tr><th>Date</th><th>Form</th><th>Data</th><th>{T('Status', 'Статус')}</th><th /></tr></thead><tbody>
-            {leads.filter((l) => !filter || l.status === filter).map((l) => (
+          {failed ? <p className="card" role="status" style={{ borderColor: '#B91C1C' }}>{NOTIFY_BANNER(failed)}</p> : null}
+          <p><a className="btn" href="/admin/leads.csv">{T('Export CSV', 'Выгрузить CSV')}</a> {LEAD_STATUSES.map((st) => <a key={st} className="pill" href={`/admin?p=leads&status=${st}`}>{STATUS[st]} ({leads.filter((l) => l.status === st).length})</a>)} <a className="pill" href="/admin?p=leads&notify=failed">{NOTIFY.failed} ({failed})</a></p>
+          <table><thead><tr><th>Date</th><th>Form</th><th>Data</th><th>{T('Status', 'Статус')}</th><th>{T('Notification', 'Уведомление')}</th><th /></tr></thead><tbody>
+            {leads.filter((l) => (!filter || l.status === filter) && (!notifyFilter || notifySummary(l.notify) === 'failed')).map((l) => (
               <tr key={l.id}>
                 <td>{l.createdAt.slice(0, 16).replace('T', ' ')}</td><td>{l.form}</td>
-                <td>{Object.entries(l.data).map(([k, v]) => <div key={k}><span className="muted">{k}:</span> {v}</div>)}</td>
+                <td>{Object.entries(l.data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => <div key={k}><span className="muted">{labels[l.form]?.[k] ?? k}:</span> {v}</div>)}</td>
                 <td><form action={A.leadStatus}><input type="hidden" name="id" value={l.id} /><select name="status" aria-label="Status" defaultValue={l.status}>{LEAD_STATUSES.map((st) => <option key={st} value={st}>{STATUS[st]}</option>)}</select> <button className="small">OK</button></form></td>
+                <td title={l.notify ? Object.entries(l.notify).map(([c, v]) => `${c}: ${NOTIFY[v]}`).join(', ') : ''}>{notifySummary(l.notify) ? NOTIFY[notifySummary(l.notify)] : '—'}</td>
                 <td>{user!.role === 'admin' ? <form action={A.deleteLead}><input type="hidden" name="id" value={l.id} /><button className="danger">{T('Delete', 'Удалить')}</button></form> : null}</td>
               </tr>
             ))}
@@ -271,8 +279,10 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
     default: {
       const leads = await readJson<Lead[]>('leads.json', []);
       const list = await readJson<LogEntry[]>('log.json', []);
+      const failed = leads.filter((l) => notifySummary(l.notify) === 'failed').length;
       return shell(LABEL.dashboard!, (
         <>
+          {failed ? <p className="card" role="status" style={{ borderColor: '#B91C1C' }}><a href="/admin?p=leads&notify=failed">{NOTIFY_BANNER(failed)}</a></p> : null}
           <div className="grid">
             <div className="card"><div className="muted">{LABEL.leads} — {STATUS.new}</div><div className="stat">{leads.filter((l) => l.status === 'new').length}</div><a href="/admin?p=leads">→</a></div>
             <div className="card"><div className="muted">{LABEL.collections}</div><div className="stat">{site.collections.reduce((n, c) => n + c.items.length, 0)}</div><a href="/admin?p=collections">→</a></div>

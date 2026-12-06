@@ -5,6 +5,7 @@
 import { execSync, spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it } from 'vitest';
 import { templateById } from '../src/core';
 import { exportNext } from '../src/export/next';
@@ -94,11 +95,47 @@ describe.runIf(RUN)('Next.js export (real build)', () => {
     const stored = JSON.parse(readFileSync(join(dir, 'data/leads.json'), 'utf8')) as unknown[];
     expect(stored.length).toBe(21);
 
+    // Lead contract v1: a retry with the same _key is acknowledged without a second lead; every lead gets a notification status.
+    const keyed = new URLSearchParams(body); keyed.set('_key', 'next-retry-0001'); keyed.set('_raw', '{"qty":5000}');
+    const postKeyed = () => fetch(base + '/api/lead', { method: 'POST', body: keyed, headers: { 'content-type': 'application/x-www-form-urlencoded', cookie, 'x-csrf-token': token, 'x-forwarded-for': '10.0.1.1' } });
+    expect(await (await postKeyed()).json()).toEqual({ ok: true });
+    expect(await (await postKeyed()).json()).toEqual({ ok: true, duplicate: true });
+    const after = JSON.parse(readFileSync(join(dir, 'data/leads.json'), 'utf8')) as { key?: string; notify?: unknown; data: Record<string, string> }[];
+    expect(after.length).toBe(22);
+    expect(after.filter((l) => l.key === 'next-retry-0001')).toHaveLength(1);
+    expect(after.find((l) => l.key === 'next-retry-0001')!.data._raw).toBe('{"qty":5000}');
+    expect(after.every((l) => JSON.stringify(l.notify) === JSON.stringify({ email: 'off', telegram: 'off', webhook: 'off' }))).toBe(true);
+
+
     const admin = await fetch(base + '/admin');
     expect(admin.status).toBe(200);
     const html = await admin.text();
     expect(html).toContain('Setup token');
     expect(html).toContain('noindex');
+
+    // /admin shows the notification column and hides service fields; the CSV puts _raw last.
+    // Playwright is installed outside the project (as in CI), so it is resolved with require.
+    const { chromium } = createRequire(import.meta.url)('playwright') as { chromium: { launch(): Promise<{ newPage(): Promise<{ goto(u: string): Promise<unknown>; fill(s: string, v: string): Promise<void>; locator(s: string): { first(): { click(): Promise<void> } }; waitForLoadState(s: 'networkidle'): Promise<void>; content(): Promise<string>; evaluate<T>(f: () => Promise<T>): Promise<T> }>; close(): Promise<void> }> } };
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.goto(base + '/admin');
+      await page.fill('#token', result.secrets[0]!.value);
+      await page.fill('input[name=login]', 'owner');
+      await page.fill('input[name=password]', 'correct horse battery staple');
+      await page.locator('form button').first().click();
+      await page.waitForLoadState('networkidle');
+      await page.goto(base + '/admin?p=leads');
+      const leadsHtml = await page.content();
+      expect(leadsHtml).toContain('Notification');
+      expect(leadsHtml).toContain('Not set up');
+      expect(leadsHtml).not.toContain('{"qty":5000}');
+      const csv = await page.evaluate(async () => (await fetch('/admin/leads.csv')).text());
+      const head = csv.split('\r\n')[0]!;
+      expect(head).toMatch(/^\uFEFF?date,form,status,notification,/);
+      expect(head.endsWith('_raw')).toBe(true);
+      expect(csv).toContain(',off,');
+    } finally { await browser.close(); }
   }, 120_000);
 
   it('content saved by /admin is served immediately and after a server restart', async () => {
