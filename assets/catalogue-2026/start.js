@@ -1,1 +1,1 @@
-import '../index-KAlgeA4-.js';
+import '../index-BanCiHon.js';
