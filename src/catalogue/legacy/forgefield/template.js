@@ -12,28 +12,43 @@ export const forgefieldPages = [
   ['pack','Case packing system','Упаковка в короба','Pack products into shipping cases.','Укладывайте продукцию в транспортные короба.'],
   ['configure','Configure your automation system','Подбор оборудования','Enter product dimensions and rate, pallet size and floor clearance.','Укажите размеры продукта, производительность, размер паллеты и свободную площадь.'],
   ['specification','Configuration result','Результат подбора','Review the proposed cell and save its preliminary specification.','Проверьте предложенную ячейку и сохраните её предварительную спецификацию.'],
-  ['layout','Layout drawing','Схема размещения','Review a demonstration floor plan and download the reference drawing.','Посмотрите демонстрационную схему цеха и скачайте справочный чертёж.'],
+  ['layout','Layout drawing','Схема размещения','Review an example floor plan and download the reference drawing.','Посмотрите пример схемы цеха и скачайте справочный чертёж.'],
   ['requirements','Requirements checklist','Чек-лист требований','Check integration and site requirements before engineering review.','Проверьте требования к интеграции и площадке до инженерной экспертизы.'],
   ['resources','Resources','Материалы','Find planning documents and application guides.','Документы для планирования и отраслевые руководства.'],
   ['service','Service','Сервис','Plan installation, training and maintenance.','Спланируйте монтаж, обучение персонала и обслуживание.'],
-  ['food-plant-case','End-of-line automation for food plants','Кейс пищевого производства','Explore a demonstration carton handling and palletizing workflow.','Демонстрационный процесс обработки коробов и палетирования.'],
+  ['food-plant-case','End-of-line automation for food plants','Кейс пищевого производства','Explore an example carton handling and palletizing workflow.','Пример процесса обработки коробов и палетирования.'],
   ['food-beverage','Automation for food & beverage plants','Автоматизация пищевых производств','Plan hygienic end-of-line packing and palletizing in food and beverage facilities.','Спланируйте гигиеничную упаковку и палетирование на производствах продуктов питания и напитков.'],
   ['high-mix-palletizing','Palletizing for high-mix lines','Палетирование для линий с частой сменой SKU','Compare layouts and equipment for lines with multiple carton sizes and fast changeovers.','Сравните планировки и оборудование для линий с разными форматами коробов и быстрой переналадкой.'],
   ['distribution-case','High-mix handling for distribution centers','Кейс распределительного центра','Explore sample mixed-carton palletizing requirements for distribution centers.','Пример требований к палетированию смешанных коробов в распределительном центре.'],
-  ['request-quote','Request a quote','Запросить предложение','Review the attachment and prepare a demonstration engineering enquiry.','Проверьте вложение и подготовьте демонстрационный инженерный запрос.'],
-  ['confirmation','Request confirmation','Подтверждение заявки','Review the local demonstration receipt.','Посмотрите демо-квитанцию, сохранённую в браузере.'],
+  ['request-quote','Request a quote','Запросить предложение','Review the attachment and send an engineering enquiry.','Проверьте вложение и отправьте инженерный запрос.'],
+  ['confirmation','Request confirmation','Подтверждение заявки','The status of your request.','Статус вашей заявки.'],
 ];
 
+// Lead contract v1: the quote request with the configurator parameters as flat labelled fields (raw inputs in _raw).
+function quoteForm(L) {
+  const text=(name,en,ru,maxLength=40,required=false)=>({name,type:'text',label:L(en,ru),required,maxLength});
+  return {id:'quote-request',submitLabel:L('Send request','Отправить заявку'),
+    successMessage:L('Request sent. We will reply by email.','Заявка отправлена. Ответим по электронной почте.'),
+    fields:[text('company','Company','Компания',160,true),text('name','Contact name','Контактное лицо',140,true),
+      {name:'email',type:'email',label:L('Work email','Рабочий e-mail'),required:true,maxLength:160},
+      {name:'notes',type:'textarea',label:L('Project notes','Комментарий к проекту'),required:false,maxLength:2000},
+      text('request_type','Request type','Тип запроса',160),text('family','Equipment family','Тип оборудования',80),text('model','Proposed model','Предложенная модель'),
+      text('rate','Throughput, cases/min','Производительность, коробов/мин'),text('load_length','Load length, mm','Длина груза, мм'),text('load_width','Load width, mm','Ширина груза, мм'),
+      text('load_height','Load height, mm','Высота груза, мм'),text('load_weight','Load weight, kg','Масса груза, кг'),text('pallet_length','Pallet length, mm','Длина паллеты, мм'),
+      text('pallet_width','Pallet width, mm','Ширина паллеты, мм'),text('floor_length','Floor length, m','Длина площадки, м'),text('floor_width','Floor width, m','Ширина площадки, м'),
+      text('checklist','Checklist confirmed','Отмечено в чек-листе',600)]};
+}
+
 export function registerForgefield(core) {
-  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:buildTemplate}=core;
+  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:buildTemplate,lead}=core;
   const id='forgefield';
   if(catalogue.some(template=>template.id===id)) return;
   const template={
-    id,category:'b2b',name:{en:'FORGEFIELD',ru:'FORGEFIELD'},
+    id,category:'b2b',lead:{formId:'quote-request'},name:{en:'FORGEFIELD',ru:'FORGEFIELD'},
     description:{en:'Industrial automation catalogue, equipment configurator and specification-to-quote flow.',ru:'Промышленная автоматизация, подбор оборудования, спецификация и заявка.'},
     build(settings) {
       return buildTemplate(L=>({
-        id,name:'FORGEFIELD',preset:'paper',noHeader:true,forms:[],org:{email:'',phone:''},
+        id,name:'FORGEFIELD',preset:'paper',noHeader:true,forms:[quoteForm(L)],org:{email:'',phone:''},
         themePatch:{colors:{background:'#112fb6',surface:'#1b2737',text:'#f5f7ff',primary:'#ff7324',muted:'#bbc9db',secondary:'#101e61',accent:'#ff7324'}},
         nav:forgefieldPages.filter(([slug])=>['systems','configure','resources','service','request-quote'].includes(slug)).map(([slug,en,ru])=>['/'+slug,en,ru]),
         pages:forgefieldPages.map(([slug,en,ru,description,descriptionRu])=>({
@@ -44,7 +59,7 @@ export function registerForgefield(core) {
     },
   };
   const original=renderers.hero;
-  const render=createForgefieldRenderer(h,raw,css,forgefieldScript,photo);
+  const render=createForgefieldRenderer(h,raw,css,lead.withClient(forgefieldScript),photo);
   renderers.hero=(section,context)=>section.variant===id?render(section,context):original(section,context);
   sections.hero.variants.push(id);
   const first=catalogue.findIndex(item=>item.category==='b2b');

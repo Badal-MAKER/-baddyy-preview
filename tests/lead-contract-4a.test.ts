@@ -64,6 +64,18 @@ const CASES: Case[] = [
   { id: 'field-standard', ...shop('field-standard-v1:', { id: 'mesh-runner', qty: 1, color: 'Chalk', size: '41' }, ['Mesh Runner 02 × 1 · Chalk · 41 · £145.00', 'Total £145.00']) },
   { id: 'object-mobile', ...shop('object-mobile-v1:', { id: 'o3', qty: 1, color: 'Silver', size: '512 GB', price: 949 }, ['O3 Smartphone × 1 · Silver · 512 GB · $949.00']) },
   {
+    id: 'forgefield', form: 'quote-request', path: '/request-quote/',
+    seed: () => { const draft = { family: 'pallet', rate: '20', length: '400', width: '300', height: '200', weight: '20', palletLength: '1200', palletWidth: '1000', floorLength: '5', floorWidth: '4' }; return ['forgefield-demo-v1', JSON.stringify({ draft, approved: draft, checks: { 0: true, 2: true } })]; },
+    send: async (page) => {
+      for (const [name, value] of [['company', 'Acme Foods'], ['contact', 'Rob Otto'], ['email', 'rob@example.com'], ['notes', 'Two lines, one shift']] as const)
+        await page.fill(`[data-ff-request] [name=${name}]`, value);
+      await page.click('[data-ff-request] button[type=submit]');
+      await page.waitForURL(/\/confirmation\/?$/);
+      await page.waitForSelector('[data-ff-receipt]:has-text("Request sent")');
+    },
+    csv: ['quote-request', 'Acme Foods', 'Rob Otto', 'rob@example.com', 'Two lines, one shift', 'Configured cell', 'Palletizing', 'FF-P24', 'Floor and anchoring; Power and compressed air'],
+  },
+  {
     id: 'lime-current', form: 'order-request', path: '/',
     send: async (page) => {
       await page.click('#product button');

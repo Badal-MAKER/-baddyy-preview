@@ -6,6 +6,8 @@
     const t = (en, rus) => ru ? rus : en;
     const find = selector => root.querySelector(selector);
     const status = message => { find('[data-ff-status]').textContent = message; };
+    // Exported site (lead contract v1): the request goes to /admin; the preview keeps the demo receipt.
+    const live = root.hasAttribute('data-ff-live');
     const key = 'forgefield-demo-v1';
     let state = {};
     try { state = JSON.parse(root.dataset.exportState ?? sessionStorage.getItem(key)) || {}; } catch {}
@@ -30,8 +32,8 @@
       const [model,components,rate,weight,floorLength,floorWidth] = families[draft.family];
       const limits = {rate,weight,length:800,width:600,height:550};
       const issues = Object.entries(limits).filter(([k,max])=>Number(draft[k])>max)
-        .map(([k,max])=>t(draft[k]+' '+units[k]+' exceeds the demo limit. Use '+max+' '+units[k]+' or less, or ask for a custom system.',
-          draft[k]+' '+units[k]+' — больше демо-лимита. Укажите не более '+max+' '+units[k]+' или запросите индивидуальную систему.'));
+        .map(([k,max])=>t(draft[k]+' '+units[k]+(live?' exceeds the standard limit. Use ':' exceeds the demo limit. Use ')+max+' '+units[k]+' or less, or ask for a custom system.',
+          draft[k]+' '+units[k]+(live?' — больше стандартного лимита. Укажите не более ':' — больше демо-лимита. Укажите не более ')+max+' '+units[k]+' или запросите индивидуальную систему.'));
       for(const [field,min] of Object.entries({floorLength,floorWidth,palletLength:800,palletWidth:600})) {
         if(Number(draft[field])<min) issues.push(t('Available '+draft[field]+' '+units[field]+'. Provide at least '+min+' '+units[field]+' or request a custom layout.',
           'Указано '+draft[field]+' '+units[field]+'. Нужно не менее '+min+' '+units[field]+', или запросите индивидуальную планировку.'));
@@ -105,18 +107,19 @@
     }
     const current = JSON.stringify(state.approved)===JSON.stringify(state.draft) ? evaluate(state.approved) : null;
     const approved = current && !current.issues.length ? current : null;
-    const specText = approved ? [t('DEMO · PRELIMINARY SPECIFICATION','ДЕМО · ПРЕДВАРИТЕЛЬНАЯ СПЕЦИФИКАЦИЯ'),approved.model,approved.components,
+    const specText = approved ? [(live?t('PRELIMINARY SPECIFICATION','ПРЕДВАРИТЕЛЬНАЯ СПЕЦИФИКАЦИЯ'):t('DEMO · PRELIMINARY SPECIFICATION','ДЕМО · ПРЕДВАРИТЕЛЬНАЯ СПЕЦИФИКАЦИЯ')),approved.model,approved.components,
       t('Illustrative limits: '+approved.rate+' cases/min; '+approved.weight+' kg; footprint from '+approved.floorLength+' × '+approved.floorWidth+' m.',
         'Ориентировочные пределы: '+approved.rate+' коробов/мин; '+approved.weight+' кг; площадь от '+approved.floorLength+' × '+approved.floorWidth+' м.'),
       t('Load limit: 800 × 600 × 550 mm. Pallet range: 800 × 600 to 1300 × 1200 mm.','Предел груза: 800 × 600 × 550 мм. Паллеты: от 800 × 600 до 1300 × 1200 мм.'),
       t('Project inputs:','Исходные данные проекта:'),...Object.entries(units).map(([name,unit])=>state.approved[name]+' '+unit)].join('\n') : t('No current compatible specification. Check the configuration first.','Нет актуальной подходящей спецификации. Сначала проверьте конфигурацию.');
-    if(find('[data-ff-spec]')) find('[data-ff-spec]').textContent=state.consult && request ? t('Engineering consultation · current inputs attached to the demo request.','Инженерная консультация · текущие параметры приложены к демо-заявке.') : specText;
-    if(find('[data-ff-receipt]')) find('[data-ff-receipt]').textContent=state.receipt ? t('Reference ','Номер ')+state.receipt.id+'\n'+state.receipt.summary : t('No demo receipt yet. Submit a demo request first.','Демо-квитанции пока нет. Сначала отправьте демо-заявку.');
+    if(find('[data-ff-spec]')) find('[data-ff-spec]').textContent=state.consult && request ? (live?t('Engineering consultation · current inputs attached to the request.','Инженерная консультация · текущие параметры приложены к заявке.'):t('Engineering consultation · current inputs attached to the demo request.','Инженерная консультация · текущие параметры приложены к демо-заявке.')) : specText;
+    if(find('[data-ff-receipt]')) find('[data-ff-receipt]').textContent=state.receipt ? (state.receipt.sent?t('Request sent. We will reply by email.','Заявка отправлена. Ответим по электронной почте.'):t('Reference ','Номер ')+state.receipt.id)+'\n'+state.receipt.summary : (live?t('No request sent from this browser yet.','Из этого браузера заявок пока не было.'):t('No demo receipt yet. Submit a demo request first.','Демо-квитанции пока нет. Сначала отправьте демо-заявку.'));
     if(request) {
       fill(request,state.contact);
       if(state.service && !request.elements.notes.value) request.elements.notes.value=t('Service: ','Сервис: ')+state.service;
       const remember = () => {
-        const {simulateFailure,...contact}=readForm(request);
+        // Service fields of the lead contract (_csrf, _ts, website) are never stored or refilled.
+        const {simulateFailure,website,_csrf,_ts,...contact}=readForm(request);
         state.contact=contact;
         return save();
       };
@@ -125,9 +128,11 @@
         if(save()) status(t('Engineering enquiry selected. Current inputs will be attached.','Выбран инженерный запрос. Текущие параметры будут приложены.'));
       });
       request.addEventListener('input',remember);
+      let sending=false;
       onSubmit(request,()=>{
         remember();
-        if(request.elements.simulateFailure.checked) {
+        if(sending) return;
+        if(!live && request.elements.simulateFailure.checked) {
           find('[data-ff-error]').hidden=false;
           return;
         }
@@ -136,11 +141,29 @@
           status(t('Check a compatible configuration or use Ask an engineer for a custom project.','Проверьте подходящую конфигурацию или нажмите «Спросить инженера» для индивидуального проекта.'));
           return;
         }
-        state.receipt={id:'FF-'+Date.now().toString(36).toUpperCase(),summary:approved ? specText : t('Engineering enquiry','Инженерный запрос'),inputs:state.draft||{},contact:state.contact,checklist:state.checks||{}};
-        if(save()) {
-          pageLink('confirm').hidden=false;
-          go('confirm');
-        }
+        const receipt={id:'FF-'+Date.now().toString(36).toUpperCase(),summary:approved ? specText : t('Engineering enquiry','Инженерный запрос'),inputs:state.draft||{},contact:state.contact,checklist:state.checks||{}};
+        const finish=()=>{
+          state.receipt=receipt;
+          if(save()) {
+            pageLink('confirm').hidden=false;
+            go('confirm');
+          }
+        };
+        if(!live || typeof window.baddyyLead!=='function') { finish(); return; }
+        // Flat labelled fields for /admin, CSV and notifications; the raw state goes to _raw.
+        const draft=approved ? state.approved : (state.draft||{});
+        const checklist=[t('Floor and anchoring','Пол и анкерное крепление'),t('Load samples and SKU list','Образцы грузов и список SKU'),t('Power and compressed air','Электропитание и сжатый воздух'),t('Conveyor and controls handoff','Стыковка с конвейером и системой управления'),t('Operator access and guarding','Доступ оператора и ограждения'),t('Service clearance','Зоны для обслуживания')]
+          .filter((label,index)=>state.checks?.[index]).join('; ');
+        const familyName={pallet:t('Palletizing','Палетирование'),depallet:t('Depalletizing','Депалетирование'),pack:t('Case packing','Упаковка в короба')};
+        const button=request.querySelector('button[type=submit]');
+        sending=true;button.disabled=true;
+        window.baddyyLead(request,{company:state.contact.company||'',name:state.contact.contact||'',email:state.contact.email||'',notes:state.contact.notes||'',
+          request_type:approved ? t('Configured cell','Подобранная ячейка') : state.service ? t('Service: ','Сервис: ')+state.service : t('Engineering consultation','Инженерная консультация'),
+          family:familyName[draft.family]||'',model:approved ? approved.model : '',rate:draft.rate||'',load_length:draft.length||'',load_width:draft.width||'',load_height:draft.height||'',
+          load_weight:draft.weight||'',pallet_length:draft.palletLength||'',pallet_width:draft.palletWidth||'',floor_length:draft.floorLength||'',floor_width:draft.floorWidth||'',checklist,
+          _raw:JSON.stringify({reference:receipt.id,draft:state.draft||{},approved:Boolean(approved),service:state.service||'',consult:Boolean(state.consult),checks:state.checks||{}})})
+          .then(()=>{receipt.sent=true;finish();},()=>{find('[data-ff-error]').hidden=false;})
+          .then(()=>{sending=false;button.disabled=false;});
       });
     }
     for(const check of root.querySelectorAll('[data-ff-check]')) {
