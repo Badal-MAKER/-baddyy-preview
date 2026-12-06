@@ -7,6 +7,7 @@ import { FEATURE_LABELS, PLANS } from '../billing';
 import {
   addLocale, applyPreset, contrast, findSection, findWithdrawn, replaceWithdrawn, type WithdrawnHit, FONT_STACKS, removeLocale, serializeSite, seoTitle, setTheme, t, THEME_PRESETS, themeContrastIssues,
   updatePage, updateSection, type AdminPreset, type FontId, type Site,
+  templateById, templateExports,
 } from '../core';
 import { exportZip, passportCopy, type ExportTarget } from '../export';
 import { checkSiteJSON, verifyProjectExport } from '../export/archive-validation.js';
@@ -500,9 +501,12 @@ export function ExportPanel() {
     { id: 'php', feature: 'export.php', title: 'HTML + PHP / SQLite', desc: T('Классический хостинг: формы, заявки, /admin.', 'Classic hosting: forms, leads, /admin.') },
     { id: 'next', feature: 'export.next', title: 'Next.js (App Router + TS)', desc: T('Роутинг, Metadata API, /admin, Docker.', 'Routing, Metadata API, /admin, Docker.') },
   ];
+  // Lead contract v1: some template packs have no Next.js renderer (e.g. CRUMB & FIELD) — the format is honestly off.
+  const supported = templateExports(templateById(site.meta.templateId) ?? {});
   const withdrawn = findWithdrawn(site);
   async function run(id: ExportTarget, feature: 'export.html' | 'export.php' | 'export.next', update = false) {
     if (withdrawn.length) { toast(T('Сначала замените материалы снятого шаблона (см. выше)', 'Replace the withdrawn template material first (see above)')); return; }
+    if (!supported.includes(id)) { toast(T('Этот шаблон не поддерживает этот формат экспорта — выберите PHP или HTML.', 'This template does not support this export format — choose PHP or HTML.')); return; }
     if (busy || !requireFeature(feature)) return;
     setBusy(id);
     try {
@@ -563,7 +567,8 @@ export function ExportPanel() {
             <div key={x.id} className="rounded-xl bg-slate-950/60 p-3 ring-1 ring-slate-800">
               <div className="flex items-center justify-between gap-2"><p className="text-sm font-semibold text-white">{x.title}</p>{ent.can(x.feature) ? <Badge tone="green">✓</Badge> : <Badge tone="indigo">{x.id === 'next' ? 'Studio' : 'Pro'}</Badge>}</div>
               <p className="mt-1 text-xs text-slate-400">{x.desc}</p>
-              <Button size="sm" className="mt-2" disabled={!!busy || withdrawn.length > 0} onClick={() => run(x.id, x.feature)}>{busy === x.id ? '…' : ent.can(x.feature) ? T('Экспортировать ZIP', 'Export ZIP') : `🔒 ${T('Открыть', 'Unlock')}`}</Button>
+              {supported.includes(x.id) ? null : <p className="mt-1 text-xs text-amber-300">{T('Этот шаблон не поддерживает Next.js — используйте PHP или HTML.', 'This template does not support Next.js — use PHP or HTML.')}</p>}
+              <Button size="sm" className="mt-2" disabled={!!busy || withdrawn.length > 0 || !supported.includes(x.id)} onClick={() => run(x.id, x.feature)}>{busy === x.id ? '…' : ent.can(x.feature) ? T('Экспортировать ZIP', 'Export ZIP') : `🔒 ${T('Открыть', 'Unlock')}`}</Button>
               {x.id === 'php' && ent.can(x.feature) ? <Button size="sm" variant="secondary" className="mt-2" disabled={!!busy || withdrawn.length > 0} onClick={() => run(x.id, x.feature, true)}>{T('ZIP для обновления PHP', 'PHP update ZIP')}</Button> : null}
               <details className="mt-2 text-xs text-slate-400">
                 <summary>{T('Паспорт экспорта', 'Export passport')}</summary>

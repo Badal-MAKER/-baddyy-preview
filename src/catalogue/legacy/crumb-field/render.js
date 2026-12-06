@@ -8,6 +8,8 @@ export function makeCrumbRenderer(h,raw,css,script) {
     const ru=ctx.locale==='ru';
     const t=(en,translation)=>ru?translation:en;
     const str=value=>ctx.str(value)||'';
+    // Lead contract v1: exported site → the checkout sends the order (order-request) to /admin.
+    const order=ctx.lead?ctx.lead('order-request'):null;
     const url=slug=>ctx.href('/'+slug);
     const link=(slug,label,cls,attrs)=>h('a',{href:url(slug),class:cls,...attrs},label);
     const div=(cls,...children)=>h('div',{class:cls},...children);
@@ -141,13 +143,13 @@ export function makeCrumbRenderer(h,raw,css,script) {
         panel(t('Order summary','Сводка заказа'),slot('order-total','output'),slot('bag-context','p'),
           link('pickup',t('Change café or time','Изменить кафе или время')),link('checkout',cta(t('Guest checkout','Гостевое оформление')),primary,{'data-cf-slot':'checkout-link'}))),
       checkout:()=>div('cf-transaction',
-        form('checkout',h('h2',null,t('Contact details','Контактные данные')),...contact(),input('phone',t('Phone','Телефон'),{type:'tel',required:true,autocomplete:'tel',maxlength:35}),
-          h('label',null,h('input',{name:'fail',type:'checkbox'}),t('Simulate payment failure','Смоделировать ошибку оплаты')),
-          status('checkout-notice'),submit(t('Pay in demo','Оплатить в демо')),link('bag',t('Review your bag','Проверить корзину')),
+        h('form',{'data-cf-form':'checkout',class:'cf-form',...(order?order.attrs:{})},...(order?order.hidden:[]),h('h2',null,t('Contact details','Контактные данные')),...contact(),input('phone',t('Phone','Телефон'),{type:'tel',required:true,autocomplete:'tel',maxlength:35}),
+          order?null:h('label',null,h('input',{name:'fail',type:'checkbox'}),t('Simulate payment failure','Смоделировать ошибку оплаты')),
+          status('checkout-notice'),submit(order?t('Send order','Отправить заказ'):t('Pay in demo','Оплатить в демо')),link('bag',t('Review your bag','Проверить корзину')),
           link('confirmation',t('Confirmation','Подтверждение'),' ',{'data-cf-confirm':'',hidden:true})),
         panel(t('Order summary','Сводка заказа'),slot('order-total','output'),slot('checkout-context','p'),
           link('pickup',t('Choose fulfilment and time','Указать получение и время')),
-          detail('lock',t('Demo payment · no card details required.','Демо-оплата · данные карты не нужны.')))),
+          detail('lock',order?t('No online payment · we confirm the order and the amount by email.','Оплата на сайте не принимается · заказ и сумму подтвердим по электронной почте.'):t('Demo payment · no card details required.','Демо-оплата · данные карты не нужны.')))),
       confirmation:()=>div('cf-receipt',icon('check','cf-receipt-icon'),slot('receipt'),
         link('status',cta(t('Track order','Следить за заказом')),primary),link('help',t('Order help','Помощь с заказом'))),
       status:()=>div('cf-tracking-layout',
@@ -226,7 +228,7 @@ export function makeCrumbRenderer(h,raw,css,script) {
       h('footer',{class:'cf-footer'},
         h('nav',{'aria-label':t('Help and account','Помощь и аккаунт')},link('help','FAQ'),link('contact',t('Contact','Контакты')),
           link('account',t('Account','Аккаунт')),link('gifts',t('Gift cards','Подарочные карты')),link('lunch',t('Lunch builder','Сборщик обеда'))),
-        h('p',null,t('Demo · Prices, times, stock and points are examples. Payments and notifications are simulated.','Демо · Цены, время, остатки и баллы приведены для примера. Оплата и уведомления симулируются.')),
+        h('p',null,order?t('Orders are confirmed by email. Prices and times are subject to confirmation.','Заказы подтверждаем по электронной почте. Цены и время уточняются при подтверждении.'):t('Demo · Prices, times, stock and points are examples. Payments and notifications are simulated.','Демо · Цены, время, остатки и баллы приведены для примера. Оплата и уведомления симулируются.')),
         h('details',null,h('summary',null,t('About this screen','Об этом экране')),
           h('p',null,str(p.subheading)),h('p',null,t(...(screenNotes[view]||screenNotes.home))))),
       h('script',{type:'application/json','data-cf-config':''},raw(config)),h('script',null,raw(script)));

@@ -106,15 +106,12 @@ export function makePropertyRenderer(h, raw, styles, script) {
       submit(t('Check requirements','Проверить требования')),out('status')),
       out('fit-list'),actions(action(list,t('Open catalogue','Открыть каталог')),action('compare',t('Compare properties','Сравнить объекты')))];
     // Exports send the request to the site's lead pipeline; the studio preview has no server and keeps the demo flow.
-    const lead=ctx.target!=='preview'?(ctx.site.forms||[]).find(f=>f.id==='property-request'):null;
-    const leadAttrs=lead?{'data-pr-lead':lead.id,
-      'data-pr-action':ctx.target==='php'?'/api/form.php':ctx.target==='next'?'/api/lead':lead.endpoint||'',
-      'data-pr-csrf':ctx.target==='php'?'php':ctx.target==='next'?'fetch':undefined}:{};
+    const binding=ctx.lead?ctx.lead('property-request'):null;
+    const lead=binding?binding.form:null;
     const request=()=>tag('div','pr-layout',panel(h('h2',null,t('Your selection','Ваш выбор')),out('selection'),
       action(dock?feature:'dates',t(dock?'Edit requirements':'Edit dates',dock?'Изменить требования':'Изменить даты'),row?{item:row.id}:undefined)),
-      panel(h('form',{'data-pr-form':'request',novalidate:true,...leadAttrs},
-        ctx.target==='php'&&lead?raw('<input type="hidden" name="_csrf" value="<?= wb_e(wb_csrf_token()) ?>"><input type="hidden" name="_ts" value="<?= time() ?>">'):null,
-        lead?h('input',{type:'text',name:'website',tabindex:'-1',autocomplete:'off',hidden:true,'aria-hidden':'true'}):null,
+      panel(h('form',{'data-pr-form':'request',novalidate:true,...(binding?binding.attrs:{})},
+        ...(binding?binding.hidden:[]),
         fields(input('name',{maxlength:100,autocomplete:'name',required:true}),
           dock?input('company',{maxlength:120,autocomplete:'organization'}):null,
           input('email',{type:'email',maxlength:160,autocomplete:'email',required:true})),

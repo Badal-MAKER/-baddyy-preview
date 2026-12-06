@@ -166,8 +166,8 @@ describe.runIf(hasPhp)('PHP export: property request form → api/form.php → /
 
       it('marks the request form for the pipeline and hides the demo switches', async () => {
         const html = await (await fetch(pbase + '/request/')).text();
-        expect(html).toContain('data-pr-lead="property-request"');
-        expect(html).toContain('data-pr-action="/api/form.php"');
+        expect(html).toContain('data-lead="property-request"');
+        expect(html).toContain('data-lead-action="/api/form.php"');
         expect(html).toMatch(/name="_csrf" value="[a-f0-9]+"/);
         expect(html).not.toContain('<?');
         expect(html).not.toContain('name="simulate"');
@@ -181,7 +181,7 @@ describe.runIf(hasPhp)('PHP export: property request form → api/form.php → /
         const send = (extra: Record<string, string>) => {
           const fd = new FormData();
           const fields: Record<string, string> = { name: 'Dana Demo', company: 'Demo Logistics', email: `dana-${id}@example.com`, notes: 'Weekday mornings',
-            details: 'Selected listing\nEstimate: $1,000', _form: 'property-request', _ts: String(Math.floor(Date.now() / 1000) - 10), website: '', _csrf: csrf, ...extra };
+            selection: 'Selected listing', estimate: '$1,000', _form: 'property-request', _ts: String(Math.floor(Date.now() / 1000) - 10), website: '', _csrf: csrf, ...extra };
           for (const [k, v] of Object.entries(fields)) fd.append(k, v);
           return fetch(pbase + '/api/form.php', { method: 'POST', body: fd, headers: { cookie, Accept: 'application/json', origin: pbase } });
         };
@@ -251,7 +251,7 @@ describe.runIf(hasPhp)('PHP export: template request forms (lead-client) → api
         const cookie = (page.headers.get('set-cookie') ?? '').split(';')[0]!;
         const csrf = /name="_csrf" value="([a-f0-9]+)"/.exec(html)![1]!;
         const fd = new FormData();
-        for (const [k, v] of Object.entries({ name: 'Lee Lead', company: 'Lead Co', email: `lee-${id}@example.com`, notes: 'Call after 10', details: 'Summary line',
+        for (const [k, v] of Object.entries({ name: 'Lee Lead', company: 'Lead Co', email: `lee-${id}@example.com`, notes: 'Call after 10',
           _form: formId, _ts: String(Math.floor(Date.now() / 1000) - 10), website: '', _csrf: csrf })) fd.append(k, v);
         const ok = await fetch(pbase + '/api/form.php', { method: 'POST', body: fd, headers: { cookie, Accept: 'application/json', origin: pbase } });
         expect(ok.status).toBe(200);
@@ -291,7 +291,7 @@ describe.runIf(hasPhp)('PHP export: lead contract v1 — retry key and notificat
     const html = await page.text();
     const cookie = (page.headers.get('set-cookie') ?? '').split(';')[0]!;
     const fd = new FormData();
-    for (const [k, v] of Object.entries({ name: 'Kay Key', company: 'Key Co', email: 'kay@example.com', notes: '', details: 'Summary', _form: 'volume-request',
+    for (const [k, v] of Object.entries({ name: 'Kay Key', company: 'Key Co', email: 'kay@example.com', notes: '', studio: 'Stage A', _form: 'volume-request',
       _ts: String(Math.floor(Date.now() / 1000) - 10), website: '', _csrf: /name="_csrf" value="([a-f0-9]+)"/.exec(html)![1]!, ...fields })) fd.append(k, v);
     const r = await fetch(pbase + '/api/form.php', { method: 'POST', body: fd, headers: { cookie, Accept: 'application/json', origin: pbase } });
     return { status: r.status, json: await r.json() };

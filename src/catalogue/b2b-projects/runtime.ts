@@ -91,7 +91,19 @@ export function buildProject(id: string, options?: Parameters<TemplateInfo['buil
           {name:'company',type:'text' as const,label:L('Company','Компания'),required:true,maxLength:120},
           {name:'email',type:'email' as const,label:L('Work email','Рабочая почта'),required:true,maxLength:160},
           {name:'notes',type:'textarea' as const,label:L('Notes','Примечания'),required:false,maxLength:600},
-          {name:'details',type:'textarea' as const,label:L('Project inputs','Параметры проекта'),required:false,maxLength:4000},
+          // Flat project fields (Lead contract v1): energy sites or the exhibition stand brief.
+          ...(spec.energy?[
+            {name:'scenario',type:'text' as const,label:L('Scenario','Сценарий'),required:false,maxLength:120},
+            {name:'sites',type:'textarea' as const,label:L('Sites','Объекты'),required:false,maxLength:4000},
+            {name:'preferred',type:'text' as const,label:L('Preferred site','Предпочтительный объект'),required:false,maxLength:160},
+          ]:[
+            {name:'event',type:'text' as const,label:L('Event','Мероприятие'),required:false,maxLength:200},
+            {name:'venue',type:'text' as const,label:L('Venue','Площадка'),required:false,maxLength:200},
+            {name:'dates',type:'text' as const,label:L('Dates','Даты'),required:false,maxLength:80},
+            {name:'stand',type:'text' as const,label:L('Stand','Стенд'),required:false,maxLength:200},
+            {name:'options',type:'textarea' as const,label:L('Services','Услуги'),required:false,maxLength:2000},
+            {name:'estimate',type:'text' as const,label:L('Preliminary estimate','Предварительная смета'),required:false,maxLength:60},
+          ]),
         ]}],
       themePatch:{colors:spec.energy
         ? {background:'#111927',surface:'#182235',text:'#F5F8FD',primary:'#86F4C3',accent:'#B4ACFF',secondary:'#222C40',muted:'#B5BED1'}

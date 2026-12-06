@@ -10,7 +10,6 @@ function mountProperty(root) {
   const out=key=>$('[data-pr-output="'+key+'"]');
   const put=(key,...children)=>out(key)?.replaceChildren(...children);
   const message=text=>put('status',text);
-  const loadedAt=Math.floor(Date.now()/1000);
   const el=(tag,text,attrs={})=>{
     const node=document.createElement(tag);
     if(text!==null && text!==undefined) node.textContent=String(text);
@@ -443,15 +442,15 @@ function mountProperty(root) {
     if(dock&&(!slotValues().includes(draft.slot)||draft.slot===state.taken)){
       report(form,t('Choose an available viewing slot.','Выберите доступное время осмотра.'),'slot');return;
     }
-    if(form.dataset.prLead){
+    if(form.dataset.lead&&typeof window.baddyyLead==='function'){
       const button=form.querySelector('[type=submit]');
       if(button?.disabled)return;
-      const details=[...rows.map(row=>row.title),
-        dock?(draft.slot?t('Viewing slot: ','Время осмотра: ')+draft.slot:''):(state.filters.start?t('Dates: ','Даты: ')+state.filters.start+' — '+state.filters.end:''),
-        price?.due!=null?t('Estimate: ','Расчёт: ')+currency(price.due):''].filter(Boolean).join('\n');
+      // Lead contract v1: flat, labelled fields the owner reads in /admin.
+      const when=dock?(draft.slot||''):(state.filters.start?state.filters.start+' — '+state.filters.end:'');
+      const extra={selection:rows.map(row=>row.title).join('\n'),when,...(price?.due!=null?{estimate:currency(price.due)}:{})};
       if(button)button.disabled=true;
       message(t('Sending…','Отправка…'));
-      sendLead(form,{name:draft.name,company:draft.company||'',email:draft.email,notes:draft.notes||'',details})
+      window.baddyyLead(form,{name:draft.name,company:draft.company||'',email:draft.email,notes:draft.notes||'',...extra})
         .then(()=>{if(button)button.disabled=false;confirmRequest(rows,draft,price,true);})
         .catch(error=>{
           if(button)button.disabled=false;
@@ -462,26 +461,6 @@ function mountProperty(root) {
       return;
     }
     confirmRequest(rows,draft,price);
-  }
-  // Exported site: POST to the lead pipeline (PHP: session CSRF from the page; Next: double-submit token from GET).
-  function sendLead(form,fields){
-    const action=form.dataset.prAction||'';
-    if(!action)return Promise.reject(new Error('off'));
-    const hidden=name=>form.querySelector('input[type=hidden][name="'+name+'"]')?.value||'';
-    const body=new FormData();
-    for(const [key,value] of Object.entries(fields))body.append(key,value);
-    body.append('_form',form.dataset.prLead);body.append('_ts',hidden('_ts')||String(loadedAt));
-    body.append('website',form.elements.namedItem('website')?.value||'');
-    const mode=form.dataset.prCsrf||'';
-    const token=mode==='php'?Promise.resolve(hidden('_csrf'))
-      :mode==='fetch'?fetch(action,{credentials:'same-origin'}).then(response=>response.json()).then(json=>json.token):Promise.resolve('');
-    return token.then(value=>{
-      const headers={Accept:'application/json'};
-      if(value){body.append('_csrf',value);headers['X-CSRF-Token']=value;}
-      return fetch(action,{method:'POST',body,headers,credentials:mode?'same-origin':'omit'});
-    }).then(response=>response.json().catch(()=>({ok:response.ok})).then(json=>{
-      if(!response.ok||json.ok===false)throw new Error(json.error||'error');
-    }));
   }
   function confirmRequest(rows,draft,price,sent){
     const ref=(dock?'DL-':'CH-')+Date.now().toString(36).slice(-7).toUpperCase();

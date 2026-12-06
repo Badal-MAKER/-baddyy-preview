@@ -356,6 +356,27 @@ export function runCrumb() {
         out('checkout-notice',t('Review your bag and choose an available fulfilment time.','Проверьте корзину и выберите доступное время получения.'));
         return;
       }
+      // Lead contract v1: on the exported site the order goes to /admin (no online payment).
+      if(current.dataset.lead&&typeof window.baddyyLead==='function'){
+        const button=current.querySelector('[type=submit]');
+        if(button?.disabled) return;
+        const lines=state.bag.filter(validLine).map(line=>orderName(line)+' · '+money(linePrice(line)));
+        const where=[context(),state.method==='delivery'?[state.address,state.zip].filter(Boolean).join(', '):''].filter(Boolean).join('\n');
+        if(button) button.disabled=true;
+        out('checkout-notice',t('Sending your order…','Отправляем заказ…'));
+        window.baddyyLead(current,{name:fields.name||'',email:fields.email||'',phone:fields.phone||'',order:lines.concat(where).join('\n'),total:money(total()),
+          _raw:JSON.stringify({bag:state.bag,cafe:state.cafe,method:state.method,date:state.date,time:state.time})}).then(()=>{
+          if(button) button.disabled=false;
+          state.history.unshift({id:'CF-'+Date.now().toString(36).toUpperCase(),cafe:cafe(state.cafe)?.title,method:state.method,
+            date:state.date,time:state.time,total:total(),subtotal:subtotal(),stage:0,sent:true});
+          state.history=state.history.slice(0,20);state.bag=[];state.changes=[];state.contact={};save();
+          follow('[data-cf-confirm]');
+        },()=>{
+          if(button) button.disabled=false;
+          out('checkout-notice',t('The order was not sent. Your bag and details are still here — please try again.','Заказ не отправлен. Корзина и данные сохранены — попробуйте ещё раз.'));
+        });
+        return;
+      }
       if(fields.fail){out('checkout-notice',t('Demo payment failed. Clear the simulation checkbox and retry. Your bag and contact details are saved.','Ошибка демо-оплаты. Снимите флажок симуляции и повторите попытку. Корзина и контакты сохранены.'));return;}
       state.history.unshift({id:'CF-'+Date.now().toString(36).toUpperCase(),cafe:cafe(state.cafe)?.title,method:state.method,
         date:state.date,time:state.time,total:total(),subtotal:subtotal(),stage:0});

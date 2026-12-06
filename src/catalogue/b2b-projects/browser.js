@@ -425,8 +425,18 @@ function mountProject(root) {
       message(t('Demo submission failed. Your inputs are saved. Try again.','Демонстрационная отправка не удалась. Данные сохранены. Повторите попытку.'));return;
     }
     // Exported site: the request goes to the server first; the confirmation opens only after it answers.
-    const details=[energy?(sites[preferred]?.name||''):brief.event,JSON.stringify(inputs())].filter(Boolean).join('\n').slice(0,3900);
-    const sending=window.baddyyLead?.(form,{name:contact.contact,company:contact.company,email:contact.email,notes:contact.notes,details});
+    // Lead contract v1: flat, labelled fields the owner reads in /admin; the full inputs go to the hidden _raw field.
+    const num=v=>new Intl.NumberFormat(cfg.locale).format(safeNumber(v));
+    const project=energy?{
+      scenario:scenarioNames()[['baseline','solar','storage'].indexOf(scenario)]||scenario,
+      sites:sites.map(x=>x.name+' — '+num(x.annual)+' kWh/yr, '+t('solar ','генерация ')+num(x.solar)+' kWp, '+t('battery ','накопитель ')+num(x.battery)+' kWh, '+t('tariff ','тариф ')+x.tariff+' $/kWh').join('\n'),
+      preferred:sites[preferred]?.name||'',
+    }:(()=>{const quote=estimate();return {
+      event:brief.event,venue:brief.venue,dates:[brief.date,brief.end].filter(Boolean).join(' – '),
+      stand:(quote.stand?.title||brief.stand)+(brief.width&&brief.depth?' · '+brief.width+' × '+brief.depth+' m':''),
+      options:[...quote.services.map(x=>x.title)].join(', '),estimate:money(quote.total),
+    };})();
+    const sending=window.baddyyLead?.(form,{name:contact.contact,company:contact.company,email:contact.email,notes:contact.notes,...project,_raw:JSON.stringify(inputs()).slice(0,20000)});
     if(sending){
       const button=form.querySelector('[type=submit]');
       if(button?.disabled)return;

@@ -4,9 +4,10 @@ import { makePropertyRenderer } from './render.js';
 import { photos as homes } from './common-hours-photos.js';
 import { photos as depots } from './dockline-photos.js';
 import client from './browser.js?raw';
+import leadClient from '../lead-client.js?raw';
 import styles from './styles.css.txt?raw';
 
-const script = '(() => {' + client + '\n})();';
+const script = leadClient + '\n;(() => {' + client + '\n})();';
 const variants = ['common-hours', 'dockline'];
 const privateViews = new Set(['compare','saved','request','confirmation','account','cost']);
 
@@ -69,7 +70,9 @@ export function buildProperty(id: string, options?: Parameters<TemplateInfo['bui
           {name:'company',type:'text',label:L('Company','Компания'),required:false,maxLength:120},
           {name:'email',type:'email',label:L('Email','Электронная почта'),required:true,maxLength:160},
           {name:'notes',type:'textarea',label:L('Comment','Комментарий'),required:false,maxLength:600},
-          {name:'details',type:'textarea',label:L('Selection','Подборка'),required:false,maxLength:4000},
+          {name:'selection',type:'textarea',label:L('Selection','Подборка'),required:false,maxLength:4000},
+          {name:'when',type:'text',label:L(dock?'Viewing slot':'Dates',dock?'Время осмотра':'Даты'),required:false,maxLength:80},
+          ...(dock?[]:[{name:'estimate',type:'text' as const,label:L('Estimate','Расчёт'),required:false,maxLength:60}]),
         ]}],
       themePatch:{colors:dock?{background:'#171A1B',text:'#171A1B',surface:'#F5F3EC',primary:'#F4E63D',secondary:'#A8B3B2',accent:'#F4E63D',muted:'#4a5351'}
         :{background:'#FAF8EF',surface:'#FAF8EF',text:'#102164',primary:'#173BC4',secondary:'#FFF0B9',accent:'#FF7848',muted:'#414969'}},
