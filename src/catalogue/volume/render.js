@@ -78,10 +78,17 @@ export function createVolumeRenderer(h, raw, css, script) {
             note(),h('div',{'data-vs-suggestions':''}),h('button',{class:'vs-button',type:'submit'},T('Check availability & budget','Проверить доступность и смету'))))));
     }
     const estimate=()=>panel(h('div',{'data-vs-estimate':''}),note(),h('div',{'data-vs-suggestions':''}),action('/booking','Edit shift','Изменить смену'),' ',action('/request','Continue as a guest','Продолжить без регистрации'));
-    const request=()=>panel(h('div',{'data-vs-estimate':''}),h('form',{'data-vs-request':''},e('div','vs-inputs',
+    // Exports send the request to the site's lead pipeline; the studio preview keeps the demo flow.
+    const lead=ctx.target!=='preview'?(ctx.site.forms||[]).find(f=>f.id==='volume-request'):null;
+    const leadAttrs=lead?{'data-lead':lead.id,'data-lead-action':ctx.target==='php'?'/api/form.php':ctx.target==='next'?'/api/lead':lead.endpoint||'',
+      'data-lead-csrf':ctx.target==='php'?'php':ctx.target==='next'?'fetch':undefined}:{};
+    const request=()=>panel(h('div',{'data-vs-estimate':''}),h('form',{'data-vs-request':'',...leadAttrs},
+      ctx.target==='php'&&lead?raw('<input type="hidden" name="_csrf" value="<?= wb_e(wb_csrf_token()) ?>"><input type="hidden" name="_ts" value="<?= time() ?>">'):null,
+      lead?h('input',{type:'text',name:'website',tabindex:'-1',autocomplete:'off',hidden:true,'aria-hidden':'true'}):null,
+      e('div','vs-inputs',
       ...[['name','Name','Имя','text'],['company','Company','Компания','text'],['email','Work email','Рабочая почта','email']].map(([key,en,ru,type])=>labelled(T(en,ru),h('input',{name:key,type,maxlength:120,required:true,autocomplete:key==='company'?'organization':key}))),
       labelled(T('Production notes','Комментарий'),h('textarea',{name:'notes',maxlength:500}))),
-      h('label',{class:'vs-check'},h('input',{type:'checkbox',name:'fail'}),T('Simulate a submission error','Сымитировать ошибку отправки')),
+      lead?null:h('label',{class:'vs-check'},h('input',{type:'checkbox',name:'fail'}),T('Simulate a submission error','Сымитировать ошибку отправки')),
       note(),h('div',{'data-vs-suggestions':''}),
       h('button',{class:'vs-button',type:'submit'},ctx.text(section,'volumeAction',p.volumeAction))));
     const calendar=()=>panel(e('div','vs-inputs',chooseStage(),date()),h('div',{'data-vs-calendar':'',class:'vs-slots'}),note(),

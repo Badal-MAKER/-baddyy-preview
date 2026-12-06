@@ -4,6 +4,10 @@ export function makeProjectRenderer(h, raw, styles, script) {
     const energy = id === 'gridform-energy';
     const ru = ctx.locale === 'ru';
     const L = (en, rus) => ru ? rus : en;
+    // Exports send the request to the site's lead pipeline; the studio preview keeps the demo flow.
+    const lead=ctx.target!=='preview'?(ctx.site.forms||[]).find(f=>f.id==='project-request'):null;
+    const leadAttrs=lead?{'data-lead':lead.id,'data-lead-action':ctx.target==='php'?'/api/form.php':ctx.target==='next'?'/api/lead':lead.endpoint||'',
+      'data-lead-csrf':ctx.target==='php'?'php':ctx.target==='next'?'fetch':undefined}:{};
     const p = section.props;
     const view = String(p.projectView || 'home');
     const mainSlug = energy ? 'calculator' : 'brief';
@@ -154,15 +158,17 @@ export function makeProjectRenderer(h, raw, styles, script) {
       button(L('Save scenario summary','Сохранить сводку'),{'data-bp-action':'save-summary'}),action(requestSlug,L('Request an assessment','Запросить обследование')),link('account',L('Open workspace','Открыть кабинет'))));
     const request = () => tag('div','bp-split',
       box(energy?output('request-sites'):output('estimate')),
-      box(h('form',{'data-bp-request':'',novalidate:true},
+      box(h('form',{'data-bp-request':'',novalidate:true,...leadAttrs},
+        ctx.target==='php'&&lead?raw('<input type="hidden" name="_csrf" value="<?= wb_e(wb_csrf_token()) ?>"><input type="hidden" name="_ts" value="<?= time() ?>">'):null,
+        lead?h('input',{type:'text',name:'website',tabindex:'-1',autocomplete:'off',hidden:true,'aria-hidden':'true'}):null,
         h('h2',null,L('Project contact','Контакт по проекту')),
         tag('div','bp-fields',input('company',L('Company','Компания'),{maxlength:120,required:true,autocomplete:'organization'}),
           input('contact',L('Contact name','Контактное лицо'),{maxlength:120,required:true,autocomplete:'name'}),
           input('email',L('Work email','Рабочая почта'),{type:'email',maxlength:160,required:true,autocomplete:'email'})),
         h('label',null,labelFor('notes',L('Notes','Примечания')),h('textarea',{name:'notes',maxlength:500,rows:3})),
         energy?select('scenario',L('Preferred scenario','Выбранный сценарий'),[['baseline',L('Current baseline','Текущий вариант')],['solar',L('Solar only','Только генерация')],['storage',L('Solar + storage','Генерация + накопитель')]]):null,
-        h('label',{class:'bp-check'},h('input',{type:'checkbox',name:'simulate'}),L('Simulate a submission error','Сымитировать сбой отправки')),
-        status(),h('button',{type:'submit',class:'bp-action'},labelFor('submit',L('Send demo request','Отправить демо-заявку'))))));
+        lead?null:h('label',{class:'bp-check'},h('input',{type:'checkbox',name:'simulate'}),L('Simulate a submission error','Сымитировать сбой отправки')),
+        status(),h('button',{type:'submit',class:'bp-action'},lead?L('Send request','Отправить заявку'):labelFor('submit',L('Send demo request','Отправить демо-заявку'))))));
     const faq = () => box(
       ...[[L('Is this a real quotation?','Это настоящее предложение?'),L('The site models the workflow with sample data. It does not send orders or emails.','Сайт показывает сценарий на примерах. Заказы и письма не отправляются.')],
         [L('How do I revisit a project?','Как вернуться к проекту?'),L('Open the workspace to view demo requests and reuse their inputs.','Откройте кабинет, чтобы просмотреть демо-заявки и использовать их параметры.')],

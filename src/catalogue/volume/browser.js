@@ -240,12 +240,31 @@ function mount(root) {
     const errors=validate();
     if(errors.length){msg(errors.join(' '));return;}
     if(form.matches('[data-vs-plan]')){persist();go('estimate');return;}
-    if(form.elements.fail.checked){msg(tr('Demo submission failed. Your details are saved; submit again to retry.','Сымитирована ошибка отправки. Данные сохранены. Повторите отправку.'));form.elements.fail.checked=false;return;}
+    if(form.elements.fail?.checked){msg(tr('Demo submission failed. Your details are saved; submit again to retry.','Сымитирована ошибка отправки. Данные сохранены. Повторите отправку.'));form.elements.fail.checked=false;return;}
+    // Exported site: the request goes to the server first; the confirmation opens only after it answers.
+    const details=[stageName(),[state.date,state.start].filter(Boolean).join(' '),tr('Estimate: ','Расчёт: ')+money(total())].filter(Boolean).join('\n');
+    const sending=window.baddyyLead?.(form,{name:state.contacts.name||'',company:state.contacts.company||'',email:state.contacts.email||'',notes:state.contacts.notes||'',details});
+    if(sending){
+      const button=form.querySelector('[type=submit]');
+      if(button?.disabled)return;
+      if(button)button.disabled=true;
+      msg(tr('Sending…','Отправка…'));
+      sending.then(()=>{if(button)button.disabled=false;finishRequest();}).catch(error=>{
+        if(button)button.disabled=false;
+        msg(error.message==='off'
+          ?tr('This form is not connected yet. Please contact us by email or phone.','Форма пока не подключена. Свяжитесь с нами по почте или телефону.')
+          :tr('Could not send the request. Your details are saved. Please try again.','Не удалось отправить заявку. Данные сохранены. Попробуйте ещё раз.'));
+      });
+      return;
+    }
+    finishRequest();
+  });
+  function finishRequest(){
     const id='VS-'+(globalThis.crypto?.randomUUID?.().slice(0,8)||Date.now().toString(36)).toUpperCase();
     const shift=JSON.parse(JSON.stringify(Object.fromEntries(['studio','date','start','crew','setup','shoot','strike','gear','services'].map(key=>[key,state[key]]))));
     state.requests=[{id,studioName:stageName(),shift,contacts:{...state.contacts},total:total(),status:'requested'},...state.requests].slice(0,8);
     state.contacts={};persist();go('confirmation','?id='+encodeURIComponent(id));
-  });
+  }
   $$('[data-vs-availability]').forEach(node=>{
     const booked=occupied(9*60,1,state.date,node.dataset.vsAvailability);
     node.dataset.booked=String(booked);

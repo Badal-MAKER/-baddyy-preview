@@ -2,6 +2,7 @@ import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type Collec
 import { createVolumeRenderer } from './render.js';
 import { photos } from './photos.js';
 import browser from './browser.js?raw';
+import leadClient from '../lead-client.js?raw';
 import styles from './styles.css.txt?raw';
 
 const id = 'volume-studio';
@@ -39,7 +40,7 @@ const services = [
   ['set','Set preparation','Подготовка декораций','Studio preparation to match your production brief.','Подготовка павильона по вашему брифу.',165],
   ['support','Production assistant','Ассистент продакшена','Help with arrivals, equipment hand-off and wrap.','Помощь с заездом, выдачей техники и завершением смены.',140],
 ] as const;
-const script = '(() => {' + browser + '\n})();';
+const script = leadClient + '\n;(() => {' + browser + '\n})();';
 
 function draft(L: Parameters<Parameters<typeof buildTemplate>[0]>[0]) {
   const field = (key:string, en:string, ru:string, type:CollectionField['type']='text', localized=false): CollectionField => ({key,label:L(en,ru),type,localized,required:false});
@@ -55,7 +56,16 @@ function draft(L: Parameters<Parameters<typeof buildTemplate>[0]>[0]) {
     ...services.map(([slug,en,ru,d,r])=>['service-'+slug,en,ru,d,r] as const),
   ];
   return {
-    id,name:'VOLUME STUDIO',preset:'paper',noHeader:true,forms:[],org:{email:'',phone:''},
+    id,name:'VOLUME STUDIO',preset:'paper',noHeader:true,org:{email:'',phone:''},
+    // Exports send the hold request to the lead pipeline (src/catalogue/lead-client.js).
+    forms:[{id:'volume-request',endpoint:'',notifyEmail:'',submitLabel:{},successMessage:L('Request received.','Заявка получена.'),
+      fields:[
+        {name:'name',type:'text' as const,label:L('Name','Имя'),required:true,maxLength:120},
+        {name:'company',type:'text' as const,label:L('Company','Компания'),required:false,maxLength:120},
+        {name:'email',type:'email' as const,label:L('Email','Электронная почта'),required:true,maxLength:160},
+        {name:'notes',type:'textarea' as const,label:L('Comment','Комментарий'),required:false,maxLength:600},
+        {name:'details',type:'textarea' as const,label:L('Shift','Смена'),required:false,maxLength:4000},
+      ]}],
     themePatch:{colors:{background:'#EDF0FF',surface:'#FFFFFF',text:'#13182F',primary:'#243FEA',accent:'#F54055',secondary:'#DCE2FF',muted:'#505B76'}},
     nav:[['/studios','Studios','Павильоны'],['/equipment','Equipment','Оборудование'],['/services','Production services','Услуги для съёмки'],['/booking','Book a studio','Забронировать']] as [string,string,string][],
     pages:[...pages,...itemPages].map(([slug,en,ru,d,r])=>({

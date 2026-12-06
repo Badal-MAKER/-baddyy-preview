@@ -418,16 +418,35 @@ function mountProject(root) {
       form.elements[missing].setAttribute('aria-invalid','true');form.elements[missing].focus();return;
     }
     if(!energy&&briefProblems(3).length){message(briefProblems(3).join(' '));return;}
-    if(form.elements.simulate.checked){
+    if(form.elements.simulate?.checked){
       form.elements.simulate.checked=false;
       message(t('Demo submission failed. Your inputs are saved. Try again.','Демонстрационная отправка не удалась. Данные сохранены. Повторите попытку.'));return;
     }
+    // Exported site: the request goes to the server first; the confirmation opens only after it answers.
+    const details=[energy?(sites[preferred]?.name||''):brief.event,JSON.stringify(inputs())].filter(Boolean).join('\n').slice(0,3900);
+    const sending=window.baddyyLead?.(form,{name:contact.contact,company:contact.company,email:contact.email,notes:contact.notes,details});
+    if(sending){
+      const button=form.querySelector('[type=submit]');
+      if(button?.disabled)return;
+      if(button)button.disabled=true;
+      message(t('Sending…','Отправка…'));
+      sending.then(()=>{if(button)button.disabled=false;finishRequest();}).catch(error=>{
+        if(button)button.disabled=false;
+        message(error.message==='off'
+          ?t('This form is not connected yet. Please contact us by email or phone.','Форма пока не подключена. Свяжитесь с нами по почте или телефону.')
+          :t('Could not send the request. Your inputs are saved. Please try again.','Не удалось отправить заявку. Данные сохранены. Попробуйте ещё раз.'));
+      });
+      return;
+    }
+    finishRequest();
+  });
+  function finishRequest(){
     const id=(energy?'GF-':'FS-')+stamp().slice(0,8).toUpperCase();
     history=[...history,{id,status:'received',label:energy?(sites[preferred]?.name||t('Commercial site','Коммерческий объект')):brief.event,
       ...contact,inputs:inputs()}].slice(-12);
     contact={};
     save();navigate('confirmation',{id});
-  });
+  }
   if($('.bp-filter')){
     $('[name="maxArea"]').value=filters.maxArea||'';
     $('[name="sides"]').value=filters.sides||'';

@@ -4,9 +4,10 @@ import { makeProjectRenderer } from './render.js';
 import { photos as fieldstandPhotos } from './fieldstand-photos.js';
 import { photos as gridformPhotos } from './gridform-photos.js';
 import browser from './browser.js?raw';
+import leadClient from '../lead-client.js?raw';
 import styles from './styles.css.txt?raw';
 
-const script = '(() => {' + browser + '\n})();';
+const script = leadClient + '\n;(() => {' + browser + '\n})();';
 const privateViews = new Set(['brief', 'estimate', 'calculator', 'comparison', 'portfolio', 'request', 'confirmation', 'history']);
 
 export function buildProject(id: string, options?: Parameters<TemplateInfo['build']>[0]) {
@@ -82,7 +83,16 @@ export function buildProject(id: string, options?: Parameters<TemplateInfo['buil
       items:[{id:'defaults',slug:'defaults',draft:false,data:{...rules,
         received:L('Received','Получена'), review:L('In review','На проверке'),done:L('Reviewed','Проверена')}}]});
     return {
-      id,name:spec.name,preset:'paper',noHeader:true,forms:[],org:{email:'',phone:''},nav:spec.nav,
+      id,name:spec.name,preset:'paper',noHeader:true,org:{email:'',phone:''},nav:spec.nav,
+      // Exports send the project request to the lead pipeline (src/catalogue/lead-client.js).
+      forms:[{id:'project-request',endpoint:'',notifyEmail:'',submitLabel:{},successMessage:L('Request received.','Заявка получена.'),
+        fields:[
+          {name:'name',type:'text' as const,label:L('Contact name','Контактное лицо'),required:true,maxLength:120},
+          {name:'company',type:'text' as const,label:L('Company','Компания'),required:true,maxLength:120},
+          {name:'email',type:'email' as const,label:L('Work email','Рабочая почта'),required:true,maxLength:160},
+          {name:'notes',type:'textarea' as const,label:L('Notes','Примечания'),required:false,maxLength:600},
+          {name:'details',type:'textarea' as const,label:L('Project inputs','Параметры проекта'),required:false,maxLength:4000},
+        ]}],
       themePatch:{colors:spec.energy
         ? {background:'#111927',surface:'#182235',text:'#F5F8FD',primary:'#86F4C3',accent:'#B4ACFF',secondary:'#222C40',muted:'#B5BED1'}
         : {background:'#F8F6F0',surface:'#FFFFFF',text:'#161618',primary:'#4D38E8',accent:'#ECF85A',secondary:'#EBE7F9',muted:'#55545C'}},
