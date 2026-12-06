@@ -27,18 +27,18 @@ export function Projects() {
     <div className="min-h-dvh bg-slate-950 text-slate-100">
       <header className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur sm:gap-3 sm:px-8" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}>
         <img src="./icon.svg" alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
-        <h1 className="whitespace-nowrap text-base font-bold sm:text-lg">webstudio Baddyy</h1>
+        <p className="baddyy-site-name whitespace-nowrap text-base font-bold sm:text-lg">webstudio Baddyy</p>
         <span className="flex-1" />
         <span className="hidden sm:inline-flex"><Badge tone={ent.active ? 'green' : 'slate'}>{PLANS.find((p) => p.id === ent.plan)?.name[lang]}</Badge></span>
         <Button size="sm" variant="secondary" onClick={() => openPaywall()}>{T('Тарифы', 'Plans')}</Button>
         {platform?.supportsLicenseKeys ? <Button size="sm" variant="ghost" onClick={() => openLicense(true)}>{T('Ключ', 'Key')}</Button> : null}
-        <Button size="sm" variant="ghost" onClick={() => void setPreferences({ lang: lang === 'ru' ? 'en' : 'ru' })} aria-label="Language">{lang === 'ru' ? 'EN' : 'RU'}</Button>
+        <Button size="sm" variant="ghost" onClick={() => void setPreferences({ lang: lang === 'ru' ? 'en' : 'ru' })} aria-label={lang === 'ru' ? 'EN — English' : 'RU — Русский'}>{lang === 'ru' ? 'EN' : 'RU'}</Button>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
         {!catalogueRoute.catalogue ? (
           <section className="mb-10 rounded-2xl bg-gradient-to-br from-indigo-600/30 via-violet-600/20 to-pink-600/20 p-5 ring-1 ring-indigo-500/30 sm:p-8" aria-labelledby="start-title">
-            <h2 id="start-title" className="text-2xl font-bold text-white sm:text-3xl">{T('Соберите сайт и скачайте исходники для своего хостинга', 'Build a website and download the source code for your own hosting')}</h2>
+            <h1 id="start-title" className="text-2xl font-bold text-white sm:text-3xl">{T('Соберите сайт и скачайте исходники для своего хостинга', 'Build a website and download the source code for your own hosting')}</h1>
             <p className="mt-2 max-w-3xl text-slate-300">{T('Готовый ZIP: HTML + Tailwind, PHP/SQLite или Next.js — сайт работает на вашем хостинге без нас. Проекты хранятся на этом устройстве.', 'A ready ZIP: HTML + Tailwind, PHP/SQLite or Next.js — the site runs on your hosting without us. Projects are stored on this device.')}</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <button type="button" onClick={() => catalogueRoute.openCatalogue()} className="rounded-xl bg-indigo-600 p-4 text-left text-white shadow-lg transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300">

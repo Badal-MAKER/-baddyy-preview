@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -18,14 +18,17 @@
     <div id="root"></div>
     <main id="baddyy-startup">
       <span class="baddyy-brand-window" style="--baddyy-brand-width:210px"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="baddyy site builder"></span>
-      <p id="baddyy-startup-status" role="status">Открываем Baddyy…</p>
+      <p id="baddyy-startup-status" role="status">Opening Baddyy…</p>
       <p id="baddyy-startup-retry" hidden><a href="./">Повторить загрузку / Retry</a></p>
     </main>
     <script>
       (() => {
         const en = !/^(ru|uk|be|kk)/i.test(navigator.language);
         const status = document.getElementById('baddyy-startup-status');
-        if (en) status.textContent = 'Opening Baddyy…';
+        if (!en) {
+          status.textContent = 'Открываем Baddyy…';
+          document.documentElement.lang = 'ru';
+        }
         setTimeout(() => {
           if (document.getElementById('root').hasChildNodes()) return;
           status.textContent = en ? 'Baddyy is taking longer to open.' : 'Baddyy открывается дольше обычного.';
@@ -43,7 +46,7 @@
         const root = document.getElementById('root');
         const logo = document.getElementById('baddyy-logo');
         function mountLogo() {
-          const heading = root.querySelector('header > h1');
+          const heading = root.querySelector('header > .baddyy-site-name');
           if (heading && !heading.querySelector('.baddyy-logo') &&
               heading.textContent.trim() === 'webstudio Baddyy') {
             heading.setAttribute('aria-label', 'webstudio Baddyy');

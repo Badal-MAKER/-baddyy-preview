@@ -17,3 +17,15 @@ export const SITE_CONTACTS = {
   /** Year the company started; the footer shows "© founded–current year". */
   founded: 2025,
 };
+
+/** schema.org Organization for the site (shared by the home page head and the static info pages). */
+export function organizationSchema(c = SITE_CONTACTS) {
+  const site = c.siteUrl.replace(/\/?$/, '/');
+  return {
+    '@type': 'Organization', '@id': site + '#organization', name: 'webstudio Baddyy', url: site,
+    logo: site + 'baddyy-mark-512.png', foundingDate: String(c.founded),
+    address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
+    ...(c.email || c.phone ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', ...(c.email ? { email: c.email } : {}), ...(c.phone ? { telephone: c.phone } : {}), availableLanguage: ['English', 'Russian'] } } : {}),
+    ...(c.instagram ? { sameAs: [c.instagram] } : {}),
+  };
+}

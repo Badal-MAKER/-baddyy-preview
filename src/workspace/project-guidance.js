@@ -195,6 +195,11 @@ if (root) {
     const state = getState();
     if (!state.ready) return;
     const labels = copy[state.lang === 'ru' ? 'ru' : 'en'];
+    // Язык страницы и заголовок вкладки следуют языку интерфейса (Google читает lang и title после отрисовки).
+    const lang = state.lang === 'ru' ? 'ru' : 'en';
+    if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
+    const title = lang === 'ru' ? `Конструктор сайтов Baddyy: ${templates.length} шаблонов и экспорт в ZIP` : `Baddyy website builder: ${templates.length} templates, ZIP export`;
+    if (document.title !== title) document.title = title;
     syncDialogs(root, labels);
     syncHome(root, state.lang);
     syncLimit(root, state, labels);

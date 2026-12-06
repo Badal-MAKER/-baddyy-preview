@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { preserveFunctionSource } from './build/preserve-function-source';
 import { externalPhotos } from './build/external-photos';
+import { seoHead } from './build/seo-head';
 
 /**
  * One codebase, three bundles. The platform implementation is chosen at build time so the
@@ -15,7 +16,7 @@ import { externalPhotos } from './build/external-photos';
 const IMPL: Record<string, string> = { windows: 'tauri', mobile: 'capacitor' };
 
 export default defineConfig(({ mode }) => ({
-  plugins: [externalPhotos([fileURLToPath(new URL('./src/catalogue/', import.meta.url))], fileURLToPath(new URL('./src/catalogue/photo-loader.ts', import.meta.url))), preserveFunctionSource(fileURLToPath(new URL('./src/catalogue', import.meta.url))), react(), tailwindcss()],
+  plugins: [externalPhotos([fileURLToPath(new URL('./src/catalogue/', import.meta.url))], fileURLToPath(new URL('./src/catalogue/photo-loader.ts', import.meta.url))), preserveFunctionSource(fileURLToPath(new URL('./src/catalogue', import.meta.url))), react(), tailwindcss(), ...(IMPL[mode] ? [] : [seoHead()])],
   base: './',
   clearScreen: false,
   resolve: {

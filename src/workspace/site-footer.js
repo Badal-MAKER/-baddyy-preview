@@ -201,7 +201,7 @@ export function StorageNotice({ runtime, jsx, lang }) {
     hs('p', { children: [
       t('Мы не используем рекламные и аналитические cookie. Проекты и настройки хранятся только в этом браузере — так работает редактор. ',
         'We use no advertising or analytics cookies. Your projects and settings are stored only in this browser — that is how the editor works. '),
-      h('a', { href: infoLink(lang, 'cookies'), children: t('Подробнее', 'Learn more') }),
+      h('a', { href: infoLink(lang, 'cookies'), children: t('Подробнее о cookie', 'About cookies') }),
     ]}),
     h('button', { type: 'button', onClick: close, children: t('Понятно', 'Got it') }),
   ]});

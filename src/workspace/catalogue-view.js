@@ -326,7 +326,7 @@ function HomeShelf({ runtime, jsx, route, templates, niches, counts, lang }) {
         }),
         h('li', {className:'baddyy-shelf-all', children:hs('button', {type:'button', className:'baddyy-all-templates',
           onClick:event => { morphOpen(event.currentTarget, {color:'#0b0d12'}); route.openCatalogue(); },
-          'aria-label':t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`), children:[
+          children:[
             h('b', {children:templates.length}), h('span', {children:t('Все шаблоны →', 'All templates →')})
           ]})}, 'all')
       ]})
@@ -396,7 +396,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         coverArt && h('span', {className:'baddyy-cat-cover-art', 'aria-hidden':'true', style:{backgroundImage:`url("${thumbnail(coverArt, lang)}")`}}),
         h('span', {className:'baddyy-cat-cover-name', 'aria-hidden':'true', children:validNiche ? niches.find(({id}) => id === validNiche)[lang] : t(`Все ${templates.length} шаблонов`, `All ${templates.length} templates`)})
       ]}),
-      h('h2', {id:'templates-title', tabIndex:-1, children: route.catalogue ?
+      h(route.catalogue ? 'h1' : 'h2', {id:'templates-title', tabIndex:-1, children: route.catalogue ?
         t('Каталог шаблонов', 'Template catalogue') : t('Шаблоны по категориям', 'Browse by category')}),
       !route.catalogue && h('nav', {'aria-label':t('Категории шаблонов','Template categories'),
         children:h('ul', {className:'baddyy-home-niches', children:niches.map(niche =>

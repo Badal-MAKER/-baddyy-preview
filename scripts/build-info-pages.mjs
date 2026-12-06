@@ -12,7 +12,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { SITE_CONTACTS as c } from '../src/workspace/site-contacts.js';
+import { SITE_CONTACTS as c, organizationSchema } from '../src/workspace/site-contacts.js';
 import { INSTAGRAM_PATH } from '../src/workspace/site-footer.js';
 import { pages, UPDATED } from './info-pages-content.mjs';
 
@@ -25,13 +25,7 @@ const strip = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 const url = (lang, slug) => site + (lang === 'ru' ? 'ru/' : '') + (slug ? slug + '/' : '');
 const json = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
-const organization = {
-  '@type': 'Organization', '@id': site + '#organization', name: 'webstudio Baddyy', url: site,
-  logo: site + 'baddyy-mark-512.png', foundingDate: String(c.founded),
-  address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
-  ...(c.email || c.phone ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', ...(c.email ? { email: c.email } : {}), ...(c.phone ? { telephone: c.phone } : {}), availableLanguage: ['English', 'Russian'] } } : {}),
-  ...(c.instagram ? { sameAs: [c.instagram] } : {}),
-};
+const organization = organizationSchema(c);
 
 const STYLE = `:root{color-scheme:light;--ink:#0b0d12;--text:#2a3342;--muted:#4a4e63;--line:#0c14281f;--link:#0b2f6b}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -183,7 +177,7 @@ for (const lang of LANGS) {
   }
 }
 for (const slug of ['', ...ORDER]) {
-  urls.push(`<url><loc>${url('en', slug)}</loc>${slug ? `<lastmod>${UPDATED.iso}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${url('en', slug)}"/><xhtml:link rel="alternate" hreflang="ru" href="${url('ru', slug)}"/>` : ''}</url>`);
+  urls.push(`<url><loc>${url('en', slug)}</loc><lastmod>${UPDATED.iso}</lastmod>${slug ? `<xhtml:link rel="alternate" hreflang="en" href="${url('en', slug)}"/><xhtml:link rel="alternate" hreflang="ru" href="${url('ru', slug)}"/>` : ''}</url>`);
   if (slug) urls.push(`<url><loc>${url('ru', slug)}</loc><lastmod>${UPDATED.iso}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${url('en', slug)}"/><xhtml:link rel="alternate" hreflang="ru" href="${url('ru', slug)}"/></url>`);
 }
 writeFileSync(join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
