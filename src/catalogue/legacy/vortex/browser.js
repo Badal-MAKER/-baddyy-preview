@@ -108,12 +108,25 @@ export function runVortex() {
      ($('cart-lines').querySelector(`[data-line="${i}"][data-change="${change}"]:not(:disabled)`)||$('close-cart')).focus();
     });
     const contact=$('checkout').elements.contact;
-    contact.addEventListener('input',()=>contact.setCustomValidity(''));
+    if(contact)contact.addEventListener('input',()=>contact.setCustomValidity(''));
     $('checkout').addEventListener('click',e=>{
      const submitter=e.target.closest('button');
      if(!submitter)return;
      e.preventDefault();
      if(!submitter.form.reportValidity())return;
+     if(submitter.form.dataset.lead&&typeof window.baddyyLead==='function'){
+      if(submitter.disabled||!cart.length)return;
+      const f=submitter.form.elements,v=n=>f[n]?f[n].value.trim():'',status=$('order-status');
+      const total=cart.reduce((sum,l)=>sum+l.q*products[l.i].price,0);
+      const lines=cart.map(l=>products[l.i].name+(l.f<0?'':' ('+finishes[l.f][0]+', '+air[l.m]+')')+' × '+l.q+' · '+money(l.q*products[l.i].price));
+      submitter.disabled=true;status.textContent='Sending your order…';
+      window.baddyyLead(submitter.form,{name:v('name'),email:v('email'),phone:v('phone'),address:v('address'),postcode:v('postcode'),notes:v('notes'),
+       order:lines.join('\n'),total:money(total),_raw:JSON.stringify({items:cart,currency:'USD'})})
+       .then(()=>{cart=[];save();submitter.form.reset();status.textContent='Order sent. We will confirm availability, delivery and payment by email.';$('close-cart').focus()},
+        ()=>{status.textContent='The order was not sent. Your cart and details are still here — please try again.'})
+       .then(()=>{submitter.disabled=false});
+      return;
+     }
      const value=contact.value.trim();
      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)&&!(/^[+\d ()-]+$/.test(value)&&value.replace(/\D/g,'').length>=7)){
        contact.setCustomValidity('Enter an email address or a phone number.');contact.reportValidity();return;

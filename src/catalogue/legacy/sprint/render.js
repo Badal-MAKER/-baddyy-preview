@@ -81,7 +81,7 @@ export function renderSprint(h, raw, css, script,
           ...(lead ? [h('form',{class:'sprint-order','data-sprint-order':'',...lead.attrs},...lead.hidden,
             ...[['name',t('Contact name','Контактное лицо'),'text',140,true,'name'],['email',t('Email','Эл. почта'),'email',160,true,'email'],
               ['phone',t('Phone','Телефон'),'tel',40,false,'tel'],['address',t('Delivery address','Адрес доставки'),'text',240,true,'street-address'],
-              ['postcode',t('Postal code','Почтовый индекс'),'text',40,true,'postal-code']].map(([name,label,type,max,required,auto]) =>
+              ['postcode',t('Postal code','Почтовый индекс'),'text',40,false,'postal-code']].map(([name,label,type,max,required,auto]) =>
               h('label',null,label,h('input',{type,name,maxlength:max,required,autocomplete:auto}))),
             h('button',{type:'submit',disabled:true,'data-checkout':''},t('Send order','Отправить заказ')),
             h('p',null,t('Payment is not taken online. We will confirm availability, delivery and payment by email.','Оплата на сайте не принимается. Наличие, доставку и оплату подтвердим по электронной почте.')))] : [

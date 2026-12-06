@@ -7,6 +7,9 @@
 // Retry key: every request carries _key. It is kept in sessionStorage until the server confirms the request, so a
 // retry after a network failure (also after a reload) sends the same key and the server stores the lead only once.
 // Resolves to {ok: true, duplicate: boolean}; rejects with Error('off') when the form has no endpoint.
+//
+// Static HTML export without an endpoint: the form is not connected. The visitor sees a notice in the form at once
+// and its submit buttons are disabled, so no template shows a misleading "not sent, try again".
 window.baddyyLead = window.baddyyLead || (function () {
   var loaded = Math.floor(Date.now() / 1000);
   var slot = function (id) { return 'wb-lead-key:' + location.pathname + ':' + id; };
@@ -25,6 +28,32 @@ window.baddyyLead = window.baddyyLead || (function () {
     return k;
   };
   var done = function (id) { delete memory[id]; store.set(slot(id), ''); };
+  var OFF = {
+    en: 'This form is not connected — please use the contact details on this page.',
+    ru: 'Форма не подключена — свяжитесь по контактам на странице.',
+    id: 'Formulir ini belum terhubung — silakan gunakan kontak yang tercantum di halaman ini.',
+    zh: '此表单尚未接通——请通过本页上的联系方式与我们联系。',
+  };
+  var markOff = function () {
+    var forms = document.querySelectorAll('form[data-lead]:not([data-lead-off])');
+    for (var i = 0; i < forms.length; i++) {
+      var form = forms[i];
+      if (form.getAttribute('data-lead-action')) continue;
+      form.setAttribute('data-lead-off', '');
+      var lang = ((form.closest('[lang]') || document.documentElement).getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+      var note = document.createElement('p');
+      note.setAttribute('role', 'note');
+      note.setAttribute('data-lead-off-note', '');
+      note.textContent = OFF[lang] || OFF.en;
+      form.insertBefore(note, form.firstChild);
+      var buttons = form.querySelectorAll('button:not([type=button]), input[type=submit]');
+      for (var j = 0; j < buttons.length; j++) buttons[j].disabled = true;
+    }
+  };
+  if (typeof document !== 'undefined') {
+    markOff();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markOff);
+  }
   return function (form, fields) {
     var id = form && form.getAttribute('data-lead');
     if (!id) return null;

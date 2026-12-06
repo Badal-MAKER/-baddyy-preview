@@ -11,6 +11,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { renderDocument, templateById, type Site } from '../src/core';
 import '../src/catalogue';
 import { exportPhp } from '../src/export/php';
+import { exportHtml } from '../src/export/html';
 import { writeFileMap } from './helpers/fs';
 import { freePort } from './helpers/port';
 
@@ -30,11 +31,15 @@ type Page = {
   waitForSelector(s: string): Promise<unknown>;
   waitForTimeout(ms: number): Promise<void>;
   content(): Promise<string>;
+  textContent(s: string): Promise<string | null>;
+  $$eval<T>(s: string, f: (els: HTMLButtonElement[]) => T): Promise<T>;
 };
 type Browser = { newPage(): Promise<Page>; close(): Promise<void> };
 
 interface Case {
   id: string;
+  /** Test name when one template has several cases. */
+  key?: string;
   form: string;
   /** Page with the form. */
   path: string;
@@ -87,9 +92,18 @@ const CASES: Case[] = [
       await page.click('#support-form button[value=request]');
       await page.waitForSelector('#support-status:has-text("Request sent")');
     },
-    // The cart drawer still has the demo checkout: VORTEX LABS is in the "simple forms" group; the cart is an open question.
-    keep: /Demo checkout|Use test details\. This demo does not take payment or send data\.|Confirm demo order/g,
     csv: ['support-request', 'VX-2042', 'vera@example.com', 'The dryer stops after a minute.', 'Vortex D1 Dryer'],
+  },
+  {
+    id: 'vortex-labs', key: 'vortex-labs cart', form: 'order-request', path: '/',
+    send: async (page) => {
+      await page.click('#open-cart');
+      for (const [name, value] of [['name', 'Vic Vortex'], ['email', 'vic@example.com'], ['address', '3 Air Lane']] as const)
+        await page.fill(`#checkout [name=${name}]`, value);
+      await page.click('#checkout button[type=submit]');
+      await page.waitForSelector('#order-status:has-text("Order sent")');
+    },
+    csv: ['order-request', 'Vic Vortex', 'vic@example.com', '3 Air Lane', 'Vortex S1 Air-Straight (Satin Magenta-Violet, VORTEX BOOST) × 1 · $380.00', 'Travel Case × 1 · $40.00', '$420.00'],
   },
   {
     id: 'pop-arcade-studio', form: 'brief', path: '/',
@@ -142,8 +156,8 @@ const CASES: Case[] = [
 ];
 
 describe('step 4a: the studio preview keeps the demo, exports are honest', () => {
-  it.each(CASES.map((c) => [c.id, c] as const))('%s', (id, c) => {
-    const site = templateById(id)!.build({ locales: ['en'] });
+  it.each(CASES.map((c) => [c.key ?? c.id, c] as const))('%s', (_name, c) => {
+    const site = templateById(c.id)!.build({ locales: ['en'] });
     expect(site.forms.map((f) => f.id)).toContain(c.form);
     const page = site.pages.find((p) => '/' + p.slug + '/' === c.path) ?? site.pages[0]!;
     const preview = renderDocument(site, page, { target: 'preview', locale: 'en' });
@@ -171,7 +185,7 @@ describe.runIf(hasPhp)('step 4a: template forms reach /admin (PHP export, Chromi
     browser = await chromium.launch();
     for (const c of CASES) {
       const port = await freePort();
-      const dir = resolve(`.e2e/lead-4a/${c.id}`);
+      const dir = resolve(`.e2e/lead-4a/${(c.key ?? c.id).replace(/ /g, '-')}`);
       const site = templateById(c.id)!.build({ locales: ['en'] });
       site.meta.baseUrl = 'https://www.example.com';
       site.admin.enabled = true;
@@ -188,8 +202,8 @@ describe.runIf(hasPhp)('step 4a: template forms reach /admin (PHP export, Chromi
   }, 120_000);
   afterAll(async () => { await browser?.close(); for (const run of runs) run.server.kill(); });
 
-  it.each(CASES.map((c) => [c.id] as const))('%s: the visitor sends the form, the owner sees it in /admin', async (id) => {
-    const run = runs.find((r) => r.c.id === id)!;
+  it.each(CASES.map((c) => [c.key ?? c.id] as const))('%s: the visitor sends the form, the owner sees it in /admin', async (name) => {
+    const run = runs.find((r) => (r.c.key ?? r.c.id) === name)!;
     const page = await browser!.newPage();
     if (run.c.seed) await page.addInitScript(([k, v]) => { if (!sessionStorage.getItem(k)) sessionStorage.setItem(k, v); }, run.c.seed(run.site));
     await page.goto(run.base + run.c.path);
@@ -199,5 +213,25 @@ describe.runIf(hasPhp)('step 4a: template forms reach /admin (PHP export, Chromi
     const csv = (await request(run, '/admin/?p=leads_csv')).text;
     for (const text of run.c.csv) expect(csv).toContain(text);
     expect(csv.split('\n').filter((l) => l.includes(run.c.form))).toHaveLength(1);
+  }, 60_000);
+});
+
+describe.runIf(hasPhp)('step 5: static HTML without an endpoint says the form is not connected (Chromium)', () => {
+  it.each([['vortex-labs', '#checkout', 'en'], ['lime-current', '#order', 'ru'], ['pop-arcade-studio', '#brief', 'ru']] as const)('%s', async (id, form, lang) => {
+    const site = templateById(id)!.build({ locales: [lang] });
+    const dir = resolve(`.e2e/lead-off/${id}`);
+    writeFileMap(dir, exportHtml(site, { badge: false, admin: false }));
+    const port = await freePort();
+    const server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', dir], { stdio: 'ignore' });
+    const { chromium } = createRequire(import.meta.url)('playwright') as { chromium: { launch(): Promise<Browser> } };
+    const browser = await chromium.launch();
+    try {
+      for (let i = 0; i < 50; i++) { try { await (await fetch(`http://127.0.0.1:${port}/`)).arrayBuffer(); break; } catch { await new Promise((ok) => setTimeout(ok, 100)); } }
+      const page = await browser.newPage();
+      await page.goto(`http://127.0.0.1:${port}/`);
+      const note = await page.textContent(`${form} [data-lead-off-note]`);
+      expect(note).toBe(lang === 'ru' ? 'Форма не подключена — свяжитесь по контактам на странице.' : 'This form is not connected — please use the contact details on this page.');
+      expect(await page.$$eval(`${form} button:not([type=button])`, (els) => els.length > 0 && els.every((b) => b.disabled))).toBe(true);
+    } finally { await browser.close(); server.kill(); }
   }, 60_000);
 });

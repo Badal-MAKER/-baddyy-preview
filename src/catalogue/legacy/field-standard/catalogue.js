@@ -48,5 +48,5 @@ export const pages = [
   ['account','Orders & account','Review orders placed in this browser session.','account'],
   ['delivery','Delivery','Read the example shipping rates and fulfilment information.','delivery'],
   ['returns','Returns','Read example returns instructions and item eligibility.','returns'],
-  ['size-guide','Size & fit','Learn how to measure footwear and apparel for this demonstration range.','size-guide'],
+  ['size-guide','Size & fit','Learn how to measure footwear and apparel for this example range.','size-guide'],
 ];

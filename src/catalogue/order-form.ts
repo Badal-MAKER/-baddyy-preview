@@ -20,7 +20,7 @@ export function orderForm(L: Tx, opts: OrderFormOptions = {}): Form {
       ...(opts.phone ? [{ name: 'phone', type: 'tel' as const, label: L('Phone', 'Телефон'), required: false, maxLength: 40 }] : []),
       ...(opts.address ? [
         { name: 'address', type: 'text' as const, label: L('Delivery address', 'Адрес доставки'), required: true, maxLength: 240 },
-        { name: 'postcode', type: 'text' as const, label: L('Postal code', 'Почтовый индекс'), required: true, maxLength: 40 },
+        { name: 'postcode', type: 'text' as const, label: L('Postal code', 'Почтовый индекс'), required: false, maxLength: 40 },
       ] : []),
       { name: 'order', type: 'textarea', label: L('Order', 'Заказ'), required: true, maxLength: 4000 },
       { name: 'total', type: 'text', label: L('Total to confirm', 'Сумма к подтверждению'), required: false, maxLength: 60 },

@@ -73,7 +73,7 @@ export const ruText = {
   'Returns':'Возврат',
   'Read example returns instructions and item eligibility.':'Пример правил возврата и требований к товарам.',
   'Size & fit':'Размеры и посадка',
-  'Learn how to measure footwear and apparel for this demonstration range.':'Как подобрать размер обуви и одежды из демонстрационного ассортимента.',
+  'Learn how to measure footwear and apparel for this example range.':'Как подобрать размер обуви и одежды из ассортимента этого примера.',
   // Фото
   'Track jacket from the seasonal collection':'Олимпийка из сезонной коллекции',
   'Off-white mesh runner':'Кроссовки из сетки цвета слоновой кости',

@@ -18,7 +18,7 @@ export function renderer(h,raw,markup,css,script) {
         'Демонстрационная витрина. Оплата и доставка не оформляются.';
       insertions.order = lead ? h('form',{id:'order',class:'order',...lead.attrs},...lead.hidden,
         ...[['name','Контактное лицо','text',140,true,'name'],['email','Эл. почта','email',160,true,'email'],['phone','Телефон','tel',40,false,'tel'],
-          ['address','Адрес доставки','text',240,true,'street-address'],['postcode','Почтовый индекс','text',40,true,'postal-code']]
+          ['address','Адрес доставки','text',240,true,'street-address'],['postcode','Почтовый индекс','text',40,false,'postal-code']]
           .map(([name,label,type,maxlength,required,autocomplete]) => h('label',{class:'field'},label,h('input',{type,name,maxlength,required,autocomplete}))),
         h('button',{class:'action',type:'submit',disabled:true,'data-send':''},'Отправить заказ'),
         h('p',{id:'order-status',class:'status',role:'status',tabindex:'-1'})) : null;
