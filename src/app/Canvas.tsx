@@ -3,10 +3,10 @@
  * click a section to select it. The iframe never navigates (links are intercepted).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { defaultAssetUrl, detailPages, duplicateSection, findSection, isObj, moveSection, removeSection, renderDocument, setText, updateSection, type Site } from '../core';
+import { defaultAssetUrl, detailPages, getPath, setPath, t, duplicateSection, findSection, isObj, moveSection, removeSection, renderDocument, setText, updateSection, type Site } from '../core';
 import { HIGHLIGHT_EVENT, peekField, requestFocus, setSlotAspects } from './focus';
 import { siteCss } from '../export/files';
-import { getState, goFlexible, select, setPanel, toast, update, useApp } from './store';
+import { getState, goFlexible, select, setLocale, setPage, setPanel, toast, update, useApp } from './store';
 
 const EDITOR_JS = `
 (function(){
@@ -44,15 +44,26 @@ const EDITOR_JS = `
     bar.style.cssText = 'position:absolute;top:' + top + 'px;right:8px;z-index:2147483000;transform:scale(' + k + ');transform-origin:top right';
     sel.appendChild(bar);
   }
+  function inner(a){ var h = a && a.tagName === 'A' ? a.getAttribute('href') || '' : ''; return /^\\/(?!\\/)/.test(h) ? h : ''; }
   function showEbar(f){
     dropEbar();
-    var field = f.getAttribute('data-wb-field'); var link = f.closest('a,button');
-    var items = [['⚙ ' + L('В настройках', 'In settings'), L('Показать это поле в панели настроек', 'Show this field in the settings panel'), function(){ send({ type: 'act', act: 'field', field: field }); }]];
-    if (link) items.unshift(['🔗 ' + L('Ссылка', 'Link'), L('Куда ведёт кнопка или ссылка', 'Where the button or link goes'), function(){ send({ type: 'act', act: 'field', field: field }); }]);
+    var field = f.getAttribute('data-wb-field'); var link = f.closest('a,button'); var href = inner(link);
+    var items = [];
+    if (field) items.push(['⚙ ' + L('В настройках', 'In settings'), L('Показать это поле в панели настроек', 'Show this field in the settings panel'), function(){ send({ type: 'act', act: 'field', field: field }); }]);
+    if (link && field) items.unshift(['🔗 ' + L('Ссылка', 'Link'), L('Куда ведёт кнопка или ссылка', 'Where the button or link goes'), function(){ send({ type: 'act', act: 'field', field: field }); }]);
+    // A text inside a card or list item: the whole item (photo and texts) moves one place earlier or later.
+    var m = field ? /^[^|]+\\|(.+)\\.(\\d+)\\.[^.]+$/.exec(field) : null;
+    if (m) {
+      var mv = function(dir){ return function(){ if (editing) editing.blur(); dropEbar(); send({ type: 'act', act: 'item', field: field, dir: dir }); }; };
+      items.push(['◀ ' + L('Раньше', 'Earlier'), L('Переставить этот пункт на одно место раньше', 'Move this item one place earlier'), mv(-1), m[2] === '0']);
+      items.push([L('Позже', 'Later') + ' ▶', L('Переставить этот пункт на одно место позже', 'Move this item one place later'), mv(1)]);
+    }
+    if (href) items.push(['→ ' + L('Открыть страницу', 'Open page'), L('Перейти к редактированию страницы, куда ведёт ссылка', 'Go and edit the page this link leads to'), function(){ dropEbar(); send({ type: 'nav', href: href }); }]);
+    if (!items.length) return;
     ebar = makeBar(items);
     var r = f.getBoundingClientRect();
     var k = 1 / (cfg.scale || 1);
-    ebar.style.cssText = 'position:absolute;z-index:2147483001;transform:scale(' + k + ');transform-origin:bottom left;left:' + Math.max(4, Math.min(r.left + scrollX, innerWidth - 240 * k)) + 'px;top:' + Math.max(4, r.top + scrollY - 42) + 'px';
+    ebar.style.cssText = 'position:absolute;z-index:2147483001;transform:scale(' + k + ');transform-origin:top left;left:' + Math.max(4, Math.min(r.left + scrollX, innerWidth - 240 * k)) + 'px;top:' + (r.top < 46 * k ? r.bottom + scrollY + 6 : r.top + scrollY - 42 * k) + 'px';
     document.body.appendChild(ebar);
   }
   function startEdit(f){
@@ -94,6 +105,7 @@ const EDITOR_JS = `
       return;
     }
     var f = e.target.closest('[data-wb-field]');
+    if (a && !f && !editing && inner(a)) showEbar(a);
     if (f && f.tagName !== 'IMG') {
       if (editing === f) return;
       e.preventDefault(); e.stopPropagation();
@@ -190,6 +202,33 @@ function changedSections(prev: Site, next: Site): { ids: string[]; all: boolean 
   return ids.length > 4 ? { ids: [], all: true } : { ids, all: false };
 }
 
+/** «◀ Раньше / Позже ▶» on a card: the item trades places with its neighbour (photo and texts together). */
+function moveItem(site: Site, field: string, dir: number) {
+  const [secId, path] = field.split('|');
+  const m = path ? /^(.+)\.(\d+)\.[^.]+$/.exec(path) : null;
+  const sec = secId ? findSection(site, secId)?.section : undefined;
+  if (!m || !sec || !dir) return;
+  const list = getPath(sec.props, m[1]!);
+  const i = Number(m[2]), j = i + dir;
+  if (!Array.isArray(list) || j < 0 || j >= list.length) { toast(getState().lang === 'ru' ? 'Дальше двигать некуда.' : 'It cannot move further.'); return; }
+  const next = [...list]; [next[i], next[j]] = [next[j], next[i]];
+  update(updateSection(site, sec.id, { props: setPath(sec.props, m[1]!, next) }));
+  select(sec.id);
+}
+
+/** A link on the canvas leads to a page of this site: open that page in the editor (collection pages too). */
+function openHref(site: Site, href: string) {
+  const ru = getState().lang === 'ru';
+  let parts = href.split(/[?#]/)[0]!.split('/').filter(Boolean);
+  if (parts[0] && site.meta.locales.includes(parts[0])) { setLocale(parts[0]); parts = parts.slice(1); }
+  const slug = parts.join('/');
+  const page = site.pages.find((p) => p.slug === slug) ?? detailPages(site).find((d) => d.page.slug === slug)?.page;
+  if (!page) { toast(ru ? 'Эта ссылка ведёт не на страницу сайта — она откроется на опубликованном сайте.' : 'This link does not lead to a page of the site; it opens on the published site.'); return; }
+  setPage(page.id);
+  const name = t(page.title, getState().locale) || slug;
+  toast(ru ? `Открыта страница «${name || 'Главная'}». Вернуться — список «Страницы».` : `Opened page “${name || 'Home'}”. Go back from the Pages list.`);
+}
+
 /** Section toolbar actions from the canvas. Duplicate and delete switch on Flexible editing (free) first. */
 function canvasAction(act: string, id: string, field?: string) {
   const st = getState();
@@ -283,11 +322,13 @@ export function Canvas({ sheet = false }: { sheet?: boolean } = {}) {
         post({ type: 'select', id: st.sectionId, bar: st.site ? barInfo(st.site, st.sectionId) : null });
         if (flash.current) { post({ type: 'flash', ...flash.current }); flash.current = null; }
       }
-      if (d.type === 'act' && d.id !== undefined) canvasAction((e.data as { act: string }).act, d.id ?? '', d.field);
-      if (d.type === 'act' && d.id === undefined && d.field) canvasAction('field', '', d.field);
+      if (d.type === 'act' && (d as { act?: string }).act === 'item' && d.field && st.site) moveItem(st.site, d.field, Number((d as { dir?: number }).dir) || 0);
+      else if (d.type === 'act' && d.id !== undefined) canvasAction((e.data as { act: string }).act, d.id ?? '', d.field);
+      else if (d.type === 'act' && d.id === undefined && d.field) canvasAction('field', '', d.field);
       if (d.type === 'scroll') scrollY.current = d.y ?? 0;
       if (d.type === 'select' && d.id) select(d.id);
       if (d.type === 'frames') setSlotAspects((e.data as { list?: { k: string; w: number; h: number }[] }).list ?? []);
+      if (d.type === 'nav' && st.site) openHref(st.site, String((d as { href?: string }).href ?? ''));
       if (d.type === 'photo' && st.site) openPhoto(st.site, d as { id?: string; field?: string; src?: string });
       if (d.type === 'edit-start') {
         editing.current = true; setFrozen(html);

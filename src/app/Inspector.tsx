@@ -1,7 +1,7 @@
 /** Section inspector. Beginner: content fields. Pro: + layout, grid, spacing, attributes and raw JSON. */
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import {
-  findSection, ICONS, touch, isBuiltinArt, isObj, moveSection, duplicateSection, removeSection, Section as SectionSchema, SECTIONS, selectableVariants, setPath,
+  findSection, getPath, ICONS, touch, isBuiltinArt, isObj, moveSection, duplicateSection, removeSection, Section as SectionSchema, SECTIONS, selectableVariants, setPath,
   slugify, updateSection, type FieldDef, type Section, type Site,
   addBlock, addColumn, BLOCK_KINDS, MAX_COLUMNS, moveBlockInColumn, moveBlockToColumn, readColumns, removeBlock, removeColumn, type Block, type BlockKind,
   confirmDemo, isDemo, defaultAssetUrl,
@@ -14,6 +14,42 @@ import { getState, goFlexible, select, toast, update, useApp } from './store';
 import { Badge, Button, Field, Input, Section as Group, Select, Textarea, cls } from './ui';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { fieldOrder, orderFields, unusedFields } from './field-probe';
+
+/** Every photo of the selected section (path + readable name), so one photo can trade places with another. */
+type SectionPhoto = { path: string; label: string };
+const PhotosCtx = createContext<{ photos: SectionPhoto[]; swap: (a: string, b: string) => void } | null>(null);
+
+function sectionPhotos(fields: FieldDef[], props: Record<string, unknown>, lang: 'ru' | 'en'): SectionPhoto[] {
+  const out: SectionPhoto[] = [];
+  for (const f of fields) {
+    if (f.kind === 'image') out.push({ path: f.key, label: f.label[lang].replace(/\s*\([^)]*\)/g, '') });
+    if (f.kind === 'list') {
+      const list = Array.isArray(props[f.key]) ? (props[f.key] as unknown[]) : [];
+      const subs = (f.item ?? []).filter((x) => x.kind === 'image');
+      const name = f.label[lang].replace(/\s*\([^)]*\)/g, '');
+      list.forEach((_, i) => subs.forEach((sub) => out.push({ path: `${f.key}.${i}.${sub.key}`, label: `${name} ${i + 1}${subs.length > 1 ? ` · ${sub.label[lang]}` : ''}` })));
+    }
+  }
+  return out;
+}
+
+/** «⇄ Поменять местами»: the two photos (with their alt text and crop) trade places; texts stay where they are. */
+function SwapPhoto({ path, lang }: { path?: string; lang: 'ru' | 'en' }) {
+  const ctx = useContext(PhotosCtx);
+  if (!ctx || !path) return null;
+  const others = ctx.photos.filter((p) => p.path !== path);
+  if (!others.length) return null;
+  return (
+    <label className="mb-2 flex items-center gap-2 text-xs text-slate-300">
+      <span aria-hidden="true">⇄</span>
+      <select className="min-w-0 flex-1 rounded-lg bg-slate-900 px-2 py-1.5 text-xs ring-1 ring-slate-800" value="" aria-label={lang === 'ru' ? 'Поменять это фото местами с другим фото секции' : 'Swap this photo with another photo of the section'}
+        onChange={(e) => { if (e.target.value) ctx.swap(path, e.target.value); }}>
+        <option value="">{lang === 'ru' ? 'Поменять местами с…' : 'Swap places with…'}</option>
+        {others.map((o) => <option key={o.path} value={o.path}>{o.label}</option>)}
+      </select>
+    </label>
+  );
+}
 
 // One probe per section layout and language: typing in a field does not change which fields a layout reads.
 const probeCache = new Map<string, Set<string>>();
@@ -115,6 +151,7 @@ function ImageField({ label, value, onChange, site, locale, lang, pro, path }: {
         </div>
       ) : null}
       <p className="mb-2 text-[11px] text-slate-400">{T('JPG, PNG, WebP или SVG до 20 МБ. После выбора фото откроется кадрирование под размер блока.', 'JPG, PNG, WebP or SVG up to 20 MB. After you pick a photo, cropping opens at the block’s proportions.')}</p>
+      {img ? <SwapPhoto path={path} lang={lang} /> : null}
       {img ? <Field label={lang === 'ru' ? 'Alt-описание (для Google и незрячих)' : 'Alt text (Google & screen readers)'} count={{ n: lt(img.alt, locale).length, max: 125 }}>{(id) => <Input id={id} value={lt(img.alt, locale)} onChange={(e) => onChange({ ...img, alt: { ...(isObj(img.alt) ? img.alt : {}), [locale]: e.target.value } })} />}</Field> : null}
       {img && pro ? <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={img.priority === true} onChange={(e) => onChange({ ...img, priority: e.target.checked })} />LCP: fetchpriority=high</label> : null}
       {crop ? (
@@ -213,6 +250,7 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
                 <span className="truncate">{i + 1}. {lt(isObj(item) ? (item.title ?? item.name ?? item.q ?? item.label ?? item.question ?? item.value ?? item.quote) : null, locale) || '—'}</span>
                 <span className="flex gap-1">
                   <Button size="sm" variant="ghost" aria-label={lang === 'ru' ? 'Выше' : 'Move up'} title={lang === 'ru' ? 'Выше' : 'Move up'} disabled={i === 0} onClick={(e) => { e.preventDefault(); const n = [...list]; [n[i - 1], n[i]] = [n[i]!, n[i - 1]!]; onChange(n); }}>↑</Button>
+                  <Button size="sm" variant="ghost" aria-label={lang === 'ru' ? 'Ниже' : 'Move down'} title={lang === 'ru' ? 'Ниже' : 'Move down'} disabled={i === list.length - 1} onClick={(e) => { e.preventDefault(); const n = [...list]; [n[i], n[i + 1]] = [n[i + 1]!, n[i]!]; onChange(n); }}>↓</Button>
                   <Button size="sm" variant="ghost" aria-label={lang === 'ru' ? 'Удалить пункт' : 'Delete item'} title={lang === 'ru' ? 'Удалить пункт' : 'Delete item'} onClick={(e) => { e.preventDefault(); onChange(list.filter((_, j) => j !== i)); }}>✕</Button>
                 </span>
               </summary>
@@ -396,7 +434,14 @@ export function Inspector() {
             <p className="mt-1 text-[11px] text-slate-500">{T('Меняет расположение блоков. Тексты и фото сохраняются.', 'Changes how blocks are arranged. Text and photos are kept.')}</p>
           </div>
         ) : <Locked lang={lang} text={T(`Другая раскладка секции (${layouts.length} варианта)`, `Another section layout (${layouts.length} options)`)} />) : null}
-        {fields.map((f) => <FieldEditor key={f.key} path={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
+        <PhotosCtx.Provider value={{ photos: sectionPhotos(fields, s.props, lang), swap: (a, b) => {
+          const cur = getState().site!; const sec = findSection(cur, s.id)?.section; if (!sec) return;
+          const va = getPath(sec.props, a), vb = getPath(sec.props, b);
+          update(updateSection(cur, s.id, { props: setPath(setPath(sec.props, a, vb), b, va) }));
+          toast(T('Фото поменялись местами. Вернуть — кнопка ↶.', 'Photos swapped. Undo with ↶.'));
+        } }}>
+          {fields.map((f) => <FieldEditor key={f.key} path={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
+        </PhotosCtx.Provider>
       </Group>
       <Group title={lang === 'ru' ? 'Оформление' : 'Style'}>
         <Field label={lang === 'ru' ? 'Фон' : 'Background'}>{(id) => <Select id={id} value={s.style.background} onChange={(e) => set({ style: { ...s.style, background: e.target.value as Section['style']['background'] } })}>{BG.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>

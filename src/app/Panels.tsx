@@ -19,6 +19,7 @@ import { responsiveCheck } from './Canvas';
 import { buildProjectTransfer } from './project-transfer';
 import { LegalDoc } from './Legal';
 import { FieldEditor } from './Inspector';
+import { OWN_DESIGN } from './own-design';
 import { UrlDialog } from './PageDialogs';
 import { auditOptionsFor, exportOptionsFor, FeatureLockedError, LimitError } from './gates';
 import { billing, captureSavedExport, getState, openLicense, openPaywall, requireFeature, rollback, saveSettings, select, setPage, snapshotNow, toast, update, useApp, setLocale } from './store';
@@ -35,12 +36,29 @@ const T = (r: string, e: string) => (ru() ? r : e);
 
 // ------------------------------------------------------------------ Theme
 
+
+const COLOR_NAMES: Record<string, [string, string]> = {
+  primary: ['Главный цвет — кнопки и ссылки', 'Main colour — buttons and links'],
+  secondary: ['Второй цвет — тёмные блоки и наведение', 'Second colour — dark blocks and hover'],
+  accent: ['Акцент — значки и выделения', 'Accent — badges and highlights'],
+  background: ['Фон страницы', 'Page background'],
+  surface: ['Фон карточек и светлых блоков', 'Cards and light blocks'],
+  text: ['Цвет текста', 'Text colour'],
+  muted: ['Подписи и второстепенный текст', 'Captions and secondary text'],
+};
+
+const lum = (hex: string) => { const n = parseInt(hex.replace('#', '').padEnd(6, '0').slice(0, 6), 16); return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
+/** One-tap page shades that keep the theme's text readable: light shades for dark text, dark ones for light text. */
+const LIGHT_SHADES: [string, string, string, string][] = [['#FFFFFF', '#F4F5F7', 'Белый', 'White'], ['#FFFBF6', '#F6EDE3', 'Тёплый', 'Warm'], ['#FAF7F0', '#F1ECE4', 'Кремовый', 'Cream'], ['#F5F8FC', '#E9EFF7', 'Холодный', 'Cool'], ['#F4F7F4', '#E6EEE7', 'Мятный', 'Mint']];
+const DARK_SHADES: [string, string, string, string][] = [['#0B1020', '#151B2E', 'Ночной', 'Night'], ['#0A0A0B', '#18181B', 'Чёрный', 'Black'], ['#14110F', '#211C18', 'Кофейный', 'Coffee'], ['#0B1712', '#13241C', 'Лесной', 'Forest']];
+
 export function ThemePanel() {
   const site = useApp((s) => s.site)!;
   const mode = useApp((s) => s.mode);
   const issues = themeContrastIssues(site.theme);
   return (
     <div>
+      {OWN_DESIGN.has(site.meta.templateId) ? <p role="note" className="mx-4 mt-3 rounded-lg bg-amber-500/10 p-3 text-xs text-amber-100">{T('У этого шаблона собственный фирменный дизайн: темы, цвета и шрифты почти не меняют его вид. Тексты и фото меняйте в «Свойствах».', 'This template has its own built-in design: themes, colours and fonts barely change how it looks. Change texts and photos in Properties.')}</p> : null}
       <Section title={T('Дизайн-темы', 'Design themes')}>
         <p className="mb-2 text-[11px] text-slate-400">{T('Тема меняет цвета и шрифты всего сайта сразу. Тексты и фото не меняются; вернуть прежнюю тему можно кнопкой ↶.', 'A theme changes colours and fonts across the whole site. Text and photos stay; undo with ↶.')}</p>
         <div className="grid grid-cols-2 gap-2">
@@ -52,6 +70,21 @@ export function ThemePanel() {
           ))}
         </div>
       </Section>
+      <Section title={T('Оттенок фона', 'Background shade')}>
+        <p className="mb-2 text-[11px] text-slate-400">{T('Одно нажатие — фон страницы и светлых блоков. Текст остаётся читаемым.', 'One tap sets the page and light-block background. Text stays readable.')}</p>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={T('Оттенок фона', 'Background shade')}>
+          {(lum(site.theme.colors.text) < 0.5 ? LIGHT_SHADES : DARK_SHADES).map(([bg, surface, ru, en]) => {
+            const on = site.theme.colors.background.toUpperCase() === bg;
+            return (
+              <button key={bg} type="button" aria-pressed={on} onClick={() => update(setTheme(site, { colors: { ...site.theme.colors, background: bg, surface } }))}
+                className={cls('flex flex-col items-center gap-1 rounded-lg p-1.5 text-[10px] text-slate-300 ring-1', on ? 'ring-2 ring-indigo-500' : 'ring-slate-800 hover:ring-indigo-400')}>
+                <span aria-hidden="true" className="flex h-8 w-12 overflow-hidden rounded-md ring-1 ring-black/10"><span className="flex-1" style={{ background: bg }} /><span className="w-4" style={{ background: surface }} /></span>
+                {T(ru, en)}
+              </button>
+            );
+          })}
+        </div>
+      </Section>
       {/* Как main: шрифты, форма кнопок и интервалы доступны в обоих режимах; токены — только в Профи. */}
       <Section title={T('Стили всего сайта', 'Site-wide styles')}>
         {(['heading', 'body'] as const).map((k) => <Field key={k} label={k === 'heading' ? T('Шрифт заголовков', 'Heading font') : T('Шрифт текста', 'Body font')}>{(id) => <Select id={id} value={site.theme.fonts[k]} onChange={(e) => update(setTheme(site, { fonts: { ...site.theme.fonts, [k]: e.target.value as FontId } }))}>{Object.keys(FONT_STACKS).map((f) => <option key={f}>{f}</option>)}</Select>}</Field>)}
@@ -61,7 +94,7 @@ export function ThemePanel() {
       {mode === 'pro' ? (
         <Section title={T('Цвета и размеры сайта (Гибкая настройка)', 'Site colours and sizes (Flexible editing)')}>
           {(Object.keys(site.theme.colors) as (keyof Site['theme']['colors'])[]).map((k) => (
-            <Field key={k} label={k}>{(id) => (
+            <Field key={k} label={COLOR_NAMES[k] ? T(COLOR_NAMES[k][0], COLOR_NAMES[k][1]) : k}>{(id) => (
               <div className="flex gap-2"><input id={id} type="color" className="h-10 w-12 rounded border border-slate-700 bg-slate-900" value={site.theme.colors[k]} onChange={(e) => update(setTheme(site, { colors: { ...site.theme.colors, [k]: e.target.value.toUpperCase() } }))} /><Input aria-label={`${k} hex`} value={site.theme.colors[k]} onChange={(e) => /^#[0-9a-fA-F]{6}$/.test(e.target.value) && update(setTheme(site, { colors: { ...site.theme.colors, [k]: e.target.value.toUpperCase() } }))} /></div>
             )}</Field>
           ))}
