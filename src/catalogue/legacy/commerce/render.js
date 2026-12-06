@@ -36,7 +36,7 @@ export function makeCommerceRenderer(h, raw, css, script) {
       .find(block=>block.variant==='commerce'&&block.props.storeView==='checkout')?.props || p;
     const config = {
       mode,view,locale:ctx.locale,target:ctx.target,filter:p.storeFilter || '',item:p.storeItem || '',primary:p.storePrimary || '',
-      saveKey:'baddyy-commerce:'+ctx.site.id,
+      saveKey:'site-commerce:'+ctx.site.id,
       links:Object.fromEntries(['/','/catalog','/item','/cart','/checkout','/notify','/contact','/delivery','/reviews','/history'].map(path=>[path,ctx.href(path)])),
       itemLinks:Object.fromEntries(ctx.site.pages.filter(pg=>pg.slug.startsWith('shop-')).map(pg=>[pg.slug.slice(5),ctx.href('/'+pg.slug)])),
       categories:(Array.isArray(p.storeCategories)?p.storeCategories:[]).filter(category=>category && typeof category.id==='string' && /^[a-z-]+$/.test(category.id)).map(category=>({id:category.id,label:ctx.str(category.name),href:ctx.href('/catalog-'+category.id)})),

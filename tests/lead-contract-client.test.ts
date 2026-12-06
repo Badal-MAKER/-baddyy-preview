@@ -39,7 +39,7 @@ describe('lead-client.js retry key', () => {
     window.crypto = { randomUUID: () => 'uuid-' + sent.length + '-' + Math.random().toString(36).slice(2, 8) };
     runInNewContext(LEAD_CLIENT, ctx);
     const form = { getAttribute: (n: string) => ({ 'data-lead': 'order', 'data-lead-action': '/api/form.php', 'data-lead-csrf': '' } as Record<string, string>)[n] ?? null, querySelector: () => null };
-    return { send: () => (window.baddyyLead as (f: unknown, d: unknown) => Promise<unknown>)(form, { name: 'Ann' }), sent, storage };
+    return { send: () => (window.siteLead as (f: unknown, d: unknown) => Promise<unknown>)(form, { name: 'Ann' }), sent, storage };
   }
   const json = (body: unknown, status = 200) => () => Promise.resolve(new Response(JSON.stringify(body), { status }));
 

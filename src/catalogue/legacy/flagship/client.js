@@ -218,8 +218,8 @@ export function runFlagship() {
     if(!picks.length){say(state,state.t('Save a session first.','Сначала сохраните событие.'));return;}
     const iso=ts=>new Date(ts).toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
     const ics=value=>clean(value).replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;');
-    const blocks=picks.flatMap(p=>['BEGIN:VEVENT','UID:'+p.id+'-'+p.start+'@baddyy-demo','DTSTAMP:'+iso(Date.now()),'DTSTART:'+iso(p.start),'DTEND:'+iso(p.end),'SUMMARY:'+ics(p.title),'END:VEVENT']);
-    const url=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Baddyy//Event programme//EN',...blocks,'END:VCALENDAR',''].join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+    const blocks=picks.flatMap(p=>['BEGIN:VEVENT','UID:'+p.id+'-'+p.start+'@event-programme','DTSTAMP:'+iso(Date.now()),'DTSTART:'+iso(p.start),'DTEND:'+iso(p.end),'SUMMARY:'+ics(p.title),'END:VEVENT']);
+    const url=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Site//Event programme//EN',...blocks,'END:VCALENDAR',''].join('\r\n')],{type:'text/calendar;charset=utf-8'}));
     const download=document.createElement('a');download.href=url;download.download='programme.ics';download.click();
     setTimeout(()=>URL.revokeObjectURL(url),5000);
   }

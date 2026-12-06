@@ -100,6 +100,9 @@ export const field = {
   message: (L: Tx, label: P = ['Message', 'Сообщение'], required = true) => ({ name: 'message', type: 'textarea' as const, label: L(...label), required, maxLength: 4000 }),
   /** Visible <select>: options are shown as-is in every language, so keep them language-neutral (dates, sizes, numbers). */
   select: (L: Tx, name: string, label: P, options: string[], required = false) => ({ name, type: 'select' as const, label: L(...label), required, options, maxLength: 80 }),
+  /** Visible <select> with translated option text: `[value, [en, ru]]`; the submitted value is the stable `value`. */
+  choice: (L: Tx, name: string, label: P, options: [string, P][], required = false) => ({ name, type: 'select' as const, label: L(...label), required,
+    options: ['', ...options.map(([v]) => v)], optionLabels: Object.fromEntries(options.map(([v, p]) => [v, L(...p)])), maxLength: 80 }),
 };
 
 export const lt = (L: Tx, p: P): LText => L(...p);

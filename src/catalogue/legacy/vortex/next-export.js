@@ -1,5 +1,6 @@
 import { markup } from './markup.js';
 import { renderer } from './render.js';
+import { ru } from './dict.js';
 import { studioCSS } from './styles.js';
 import { studioScript } from './template.js';
 import { withLeadClient } from '../../lead-script';
@@ -15,7 +16,7 @@ export function addVortexToNext(files,site) {
   files.set(path,"import { renderVortex } from './vortex.mjs';\n" + code.replace(hook,hook +
     "\n  if (s.type === 'hero' && ['vortex-labs'].includes(s.variant)) return renderVortex(s, ctx);"));
   files.set('lib/core/sections/vortex.mjs',"import { h, raw } from '../render/vnode';\n"+renderer.toString()+
-    "\nexport const renderVortex = renderer(h, raw, "+JSON.stringify(markup)+", '', '');\n");
+    "\nexport const renderVortex = renderer(h, raw, "+JSON.stringify(markup)+", '', '', "+JSON.stringify(ru)+");\n");
   files.set('lib/core/sections/vortex.d.mts',"import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function renderVortex(section: Section, context: RenderCtx): VNode;\n");
   files.set('app/globals.css',files.get('app/globals.css')+'\n'+studioCSS);
   files.set('public/site.js',files.get('public/site.js')+'\n;'+withLeadClient(studioScript)+'\n');

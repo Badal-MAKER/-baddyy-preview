@@ -39,7 +39,7 @@ export function pageDoc(site: Site, pageIndex: number, withScript: boolean, sear
     const state = frameState.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     if (isB2bProjectTemplate(site.meta.templateId) || isPropertyTemplate(site.meta.templateId)) {
       html = html.replace('data-b2b-project=""', 'data-b2b-project="" data-export-state="' + state + '"');
-      html = html.replace('</head>', '<script>document.addEventListener("baddyy-b2b-state",function(event){parent.postMessage({wbDemo:1,projectState:event.detail},"*")},true);</script></head>');
+      html = html.replace('</head>', '<script>document.addEventListener("site-b2b-state",function(event){parent.postMessage({wbDemo:1,projectState:event.detail},"*")},true);</script></head>');
     } else if (site.meta.templateId === 'volume-studio') {
       html = html.replace('data-volume-studio=""', 'data-volume-studio="" data-export-state="' + state + '"');
       html = html.replace('</head>', '<script>document.addEventListener("wb-demo-state",function(event){parent.postMessage({wbDemo:1,volumeState:event.detail},"*")},true);</script></head>');

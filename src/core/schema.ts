@@ -1,5 +1,5 @@
 /**
- * site.json v1 — the single source of truth of webstudio Baddyy.
+ * site.json v1 — the single source of truth of a site.
  * Canvas, preview, exporters, admin panels and the QA auditor all consume this model.
  */
 import { z } from 'zod';
@@ -150,6 +150,8 @@ export const FormField = z.object({
   label: LText,
   required: z.boolean().default(false),
   options: z.array(z.string()).optional(),
+  /** Visible text per option value (select). The submitted value stays the option itself (server-validated, CSV). */
+  optionLabels: z.record(z.string(), LText).optional(),
   maxLength: z.number().int().positive().max(10000).default(2000),
 });
 export type FormField = z.infer<typeof FormField>;
@@ -235,7 +237,7 @@ export const Site = z.object({
     preset: AdminPreset.default('landing'),
     sections: z.array(AdminSection).default(['pages', 'collections', 'seo', 'leads', 'backups', 'integrations', 'users', 'log']),
     backupsKeep: z.number().int().min(1).max(200).default(20),
-    /** White-label name shown in /admin instead of "webstudio Baddyy" (Studio / Lifetime). */
+    /** White-label name shown in /admin instead of the studio name (Studio / Lifetime). */
     brand: z.string().max(60).default(''),
   }).default({ enabled: false, preset: 'landing', sections: ['pages', 'collections', 'seo', 'leads', 'backups', 'integrations', 'users', 'log'], backupsKeep: 20, brand: '' }),
   integrations: Integrations.default({ gaId: '', gtmId: '', webhookUrl: '' }),
@@ -312,9 +314,9 @@ export function migrate(input: unknown): unknown {
   return o;
 }
 
-export function serializeSite(site: Site): string {
+export function serializeSite(site: Site, opts: { schema?: boolean } = {}): string {
   const { $schema: _ignored, ...rest } = site;
-  return JSON.stringify({ $schema: SCHEMA_URL, ...rest }, null, 2) + '\n';
+  return JSON.stringify(opts.schema === false || !SCHEMA_URL ? rest : { $schema: SCHEMA_URL, ...rest }, null, 2) + '\n';
 }
 
 /** Resolve localised text with fallback to the default locale, then any value. */

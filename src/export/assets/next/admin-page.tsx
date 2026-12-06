@@ -91,7 +91,7 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
     case 'setup':
       return shell(T('Set up the admin', 'Настройка админки'), (
         <form action={A.setup}>
-          <p className="muted">{T('Enter the one-time setup token shown in webstudio Baddyy after export, then create the administrator.', 'Введите одноразовый код установки, показанный в webstudio Baddyy после экспорта, и создайте администратора.')}</p>
+          <p className="muted">{T('Enter the one-time setup token shown in the editor after export, then create the administrator.', 'Введите одноразовый код установки, показанный в редакторе после экспорта, и создайте администратора.')}</p>
           <label htmlFor="token">Setup token</label><input id="token" name="token" required autoComplete="off" />
           <label htmlFor="login">{T('Login', 'Логин')}</label><input id="login" name="login" required autoComplete="username" />
           <label htmlFor="password">{T('Password (12+)', 'Пароль (12+)')}</label><input id="password" name="password" type="password" minLength={12} required autoComplete="new-password" />

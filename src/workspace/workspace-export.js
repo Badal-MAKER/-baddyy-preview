@@ -21,7 +21,7 @@ function navigate(pages, token, embeddedMedia) {
   const parentOrigin = globalThis.origin;
   const byPath = new Map(pages.map(page => [page.path, page]));
   const returnPoints = new Map();
-  const mediaRef = new RegExp('baddyy-embedded://' + token + '/(\\d+)/', 'g');
+  const mediaRef = new RegExp('site-embedded://' + token + '/(\\d+)/', 'g');
   let frame = document.querySelector('iframe');
   let activeKey;
   let ready = false;
@@ -76,8 +76,8 @@ function navigate(pages, token, embeddedMedia) {
     const hydrated = embeddedMedia.length
       ? html.replace(mediaRef, (_, index) => embeddedMedia[Number(index)] ?? '')
       : html;
-    next.srcdoc = hydrated.replace('data-baddyy-export-search="' + token + '"',
-      'data-demo-search="' + encodeURIComponent(route.search) + '" data-baddyy-initial="' +
+    next.srcdoc = hydrated.replace('data-export-search="' + token + '"',
+      'data-demo-search="' + encodeURIComponent(route.search) + '" data-initial-route="' +
       encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null, forgefieldState, fieldStandardState, objectMobileState, sprintState, prismState, crumbState, volumeState, projectState})) + '"');
     frame.replaceWith(next);
     frame = next;
@@ -182,7 +182,7 @@ function frameNavigation(token, paths, current) {
       document.getElementById(anchor)?.scrollIntoView();
     }
   }
-  const initial = JSON.parse(decodeURIComponent(source.dataset.baddyyInitial || '{}'));
+  const initial = JSON.parse(decodeURIComponent(source.dataset.initialRoute || '{}'));
   const parentOrigin = initial.parentOrigin;
   const targetParent = parentOrigin === 'null' ? '*' : parentOrigin;
   const forgefield = document.querySelector('[data-forgefield]');
@@ -212,7 +212,7 @@ function frameNavigation(token, paths, current) {
   const project = document.querySelector('[data-b2b-project]');
   if (project) {
     project.dataset.exportState = initial.projectState || '{}';
-    project.addEventListener('baddyy-b2b-state', event => {
+    project.addEventListener('site-b2b-state', event => {
       if (typeof event.detail === 'string' && event.detail.length <= 262144)
         parent.postMessage({token, projectState:event.detail}, targetParent);
     });
@@ -326,7 +326,7 @@ function appendRuntime(doc, token, paths, path) {
   const script = doc.createElement('script');
   script.textContent = workspaceCoreExport('siteScript', 'string');
   if (token) {
-    script.dataset.baddyyExportSearch = token;
+    script.dataset.exportSearch = token;
     script.textContent += '\n;(' + frameNavigation.toString() + ')(' +
       serialize(token) + ',' + serialize(paths) + ',' + serialize(path) + ');';
   }
@@ -377,7 +377,7 @@ function createExportAssembly(site, {paths, locale}) {
         count(value);
         media.push(value);
       }
-      return 'baddyy-embedded://' + token + '/' + known.get(value) + '/';
+      return 'site-embedded://' + token + '/' + known.get(value) + '/';
     });
     const page = {path, html:'<!doctype html>' + html};
     count(serialize(page));

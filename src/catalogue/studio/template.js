@@ -320,7 +320,7 @@ function S9(e, a) {
         form: 'request'
       }
     }]])],
-    forms: [formOf(a, 'request', [field.text(a, 'selection', e.selection), field.name(a), field.email(a), ...(e.key === 'review' ? [field.select(a, 'decision', ['Decision', 'Решение'], ['', 'Approve', 'Changes requested', 'Согласовано', 'Нужны правки'], true)] : []), field.message(a, e.key === 'review' ? ['Review comments', 'Комментарии к макету'] : ['Project context', 'Контекст задачи'], true)], ['Send request', 'Отправить заявку'], ['Your request was received.', 'Ваша заявка получена.'])]
+    forms: [formOf(a, 'request', [field.text(a, 'selection', e.selection), field.name(a), field.email(a), ...(e.key === 'review' ? [field.choice(a, 'decision', ['Decision', 'Решение'], [['Approve', ['Approve', 'Согласовано']], ['Changes requested', ['Changes requested', 'Нужны правки']]], true)] : []), field.message(a, e.key === 'review' ? ['Review comments', 'Комментарии к макету'] : ['Project context', 'Контекст задачи'], true)], ['Send request', 'Отправить заявку'], ['Your request was received.', 'Ваша заявка получена.'])]
   };
 }
 const STUDIO_TEMPLATES = x9.map(e => ({

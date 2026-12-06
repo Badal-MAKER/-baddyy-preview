@@ -1,6 +1,6 @@
 <?php
 /**
- * webstudio Baddyy — /admin for PHP exports.
+ * /admin for PHP exports.
  * Roles: admin (everything) and editor (content, collections, SEO, leads).
  * Security: password_hash/verify, session hardening, CSRF on every POST, login rate limit,
  * output escaping, CSP, noindex, auto-backup before each write, audit log.
@@ -16,7 +16,7 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style
 header('Cache-Control: no-store');
 
 $preset = (string)wb_config('adminPreset', 'landing');
-$brand = (string)wb_config('adminBrand', 'webstudio Baddyy');
+$brand = (string)wb_config('adminBrand', 'Admin');
 $L = (string)wb_config('adminLocale', 'en');
 $I18N = [
   'en' => ['dashboard' => 'Dashboard', 'pages' => 'Texts', 'collections' => 'Content', 'seo' => 'SEO', 'leads' => 'Leads', 'orders' => 'Orders', 'integrations' => 'Integrations & analytics', 'users' => 'Users', 'backups' => 'Backups', 'log' => 'Change log', 'logout' => 'Log out', 'save' => 'Save', 'login' => 'Log in', 'password' => 'Password', 'user' => 'Login', 'saved' => 'Saved. A backup was created automatically.', 'new' => 'New', 'delete' => 'Delete', 'edit' => 'Edit', 'draft' => 'Draft', 'published' => 'Published', 'export_csv' => 'Export CSV', 'status' => 'Status', 'restore' => 'Restore', 'create_backup' => 'Create backup', 'role' => 'Role', 'categories' => 'Categories'],
@@ -255,7 +255,7 @@ function layout_start(string $title): void {
   // Lead contract v1, step 6: a newer catalogue from the editor (prices, items, texts) waits to be applied.
   if ($user && $isAdmin && wb_catalogue_outdated()) {
     $ru = $L === 'ru';
-    echo '<form class="card notice" method="post" action="?p=catalogue" data-baddyy-confirm="' . wb_e($ru ? 'Применить новую версию каталога? Правки цен и текстов в /admin будут заменены.' : 'Apply the new catalogue version? Price and text edits made in /admin will be replaced.') . '">' . csrf_field()
+    echo '<form class="card notice" method="post" action="?p=catalogue" data-confirm="' . wb_e($ru ? 'Применить новую версию каталога? Правки цен и текстов в /admin будут заменены.' : 'Apply the new catalogue version? Price and text edits made in /admin will be replaced.') . '">' . csrf_field()
       . '<p><strong>' . wb_e($ru ? 'Есть новая версия каталога из редактора' : 'A new catalogue version from the editor is available') . '</strong></p>'
       . '<p class="muted">' . wb_e($ru ? 'Перед применением создаётся резервная копия. Заявки, пользователи и настройки сохраняются. Цены, позиции каталога и тексты, изменённые в /admin, будут заменены версией из редактора.' : 'A backup is made first. Leads, users and settings are kept. Prices, catalogue items and texts edited in /admin are replaced with the editor version.') . '</p>'
       . '<button name="action" value="apply">' . wb_e($ru ? 'Применить' : 'Apply') . '</button></form>';
@@ -277,11 +277,11 @@ function layout_end(): void {
       let pending;
       let approved;
       document.addEventListener('submit', event => {
-        const source = event.submitter?.hasAttribute('data-baddyy-confirm') ? event.submitter : event.target;
-        if (!source.hasAttribute('data-baddyy-confirm') || approved === source) return;
+        const source = event.submitter?.hasAttribute('data-confirm') ? event.submitter : event.target;
+        if (!source.hasAttribute('data-confirm') || approved === source) return;
         event.preventDefault();
         pending = {form:event.target, submitter:event.submitter, source};
-        document.getElementById('admin-confirm-text').textContent = source.getAttribute('data-baddyy-confirm');
+        document.getElementById('admin-confirm-text').textContent = source.getAttribute('data-confirm');
         dialog.returnValue = '';
         dialog.showModal();
       });
@@ -305,7 +305,7 @@ switch ($page) {
   case 'setup':
     layout_start('Set up ' . $brand);
     if ($error) echo '<p class="err">' . wb_e($error) . '</p>';
-    echo '<p class="muted">Enter the one-time setup token shown in webstudio Baddyy when you exported the site, then create the administrator account.</p><form method="post" action="?p=setup">' . csrf_field() . '<label for="token">Setup token</label><input id="token" name="token" required autocomplete="off"><label for="login">' . tr('user') . '</label><input id="login" name="login" required autocomplete="username"><label for="password">' . tr('password') . ' (12+)</label><input id="password" name="password" type="password" minlength="12" required autocomplete="new-password"><button>Create administrator</button></form>';
+    echo '<p class="muted">Enter the one-time setup token shown in the editor when you exported the site, then create the administrator account.</p><form method="post" action="?p=setup">' . csrf_field() . '<label for="token">Setup token</label><input id="token" name="token" required autocomplete="off"><label for="login">' . tr('user') . '</label><input id="login" name="login" required autocomplete="username"><label for="password">' . tr('password') . ' (12+)</label><input id="password" name="password" type="password" minlength="12" required autocomplete="new-password"><button>Create administrator</button></form>';
     layout_end(); break;
 
   case 'login':
@@ -378,7 +378,7 @@ switch ($page) {
       echo '<a class="btn" href="?p=collections&c=' . rawurlencode($cid) . '&edit=">+ ' . tr('new') . '</a>';
       echo '<table style="margin-top:1rem"><tr><th>Title</th>' . ($hasCategory ? '<th>Category</th>' : '') . (array_filter($col['fields'], fn($f) => $f['key'] === 'price') ? '<th>Price</th>' : '') . '<th>' . tr('status') . '</th><th>Date</th><th></th></tr>';
       foreach ($items as $x) {
-        echo '<tr><td><a href="?p=collections&c=' . rawurlencode($cid) . '&edit=' . rawurlencode($x['id']) . '">' . wb_e(wb_l($x['data']['title'] ?? $x['slug'])) . '</a><div class="muted">/' . wb_e($cid . '/' . $x['slug']) . '/</div></td>' . ($hasCategory ? '<td>' . wb_e((string)($x['data']['category'] ?? '')) . '</td>' : '') . (array_filter($col['fields'], fn($f) => $f['key'] === 'price') ? '<td>' . wb_e((string)($x['data']['price'] ?? '')) . '</td>' : '') . '<td><span class="pill' . (!empty($x['draft']) ? ' draft' : '') . '">' . (!empty($x['draft']) ? tr('draft') : tr('published')) . '</span></td><td>' . wb_e(substr((string)$x['publishedAt'], 0, 10)) . '</td><td><form method="post" action="?p=item_delete" class="inline" data-baddyy-confirm="Delete?">' . csrf_field() . '<input type="hidden" name="collection" value="' . wb_e($cid) . '"><input type="hidden" name="id" value="' . wb_e($x['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form></td></tr>';
+        echo '<tr><td><a href="?p=collections&c=' . rawurlencode($cid) . '&edit=' . rawurlencode($x['id']) . '">' . wb_e(wb_l($x['data']['title'] ?? $x['slug'])) . '</a><div class="muted">/' . wb_e($cid . '/' . $x['slug']) . '/</div></td>' . ($hasCategory ? '<td>' . wb_e((string)($x['data']['category'] ?? '')) . '</td>' : '') . (array_filter($col['fields'], fn($f) => $f['key'] === 'price') ? '<td>' . wb_e((string)($x['data']['price'] ?? '')) . '</td>' : '') . '<td><span class="pill' . (!empty($x['draft']) ? ' draft' : '') . '">' . (!empty($x['draft']) ? tr('draft') : tr('published')) . '</span></td><td>' . wb_e(substr((string)$x['publishedAt'], 0, 10)) . '</td><td><form method="post" action="?p=item_delete" class="inline" data-confirm="Delete?">' . csrf_field() . '<input type="hidden" name="collection" value="' . wb_e($cid) . '"><input type="hidden" name="id" value="' . wb_e($x['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form></td></tr>';
       }
       echo '</table>';
       if ($hasCategory) echo '<form class="card" style="margin-top:1rem" method="post" action="?p=categories">' . csrf_field() . '<input type="hidden" name="collection" value="' . wb_e($cid) . '"><label for="cats">' . tr('categories') . ' (one per line)</label><textarea id="cats" name="categories">' . wb_e(implode("\n", $cats)) . '</textarea><button>' . tr('save') . '</button></form>';
@@ -408,7 +408,7 @@ switch ($page) {
       $notifyCell = '<td title="' . wb_e($channels) . '">' . ($summary === '' ? '—' : wb_e(tr('notify_' . $summary))) . '</td>';
       echo '</td><td><form method="post" action="?p=lead_status" class="inline">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><select name="status" aria-label="' . tr('status') . '" onchange="this.form.submit()">';
       foreach ($STATUSES as $k => $_) echo '<option value="' . $k . '"' . (($l['status'] ?? 'new') === $k ? ' selected' : '') . '>' . wb_e($statusLabel($k)) . '</option>';
-      echo '</select></form></td>' . $notifyCell . '<td>' . ($isAdmin ? '<form method="post" action="?p=lead_delete" class="inline" data-baddyy-confirm="Delete?">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form>' : '') . '</td></tr>';
+      echo '</select></form></td>' . $notifyCell . '<td>' . ($isAdmin ? '<form method="post" action="?p=lead_delete" class="inline" data-confirm="Delete?">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form>' : '') . '</td></tr>';
     }
     echo '</table>';
     layout_end(); break;
@@ -427,7 +427,7 @@ switch ($page) {
     layout_start(tr('users'));
     echo '<table><tr><th>' . tr('user') . '</th><th>' . tr('role') . '</th><th>Created</th><th></th></tr>';
     foreach (wb_users() as $u) {
-      echo '<tr><td>' . wb_e($u['login']) . '</td><td>' . wb_e($u['role']) . '</td><td>' . wb_e(substr($u['created'] ?? '', 0, 10)) . '</td><td><form method="post" action="?p=users" class="inline">' . csrf_field() . '<input type="hidden" name="login" value="' . wb_e($u['login']) . '"><input type="password" name="password" aria-label="New password" placeholder="New password (12+)" minlength="12" style="width:200px" autocomplete="new-password"> <button name="action" value="password" style="margin:0">Set password</button>' . ($u['login'] !== $user['login'] ? ' <button class="danger" name="action" value="delete" style="margin:0" data-baddyy-confirm="Delete user?">' . tr('delete') . '</button>' : '') . '</form></td></tr>';
+      echo '<tr><td>' . wb_e($u['login']) . '</td><td>' . wb_e($u['role']) . '</td><td>' . wb_e(substr($u['created'] ?? '', 0, 10)) . '</td><td><form method="post" action="?p=users" class="inline">' . csrf_field() . '<input type="hidden" name="login" value="' . wb_e($u['login']) . '"><input type="password" name="password" aria-label="New password" placeholder="New password (12+)" minlength="12" style="width:200px" autocomplete="new-password"> <button name="action" value="password" style="margin:0">Set password</button>' . ($u['login'] !== $user['login'] ? ' <button class="danger" name="action" value="delete" style="margin:0" data-confirm="Delete user?">' . tr('delete') . '</button>' : '') . '</form></td></tr>';
     }
     echo '</table><form class="card" style="margin-top:1rem" method="post" action="?p=users">' . csrf_field() . '<input type="hidden" name="action" value="add"><h2>Add user</h2><label for="nl">' . tr('user') . '</label><input id="nl" name="login" required pattern="[A-Za-z0-9._-]{3,40}"><label for="np">' . tr('password') . ' (12+)</label><input id="np" name="password" type="password" minlength="12" required autocomplete="new-password"><label for="nr">' . tr('role') . '</label><select id="nr" name="role"><option value="editor">Editor — texts, content, SEO, leads</option><option value="admin">Admin — everything</option></select><button>' . tr('new') . '</button></form>';
     layout_end(); break;
@@ -435,7 +435,7 @@ switch ($page) {
   case 'backups':
     layout_start(tr('backups'));
     echo '<form method="post" action="?p=backups">' . csrf_field() . '<button name="action" value="create">' . tr('create_backup') . '</button></form><p class="muted">A backup is made automatically before every change; the newest ' . (int)wb_config('backupsKeep', 20) . ' are kept.</p><table><tr><th>File</th><th></th></tr>';
-    foreach (wb_backups() as $b) echo '<tr><td>' . wb_e($b) . '</td><td><form method="post" action="?p=backups" class="inline" data-baddyy-confirm="Restore this backup?">' . csrf_field() . '<input type="hidden" name="name" value="' . wb_e($b) . '"><button name="action" value="restore" style="margin:0">' . tr('restore') . '</button></form></td></tr>';
+    foreach (wb_backups() as $b) echo '<tr><td>' . wb_e($b) . '</td><td><form method="post" action="?p=backups" class="inline" data-confirm="Restore this backup?">' . csrf_field() . '<input type="hidden" name="name" value="' . wb_e($b) . '"><button name="action" value="restore" style="margin:0">' . tr('restore') . '</button></form></td></tr>';
     echo '</table>';
     layout_end(); break;
 

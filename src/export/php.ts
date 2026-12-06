@@ -7,7 +7,7 @@ import PREFLIGHT_PHP from './assets/php/preflight.php?raw';
 import FORM_PHP from './assets/php/form.php?raw';
 import SITEMAP_PHP from './assets/php/sitemap.php?raw';
 import {
-  allPages, assetFiles, BADGE_HTML, faviconSvg, fileForEntry, notFoundPage, randomHex, robotsTxt, SITE_JS, siteCss, THIRD_PARTY_NOTICES, webManifest,
+  adminBrandOf, allPages, assetFiles, BADGE_HTML, faviconSvg, fileForEntry, notFoundPage, randomHex, robotsTxt, SITE_JS, siteCss, THIRD_PARTY_NOTICES, webManifest,
   type ExportOptions, type ExportResult, type FileMap, type PageEntry,
 } from './files';
 
@@ -146,7 +146,7 @@ export function exportPhp(site: Site, opts: ExportOptions): ExportResult {
     defaultLocale: site.meta.defaultLocale,
     backupsKeep: site.admin.backupsKeep,
     adminPreset: site.admin.preset,
-    adminBrand: opts.adminBrand || 'webstudio Baddyy',
+    adminBrand: adminBrandOf(site, opts),
     adminLocale: site.meta.locales.includes('ru') && site.meta.defaultLocale === 'ru' ? 'ru' : site.meta.defaultLocale === 'ru' ? 'ru' : 'en',
     gaId: site.integrations.gaId,
     gtmId: site.integrations.gtmId,
@@ -159,12 +159,12 @@ export function exportPhp(site: Site, opts: ExportOptions): ExportResult {
   files.set('data/pages.json', JSON.stringify(site.pages.map((p) => ({ id: p.id, slug: p.slug, title: p.title, description: p.description, noindex: p.noindex })), null, 1));
   files.set('data/collections.json', JSON.stringify(site.collections, null, 1));
   files.set('data/forms.json', JSON.stringify(site.forms, null, 1));
-  files.set('data/site.json', serializeSite(site));
+  files.set('data/site.json', serializeSite(site, { schema: !opts.whiteLabel }));
   if (opts.admin) {
     files.set('admin/index.php', ADMIN_PHP);
   }
   files.set('.htaccess', htaccessPhp(site));
-  files.set('README.md', `# ${site.meta.name} — PHP export\n\nExported by **webstudio Baddyy**. Requirements: PHP 8.1+ (pdo_sqlite recommended; without it data is stored in data/store.json), Apache with mod_rewrite (nginx: see webstudio Baddyy → Publish wizard).\n\n1. Upload all files to the web root.\n2. Make \`data/\` writable by PHP (\`chmod 750 data\`).\n${opts.admin ? '3. Open https://your-domain/admin/ and enter the one-time setup token shown in webstudio Baddyy after export, then create the administrator.\n' : ''}\nForms are protected by a CSRF token, a honeypot field, a time trap and a rate limit (10 requests/hour/IP). Leads are stored in the database${opts.admin ? ' and listed in /admin' : ''}.\n`);
+  files.set('README.md', `# ${site.meta.name} — PHP export\n\n${opts.whiteLabel ? '' : 'Exported by **webstudio Baddyy**. '}Requirements: PHP 8.1+ (pdo_sqlite recommended; without it data is stored in data/store.json), Apache with mod_rewrite (nginx: see the editor's publish wizard).\n\n1. Upload all files to the web root.\n2. Make \`data/\` writable by PHP (\`chmod 750 data\`).\n${opts.admin ? '3. Open https://your-domain/admin/ and enter the one-time setup token shown in the editor after export, then create the administrator.\n' : ''}\nForms are protected by a CSRF token, a honeypot field, a time trap and a rate limit (10 requests/hour/IP). Leads are stored in the database${opts.admin ? ' and listed in /admin' : ''}.\n`);
   return {
     files,
     secrets: opts.admin ? [{ label: '/admin setup token', value: setupToken }] : [],
@@ -185,7 +185,7 @@ export function phpUpdateFiles(files: FileMap): void {
   files.delete('data/config.php');
   files.set('README.md', `# PHP site update
 
-Apply only to an existing Baddyy PHP site generated from this same project.
+Apply only to an existing PHP site generated from this same project.
 Extract to staging and run php inc/preflight.php /path/to/live.
 Stop on a project, schema or storage mismatch. Pause writes, back up the site,
 and apply the update to a copy. Review obsoleteGeneratedFiles and quarantine
@@ -216,7 +216,7 @@ function phpArray(v: unknown, indent = '  '): string {
 function htaccessPhp(site: Site): string {
   const cols = site.collections.filter((c) => c.kind !== 'generic').map((c) => c.id).join('|');
   const locs = site.meta.locales.filter((l) => l !== site.meta.defaultLocale).join('|');
-  return `# webstudio Baddyy — Apache rules for the PHP export
+  return `# Apache rules for the PHP export
 Options -Indexes
 DirectoryIndex index.php index.html
 ErrorDocument 404 /404.php

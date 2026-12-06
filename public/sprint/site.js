@@ -160,7 +160,7 @@
     });
     if (orderForm) orderForm.addEventListener('submit',event => {
       event.preventDefault();
-      if (sending || !Object.keys(order.items).length || typeof window.baddyyLead !== 'function') return;
+      if (sending || !Object.keys(order.items).length || typeof window.siteLead !== 'function') return;
       const value = name => orderForm.elements[name] ? orderForm.elements[name].value.trim() : '';
       const items = {...order.items};
       let total = 0;
@@ -174,7 +174,7 @@
       sending = true;
       status.textContent = '';
       renderBasket();
-      window.baddyyLead(orderForm,{name:value('name'),email:value('email'),phone:value('phone'),address:value('address'),postcode:value('postcode'),
+      window.siteLead(orderForm,{name:value('name'),email:value('email'),phone:value('phone'),address:value('address'),postcode:value('postcode'),
         order:lines.concat(slot.closest('label').firstChild.textContent + ': ' + when).join('\n'),total:money(total),
         _raw:JSON.stringify({items,slot:slot.value,currency:'USD'})}).then(() => {
         order.last = items;

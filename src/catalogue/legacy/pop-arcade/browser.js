@@ -4,6 +4,8 @@ export function runPopArcade(){
     'use strict';
     const $=id=>root.querySelector('#'+id);
     const embedded=JSON.parse(root.dataset.config);
+    // Section lang follows the page locale: Russian or English messages.
+    const ru=(root.lang||'ru').startsWith('ru'),T=(r,e)=>ru?r:e;
     const defaults={
      colors:{yellow:'#FFE600',cyan:'#00E5FF',pink:'#FF2E93',ink:'#111115',paper:'#FFFDF5'},
      tagline:'Выбери направление. Собери идею. Запусти свой проект.',
@@ -89,17 +91,17 @@ export function runPopArcade(){
      if(dir){e.preventDefault();pick(chosen+dir,true);$('characters').children[chosen].focus()}
     });
     function renderScenes(){
-     $('scenes').innerHTML=cfg.chapters.map((ch,i)=>'<button type="button" data-scene="'+i+'" '+(i>scene?'disabled':'')+'>'+mascot(cfg.characters[i].color,i)+'<strong>'+esc(ch.title)+'</strong><span>'+esc(i<scene||read?ch.lines.at(-1):i===scene?ch.lines[reply]:'Откроется после предыдущей сцены.')+'</span><small>'+(i<scene||read?'Прочитано':i===scene?'Дальше':'Закрыто')+'</small></button>').join('');
+     $('scenes').innerHTML=cfg.chapters.map((ch,i)=>'<button type="button" data-scene="'+i+'" '+(i>scene?'disabled':'')+'>'+mascot(cfg.characters[i].color,i)+'<strong>'+esc(ch.title)+'</strong><span>'+esc(i<scene||read?ch.lines.at(-1):i===scene?ch.lines[reply]:T('Откроется после предыдущей сцены.','Opens after the previous scene.'))+'</span><small>'+(i<scene||read?T('Прочитано','Read'):i===scene?T('Дальше','Next'):T('Закрыто','Locked'))+'</small></button>').join('');
     }
     $('scenes').onclick=e=>{
      const b=e.target.closest('[data-scene]');if(!b||Number(b.dataset.scene)!==scene||read)return;
      if(reply+1<cfg.chapters[scene].lines.length)reply++;
      else if(scene+1<cfg.chapters.length){scene++;reply=0}else read=true;
-     renderScenes();$('scenes').children[scene].focus();$('scene-status').textContent=read?'История прочитана.':'Сцена '+(scene+1)+' из '+cfg.chapters.length;
+     renderScenes();$('scenes').children[scene].focus();$('scene-status').textContent=read?T('История прочитана.','Story complete.'):T('Сцена ','Scene ')+(scene+1)+T(' из ',' of ')+cfg.chapters.length;
      tone(620);updateTracker();
     };
     const canvas=$('game'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
-    function displayGame(score,seconds){$('score').value=score+' / '+cfg.game.goal;$('timer').value=seconds+' с';$('game-meter').max=cfg.game.goal;$('game-meter').value=score}
+    function displayGame(score,seconds){$('score').value=score+' / '+cfg.game.goal;$('timer').value=seconds+T(' с',' s');$('game-meter').max=cfg.game.goal;$('game-meter').value=score}
     function paintGame(){
      if(!ctx)return;
      ctx.fillStyle='#15162b';ctx.fillRect(0,0,w,h);ctx.fillStyle='#424767';
@@ -112,8 +114,8 @@ export function runPopArcade(){
     }
     function halt(){cancelAnimationFrame(frame);game=null;$('keyboard-hit').disabled=true}
     function finishGame(won){
-     const points=game.score;halt();$('start').textContent='Попробовать ещё раз';
-     $('game-status').textContent=won?'Капсула заряжена! Цель достигнута.':'Время вышло. Очки: '+points+'.';
+     const points=game.score;halt();$('start').textContent=T('Попробовать ещё раз','Try again');
+     $('game-status').textContent=won?T('Капсула заряжена! Цель достигнута.','Capsule charged! Goal reached.'):T('Время вышло. Очки: ','Time is up. Score: ')+points+'.';
      played=true;updateTracker();paintGame();tone(won?900:220);
     }
     function tick(now){
@@ -129,9 +131,9 @@ export function runPopArcade(){
      return {x:(index%cols+.5)*w/cols,y:(Math.floor(index/cols)+.5)*h/rows,vx:(index%2?1:-1)*speed,vy:(index%3?1:-1)*speed*.7};
     }
     $('start').onclick=()=>{
-     if(!ctx){$('game-status').textContent='Canvas недоступен в этом браузере.';return}
+     if(!ctx){$('game-status').textContent=T('Canvas недоступен в этом браузере.','Canvas is not available in this browser.');return}
      halt();const now=performance.now();game={score:0,end:now+cfg.game.seconds*1000,last:now,targets:Array.from({length:cfg.game.count},(_,i)=>newTarget(i,cfg.game.count))};
-     $('keyboard-hit').disabled=false;$('start').textContent='Перезапустить';$('game-status').textContent='Раунд идёт.';tone(500);tick(now);
+     $('keyboard-hit').disabled=false;$('start').textContent=T('Перезапустить','Restart');$('game-status').textContent=T('Раунд идёт.','Round in progress.');tone(500);tick(now);
     };
     function hit(i){
      if(!game||i<0||i>=game.targets.length)return;
@@ -154,7 +156,7 @@ export function runPopArcade(){
     $('release-dialog').addEventListener('close',()=>{if(dialogTrigger?.isConnected)dialogTrigger.focus()});
     function stopConfetti(){cancelAnimationFrame(celebration);$('confetti').hidden=true}
     $('celebrate').onclick=()=>{
-     stopConfetti();tone(850);$('celebration').textContent='Релиз запущен!';
+     stopConfetti();tone(850);$('celebration').textContent=T('Релиз запущен!','Release launched!');
      if(!motion)return;
      const c=$('confetti'),g=c.getContext('2d');if(!g)return;c.width=innerWidth;c.height=innerHeight;c.hidden=false;
      const colors=[cfg.colors.yellow,cfg.colors.cyan,cfg.colors.pink],start=performance.now();
@@ -165,20 +167,20 @@ export function runPopArcade(){
     $('cta-button').addEventListener('click',e=>{
      e.preventDefault();if(!$('brief').reportValidity())return;const name=$('name').value.trim(),contact=$('contact').value.trim(),note=$('note').value.trim();
      const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)||(/^[+\d ()-]+$/.test(contact)&&contact.replace(/\D/g,'').length>=7);
-     if(!name||!note||!valid){$('brief-status').textContent='Укажи имя, описание и корректный email или телефон.';return}
-     if($('brief').dataset.lead&&typeof window.baddyyLead==='function'){
+     if(!name||!note||!valid){$('brief-status').textContent=T('Укажи имя, описание и корректный email или телефон.','Enter your name, a description and a valid email or phone.');return}
+     if($('brief').dataset.lead&&typeof window.siteLead==='function'){
       const button=$('cta-button');if(button.disabled)return;
-      button.disabled=true;$('brief-status').textContent='Отправляем бриф…';
-      window.baddyyLead($('brief'),{name,contact,note})
-       .then(()=>{$('brief-status').textContent='Бриф отправлен. Ответим на указанный контакт.';$('brief').reset();tone(740)},()=>{$('brief-status').textContent='Бриф не отправлен. Текст остался в форме — попробуйте ещё раз.'})
+      button.disabled=true;$('brief-status').textContent=T('Отправляем бриф…','Sending your brief…');
+      window.siteLead($('brief'),{name,contact,note})
+       .then(()=>{$('brief-status').textContent=T('Бриф отправлен. Ответим на указанный контакт.','Brief sent. We will reply to the contact you gave.');$('brief').reset();tone(740)},()=>{$('brief-status').textContent=T('Бриф не отправлен. Текст остался в форме — попробуйте ещё раз.','Brief not sent. Your text is still in the form — please try again.')})
        .then(()=>{button.disabled=false});
       return;
      }
-     try{localStorage.setItem('baddyy-pop-arcade-brief',JSON.stringify({name,contact,note,date:new Date().toISOString()}));$('brief-status').textContent='Пробный бриф сохранён в этом браузере.';$('brief').reset();tone(740)}
-     catch{$('brief-status').textContent='Браузер заблокировал сохранение. Текст остался в форме.'}
+     try{localStorage.setItem('site-pop-arcade-brief',JSON.stringify({name,contact,note,date:new Date().toISOString()}));$('brief-status').textContent=T('Пробный бриф сохранён в этом браузере.','Sample brief saved in this browser.');$('brief').reset();tone(740)}
+     catch{$('brief-status').textContent=T('Браузер заблокировал сохранение. Текст остался в форме.','The browser blocked saving. Your text is still in the form.')}
     });
     function applyConfig(){
-     const input={...embedded,...window.BaddyyPopArcade?.config},gameInput=input.game??{};
+     const input={...embedded,...window.SitePopArcade?.config},gameInput=input.game??{};
      const next={
       colors:Object.fromEntries(Object.entries(defaults.colors).map(([k,v])=>[k,color(input.colors?.[k],v)])),
       tagline:txt(input.tagline,defaults.tagline),
@@ -193,11 +195,11 @@ export function runPopArcade(){
      const gameChanged=!cfg||JSON.stringify(cfg.game)!==JSON.stringify(next.game);
      cfg=next;for(const [k,v] of Object.entries(cfg.colors))root.style.setProperty('--pop-'+k,v);
      if(sceneChanged){scene=reply=0;read=false;$('scene-status').textContent=''}
-     if(gameChanged){halt();played=false;displayGame(0,cfg.game.seconds);$('start').textContent='Начать раунд';$('game-status').textContent=''}
+     if(gameChanged){halt();played=false;displayGame(0,cfg.game.seconds);$('start').textContent=T('Начать раунд','Start round');$('game-status').textContent=''}
      $('tagline').textContent=cfg.tagline;cfg.chapterTitles.forEach((t,i)=>$('title-'+(i+1)).textContent=t);
      for(const k of ['title','copy','button'])$('cta-'+k).textContent=cfg.cta[k];
      $('characters').innerHTML=cfg.characters.map((item,i)=>'<button type="button" data-character="'+i+'" aria-label="'+esc(item.id+' '+item.name)+'">'+mascot(item.color,i)+esc(item.id)+'</button>').join('');
-     $('releases').innerHTML=cfg.releases.map((r,i)=>'<article class="release"><svg viewBox="0 0 230 105" aria-hidden="true"><path fill="var(--pop-ink)" d="M0 89 61 8l26 72L140 9l10 53 80-48v91H0z"/><circle cx="160" cy="47" r="26" fill="var(--pop-paper)" stroke="var(--pop-ink)" stroke-width="5"/><path d="m139 47 15 5 12-22 1 19 18 8-21 3-7 15-2-16z" fill="var(--pop-pink)"/></svg><p>'+esc(r.type)+'</p><h3>'+esc(r.title)+'</h3><p>'+esc(r.summary)+'</p><button data-release="'+i+'" aria-label="Подробнее: '+esc(r.title)+'">Подробнее</button></article>').join('');
+     $('releases').innerHTML=cfg.releases.map((r,i)=>'<article class="release"><svg viewBox="0 0 230 105" aria-hidden="true"><path fill="var(--pop-ink)" d="M0 89 61 8l26 72L140 9l10 53 80-48v91H0z"/><circle cx="160" cy="47" r="26" fill="var(--pop-paper)" stroke="var(--pop-ink)" stroke-width="5"/><path d="m139 47 15 5 12-22 1 19 18 8-21 3-7 15-2-16z" fill="var(--pop-pink)"/></svg><p>'+esc(r.type)+'</p><h3>'+esc(r.title)+'</h3><p>'+esc(r.summary)+'</p><button data-release="'+i+'" aria-label="'+T('Подробнее: ','Details: ')+esc(r.title)+'">'+T('Подробнее','Details')+'</button></article>').join('');
      pick(chosen);renderScenes();paintGame();locate();
     }
     document.addEventListener('click',e=>{
@@ -207,9 +209,9 @@ export function runPopArcade(){
      if(i>=0){current=i;seen.add(i);updateTracker();sections[i].scrollIntoView({behavior:motion?'smooth':'instant'})}
      else $('top').scrollIntoView({behavior:motion?'smooth':'instant'});
     },true);
-    window.BaddyyPopArcade ||= {};
-    window.addEventListener('baddyy:popArcadeUpdated',applyConfig);
-    document.addEventListener('baddyy:popArcadeUpdated',e=>{if(!e.bubbles)applyConfig()});
+    window.SitePopArcade ||= {};
+    window.addEventListener('site:popArcadeUpdated',applyConfig);
+    document.addEventListener('site:popArcadeUpdated',e=>{if(!e.bubbles)applyConfig()});
     applyConfig();setMotion();
   }
 }

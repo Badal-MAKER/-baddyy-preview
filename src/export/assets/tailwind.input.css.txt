@@ -1,4 +1,4 @@
-/* webstudio Baddyy — Tailwind CSS v4 source for exported sites. Rebuild: npx @tailwindcss/cli -i src/input.css -o assets/site.css --minify */
+/* Tailwind CSS v4 source for this site. Rebuild: npx @tailwindcss/cli -i src/input.css -o assets/site.css --minify */
 @import "tailwindcss" source(none);
 @source "../../core";
 @source "./site.js";
@@ -24,6 +24,8 @@
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   img, svg, video { max-width: 100%; }
   img { height: auto; }
+  /* Long words (Russian titles at display sizes) wrap inside their column instead of pushing the page sideways. */
+  h1, h2, h3, h4 { overflow-wrap: break-word; hyphens: auto; }
   :focus-visible { outline: 2px solid var(--wb-primary); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 }

@@ -1,4 +1,4 @@
-/** VNode (shared webstudio Baddyy renderer) → React elements. */
+/** VNode (shared site renderer) → React elements. */
 import { createElement, Fragment, type ReactNode } from 'react';
 import { isElement, isRaw, type VNode } from './core/render/vnode';
 

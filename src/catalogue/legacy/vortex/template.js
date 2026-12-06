@@ -2,13 +2,14 @@ import {markup} from './markup.js';
 import {renderer} from './render.js';
 import {studioCSS} from './styles.js';
 import {runVortex} from './browser.js';
+import {ru} from './dict.js';
 
 export const studioScript='('+runVortex.toString()+')();';
 export function registerVortex(core){
   const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate,lead}=core;
   const id='vortex-labs';
   if(catalogue.some(t=>t.id===id))return;
-  const render=renderer(h,raw,markup,studioCSS,lead.withClient(studioScript));
+  const render=renderer(h,raw,markup,studioCSS,lead.withClient(studioScript),ru);
   const base=renderers.hero;
   renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):base(section,ctx);
   sections.hero.variants.push(id);
@@ -22,7 +23,7 @@ export function registerVortex(core){
           {name:'email',type:'email',label:t('Email','Эл. почта'),required:true,maxLength:160},{name:'message',type:'textarea',label:t('Message','Сообщение'),required:true,maxLength:1000}]},
           // The cart drawer sends the order (no online payment).
           lead.orderForm(t,{address:true,phone:true})],nav:[],footer:{variant:'minimal',props:{text:t(name)}},
-        pages:[{slug:'',title:[name,name],description:['Hair styling systems','Техника для укладки'],sections:[['hero',{variant:id,props:{heading:t('THE PHYSICS OF PERFECT STYLE'),subheading:t('ENGINEERED AIR-FLOW. ZERO HEAT DAMAGE.')}}]]}],
+        pages:[{slug:'',title:[name,name],description:['Hair styling systems','Техника для укладки'],sections:[['hero',{variant:id,props:{heading:t('THE PHYSICS OF PERFECT STYLE','ФИЗИКА ИДЕАЛЬНОЙ УКЛАДКИ'),subheading:t('ENGINEERED AIR-FLOW. ZERO HEAT DAMAGE.','ВЫВЕРЕННЫЙ ПОТОК ВОЗДУХА. БЕЗ ПЕРЕГРЕВА.')}}]]}],
       }),settings));
     }};
   catalogue.splice(catalogue.findIndex(t=>t.category==='ecommerce'),0,template);

@@ -35,6 +35,6 @@ describe('B2B project templates', () => {
     expect(html.get('ru/'+flow+'/index.html')).toContain('data-b2b-project=""');
     const { files: next }=exportNext(site,{badge:false,admin:false});
     expect(next.get('lib/core/sections/library.ts')).toContain(id);
-    expect(next.get('public/site.js')).toContain('baddyy-b2b-state');
+    expect(next.get('public/site.js')).toContain('site-b2b-state');
   });
 });

@@ -4,7 +4,7 @@
 import leadClient from './lead-client.js?raw';
 import { orderForm, ORDER_FORM_ID } from './order-form';
 
-/** Prepends the lead client (window.baddyyLead) to a template's page script. */
+/** Prepends the lead client (window.siteLead) to a template's page script. */
 export const withLeadClient = (script: string): string => leadClient + '\n;' + script;
 
 export const LEGACY_LEAD = { withClient: withLeadClient, orderForm, orderFormId: ORDER_FORM_ID } as const;

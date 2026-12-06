@@ -47,10 +47,10 @@ export function createTradeRenderer(h, raw, css, script) {
       ['Contract Signed','Договор подписан'],['L/C Issued','Аккредитив выдан'],['Escrow Funded','Эскроу пополнено'],['SGS Inspected','Проверка SGS'],['Settlement Complete','Расчёты завершены'],
     ].map(([en,ru],index)=>h('li',{'data-state':index<3?'ok':index===3?'active':''},t(en,ru))));
     const documents=()=>[
-      ['SGS Lot Inspection',t('Approved','Одобрено'),'ok','SGS-042'],
-      ['EAEU Conformity Doc',t('Pending upload','Ожидает файла'),'watch','—'],
-      ['Customs Clearance ID',t('Recorded','Зарегистрирован'),'ok','#44890'],
-      ['Bill of Lading',t('Verified','Проверен'),'ok','BL-1049'],
+      [t('SGS Lot Inspection','Инспекция партии SGS'),t('Approved','Одобрено'),'ok','SGS-042'],
+      [t('EAEU Conformity Doc','Документ о соответствии ЕАЭС'),t('Pending upload','Ожидает файла'),'watch','—'],
+      [t('Customs Clearance ID','Номер таможенного оформления'),t('Recorded','Зарегистрирован'),'ok','#44890'],
+      [t('Bill of Lading','Коносамент'),t('Verified','Проверен'),'ok','BL-1049'],
     ];
     const exportBtn=(id,en,ru)=>btn('export',t(en,ru),{'data-mt-export':id});
     const info=()=>h('p',{class:'mt-feedback',role:'status','data-mt-status':''});

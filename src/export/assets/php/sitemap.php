@@ -1,5 +1,5 @@
 <?php
-/** webstudio Baddyy — dynamic sitemap (includes items added in /admin). */
+/** Dynamic sitemap (includes items added in /admin). */
 declare(strict_types=1);
 define('WB_ROOT', __DIR__);
 require WB_ROOT . '/inc/bootstrap.php';

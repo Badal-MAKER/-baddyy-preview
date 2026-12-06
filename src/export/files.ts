@@ -19,11 +19,17 @@ export interface ExportOptions {
   admin: boolean;
   /** Admin white-label name (Studio). */
   adminBrand?: string;
+  /** Studio white-label: no studio brand anywhere in the export (README line, site.json $schema, /admin falls back to the site name). */
+  whiteLabel?: boolean;
   /** Random secret generator (injectable for tests). */
   random?: (bytes: number) => string;
 }
 
 /** Free-plan badge: plain text (no outbound link to a domain the site owner does not control). */
+/** /admin header brand: the client's (Studio) or the studio default; white-label never falls back to the studio name. */
+export const adminBrandOf = (site: { meta: { name: string } }, opts: ExportOptions): string =>
+  opts.adminBrand || (opts.whiteLabel ? site.meta.name : 'webstudio Baddyy');
+
 export const BADGE_HTML = '<span class="wb-badge">Made with webstudio Baddyy</span>';
 
 export function randomHex(bytes: number): string {

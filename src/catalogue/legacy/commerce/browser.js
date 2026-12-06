@@ -63,6 +63,8 @@ export function runCommerce(makeState) {
       return element;
     };
     const el = (tag,cls,...content) => node(tag,cls?{class:cls}:null,...content);
+    // replaceChildren() turns null into the text "null": optional parts are dropped first.
+    const fill = (target,...content) => target.replaceChildren(...content.filter(x=>x!=null&&x!==false));
     const label = (name,input) => {
       if (!input.hasAttribute('aria-label')) input.setAttribute('aria-label',name);
       return el('label','sc-field',el('span','',name),input);
@@ -187,19 +189,19 @@ export function runCommerce(makeState) {
         const quickOrder = node('a',{href:path('/checkout'),class:'sc-btn secondary',
           on:{click:event=>{if(!add(pickedKit?[line,ordinary(pickedKit,line.qty)]:[line]))event.preventDefault();}}},
           t('Order now','Быстрый заказ'));
-        actionBox.replaceChildren(addButton,...(valid&&options.quickOrder?[quickOrder]:[]),
+        fill(actionBox,addButton,...(valid&&options.quickOrder?[quickOrder]:[]),
           ...(!inStock?[noticeLink(product,variant)]:[]));
         const extraId = style==='dew'&&product.group!=='sets'?'shade-pair':
           style==='terrain'&&product.kind==='shoes'?'care-kit':'';
         const extra = model.byId.get(extraId);
-        complements.replaceChildren(...(extra?.stock ? [
+        fill(complements,...(extra?.stock ? [
           link(t('See also','Посмотреть также')+' · '+extra.name+' · '+money(extra.price),itemPath(extra)),
         ] : []));
         if (preview) preview.firstElementChild.textContent=inscription.value.trim() || '—';
         if (shadeStudio) {
           const skin=['#E6B499','#CD9172','#9D6248','#6C453A'];
           const photograph=light.value==='studio'?product.studio:product.daylight;
-          shadeStudio.replaceChildren(
+          fill(shadeStudio,
             picture(photograph),
             el('div','sc-swatch-grid',skin.map((colour,index)=>{
               const tone=index+1;
@@ -216,7 +218,7 @@ export function runCommerce(makeState) {
           fitNote.textContent=mm>=210&&mm<=330&&recommendation
             ? t('Suggested size','Рекомендуемый размер')+' '+recommendation.label+' · '+mm+' '+t('mm','мм')
             : t('Check the size guide or ask the shop.','Сверьтесь с таблицей или уточните у магазина.');
-          fitAction.replaceChildren(...(mm>=210&&mm<=330&&recommendation ? [
+          fill(fitAction,...(mm>=210&&mm<=330&&recommendation ? [
             button(t('Use suggested size','Выбрать рекомендуемый размер'),()=>{
               variant=recommendation;
               optionBox?.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(product.variants[i].id===variant.id)));
@@ -241,7 +243,7 @@ export function runCommerce(makeState) {
         if(kitSelect?.value) url.searchParams.set('kit',kitSelect.value);
         const input=node('input',{type:'text',readonly:true,value:url.hostname==='example.invalid'?url.pathname+url.search:url.href,
           'aria-label':t('Configuration link','Ссылка на конфигурацию')});
-        sharing.replaceChildren(input);input.focus();input.select();
+        fill(sharing,input);input.focus();input.select();
       },true);
       if (style==='signal' && params.has('finish')) {
         const opted=product.variants.find(v=>v.id===params.get('finish'));
@@ -321,7 +323,7 @@ export function runCommerce(makeState) {
           (!term || [p.name,p.sku,p.description].join(' ').toLocaleLowerCase(cfg.locale).includes(term)));
         if(sort.value) shown.sort((a,b)=>sort.value==='low'?a.price-b.price:b.price-a.price);
         count.textContent=t('Items found','Найдено товаров')+': '+shown.length;
-        results.replaceChildren(shown.length?(kind==='table'?orderTable(shown):el('ul','sc-shelf',shown.map(p=>card(p,cfg.mode==='terrain'))))
+        fill(results,shown.length?(kind==='table'?orderTable(shown):el('ul','sc-shelf',shown.map(p=>card(p,cfg.mode==='terrain'))))
           :el('p','sc-meta',t('No results. Try another filter.','Ничего не найдено. Измените фильтры.')));
       };
       for (const field of [q,categories,feature,size,colour,inStock,sort].filter(Boolean)) field.addEventListener('input',refresh);
@@ -359,7 +361,7 @@ export function runCommerce(makeState) {
         const apparel=forSurface.find(p=>p.kind==='apparel'&&p.tag===weather.value) || forSurface.find(p=>p.kind==='apparel');
         const choices=[[apparel,clothes.value],[shoe,shoes.value]].filter(([p])=>p);
         const batch=choices.filter(([p,v])=>available(p,v)&&p.variants.some(x=>x.id===v)).map(([p,v])=>({...ordinary(p),variant:v}));
-        result.replaceChildren(
+        fill(result,
           el('ul','sc-shelf',choices.map(([product,size])=>node('li',{'data-sc-product':product.id},picture(product.image),el('h3','',link(product.name,itemPath(product))),
             el('p','sc-price',money(product.price)),el('p','sc-meta',t('Size','Размер')+' '+size),
             batch.some(line=>line.id===product.id) ? button(t('Add this item','Добавить товар'),()=>add([{...ordinary(product),variant:size}]),true)
@@ -395,10 +397,10 @@ export function runCommerce(makeState) {
           boards.some(s=>s.kind==='wall'&&s.width===b.width&&s.height+b.height+50<=h));
         const shelf=bench?boards.find(p=>p.kind==='wall'&&p.width===bench.width&&p.height+bench.height+50<=h):null;
         const modules=bench&&shelf?[shelf,bench]:[];
-        drawing.replaceChildren(el('strong','',w+' × '+d+' × '+h+' '+t('cm','см')),
+        fill(drawing,el('strong','',w+' × '+d+' × '+h+' '+t('cm','см')),
           ...modules.map((module,i)=>[i===1?el('div','sc-plan-space',t('Clear space','Свободное пространство')):null,
             node('div',{class:'sc-plan-unit',style:'width:'+Math.round(module.width/w*100)+'%'},module.width+' '+t('cm','см'))]).flat().filter(Boolean));
-        result.replaceChildren(...(modules.length ? [
+        fill(result,...(modules.length ? [
           el('ul','sc-cart-list',modules.map(p=>el('li','sc-cart-row',link(p.name,itemPath(p)),
             money(model.details({...ordinary(p),variant:finish.value}).unit)))),
           el('p','sc-meta',t('Check skirting, doors, and required fixings before placing an order.','Перед заказом учтите плинтусы, дверцы и нужный крепёж.')),
@@ -513,7 +515,7 @@ export function runCommerce(makeState) {
               if(updated){setCart(updated);render();} else message(t('This quantity is unavailable.','Такое количество недоступно.'));
             },true),button(t('Remove','Удалить'),()=>{setCart(other());render();},true)));
         });
-        panel.replaceChildren(
+        fill(panel,
           cartChanged?el('p','sc-meta',t('Cart was adjusted to current availability.','Корзина приведена в соответствие с текущими остатками.')):null,
           rows.length?el('ul','sc-cart-list',rows):el('p','sc-meta',t('Your cart is empty.','В корзине пока пусто.')),
           rows.length?el('div','sc-box sc-stack',label(t('Delivery zone','Зона доставки'),region),
@@ -571,7 +573,7 @@ export function runCommerce(makeState) {
           save('history',[{sentAt:Date.now(),lines},...(Array.isArray(previous)?previous:[])].slice(0,10));
         }
         save('last-order',lines);setCart([]);
-        work.replaceChildren(cart(true));
+        fill(work,cart(true));
       });
     }
 
@@ -621,7 +623,7 @@ export function runCommerce(makeState) {
       const mount=el('div','sc-stack',quoteBox(current,cfg.mode,{showTitle:cfg.view==='feature'||cfg.mode==='hearth'}));
       if(cfg.view==='feature') {
         const chooser=selectProduct(t('Product','Товар'),model.products,current.id,product=>
-          mount.replaceChildren(quoteBox(product,cfg.mode,{showTitle:true})));
+          fill(mount,quoteBox(product,cfg.mode,{showTitle:true})));
         work.append(chooser);
       }
       work.append(mount);

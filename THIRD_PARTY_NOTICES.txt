@@ -1,6 +1,6 @@
-webstudio Baddyy — third-party notices
+Third-party notices
 
-Some icon outlines used by webstudio Baddyy (src/core/sections/kit.ts → ICONS) and by websites
+Some icon outlines used by the site builder (src/core/sections/kit.ts → ICONS) and by websites
 exported with it follow the geometry of the Feather and Lucide icon sets. They are used under
 the licences below, which permit commercial use and redistribution provided this notice is kept.
 

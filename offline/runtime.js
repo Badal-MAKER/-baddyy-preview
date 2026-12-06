@@ -463,7 +463,7 @@ function frameBridge(token){
    return;
   }
   if(event.data.kind!=='orbit')return;
-  window.dispatchEvent(new CustomEvent('baddyy:orbitPulseUpdated',{detail:{patch:event.data.patch}}));
+  window.dispatchEvent(new CustomEvent('site:orbitPulseUpdated',{detail:{patch:event.data.patch}}));
  });
 }
 function routeIndex(href,pages){

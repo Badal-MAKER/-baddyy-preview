@@ -1,7 +1,7 @@
-// webstudio Baddyy — lead sender for catalogue templates with their own form scripts (lead contract v1,
+// Lead sender for templates with their own form scripts (lead contract v1,
 // docs/LEAD-CONTRACT.md). The export marks the form with data-lead (form id from site.forms), data-lead-action
 // (PHP api/form.php, Next /api/lead or the form's own endpoint) and data-lead-csrf ('php': token in the page,
-// 'fetch': token from GET). The studio preview has no data-lead: baddyyLead returns null and the template keeps
+// 'fetch': token from GET). The studio preview has no data-lead: siteLead returns null and the template keeps
 // its demo flow.
 //
 // Retry key: every request carries _key. It is kept in sessionStorage until the server confirms the request, so a
@@ -10,7 +10,7 @@
 //
 // Static HTML export without an endpoint: the form is not connected. The visitor sees a notice in the form at once
 // and its submit buttons are disabled, so no template shows a misleading "not sent, try again".
-window.baddyyLead = window.baddyyLead || (function () {
+window.siteLead = window.siteLead || (function () {
   var loaded = Math.floor(Date.now() / 1000);
   var slot = function (id) { return 'wb-lead-key:' + location.pathname + ':' + id; };
   var store = {

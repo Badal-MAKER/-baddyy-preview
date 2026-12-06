@@ -25,7 +25,7 @@ function navigate(pages, token, embeddedMedia) {
   const parentOrigin = globalThis.origin;
   const byPath = new Map(pages.map(page => [page.path, page]));
   const returnPoints = new Map();
-  const mediaRef = new RegExp('baddyy-embedded://' + token + '/(\\d+)/', 'g');
+  const mediaRef = new RegExp('site-embedded://' + token + '/(\\d+)/', 'g');
   let frame = document.querySelector('iframe');
   let activeKey;
   let ready = false;
@@ -72,8 +72,8 @@ function navigate(pages, token, embeddedMedia) {
     const hydrated = embeddedMedia.length
       ? html.replace(mediaRef, (_, index) => embeddedMedia[Number(index)] ?? '')
       : html;
-    next.srcdoc = hydrated.replace('data-baddyy-export-search="' + token + '"',
-      'data-demo-search="' + encodeURIComponent(route.search) + '" data-baddyy-initial="' +
+    next.srcdoc = hydrated.replace('data-export-search="' + token + '"',
+      'data-demo-search="' + encodeURIComponent(route.search) + '" data-initial-route="' +
       encodeURIComponent(JSON.stringify({parentOrigin, anchor, returnPoint:returnPoints.get(key) ?? null})) + '"');
     frame.replaceWith(next);
     frame = next;
@@ -138,7 +138,7 @@ function frameNavigation(token, paths, current) {
       document.getElementById(anchor)?.scrollIntoView();
     }
   }
-  const initial = JSON.parse(decodeURIComponent(source.dataset.baddyyInitial || '{}'));
+  const initial = JSON.parse(decodeURIComponent(source.dataset.initialRoute || '{}'));
   const parentOrigin = initial.parentOrigin;
   const targetParent = parentOrigin === 'null' ? '*' : parentOrigin;
   if (initial.anchor || initial.returnPoint) {
@@ -214,7 +214,7 @@ function appendRuntime(doc, token, paths, path) {
   const script = doc.createElement('script');
   script.textContent = SITE_JS;
   if (token) {
-    script.dataset.baddyyExportSearch = token;
+    script.dataset.exportSearch = token;
     script.textContent += '\n;(' + frameNavigation.toString() + ')(' +
       serialize(token) + ',' + serialize(paths) + ',' + serialize(path) + ');';
   }
@@ -265,7 +265,7 @@ function createExportAssembly(site, {paths, locale}) {
         count(value);
         media.push(value);
       }
-      return 'baddyy-embedded://' + token + '/' + known.get(value) + '/';
+      return 'site-embedded://' + token + '/' + known.get(value) + '/';
     });
     const page = {path, html:'<!doctype html>' + html};
     count(serialize(page));
@@ -383,5 +383,5 @@ export async function prepareProjectHTMLFile(site, lang, badge) {
   }
   const blob = checkedHTML(assembly.finish());
   const name = (current.meta.name || '').replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-|-$/g, '');
-  return { name: (name || 'baddyy') + '.html', bytes: new Uint8Array(await blob.arrayBuffer()) };
+  return { name: (name || 'site') + '.html', bytes: new Uint8Array(await blob.arrayBuffer()) };
 }

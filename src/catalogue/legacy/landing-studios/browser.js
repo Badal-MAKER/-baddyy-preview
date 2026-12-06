@@ -102,12 +102,13 @@ export function runLandings(){
       tool.append(widget.box,outcome);
     }else if(mode==='matrix'){
       const plans=[['Base',250,14900,29],['Work',600,22900,24],['Full',1200,34900,19]];
+      const planName=name=>({Base:t('Base','Базовый'),Work:t('Work','Рабочий'),Full:t('Full','Полный')})[name]||name;
       const staff=el('input',{type:'number',min:5,max:160,value:30,required:true});
       const days=select([[20,'20'],[12,'12'],[8,'8']]);
       const two=el('input',{type:'checkbox'});
-      const tier=select(plans.map(([name])=>[name,name]));tier.value='Work';
+      const tier=select(plans.map(([name])=>[name,planName(name)]));tier.value='Work';
       const table=el('table',{});
-      const header=el('thead',{},el('tr',{},el('th',{scope:'col'},t('Plan','Пакет')),...plans.map(([name])=>el('th',{scope:'col'},name))));
+      const header=el('thead',{},el('tr',{},el('th',{scope:'col'},t('Plan','Пакет')),...plans.map(([name])=>el('th',{scope:'col'},planName(name)))));
       table.append(header);
       const prices=plans.map(()=>el('td',{}));
       const row=(label,values)=>el('tr',{},el('th',{scope:'row'},label),...values);
@@ -124,7 +125,7 @@ export function runLandings(){
           const cost=fixed+Math.max(0,volume-included)*extra;
           prices[i].textContent=valid?money(cost):'—';
           prices[i].classList.toggle('is-selected',name===tier.value);
-          if(name===tier.value)summary=name+' · '+volume+' · '+money(cost);
+          if(name===tier.value)summary=planName(name)+' · '+volume+' · '+money(cost);
         });
         picked.textContent=valid?summary:t('Enter 5 to 160 staff.','Укажите от 5 до 160 сотрудников.');
         submit.hidden=!valid;

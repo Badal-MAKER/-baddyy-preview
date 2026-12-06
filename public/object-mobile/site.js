@@ -141,7 +141,7 @@
       for(const control of all('[data-fs-action=compare]')){
         const active=current.compare.includes(control.dataset.item);
         control.setAttribute('aria-pressed',String(active));
-        control.textContent=active?t('Remove from compare','Убрать из сравнения'):t('Add to compare','Добавить к сравнению');
+        control.textContent=active?t('Remove from compare','Не сравнивать'):t('Add to compare','Сравнить');
       }
       if(!comparison)return;
       const models=current.compare.map(id=>products.get(id)).filter(Boolean);
@@ -256,7 +256,7 @@
         return save();
       };
       form.addEventListener('input',remember);
-      const live=!!form.dataset.lead&&typeof window.baddyyLead==='function';
+      const live=!!form.dataset.lead&&typeof window.siteLead==='function';
       let busy=false;
       const lineText=line=>products.get(line.id).title+' × '+line.qty+' · '+colour(line.color)+(line.size==='-'?'':' · '+memory(line.size));
       const finish=sent=>{
@@ -282,7 +282,7 @@
           const button=form.querySelector('button[type=submit]');
           error.hidden=true;busy=true;button.disabled=true;
           const details=current.details;
-          const sending=window.baddyyLead(form,{name:details.name,email:details.email,address:details.address,postcode:details.postcode,
+          const sending=window.siteLead(form,{name:details.name,email:details.email,address:details.address,postcode:details.postcode,
             order:current.bag.map(line=>lineText(line)+' · '+format((products.get(line.id)?.price||0)*line.qty)).join('\n'),
             total:t('Subtotal ','Товары ')+format(subtotal())+t(' · Delivery ',' · Доставка ')+format(shipping())+t(' · Total ',' · Итого ')+format(subtotal()+shipping()),
             _raw:JSON.stringify({bag:current.bag,currency:'USD'})});

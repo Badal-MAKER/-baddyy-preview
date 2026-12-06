@@ -29,7 +29,7 @@ function mountProperty(root) {
   const validDate=value=>/^\d{4}-\d\d-\d\d$/.test(value||'')&&Number.isFinite(stamp(value));
   const initial={start:shift(today,15),end:shift(today,57),city:dock?'':'brooklyn',units:'metric'};
   const defaults={filters:{...initial},saved:[],compare:[],history:[],criteria:{},draft:{},questions:[],selected:'',offset:0,scroll:0,feeChanges:{}};
-  const storage='baddyy-property:'+c.projectId+':'+c.id;
+  const storage='site-property:'+c.projectId+':'+c.id;
   let previous={};
   try{previous=JSON.parse(root.dataset.exportState||sessionStorage.getItem(storage)||'{}')||{};}catch{ /* Preview supplies its own state. */ }
   const state={...defaults,...previous,filters:{...initial,...previous.filters}};
@@ -41,7 +41,7 @@ function mountProperty(root) {
   const persist=()=>{
     const json=JSON.stringify(state);
     try{sessionStorage.setItem(storage,json);}catch{ /* Sandboxed demo. */ }
-    root.dispatchEvent(new CustomEvent('baddyy-b2b-state',{detail:json,bubbles:true}));
+    root.dispatchEvent(new CustomEvent('site-b2b-state',{detail:json,bubbles:true}));
   };
   const current=()=>find(c.item)||find(state.selected)||find(state.compare[0])||c.rows.find(row=>!dock&&availability(row).ok)||c.rows[0];
   const moneyLine=(label,value)=>[label,Number.isFinite(value)?currency(value):t('Needs confirmation','Требуется уточнение')];
@@ -442,7 +442,7 @@ function mountProperty(root) {
     if(dock&&(!slotValues().includes(draft.slot)||draft.slot===state.taken)){
       report(form,t('Choose an available viewing slot.','Выберите доступное время осмотра.'),'slot');return;
     }
-    if(form.dataset.lead&&typeof window.baddyyLead==='function'){
+    if(form.dataset.lead&&typeof window.siteLead==='function'){
       const button=form.querySelector('[type=submit]');
       if(button?.disabled)return;
       // Lead contract v1: flat, labelled fields the owner reads in /admin.
@@ -450,7 +450,7 @@ function mountProperty(root) {
       const extra={selection:rows.map(row=>row.title).join('\n'),when,...(price?.due!=null?{estimate:currency(price.due)}:{})};
       if(button)button.disabled=true;
       message(t('Sending…','Отправка…'));
-      window.baddyyLead(form,{name:draft.name,company:draft.company||'',email:draft.email,notes:draft.notes||'',...extra})
+      window.siteLead(form,{name:draft.name,company:draft.company||'',email:draft.email,notes:draft.notes||'',...extra})
         .then(()=>{if(button)button.disabled=false;confirmRequest(rows,draft,price,true);})
         .catch(error=>{
           if(button)button.disabled=false;

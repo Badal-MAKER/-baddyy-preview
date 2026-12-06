@@ -1,4 +1,4 @@
-import {nodes} from './defaults.js';
+import {nodes,descriptionsEn,markupEn} from './defaults.js';
 import {markup} from './markup.js';
 import {renderer} from './render.js';
 import {studioCSS} from './styles.js';
@@ -21,7 +21,7 @@ const fields=[
 export function registerOrbitPulse(core){
  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate}=core;
  if(catalogue.some(t=>t.id===id))return;
- const render=renderer(h,raw,markup,studioCSS,studioScript),base=renderers.hero;
+ const render=renderer(h,raw,markup,studioCSS,studioScript,markupEn),base=renderers.hero;
  renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):base(section,ctx);
  sections.hero.variants.push(id);sections.hero.fields.push(...fields);
  const template={id,category:'media',secondaryCategory:'agency',badge:{ru:'Интерактивный глобус',en:'Interactive globe'},
@@ -31,8 +31,8 @@ export function registerOrbitPulse(core){
     const local=obj=>Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,t(String(v))]));
     return {id,name,preset:'paper',org:{email:'',phone:''},nav:[],
      pages:[{slug:'',title:[name,name],description:['Interactive globe','Интерактивный глобус'],sections:[['hero',{variant:id,props:{
-      heading:t(name),...local(palette),nodes:nodes.map(local),
-      ctaLabel:t('Открыть паспорт узла'),ctaNote:t('Координаты можно перенести в карту или каталог.'),
+      heading:t(name),...local(palette),nodes:nodes.map(n=>({...local(n),description:t(descriptionsEn[n.id]??n.description,n.description)})),
+      ctaLabel:t('Open node passport','Открыть паспорт узла'),ctaNote:t('Coordinates can be copied into a map or catalogue.','Координаты можно перенести в карту или каталог.'),
      }}]]}]};
    },settings));
   }};

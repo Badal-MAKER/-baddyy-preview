@@ -104,10 +104,10 @@ function draft(t,mode,venue,id,photo,defaultForm){
     makeField('selection',atelier?'Chosen session and menu':'Order summary',atelier?'Выбранное время и сет':'Состав заказа','textarea',true,8000),
     makeField('notes',atelier?'Dietary requests for the venue to confirm':'Order notes',atelier?'Пожелания к меню для согласования':'Пожелания к заказу','textarea',false,400),
   ]);
-  const waitForm=form('food-waitlist',['Request the waiting list','Запросить место в листе ожидания'],[
+  const waitForm=form('food-waitlist',['Request the waiting list','Встать в лист ожидания'],[
     makeField('selection','Preferred date and party size','Желаемая дата и число гостей','text',true,160),
   ]);
-  const passForm=form('food-pass',['Ask about the pass','Запросить условия абонемента'],[
+  const passForm=form('food-pass',['Ask about the pass','Узнать об абонементе'],[
     makeField('selection','Preferred location','Предпочтительная точка','text',true,160),
   ]);
   const contact=(formId,label)=>['contact',{variant:'split',props:{heading:t(...label),intro:undefined,form:formId}}];

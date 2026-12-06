@@ -185,11 +185,11 @@ function draft(t, store, id, photo, defaultForm) {
     collections:[products,reviews],
     forms:[
       form('shop-order',[...identity,field('delivery','Delivery locality and postal code','Город и индекс доставки','text',true,220),
-        field('order','Your order','Ваш заказ','textarea',true,8000)],['Send order request','Отправить заказ на подтверждение']),
+        field('order','Your order','Ваш заказ','textarea',true,8000)],['Send order request','Отправить заказ']),
       form('shop-contact',[...identity,field('selection','Product or order reference','Товар или номер заказа'),
         field('message','Your question','Ваш вопрос','textarea',true,1000)],['Send message','Отправить сообщение']),
       form('shop-notify',[...identity,field('selection','Product and exact variant','Товар и точный вариант','text',true,220)],
-        ['Request a stock notification','Запросить уведомление о наличии']),
+        ['Request a stock notification','Сообщить о поступлении']),
       form('shop-review',[...identity,field('sku','Product SKU','Артикул товара','text',true),field('rating','Rating','Оценка','select',true,1,['5','4','3','2','1']),
         field('message','Your experience','Ваш отзыв','textarea',true,1500)],['Send for moderation','Отправить на модерацию']),
     ],

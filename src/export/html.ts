@@ -25,14 +25,14 @@ export function exportHtml(site: Site, opts: ExportOptions): FileMap {
   files.set('robots.txt', robotsTxt(site, { admin: false }));
   files.set('sitemap.xml', sitemapXml(site, 'html'));
   files.set('src/input.css', TAILWIND_INPUT.replace('@source "../../core";', '@source "../**/*.html";').replace('@source "./site.js";', '@source "../assets/site.js";'));
-  files.set('src/site.json', serializeSite(site));
+  files.set('src/site.json', serializeSite(site, { schema: !opts.whiteLabel }));
   files.set('package.json', JSON.stringify({ name: 'site', private: true, scripts: { 'build:css': 'tailwindcss -i src/input.css -o assets/site.tailwind.css --minify' }, devDependencies: { '@tailwindcss/cli': '^4.3.5', tailwindcss: '^4.3.5' } }, null, 2));
-  files.set('README.md', `# ${site.meta.name}\n\nExported by **webstudio Baddyy** (static HTML5 + Tailwind CSS + JS).\n\n- Upload everything except \`src/\`, \`package.json\` and this file to the web root (Netlify, Cloudflare Pages, GitHub Pages, any Apache/nginx hosting).\n- \`assets/site.css\` already contains the compiled Tailwind CSS and theme tokens — no CDN, no build step required.\n- Forms: set an endpoint in webstudio Baddyy (e.g. Formspree) or they open the visitor's mail app (mailto).\n- Rebuild CSS after manual edits: \`npm i && npm run build:css\` (the theme variables stay at the top of site.css).\n`);
+  files.set('README.md', `# ${site.meta.name}\n\n${opts.whiteLabel ? 'Static HTML5 + Tailwind CSS + JS.' : 'Exported by **webstudio Baddyy** (static HTML5 + Tailwind CSS + JS).'}\n\n- Upload everything except \`src/\`, \`package.json\` and this file to the web root (Netlify, Cloudflare Pages, GitHub Pages, any Apache/nginx hosting).\n- \`assets/site.css\` already contains the compiled Tailwind CSS and theme tokens — no CDN, no build step required.\n- Forms: set an endpoint in the editor (e.g. Formspree) or they open the visitor's mail app (mailto).\n- Rebuild CSS after manual edits: \`npm i && npm run build:css\` (the theme variables stay at the top of site.css).\n`);
   files.set('.htaccess', HTACCESS_STATIC);
   return files;
 }
 
-export const HTACCESS_STATIC = `# webstudio Baddyy — Apache hardening for static sites
+export const HTACCESS_STATIC = `# Apache hardening for static sites
 Options -Indexes
 ErrorDocument 404 /404.html
 <IfModule mod_headers.c>

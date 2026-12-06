@@ -177,7 +177,7 @@ const s9 = L => {
         form: 'engineering'
       }
     }]])],
-    forms: [formOf(L, 'engineering', [field.name(L), field.email(L), field.text(L, 'company', ['Company', 'Компания'], true), field.select(L, 'solution', ['Solution', 'Решение'], ['', ...a.map(d => d.slug)]), field.message(L, ['Describe your production line', 'Опишите вашу линию'])], ['Send project brief', 'Отправить заявку'], ['Your project brief was received.', 'Ваша заявка получена.'])]
+    forms: [formOf(L, 'engineering', [field.name(L), field.email(L), field.text(L, 'company', ['Company', 'Компания'], true), field.choice(L, 'solution', ['Solution', 'Решение'], a.map(d => [d.slug, d.title])), field.message(L, ['Describe your production line', 'Опишите вашу линию'])], ['Send project brief', 'Отправить заявку'], ['Your project brief was received.', 'Ваша заявка получена.'])]
   };
 };
 const l9 = L => {
@@ -294,7 +294,7 @@ const l9 = L => {
         form: 'tracking'
       }
     }]])],
-    forms: [formOf(L, 'quote', [field.select(L, 'transport', ['Transport mode', 'Вид транспорта'], ['', ...a.map(l => l.id)], true), field.text(L, 'origin', ['Origin', 'Пункт отправления'], true), field.text(L, 'destination', ['Destination', 'Пункт назначения'], true), field.name(L), field.email(L), field.message(L, ['Cargo details', 'Сведения о грузе'], false)], Qs, ['Your quote request was received.', 'Запрос ставки получен.']), formOf(L, 'tracking', [field.text(L, 'reference', ['Shipment reference', 'Номер отправления'], true), field.email(L)], ['Request an update', 'Запросить статус'], ['Your status request was received.', 'Запрос статуса получен.'])]
+    forms: [formOf(L, 'quote', [field.choice(L, 'transport', ['Transport mode', 'Вид транспорта'], a.map(l => [l.id, l.title]), true), field.text(L, 'origin', ['Origin', 'Пункт отправления'], true), field.text(L, 'destination', ['Destination', 'Пункт назначения'], true), field.name(L), field.email(L), field.message(L, ['Cargo details', 'Сведения о грузе'], false)], Qs, ['Your quote request was received.', 'Запрос ставки получен.']), formOf(L, 'tracking', [field.text(L, 'reference', ['Shipment reference', 'Номер отправления'], true), field.email(L)], ['Request an update', 'Запросить статус'], ['Your status request was received.', 'Запрос статуса получен.'])]
   };
 };
 function iw(e, a, i) {

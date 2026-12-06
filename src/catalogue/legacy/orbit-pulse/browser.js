@@ -3,6 +3,8 @@ export function runOrbitPulse(){
     root.dataset.ready='true';
     'use strict';
     const $=id=>root.querySelector('#'+id);
+    // Section lang follows the page locale: Russian or English messages.
+    const ru=(root.lang||'ru').startsWith('ru'),T=(r,e)=>ru?r:e;
     const canvas=$('globe'),gesture=$('gesture');
     const ctx=canvas.getContext('2d');
     const radians=Math.PI/180, tau=2*Math.PI;
@@ -86,7 +88,7 @@ export function runOrbitPulse(){
     const initial={lat:11,lon:115,zoom:1};
     const camera={...initial};
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    const settingsKey='baddyy-orbit-pulse-preferences-v1';
+    const settingsKey='site-orbit-pulse-preferences-v1';
     function readSettings(){
      try{
       const value=JSON.parse(window.localStorage.getItem(settingsKey));
@@ -126,7 +128,7 @@ export function runOrbitPulse(){
      button.append(label,code);button.addEventListener('click',()=>focusNode(node));
      refs.set(node.id,button);$('nodes').append(button);
     }
-    $('node-count').textContent='Узлов: '+nodes.length;
+    $('node-count').textContent=T('Узлов: ','Nodes: ')+nodes.length;
     }
     function coord(number,positive,negative){return Math.abs(number).toFixed(2)+'° '+(number<0?negative:positive)}
     function showSelected(){
@@ -138,7 +140,7 @@ export function runOrbitPulse(){
      $('selected-coordinates').textContent=coord(selected.lat,'N','S')+' · '+coord(selected.lon,'E','W');
      $('latitude').textContent=selected.lat.toFixed(2);$('longitude').textContent=selected.lon.toFixed(2);
      $('description').textContent=selected.description;
-     if(!playing&&!pending)$('audio-status').textContent=selected.audioUrl?'Внешний источник доступен по кнопке.':'Синтезированный сигнал доступен по кнопке.';
+     if(!playing&&!pending)$('audio-status').textContent=selected.audioUrl?T('Внешний источник доступен по кнопке.','An external source is available from the button.'):T('Синтезированный сигнал доступен по кнопке.','A synthesised signal is available from the button.');
     }
     function setSpin(value){spinning=value&&motion;$('spin').setAttribute('aria-pressed',String(spinning));requestDraw()}
     function viewSize(){
@@ -294,7 +296,7 @@ export function runOrbitPulse(){
     document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){cancelAnimationFrame(frame);frame=0}else requestDraw()});
     const catalogMeta={id:'orbit-pulse-explorer',name:'ORBIT PULSE EXPLORER',category:'media',secondaryCategory:'agency',featured:true};
     const config={brand:'ORBIT PULSE EXPLORER',palette:{bgDeep:'#0B101B',surface:'#111827',emerald:'#00E676',cobalt:'#2979FF',amber:'#FFAB00',textMain:'#F8FAFC'},
-     nodes,cta:{label:'Открыть паспорт узла',note:'Координаты можно перенести в карту или каталог.'}};
+     nodes,cta:{label:T('Открыть паспорт узла','Open node passport'),note:T('Координаты можно перенести в карту или каталог.','Coordinates can be copied into a map or catalogue.')}};
     const labels={bgDeep:'bg-deep',surface:'surface',emerald:'emerald',cobalt:'cobalt',amber:'amber',textMain:'text-main'};
     const text=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
     const order=['Asia-Pacific','Eurasia','Africa','Americas','Community'];
@@ -305,7 +307,7 @@ export function runOrbitPulse(){
      if(!keys.includes(category))category='';
      $('filters').replaceChildren(...keys.map(key=>{
       const button=document.createElement('button');button.type='button';button.className='control';
-      button.textContent=key||'Все';button.dataset.category=key;
+      button.textContent=key||T('Все','All');button.dataset.category=key;
       button.onclick=()=>{category=key;refresh(false)};
       return button;
      }));
@@ -322,7 +324,7 @@ export function runOrbitPulse(){
      for(const button of $('filters').children)button.setAttribute('aria-pressed',String(button.dataset.category===category));
      const ids=new Set(filtered.map(node=>node.id));
      for(const [id,button] of refs)button.hidden=!ids.has(id);
-     $('results').textContent=filtered.length?'Видимых узлов: '+filtered.length+' из '+nodes.length:'Узлы не найдены.';
+     $('results').textContent=filtered.length?T('Видимых узлов: ','Visible nodes: ')+filtered.length+T(' из ',' of ')+nodes.length:T('Узлы не найдены.','No nodes found.');
      $('beacon').disabled=!filtered.length;$('clear').disabled=!$('search').value;
      if(filtered.length&&(focusFirst||!filtered.includes(selected)))focusNode(filtered[0],false);
      else if(!filtered.length){stopAudio();selected=null;target=null;showSelected()}
@@ -350,7 +352,7 @@ export function runOrbitPulse(){
      input.focus();input.select();
      try{
       if(document.execCommand('copy')){
-       $('copy-result').textContent='Координаты скопированы.';
+       $('copy-result').textContent=T('Координаты скопированы.','Coordinates copied.');
        $('copy').focus();
        return;
       }
@@ -358,10 +360,10 @@ export function runOrbitPulse(){
      try{
       if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
       await navigator.clipboard.writeText(value);
-      if(passport.open&&input.value===value)$('copy-result').textContent='Координаты скопированы.';
+      if(passport.open&&input.value===value)$('copy-result').textContent=T('Координаты скопированы.','Coordinates copied.');
      }catch{
       if(!passport.open||input.value!==value)return;
-      input.focus();input.select();$('copy-result').textContent='Координаты выделены. Их можно скопировать вручную.';
+      input.focus();input.select();$('copy-result').textContent=T('Координаты выделены. Их можно скопировать вручную.','Coordinates selected. You can copy them manually.');
      }
     };
     const audio=$('audio'),wave=$('wave'),waveCtx=wave.getContext('2d');
@@ -374,7 +376,7 @@ export function runOrbitPulse(){
      return ac||(ac=new Audio());
     }
     function syncPlayer(){
-     $('play').textContent=pending?'Отменить загрузку':playing?'Остановить сигнал':'Слушать сигнал';
+     $('play').textContent=pending?T('Отменить загрузку','Cancel loading'):playing?T('Остановить сигнал','Stop signal'):T('Слушать сигнал','Play signal');
      $('play').setAttribute('aria-pressed',String(playing));
     }
     function drawWave(now=0){
@@ -401,7 +403,7 @@ export function runOrbitPulse(){
     }
     async function startAudio(){
      if(!selected)return;
-     const node=selected,token=++request;pending=true;syncPlayer();$('audio-status').textContent='Подключение…';
+     const node=selected,token=++request;pending=true;syncPlayer();$('audio-status').textContent=T('Подключение…','Connecting…');
      try{
       if(node.audioUrl){externalRequest=token;audio.src=node.audioUrl;await audio.play()}
       else{
@@ -414,12 +416,12 @@ export function runOrbitPulse(){
       }
       if(token!==request)return;
       playing=true;pending=false;syncPlayer();redrawWave();
-      $('audio-status').textContent=node.audioUrl?'Внешний источник воспроизводится. Волна иллюстративная.':'Воспроизводится синтезированный сигнал.';
-     }catch{if(token===request)stopAudio('Сигнал недоступен. Проверьте источник или разрешения браузера.')}
+      $('audio-status').textContent=node.audioUrl?T('Внешний источник воспроизводится. Волна иллюстративная.','The external source is playing. The waveform is illustrative.'):T('Воспроизводится синтезированный сигнал.','A synthesised signal is playing.');
+     }catch{if(token===request)stopAudio(T('Сигнал недоступен. Проверьте источник или разрешения браузера.','The signal is unavailable. Check the source or browser permissions.'))}
     }
-    audio.addEventListener('error',()=>{if(externalRequest&&externalRequest===request)stopAudio('Не удалось загрузить внешний источник.')});
-    audio.addEventListener('ended',()=>{if(externalRequest===request)stopAudio('Воспроизведение завершено.')});
-    $('play').onclick=()=>{if(pending||playing)stopAudio('Воспроизведение остановлено.');else startAudio()};
+    audio.addEventListener('error',()=>{if(externalRequest&&externalRequest===request)stopAudio(T('Не удалось загрузить внешний источник.','Could not load the external source.'))});
+    audio.addEventListener('ended',()=>{if(externalRequest===request)stopAudio(T('Воспроизведение завершено.','Playback finished.'))});
+    $('play').onclick=()=>{if(pending||playing)stopAudio(T('Воспроизведение остановлено.','Playback stopped.'));else startAudio()};
     $('volume').oninput=()=>{
      const v=Number($('volume').value)/100;audio.volume=v;
      if(voice)voice.gain.gain.setTargetAtTime(v*.1,ac.currentTime,.02);
@@ -488,15 +490,15 @@ export function runOrbitPulse(){
      }else requestDraw();
      redrawWave();return true;
     }
-    const inherited=window.BaddyyOrbitPulse?.config;
+    const inherited=window.SiteOrbitPulse?.config;
     const initialConfig={...JSON.parse(root.dataset.config),...inherited};
-    window.BaddyyOrbitPulse={
+    window.SiteOrbitPulse={
      get config(){return {brand:config.brand,palette:{...config.palette},nodes:nodes.map(n=>({...n})),cta:{...config.cta}}},
      get catalogMeta(){return {...catalogMeta}},updateConfig
     };
     const readPatch=e=>updateConfig(e.detail?.patch??e.detail);
-    window.addEventListener('baddyy:orbitPulseUpdated',readPatch);
-    document.addEventListener('baddyy:orbitPulseUpdated',e=>{if(!e.bubbles)readPatch(e)});
+    window.addEventListener('site:orbitPulseUpdated',readPatch);
+    document.addEventListener('site:orbitPulseUpdated',e=>{if(!e.bubbles)readPatch(e)});
     renderNodes();renderFilters();refresh(false);syncZoom();setSpin(spinning);setMotion(motion);
     if(initialConfig)updateConfig(initialConfig);
     const linkedNode=nodes.find(node=>node.id===readNodeLink());
@@ -508,7 +510,7 @@ export function runOrbitPulse(){
      viewSize();
     }else{
      $('spin').disabled=true;$('reset').disabled=true;
-     $('orientation').textContent='Canvas недоступен. Используйте список узлов.';
+     $('orientation').textContent=T('Canvas недоступен. Используйте список узлов.','Canvas is unavailable. Use the node list.');
     }
   }
 }

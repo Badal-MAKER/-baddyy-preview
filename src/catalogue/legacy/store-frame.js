@@ -5,8 +5,8 @@ export function keepFrameOutOfHistory(frame) {
   try {
     const win = frame?.contentWindow;
     const doc = frame?.contentDocument;
-    if (!win || !doc || doc.documentElement.dataset.baddyyHistory) return;
-    doc.documentElement.dataset.baddyyHistory = 'replace';
+    if (!win || !doc || doc.documentElement.dataset.siteHistory) return;
+    doc.documentElement.dataset.siteHistory = 'replace';
     doc.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof win.Element ? event.target.closest('a[href]') : null;

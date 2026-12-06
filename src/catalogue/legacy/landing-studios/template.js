@@ -15,7 +15,9 @@ export function registerLandingStudios(core){
   renderers.hero=(section,ctx)=>variants.includes(section.variant)?renderLanding(section,ctx):baseHero(section,ctx);
   sections.hero.variants.push(...variants);
   const entries=landings.map(landing=>({
-    id:landing.id,category:'landing',name:{en:landing.name,ru:landing.name},
+    id:landing.id,category:'landing',
+    // Catalogue card keeps the original brand (main's release smoke looks it up); the site itself is localised.
+    name:{en:landing.nameRu||landing.name,ru:landing.nameRu||landing.name},
     description:{en:landing.copy[0],ru:landing.copy[1]},
     build(settings){
       const art=photos[landing.photo];
@@ -25,12 +27,12 @@ export function registerLandingStudios(core){
           fields:[field('name','text','Name','Имя',120),field('email','email','Email','Почта',200),
             field('message','textarea','Your request','Ваша задача',1500),field('consent','checkbox','I agree to sending this request','Я согласен на отправку заявки',10)]};
         return {
-          id:landing.id,name:landing.name,preset:'paper',org:{email:'',phone:''},nav:[],
+          id:landing.id,name:settings?.locales?.[0]==='ru'&&landing.nameRu?landing.nameRu:landing.name,preset:'paper',org:{email:'',phone:''},nav:[],
           header:{variant:'default',props:{cta:{label:t(...landing.action),href:'#landing-request'}}},
-          footer:{variant:'minimal',props:{text:t(landing.name)}},
+          footer:{variant:'minimal',props:{text:t(landing.name,landing.nameRu||landing.name)}},
           pages:[{slug:'',title:landing.title,description:landing.copy,sections:[
             ['hero',{variant:'landing-'+landing.mode,props:{
-              heading:t(...landing.title),subheading:t(...landing.copy),eyebrow:t(landing.name),
+              heading:t(...landing.title),subheading:t(...landing.copy),eyebrow:t(landing.name,landing.nameRu||landing.name),
               image:art?{src:art.path,alt:t(...landing.alt),width:art.width,height:art.height}:undefined,
               primaryCta:{label:t(...landing.action),href:'#landing-request'},
             }}],

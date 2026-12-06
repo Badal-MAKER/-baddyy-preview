@@ -357,14 +357,14 @@ export function runCrumb() {
         return;
       }
       // Lead contract v1: on the exported site the order goes to /admin (no online payment).
-      if(current.dataset.lead&&typeof window.baddyyLead==='function'){
+      if(current.dataset.lead&&typeof window.siteLead==='function'){
         const button=current.querySelector('[type=submit]');
         if(button?.disabled) return;
         const lines=state.bag.filter(validLine).map(line=>orderName(line)+' · '+money(linePrice(line)));
         const where=[context(),state.method==='delivery'?[state.address,state.zip].filter(Boolean).join(', '):''].filter(Boolean).join('\n');
         if(button) button.disabled=true;
         out('checkout-notice',t('Sending your order…','Отправляем заказ…'));
-        window.baddyyLead(current,{name:fields.name||'',email:fields.email||'',phone:fields.phone||'',order:lines.concat(where).join('\n'),total:money(total()),
+        window.siteLead(current,{name:fields.name||'',email:fields.email||'',phone:fields.phone||'',order:lines.concat(where).join('\n'),total:money(total()),
           _raw:JSON.stringify({bag:state.bag,cafe:state.cafe,method:state.method,date:state.date,time:state.time})}).then(()=>{
           if(button) button.disabled=false;
           state.history.unshift({id:'CF-'+Date.now().toString(36).toUpperCase(),cafe:cafe(state.cafe)?.title,method:state.method,
@@ -395,12 +395,12 @@ export function runCrumb() {
       }
       const request={set:quote.set.id,guests:quote.guests,date:fields.date,method:fields.method,total:quote.set.price*quote.guests};
       // Lead contract v1: on the exported site the catering request goes to /admin.
-      if(current.dataset.lead&&typeof window.baddyyLead==='function'){
+      if(current.dataset.lead&&typeof window.siteLead==='function'){
         const button=current.querySelector('[type=submit]');
         if(button?.disabled) return;
         if(button) button.disabled=true;
         out('catering-receipt',t('Sending your request…','Отправляем заявку…'));
-        window.baddyyLead(current,{set:quote.set.title,guests:String(quote.guests),date:fields.date||'',method:methodName(fields.method),
+        window.siteLead(current,{set:quote.set.title,guests:String(quote.guests),date:fields.date||'',method:methodName(fields.method),
           name:fields.name||'',email:fields.email||'',notes:fields.notes||'',estimate:money(request.total),
           _raw:JSON.stringify(request)}).then(()=>{
           if(button) button.disabled=false;
@@ -417,12 +417,12 @@ export function runCrumb() {
       follow('[data-cf-catering-confirm]');
     }
     if(kind==='gift'){
-      if(current.dataset.lead&&typeof window.baddyyLead==='function'){
+      if(current.dataset.lead&&typeof window.siteLead==='function'){
         const button=current.querySelector('[type=submit]');
         if(button?.disabled) return;
         if(button) button.disabled=true;
         out('gift-receipt',t('Sending your request…','Отправляем заявку…'));
-        window.baddyyLead(current,{amount:money(number(fields.amount)),recipient:fields.recipient||'',name:fields.name||'',email:fields.email||'',notes:fields.notes||''}).then(()=>{
+        window.siteLead(current,{amount:money(number(fields.amount)),recipient:fields.recipient||'',name:fields.name||'',email:fields.email||'',notes:fields.notes||''}).then(()=>{
           if(button) button.disabled=false;
           current.reset();
           out('gift-receipt',t('Request sent. We will email you the payment details.','Заявка отправлена. Реквизиты для оплаты пришлём на вашу почту.'));

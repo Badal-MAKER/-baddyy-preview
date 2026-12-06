@@ -18,7 +18,7 @@ function mountProject(root) {
   const money = value => new Intl.NumberFormat(cfg.locale,{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
   const safeNumber = (value, fallback=0) => value!=='' && Number.isFinite(Number(value)) ? Number(value) : fallback;
   const integer = (value,min,max) => Math.min(max,Math.max(min,Math.trunc(safeNumber(value,min))));
-  const storageKey = 'baddyy-project-template:'+cfg.id+':'+cfg.projectId;
+  const storageKey = 'site-project-template:'+cfg.id+':'+cfg.projectId;
   const path = (slug, params) => cfg.urls[slug]+(params?'?'+new URLSearchParams(params):'');
   const navigate = (slug,params) => {
     const a=node('a',null,{href:path(slug,params)});
@@ -40,6 +40,9 @@ function mountProject(root) {
   let brief={event:'',venue:'',date:'',end:'',stand:firstStand?.id||'',width:firstStand?.width||'',depth:firstStand?.depth||'',
     zone:'display',attachment:'',options:[],step:0,...saved.brief};
   let sites = Array.isArray(saved.sites)&&saved.sites.length?saved.sites.slice(0,12):[defaultSite(t('Distribution site','Распределительный центр'))];
+  // An untouched default name follows the page language after a language switch (user-typed names stay as typed).
+  const defaultNames=['Distribution site','Распределительный центр'];
+  sites.forEach(site=>{ if(site&&defaultNames.includes(site.name)) site.name=t(...defaultNames); });
   let active = integer(saved.active,0,sites.length-1);
   let preferred = integer(saved.preferred,0,sites.length-1);
   let scenario = ['baseline','solar','storage'].includes(saved.scenario)?saved.scenario:'storage';
@@ -52,7 +55,7 @@ function mountProject(root) {
   const save = () => {
     const json=JSON.stringify({brief,sites,active,preferred,scenario,history,summaries,contact,applied,sort,filters});
     try { sessionStorage.setItem(storageKey,json); } catch { /* No storage in opaque iframe. */ }
-    root.dispatchEvent(new CustomEvent('baddyy-b2b-state',{detail:json,bubbles:true}));
+    root.dispatchEvent(new CustomEvent('site-b2b-state',{detail:json,bubbles:true}));
   };
 
   function applyQuery() {
@@ -436,7 +439,7 @@ function mountProject(root) {
       stand:(quote.stand?.title||brief.stand)+(brief.width&&brief.depth?' · '+brief.width+' × '+brief.depth+' m':''),
       options:[...quote.services.map(x=>x.title)].join(', '),estimate:money(quote.total),
     };})();
-    const sending=window.baddyyLead?.(form,{name:contact.contact,company:contact.company,email:contact.email,notes:contact.notes,...project,_raw:JSON.stringify(inputs()).slice(0,20000)});
+    const sending=window.siteLead?.(form,{name:contact.contact,company:contact.company,email:contact.email,notes:contact.notes,...project,_raw:JSON.stringify(inputs()).slice(0,20000)});
     if(sending){
       const button=form.querySelector('[type=submit]');
       if(button?.disabled)return;

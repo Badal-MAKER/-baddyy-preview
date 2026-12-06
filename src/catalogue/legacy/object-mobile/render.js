@@ -34,7 +34,7 @@ export function makeObjectRenderer(h,raw,css,script) {
       h('select',{'data-om-model':''},h('option',{value:''},t('Choose model','Выберите модель')),
         ...products.filter(item=>item.data.category==='phones').map(item=>h('option',{value:item.slug},en(item.data.title)))));
     const compatibility=item=>item.data.category==='phones'?null:h('div',{'data-om-fit':item.slug,role:'status'});
-    const compare=item=>item.data.category==='phones'?button('compare',t('Add to compare','Добавить к сравнению'),{'data-item':item.slug,'aria-pressed':'false',class:'fs-quiet'}):null;
+    const compare=item=>item.data.category==='phones'?button('compare',t('Add to compare','Сравнить'),{'data-item':item.slug,'aria-pressed':'false',class:'fs-quiet'}):null;
     const card=(item,release=false)=>h('article',{class:'fs-card','data-fs-card':item.slug},
       link((release?'launch-':'product-')+item.slug,media(item.data.image),'fs-card-img',{'aria-label':t('View ','Открыть: ')+en(item.data.title)}),
       el('div','fs-card-copy',h('strong',null,brand(item)),link((release?'launch-':'product-')+item.slug,en(item.data.title)),

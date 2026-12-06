@@ -1,6 +1,6 @@
 <?php
 /**
- * webstudio Baddyy — PHP runtime for exported sites (PHP 8.0+).
+ * PHP runtime for exported sites (PHP 8.0+).
  * Storage: SQLite via PDO (data/site.sqlite) with automatic fallback to a JSON file (data/store.json).
  */
 declare(strict_types=1);

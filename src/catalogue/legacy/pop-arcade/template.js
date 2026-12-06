@@ -1,4 +1,4 @@
-import {defaults} from './defaults.js';
+import {defaults,defaultsEn,markupEn} from './defaults.js';
 import {fields} from './settings.js';
 import {markup} from './markup.js';
 import {renderer} from './render.js';
@@ -10,20 +10,21 @@ export function registerPopArcade(core){
  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate,lead}=core;
  const id='pop-arcade-studio',name='POP-ARCADE STUDIO';
  if(catalogue.some(t=>t.id===id))return;
- const render=renderer(h,raw,markup,studioCSS,lead.withClient(studioScript)),base=renderers.hero;
+ const render=renderer(h,raw,markup,studioCSS,lead.withClient(studioScript),markupEn),base=renderers.hero;
  renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):base(section,ctx);
  sections.hero.variants.push(id);sections.hero.fields.push(...fields);
- const template={id,category:'agency',lead:{formId:'brief'},name:{ru:name,en:name},description:{ru:'Комикс-витрина студии с мини-игрой, кейсами и локальным брифом.',en:'Interactive comic studio with a mini-game, projects and a local demo brief.'},
+ const template={id,category:'agency',lead:{formId:'brief'},name:{ru:name,en:name},description:{ru:'Комикс-витрина студии с мини-игрой, кейсами и брифом.',en:'Interactive comic studio with a mini-game, projects and a project brief.'},
   build(settings){
    return validate(build(t=>{
-    const local=obj=>Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,t(String(v))]));
+    // English text from defaultsEn where it exists; ids, colours and numbers are the same in both languages.
+    const local=(obj,en={})=>Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,t(String(en[k]??v),String(v))]));
     const props={
-     heading:t(name),subheading:t(defaults.tagline),...local(defaults.colors),
+     heading:t(name),subheading:t(defaultsEn.tagline,defaults.tagline),...local(defaults.colors),
      ...local(Object.fromEntries(defaults.chapterTitles.map((v,i)=>['chapterTitle'+(i+1),v]))),
-     characters:defaults.characters.map(local),releases:defaults.releases.map(local),
-     chapters:defaults.chapters.map(({title,lines})=>local({title,first:lines[0],second:lines[1]})),
+     characters:defaults.characters.map((c,i)=>local(c,defaultsEn.characters[i])),releases:defaults.releases.map((r,i)=>local(r,defaultsEn.releases[i])),
+     chapters:defaults.chapters.map(({title,lines},i)=>{const en=defaultsEn.chapters[i];return local({title,first:lines[0],second:lines[1]},{title:en.title,first:en.lines[0],second:en.lines[1]})}),
      ...local({gameSeconds:defaults.game.seconds,gameGoal:defaults.game.goal,gameCount:defaults.game.count,gameSpeed:defaults.game.speed}),
-     ...local({ctaTitle:defaults.cta.title,ctaCopy:defaults.cta.copy,ctaButton:defaults.cta.button}),
+     ...local({ctaTitle:defaults.cta.title,ctaCopy:defaults.cta.copy,ctaButton:defaults.cta.button},{ctaTitle:defaultsEn.cta.title,ctaCopy:defaultsEn.cta.copy,ctaButton:defaultsEn.cta.button}),
     };
     return {id,name,preset:'paper',org:{email:'',phone:''},
      // Lead contract v1: the project brief.

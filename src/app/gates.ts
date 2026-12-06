@@ -29,12 +29,14 @@ export function exportOptionsFor(site: Site, ent: Entitlements, target: ExportTa
     badge: !ent.can('branding.remove'),
     admin,
     adminBrand: admin && ent.can('admin.whiteLabel') && site.admin.brand.trim() ? site.admin.brand.trim() : undefined,
+    // Studio white-label (owner decision 1): no studio name anywhere in the exported code or README.
+    whiteLabel: ent.can('admin.whiteLabel'),
   };
 }
 
 /** Same derivation for audits (no throw: auditing is allowed on every plan). */
 export function auditOptionsFor(site: Site, ent: Entitlements, target: ExportTarget): ExportOptions {
-  return { badge: !ent.can('branding.remove'), admin: target !== 'html' && site.admin.enabled && ent.can('admin') };
+  return { badge: !ent.can('branding.remove'), admin: target !== 'html' && site.admin.enabled && ent.can('admin'), whiteLabel: ent.can('admin.whiteLabel') };
 }
 
 export { FeatureLockedError };

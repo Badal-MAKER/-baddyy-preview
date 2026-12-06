@@ -50,6 +50,8 @@ interface Case {
   send: (page: Page) => Promise<void>;
   /** Text the lead must contain in the /admin CSV. */
   csv: string[];
+  /** Site language for the browser run (default en). */
+  locale?: 'en' | 'ru';
   /** Demo wording that intentionally stays on the live page (open question to the owner). */
   keep?: RegExp;
 }
@@ -153,7 +155,7 @@ const CASES: Case[] = [
     csv: ['gift-card-request', 'friend@example.com', 'Gill Giver', 'gill@example.com', '$15.00'],
   },
   {
-    id: 'pop-arcade-studio', form: 'brief', path: '/',
+    id: 'pop-arcade-studio', form: 'brief', path: '/', locale: 'ru',
     send: async (page) => {
       await page.fill('#name', 'Пётр Пиксель');
       await page.fill('#contact', 'petr@example.com');
@@ -169,12 +171,12 @@ const CASES: Case[] = [
       await page.click('[data-book]');
       await page.fill('#register input[type=email]', 'ana@example.com');
       await page.click('#register button');
-      await page.waitForSelector('#result:has-text("Регистрация отправлена")');
+      await page.waitForSelector('#result:has-text("Registration sent")');
     },
     csv: ['registration', 'ana@example.com'],
   },
   {
-    id: 'lime-current', form: 'order-request', path: '/',
+    id: 'lime-current', form: 'order-request', path: '/', locale: 'ru',
     send: async (page) => {
       await page.click('#product button');
       await page.selectOption('#volume', '30');
@@ -213,7 +215,7 @@ describe('step 4a: the studio preview keeps the demo, exports are honest', () =>
     expect(php).toContain(`data-lead="${c.form}"`);
     expect(php).toContain('wb_csrf_token()');
     // Visible markup only: the page script keeps the demo branch for the studio preview.
-    expect(php.replace(/<script[\s\S]*?<\/script>/g, '').replace(c.keep ?? /$^/, '')).not.toMatch(/Simulate|Pay in demo|fictional details|DEMONSTRATION|Demonstration only|demo order|Демонстрационная витрина|демо-заказ|демо-регистрац|Create demo request|Demo serials|пробный бриф/i);
+    expect(php.replace(/<script[\s\S]*?<\/script>/g, '').replace(c.keep ?? /$^/, '')).not.toMatch(/Simulate|Pay in demo|fictional details|DEMONSTRATION|Demonstration only|demo order|Демонстрационная витрина|демо-заказ|демо-регистрац|Create demo request|Demo serials|пробный бриф|Sample registration|Sample shop|sample brief/i);
   });
 });
 
@@ -233,7 +235,7 @@ describe.runIf(hasPhp)('step 4a: template forms reach /admin (PHP export, Chromi
     for (const c of CASES) {
       const port = await freePort();
       const dir = resolve(`.e2e/lead-4a/${(c.key ?? c.id).replace(/ /g, '-')}`);
-      const site = templateById(c.id)!.build({ locales: ['en'] });
+      const site = templateById(c.id)!.build({ locales: [c.locale ?? 'en'] });
       site.meta.baseUrl = 'https://www.example.com';
       site.admin.enabled = true;
       const r = exportPhp(site, { badge: false, admin: true });

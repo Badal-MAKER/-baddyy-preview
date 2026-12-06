@@ -20,7 +20,7 @@ controlled|Controlled staging|Контролируемая буферная зо
 
 switchyard|saas|SWITCHYARD|console|sandbox|121C29,1B3144,F2F8FC,BACFDF,87DFEF,375A7A,7FB3DD
 Triage a request in one pass.|Разберите обращение за один проход.|Assign a demo incident, check who owns the action and reset the sample queue.|Назначьте исполнителя в демо и проверьте, кто отвечает за действие.
-Try the queue|Попробовать очередь|Ask for a workspace|Обсудить рабочее пространство|Demo queue · Changes stay in the example|Демо-очередь · Изменения видны в примере|Engineers reviewing a tablet|Инженеры обсуждают данные на планшете
+Try the queue|Попробовать очередь|Ask for a workspace|Обсудить пространство|Demo queue · Changes stay in the example|Демо-очередь · Изменения видны в примере|Engineers reviewing a tablet|Инженеры обсуждают данные на планшете
 workflow|Workflow|Сценарий|Classify the request, assign an owner and pass the evidence to the incoming team.|Определите тип запроса, назначьте ответственного и передайте документы смене.
 roles|Roles and access|Роли и доступ|Define who can receive, assign and close a request before connecting a live source.|Определите, кто принимает, назначает и закрывает запросы до подключения источника.
 alarm|Line alarm|Сигнал на линии|Urgent|Срочные|08:40 · Plant A|08:40 · Цех А|Confirm the line identifier and send the case to the duty engineer.|Уточните номер линии и передайте случай дежурному инженеру.
@@ -101,7 +101,7 @@ large|Long table|Большой стол|Dining room|Зал|11:30 · up to 6|11:
 
 forest-table|horeca|FOREST TABLE INN|retreat|stay|ECEADC,F9F6EB,2F3D2F,5A6759,405B42,667752,7D8B64
 Stay one more morning.|Останьтесь ещё на одно утро.|Choose dates and compare the estimated cost of a quiet countryside stay.|Выберите даты и сравните предварительную стоимость загородного отдыха.
-Estimate the stay|Оценить проживание|Send a stay request|Отправить запрос на проживание|Example nightly rates · Booking on confirmation|Демо-тарифы за ночь · Бронь по подтверждению|Cottage among trees in the countryside|Домик среди деревьев за городом
+Estimate the stay|Оценить проживание|Send a stay request|Запросить проживание|Example nightly rates · Booking on confirmation|Демо-тарифы за ночь · Бронь по подтверждению|Cottage among trees in the countryside|Домик среди деревьев за городом
 staying|Your stay|Проживание|See check-in, parking and breakfast details before asking about dates.|Узнайте о заезде, парковке и завтраке до запроса дат.
 terms|Booking terms|Условия бронирования|Confirm availability and cancellation terms separately. Rates are sample figures.|Отдельно подтвердите наличие и правила отмены. Цены приведены для примера.
 garden|Garden room|Номер в саду|Double|Двухместный|8,900 ₽ / night|8 900 ₽ за ночь|Ground-floor example with access to the garden.|Пример номера на первом этаже с выходом в сад.|8900
@@ -191,7 +191,7 @@ office|Visit information|Справка о визите|Reception|Регистр
 
 lab-door|medical|LAB DOOR|blueprint|config|EDF2F7,FAFCFF,243648,50667A,325578,55718A,6483A3
 Find the right desk before you leave.|Найдите нужную стойку до поездки.|Choose the purpose of your visit and see where to ask about hours or access.|Выберите цель визита и узнайте, где уточнить часы и доступ.
-Find visit information|Найти сведения о визите|Ask reception to call|Запросить звонок регистратуры|Illustrative reception · No medical data in the form|Демо-регистратура · Форма без медданных|Laboratory tubes in an organised rack|Пробирки в лабораторном штативе
+Find visit information|Найти сведения о визите|Ask reception to call|Заказать звонок|Illustrative reception · No medical data in the form|Демо-регистратура · Форма без медданных|Laboratory tubes in an organised rack|Пробирки в лабораторном штативе
 arrival|Arrival and access|Вход и доступность|Show the entrance and reception hours, and where to request accessibility information.|Покажите вход, часы работы и где уточнить доступность.
 privacy|Private documents|Конфиденциальные документы|Use a verified clinic channel for documents and results. The public callback form is for contact only.|Используйте официальный канал для документов и результатов. Форма звонка предназначена только для контактов.
 hours|Confirm reception hours|Уточнить часы приёма|Arrival|Прибытие|Reception · ask for hours|Регистратура · уточнение часов|Ask where to check in and whether an appointment is required.|Спросите, где зарегистрироваться и нужна ли запись.|1

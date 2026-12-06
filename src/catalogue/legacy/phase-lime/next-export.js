@@ -3,6 +3,7 @@ import { renderer } from './render.js';
 import { studioCSS } from './styles.js';
 import { studioScript } from './template.js';
 import { withLeadClient } from '../../lead-script';
+import { en } from './dict.js';
 
 export function addPhaseLimeToNext(files,site) {
   const variants = ['phase-shift','lime-current'];
@@ -15,7 +16,7 @@ export function addPhaseLimeToNext(files,site) {
   files.set(path,"import { renderPhaseLime } from './phase-lime.mjs';\n" + code.replace(hook,hook +
     "\n  if (s.type === 'hero' && ['phase-shift','lime-current'].includes(s.variant)) return renderPhaseLime(s, ctx);"));
   files.set('lib/core/sections/phase-lime.mjs',"import { h, raw } from '../render/vnode';\n"+renderer.toString()+
-    "\nexport const renderPhaseLime = renderer(h, raw, "+JSON.stringify(markup)+", '', '');\n");
+    "\nexport const renderPhaseLime = renderer(h, raw, "+JSON.stringify(markup)+", '', '', "+JSON.stringify(en)+");\n");
   files.set('lib/core/sections/phase-lime.d.mts',"import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function renderPhaseLime(section: Section, context: RenderCtx): VNode;\n");
   files.set('app/globals.css',files.get('app/globals.css')+'\n'+studioCSS);
   files.set('public/site.js',files.get('public/site.js')+'\n;'+withLeadClient(studioScript)+'\n');

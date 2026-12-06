@@ -244,7 +244,7 @@ function mount(root) {
     if(form.elements.fail?.checked){msg(tr('Demo submission failed. Your details are saved; submit again to retry.','Сымитирована ошибка отправки. Данные сохранены. Повторите отправку.'));form.elements.fail.checked=false;return;}
     // Exported site: the request goes to the server first; the confirmation opens only after it answers.
     // Lead contract v1: flat, labelled fields the owner reads in /admin.
-    const sending=window.baddyyLead?.(form,{name:state.contacts.name||'',company:state.contacts.company||'',email:state.contacts.email||'',notes:state.contacts.notes||'',
+    const sending=window.siteLead?.(form,{name:state.contacts.name||'',company:state.contacts.company||'',email:state.contacts.email||'',notes:state.contacts.notes||'',
       studio:stageName(),date:state.date||'',start:state.start||'',estimate:money(total())});
     if(sending){
       const button=form.querySelector('[type=submit]');

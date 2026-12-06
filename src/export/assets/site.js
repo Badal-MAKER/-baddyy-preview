@@ -1,4 +1,4 @@
-/* webstudio Baddyy — site runtime (≈2 KB, no dependencies). Forms with validation + anti-spam, menu. */
+/* Site runtime (≈2 KB, no dependencies). Forms with validation + anti-spam, menu. */
 (function () {
   'use strict';
   // The demo runs in a srcdoc frame, so its navigation query is supplied by the embedding script.

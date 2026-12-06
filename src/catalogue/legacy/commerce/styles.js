@@ -136,4 +136,6 @@ export const commerceCSS = `
 .sc-cart-row{grid-template-columns:1fr}.sc-table th,.sc-table td{padding:.4rem}
 }
 @media(max-width:360px){.sc-shelf{grid-template-columns:1fr}}
+/* Two-column product cards on phones: short Russian button labels stay on one line. */
+@media(max-width:480px){.sc-shelf .sc-btn{padding-inline:.4rem;font-size:.92rem;white-space:nowrap}}
 `;

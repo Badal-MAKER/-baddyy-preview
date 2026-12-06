@@ -1,5 +1,5 @@
 <?php
-/** webstudio Baddyy — form endpoint: CSRF, honeypot, time-trap, rate limit, server-side validation. */
+/** Form endpoint: CSRF, honeypot, time-trap, rate limit, server-side validation. */
 declare(strict_types=1);
 define('WB_ROOT', dirname(__DIR__));
 require WB_ROOT . '/inc/bootstrap.php';

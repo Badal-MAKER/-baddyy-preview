@@ -63,7 +63,8 @@ const header: Renderer = (s, ctx) => {
   const menu = h('details', { class: 'wb-menu relative md:hidden' },
     h('summary', { class: 'flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-(--wb-radius) ring-1 ring-black/10', 'aria-label': 'Menu' },
       h('svg', { class: 'h-5 w-5', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'aria-hidden': 'true' }, h('path', { d: 'M4 7h16M4 12h16M4 17h16' }))),
-    h('div', { class: 'absolute right-0 mt-2 flex w-64 flex-col gap-1 rounded-(--wb-radius) bg-background p-3 text-text shadow-xl ring-1 ring-black/10' }, links, menuPhone, langs, cta));
+    // Wide enough for a two-word Russian call to action on one line, never wider than the phone screen.
+    h('div', { class: 'absolute right-0 mt-2 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-(--wb-radius) bg-background p-3 text-text shadow-xl ring-1 ring-black/10' }, links, menuPhone, langs, cta));
   const attrs = { id: s.attrs.id || undefined, 'data-wb-section': ctx.editable ? s.id : undefined };
   if (s.variant === 'centered') {
     // Brand in the middle, navigation on the left, language + action on the right (editorial / boutique).
@@ -472,7 +473,7 @@ const contact: Renderer = (s, ctx) => {
           const label = ctx.str(f.label) + (f.required ? ' *' : '');
           const common = { id, name: f.name, required: f.required || undefined, maxlength: f.maxLength, class: input };
           if (f.type === 'textarea') return field(f.name, label, h('textarea', { ...common, rows: 5 }), wide);
-          if (f.type === 'select') return field(f.name, label, h('select', common, (f.options ?? []).map((o) => h('option', { value: o }, o))));
+          if (f.type === 'select') return field(f.name, label, h('select', common, (f.options ?? []).map((o) => h('option', { value: o }, (f.optionLabels?.[o] && ctx.str(f.optionLabels[o])) || o))));
           if (f.type === 'checkbox')
             return h('div', { class: cx('flex items-start gap-3', wide && 'sm:col-span-2') }, h('input', { id, name: f.name, type: 'checkbox', required: f.required || undefined, class: 'mt-1 h-5 w-5 accent-primary' }), h('label', { for: id, class: 'text-sm' }, label));
           return field(f.name, label, h('input', { ...common, type: f.type, autocomplete: f.type === 'email' ? 'email' : f.type === 'tel' ? 'tel' : f.name === 'name' ? 'name' : undefined }));

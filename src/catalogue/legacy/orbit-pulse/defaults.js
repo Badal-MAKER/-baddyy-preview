@@ -108,3 +108,38 @@ export const nodes = [
     "audioUrl": ""
   }
 ];
+
+/** English node descriptions (by node id); the defaults above are Russian. */
+export const descriptionsEn = {
+  JKT: 'An archipelago hub for collections of city initiatives and meet-ups.',
+  TYO: 'A point for the night desk and independent studio sessions.',
+  SGP: 'A regional hub for cultural routes and meet-ups.',
+  MEL: 'A lab for material on urban design and architecture.',
+  HEL: 'A northern hub on light, the winter city and soundscapes.',
+  LIS: 'Collections of coastal routes and local teams.',
+  NBO: 'Stories about mobility and community city projects.',
+  CPT: 'City culture and routes along the water.',
+  MEX: 'Independent projects, neighbourhood maps and field notes.',
+  YVR: 'Material on ports and the city waterfront.',
+  REC: 'Local stories about neighbourhoods, events and cultural projects.',
+  AKL: 'A community point with events and projects around the harbour.',
+};
+
+/** English text of the Russian-authored markup (keys are trimmed source strings). */
+export const markupEn = {
+  'Атлас проектных узлов': 'Atlas of project nodes',
+  'Поверните глобус или выберите узел в списке, чтобы увидеть, где находится проектная точка.': 'Turn the globe or pick a node in the list to see where a project point is.',
+  'Интерактивный глобус': 'Interactive globe', 'Обзор полушария': 'Hemisphere view',
+  'Глобус. Стрелки поворачивают, плюс и минус меняют масштаб.': 'Globe. Arrow keys turn it; plus and minus zoom.',
+  'Интерактивная карта недоступна. Узлы перечислены рядом.': 'The interactive map is unavailable. The nodes are listed alongside.',
+  'Управление глобусом': 'Globe controls', 'Уменьшить масштаб': 'Zoom out', 'Масштаб': 'Zoom', 'Увеличить масштаб': 'Zoom in',
+  'Автовращение': 'Auto-rotate', 'Сбросить вид': 'Reset view', 'Сеть узлов': 'Node network', 'Узлы проекта': 'Project nodes',
+  'Поиск узлов': 'Search nodes', 'Tokyo, JKT или −6.20, 106.85': 'Tokyo, JKT or −6.20, 106.85', 'Очистить': 'Clear',
+  'Категории узлов': 'Node categories', 'Слушать сигнал': 'Play signal', 'Громкость': 'Volume', 'Открыть паспорт узла': 'Open node passport',
+  'Измените запрос или категорию, чтобы выбрать узел.': 'Change the search or category to pick a node.',
+  'Перетаскивайте глобус мышью или пальцем. Стрелки на клавиатуре вращают его, + и − меняют масштаб.': 'Drag the globe with a mouse or finger. Arrow keys turn it; + and − zoom.',
+  'Доступный узел': 'Available node', 'Выбранный узел': 'Selected node', 'Закрыть паспорт': 'Close passport',
+  'Координаты': 'Coordinates', 'Скопировать координаты': 'Copy coordinates',
+  'ORBIT PULSE EXPLORER · Схематичная география': 'ORBIT PULSE EXPLORER · Schematic geography',
+  'Координаты можно перенести в карту или каталог.': 'Coordinates can be copied into a map or catalogue.',
+};

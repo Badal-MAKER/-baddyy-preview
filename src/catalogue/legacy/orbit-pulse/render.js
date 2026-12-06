@@ -1,5 +1,8 @@
-export function renderer(h,raw,markup,css,script){
+export function renderer(h,raw,markup,css,script,en){
  return (section,ctx)=>{
+  // Static markup is authored in Russian; other locales get its English text (section lang follows the page).
+  const tr=text=>{if(ctx.locale==='ru'||typeof text!=='string'||!en)return text;const key=text.trim();return en[key]?text.replace(key,en[key]):text};
+  const attrsOf=attrs=>Object.fromEntries(Object.entries(attrs).map(([k,v])=>[k,['aria-label','placeholder','title','alt'].includes(k)?tr(v):v]));
   const p=section.props,str=v=>ctx.str(v),number=v=>str(v).trim()?Number(str(v)):null;
   const brand=str(p.heading)||'ORBIT PULSE EXPLORER',split=brand.match(/^(.*?)\s+(\S+)$/);
   const heading=h(ctx.h1Used?'h2':'h1',{...ctx.field(section,'heading'),id:'brand-title'},...(split?[split[1]+' ',h('span',null,split[2])]:[h('span',null,brand)]));
@@ -9,11 +12,11 @@ export function renderer(h,raw,markup,css,script){
     category:str(n.category),description:str(n.description),audioUrl:str(n.audioUrl)})):undefined,
    cta:{label:str(p.ctaLabel),note:str(p.ctaNote)}};
   function node(entry){
-   if(typeof entry==='string')return entry;
+   if(typeof entry==='string')return tr(entry);
    const [tag,attrs,children]=entry;
-   return tag==='@'?heading:h(tag,attrs,...children.map(node));
+   return tag==='@'?heading:h(tag,attrsOf(attrs),...children.map(node));
   }
-  return h('section',{class:'orbit-pulse',lang:'ru','data-config':JSON.stringify(config),'data-wb-section':ctx.editable?section.id:undefined},
+  return h('section',{class:'orbit-pulse',lang:ctx.locale,'data-config':JSON.stringify(config),'data-wb-section':ctx.editable?section.id:undefined},
    css?h('style',null,raw(css)):null,...markup.map(node),script?h('script',null,raw(script)):null);
  };
 }

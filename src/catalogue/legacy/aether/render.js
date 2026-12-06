@@ -23,7 +23,7 @@ export function makeAetherRenderer(h, raw, css, script) {
       return [h('header',attrs,
         el('div','ae-shell ae-top',
           h('a',{class:'ae-brand',href:ctx.href('/')},glyph('A'),el('span',null,
-            h('strong',field('logoText'),copy('logoText','AETHER','AETHER')),el('small',null,'SUPPLY CHAIN PLATFORM'))),
+            h('strong',field('logoText'),copy('logoText','AETHER','AETHER')),el('small',null,t('SUPPLY CHAIN PLATFORM','ПЛАТФОРМА ЦЕПОЧЕК ПОСТАВОК')))),
           h('nav',{'aria-label':t('Main navigation','Основная навигация')},nav),
           b(t('⌕  Search workspace','⌕  Поиск по платформе'),'ae-search',{'data-ae-search':''}),
           h('button',{type:'button',class:'ae-profile','data-ae-profile':''},el('span','ae-avatar','EP'),

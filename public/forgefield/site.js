@@ -149,7 +149,7 @@
             go('confirm');
           }
         };
-        if(!live || typeof window.baddyyLead!=='function') { finish(); return; }
+        if(!live || typeof window.siteLead!=='function') { finish(); return; }
         // Flat labelled fields for /admin, CSV and notifications; the raw state goes to _raw.
         const draft=approved ? state.approved : (state.draft||{});
         const checklist=[t('Floor and anchoring','Пол и анкерное крепление'),t('Load samples and SKU list','Образцы грузов и список SKU'),t('Power and compressed air','Электропитание и сжатый воздух'),t('Conveyor and controls handoff','Стыковка с конвейером и системой управления'),t('Operator access and guarding','Доступ оператора и ограждения'),t('Service clearance','Зоны для обслуживания')]
@@ -157,7 +157,7 @@
         const familyName={pallet:t('Palletizing','Палетирование'),depallet:t('Depalletizing','Депалетирование'),pack:t('Case packing','Упаковка в короба')};
         const button=request.querySelector('button[type=submit]');
         sending=true;button.disabled=true;
-        window.baddyyLead(request,{company:state.contact.company||'',name:state.contact.contact||'',email:state.contact.email||'',notes:state.contact.notes||'',
+        window.siteLead(request,{company:state.contact.company||'',name:state.contact.contact||'',email:state.contact.email||'',notes:state.contact.notes||'',
           request_type:approved ? t('Configured cell','Подобранная ячейка') : state.service ? t('Service: ','Сервис: ')+state.service : t('Engineering consultation','Инженерная консультация'),
           family:familyName[draft.family]||'',model:approved ? approved.model : '',rate:draft.rate||'',load_length:draft.length||'',load_width:draft.width||'',load_height:draft.height||'',
           load_weight:draft.weight||'',pallet_length:draft.palletLength||'',pallet_width:draft.palletWidth||'',floor_length:draft.floorLength||'',floor_width:draft.floorWidth||'',checklist,
