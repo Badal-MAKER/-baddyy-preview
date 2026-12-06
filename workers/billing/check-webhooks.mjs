@@ -72,3 +72,33 @@ test('email link requires confirmation, preserves the annual choice and cannot b
   assert.equal((await post('/account/confirm',{token:code})).status,400);
   db.close();
 });
+
+test('guest store purchase is projected only after authorized event and persists through cancellation', async () => {
+  const db=new DatabaseSync(':memory:');
+  db.exec('PRAGMA foreign_keys=ON');
+  for(const file of ['0001_billing','0002_accounts','0003_notifications','0004_entitlements','0005_identity']) db.exec(await readFile(new URL('./migrations/'+file+'.sql',import.meta.url),'utf8'));
+  const adapt=(stmt,args=[])=>({bind:(...values)=>adapt(stmt,values),first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:{changes:stmt.run(...args).changes}})});
+  const env={RC_AUTHORIZATION:'Bearer store-test',RC_ENVIRONMENT:'SANDBOX',APPLE_STUDIO_YEARLY:'studio.year',DB:{prepare:sql=>adapt(db.prepare(sql)),batch:writes=>{
+    db.exec('BEGIN');try{const r=writes.map(w=>w.run());db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}
+  }}};
+  const call=(url,init={})=>worker.fetch(new Request('https://test'+url,init),env);
+  const guest=await(await call('/billing/guest',{method:'POST'})).json();
+  const rights=async()=>await(await call('/billing/rights',{headers:{Authorization:'Bearer '+guest.token}})).json();
+  assert.equal((await rights()).plan,'free');
+  const now=Date.now(),end=now+86400000;
+  const deliver=(type,time,auth='Bearer store-test')=>call('/webhooks/revenuecat',{method:'POST',headers:{Authorization:auth},body:JSON.stringify({event:{
+    id:type,event_timestamp_ms:time,type,environment:'SANDBOX',store:'APP_STORE',app_user_id:guest.appUser,original_transaction_id:'tx',
+    product_id:'studio.year',purchased_at_ms:now,expiration_at_ms:end
+  }})});
+  assert.equal((await deliver('INITIAL_PURCHASE',now,'wrong')).status,401);
+  assert.equal((await rights()).plan,'free');
+  assert.equal((await deliver('INITIAL_PURCHASE',now)).status,204);
+  assert.equal((await rights()).plan,'studio_yearly');
+  await deliver('CANCELLATION',now+5);
+  assert.deepEqual(await rights(),{plan:'studio_yearly',end,willRenew:false});
+  await deliver('RENEWAL',now+2);
+  assert.equal((await rights()).willRenew,false);
+  await deliver('EXPIRATION',now+8);
+  assert.equal((await rights()).plan,'free');
+  db.close();
+});

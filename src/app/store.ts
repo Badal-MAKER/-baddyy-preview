@@ -10,6 +10,7 @@ import {
   type GuardNote, type Mode, type Site, type Snapshot,
 } from '../core';
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
+import { AccountProvider } from '../billing/providers/account';
 import { freeProject } from './project-access';
 import { detectLang, type UiLang } from './i18n';
 import { readProjectRecord } from './project-record';
@@ -96,11 +97,26 @@ export async function boot(): Promise<void> {
   const platform = await createPlatform();
   const s = platform.storage;
   const providers = platform.billingProviders();
+  const accountOrigin = import.meta.env.VITE_BILLING_ACCOUNT_ORIGIN;
+  if (accountOrigin) providers.push(new AccountProvider(accountOrigin, s));
   billing = new BillingService(providers[0]!, { load: () => s.get(KEY.billing), save: (v) => s.set(KEY.billing, v) }, providers.slice(1));
+  let expiryTimer: ReturnType<typeof setTimeout> | undefined;
+  function armExpiry() {
+    clearTimeout(expiryTimer);
+    const current = billing;
+    const end = current?.billingState.expiresAt;
+    if (!current || !end) return;
+    const delay = Date.parse(end) - Date.now();
+    if (!Number.isFinite(delay)) return;
+    if (delay > 0) expiryTimer = setTimeout(armExpiry, Math.min(delay,2_147_000_000));
+    else set({ent:entitlementsFor(current.billingState),mode:'beginner'});
+  }
   billing.subscribe((ent) => {
     // Entitlements changed (purchase, restore, licence, expiry): unlock instantly; downgrade Pro mode if lost.
     set({ ent, mode: ent.can('mode.pro') ? state.mode : 'beginner' });
+    armExpiry();
   });
+  window.addEventListener('focus', () => { void billing?.refresh(); });
   let refreshing: Promise<void> | null = null;
   let preferencesLoaded = false;
   async function loadPreferences() {

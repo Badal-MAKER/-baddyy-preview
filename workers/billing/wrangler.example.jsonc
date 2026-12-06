@@ -2,6 +2,7 @@
   "name": "baddyy-billing-sandbox",
   "main": "worker.mjs",
   "compatibility_date": "2026-01-01",
+  "triggers": {"crons":["*/10 * * * *"]},
   "vars": {
     "ACCOUNT_ORIGIN": "https://account.example.invalid",
     "EMAIL_FROM": "signin@example.invalid",
@@ -9,6 +10,10 @@
     "RC_ENVIRONMENT": "SANDBOX",
     "PADDLE_PRO_MONTHLY": "", "PADDLE_PRO_YEARLY": "", "PADDLE_PRO_YEARLY_FOUNDER": "",
     "PADDLE_STUDIO_MONTHLY": "", "PADDLE_STUDIO_YEARLY": "", "PADDLE_STUDIO_YEARLY_FOUNDER": "",
+    "APPLE_CLIENT_ID": "", "GOOGLE_CLIENT_ID": "",
+    "LINEUP_LAUNCH_AT": "", "LEGACY_PRODUCT_IDS": "", "RETENTION_NOTICE": "",
+    "APPLE_PRO_MONTHLY": "", "APPLE_PRO_YEARLY": "", "APPLE_STUDIO_MONTHLY": "", "APPLE_STUDIO_YEARLY": "",
+    "GOOGLE_PRO_MONTHLY": "", "GOOGLE_PRO_YEARLY": "", "GOOGLE_STUDIO_MONTHLY": "", "GOOGLE_STUDIO_YEARLY": "",
     "LEGAL_ENTITY": "", "LEGAL_ADDRESS": "", "PRIVACY_CONTACT": ""
   },
   "d1_databases": [{"binding":"DB","database_name":"baddyy-billing-sandbox","database_id":"00000000-0000-0000-0000-000000000000","migrations_dir":"migrations"}]

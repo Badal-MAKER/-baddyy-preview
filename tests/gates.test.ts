@@ -27,3 +27,18 @@ describe('export gates', () => {
     expect(() => exportOptionsFor(many, ent('pro_monthly'), 'html')).not.toThrow();
   });
 });
+
+it('Studio archives keep customer content and remove platform branding from generated runtime files', async () => {
+  const { prepareExportFiles } = await import('../src/export');
+  for (const target of ['html','php','next'] as const) {
+    const project=site();
+    project.meta.name='My Baddyy portfolio';
+    const {files}=prepareExportFiles(project,target,exportOptionsFor(project,ent('studio_yearly'),target));
+    const source=String(files.get(target==='html'?'src/site.json':target==='php'?'data/site.json':'content/site.json'));
+    expect(JSON.parse(source).meta.name).toBe(project.meta.name);
+    expect(JSON.parse(source).$schema).toBeUndefined();
+    for(const path of ['assets/site.js','public/site.js','lib/core/schema.ts','lib/config.ts','admin/index.php','api/form.php']) {
+      if(files.has(path)) expect(String(files.get(path)),path).not.toMatch(/baddyy/i);
+    }
+  }
+});

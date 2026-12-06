@@ -5,6 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 import { FEATURE_LABELS, PLANS, planStatus, TIER_FEATURES, TIER_LIMITS, sandboxEnabled, type PlanId, type StoreProduct } from '../billing';
+import { AccountProvider } from '../billing/providers/account';
 import { SandboxProvider } from '../billing/providers/sandbox';
 import { Badge, Button, cls, Modal } from './ui';
 import { billing, closePaywall, openLicense, toast, useApp } from './store';
@@ -28,6 +29,7 @@ function OpenPaywall() {
   const [consented, setConsented] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [doc, setDoc] = useState<'terms' | 'privacy' | null>(null);
+  const [syncCode,setSyncCode] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -47,6 +49,7 @@ function OpenPaywall() {
   const mode: 'store' | 'license' | 'sandbox' = billing?.provider.id === 'sandbox' ? 'sandbox' : store && !isLicenseOnly ? 'store' : 'license';
   const copy = paywallCopy(mode, store, lang, !!accountOrigin);
   const R = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+  const manageUrl = isLicenseOnly && accountOrigin ? new URL('/account',accountOrigin).href : billing?.provider.manageUrl;
   const describe = (id: PlanId) => isLicenseOnly && id !== 'free' ? R('Подписка продлевается автоматически до отмены.', 'Renews automatically until cancelled.') : copy.describe(id);
   const priceNote = (fromStore: boolean) => isLicenseOnly ? '' : copy.priceNote(fromStore);
   const buyLabel = (id: PlanId, price: string) => isLicenseOnly
@@ -129,15 +132,29 @@ function OpenPaywall() {
         ))}
       </div>
 
+      {accountOrigin && <p className="my-3 flex flex-wrap gap-3">
+        {(['terms','privacy','refunds'] as const).map((doc,i)=><button key={doc} onClick={()=>void platform?.openExternal(new URL('/legal/'+lang+'/'+doc,accountOrigin).href)}>{(lang==='ru'?['Условия','Конфиденциальность','Возвраты']:['Terms','Privacy','Refunds'])[i]}</button>)}
+        <button onClick={()=>void platform?.openExternal(new URL('/account/delete',accountOrigin).href)}>{R('Удалить аккаунт','Delete account')}</button>
+      </p>}
+      {accountOrigin && <details className="mt-4"><summary>{R('Синхронизация аккаунта', 'Account sync')}</summary>
+        <button type="button" onClick={()=>void platform?.openExternal(new URL('/account',accountOrigin).href)}>{R('Открыть аккаунт','Open account')}</button>
+        <label>{R('Одноразовый код из аккаунта', 'One-time account code')} <input value={syncCode} autoComplete="off" onChange={e=>setSyncCode(e.target.value)} /></label>
+        <Button disabled={!syncCode.trim()} onClick={async()=>{
+          const provider = billing?.extra.find(p=>p instanceof AccountProvider);
+          if (!provider) return;
+          try { await provider.connect(syncCode); setSyncCode(''); await billing?.refresh(); toast(R('Аккаунт подключён', 'Account connected')); }
+          catch { setError(R('Проверьте код и соединение.', 'Check the code and connection.')); }
+        }}>{R('Подключить', 'Connect')}</Button>
+      </details>}
       {error ? <p className="mt-4 rounded-lg bg-rose-500/10 px-4 py-3 text-sm text-rose-200" role="alert">{error}</p> : null}
 
       <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-800 pt-4">
         <Button variant="secondary" onClick={restore} disabled={!!busy}>{busy === 'restore' ? '…' : lang === 'ru' ? 'Восстановить покупки' : 'Restore Purchases'}</Button>
         {platform?.supportsLicenseKeys ? <Button variant="secondary" onClick={() => openLicense(true)}>{lang === 'ru' ? 'Ввести лицензионный ключ' : 'Enter a licence key'}</Button> : null}
-        {billing && ent.active && billing.provider.manageUrl && billing.provider.manageUrl !== '#' ? <Button variant="ghost" onClick={() => platform?.openExternal(billing!.provider.manageUrl)}>{lang === 'ru' ? 'Управление подпиской' : 'Manage subscription'}</Button> : null}
+        {ent.active && manageUrl && manageUrl !== '#' ? <Button variant="ghost" onClick={() => platform?.openExternal(manageUrl)}>{lang === 'ru' ? 'Управление подпиской' : 'Manage subscription'}</Button> : null}
         <span className="flex-1" />
-        <button type="button" className="text-xs text-slate-400 underline hover:text-white" onClick={() => setDoc('terms')}>{lang === 'ru' ? 'Условия использования' : 'Terms of Use'}</button>
-        <button type="button" className="text-xs text-slate-400 underline hover:text-white" onClick={() => setDoc('privacy')}>{lang === 'ru' ? 'Политика конфиденциальности' : 'Privacy Policy'}</button>
+        {!accountOrigin && <><button type="button" className="text-xs text-slate-400 underline hover:text-white" onClick={() => setDoc('terms')}>{lang === 'ru' ? 'Условия использования' : 'Terms of Use'}</button>
+        <button type="button" className="text-xs text-slate-400 underline hover:text-white" onClick={() => setDoc('privacy')}>{lang === 'ru' ? 'Политика конфиденциальности' : 'Privacy Policy'}</button></>}
       </div>
       <p className="mt-3 text-[11px] leading-snug text-slate-500">{isLicenseOnly ? R('Готовый код можно передать клиенту на любом тарифе.', 'You may transfer exported code to clients on every plan.') : copy.footer}</p>
 
