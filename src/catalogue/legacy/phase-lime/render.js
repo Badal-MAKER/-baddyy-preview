@@ -11,7 +11,8 @@ export function renderer(h,raw,markup,css,script) {
       art:p.image?.src ? h('img',{src:ctx.asset(p.image.src),alt:ctx.str(p.image.alt),width:p.image.width,height:p.image.height}) : null,
     };
     // Lead contract v1: on an exported site the bag sends the order to /admin (no online payment).
-    const lead = id === 'lime-current' && ctx.lead ? ctx.lead('order-request') : null;
+    const formId = {'lime-current':'order-request','phase-shift':'registration'}[id];
+    const lead = formId && ctx.lead ? ctx.lead(formId) : null;
     if (id === 'lime-current') {
       insertions['bag-note'] = lead ? 'Оплата на сайте не принимается. Наличие, доставку и оплату подтвердим по электронной почте.' :
         'Демонстрационная витрина. Оплата и доставка не оформляются.';
@@ -26,6 +27,8 @@ export function renderer(h,raw,markup,css,script) {
       if (typeof entry === 'string') return entry;
       const [tag,attrs,children] = entry;
       if (tag === '@') return insertions[attrs];
+      if (lead && id === 'phase-shift' && attrs.id === 'register') return h(tag,{...attrs,...lead.attrs},...lead.hidden,...children.map(node));
+      if (lead && id === 'phase-shift' && children[0] === 'Подтвердить демо-регистрацию') return h(tag,attrs,'Зарегистрироваться');
       return h(tag,attrs,...children.map(node));
     }
     const fragment = markup[id].map(node);

@@ -85,6 +85,14 @@ export function runVortex() {
      const model=products[$('support-model').value];
      if(!/^VX-\d{4}$/.test(serial)){status.textContent='Enter a serial in the form VX-1001.';return}
      const verified=serial===model.serial;
+     if(submitter.form.dataset.lead&&typeof window.baddyyLead==='function'){
+      if(submitter.disabled)return;
+      submitter.disabled=true;status.textContent='Sending your request…';
+      window.baddyyLead(submitter.form,{model:model.name,serial,email:$('help-email').value.trim(),message:$('message').value.trim()})
+       .then(()=>{status.textContent='Request sent for '+model.name+'. We will reply by email.';$('message').value=''},()=>{status.textContent='The request was not sent. Your message is still here — please try again.'})
+       .then(()=>{submitter.disabled=false});
+      return;
+     }
      if(submitter.value!=='request'){status.textContent=verified?'Demo serial matches '+model.name+'.':'Serial not found for the selected model in the demo registry.';return}
      if(!$('help-email').value.trim()||!$('message').value.trim()){status.textContent='Add an email and a message to create a demo request.';return}
      status.textContent='Demo request created for '+model.name+'. No message was sent.';

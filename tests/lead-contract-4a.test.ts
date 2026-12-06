@@ -44,6 +44,8 @@ interface Case {
   send: (page: Page) => Promise<void>;
   /** Text the lead must contain in the /admin CSV. */
   csv: string[];
+  /** Demo wording that intentionally stays on the live page (open question to the owner). */
+  keep?: RegExp;
 }
 
 const shop = (prefix: string, line: object, extra: string[]): Omit<Case, 'id'> => ({
@@ -74,6 +76,41 @@ const CASES: Case[] = [
       await page.waitForSelector('[data-ff-receipt]:has-text("Request sent")');
     },
     csv: ['quote-request', 'Acme Foods', 'Rob Otto', 'rob@example.com', 'Two lines, one shift', 'Configured cell', 'Palletizing', 'FF-P24', 'Floor and anchoring; Power and compressed air'],
+  },
+  {
+    id: 'vortex-labs', form: 'support-request', path: '/',
+    send: async (page) => {
+      await page.click('header a[href="#support"]');
+      await page.fill('#serial', 'VX-2042');
+      await page.fill('#help-email', 'vera@example.com');
+      await page.fill('#message', 'The dryer stops after a minute.');
+      await page.click('#support-form button[value=request]');
+      await page.waitForSelector('#support-status:has-text("Request sent")');
+    },
+    // The cart drawer still has the demo checkout: VORTEX LABS is in the "simple forms" group; the cart is an open question.
+    keep: /Demo checkout|Use test details\. This demo does not take payment or send data\.|Confirm demo order/g,
+    csv: ['support-request', 'VX-2042', 'vera@example.com', 'The dryer stops after a minute.', 'Vortex D1 Dryer'],
+  },
+  {
+    id: 'pop-arcade-studio', form: 'brief', path: '/',
+    send: async (page) => {
+      await page.fill('#name', 'Пётр Пиксель');
+      await page.fill('#contact', 'petr@example.com');
+      await page.fill('#note', 'Нужен лендинг для игры');
+      await page.click('#cta-button');
+      await page.waitForSelector('#brief-status:has-text("Бриф отправлен")');
+    },
+    csv: ['brief', 'Пётр Пиксель', 'petr@example.com', 'Нужен лендинг для игры'],
+  },
+  {
+    id: 'phase-shift', form: 'registration', path: '/',
+    send: async (page) => {
+      await page.click('[data-book]');
+      await page.fill('#register input[type=email]', 'ana@example.com');
+      await page.click('#register button');
+      await page.waitForSelector('#result:has-text("Регистрация отправлена")');
+    },
+    csv: ['registration', 'ana@example.com'],
   },
   {
     id: 'lime-current', form: 'order-request', path: '/',
@@ -115,7 +152,7 @@ describe('step 4a: the studio preview keeps the demo, exports are honest', () =>
     expect(php).toContain(`data-lead="${c.form}"`);
     expect(php).toContain('wb_csrf_token()');
     // Visible markup only: the page script keeps the demo branch for the studio preview.
-    expect(php.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/Simulate|Pay in demo|fictional details|DEMONSTRATION|Demonstration only|demo order|Демонстрационная витрина|демо-заказ/i);
+    expect(php.replace(/<script[\s\S]*?<\/script>/g, '').replace(c.keep ?? /$^/, '')).not.toMatch(/Simulate|Pay in demo|fictional details|DEMONSTRATION|Demonstration only|demo order|Демонстрационная витрина|демо-заказ|демо-регистрац|Create demo request|Demo serials|пробный бриф/i);
   });
 });
 

@@ -31,7 +31,19 @@ for (const button of root.querySelectorAll('[data-book]')) {
 }
 root.querySelector('#register button').addEventListener('click', event => {
   event.preventDefault();
-  if (!event.currentTarget.form.reportValidity()) return;
+  const form = event.currentTarget.form;
+  if (!form.reportValidity()) return;
+  if (form.dataset.lead && typeof window.baddyyLead === 'function') {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    button.disabled = true;
+    result.textContent = 'Отправляем регистрацию…';
+    window.baddyyLead(form,{session:choices.value,email:form.querySelector('input[type=email]').value.trim()})
+      .then(() => { result.textContent = 'Регистрация отправлена: ' + choices.value + '. Мы свяжемся с вами по электронной почте.'; },
+        () => { result.textContent = 'Регистрация не отправлена. Попробуйте ещё раз.'; })
+      .then(() => { button.disabled = false; });
+    return;
+  }
   result.textContent = 'Демо-регистрация подтверждена: ' + choices.value + '. Письмо не отправлено.';
 });
 

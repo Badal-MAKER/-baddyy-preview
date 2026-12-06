@@ -19,13 +19,16 @@ export function registerPhaseLime(core) {
   sections.hero.variants.push(...items.map(item=>item.id));
   for (const {id,name,category,title,copy,eyebrow,nav,background,text,primary} of items) {
     const template = {
-      id,category,name:{ru:name,en:name},...(id==='lime-current'?{lead:{formId:lead.orderFormId}}:{}),description:{ru:copy,en:category==='events'?'Conference programme and sample session registration.':'Skincare shop with size selection and a sample cart.'},
+      id,category,name:{ru:name,en:name},lead:{formId:id==='lime-current'?lead.orderFormId:'registration'},description:{ru:copy,en:category==='events'?'Conference programme and sample session registration.':'Skincare shop with size selection and a sample cart.'},
       build(settings) {
         const photo=photos[id];
         const site=build(t=>({
           id,name,preset:'paper',org:{email:'',phone:''},
           // Lead contract v1: LIME CURRENT sends the shared order form (no online payment).
-          ...(id==='lime-current'?{forms:[lead.orderForm(t,{address:true,phone:true})]}:{}),
+          // PHASE SHIFT: session registration.
+          forms:id==='lime-current'?[lead.orderForm(t,{address:true,phone:true})]:[{id:'registration',submitLabel:t('Зарегистрироваться'),
+            successMessage:t('Регистрация отправлена. Мы свяжемся с вами по электронной почте.'),fields:[
+              {name:'session',type:'text',label:t('Сессия'),required:true,maxLength:200},{name:'email',type:'email',label:t('Электронная почта'),required:true,maxLength:180}]}],
           themePatch:{colors:{background,surface:background,text,primary,muted:text,secondary:background,accent:primary},fonts:{heading:'system-sans',body:'system-sans'},container:1280},
           nav:[['#'+nav[0],nav[1],nav[2]]],header:{variant:'default',props:{}},
           footer:{variant:'minimal',props:{text:t(name)}},

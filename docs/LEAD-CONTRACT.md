@@ -56,7 +56,7 @@
 - `lead?: { formId }` — у шаблонов, где заявку отправляет собственный скрипт (калькуляторы, бронирование, заказы). `formId` обязан существовать в `site.forms` собранного сайта (проверяет `tests/lead-contract-meta.test.ts`). Шаблонам со штатными формами движка (`data-wb-form`) метка не нужна.
 - `exports?: ('html'|'php'|'next')[]` — поддерживаемые форматы; не указано → все три (`templateExports()`). Узкий список (например, `crumb-field`: `['html','php']`) делает экспорт Next недоступным в UI с честной подписью (Шаг 4b).
 
-Сейчас `lead` задан у: `common-hours`, `dockline` (`property-request`), `volume-studio` (`volume-request`), `fieldstand-exhibits`, `gridform-energy` (`project-request`), `field-standard`, `object-mobile`, `sprint`, `lime-current` (`order-request`), `forgefield` (`quote-request`: параметры калькулятора плоскими полями, исходное состояние — в `_raw`).
+Сейчас `lead` задан у: `common-hours`, `dockline` (`property-request`), `volume-studio` (`volume-request`), `fieldstand-exhibits`, `gridform-energy` (`project-request`), `field-standard`, `object-mobile`, `sprint`, `lime-current` (`order-request`), `forgefield` (`quote-request`: параметры калькулятора плоскими полями, исходное состояние — в `_raw`), `vortex-labs` (`support-request`), `pop-arcade-studio` (`brief`), `phase-shift` (`registration`).
 
 **Общая форма заказа** (`src/catalogue/order-form.ts`, `order-request`): `name`, `email`, при доставке `address` и `postcode`, `order` (позиции строками), `total` («Сумма к подтверждению»), `notes`. Онлайн-оплаты нет: на живом сайте кнопка «Отправить заказ», текст «Оплата на сайте не принимается…», без имитации сбоя оплаты; превью студии сохраняет демо-сценарий.
 
@@ -73,7 +73,7 @@
 2. ✅ Сервер: `_key`, статус доставки, админка и CSV (PHP и Next), строка о постоянном диске в README Next-экспорта (всегда, а не только с `/admin`).
    Golden-эталоны не пересобраны: изменённые общие файлы сверяются временным списком точных хешей `tests/golden/pending-shared.ts` (новая проверенная версия → опубликованная). Всё остальное в экспортах всех шаблонов сверяется как раньше. Список удаляется при пересборке на Шаге 5.
 3. ✅ Клиент `lead-client.js`: `_key` хранится в `sessionStorage` до подтверждения сервера (повтор после сбоя сети или перезагрузки — тот же ключ), ответ `{ok, duplicate}`. Хелпер `ctx.lead(formId)` в контексте рендера (`src/core/render/context.ts`, копируется в Next `lib/core`, поэтому доступен и сериализованным через `.toString()` рендерерам): `{form, live, attrs, hidden}`, `null` в превью. `_key` в штатных формах `site.js`. README Next: уведомления только Telegram/webhook (решение владельца для v1).
-4a. Шаблоны из golden-эталонов: `object-mobile`, `field-standard`, `sprint`, `lime-current` («Отправить заказ»), `forgefield` (калькулятор), `vortex-labs`, `pop-arcade-studio`, `phase-shift` (простые формы).
+4a. ✅ Шаблоны из golden-эталонов (ждут пересборки эталонов: `PENDING_TEMPLATES` в `tests/golden/pending-shared.ts`, сквозной тест `tests/lead-contract-4a.test.ts`): `object-mobile`, `field-standard`, `sprint`, `lime-current` («Отправить заказ»), `forgefield` (калькулятор), `vortex-labs`, `pop-arcade-studio`, `phase-shift` (простые формы).
 5. **Единственная** пересборка golden-эталонов — после отдельного «да» владельца, с диффом по каждому изменившемуся шаблону.
 4b. Модули вне эталонов: `property` (перевод на общий клиент), `volume`, `b2b-projects` (плоские поля), `crumb-field` («Отправить заказ», `exports: ['html','php']`).
 6. Версия каталога и плашка в `/admin` (вариант A).

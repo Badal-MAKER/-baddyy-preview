@@ -18,10 +18,13 @@ export function renderer(h,raw,markup,css,script){
   const split=full.match(/^(.*?)\s+(STUDIO)$/i);
   const heading=h(ctx.h1Used?'h2':'h1',ctx.field(section,'heading'),...(split?[split[1]+' ',h('span',null,split[2])]:[full]));
   ctx.h1Used=true;
+  // Lead contract v1: on an exported site the brief goes to /admin.
+  const lead=ctx.lead?ctx.lead('brief'):null;
   function node(entry){
    if(typeof entry==='string')return entry;
    const [tag,attrs,children]=entry;
    if(tag==='@')return heading;
+   if(lead&&attrs.id==='brief')return h(tag,{...attrs,...lead.attrs},...lead.hidden,...children.map(node));
    return h(tag,attrs,...children.map(node));
   }
   return h('section',{class:'pop-arcade',lang:'ru','data-config':JSON.stringify(config),'data-wb-section':ctx.editable?section.id:undefined},

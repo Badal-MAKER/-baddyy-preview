@@ -22,7 +22,7 @@ export function runPopArcade(){
      {title:'Neon Hour',type:'Айдентика',summary:'Графическая система ночной серии концертов.',details:'Три световых мотива, крупный набор и шаблоны афиш. Организаторы меняют состав участников, сохраняя единый ритм серии.'},
      {title:'Soft Reset',type:'Моушен',summary:'Анимированные титры для выставки цифрового искусства.',details:'Титры собираются из коротких циклов разной длины. Для каждого носителя предусмотрен статичный кадр.'},
      {title:'Signal Market',type:'Веб',summary:'Интерактивный каталог дизайнерских объектов.',details:'Каталог ведёт от быстрой подборки к подробностям изделия. Поиск работает по материалу и типу объекта.'}],
-     cta:{title:'Есть идея для следующего релиза?',copy:'Расскажи, что запускаешь и каким должен быть результат. Пробный бриф сохраняется в этом браузере.',button:'Сохранить пробный бриф'}
+     cta:{title:'Есть идея для следующего релиза?',copy:'Расскажи, что запускаешь и каким должен быть результат. Ответим на email или по телефону.',button:'Отправить бриф'}
     };
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
     const color=(value,fallback)=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)?value:fallback;
@@ -166,6 +166,14 @@ export function runPopArcade(){
      e.preventDefault();if(!$('brief').reportValidity())return;const name=$('name').value.trim(),contact=$('contact').value.trim(),note=$('note').value.trim();
      const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)||(/^[+\d ()-]+$/.test(contact)&&contact.replace(/\D/g,'').length>=7);
      if(!name||!note||!valid){$('brief-status').textContent='Укажи имя, описание и корректный email или телефон.';return}
+     if($('brief').dataset.lead&&typeof window.baddyyLead==='function'){
+      const button=$('cta-button');if(button.disabled)return;
+      button.disabled=true;$('brief-status').textContent='Отправляем бриф…';
+      window.baddyyLead($('brief'),{name,contact,note})
+       .then(()=>{$('brief-status').textContent='Бриф отправлен. Ответим на указанный контакт.';$('brief').reset();tone(740)},()=>{$('brief-status').textContent='Бриф не отправлен. Текст остался в форме — попробуйте ещё раз.'})
+       .then(()=>{button.disabled=false});
+      return;
+     }
      try{localStorage.setItem('baddyy-pop-arcade-brief',JSON.stringify({name,contact,note,date:new Date().toISOString()}));$('brief-status').textContent='Пробный бриф сохранён в этом браузере.';$('brief').reset();tone(740)}
      catch{$('brief-status').textContent='Браузер заблокировал сохранение. Текст остался в форме.'}
     });
