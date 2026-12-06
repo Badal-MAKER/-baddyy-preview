@@ -149,39 +149,39 @@ export function Editor() {
   }, []);
 
   return (
-    <div className="flex h-dvh flex-col bg-slate-950 text-slate-100">
+    <div className="flex h-dvh flex-col bg-slate-950 text-slate-100" data-sheet={sheet ? '' : undefined}>
       <header className="flex flex-wrap items-center gap-2 border-b border-slate-800 px-3 py-2" style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))' }}>
         <Button size="sm" variant="ghost" onClick={closeProject} aria-label={T('К проектам', 'Projects')}>←</Button>
-        <p className="max-w-[40vw] truncate text-sm font-semibold">{site.meta.name}</p>
+        <p className={cls('max-w-[40vw] truncate text-sm font-semibold', sheet && 'max-md:max-w-[28vw]')}>{site.meta.name}</p>
         {saving === 'error'
           ? <Button size="sm" variant="danger" onClick={() => void flushSave()} title={T('Изменения остаются в редакторе. Повторите сохранение.', 'Your changes stay in the editor. Retry saving.')}>{T('Не сохранено — повторить', 'Not saved — retry')}</Button>
           : <Badge tone="slate"><span role="status" aria-live="polite">{saving === 'saving' ? T('сохранение…', 'saving…') : T('сохранено', 'saved')}</span></Badge>}
         <span className="flex-1" />
-        <ReadinessPill onOpen={() => { select(null); setPanel('inspector'); setMobileTab('panel'); }} />
-        <div className="flex rounded-lg bg-slate-900 p-0.5 ring-1 ring-slate-800" role="group" aria-label={T('Режим редактирования', 'Editing mode')}>
+        <span className={cls('contents', sheet && 'max-md:hidden')}><ReadinessPill onOpen={() => { select(null); setPanel('inspector'); setMobileTab('panel'); }} /></span>
+        <div className={cls(sheet && 'max-md:hidden')}><div className="flex rounded-lg bg-slate-900 p-0.5 ring-1 ring-slate-800" role="group" aria-label={T('Режим редактирования', 'Editing mode')}>
           <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'beginner' ? 'bg-indigo-600 text-white' : 'text-slate-300')} data-edit-mode="beginner" onClick={() => setMode('beginner')} aria-pressed={mode === 'beginner'} title={T('Тексты, фото, кнопки, темы, порядок и видимость секций', 'Text, photos, buttons, themes, section order and visibility')}>{T('Простой старт', 'Simple start')}</button>
           <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'pro' ? 'bg-indigo-600 text-white' : 'text-slate-300')} data-edit-mode="pro" onClick={() => setMode('pro')} aria-pressed={mode === 'pro'} title={T('Плюс страницы, секции, раскладки, отступы, цвета и JSON. Тарифы Pro и Studio', 'Adds pages, sections, layouts, spacing, colours and JSON. Pro and Studio plans')}>{T('Гибкая настройка', 'Flexible editing')}</button>
-        </div>
-        <select aria-label={T('Язык содержимого', 'Content language')} title={T('Язык текстов, которые вы сейчас правите', 'Language of the text you are editing')} className="rounded-lg bg-slate-900 px-2 py-1 text-xs ring-1 ring-slate-800" value={locale} onChange={(e) => setLocale(e.target.value)}>{site.meta.locales.map((l) => <option key={l}>{l}</option>)}</select>
-        <div className="flex gap-0.5" role="group" aria-label="Device">
+        </div></div>
+        <select aria-label={T('Язык содержимого', 'Content language')} title={T('Язык текстов, которые вы сейчас правите', 'Language of the text you are editing')} className={cls('rounded-lg bg-slate-900 px-2 py-1 text-xs ring-1 ring-slate-800', sheet && 'max-md:hidden')} value={locale} onChange={(e) => setLocale(e.target.value)}>{site.meta.locales.map((l) => <option key={l}>{l}</option>)}</select>
+        <div className={cls('flex gap-0.5', sheet && 'max-md:hidden')} role="group" aria-label="Device">
           {([390, 768, 1280] as const).map((d) => <Button key={d} size="sm" variant={device === d ? 'secondary' : 'ghost'} onClick={() => setDevice(d)} aria-pressed={device === d} aria-label={`${d === 390 ? T('Телефон', 'Phone') : d === 768 ? T('Планшет', 'Tablet') : T('Компьютер', 'Desktop')} ${d}px`} title={`${d}px`}>{d === 390 ? '📱' : d === 768 ? '▭' : '🖥'}</Button>)}
         </div>
         <Button size="sm" variant="ghost" onClick={undo} disabled={!canUndo()} aria-label={T('Отменить', 'Undo')}>↶</Button>
         <Button size="sm" variant="ghost" onClick={redo} disabled={!canRedo()} aria-label={T('Повторить', 'Redo')}>↷</Button>
-        <Button size="sm" onClick={() => { setPanel('export'); setMobileTab('panel'); }}>{T('Экспорт', 'Export')}</Button>
+        <Button size="sm" className={cls(sheet && 'max-md:hidden')} onClick={() => { setPanel('export'); setMobileTab('panel'); }}>{T('Экспорт', 'Export')}</Button>
       </header>
       <div className={cls('flex min-h-0 flex-1', sheet && 'max-md:flex-col')}>
         <aside className={cls('min-h-0 w-full shrink-0 overflow-y-auto border-r border-slate-800 bg-slate-900/40 md:block md:w-64 md:overflow-hidden', mobileTab === 'structure' ? 'block' : 'hidden')}><Structure /></aside>
-        <main className={cls('min-w-0 flex-1 md:block', mobileTab === 'canvas' || sheet ? 'block' : 'hidden', sheet && (sheetTall ? 'max-md:h-[14%] max-md:flex-none' : 'max-md:h-[40%] max-md:flex-none'))}><Canvas /></main>
+        <main className={cls('min-w-0 flex-1 md:block', mobileTab === 'canvas' || sheet ? 'block' : 'hidden', sheet && (sheetTall ? 'max-md:h-[12%] max-md:flex-none' : 'max-md:h-[30%] max-md:flex-none'))}><Canvas sheet={sheet && phone()} /></main>
         <aside className={cls('w-full shrink-0 flex-col border-l border-slate-800 bg-slate-900/40 md:flex md:w-[360px]', sheet ? 'flex max-md:min-h-0 max-md:flex-1 max-md:rounded-t-2xl max-md:border-l-0 max-md:border-t max-md:bg-slate-900 max-md:shadow-[0_-10px_30px_rgba(0,0,0,.35)]' : 'hidden')}>
-          <div className="flex items-center justify-between gap-2 px-3 pt-2 md:hidden">
-            <button type="button" onClick={() => setSheetTall((v) => !v)} className="flex flex-1 flex-col items-center gap-1 py-1 text-[11px] text-slate-400" aria-expanded={sheetTall}>
-              <span aria-hidden="true" className="h-1.5 w-12 rounded-full bg-slate-600" />{sheetTall ? T('▼ Больше сайта', '▼ More site') : T('▲ Больше настроек', '▲ More settings')}
+          <div className="flex items-center justify-between gap-2 px-2 pt-1 md:hidden">
+            <button type="button" onClick={() => setSheetTall((v) => !v)} className="flex flex-1 items-center justify-center gap-2 py-1 text-[11px] text-slate-400" aria-expanded={sheetTall}>
+              <span aria-hidden="true" className="h-1.5 w-8 rounded-full bg-slate-600" />{sheetTall ? T('▼ Больше сайта', '▼ More site') : T('▲ Больше настроек', '▲ More settings')}
             </button>
             <Button size="sm" variant="ghost" onClick={() => setMobileTab('canvas')} aria-label={T('Закрыть настройки', 'Close settings')}>✕</Button>
           </div>
-          <nav className="flex flex-wrap gap-1 border-b border-slate-800 p-2" aria-label="Panels">
-            {PANELS.map((p) => <button key={p.id} type="button" onClick={() => setPanel(p.id)} className={cls('rounded-md px-2 py-1 text-xs font-medium', panel === p.id ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white')} aria-current={panel === p.id ? 'page' : undefined}>{p[lang]}</button>)}
+          <nav className="flex gap-1 border-b border-slate-800 p-2 max-md:overflow-x-auto max-md:py-1 md:flex-wrap" aria-label="Panels">
+            {PANELS.map((p) => <button key={p.id} type="button" onClick={() => setPanel(p.id)} className={cls('shrink-0 rounded-md px-2 py-1 text-xs font-medium', panel === p.id ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white')} aria-current={panel === p.id ? 'page' : undefined}>{p[lang]}</button>)}
           </nav>
           <div className="min-h-0 flex-1 overflow-y-auto"><PanelBody panel={panel} /></div>
         </aside>

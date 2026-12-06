@@ -381,7 +381,7 @@ export function Inspector() {
       ) : null}
       {myNotes.length ? <div className="space-y-1 border-b border-slate-800 px-4 py-3">{myNotes.slice(0, 6).map((n, i) => <p key={i} className={cls('text-[11px]', n.level === 'fixed' ? 'text-emerald-300' : 'text-amber-300')}>{n.level === 'fixed' ? '✓' : '!'} {n.message}</p>)}</div> : null}
       <Group title={lang === 'ru' ? 'Содержимое' : 'Content'}>
-        <p className="mb-3 text-[11px] text-slate-400">{T('Поля идут в том же порядке, что на странице. Наведите на поле — на холсте подсветится то, что оно меняет. Текст можно править и прямо на холсте.', 'Fields follow the order of the page. Hover a field and the canvas outlines what it changes. You can also edit text right on the canvas.')}</p>
+        <p className="mb-3 text-[11px] text-slate-400 max-md:hidden">{T('Поля идут в том же порядке, что на странице. Наведите на поле — на холсте подсветится то, что оно меняет. Текст можно править и прямо на холсте.', 'Fields follow the order of the page. Hover a field and the canvas outlines what it changes. You can also edit text right on the canvas.')}</p>
         {layouts.length > 1 ? (pro ? (
           <div className="mb-3">
             <p className="mb-1 text-xs font-semibold text-slate-300">{T('Раскладка', 'Layout')}</p>

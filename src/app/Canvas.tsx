@@ -25,7 +25,7 @@ const EDITOR_JS = `
   function dropBar(){ if (bar) { bar.remove(); bar = null; } }
   function dropEbar(){ if (ebar) { ebar.remove(); ebar = null; } }
   function showBar(info){
-    dropBar(); if (!sel || !info) return;
+    dropBar(); if (!sel || !info || cfg.nobar) return;
     var id = sel.getAttribute('data-wb-section');
     var act = function(a){ return function(){ send({ type: 'act', act: a, id: id }); }; };
     var items = [['⚙ ' + L('Настройки', 'Settings'), L('Открыть настройки секции', 'Open section settings'), act('props')]];
@@ -115,7 +115,7 @@ const EDITOR_JS = `
   window.addEventListener('message', function(e){
     var d = e.data || {}; if (!d.wb) return;
     if (d.type === 'scroll') window.scrollTo(0, d.y);
-    if (d.type === 'cfg') { cfg = d.cfg || cfg; }
+    if (d.type === 'cfg') { cfg = d.cfg || cfg; if (cfg.nobar) { dropBar(); dropEbar(); } }
     if (d.type === 'select') {
       if (sel) sel.classList.remove('wb-selected');
       sel = d.id ? document.querySelector('[data-wb-section="' + d.id + '"]') : null;
@@ -224,7 +224,8 @@ export function previewHtml(pageId: string, editable: boolean): string {
   return editable ? html.replace('</body>', `<script>${EDITOR_JS}</script></body>`) : html;
 }
 
-export function Canvas() {
+/** `sheet`: phones with the settings sheet open — the sheet has the section controls, so the canvas toolbar stays off the narrow strip. */
+export function Canvas({ sheet = false }: { sheet?: boolean } = {}) {
   const site = useApp((s) => s.site);
   const pageId = useApp((s) => s.pageId);
   const locale = useApp((s) => s.locale);
@@ -262,8 +263,9 @@ export function Canvas() {
   }, [site]);
   const post = (m: object) => ref.current?.contentWindow?.postMessage({ wb: 1, ...m }, '*');
   const scaleRef = useRef(1);
+  const sheetRef = useRef(sheet);
   const fit = box.w ? Math.min(1, box.w / device) : 1;
-  useEffect(() => { scaleRef.current = fit; post({ type: 'cfg', cfg: { lang, pro: mode === 'pro', scale: fit } }); post({ type: 'select', id: getState().sectionId, bar: barInfo(getState().site!, getState().sectionId) }); }, [mode, lang, fit]);
+  useEffect(() => { scaleRef.current = fit; sheetRef.current = sheet; post({ type: 'cfg', cfg: { lang, pro: mode === 'pro', scale: fit, nobar: sheet } }); post({ type: 'select', id: getState().sectionId, bar: barInfo(getState().site!, getState().sectionId) }); }, [mode, lang, fit, sheet]);
   useEffect(() => {
     const onHl = (e: Event) => post({ type: 'hl', field: (e as CustomEvent<string | null>).detail });
     window.addEventListener(HIGHLIGHT_EVENT, onHl);
@@ -276,7 +278,7 @@ export function Canvas() {
       const d = e.data as { type: string; id?: string; field?: string; value?: string; y?: number };
       const st = getState();
       if (d.type === 'ready') {
-        post({ type: 'cfg', cfg: { lang: st.lang, pro: st.mode === 'pro', scale: scaleRef.current } });
+        post({ type: 'cfg', cfg: { lang: st.lang, pro: st.mode === 'pro', scale: scaleRef.current, nobar: sheetRef.current } });
         post({ type: 'scroll', y: scrollY.current });
         post({ type: 'select', id: st.sectionId, bar: st.site ? barInfo(st.site, st.sectionId) : null });
         if (flash.current) { post({ type: 'flash', ...flash.current }); flash.current = null; }
