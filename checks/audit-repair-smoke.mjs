@@ -65,7 +65,9 @@ try {
 
   // Simple start: no adding pages or sections, with a note that points to Flexible editing.
   await tabs.getByRole('button',{name:'Structure',exact:true}).click();
-  await page.getByText(/Adding and removing pages and sections is part of Flexible editing/).waitFor();
+  await page.getByText(/Features marked 🔒 are in Flexible editing/).waitFor();
+  assert.equal(await page.getByRole('button',{name:'+ Page 🔒',exact:true}).count(),1);
+  assert.equal(await page.getByRole('button',{name:'+ Add section 🔒',exact:true}).count(),1);
   assert.equal(await page.getByRole('button',{name:'+ Page',exact:true}).count(),0);
   assert.equal(await page.getByRole('button',{name:'+ Add section',exact:true}).count(),0);
 

@@ -117,7 +117,7 @@ try {
   await offline.getByRole('searchbox').fill('SPRINT');
   await offline.getByRole('button',{name:'Open editor',exact:true}).click();
   await offline.getByRole('button',{name:'Choose Simple start',exact:true}).click();
-  await offline.getByRole('button',{name:'Panels',exact:true}).click();
+  await offline.getByRole('button',{name:/^(Settings|Panels)$/}).click();
   await offline.evaluate(() => {
     const original = FileReader.prototype.readAsDataURL;
     FileReader.prototype.readAsDataURL = function(file) {

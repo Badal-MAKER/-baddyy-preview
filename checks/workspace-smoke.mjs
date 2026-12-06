@@ -42,7 +42,7 @@ try {
       await tabs.waitFor();
       await tabs.getByRole('button',{name:'Structure',exact:true}).click();
       assert.equal(await tabs.getByRole('button',{name:'Structure',exact:true}).getAttribute('aria-pressed'),'true');
-      await tabs.getByRole('button',{name:'Panels',exact:true}).click();
+      await tabs.getByRole('button',{name:'Settings',exact:true}).click();
       await tabs.getByRole('button',{name:'Canvas',exact:true}).click();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 390), true);
       const exported = await page.evaluate(async () => {
