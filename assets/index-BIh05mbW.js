@@ -1,3 +1,3 @@
-export * from './core-Di_kPgri.js';
-import { ensurePhotos } from './core-Di_kPgri.js';
+export * from './core-DIQtvSQ8.js';
+import { ensurePhotos } from './core-DIQtvSQ8.js';
 await ensurePhotos();
