@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { templateById } from '../src/core';
+import '../src/catalogue';
 import { exportPhp } from '../src/export/php';
 import { writeFileMap } from './helpers/fs';
 
@@ -136,4 +137,73 @@ describe.runIf(hasPhp)('PHP export (integration)', () => {
     expect((await req('/admin/?p=pages')).status).toBe(200);
     expect(readFileSync(join(dir, 'robots.txt'), 'utf8')).toContain('Disallow: /admin');
   });
+});
+
+/** Step 1 of the lead plan: the property templates' own request form reaches the PHP lead pipeline and /admin. */
+describe.runIf(hasPhp)('PHP export: property request form → api/form.php → /admin', () => {
+  for (const id of ['common-hours', 'dockline'] as const) {
+    describe(id, () => {
+      const pdir = resolve(`.e2e/php-${id}`);
+      const pport = 19000 + (id === 'dockline' ? 200 : 0) + Math.floor(Math.random() * 200);
+      const pbase = `http://127.0.0.1:${pport}`;
+      let pserver: ChildProcess | undefined;
+      let setupToken = '';
+      beforeAll(async () => {
+        const site = templateById(id)!.build();
+        site.meta.baseUrl = 'https://www.example.com';
+        site.admin.enabled = true;
+        const r = exportPhp(site, { badge: false, admin: true });
+        setupToken = r.secrets[0]!.value;
+        writeFileMap(pdir, r.files);
+        writeFileSync(join(pdir, 'router.php'), ROUTER);
+        pserver = spawn('php', ['-S', `127.0.0.1:${pport}`, '-t', pdir, join(pdir, 'router.php')], { stdio: 'ignore' });
+        for (let i = 0; i < 50; i++) { try { await fetch(pbase + '/'); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
+      });
+      afterAll(() => { pserver?.kill(); });
+
+      it('marks the request form for the pipeline and hides the demo switches', async () => {
+        const html = await (await fetch(pbase + '/request/')).text();
+        expect(html).toContain('data-pr-lead="property-request"');
+        expect(html).toContain('data-pr-action="/api/form.php"');
+        expect(html).toMatch(/name="_csrf" value="[a-f0-9]+"/);
+        expect(html).not.toContain('<?');
+        expect(html).not.toContain('name="simulate"');
+        expect(JSON.parse(readFileSync(join(pdir, 'data/forms.json'), 'utf8')).map((f: { id: string }) => f.id)).toContain('property-request');
+      });
+
+      it('stores the request (multipart, as the browser sends it) and shows it in /admin', async () => {
+        const page = await fetch(pbase + '/request/');
+        const cookie = (page.headers.get('set-cookie') ?? '').split(';')[0]!;
+        const csrf = /name="_csrf" value="([a-f0-9]+)"/.exec(await page.text())![1]!;
+        const send = (extra: Record<string, string>) => {
+          const fd = new FormData();
+          const fields: Record<string, string> = { name: 'Dana Demo', company: 'Demo Logistics', email: `dana-${id}@example.com`, notes: 'Weekday mornings',
+            details: 'Selected listing\nEstimate: $1,000', _form: 'property-request', _ts: String(Math.floor(Date.now() / 1000) - 10), website: '', _csrf: csrf, ...extra };
+          for (const [k, v] of Object.entries(fields)) fd.append(k, v);
+          return fetch(pbase + '/api/form.php', { method: 'POST', body: fd, headers: { cookie, Accept: 'application/json', origin: pbase } });
+        };
+        const ok = await send({});
+        expect(ok.status).toBe(200);
+        expect(await ok.json()).toEqual({ ok: true });
+        expect((await send({ email: '' })).status).toBe(422);
+        expect((await send({ _csrf: 'bad' })).status).toBe(403);
+
+        let admin = '';
+        const req = async (path: string, body?: Record<string, string>) => {
+          const r = await fetch(pbase + path, { method: body ? 'POST' : 'GET', redirect: 'manual', headers: { cookie: admin, ...(body ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) }, body: body ? new URLSearchParams(body) : undefined });
+          const sc = r.headers.get('set-cookie'); if (sc) admin = sc.split(';')[0]!;
+          return r;
+        };
+        const token = /name="_csrf" value="([a-f0-9]+)"/.exec(await (await req('/admin/')).text())![1]!;
+        expect((await req('/admin/?p=setup', { _csrf: token, token: setupToken, login: 'owner', password: 'correct horse battery' })).status).toBe(303);
+        const leads = await (await req('/admin/?p=leads')).text();
+        expect(leads).toContain(`dana-${id}@example.com`);
+        expect(leads).toContain('property-request');
+        expect(leads).toContain('Demo Logistics');
+        const csv = await (await req('/admin/?p=leads_csv')).text();
+        expect(csv).toContain('Weekday mornings');
+        expect((csv.match(new RegExp(`dana-${id}@example.com`, 'g')) ?? []).length).toBe(1); // rejected attempts are not stored
+      });
+    });
+  }
 });

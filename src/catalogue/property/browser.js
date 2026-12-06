@@ -9,6 +9,7 @@ function mountProperty(root) {
   const out=key=>$('[data-pr-output="'+key+'"]');
   const put=(key,...children)=>out(key)?.replaceChildren(...children);
   const message=text=>put('status',text);
+  const loadedAt=Math.floor(Date.now()/1000);
   const el=(tag,text,attrs={})=>{
     const node=document.createElement(tag);
     if(text!==null && text!==undefined) node.textContent=String(text);
@@ -163,7 +164,8 @@ function mountProperty(root) {
       ['required-'+key,entry.required],
     ]))};
   }
-  const readForm=form=>Object.fromEntries(Array.from(form.elements).filter(control=>control.name)
+  // Server tokens (_csrf, _ts) and the honeypot are never saved into the draft or restored from it.
+  const readForm=form=>Object.fromEntries(Array.from(form.elements).filter(control=>control.name&&control.name.charAt(0)!=='_'&&control.name!=='website')
     .map(control=>[control.name,control.type==='checkbox'?control.checked:control.value]));
   function report(form,label,bad){
     message(label);
@@ -439,6 +441,47 @@ function mountProperty(root) {
     if(dock&&(!slotValues().includes(draft.slot)||draft.slot===state.taken)){
       report(form,t('Choose an available viewing slot.','Выберите доступное время осмотра.'),'slot');return;
     }
+    if(form.dataset.prLead){
+      const button=form.querySelector('[type=submit]');
+      if(button?.disabled)return;
+      const details=[...rows.map(row=>row.title),
+        dock?(draft.slot?t('Viewing slot: ','Время осмотра: ')+draft.slot:''):(state.filters.start?t('Dates: ','Даты: ')+state.filters.start+' — '+state.filters.end:''),
+        price?.due!=null?t('Estimate: ','Расчёт: ')+currency(price.due):''].filter(Boolean).join('\n');
+      if(button)button.disabled=true;
+      message(t('Sending…','Отправка…'));
+      sendLead(form,{name:draft.name,company:draft.company||'',email:draft.email,notes:draft.notes||'',details})
+        .then(()=>{if(button)button.disabled=false;confirmRequest(rows,draft,price);})
+        .catch(error=>{
+          if(button)button.disabled=false;
+          report(form,error.message==='off'
+            ?t('This form is not connected yet. Please contact us by email or phone.','Форма пока не подключена. Свяжитесь с нами по почте или телефону.')
+            :t('Could not send the request. Your draft is saved. Please try again.','Не удалось отправить заявку. Черновик сохранён. Попробуйте ещё раз.'));
+        });
+      return;
+    }
+    confirmRequest(rows,draft,price);
+  }
+  // Exported site: POST to the lead pipeline (PHP: session CSRF from the page; Next: double-submit token from GET).
+  function sendLead(form,fields){
+    const action=form.dataset.prAction||'';
+    if(!action)return Promise.reject(new Error('off'));
+    const hidden=name=>form.querySelector('input[type=hidden][name="'+name+'"]')?.value||'';
+    const body=new FormData();
+    for(const [key,value] of Object.entries(fields))body.append(key,value);
+    body.append('_form',form.dataset.prLead);body.append('_ts',hidden('_ts')||String(loadedAt));
+    body.append('website',form.elements.namedItem('website')?.value||'');
+    const mode=form.dataset.prCsrf||'';
+    const token=mode==='php'?Promise.resolve(hidden('_csrf'))
+      :mode==='fetch'?fetch(action,{credentials:'same-origin'}).then(response=>response.json()).then(json=>json.token):Promise.resolve('');
+    return token.then(value=>{
+      const headers={Accept:'application/json'};
+      if(value){body.append('_csrf',value);headers['X-CSRF-Token']=value;}
+      return fetch(action,{method:'POST',body,headers,credentials:mode?'same-origin':'omit'});
+    }).then(response=>response.json().catch(()=>({ok:response.ok})).then(json=>{
+      if(!response.ok||json.ok===false)throw new Error(json.error||'error');
+    }));
+  }
+  function confirmRequest(rows,draft,price){
     const ref=(dock?'DL-':'CH-')+Date.now().toString(36).slice(-7).toUpperCase();
     const record={ref,related:query.get('ref')||'',items:rows.map(row=>row.title),ids:rows.map(row=>row.id),stage:0,start:state.filters.start,end:state.filters.end,
       slot:dock?draft.slot:'',price,criteria:dock?state.criteria:null,questions:dock?state.questions:[],

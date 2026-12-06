@@ -59,7 +59,18 @@ export function buildProperty(id: string, options?: Parameters<TemplateInfo['bui
       },
     ];
     return {
-      id,name:spec.name,preset:'paper',noHeader:true,forms:[],org:{email:'',phone:''},nav:spec.nav,
+      id,name:spec.name,preset:'paper',noHeader:true,org:{email:'',phone:''},nav:spec.nav,
+      // The request form posts to the export's lead pipeline (PHP api/form.php, Next /api/lead); the studio demo keeps its local flow.
+      forms:[{id:'property-request',endpoint:'',notifyEmail:'',
+        submitLabel:L(dock?'Request a site tour':'Send request',dock?'Запросить осмотр':'Отправить заявку'),
+        successMessage:L('Request received.','Заявка получена.'),
+        fields:[
+          {name:'name',type:'text',label:L('Name','Имя'),required:true,maxLength:100},
+          {name:'company',type:'text',label:L('Company','Компания'),required:false,maxLength:120},
+          {name:'email',type:'email',label:L('Email','Электронная почта'),required:true,maxLength:160},
+          {name:'notes',type:'textarea',label:L('Comment','Комментарий'),required:false,maxLength:600},
+          {name:'details',type:'textarea',label:L('Selection','Подборка'),required:false,maxLength:4000},
+        ]}],
       themePatch:{colors:dock?{background:'#171A1B',text:'#171A1B',surface:'#F5F3EC',primary:'#F4E63D',secondary:'#A8B3B2',accent:'#F4E63D',muted:'#4a5351'}
         :{background:'#FAF8EF',surface:'#FAF8EF',text:'#102164',primary:'#173BC4',secondary:'#FFF0B9',accent:'#FF7848',muted:'#414969'}},
       pages:spec.pages.map(([slug,view,title,description,item])=>({slug,title:[...title],description:[...description],

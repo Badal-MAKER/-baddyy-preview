@@ -105,16 +105,23 @@ export function makePropertyRenderer(h, raw, styles, script) {
       select('units',[['metric',t('Metric','Метрическая')],['imperial',t('US customary','Футы и кв. футы')]],t('Units','Единицы измерения')),
       submit(t('Check requirements','Проверить требования')),out('status')),
       out('fit-list'),actions(action(list,t('Open catalogue','Открыть каталог')),action('compare',t('Compare properties','Сравнить объекты')))];
+    // Exports send the request to the site's lead pipeline; the studio preview has no server and keeps the demo flow.
+    const lead=ctx.target!=='preview'?(ctx.site.forms||[]).find(f=>f.id==='property-request'):null;
+    const leadAttrs=lead?{'data-pr-lead':lead.id,
+      'data-pr-action':ctx.target==='php'?'/api/form.php':ctx.target==='next'?'/api/lead':lead.endpoint||'',
+      'data-pr-csrf':ctx.target==='php'?'php':ctx.target==='next'?'fetch':undefined}:{};
     const request=()=>tag('div','pr-layout',panel(h('h2',null,t('Your selection','Ваш выбор')),out('selection'),
       action(dock?feature:'dates',t(dock?'Edit requirements':'Edit dates',dock?'Изменить требования':'Изменить даты'),row?{item:row.id}:undefined)),
-      panel(h('form',{'data-pr-form':'request',novalidate:true},
+      panel(h('form',{'data-pr-form':'request',novalidate:true,...leadAttrs},
+        ctx.target==='php'&&lead?raw('<input type="hidden" name="_csrf" value="<?= wb_e(wb_csrf_token()) ?>"><input type="hidden" name="_ts" value="<?= time() ?>">'):null,
+        lead?h('input',{type:'text',name:'website',tabindex:'-1',autocomplete:'off',hidden:true,'aria-hidden':'true'}):null,
         fields(input('name',{maxlength:100,autocomplete:'name',required:true}),
           dock?input('company',{maxlength:120,autocomplete:'organization'}):null,
           input('email',{type:'email',maxlength:160,autocomplete:'email',required:true})),
         dock?out('slots'):null,h('label',null,getLabel('notes'),h('textarea',{name:'notes',rows:5,maxlength:600})),
-        check('simulate',t('Simulate a failed submission once','Один раз сымитировать ошибку отправки')),
-        check('changed',t('Simulate changed availability once','Один раз сымитировать изменение доступности')),
-        out('status'),submit(t('Send demo request','Отправить демо-заявку')))));
+        lead?null:check('simulate',t('Simulate a failed submission once','Один раз сымитировать ошибку отправки')),
+        lead?null:check('changed',t('Simulate changed availability once','Один раз сымитировать изменение доступности')),
+        out('status'),submit(lead?ctx.str(lead.submitLabel):t('Send demo request','Отправить демо-заявку')))));
     const questions=dock?[
       [t('Does a match certify the building?','Совпадение подтверждает пригодность здания?'),t('No. The check compares entered values with illustrative listing data.','Нет. Проверка сопоставляет требования с иллюстративными данными объявления.')],
       [t('How do I ask about an unknown value?','Как уточнить неизвестный параметр?'),t('Add the item to the broker questions and open a tour request.','Добавьте параметр в вопросы брокеру и откройте заявку на осмотр.')],
@@ -160,8 +167,9 @@ export function makePropertyRenderer(h, raw, styles, script) {
       urls:Object.fromEntries(ctx.site.pages.map(page=>[page.slug,linkPath(page.slug)])),
     };
     const colors=ctx.site.theme.colors;
+    // React (Next export) takes style as an object; the HTML/PHP renderer takes the CSS string.
     const theme='--pr-surface:'+colors.surface+';--pr-ink:'+colors.text+';--pr-primary:'+colors.primary+';--pr-accent:'+colors.accent+';--pr-secondary:'+colors.secondary;
-    return h('section',{class:'pr-site '+(dock?'pr-dock':'pr-stay'),lang:ctx.locale,style:theme,'data-b2b-project':'',
+    return h('section',{class:'pr-site '+(dock?'pr-dock':'pr-stay'),lang:ctx.locale,style:ctx.target==='next'?Object.fromEntries(theme.split(';').map(pair=>pair.split(':'))):theme,'data-b2b-project':'',
       'data-property-config':JSON.stringify(cfg),'data-wb-section':ctx.editable?section.id:undefined},
       styles?h('style',null,raw(styles)):null,
       tag('header','pr-header',link('',ctx.site.meta.name,'pr-brand'),
