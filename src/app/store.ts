@@ -10,6 +10,7 @@ import {
   type GuardNote, type Mode, type Site, type Snapshot,
 } from '../core';
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
+import { freeProject } from './project-access';
 import { detectLang, type UiLang } from './i18n';
 import { readProjectRecord } from './project-record';
 import { materializeProjectState, readProjectRecord as readStoredProject, readProjectState, writeProjectRecord, type ProjectState } from '../workspace/project-state.js';
@@ -26,6 +27,7 @@ export interface AppState {
   lang: UiLang;
   screen: 'projects' | 'editor';
   projects: ProjectMeta[];
+  freeSelection: string | null;
   storageUnavailable: boolean;
   site: EditableSite | null;
   /** Как в main (79102d1): содержимое, оформление и режим проекта хранятся раздельно (`projectStateVersion: 1`). */
@@ -47,7 +49,7 @@ export interface AppState {
 }
 
 let state: AppState = {
-  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
+  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], freeSelection: null, storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
   pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle',
   ent: entitlementsFor(FREE_STATE), paywall: { open: false }, licenseOpen: false,
   ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null,
@@ -124,7 +126,8 @@ export async function boot(): Promise<void> {
       return;
     }
     await loadPreferences();
-    set({ platform, ready: true, projects, storageUnavailable: false });
+    const freeSelection = await s.get('free-project');
+    set({ freeSelection, platform, ready: true, projects, storageUnavailable: false });
   }
   refreshProjects = () => {
     refreshing ??= readProjects().finally(() => { refreshing = null; });
@@ -212,6 +215,21 @@ export async function importProject(json: string): Promise<string | null> {
   }
 }
 
+export function readOnlyProject(id: string, app = state): boolean {
+  return app.ent.tier === 'free' && app.projects.length > 1 && freeProject(app.projects, app.freeSelection) !== id;
+}
+
+export async function chooseFreeProject(id: string) {
+  if (!state.platform || !state.projects.some((project) => project.id === id)) return;
+  try {
+    await state.platform.storage.set('free-project', id);
+    set({ freeSelection: id });
+    notifyProjects();
+  } catch {
+    toast(state.lang === 'ru' ? 'Не удалось сохранить выбор.' : 'Could not save the selection.');
+  }
+}
+
 export async function openProject(id: string) {
   await pendingWrites;
   try {
@@ -281,7 +299,7 @@ function persist(site: Site): Promise<boolean> {
   const current = () => projectSession === session && state.site === site;
   set({ saving: 'saving' });
   pendingWrites = pendingWrites.then(async () => {
-    if (!current()) return false;
+    if (!current() || readOnlyProject(site.id)) return false;
     try {
       const body = writeProjectRecord(current() ? state.projectState! : readProjectState(site, state.mode));
       const now = Date.now();
@@ -329,6 +347,7 @@ function persist(site: Site): Promise<boolean> {
 
 export async function flushSave(): Promise<boolean> {
   if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+  if (state.site && readOnlyProject(state.site.id)) return state.saving === 'saved';
   return state.site ? persist(state.site) : false;
 }
 
@@ -353,6 +372,7 @@ export async function captureSavedExport() {
  * `transient` edits (typing) do not create an undo step.
  */
 export function update(next: Site, opts: { transient?: boolean; guard?: boolean } = {}) {
+  if (state.site && readOnlyProject(state.site.id)) return;
   let site: EditableSite = next;
   let notes = state.notes;
   if (opts.guard !== false && !opts.transient) {
@@ -368,13 +388,13 @@ export function update(next: Site, opts: { transient?: boolean; guard?: boolean 
   saveTimer = setTimeout(() => void persist(saved), 600);
 }
 
-export function undo() { const s = history?.undo(); if (s) { set({ site: s }); void persist(state.site!); } }
-export function redo() { const s = history?.redo(); if (s) { set({ site: s }); void persist(state.site!); } }
+export function undo() { if (state.site && readOnlyProject(state.site.id)) return; const s = history?.undo(); if (s) { set({ site: s }); void persist(state.site!); } }
+export function redo() { if (state.site && readOnlyProject(state.site.id)) return; const s = history?.redo(); if (s) { set({ site: s }); void persist(state.site!); } }
 export const canUndo = () => !!history?.canUndo;
 export const canRedo = () => !!history?.canRedo;
 
 export async function snapshotNow(label: string) {
-  if (!state.site) return;
+  if (!state.site || readOnlyProject(state.site.id)) return;
   const snapshots = addSnapshot(state.snapshots, state.site, label, 30);
   set({ snapshots });
   const { platform, site } = state;

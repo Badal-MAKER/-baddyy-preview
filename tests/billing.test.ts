@@ -20,14 +20,15 @@ describe('plans & entitlements', () => {
     const e = (plan: BillingState['plan']) => entitlementsFor({ plan, source: 'sandbox', updatedAt: '' });
     expect(e('free').can('mode.pro')).toBe(false);
     expect(e('free').can('export.html')).toBe(true);
-    expect(e('free').limits.projects).toBe(2);
+    expect(e('free').limits.projects).toBe(1);
+    expect(e('pro_monthly').limits.projects).toBe(7);
     expect(e('pro_monthly').can('export.php')).toBe(true);
     expect(e('pro_yearly').can('export.next')).toBe(false);
     expect(e('studio_monthly').can('admin')).toBe(true);
     expect(e('lifetime').can('export.next')).toBe(true);
     expect([...e('lifetime').features].sort()).toEqual([...TIER_FEATURES.studio].sort());
     expect(requiredTier('qa.autofix')).toBe('pro');
-    expect(requiredTier('admin')).toBe('studio');
+    expect(requiredTier('admin')).toBe('pro');
   });
   it('expired subscriptions fall back to free; lifetime never expires', () => {
     const past = new Date(Date.now() - 1000).toISOString();

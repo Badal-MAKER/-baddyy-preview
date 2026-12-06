@@ -31,14 +31,9 @@ export class BillingService {
     this.listeners.forEach((l) => l(this.ent));
   }
 
-  /** Load cached state (works offline), then refresh from the store in the background. */
+  /** Old device snapshots are display data. Restore access only from a provider. */
   async init(): Promise<Entitlements> {
-    try {
-      const raw = await this.storage.load();
-      if (raw) { const s = JSON.parse(raw) as BillingState; if (s && typeof s.plan === 'string') { this.state = s; this.ent = entitlementsFor(s); } }
-    } catch { /* corrupted cache → free */ }
-    void this.refresh();
-    return this.ent;
+    return this.refresh();
   }
 
   /**
@@ -69,6 +64,7 @@ export class BillingService {
   products(): Promise<StoreProduct[]> { return this.provider.products(); }
 
   async purchase(plan: PlanId): Promise<PurchaseOutcome> {
+    if (plan === 'lifetime' || plan === 'free') throw new BillingError('unavailable', 'This plan is unavailable for purchase');
     const r = await this.provider.purchase(plan);
     if (r.status === 'purchased') await this.set(bestState(this.state, r.state));
     return r;

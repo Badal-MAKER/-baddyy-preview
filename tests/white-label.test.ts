@@ -35,7 +35,7 @@ describe('studio brand only where the plan shows it', () => {
     expect(decode(php.get('README.md')!)).toContain('webstudio Baddyy');
     expect(decode(php.get('data/build-config.php')!)).toContain("'adminBrand' => 'webstudio Baddyy'");
     expect(decode(php.get('data/site.json')!)).toContain('"$schema"');
-    expect(decode(php.get('index.php')!)).toContain('Made with webstudio Baddyy');
+    expect(decode(php.get('index.php')!)).toContain('Built with Baddyy');
   });
   it('studio: /admin shows the client brand (or the site name), no $schema', () => {
     const named = decode(exportPhp(site, { badge: false, admin: true, whiteLabel: true, adminBrand: 'Client Co' }).files.get('data/build-config.php')!);

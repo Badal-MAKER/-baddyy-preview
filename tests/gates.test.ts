@@ -13,7 +13,7 @@ describe('export gates', () => {
     expect(() => exportOptionsFor(site(), ent('free'), 'php')).toThrow(FeatureLockedError);
     expect(() => exportOptionsFor(site(), ent('pro_monthly'), 'next')).toThrow(FeatureLockedError);
     expect(exportOptionsFor(site(), ent('free'), 'html')).toEqual({ badge: true, admin: false, adminBrand: undefined, whiteLabel: false });
-    expect(exportOptionsFor(site(), ent('pro_yearly'), 'php')).toEqual({ badge: false, admin: false, adminBrand: undefined, whiteLabel: false });
+    expect(exportOptionsFor(site(), ent('pro_yearly'), 'php')).toEqual({ badge: false, admin: true, adminBrand: undefined, whiteLabel: false });
     expect(exportOptionsFor(site(), ent('studio_monthly'), 'next')).toEqual({ badge: false, admin: true, adminBrand: 'Acme CMS', whiteLabel: true });
     expect(exportOptionsFor(site(), ent('lifetime'), 'php').admin).toBe(true);
   });

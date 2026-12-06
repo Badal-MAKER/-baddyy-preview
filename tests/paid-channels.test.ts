@@ -51,14 +51,20 @@ for (const ch of RC_CHANNELS) {
       const rc = fakeRc(ch.product);
       const a = service(rc.provider(ch.os));
       await a.init(); await a.refresh();
-      expect((await a.purchase(ch.plan)).status).toBe('purchased');
+      if (ch.plan === 'lifetime') {
+        await expect(a.purchase(ch.plan)).rejects.toThrow('unavailable');
+        rc.st.owned = { verification: 'VERIFIED', lifetime: true };
+        expect(await a.restore()).toBe(true);
+      } else {
+        expect((await a.purchase(ch.plan)).status).toBe('purchased');
+      }
       expect(phpExport(a)).toBe('done');
       const fresh = service(rc.provider(ch.os)); // new device / reinstall: empty storage
       await fresh.init(); await fresh.refresh();
       expect(await fresh.restore()).toBe(true);
       expect(fresh.entitlements.plan).toBe(ch.plan);
       expect(phpExport(fresh)).toBe('done');
-      expect(rc.st.purchases).toBe(1);
+      expect(rc.st.purchases).toBe(ch.plan === 'lifetime' ? 0 : 1);
     });
     it('(b) no confirmed right (nothing bought / pending / cancelled / signature check FAILED) → paid export refused', async () => {
       for (const outcome of [null, 'pending', 'cancel', 'unverified'] as const) {

@@ -12,7 +12,11 @@ export function withBadge(html: string, badge: boolean): string {
 export function exportHtml(site: Site, opts: ExportOptions): FileMap {
   const files: FileMap = new Map();
   for (const e of allPages(site, 'html')) {
-    const html = renderDocument(site, e.page, { target: 'html', locale: e.locale, cssHref: '/assets/site.css', jsHref: '/assets/site.js' }, e.detail);
+    let html = renderDocument(site, e.page, { target: 'html', locale: e.locale, cssHref: '/assets/site.css', jsHref: '/assets/site.js' }, e.detail);
+    if (opts.badge) {
+      const label = e.locale.startsWith('ru') ? 'Приём заявок — в тарифе Pro' : 'Lead collection is available on Pro';
+      html = html.replace(/<form\b[^>]*\sdata-lead=[^>]*>/gi, (form) => form + '<p>' + label + '</p>');
+    }
     files.set(fileForEntry(site, e, 'html'), injectAnalytics(withBadge(html, opts.badge), analyticsHead(site), analyticsBody(site)));
   }
   files.set('404.html', withBadge(renderDocument(site, notFoundPage(site), { target: 'html', cssHref: '/assets/site.css', jsHref: '/assets/site.js' }), opts.badge));

@@ -3,11 +3,13 @@ import { Editor } from './Editor';
 import { LicenseScreen } from './License';
 import { Paywall } from './Paywall';
 import { Projects } from './Projects';
-import { boot, useApp } from './store';
+import { pageDoc } from './TemplatePreview';
+import { boot, closeProject, readOnlyProject, useApp } from './store';
 
 /** Splash → projects → editor. Paywall and licence screen are global overlays. */
 export function App() {
   const ready = useApp((s) => s.ready);
+  const readOnly = useApp((s) => !!s.site && readOnlyProject(s.site.id, s));
   const screen = useApp((s) => s.screen);
   const toast = useApp((s) => s.toast);
   const [error, setError] = useState('');
@@ -23,10 +25,26 @@ export function App() {
   }
   return (
     <>
-      {screen === 'editor' ? <Editor /> : <Projects />}
+      {screen === 'editor' ? (readOnly ? <ReadOnlyProject /> : <Editor />) : <Projects />}
       <Paywall />
       <LicenseScreen />
       {toast ? <div className="fixed bottom-20 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-slate-800 px-4 py-3 text-sm text-white shadow-2xl ring-1 ring-slate-700 md:bottom-6" role="status">{toast}</div> : null}
     </>
   );
+}
+
+function ReadOnlyProject() {
+  const site = useApp((s) => s.site)!;
+  const ru = useApp((s) => s.lang === 'ru');
+  const [page, setPage] = useState(0);
+  return <main>
+    <header className="flex flex-wrap items-center gap-4 p-4">
+      <button onClick={() => void closeProject()}>{ru ? 'К проектам' : 'Back to projects'}</button>
+      <strong>{site.meta.name} · {ru ? 'Только чтение' : 'Read only'}</strong>
+      <select aria-label={ru ? 'Страница' : 'Page'} value={page} onChange={e => setPage(Number(e.target.value))}>
+        {site.pages.map((item, i) => <option key={item.id} value={i}>{item.slug || '/'}</option>)}
+      </select>
+    </header>
+    <iframe className="h-[85dvh] w-full" sandbox="" title={site.meta.name} srcDoc={pageDoc(site, page, false)} />
+  </main>;
 }
