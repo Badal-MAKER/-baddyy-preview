@@ -10,6 +10,7 @@ import { registerTrade, tradeDesk } from './trade';
 import { learnify, registerLearnify } from './learnify';
 import { clarityClinic, registerClarity } from './clarity';
 import { CATALOGUE_ORDER } from './order';
+import { LEGACY_LEAD } from './lead-script';
 import { BOOKING_TEMPLATES } from './booking/template.js';
 import { COLLECTION_TEMPLATES, NEXT_WAVE_TEMPLATES } from './collection/template.js';
 import { EDITION_TEMPLATES } from './edition/template.js';
@@ -25,7 +26,7 @@ import { STUDIO_TEMPLATES } from './studio/template.js';
 const SERIES: TemplateInfo[][] = [INDUSTRIAL_TEMPLATES, MARKET_TEMPLATES, STUDIO_TEMPLATES, BOOKING_TEMPLATES, EDITION_TEMPLATES, COLLECTION_TEMPLATES, NEXT_WAVE_TEMPLATES];
 
 export function buildCatalogue(): TemplateInfo[] {
-  const core: LegacyCore = { b5: [], bx: [], S: SECTIONS, bn: RENDERERS, bX: h, cd: raw, bL: buildTemplate, bJ: assertSite, bN: contactForm };
+  const core: LegacyCore = { b5: [], bx: [], S: SECTIONS, bn: RENDERERS, bX: h, cd: raw, bL: buildTemplate, bJ: assertSite, bN: contactForm, lead: LEGACY_LEAD };
   const base = new Map(SECTION_TYPES.map((type) => [type, new Set(SECTIONS[type].variants)]));
   const edition = editionTemplates(core);
   core.bx.push(...SERIES.flat(), ...edition);
@@ -56,7 +57,7 @@ export function installCatalogue(): void {
   };
   [clarityClinic, learnify, tradeDesk].forEach(prependRelease);
   // Устанавливаем старые пакеты в порядке их выхода. Новые релизы добавляем после них.
-  const core: LegacyCore = { b5: list, bx: list, S: SECTIONS, bn: RENDERERS, bX: h, cd: raw, bL: buildTemplate, bJ: assertSite, bN: contactForm };
+  const core: LegacyCore = { b5: list, bx: list, S: SECTIONS, bn: RENDERERS, bX: h, cd: raw, bL: buildTemplate, bJ: assertSite, bN: contactForm, lead: LEGACY_LEAD };
   const before = new Map(SECTION_TYPES.map((type) => [type, new Set(SECTIONS[type].variants)]));
   registerStorePacks(core);
   [volumeStudio, gridformEnergy, fieldstandExhibits, ...propertyTemplates].forEach(prependRelease);

@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { detailPages, renderDocument, TEMPLATES, type Site } from '../src/core';
 import '../src/catalogue';
 import { normaliseForHtml, siteEnJson, SOURCE_AHEAD, stripScripts } from './source-ahead.mjs';
+import { PENDING_TEMPLATES } from './golden/pending-shared';
 
 const golden = JSON.parse(readFileSync(new URL('./golden/source-ahead.json', import.meta.url), 'utf8')) as {
   templates: { id: string; siteEn: string; html: { path: string; sha256: string }[] }[];
@@ -17,7 +18,7 @@ describe('source опережает main: английская часть = оп
   it('эталон покрывает ровно эти шаблоны', () => {
     expect(golden.templates.map((t) => t.id)).toEqual(SOURCE_AHEAD);
   });
-  it.each(SOURCE_AHEAD.map((id) => [id] as const))('%s: английские данные и страницы совпадают с main', (id) => {
+  it.each(SOURCE_AHEAD.filter((id) => !PENDING_TEMPLATES.includes(id)).map((id) => [id] as const))('%s: английские данные и страницы совпадают с main', (id) => {
     const expected = golden.templates.find((t) => t.id === id)!;
     expect(H(siteEnJson(build(id)))).toBe(expected.siteEn);
     const site = normaliseForHtml(build(id)) as Site;

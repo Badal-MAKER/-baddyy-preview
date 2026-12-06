@@ -1,0 +1,127 @@
+/**
+ * Lead contract v1, step 4a: templates that were outside the lead pipeline now send their own forms to /admin.
+ * Each case exports the template to PHP, drives the real page in Chromium (the template's own script and
+ * lead-client.js) and reads the lead back from the /admin CSV. The studio preview keeps its demo flow (ctx.lead is null).
+ */
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { renderDocument, templateById, type Site } from '../src/core';
+import '../src/catalogue';
+import { exportPhp } from '../src/export/php';
+import { writeFileMap } from './helpers/fs';
+import { freePort } from './helpers/port';
+
+const hasPhp = (() => { try { execFileSync('php', ['-v']); return true; } catch { return false; } })();
+const ROUTER = `<?php
+$p = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if (preg_match('~^/(data|inc)(/|$)~', $p)) { http_response_code(403); exit; }
+return false;`;
+
+type Page = {
+  goto(u: string): Promise<unknown>;
+  addInitScript(f: (a: [string, string]) => void, a: [string, string]): Promise<void>;
+  fill(s: string, v: string): Promise<void>;
+  selectOption(s: string, v: string): Promise<unknown>;
+  click(s: string): Promise<void>;
+  waitForURL(u: RegExp): Promise<void>;
+  waitForSelector(s: string): Promise<unknown>;
+  waitForTimeout(ms: number): Promise<void>;
+  content(): Promise<string>;
+};
+type Browser = { newPage(): Promise<Page>; close(): Promise<void> };
+
+interface Case {
+  id: string;
+  form: string;
+  /** Page with the form. */
+  path: string;
+  /** sessionStorage entry the template reads its state from (e.g. a basket). */
+  seed?: (site: Site) => [string, string];
+  /** Fill and send the form; resolves once the template shows its success state. */
+  send: (page: Page) => Promise<void>;
+  /** Text the lead must contain in the /admin CSV. */
+  csv: string[];
+}
+
+const shop = (prefix: string, line: object, extra: string[]): Omit<Case, 'id'> => ({
+  form: 'order-request',
+  path: '/checkout/',
+  seed: (site) => [prefix + site.id, JSON.stringify({ bag: [line] })],
+  send: async (page) => {
+    for (const [name, value] of [['name', 'Ada Buyer'], ['email', 'ada@example.com'], ['address', '1 Test Street'], ['postcode', 'AB1 2CD']] as const)
+      await page.fill(`[data-fs-checkout] [name=${name}]`, value);
+    await page.click('[data-fs-checkout] button[type=submit]');
+    await page.waitForURL(/\/confirmation\/?$/);
+    await page.waitForSelector('[data-fs-receipt] strong');
+  },
+  csv: ['order-request', 'Ada Buyer', 'ada@example.com', '1 Test Street', 'AB1 2CD', ...extra],
+});
+
+const CASES: Case[] = [
+  { id: 'field-standard', ...shop('field-standard-v1:', { id: 'mesh-runner', qty: 1, color: 'Chalk', size: '41' }, ['Mesh Runner 02 × 1 · Chalk · 41 · £145.00', 'Total £145.00']) },
+  { id: 'object-mobile', ...shop('object-mobile-v1:', { id: 'o3', qty: 1, color: 'Silver', size: '512 GB', price: 949 }, ['O3 Smartphone × 1 · Silver · 512 GB · $949.00']) },
+];
+
+describe('step 4a: the studio preview keeps the demo, exports are honest', () => {
+  it.each(CASES.map((c) => [c.id, c] as const))('%s', (id, c) => {
+    const site = templateById(id)!.build({ locales: ['en'] });
+    expect(site.forms.map((f) => f.id)).toContain(c.form);
+    const page = site.pages.find((p) => '/' + p.slug + '/' === c.path) ?? site.pages[0]!;
+    const preview = renderDocument(site, page, { target: 'preview', locale: 'en' });
+    const php = renderDocument(site, page, { target: 'php', locale: 'en' });
+    expect(preview).not.toContain('data-lead=');
+    expect(php).toContain(`data-lead="${c.form}"`);
+    expect(php).toContain('wb_csrf_token()');
+    // Visible markup only: the page script keeps the demo branch for the studio preview.
+    expect(php.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/Simulate|Pay in demo|fictional details|DEMONSTRATION/);
+  });
+});
+
+describe.runIf(hasPhp)('step 4a: template forms reach /admin (PHP export, Chromium)', () => {
+  const runs: { c: Case; site: Site; base: string; server: ChildProcess; cookie: string }[] = [];
+  let browser: Browser | undefined;
+
+  const request = async (run: (typeof runs)[number], path: string, body?: Record<string, string>) => {
+    const r = await fetch(run.base + path, { method: body ? 'POST' : 'GET', redirect: 'manual', headers: { cookie: run.cookie, ...(body ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) }, body: body ? new URLSearchParams(body) : undefined });
+    const sc = r.headers.get('set-cookie'); if (sc) run.cookie = sc.split(';')[0]!;
+    return { status: r.status, text: await r.text() };
+  };
+
+  beforeAll(async () => {
+    const { chromium } = createRequire(import.meta.url)('playwright') as { chromium: { launch(): Promise<Browser> } };
+    browser = await chromium.launch();
+    for (const c of CASES) {
+      const port = await freePort();
+      const dir = resolve(`.e2e/lead-4a/${c.id}`);
+      const site = templateById(c.id)!.build({ locales: ['en'] });
+      site.meta.baseUrl = 'https://www.example.com';
+      site.admin.enabled = true;
+      const r = exportPhp(site, { badge: false, admin: true });
+      writeFileMap(dir, r.files);
+      writeFileSync(join(dir, 'router.php'), ROUTER);
+      const server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', dir, join(dir, 'router.php')], { stdio: 'ignore' });
+      const run = { c, site, base: `http://127.0.0.1:${port}`, server, cookie: '' };
+      runs.push(run);
+      for (let i = 0; i < 50; i++) { try { await (await fetch(run.base + '/')).arrayBuffer(); break; } catch { await new Promise((ok) => setTimeout(ok, 100)); } }
+      const csrf = /name="_csrf" value="([a-f0-9]+)"/.exec((await request(run, '/admin/')).text)![1]!;
+      expect((await request(run, '/admin/?p=setup', { _csrf: csrf, token: r.secrets[0]!.value, login: 'owner', password: 'correct horse battery' })).status).toBe(303);
+    }
+  }, 120_000);
+  afterAll(async () => { await browser?.close(); for (const run of runs) run.server.kill(); });
+
+  it.each(CASES.map((c) => [c.id] as const))('%s: the visitor sends the form, the owner sees it in /admin', async (id) => {
+    const run = runs.find((r) => r.c.id === id)!;
+    const page = await browser!.newPage();
+    if (run.c.seed) await page.addInitScript(([k, v]) => { if (!sessionStorage.getItem(k)) sessionStorage.setItem(k, v); }, run.c.seed(run.site));
+    await page.goto(run.base + run.c.path);
+    // The server rejects forms sent faster than 3 s after the page was loaded (anti-spam).
+    await page.waitForTimeout(3200);
+    await run.c.send(page);
+    const csv = (await request(run, '/admin/?p=leads_csv')).text;
+    for (const text of run.c.csv) expect(csv).toContain(text);
+    expect(csv.split('\n').filter((l) => l.includes(run.c.form))).toHaveLength(1);
+  }, 60_000);
+});

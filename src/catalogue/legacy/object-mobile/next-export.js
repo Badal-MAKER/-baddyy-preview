@@ -1,3 +1,4 @@
+import { withLeadClient } from '../../lead-script';
 import { makeObjectRenderer } from './render.js';
 import { objectScript } from './template.js';
 import { objectCSS, objectTheme } from './styles.js';
@@ -12,5 +13,5 @@ export function addObjectMobileToNext(files,site) {
   files.set('lib/core/sections/object-mobile.mjs',"import { h, raw } from '../render/vnode';\nexport const renderObjectMobile = ("+makeObjectRenderer.toString()+")(h,raw,'','');\n");
   files.set('lib/core/sections/object-mobile.d.mts',"import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function renderObjectMobile(section: Section, context: RenderCtx): VNode;\n");
   files.set('app/globals.css',String(files.get('app/globals.css'))+'\n'+objectCSS+objectTheme);
-  files.set('public/site.js',String(files.get('public/site.js'))+'\n;'+objectScript);
+  files.set('public/site.js',String(files.get('public/site.js'))+'\n;'+withLeadClient(objectScript));
 }

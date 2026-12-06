@@ -56,7 +56,9 @@
 - `lead?: { formId }` — у шаблонов, где заявку отправляет собственный скрипт (калькуляторы, бронирование, заказы). `formId` обязан существовать в `site.forms` собранного сайта (проверяет `tests/lead-contract-meta.test.ts`). Шаблонам со штатными формами движка (`data-wb-form`) метка не нужна.
 - `exports?: ('html'|'php'|'next')[]` — поддерживаемые форматы; не указано → все три (`templateExports()`). Узкий список (например, `crumb-field`: `['html','php']`) делает экспорт Next недоступным в UI с честной подписью (Шаг 4b).
 
-Сейчас `lead` задан у: `common-hours`, `dockline` (`property-request`), `volume-studio` (`volume-request`), `fieldstand-exhibits`, `gridform-energy` (`project-request`).
+Сейчас `lead` задан у: `common-hours`, `dockline` (`property-request`), `volume-studio` (`volume-request`), `fieldstand-exhibits`, `gridform-energy` (`project-request`), `field-standard`, `object-mobile` (`order-request`).
+
+**Общая форма заказа** (`src/catalogue/order-form.ts`, `order-request`): `name`, `email`, при доставке `address` и `postcode`, `order` (позиции строками), `total` («Сумма к подтверждению»), `notes`. Онлайн-оплаты нет: на живом сайте кнопка «Отправить заказ», текст «Оплата на сайте не принимается…», без имитации сбоя оплаты; превью студии сохраняет демо-сценарий.
 
 ## 8. Цены и повторный экспорт (решение владельца: вариант A, Шаг 6)
 

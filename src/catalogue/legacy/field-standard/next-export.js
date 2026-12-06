@@ -1,3 +1,4 @@
+import { withLeadClient } from '../../lead-script';
 import { makeFieldRenderer } from './render.js';
 import { fieldScript } from './template.js';
 import { fieldCSS } from './styles.js';
@@ -12,5 +13,5 @@ export function addFieldStandardToNext(files,site) {
   files.set('lib/core/sections/field-standard.mjs',"import { h, raw } from '../render/vnode';\nexport const renderFieldStandard = ("+makeFieldRenderer.toString()+")(h,raw,'','');\n");
   files.set('lib/core/sections/field-standard.d.mts',"import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function renderFieldStandard(section: Section, context: RenderCtx): VNode;\n");
   files.set('app/globals.css',String(files.get('app/globals.css'))+'\n'+fieldCSS);
-  files.set('public/site.js',String(files.get('public/site.js'))+'\n;'+fieldScript);
+  files.set('public/site.js',String(files.get('public/site.js'))+'\n;'+withLeadClient(fieldScript));
 }

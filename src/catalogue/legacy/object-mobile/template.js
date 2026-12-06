@@ -47,10 +47,10 @@ export function objectDraft(L) {
 }
 
 export function registerObjectMobile(core) {
-  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate}=core;
+  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate,lead}=core;
   if(catalogue.some(entry=>entry.id===id))return;
   const original=renderers.hero;
-  const render=makeObjectRenderer(h,raw,objectCSS+objectTheme,objectScript);
+  const render=makeObjectRenderer(h,raw,objectCSS+objectTheme,lead.withClient(objectScript));
   renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):original(section,ctx);
   sections.hero.variants.push(id);
   sections.hero.fields.push(
@@ -60,10 +60,11 @@ export function registerObjectMobile(core) {
     {key:'fieldHeroSecond',label:{en:'Second hero photograph',ru:'Второе фото главного блока'},kind:'image',variants:[id]},
   );
   const template={
-    id,category:'ecommerce',name:{en:'OBJECT MOBILE',ru:'OBJECT MOBILE'},
+    id,category:'ecommerce',lead:{formId:lead.orderFormId},name:{en:'OBJECT MOBILE',ru:'OBJECT MOBILE'},
     description:{en:'Smartphones, exact-model accessory matching, comparison and demo checkout.',ru:'Смартфоны и мобильные аксессуары со сравнением, подбором и демо-заказом.'},
     build(settings) {
-      const site=build(objectDraft,settings);
+      // Lead contract v1: the exported checkout sends the shared order form (no online payment).
+      const site=build(L=>({...objectDraft(L),forms:[lead.orderForm(L,{address:true})]}),settings);
       for(const [name,data] of Object.entries(objectPhotos))site.assets.push({path:photoPath(name),mime:'image/webp',data});
       return validate(site);
     },
