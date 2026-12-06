@@ -20,16 +20,39 @@ export function peekFocus(): FocusTarget | null {
   return pending;
 }
 
-/** Scroll the field into view once its panel has rendered; opens collapsed parents and flashes a ring. */
-export function revealPath(path: string, tries = 12): void {
-  const el = document.querySelector<HTMLElement>(`[data-wb-path="${CSS.escape(path)}"]`);
-  if (!el) { if (tries > 0) setTimeout(() => revealPath(path, tries - 1), 80); return; }
+/** The field for a path, or for its nearest parent (a canvas `cta.label` lives in the `cta` link field). */
+function fieldFor(path: string): HTMLElement | null {
+  for (let p = path; p; p = p.includes('.') ? p.slice(0, p.lastIndexOf('.')) : '') {
+    const el = document.querySelector<HTMLElement>(`[data-wb-path="${CSS.escape(p)}"]`);
+    if (el) return el;
+  }
+  return null;
+}
+
+/** Scroll the field into view once its panel has rendered; opens collapsed parents and flashes a ring.
+ *  `focus: false` only shows it (used while the person types on the canvas, which must keep the caret). */
+export function revealPath(path: string, tries = 12, opts: { focus?: boolean } = {}): void {
+  const el = fieldFor(path);
+  if (!el) { if (tries > 0) setTimeout(() => revealPath(path, tries - 1, opts), 80); return; }
   pending = null;
   for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
   el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  el.classList.remove('wb-focus-flash'); void el.offsetWidth;
   el.classList.add('wb-focus-flash');
   setTimeout(() => el.classList.remove('wb-focus-flash'), 2200);
-  el.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+  if (opts.focus !== false) el.querySelector<HTMLElement>('button, input, textarea, select')?.focus({ preventScroll: true });
+}
+
+// Two-way link between the panel and the canvas: hovering a field outlines what it changes on the page.
+export const HIGHLIGHT_EVENT = 'baddyy:highlight';
+/** `field` is `sectionId|path` (as on the canvas), or null to clear. */
+export function highlightOnCanvas(field: string | null): void {
+  window.dispatchEvent(new CustomEvent(HIGHLIGHT_EVENT, { detail: field }));
+}
+/** The canvas shows a field the person is editing there: the panel scrolls to it without taking focus. */
+export const PEEK_EVENT = 'baddyy:peek';
+export function peekField(path: string): void {
+  window.dispatchEvent(new CustomEvent(PEEK_EVENT, { detail: path }));
 }
 
 // Proportions of each photo's frame as laid out on the canvas (reported by the preview), so cropping

@@ -3,20 +3,77 @@
  * click a section to select it. The iframe never navigates (links are intercepted).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { defaultAssetUrl, detailPages, isObj, renderDocument, setText, type Site } from '../core';
-import { requestFocus, setSlotAspects } from './focus';
+import { defaultAssetUrl, detailPages, duplicateSection, findSection, isObj, moveSection, removeSection, renderDocument, setText, updateSection, type Site } from '../core';
+import { HIGHLIGHT_EVENT, peekField, requestFocus, setSlotAspects } from './focus';
 import { siteCss } from '../export/files';
-import { getState, select, setPanel, toast, update, useApp } from './store';
+import { getState, select, setMode, setPanel, toast, update, useApp } from './store';
 
 const EDITOR_JS = `
 (function(){
-  var sel = null, editing = null;
+  var sel = null, editing = null, cfg = { lang: 'en', pro: false }, bar = null, ebar = null;
   function send(m){ parent.postMessage(Object.assign({ wb: 1 }, m), '*'); }
+  function L(ru, en){ return cfg.lang === 'ru' ? ru : en; }
+  // Small toolbars live in a shadow root, so the site's own CSS never restyles them.
+  var BAR_CSS = ':host{all:initial}div{display:flex;gap:4px;padding:4px;border-radius:10px;background:#0f172a;box-shadow:0 6px 20px rgba(15,23,42,.35);font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button{all:unset;cursor:pointer;color:#fff;padding:7px 9px;border-radius:7px;white-space:nowrap}button:hover,button:focus-visible{background:#4f46e5}button[disabled]{opacity:.45;cursor:default;background:none}';
+  function makeBar(items){
+    var host = document.createElement('div'); host.setAttribute('data-wb-ui', '1');
+    var root = host.attachShadow({ mode: 'open' }); var st = document.createElement('style'); st.textContent = BAR_CSS; root.appendChild(st);
+    var box = document.createElement('div'); box.setAttribute('role', 'toolbar'); root.appendChild(box);
+    items.forEach(function(it){ var b = document.createElement('button'); b.type = 'button'; b.textContent = it[0]; b.title = it[1]; b.setAttribute('aria-label', it[1]); if (it[3]) b.disabled = true; b.addEventListener('mousedown', function(e){ e.preventDefault(); }); b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); it[2](); }); box.appendChild(b); });
+    return host;
+  }
+  function dropBar(){ if (bar) { bar.remove(); bar = null; } }
+  function dropEbar(){ if (ebar) { ebar.remove(); ebar = null; } }
+  function showBar(info){
+    dropBar(); if (!sel || !info) return;
+    var id = sel.getAttribute('data-wb-section');
+    var act = function(a){ return function(){ send({ type: 'act', act: a, id: id }); }; };
+    var items = [['⚙ ' + L('Настройки', 'Settings'), L('Открыть настройки секции', 'Open section settings'), act('props')]];
+    if (!info.layout) {
+      items.push(['↑', L('Секцию выше', 'Move section up'), act('up'), info.first]);
+      items.push(['↓', L('Секцию ниже', 'Move section down'), act('down'), info.last]);
+      items.push(['🙈 ' + L('Скрыть', 'Hide'), L('Скрыть секцию (вернуть — в «Свойствах» или кнопкой ↶)', 'Hide section (bring back in Properties or with ↶)'), act('hide')]);
+      items.push([cfg.pro ? '⧉' : '⧉🔒', cfg.pro ? L('Дублировать секцию', 'Duplicate section') : L('Дублировать — в «Гибкой настройке»', 'Duplicate — in Flexible editing'), act('dup')]);
+      items.push([cfg.pro ? '🗑' : '🗑🔒', cfg.pro ? L('Удалить секцию', 'Delete section') : L('Удалить — в «Гибкой настройке»', 'Delete — in Flexible editing'), act('del')]);
+    }
+    bar = makeBar(items);
+    // Below a fixed or sticky site header that covers the top of this section.
+    var top = 8, hdr = document.querySelector('header');
+    if (hdr && !sel.contains(hdr) && /fixed|sticky/.test(getComputedStyle(hdr).position)) { var hb = hdr.getBoundingClientRect().bottom - sel.getBoundingClientRect().top; if (hb > 0) top = hb + 8; }
+    var k = 1 / (cfg.scale || 1);
+    bar.style.cssText = 'position:absolute;top:' + top + 'px;right:8px;z-index:2147483000;transform:scale(' + k + ');transform-origin:top right';
+    sel.appendChild(bar);
+  }
+  function showEbar(f){
+    dropEbar();
+    var field = f.getAttribute('data-wb-field'); var link = f.closest('a,button');
+    var items = [['⚙ ' + L('В настройках', 'In settings'), L('Показать это поле в панели настроек', 'Show this field in the settings panel'), function(){ send({ type: 'act', act: 'field', field: field }); }]];
+    if (link) items.unshift(['🔗 ' + L('Ссылка', 'Link'), L('Куда ведёт кнопка или ссылка', 'Where the button or link goes'), function(){ send({ type: 'act', act: 'field', field: field }); }]);
+    ebar = makeBar(items);
+    var r = f.getBoundingClientRect();
+    var k = 1 / (cfg.scale || 1);
+    ebar.style.cssText = 'position:absolute;z-index:2147483001;transform:scale(' + k + ');transform-origin:bottom left;left:' + Math.max(4, Math.min(r.left + scrollX, innerWidth - 240 * k)) + 'px;top:' + Math.max(4, r.top + scrollY - 42) + 'px';
+    document.body.appendChild(ebar);
+  }
   function startEdit(f){
     if (editing === f) return;
+    // CSS such as text-transform:uppercase changes what innerText returns; editing shows the real text,
+    // and leaving without a change saves nothing.
+    f.style.textTransform = 'none'; f.__wbOrig = f.innerText;
     editing = f; f.setAttribute('contenteditable', 'plaintext-only'); f.focus();
     var r = document.createRange(); r.selectNodeContents(f); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    send({ type: 'edit-start' });
+    send({ type: 'edit-start', field: f.getAttribute('data-wb-field') });
+    showEbar(f);
+  }
+  var hl = [];
+  function highlight(field){
+    hl.forEach(function(e){ e.classList.remove('wb-hl'); }); hl = [];
+    if (!field) return;
+    var list = document.querySelectorAll('[data-wb-field]');
+    for (var i = 0; i < list.length; i++) { var k = list[i].getAttribute('data-wb-field'); if (k === field || k.indexOf(field + '.') === 0) hl.push(list[i]); }
+    if (!hl.length) { var sec = document.querySelector('[data-wb-section="' + field.split('|')[0] + '"]'); if (sec) hl.push(sec); }
+    hl.forEach(function(e){ e.classList.add('wb-hl'); });
+    if (hl[0]) { var r = hl[0].getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) hl[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   }
   // Keyboard access: every editable text is focusable; Enter or F2 starts editing.
   document.querySelectorAll('[data-wb-field]').forEach(function(f){ if (f.tagName !== 'IMG') { f.setAttribute('tabindex', '0'); f.setAttribute('role', 'textbox'); f.setAttribute('aria-label', 'Edit text'); } });
@@ -26,6 +83,7 @@ const EDITOR_JS = `
     if (f && f.tagName !== 'IMG' && (e.key === 'Enter' || e.key === 'F2')) { e.preventDefault(); e.stopImmediatePropagation(); startEdit(f); var sec = f.closest('[data-wb-section]'); if (sec) send({ type: 'select', id: sec.getAttribute('data-wb-section') }); }
   });
   document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('[data-wb-ui]')) return;
     var a = e.target.closest('a'); if (a) e.preventDefault();
     // A photo opens the place where it is changed (section field or a Data record).
     var img = e.target.closest('img, picture'); if (img && img.tagName === 'PICTURE') img = img.querySelector('img');
@@ -51,16 +109,24 @@ const EDITOR_JS = `
     if (e.key === 'Escape' || (e.key === 'Enter' && !e.shiftKey && !/^(P|DIV|BLOCKQUOTE)$/.test(editing.tagName))) { e.preventDefault(); editing.blur(); }
   });
   document.addEventListener('focusout', function(e){
-    if (editing && e.target === editing) { var f = editing; editing = null; f.removeAttribute('contenteditable'); send({ type: 'commit', field: f.getAttribute('data-wb-field'), value: f.innerText }); }
+    if (editing && e.target === editing) { var f = editing; editing = null; f.removeAttribute('contenteditable'); setTimeout(dropEbar, 150); var v = f.innerText, same = v === f.__wbOrig; f.style.textTransform = ''; send({ type: 'commit', field: f.getAttribute('data-wb-field'), value: v, same: same }); }
   });
   var t; window.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(function(){ send({ type: 'scroll', y: scrollY }); }, 80); });
   window.addEventListener('message', function(e){
     var d = e.data || {}; if (!d.wb) return;
     if (d.type === 'scroll') window.scrollTo(0, d.y);
+    if (d.type === 'cfg') { cfg = d.cfg || cfg; }
     if (d.type === 'select') {
       if (sel) sel.classList.remove('wb-selected');
       sel = d.id ? document.querySelector('[data-wb-section="' + d.id + '"]') : null;
       if (sel) { sel.classList.add('wb-selected'); if (d.reveal) sel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      showBar(d.bar);
+    }
+    if (d.type === 'hl') highlight(d.field);
+    if (d.type === 'flash') {
+      var secs = d.all ? document.querySelectorAll('[data-wb-section]') : (d.ids || []).map(function(id){ return document.querySelector('[data-wb-section="' + id + '"]'); });
+      Array.prototype.forEach.call(secs, function(x){ if (!x) return; x.classList.remove('wb-flash'); void x.offsetWidth; x.classList.add('wb-flash'); setTimeout(function(){ x.classList.remove('wb-flash'); }, 1300); });
+      if (!d.all && secs[0]) { var r = secs[0].getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) secs[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     }
     if (d.type === 'overflow') send({ type: 'overflow', value: document.documentElement.scrollWidth > innerWidth + 1, width: innerWidth });
   });
@@ -70,7 +136,7 @@ const EDITOR_JS = `
   send({ type: 'ready' }); setTimeout(frames, 300);
 })();`;
 
-const EDITOR_CSS = `[data-wb-section] img{cursor:pointer}[data-wb-section] img:hover{outline:3px dashed rgba(99,102,241,.75);outline-offset:-3px}[data-wb-field]{cursor:text}[data-wb-field]:focus-visible{outline:2px solid #6366F1;outline-offset:2px}[data-wb-field]:hover{outline:2px dashed rgba(99,102,241,.6);outline-offset:2px}[contenteditable]{outline:2px solid #6366F1!important;outline-offset:2px;background:rgba(99,102,241,.06)}[data-wb-section]{position:relative}[data-wb-section]:hover{box-shadow:inset 0 0 0 1px rgba(99,102,241,.35)}.wb-selected{box-shadow:inset 0 0 0 2px #6366F1!important}img[data-wb-field]{cursor:pointer}`;
+const EDITOR_CSS = `[data-wb-section] img{cursor:pointer}[data-wb-section] img:hover{outline:3px dashed rgba(99,102,241,.75);outline-offset:-3px}[data-wb-field]{cursor:text}[data-wb-field]:focus-visible{outline:2px solid #6366F1;outline-offset:2px}[data-wb-field]:hover{outline:2px dashed rgba(99,102,241,.6);outline-offset:2px}[contenteditable]{outline:2px solid #6366F1!important;outline-offset:2px;background:rgba(99,102,241,.06)}[data-wb-section]{position:relative}[data-wb-section]:hover{box-shadow:inset 0 0 0 1px rgba(99,102,241,.35)}.wb-selected{box-shadow:inset 0 0 0 2px #6366F1!important}img[data-wb-field]{cursor:pointer}.wb-hl{outline:3px solid #f59e0b!important;outline-offset:3px;background-color:rgba(245,158,11,.12)!important;border-radius:4px}@keyframes wbflash{0%{box-shadow:inset 0 0 0 4px #22c55e,0 0 0 9999px rgba(34,197,94,0)}100%{box-shadow:inset 0 0 0 4px rgba(34,197,94,0)}}.wb-flash{animation:wbflash 1.2s ease-out}`;
 
 /** Where a tapped canvas photo is edited: its section field, a collection record, or nowhere (template art). */
 function openPhoto(site: Site, d: { id?: string; field?: string; src?: string }) {
@@ -100,6 +166,54 @@ function openPhoto(site: Site, d: { id?: string; field?: string; src?: string })
   toast(ru ? 'Это фото — часть оформления шаблона, в редакторе оно не меняется. Тексты и остальные фото секции — в «Свойствах».' : 'This photo is part of the template design and is not edited here. The section’s text and other photos are in Properties.');
 }
 
+/** What the section toolbar on the canvas may offer: shared header/footer only open settings. */
+function barInfo(site: Site, id: string | null) {
+  if (!id) return null;
+  const f = findSection(site, id);
+  if (!f) return null;
+  if (f.loc.where === 'layout') return { layout: true };
+  const list = site.pages[f.loc.pageIndex]!.sections;
+  return { layout: false, first: f.loc.index === 0, last: f.loc.index === list.length - 1 };
+}
+
+/** Sections whose content changed between two versions (for the green flash on the canvas). */
+function changedSections(prev: Site, next: Site): { ids: string[]; all: boolean } {
+  if (JSON.stringify(prev.theme) !== JSON.stringify(next.theme)) return { ids: [], all: true };
+  const map = (x: Site) => new Map([x.layout.header, x.layout.footer, ...x.pages.flatMap((p) => p.sections)].filter((v): v is NonNullable<typeof v> => !!v).map((v) => [v.id, JSON.stringify(v)]));
+  const a = map(prev), b = map(next);
+  const ids = [...b].filter(([id, v]) => a.get(id) !== v).map(([id]) => id);
+  // A section moved: flash the sections whose place changed (content alone did not).
+  prev.pages.forEach((pg, i) => {
+    const was = pg.sections.map((x) => x.id);
+    next.pages[i]?.sections.forEach((x, k) => { if (was.includes(x.id) && was[k] !== x.id && !ids.includes(x.id)) ids.push(x.id); });
+  });
+  return ids.length > 4 ? { ids: [], all: true } : { ids, all: false };
+}
+
+/** Section toolbar actions from the canvas. Duplicate and delete belong to Flexible editing. */
+function canvasAction(act: string, id: string, field?: string) {
+  const st = getState();
+  const site = st.site;
+  if (!site) return;
+  const ru = st.lang === 'ru';
+  const showPanel = () => window.dispatchEvent(new Event('baddyy:show-panel'));
+  if (act === 'field' && field) {
+    const [secId, path] = field.split('|');
+    if (secId && path) { select(secId); setPanel('inspector'); requestFocus({ panel: 'inspector', path }); }
+    return;
+  }
+  if (act === 'props') { select(id); setPanel('inspector'); showPanel(); return; }
+  if (act === 'up' || act === 'down') { update(moveSection(site, id, act === 'up' ? -1 : 1)); return; }
+  if (act === 'hide') {
+    update(updateSection(site, id, { hidden: true })); select(id);
+    toast(ru ? 'Секция скрыта и не попадёт на сайт. Вернуть — галочка «Скрыть секцию» в «Свойствах» или кнопка ↶.' : 'Section hidden; it is left off the site. Bring it back with “Hide section” in Properties or ↶.');
+    return;
+  }
+  if (st.mode !== 'pro') { setMode('pro'); return; }
+  if (act === 'dup') update(duplicateSection(site, id));
+  if (act === 'del') { update(removeSection(site, id)); select(null); toast(ru ? 'Секция удалена. Вернуть — кнопка ↶.' : 'Section deleted. Undo with ↶.'); }
+}
+
 /** Full preview HTML for a page (also used by the responsive QA check). */
 export function previewHtml(pageId: string, editable: boolean): string {
   const s = getState();
@@ -118,6 +232,7 @@ export function Canvas() {
   const sectionId = useApp((s) => s.sectionId);
   const ref = useRef<HTMLIFrameElement>(null);
   const editing = useRef(false);
+  const typing = useRef(false);
   const scrollY = useRef(0);
   const [frozen, setFrozen] = useState<string | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -130,7 +245,30 @@ export function Canvas() {
     return () => ro.disconnect();
   }, []);
 
+  const mode = useApp((s) => s.mode);
+  const lang = useApp((s) => s.lang);
   const html = useMemo(() => (site ? previewHtml(pageId, true) : ''), [site, pageId, locale]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Green flash on what an edit changed (not for text typed on the canvas itself: the person sees it).
+  const prevSite = useRef(site);
+  const flash = useRef<{ ids: string[]; all: boolean } | null>(null);
+  const fromCanvas = useRef(false);
+  useEffect(() => {
+    const prev = prevSite.current;
+    prevSite.current = site;
+    if (!prev || !site || prev === site) return;
+    if (fromCanvas.current) { fromCanvas.current = false; return; }
+    const c = changedSections(prev, site);
+    flash.current = c.all || c.ids.length ? c : null;
+  }, [site]);
+  const post = (m: object) => ref.current?.contentWindow?.postMessage({ wb: 1, ...m }, '*');
+  const scaleRef = useRef(1);
+  const fit = box.w ? Math.min(1, box.w / device) : 1;
+  useEffect(() => { scaleRef.current = fit; post({ type: 'cfg', cfg: { lang, pro: mode === 'pro', scale: fit } }); post({ type: 'select', id: getState().sectionId, bar: barInfo(getState().site!, getState().sectionId) }); }, [mode, lang, fit]);
+  useEffect(() => {
+    const onHl = (e: Event) => post({ type: 'hl', field: (e as CustomEvent<string | null>).detail });
+    window.addEventListener(HIGHLIGHT_EVENT, onHl);
+    return () => window.removeEventListener(HIGHLIGHT_EVENT, onHl);
+  }, []);
 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
@@ -138,18 +276,29 @@ export function Canvas() {
       const d = e.data as { type: string; id?: string; field?: string; value?: string; y?: number };
       const st = getState();
       if (d.type === 'ready') {
-        ref.current?.contentWindow?.postMessage({ wb: 1, type: 'scroll', y: scrollY.current }, '*');
-        ref.current?.contentWindow?.postMessage({ wb: 1, type: 'select', id: st.sectionId }, '*');
+        post({ type: 'cfg', cfg: { lang: st.lang, pro: st.mode === 'pro', scale: scaleRef.current } });
+        post({ type: 'scroll', y: scrollY.current });
+        post({ type: 'select', id: st.sectionId, bar: st.site ? barInfo(st.site, st.sectionId) : null });
+        if (flash.current) { post({ type: 'flash', ...flash.current }); flash.current = null; }
       }
+      if (d.type === 'act' && d.id !== undefined) canvasAction((e.data as { act: string }).act, d.id ?? '', d.field);
+      if (d.type === 'act' && d.id === undefined && d.field) canvasAction('field', '', d.field);
       if (d.type === 'scroll') scrollY.current = d.y ?? 0;
       if (d.type === 'select' && d.id) select(d.id);
       if (d.type === 'frames') setSlotAspects((e.data as { list?: { k: string; w: number; h: number }[] }).list ?? []);
       if (d.type === 'photo' && st.site) openPhoto(st.site, d as { id?: string; field?: string; src?: string });
-      if (d.type === 'edit-start') { editing.current = true; setFrozen(html); }
+      if (d.type === 'edit-start') {
+        editing.current = true; setFrozen(html);
+        const [secId, path] = (d.field ?? '').split('|');
+        if (secId && path) { if (st.sectionId !== secId) select(secId); peekField(path); }
+      }
       if ((d.type === 'text' || d.type === 'commit') && d.field && st.site) {
         const [secId, path] = d.field.split('|');
         if (!secId || !path) return;
         const next = setText(st.site, secId, path, st.locale, (d.value ?? '').replace(/\u00a0/g, ' ').replace(/\n+$/, ''));
+        if (d.type === 'commit' && (e.data as { same?: boolean }).same && !typing.current) { editing.current = false; setFrozen(null); return; }
+        typing.current = d.type === 'text';
+        fromCanvas.current = true;
         if (d.type === 'text') update(next, { transient: true });
         else { editing.current = false; update(next); setFrozen(null); }
       }
@@ -158,7 +307,7 @@ export function Canvas() {
     return () => window.removeEventListener('message', onMsg);
   }, [html]);
 
-  useEffect(() => { ref.current?.contentWindow?.postMessage({ wb: 1, type: 'select', id: sectionId, reveal: true }, '*'); }, [sectionId]);
+  useEffect(() => { const st = getState(); post({ type: 'select', id: sectionId, reveal: true, bar: st.site ? barInfo(st.site, sectionId) : null }); }, [sectionId]);
 
   if (!site) return null;
   // The page is always laid out at the chosen device width (390 / 768 / 1280 px) and scaled to fit,

@@ -9,6 +9,8 @@ import { Badge, Button, Modal, cls } from './ui';
 import { PageDialogs, type PageDialog } from './PageDialogs';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { FOCUS_EVENT } from './focus';
+import { Picto } from './pictos';
+import { ReadinessPill } from './readiness';
 
 const SHOW_PANEL = 'baddyy:show-panel';
 const phone = () => window.matchMedia('(max-width: 767px)').matches;
@@ -45,8 +47,11 @@ function Structure() {
   const [dialog, setDialog] = useState<PageDialog>(null);
   const page = site.pages.find((p) => p.id === pageId) ?? site.pages[0]!;
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
-  const row = (id: string, label: string, sub: string, hidden?: boolean) => (
-    <li key={id}><button type="button" onClick={() => { select(id); if (phone()) window.dispatchEvent(new Event(SHOW_PANEL)); }} className={cls('w-full rounded-lg px-3 py-2 text-left text-sm transition', sectionId === id ? 'bg-indigo-600/25 text-white ring-1 ring-indigo-500/60' : 'text-slate-300 hover:bg-slate-800', hidden && 'opacity-50')}><span className="block truncate">{label}</span><span className="block truncate text-[11px] text-slate-500">{sub}</span></button></li>
+  const row = (id: string, label: string, sub: string, hidden?: boolean, sec?: { variant: string; type: string }) => (
+    <li key={id}><button type="button" onClick={() => { select(id); if (phone()) window.dispatchEvent(new Event(SHOW_PANEL)); }} className={cls('flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm transition', sectionId === id ? 'bg-indigo-600/25 text-white ring-1 ring-indigo-500/60' : 'text-slate-300 hover:bg-slate-800', hidden && 'opacity-50')}>
+      {sec ? <Picto variant={sec.variant} type={sec.type} /> : null}
+      <span className="min-w-0 flex-1"><span className="block truncate">{label}{hidden ? <span className="text-[11px] text-slate-500"> · {T('скрыта', 'hidden')}</span> : null}</span><span className="block truncate text-[11px] text-slate-500">{sub}</span></span>
+    </button></li>
   );
   return (
     <div className="flex flex-col md:h-full">
@@ -72,19 +77,23 @@ function Structure() {
           ))}
         </ul>
         <Button size="sm" variant="ghost" className="mt-1" onClick={() => setPanel('settings')} title={T('Состав и порядок пунктов меню', 'Menu items and their order')}>☰ {T('Меню сайта', 'Site menu')}</Button>
-        {pro ? <Button size="sm" variant="ghost" className="mt-1" onClick={async () => { const name = await workspaceDialog(T('Название страницы', 'Page name'), { text: true }) as string; if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button> : null}
+        {pro ? <Button size="sm" variant="ghost" className="mt-1" onClick={async () => { const name = await workspaceDialog(T('Название страницы', 'Page name'), { text: true }) as string; if (name) { const r = addPage(site, name); update(r.site); setPage(r.id); } }}>+ {T('Страница', 'Page')}</Button>
+          : <Button size="sm" variant="ghost" className="mt-1" onClick={() => setMode('pro')} title={T('Новые страницы — в «Гибкой настройке»', 'New pages — in Flexible editing')}>+ {T('Страница', 'Page')} 🔒</Button>}
       </div>
       <div className="p-3 md:min-h-0 md:flex-1 md:overflow-y-auto">
         <p className="mb-1 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Секции страницы', 'Page sections')}</p>
         <p className="mb-2 text-[11px] text-slate-400">{T('Выберите секцию, чтобы изменить её тексты, фото и видимость в «Свойствах».', 'Pick a section to edit its text, photos and visibility in Properties.')}</p>
         <ul className="space-y-1">
-          {site.layout.header ? row(site.layout.header.id, SECTIONS.header.label[lang], T('общая для всех страниц', 'shared on all pages')) : null}
-          {page.sections.map((s) => row(s.id, SECTIONS[s.type].label[lang], `${isDemo(s) ? `⚑ ${T('демо', 'demo')} · ` : ''}${t(s.props.heading as Record<string, string>, locale) || s.variant}`, s.hidden))}
-          {site.layout.footer ? row(site.layout.footer.id, SECTIONS.footer.label[lang], T('общая для всех страниц', 'shared on all pages')) : null}
+          {site.layout.header ? row(site.layout.header.id, SECTIONS.header.label[lang], T('общая для всех страниц', 'shared on all pages'), false, site.layout.header) : null}
+          {page.sections.map((s) => row(s.id, SECTIONS[s.type].label[lang], `${isDemo(s) ? `⚑ ${T('демо', 'demo')} · ` : ''}${t(s.props.heading as Record<string, string>, locale) || s.variant}`, s.hidden, s))}
+          {site.layout.footer ? row(site.layout.footer.id, SECTIONS.footer.label[lang], T('общая для всех страниц', 'shared on all pages'), false, site.layout.footer) : null}
         </ul>
         {page.sections.length === 0 ? <p className="mt-2 rounded-lg bg-indigo-500/10 p-3 text-xs text-indigo-100">{T('Страница пустая. Начните с секции «Первый экран» — она даёт заголовок H1 и главную кнопку.', 'This page is empty. Start with a “Hero” section — it provides the H1 and the main button.')}</p> : null}
         {pro ? <Button size="sm" className="mt-3 w-full" onClick={() => setAdding(true)}>+ {T('Добавить секцию', 'Add section')}</Button> : (
-          <p className="mt-3 rounded-lg bg-slate-800/60 p-3 text-xs text-slate-300">{T('Простой старт: меняйте тексты, фото, кнопки, порядок и видимость секций. Добавлять и удалять страницы и секции можно в режиме «Гибкая настройка» (тарифы Pro и Studio).', 'Simple start: edit text, photos, buttons, section order and visibility. Adding and removing pages and sections is part of Flexible editing (Pro and Studio plans).')}</p>
+          <>
+            <Button size="sm" variant="secondary" className="mt-3 w-full" onClick={() => setMode('pro')} title={T('Новые секции — в «Гибкой настройке»', 'New sections — in Flexible editing')}>+ {T('Добавить секцию', 'Add section')} 🔒</Button>
+            <p className="mt-2 rounded-lg bg-slate-800/60 p-3 text-xs text-slate-300">{T('Простой старт: меняйте тексты, фото, кнопки, порядок и видимость секций. Функции с 🔒 — в режиме «Гибкая настройка» (тарифы Pro и Studio).', 'Simple start: edit text, photos, buttons, section order and visibility. Features marked 🔒 are in Flexible editing (Pro and Studio plans).')}</p>
+          </>
         )}
       </div>
       {adding && pro ? (
@@ -113,6 +122,9 @@ export function Editor() {
   const lang = useApp((s) => s.lang);
   const saving = useApp((s) => s.saving);
   const [mobileTab, setMobileTab] = useState<'canvas' | 'structure' | 'panel'>('canvas');
+  // Phones: settings open in a sheet under a live strip of the site, so every change is seen at once.
+  const [sheetTall, setSheetTall] = useState(false);
+  const sheet = mobileTab === 'panel';
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
 
   // On a phone the canvas starts at phone width (readable, real breakpoints); the switch stays available.
@@ -145,6 +157,7 @@ export function Editor() {
           ? <Button size="sm" variant="danger" onClick={() => void flushSave()} title={T('Изменения остаются в редакторе. Повторите сохранение.', 'Your changes stay in the editor. Retry saving.')}>{T('Не сохранено — повторить', 'Not saved — retry')}</Button>
           : <Badge tone="slate"><span role="status" aria-live="polite">{saving === 'saving' ? T('сохранение…', 'saving…') : T('сохранено', 'saved')}</span></Badge>}
         <span className="flex-1" />
+        <ReadinessPill onOpen={() => { select(null); setPanel('inspector'); setMobileTab('panel'); }} />
         <div className="flex rounded-lg bg-slate-900 p-0.5 ring-1 ring-slate-800" role="group" aria-label={T('Режим редактирования', 'Editing mode')}>
           <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'beginner' ? 'bg-indigo-600 text-white' : 'text-slate-300')} data-edit-mode="beginner" onClick={() => setMode('beginner')} aria-pressed={mode === 'beginner'} title={T('Тексты, фото, кнопки, темы, порядок и видимость секций', 'Text, photos, buttons, themes, section order and visibility')}>{T('Простой старт', 'Simple start')}</button>
           <button type="button" className={cls('rounded-md px-3 py-1 text-xs font-semibold', mode === 'pro' ? 'bg-indigo-600 text-white' : 'text-slate-300')} data-edit-mode="pro" onClick={() => setMode('pro')} aria-pressed={mode === 'pro'} title={T('Плюс страницы, секции, раскладки, отступы, цвета и JSON. Тарифы Pro и Studio', 'Adds pages, sections, layouts, spacing, colours and JSON. Pro and Studio plans')}>{T('Гибкая настройка', 'Flexible editing')}</button>
@@ -157,10 +170,16 @@ export function Editor() {
         <Button size="sm" variant="ghost" onClick={redo} disabled={!canRedo()} aria-label={T('Повторить', 'Redo')}>↷</Button>
         <Button size="sm" onClick={() => { setPanel('export'); setMobileTab('panel'); }}>{T('Экспорт', 'Export')}</Button>
       </header>
-      <div className="flex min-h-0 flex-1">
+      <div className={cls('flex min-h-0 flex-1', sheet && 'max-md:flex-col')}>
         <aside className={cls('min-h-0 w-full shrink-0 overflow-y-auto border-r border-slate-800 bg-slate-900/40 md:block md:w-64 md:overflow-hidden', mobileTab === 'structure' ? 'block' : 'hidden')}><Structure /></aside>
-        <main className={cls('min-w-0 flex-1 md:block', mobileTab === 'canvas' ? 'block' : 'hidden')}><Canvas /></main>
-        <aside className={cls('w-full shrink-0 flex-col border-l border-slate-800 bg-slate-900/40 md:flex md:w-[360px]', mobileTab === 'panel' ? 'flex' : 'hidden')}>
+        <main className={cls('min-w-0 flex-1 md:block', mobileTab === 'canvas' || sheet ? 'block' : 'hidden', sheet && (sheetTall ? 'max-md:h-[14%] max-md:flex-none' : 'max-md:h-[40%] max-md:flex-none'))}><Canvas /></main>
+        <aside className={cls('w-full shrink-0 flex-col border-l border-slate-800 bg-slate-900/40 md:flex md:w-[360px]', sheet ? 'flex max-md:min-h-0 max-md:flex-1 max-md:rounded-t-2xl max-md:border-l-0 max-md:border-t max-md:bg-slate-900 max-md:shadow-[0_-10px_30px_rgba(0,0,0,.35)]' : 'hidden')}>
+          <div className="flex items-center justify-between gap-2 px-3 pt-2 md:hidden">
+            <button type="button" onClick={() => setSheetTall((v) => !v)} className="flex flex-1 flex-col items-center gap-1 py-1 text-[11px] text-slate-400" aria-expanded={sheetTall}>
+              <span aria-hidden="true" className="h-1.5 w-12 rounded-full bg-slate-600" />{sheetTall ? T('▼ Больше сайта', '▼ More site') : T('▲ Больше настроек', '▲ More settings')}
+            </button>
+            <Button size="sm" variant="ghost" onClick={() => setMobileTab('canvas')} aria-label={T('Закрыть настройки', 'Close settings')}>✕</Button>
+          </div>
           <nav className="flex flex-wrap gap-1 border-b border-slate-800 p-2" aria-label="Panels">
             {PANELS.map((p) => <button key={p.id} type="button" onClick={() => setPanel(p.id)} className={cls('rounded-md px-2 py-1 text-xs font-medium', panel === p.id ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white')} aria-current={panel === p.id ? 'page' : undefined}>{p[lang]}</button>)}
           </nav>
@@ -168,7 +187,7 @@ export function Editor() {
         </aside>
       </div>
       <nav className="grid grid-cols-3 border-t border-slate-800 bg-slate-900 md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }} aria-label="Editor">
-        {([['structure', T('Структура', 'Structure')], ['canvas', T('Холст', 'Canvas')], ['panel', T('Панели', 'Panels')]] as const).map(([id, label]) => <button key={id} type="button" aria-pressed={mobileTab === id} className={cls('py-3 text-xs font-semibold', mobileTab === id ? 'text-indigo-300' : 'text-slate-400')} onClick={() => setMobileTab(id)}>{label}</button>)}
+        {([['structure', T('Структура', 'Structure')], ['canvas', T('Холст', 'Canvas')], ['panel', T('Настройки', 'Settings')]] as const).map(([id, label]) => <button key={id} type="button" aria-pressed={mobileTab === id} className={cls('py-3 text-xs font-semibold', mobileTab === id ? 'text-indigo-300' : 'text-slate-400')} onClick={() => setMobileTab(id)}>{label}</button>)}
       </nav>
     </div>
   );

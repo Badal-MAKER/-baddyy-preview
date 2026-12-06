@@ -24,16 +24,17 @@ export function Button({ variant = 'primary', size = 'md', className, ...p }: Bu
   );
 }
 
-export function Field({ label, hint, children, count }: { label: string; hint?: string; children: (id: string) => ReactNode; count?: { n: number; min?: number; max: number } }) {
+export function Field({ label, hint, children, count, path, warn }: { label: string; hint?: string; children: (id: string) => ReactNode; count?: { n: number; min?: number; max: number }; path?: string; warn?: string }) {
   const id = useId();
   const bad = count && (count.n > count.max || (count.min !== undefined && count.n > 0 && count.n < count.min));
   return (
-    <div className="mb-3">
+    <div className="mb-3 rounded-lg" data-wb-path={path} data-wb-label={path ? label : undefined}>
       <div className="mb-1 flex items-baseline justify-between gap-2">
         <label htmlFor={id} className="text-xs font-semibold text-slate-300">{label}</label>
         {count ? <span className={cls('text-[11px] tabular-nums', bad ? 'text-amber-400' : 'text-slate-500')}>{count.n}/{count.max}</span> : null}
       </div>
       {children(id)}
+      {warn ? <p className="mt-1 text-[11px] leading-snug text-amber-300" role="status">⚠ {warn}</p> : null}
       {hint ? <p className="mt-1 text-[11px] leading-snug text-slate-500">{hint}</p> : null}
     </div>
   );

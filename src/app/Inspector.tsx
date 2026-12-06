@@ -6,15 +6,28 @@ import {
   addBlock, addColumn, BLOCK_KINDS, MAX_COLUMNS, moveBlockInColumn, moveBlockToColumn, readColumns, removeBlock, removeColumn, type Block, type BlockKind,
   confirmDemo, isDemo, defaultAssetUrl,
 } from '../core';
-import { FOCUS_EVENT, peekFocus, revealPath, slotAspect } from './focus';
+import { FOCUS_EVENT, highlightOnCanvas, PEEK_EVENT, peekFocus, revealPath, slotAspect } from './focus';
+import { Picto, layoutName } from './pictos';
+import { ReadinessCard } from './readiness';
 import { CropDialog } from './CropDialog';
-import { getState, select, toast, update, useApp } from './store';
+import { getState, select, setMode, toast, update, useApp } from './store';
 import { Badge, Button, Field, Input, Section as Group, Select, Textarea, cls } from './ui';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
-import { unusedFields } from './field-probe';
+import { fieldOrder, orderFields, unusedFields } from './field-probe';
 
 // One probe per section layout and language: typing in a field does not change which fields a layout reads.
 const probeCache = new Map<string, Set<string>>();
+const orderCache = new Map<string, string[]>();
+
+/** A Simple-start control that lives in Flexible editing: visible with a lock, one tap explains and offers it. */
+function Locked({ text, lang }: { text: string; lang: 'ru' | 'en' }) {
+  return (
+    <button type="button" onClick={() => setMode('pro')} className="mb-2 flex w-full items-center justify-between gap-2 rounded-lg border border-dashed border-slate-700 px-3 py-2 text-left text-xs text-slate-400 hover:border-indigo-400 hover:text-slate-200"
+      title={lang === 'ru' ? 'Доступно в режиме «Гибкая настройка»' : 'Available in Flexible editing'}>
+      <span>🔒 {text}</span><span className="shrink-0 text-[11px] text-indigo-300">{lang === 'ru' ? 'Гибкая настройка' : 'Flexible editing'}</span>
+    </button>
+  );
+}
 
 function lt(v: unknown, locale: string): string { return isObj(v) && typeof v[locale] === 'string' ? (v[locale] as string) : ''; }
 
@@ -76,7 +89,7 @@ function ImageField({ label, value, onChange, site, locale, lang, pro, path }: {
     setCrop({ src: picked.dataUrl, name: picked.name, fresh: true });
   };
   return (
-    <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path}>
+    <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path} data-wb-label={label}>
       <legend className="px-1 text-xs font-semibold text-slate-300">📷 {label}</legend>
       {img && thumb ? (
         <>
@@ -115,6 +128,32 @@ function ImageField({ label, value, onChange, site, locale, lang, pro, path }: {
 
 const clampAspect = (a: number) => Math.min(3, Math.max(0.5, a));
 
+// Recommended lengths (shown as a counter) and examples (shown in empty fields) for common text fields.
+const REC: Record<string, number> = { eyebrow: 40, heading: 70, heading2: 50, subheading: 180, intro: 220, title: 60, name: 50, logoText: 30, text: 300, legal: 160, quote: 280, question: 120, q: 120 };
+const EXAMPLE: Record<string, [string, string]> = {
+  heading: ['Например: Свежая выпечка к завтраку', 'e.g. Fresh bread for breakfast'],
+  heading2: ['Например: каждый день', 'e.g. every day'],
+  subheading: ['Например: Печём с 6 утра и привозим за 30 минут', 'e.g. Baked from 6 am, delivered in 30 minutes'],
+  eyebrow: ['Например: Пекарня в центре', 'e.g. Downtown bakery'],
+  intro: ['Одно-два предложения о том, что в этом блоке', 'One or two sentences about this block'],
+  title: ['Коротко: что это', 'In brief: what it is'],
+  text: ['Коротко о главном', 'The key point in brief'],
+  body: ['Расскажите о себе: чем занимаетесь, для кого и почему вам доверяют', 'Who you are, who you serve and why people trust you'],
+  logoText: ['Название компании', 'Company name'],
+  phone: ['+7 900 000-00-00', '+1 555 000 0000'],
+  legal: ['© 2026 Ваша компания', '© 2026 Your company'],
+};
+const SHORT_KEYS = new Set(['heading', 'heading2', 'title', 'logoText', 'eyebrow', 'name']);
+
+/** A warning when a short text will not sit well on a phone screen (≈360 px). */
+function phoneWarn(key: string, v: string, lang: 'ru' | 'en'): string | undefined {
+  if (!SHORT_KEYS.has(key) || !v) return undefined;
+  const longest = Math.max(...v.split(/\s+/).map((w) => w.length));
+  if (longest > 14) return lang === 'ru' ? 'Длинное слово может не поместиться в строку на телефоне.' : 'A long word may not fit on one line on phones.';
+  if (key.startsWith('heading') && v.length > 70) return lang === 'ru' ? 'На телефоне такой заголовок займёт много строк — короче читается лучше.' : 'On phones this heading takes many lines; shorter reads better.';
+  return undefined;
+}
+
 export function FieldEditor({ def, value, onChange, site, locale, lang, pro, path }: { def: FieldDef; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean; path?: string }) {
   const label = def.label[lang];
   if (def.pro && !pro) return null;
@@ -122,31 +161,34 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
     case 'text':
     case 'textarea': {
       const v = lt(value, locale);
+      const max = def.max ?? REC[def.key];
+      const ex = EXAMPLE[def.key];
+      const placeholder = ex ? (lang === 'ru' ? ex[0] : ex[1]) : undefined;
       return (
-        <Field label={label} count={def.max ? { n: v.length, max: def.max } : undefined}>
+        <Field label={label} path={path} count={max ? { n: v.length, max } : undefined} warn={phoneWarn(def.key, v, lang)}>
           {(id) => def.kind === 'text'
-            ? <Input id={id} value={v} onChange={(e) => onChange({ ...(isObj(value) ? value : {}), [locale]: e.target.value })} />
-            : <Textarea id={id} value={v} onChange={(e) => onChange({ ...(isObj(value) ? value : {}), [locale]: e.target.value })} />}
+            ? <Input id={id} value={v} placeholder={placeholder} onChange={(e) => onChange({ ...(isObj(value) ? value : {}), [locale]: e.target.value })} />
+            : <Textarea id={id} value={v} placeholder={placeholder} onChange={(e) => onChange({ ...(isObj(value) ? value : {}), [locale]: e.target.value })} />}
         </Field>
       );
     }
     case 'number':
-      return <Field label={label}>{(id) => <Input id={id} type="number" value={typeof value === 'number' ? value : ''} onChange={(e) => onChange(e.target.value === '' ? undefined : Number(e.target.value))} />}</Field>;
+      return <Field label={label} path={path}>{(id) => <Input id={id} type="number" value={typeof value === 'number' ? value : ''} onChange={(e) => onChange(e.target.value === '' ? undefined : Number(e.target.value))} />}</Field>;
     case 'boolean':
-      return <label className="mb-3 flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={value === true} onChange={(e) => onChange(e.target.checked)} />{label}</label>;
+      return <label className="mb-3 flex items-center gap-2 text-sm text-slate-200" data-wb-path={path} data-wb-label={label}><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={value === true} onChange={(e) => onChange(e.target.checked)} />{label}</label>;
     case 'icon':
-      return <Field label={label}>{(id) => <Select id={id} value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)}>{Object.keys(ICONS).map((k) => <option key={k}>{k}</option>)}</Select>}</Field>;
+      return <Field label={label} path={path}>{(id) => <Select id={id} value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)}>{Object.keys(ICONS).map((k) => <option key={k}>{k}</option>)}</Select>}</Field>;
     case 'collection':
-      return <Field label={label}>{(id) => <Select id={id} value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)}>{site.collections.map((c) => <option key={c.id} value={c.id}>{lt(c.label, locale) || c.id}</option>)}</Select>}</Field>;
+      return <Field label={label} path={path}>{(id) => <Select id={id} value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)}>{site.collections.map((c) => <option key={c.id} value={c.id}>{lt(c.label, locale) || c.id}</option>)}</Select>}</Field>;
     case 'form':
-      return <Field label={label}>{(id) => <Select id={id} value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)}>{site.forms.map((f) => <option key={f.id}>{f.id}</option>)}</Select>}</Field>;
+      return <Field label={label} path={path}>{(id) => <Select id={id} value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)}>{site.forms.map((f) => <option key={f.id}>{f.id}</option>)}</Select>}</Field>;
     case 'link': {
       const l = isObj(value) ? value : { label: {}, href: '' };
       const pages = site.pages.map((p) => (p.slug ? `/${p.slug}` : '/'));
       return (
-        <fieldset className="mb-3 rounded-lg border border-slate-800 p-3">
-          <legend className="px-1 text-xs font-semibold text-slate-300">{label}</legend>
-          <Field label={lang === 'ru' ? 'Текст' : 'Label'} count={{ n: lt(l.label, locale).length, max: 40 }}>{(id) => <Input id={id} value={lt(l.label, locale)} onChange={(e) => onChange({ ...l, label: { ...(isObj(l.label) ? l.label : {}), [locale]: e.target.value } })} />}</Field>
+        <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path} data-wb-label={label}>
+          <legend className="px-1 text-xs font-semibold text-slate-300">🔘 {label}</legend>
+          <Field label={lang === 'ru' ? 'Текст на кнопке' : 'Button text'} count={{ n: lt(l.label, locale).length, max: 40 }}>{(id) => <Input id={id} value={lt(l.label, locale)} placeholder={lang === 'ru' ? 'Например: Записаться' : 'e.g. Book now'} onChange={(e) => onChange({ ...l, label: { ...(isObj(l.label) ? l.label : {}), [locale]: e.target.value } })} />}</Field>
           <Field label={lang === 'ru' ? 'Куда ведёт' : 'Destination'}>{(id) => (
             <>
               <Input id={id} list={`${id}-pages`} value={typeof l.href === 'string' ? l.href : ''} onChange={(e) => onChange({ ...l, href: e.target.value })} placeholder="/contact, #section, https://…" />
@@ -163,10 +205,10 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
       const list = Array.isArray(value) ? (value as unknown[]) : [];
       const max = def.maxItems ?? 12;
       return (
-        <fieldset className="mb-3 rounded-lg border border-slate-800 p-3">
+        <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path} data-wb-label={label}>
           <legend className="px-1 text-xs font-semibold text-slate-300">{label} <span className="text-slate-500">({list.length}/{max})</span></legend>
           {list.map((item, i) => (
-            <details key={i} className="mb-2 rounded-lg bg-slate-950/60 ring-1 ring-slate-800" open={list.length <= 2}>
+            <details key={i} className="mb-2 rounded-lg bg-slate-950/60 ring-1 ring-slate-800" open={list.length <= 2} data-wb-path={path ? `${path}.${i}` : undefined} data-wb-label={`${label} ${i + 1}`}>
               <summary className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-xs text-slate-300">
                 <span className="truncate">{i + 1}. {lt(isObj(item) ? (item.title ?? item.name ?? item.q ?? item.label ?? item.question ?? item.value ?? item.quote) : null, locale) || '—'}</span>
                 <span className="flex gap-1">
@@ -263,11 +305,14 @@ export function Inspector() {
   const pro = mode === 'pro';
   const found = sectionId ? findSection(site, sectionId) : undefined;
   const [json, setJson] = useState<{ id: string; text: string; error?: string } | null>(null);
+  const [crumbState, setCrumb] = useState<{ sec: string; path: string; label: string } | null>(null);
   useEffect(() => {
     const go = () => { const f = peekFocus(); if (f?.panel === 'inspector') revealPath(f.path); };
+    const peek = (e: Event) => revealPath((e as CustomEvent<string>).detail, 12, { focus: false });
     go();
     window.addEventListener(FOCUS_EVENT, go);
-    return () => window.removeEventListener(FOCUS_EVENT, go);
+    window.addEventListener(PEEK_EVENT, peek);
+    return () => { window.removeEventListener(FOCUS_EVENT, go); window.removeEventListener(PEEK_EVENT, peek); highlightOnCanvas(null); };
   }, [sectionId]);
   if (!found) return <EditGuide lang={lang} pro={pro} />;
   const s = found.section;
@@ -283,22 +328,48 @@ export function Inspector() {
     if (probeCache.size > 200) probeCache.clear();
     probeCache.set(probeKey, unused);
   }
-  const fields = meta.fields.filter((f) => (!f.variants || f.variants.includes(s.variant)) && !unused.has(f.key));
+  let order = orderCache.get(probeKey);
+  if (!order) {
+    const page = found.loc.where === 'page' ? site.pages[found.loc.pageIndex]! : (site.pages.find((p) => p.id === getState().pageId) ?? site.pages[0]!);
+    order = fieldOrder(site, page, s, meta.fields, locale);
+    if (orderCache.size > 200) orderCache.clear();
+    orderCache.set(probeKey, order);
+  }
+  const fields = orderFields(meta.fields.filter((f) => (!f.variants || f.variants.includes(s.variant)) && !unused.has(f.key)), order);
+  const crumb = crumbState?.sec === s.id ? crumbState : null;
+  const pageOf = found.loc.where === 'page' ? site.pages[found.loc.pageIndex]! : (site.pages.find((p) => p.id === getState().pageId) ?? site.pages[0]!);
+  // Hovering or focusing a field outlines on the canvas exactly what it changes.
+  const track = (el: EventTarget | null) => {
+    const f = (el as HTMLElement | null)?.closest?.('[data-wb-path]') as HTMLElement | null;
+    const path = f?.getAttribute('data-wb-path');
+    if (!f || !path) return;
+    if (crumb?.path !== path) setCrumb({ sec: s.id, path, label: f.getAttribute('data-wb-label') ?? '' });
+    highlightOnCanvas(`${s.id}|${path}`);
+  };
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const myNotes = notes.filter((n) => n.path.includes(s.id) || (found.loc.where === 'page' && n.path.startsWith(`pages.${found.loc.pageIndex}.sections.${found.loc.index}`)));
 
   return (
-    <div>
+    <div onMouseOver={(e) => track(e.target)} onFocus={(e) => track(e.target)} onMouseLeave={() => highlightOnCanvas(null)}>
+      <nav aria-label={T('Где вы сейчас', 'Where you are')} className="flex flex-wrap items-center gap-1 border-b border-slate-800 px-4 pt-3 text-[11px] text-slate-400">
+        <button type="button" className="rounded px-1 hover:bg-slate-800 hover:text-white" onClick={() => select(null)} title={T('Все секции страницы', 'All sections of the page')}>{found.loc.where === 'layout' ? T('Все страницы', 'All pages') : (lt(pageOf.title, locale) || T('Главная', 'Home'))}</button>
+        <span aria-hidden="true">›</span>
+        <button type="button" className={cls('rounded px-1 hover:bg-slate-800 hover:text-white', !crumb && 'font-semibold text-slate-200')} onClick={(e) => { setCrumb(null); (e.currentTarget.closest('.overflow-y-auto') as HTMLElement | null)?.scrollTo({ top: 0, behavior: 'smooth' }); }}>{meta.label[lang]}</button>
+        {crumb?.label ? <><span aria-hidden="true">›</span><span className="max-w-[45%] truncate font-semibold text-slate-200" aria-current="location">{crumb.label}</span></> : null}
+      </nav>
       <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
-        <div><p className="text-sm font-semibold text-white">{meta.label[lang]}</p><p className="text-[11px] text-slate-500">{found.loc.where === 'layout' ? T('Общая для всех страниц', 'Shared on all pages') : pro ? `${s.type} · ${s.id}` : T('Секция страницы', 'Page section')}</p></div>
+        <div className="flex min-w-0 items-center gap-2"><Picto variant={s.variant} type={s.type} /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white">{meta.label[lang]}</p><p className="text-[11px] text-slate-500">{found.loc.where === 'layout' ? T('Общая для всех страниц', 'Shared on all pages') : pro ? `${s.type} · ${s.id}` : T('Секция страницы', 'Page section')}</p></div></div>
         {found.loc.where === 'page' ? (
-          <div className="flex gap-1">
+          <div className="flex shrink-0 gap-1">
             <Button size="sm" variant="ghost" aria-label={T('Секцию выше', 'Move section up')} title={T('Секцию выше', 'Move section up')} onClick={() => update(moveSection(site, s.id, -1))}>↑</Button>
             <Button size="sm" variant="ghost" aria-label={T('Секцию ниже', 'Move section down')} title={T('Секцию ниже', 'Move section down')} onClick={() => update(moveSection(site, s.id, 1))}>↓</Button>
             {pro ? <>
               <Button size="sm" variant="ghost" aria-label={T('Дублировать секцию', 'Duplicate section')} title={T('Дублировать секцию', 'Duplicate section')} onClick={() => update(duplicateSection(site, s.id))}>⧉</Button>
               <Button size="sm" variant="ghost" aria-label={T('Удалить секцию', 'Delete section')} title={T('Удалить секцию (можно отменить ↶)', 'Delete section (undo with ↶)')} onClick={() => { update(removeSection(site, s.id)); select(null); }}>🗑</Button>
-            </> : null}
+            </> : <>
+              <Button size="sm" variant="ghost" onClick={() => setMode('pro')} aria-label={T('Дублировать секцию — в «Гибкой настройке»', 'Duplicate section — in Flexible editing')} title={T('Дублировать — в «Гибкой настройке»', 'Duplicate — in Flexible editing')}>⧉🔒</Button>
+              <Button size="sm" variant="ghost" onClick={() => setMode('pro')} aria-label={T('Удалить секцию — в «Гибкой настройке»', 'Delete section — in Flexible editing')} title={T('Удалить — в «Гибкой настройке»', 'Delete — in Flexible editing')}>🗑🔒</Button>
+            </>}
           </div>
         ) : null}
       </div>
@@ -310,8 +381,21 @@ export function Inspector() {
       ) : null}
       {myNotes.length ? <div className="space-y-1 border-b border-slate-800 px-4 py-3">{myNotes.slice(0, 6).map((n, i) => <p key={i} className={cls('text-[11px]', n.level === 'fixed' ? 'text-emerald-300' : 'text-amber-300')}>{n.level === 'fixed' ? '✓' : '!'} {n.message}</p>)}</div> : null}
       <Group title={lang === 'ru' ? 'Содержимое' : 'Content'}>
-        <p className="mb-3 text-[11px] text-slate-400">{T('Изменения сразу видны на холсте. Текст можно править и прямо на холсте — кликните по нему.', 'Changes show on the canvas at once. You can also click any text on the canvas to edit it there.')}</p>
-        {pro && layouts.length > 1 ? <Field label={lang === 'ru' ? 'Вариант раскладки' : 'Layout variant'} hint={T('Меняет расположение блоков. Тексты и фото сохраняются.', 'Changes how blocks are arranged. Text and photos are kept.')}>{(id) => <Select id={id} value={s.variant} onChange={(e) => set({ variant: e.target.value })}>{layouts.map((v) => <option key={v} value={v}>{variantName(v, s.variant, lang)}</option>)}</Select>}</Field> : null}
+        <p className="mb-3 text-[11px] text-slate-400">{T('Поля идут в том же порядке, что на странице. Наведите на поле — на холсте подсветится то, что оно меняет. Текст можно править и прямо на холсте.', 'Fields follow the order of the page. Hover a field and the canvas outlines what it changes. You can also edit text right on the canvas.')}</p>
+        {layouts.length > 1 ? (pro ? (
+          <div className="mb-3">
+            <p className="mb-1 text-xs font-semibold text-slate-300">{T('Раскладка', 'Layout')}</p>
+            <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label={T('Раскладка секции', 'Section layout')}>
+              {layouts.map((v) => (
+                <button key={v} type="button" role="radio" aria-checked={s.variant === v} onClick={() => set({ variant: v })} title={variantName(v, s.variant, lang)}
+                  className={cls('flex flex-col items-center gap-1 rounded-lg p-1.5 text-[10px] leading-tight ring-1', s.variant === v ? 'bg-indigo-600/20 text-white ring-indigo-500' : 'text-slate-400 ring-slate-800 hover:ring-slate-600')}>
+                  <Picto variant={v} type={s.type} className="h-9 w-14" /><span className="line-clamp-2 text-center">{layoutName(v, lang)}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-1 text-[11px] text-slate-500">{T('Меняет расположение блоков. Тексты и фото сохраняются.', 'Changes how blocks are arranged. Text and photos are kept.')}</p>
+          </div>
+        ) : <Locked lang={lang} text={T(`Другая раскладка секции (${layouts.length} варианта)`, `Another section layout (${layouts.length} options)`)} />) : null}
         {fields.map((f) => <FieldEditor key={f.key} path={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
       </Group>
       <Group title={lang === 'ru' ? 'Оформление' : 'Style'}>
@@ -326,6 +410,7 @@ export function Inspector() {
         ) : null}
         <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={s.hidden} onChange={(e) => set({ hidden: e.target.checked })} />{lang === 'ru' ? 'Скрыть секцию' : 'Hide section'}</label>
         <p className="mb-3 mt-1 text-[11px] text-slate-400">{T('Скрытая секция остаётся в проекте, но не попадает на сайт. Снимите галочку, чтобы вернуть.', 'A hidden section stays in the project but is left off the site. Untick to bring it back.')}</p>
+        {!pro ? <div className="mt-3"><Locked lang={lang} text={T('Отступы, выравнивание, колонки, уровень заголовка', 'Spacing, alignment, columns, heading level')} /><Locked lang={lang} text={T('Скрыть секцию только на телефоне', 'Hide the section on phones only')} /></div> : null}
         {pro ? <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={!!s.style.responsive?.phone?.hidden} onChange={(e) => set({ style: { ...s.style, responsive: { ...s.style.responsive, phone: { ...s.style.responsive?.phone, hidden: e.target.checked || undefined } } } })} />{lang === 'ru' ? 'Скрыть на телефоне' : 'Hide on phones'}</label> : null}
       </Group>
       {pro ? (
@@ -367,7 +452,8 @@ function variantName(v: string, current: string, lang: 'ru' | 'en'): string {
 function EditGuide({ lang, pro }: { lang: 'ru' | 'en'; pro: boolean }) {
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const steps: [string, string, string][] = [
-    ['✏️', T('Текст', 'Text'), T('Нажмите на любой текст на холсте и печатайте. Готово — нажмите в стороне.', 'Tap any text on the canvas and type. Tap elsewhere when done.')],
+    ['✏️', T('Текст', 'Text'), T('Нажмите на любой текст на холсте и печатайте. Готово — нажмите в стороне. Справа подсветится поле этого текста.', 'Tap any text on the canvas and type. Tap elsewhere when done. Its field lights up in the panel.')],
+    ['🧰', T('Панель у секции', 'Section toolbar'), T('У выбранной секции на холсте появляется панель: настройки, выше и ниже, скрыть.', 'A selected section gets a toolbar on the canvas: settings, up and down, hide.')],
     ['📷', T('Фото', 'Photos'), T('Нажмите на фото на холсте — откроется поле с кнопками «Заменить фото» и «Удалить фото».', 'Tap a photo on the canvas — its field opens with Replace photo and Remove photo.')],
     ['☰', T('Секции', 'Sections'), T('Список «Секции страницы» (на телефоне — вкладка «Структура»): выберите секцию, чтобы поменять порядок, кнопки или скрыть её.', 'The Page sections list (on phones, the Structure tab): pick a section to reorder it, edit buttons or hide it.')],
     ['🗂', T('Карточки и каталог', 'Cards and catalogue'), T('Товары, проекты, услуги и новости — во вкладке «Данные». Нажатие на фото карточки откроет её запись.', 'Products, projects, services and news live in Data. Tapping a card photo opens its record.')],
@@ -377,6 +463,7 @@ function EditGuide({ lang, pro }: { lang: 'ru' | 'en'; pro: boolean }) {
   if (pro) steps.splice(3, 0, ['➕', T('Страницы и секции', 'Pages and sections'), T('В «Структуре»: «+ Страница», «+ Добавить секцию», копирование и удаление. Раскладки и отступы — в свойствах секции.', 'In Structure: + Page, + Add section, duplicate and delete. Layouts and spacing are in section properties.')]);
   return (
     <div className="p-4">
+      <ReadinessCard />
       <p className="mb-1 text-sm font-semibold text-white">{T('Как менять сайт', 'How to edit your site')}</p>
       <p className="mb-3 text-xs text-slate-400">{T('Выберите секцию на холсте или в списке — здесь появятся её поля. Всё сохраняется само, любое действие отменяется кнопкой ↶.', 'Pick a section on the canvas or in the list and its fields appear here. Everything saves itself; undo anything with ↶.')}</p>
       <ol className="space-y-2">

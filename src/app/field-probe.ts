@@ -32,3 +32,33 @@ export function unusedFields(site: Site, page: Page, section: Section, fields: r
   }
   return unused;
 }
+
+/**
+ * Text, link and photo fields in the order they appear on the page (top to bottom), so the panel reads like
+ * the section. One render with every marker at once; fields that never appear keep their place at the end.
+ */
+export function fieldOrder(site: Site, page: Page, section: Section, fields: readonly FieldDef[], locale: string): string[] {
+  try {
+    const ctx = createCtx(site, page, { target: 'preview', locale, assetUrl: defaultAssetUrl(site, 'preview') });
+    const props = { ...section.props };
+    const markers = new Map<string, string>();
+    fields.forEach((def, i) => {
+      if (!PROBED.has(def.kind) || def.key.includes('.')) return;
+      const marker = `wborder${i}q${def.key.length}z`;
+      markers.set(def.key, marker);
+      props[def.key] = probeValue(def, marker, locale, section.props[def.key]);
+    });
+    const html = toHtml(renderSection({ ...section, hidden: false, props }, ctx));
+    return [...markers].map(([key, m]) => [key, html.indexOf(m)] as const).filter(([, at]) => at >= 0).sort((a, b) => a[1] - b[1]).map(([key]) => key);
+  } catch {
+    return [];
+  }
+}
+
+/** Reorder fields: the probed ones take the page order in the slots they already occupy; the rest stay put. */
+export function orderFields<T extends { key: string }>(fields: T[], order: string[]): T[] {
+  const rank = new Map(order.map((k, i) => [k, i]));
+  const ranked = fields.filter((f) => rank.has(f.key)).sort((a, b) => rank.get(a.key)! - rank.get(b.key)!);
+  let next = 0;
+  return fields.map((f) => (rank.has(f.key) ? ranked[next++]! : f));
+}
