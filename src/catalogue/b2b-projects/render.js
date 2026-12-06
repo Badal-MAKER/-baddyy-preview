@@ -45,7 +45,7 @@ export function makeProjectRenderer(h, raw, styles, script) {
     const button = (label,attrs={}) => h('button',{type:'button',class:'bp-action',...attrs},label);
     const output = key => h('div',{'data-bp-output':key});
     const status = () => h('p',{role:'status','aria-live':'polite','data-bp-status':'',class:'bp-status'});
-    const footLabel = L('Demonstration · no real orders or messages','Демонстрация · без реальных заказов и отправок');
+    const footLabel = lead ? L('Sample prices and estimates','Примерные цены и расчёты') : L('Demonstration · no real orders or messages','Демонстрация · без реальных заказов и отправок');
     const viewLink = (key,row) => parent[key]+'-'+row.id;
     const area = row => Number(row.width)*Number(row.depth);
     const details = rows => h('dl',{class:'bp-facts'},...rows.map(([label,value])=>tag('div','',h('dt',null,label),h('dd',null,value))));
@@ -171,7 +171,7 @@ export function makeProjectRenderer(h, raw, styles, script) {
         status(),h('button',{type:'submit',class:'bp-action'},lead?L('Send request','Отправить заявку'):labelFor('submit',L('Send demo request','Отправить демо-заявку'))))));
     const faq = () => box(
       ...[[L('Is this a real quotation?','Это настоящее предложение?'),L('The site models the workflow with sample data. It does not send orders or emails.','Сайт показывает сценарий на примерах. Заказы и письма не отправляются.')],
-        [L('How do I revisit a project?','Как вернуться к проекту?'),L('Open the workspace to view demo requests and reuse their inputs.','Откройте кабинет, чтобы просмотреть демо-заявки и использовать их параметры.')],
+        [L('How do I revisit a project?','Как вернуться к проекту?'),lead?L('Open the workspace to view requests sent from this device and reuse their inputs.','Откройте кабинет, чтобы просмотреть заявки, отправленные с этого устройства, и использовать их параметры.'):L('Open the workspace to view demo requests and reuse their inputs.','Откройте кабинет, чтобы просмотреть демо-заявки и использовать их параметры.')],
         [L('What happens when inputs change?','Что произойдёт при изменении данных?'),L('The current draft is updated. Previously submitted requests retain their original snapshot.','Черновик обновится. Отправленные заявки сохранят первоначальные данные.')]]
         .map(([question,answer])=>h('details',null,h('summary',null,question),h('p',null,answer))),
       action(requestSlug,L('Open contact form','Открыть форму связи')));

@@ -126,7 +126,7 @@ export function makePropertyRenderer(h, raw, styles, script) {
       [t('Does a match certify the building?','Совпадение подтверждает пригодность здания?'),t('No. The check compares entered values with illustrative listing data.','Нет. Проверка сопоставляет требования с иллюстративными данными объявления.')],
       [t('How do I ask about an unknown value?','Как уточнить неизвестный параметр?'),t('Add the item to the broker questions and open a tour request.','Добавьте параметр в вопросы брокеру и откройте заявку на осмотр.')],
     ]:[
-      [t('Does a request hold my apartment?','Заявка резервирует квартиру?'),t('No. The confirmation records your demo request only.','Нет. Подтверждение фиксирует только демонстрационный запрос.')],
+      [t('Does a request hold my apartment?','Заявка резервирует квартиру?'),lead?t('No. A request is not a booking: we confirm availability by email.','Нет. Заявка — не бронирование: доступность мы подтвердим по электронной почте.'):t('No. The confirmation records your demo request only.','Нет. Подтверждение фиксирует только демонстрационный запрос.')],
       [t('What happens when a day is busy?','Что будет, если день занят?'),t('Compare a continuous alternative in this home or an available home on your dates.','Сравните свободный непрерывный период в этой квартире или другой объект на ваши даты.')],
     ];
     const pages={
@@ -149,7 +149,7 @@ export function makePropertyRenderer(h, raw, styles, script) {
       confirmation:()=>panel(out('confirmation'),action(account,t('Open request history','Открыть историю заявок'))),
       account:()=>panel(out('history'),out('status'),link('contact',t('Get support','Связаться с поддержкой'))),
       help:()=>panel(...questions.map(([question,answer])=>h('details',null,h('summary',null,question),h('p',null,answer))),action('contact',t('Contact support','Связаться с поддержкой'))),
-      contact:()=>panel(out('context'),h('p',null,t('Use the demo request form to attach the current selection or reference.','Используйте демо-форму, чтобы приложить подборку или номер заявки.')),action('request',t('Open request form','Открыть форму заявки'))),
+      contact:()=>panel(out('context'),h('p',null,lead?t('Use the request form to attach the current selection or reference.','Используйте форму заявки, чтобы приложить подборку или номер заявки.'):t('Use the demo request form to attach the current selection or reference.','Используйте демо-форму, чтобы приложить подборку или номер заявки.')),action('request',t('Open request form','Открыть форму заявки'))),
       guide:()=>grid(panel(h('h2',null,t('1. Choose your dates','1. Выберите даты')),action('dates',t('Open calendar','Открыть календарь'))),
         panel(h('h2',null,t('2. Review your estimate','2. Проверьте стоимость')),action('cost',t('Open breakdown','Открыть разбивку'))),
         panel(h('h2',null,t('3. Send a request','3. Отправьте запрос')),action('request',t('Start request','Открыть форму')))),
@@ -161,7 +161,7 @@ export function makePropertyRenderer(h, raw, styles, script) {
     const alternate=(other===ctx.site.meta.defaultLocale?'':'/'+other)+(slug?'/'+slug:'')+(ctx.target==='next'&&slug?'':'/');
     const links=()=>ctx.site.navigation.map(item=>h('a',{href:ctx.href(item.href)},ctx.str(item.label)));
     const photoFree=({image:_image,gallery:_gallery,plan:_plan,...item})=>item;
-    const cfg={id,projectId:ctx.site.id,locale:ctx.locale,view, list, feature, account, item:p.propertyItem,
+    const cfg={id,projectId:ctx.site.id,locale:ctx.locale,live:!!lead,view, list, feature, account, item:p.propertyItem,
       rows:rows.map(photoFree),locations:locations.map(photoFree),currency,labels,
       status:['received','review','alternative','confirmed','closed'].map(key=>ctx.str(rules[key])),
       urls:Object.fromEntries(ctx.site.pages.map(page=>[page.slug,linkPath(page.slug)])),

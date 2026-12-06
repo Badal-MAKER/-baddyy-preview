@@ -182,7 +182,8 @@ function mount(root) {
     const out=$('[data-vs-confirmation]');
     if(!out) return;
     const request=state.requests.find(x=>x.id===params.get('id'))||state.requests[0];
-    if(!request){ out.replaceChildren(create('p',tr('No demo requests yet.','Демо-заявок пока нет.')));return; }
+    if(!request){ out.replaceChildren(create('p',cfg.live?tr('No requests yet.','Заявок пока нет.'):tr('No demo requests yet.','Демо-заявок пока нет.')));return; }
+    if(request.sent){out.replaceChildren(create('h2',request.id+' · '+tr('Request sent','Заявка отправлена')),create('p',request.studioName+' · '+request.shift.date+' · '+request.shift.start),create('p',tr('We will reply by email.','Мы ответим по электронной почте.')));return;}
     const demoEmail=create('details');
     demoEmail.append(create('summary',tr('Demo email preview','Предпросмотр демо-письма')),
       create('p',tr('Subject: Volume Studio request','Тема: заявка Volume Studio')+' '+request.id),
@@ -201,7 +202,7 @@ function mount(root) {
     const out=$('[data-vs-history]');
     if(!out) return;
     const requests=out.dataset.vsHistory==='recent'?state.requests.slice(0,3):state.requests;
-    if(!requests.length){out.append(create('p',tr('No demo requests on this device.','На этом устройстве пока нет демо-заявок.')));return;}
+    if(!requests.length){out.append(create('p',cfg.live?tr('No requests on this device yet.','На этом устройстве пока нет заявок.'):tr('No demo requests on this device.','На этом устройстве пока нет демо-заявок.')));return;}
     for(const r of requests){
       const card=create('article',null,{class:'vs-card'});
       card.append(create('h2',r.id+' · '+statusLabel(r.status)),create('p',r.studioName+' · '+r.shift.date+' · '+money(r.total)),
@@ -249,7 +250,7 @@ function mount(root) {
       if(button?.disabled)return;
       if(button)button.disabled=true;
       msg(tr('Sending…','Отправка…'));
-      sending.then(()=>{if(button)button.disabled=false;finishRequest();}).catch(error=>{
+      sending.then(()=>{if(button)button.disabled=false;finishRequest(true);}).catch(error=>{
         if(button)button.disabled=false;
         msg(error.message==='off'
           ?tr('This form is not connected yet. Please contact us by email or phone.','Форма пока не подключена. Свяжитесь с нами по почте или телефону.')
@@ -259,10 +260,10 @@ function mount(root) {
     }
     finishRequest();
   });
-  function finishRequest(){
+  function finishRequest(sent){
     const id='VS-'+(globalThis.crypto?.randomUUID?.().slice(0,8)||Date.now().toString(36)).toUpperCase();
     const shift=JSON.parse(JSON.stringify(Object.fromEntries(['studio','date','start','crew','setup','shoot','strike','gear','services'].map(key=>[key,state[key]]))));
-    state.requests=[{id,studioName:stageName(),shift,contacts:{...state.contacts},total:total(),status:'requested'},...state.requests].slice(0,8);
+    state.requests=[{id,studioName:stageName(),shift,contacts:{...state.contacts},total:total(),status:'requested',...(sent?{sent:true}:{})},...state.requests].slice(0,8);
     state.contacts={};persist();go('confirmation','?id='+encodeURIComponent(id));
   }
   $$('[data-vs-availability]').forEach(node=>{

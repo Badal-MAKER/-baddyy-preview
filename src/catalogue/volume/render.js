@@ -94,7 +94,7 @@ export function createVolumeRenderer(h, raw, css, script) {
     const calendar=()=>panel(e('div','vs-inputs',chooseStage(),date()),h('div',{'data-vs-calendar':'',class:'vs-slots'}),note(),
       action('/booking','Open shift planner','Открыть конструктор'));
     const confirmation=()=>panel(h('div',{'data-vs-confirmation':''}),action('/history','Open request history','Открыть историю заявок'));
-    const help=()=>panel(h('details',null,h('summary',null,T('Is this a real reservation?','Это реальный резерв?')),h('p',null,T('This demo uses simulated availability and email previews.','В демо используются примерная доступность и предпросмотр писем.'))),
+    const help=()=>panel(h('details',null,h('summary',null,T('Is this a real reservation?','Это реальный резерв?')),h('p',null,lead?T('No. A request is not a booking: we confirm availability by email.','Нет. Заявка — не бронирование: доступность мы подтвердим по электронной почте.'):T('This demo uses simulated availability and email previews.','В демо используются примерная доступность и предпросмотр писем.'))),
       h('details',null,h('summary',null,T('How can I change a shift?','Как изменить смену?')),h('p',null,T('Open History and copy the request into the planner.','Откройте историю и скопируйте заявку в конструктор.'))),
       action('/rules','Booking rules','Правила бронирования'));
     const content={
@@ -108,7 +108,7 @@ export function createVolumeRenderer(h, raw, css, script) {
     const viewContent=()=>content[view]?.()??(view.startsWith('stage-')?stage(stages.find(x=>view==='stage-'+x.slug)):item?panel(h('p',null,money(item.price)+' / '+T('shift','смена')),action('/booking?'+(view.startsWith('gear-')?'gear':'service')+'='+item.slug,'Add to shift','Добавить к смене')):null);
     const other=ctx.locale==='ru'?'en':'ru';
     const path=(other===ctx.site.meta.defaultLocale?'':'/'+other)+(view?'/'+view:'')+(ctx.target==='next'&&view?'':'/');
-    const runtime={
+    const runtime={live:!!lead,
       view, locale:ctx.locale, key:ctx.site.meta.name, presets:launch, studios:stages.map(({image:_image,...x})=>x), gear, services,
       rule:{...rule,requested:ctx.str(rule.requested),held:ctx.str(rule.held),confirmed:ctx.str(rule.confirmed)},blocks:collection('blocks'),
       urls:Object.fromEntries(['booking','estimate','request','confirmation','history'].map(x=>[x,ctx.href('/'+x)])),
@@ -123,7 +123,7 @@ export function createVolumeRenderer(h, raw, css, script) {
         a('/booking',ctx.str(ctx.site.navigation.find(x=>x.href==='/booking')?.label)||T('Book a studio','Забронировать'),'vs-book')),
       view?e('div','vs-wrap',intro(),viewContent()):home(),
       e('footer','vs-footer',h('strong',null,'VOLUME STUDIO'),a('/account',T('Account','Кабинет')),a('/rules',T('Rules','Правила')),a('/help',T('Help','Помощь')),
-        h('small',null,T('Demo availability, prices and requests.','Демонстрационные цены, доступность и заявки.'))),
+        h('small',null,lead?T('Sample availability and prices.','Примерные цены и доступность.'):T('Demo availability, prices and requests.','Демонстрационные цены, доступность и заявки.'))),
       script?h('script',null,raw(script)):null);
   };
 }

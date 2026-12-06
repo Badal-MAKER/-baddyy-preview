@@ -2,6 +2,7 @@ function mountProperty(root) {
   if (root.dataset.propertyMounted) return;
   root.dataset.propertyMounted='1';
   const c=JSON.parse(root.dataset.propertyConfig);
+  const live=!!c.live;
   const dock=c.id==='dockline', ru=c.locale==='ru';
   const t=(en,translated)=>ru?translated:en;
   const $=selector=>root.querySelector(selector);
@@ -356,9 +357,10 @@ function mountProperty(root) {
       put('confirmation',record?definition([[t('Request number','Номер заявки'),record.ref],[t('Properties','Объекты'),record.items.join(', ')],
         [t('Status','Статус'),c.status[record.stage]],[t('Dates or viewing','Даты или осмотр'),record.slot||(date(record.start)+' – '+date(record.end))]])
         :el('p',t('There is no request in this browser yet.','В этом браузере пока нет заявки.')));
+      if(record?.sent)confirm.append(el('p',t('Your request has been sent. We will reply by email.','Заявка отправлена. Мы ответим по электронной почте.')));
     }
     if(!show)return;
-    if(!list.length){put('history',el('p',t('There are no demo requests yet.','Демо-заявок пока нет.')),anchor(c.list,t('Browse properties','Смотреть объекты')));return;}
+    if(!list.length){put('history',el('p',live?t('There are no requests on this device yet.','На этом устройстве пока нет заявок.'):t('There are no demo requests yet.','Демо-заявок пока нет.')),anchor(c.list,t('Browse properties','Смотреть объекты')));return;}
     const nodes=list.slice().reverse().map(item=>{
       const box=el('article',null,{class:'pr-history'});
       box.append(el('h3',item.ref+' · '+item.items.join(', ')),el('p',item.stage===5?t('Cancelled','Отменён осмотр'):c.status[item.stage]));
@@ -371,8 +373,8 @@ function mountProperty(root) {
         anchor(c.feature,t('Review proposed dates','Проверить новые даты'),{item:item.ids[0],start:nextStart,end:nextEnd}));
       }
       if(item.stage===2&&dock)box.append(anchor('request',t('Choose another viewing slot','Выбрать другое время осмотра'),{item:item.ids[0],ref:item.ref}));
-      if(item.stage<4)box.append(button(t('Simulate next update','Сымитировать следующее обновление'),'advance',item.ref));
-      if(dock&&item.stage===3)box.append(button(t('Request a different time','Запросить перенос'),'reschedule',item.ref),button(t('Cancel viewing','Отменить осмотр'),'cancel',item.ref));
+      if(item.stage<4&&!item.sent)box.append(button(t('Simulate next update','Сымитировать следующее обновление'),'advance',item.ref));
+      if(dock&&item.stage===3&&!item.sent)box.append(button(t('Request a different time','Запросить перенос'),'reschedule',item.ref),button(t('Cancel viewing','Отменить осмотр'),'cancel',item.ref));
       if(item.events?.length){
         const timeline=el('ol');
         for(const event of item.events)timeline.append(el('li',date(event.day)+' · '+(event.stage===5?t('Cancelled','Отменён осмотр'):c.status[event.stage])));
@@ -450,7 +452,7 @@ function mountProperty(root) {
       if(button)button.disabled=true;
       message(t('Sending…','Отправка…'));
       sendLead(form,{name:draft.name,company:draft.company||'',email:draft.email,notes:draft.notes||'',details})
-        .then(()=>{if(button)button.disabled=false;confirmRequest(rows,draft,price);})
+        .then(()=>{if(button)button.disabled=false;confirmRequest(rows,draft,price,true);})
         .catch(error=>{
           if(button)button.disabled=false;
           report(form,error.message==='off'
@@ -481,11 +483,11 @@ function mountProperty(root) {
       if(!response.ok||json.ok===false)throw new Error(json.error||'error');
     }));
   }
-  function confirmRequest(rows,draft,price){
+  function confirmRequest(rows,draft,price,sent){
     const ref=(dock?'DL-':'CH-')+Date.now().toString(36).slice(-7).toUpperCase();
     const record={ref,related:query.get('ref')||'',items:rows.map(row=>row.title),ids:rows.map(row=>row.id),stage:0,start:state.filters.start,end:state.filters.end,
       slot:dock?draft.slot:'',price,criteria:dock?state.criteria:null,questions:dock?state.questions:[],
-      events:[{stage:0,day:today}]};
+      events:[{stage:0,day:today}],...(sent?{sent:true}:{})};
     state.history=[...state.history.slice(-19),record];state.draft={};persist();go('confirmation',{ref});
   }
   start();

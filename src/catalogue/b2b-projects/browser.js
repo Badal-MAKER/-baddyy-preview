@@ -304,6 +304,8 @@ function mountProject(root) {
       const row=record.inputs.sites[record.inputs.preferred];
       if(row)notification.append(node('p',t('Priority site','Приоритетный объект')+' · '+row.name+' · '+t('Consumption','Потребление')+' '+number(safeNumber(row.annual))+' '+t('kWh','кВт⋅ч')));
     }
+    if(record.sent){out.replaceChildren(node('p',record.id,{class:'bp-kicker'}),node('h2',t('Request sent','Заявка отправлена')),
+      node('p',t('We will reply by email.','Мы ответим по электронной почте.')));return;}
     out.replaceChildren(node('p',record.id,{class:'bp-kicker'}),node('h2',textStatus(record.status)),
       node('p',t('Demonstration request saved in this browser. No messages were sent.','Демонстрационная заявка сохранена в этом браузере. Сообщения не отправлены.')),notification);
     if(record.status!=='done')out.append(button(t('Simulate next status','Сымитировать следующий статус'),'advance-status'));
@@ -430,7 +432,7 @@ function mountProject(root) {
       if(button?.disabled)return;
       if(button)button.disabled=true;
       message(t('Sending…','Отправка…'));
-      sending.then(()=>{if(button)button.disabled=false;finishRequest();}).catch(error=>{
+      sending.then(()=>{if(button)button.disabled=false;finishRequest(true);}).catch(error=>{
         if(button)button.disabled=false;
         message(error.message==='off'
           ?t('This form is not connected yet. Please contact us by email or phone.','Форма пока не подключена. Свяжитесь с нами по почте или телефону.')
@@ -440,10 +442,10 @@ function mountProject(root) {
     }
     finishRequest();
   });
-  function finishRequest(){
+  function finishRequest(sent){
     const id=(energy?'GF-':'FS-')+stamp().slice(0,8).toUpperCase();
     history=[...history,{id,status:'received',label:energy?(sites[preferred]?.name||t('Commercial site','Коммерческий объект')):brief.event,
-      ...contact,inputs:inputs()}].slice(-12);
+      ...contact,inputs:inputs(),...(sent?{sent:true}:{})}].slice(-12);
     contact={};
     save();navigate('confirmation',{id});
   }
