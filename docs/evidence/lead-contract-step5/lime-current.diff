@@ -1,0 +1,117 @@
+# lime-current: source 6e4fe29 (= golden before step 4a) -> source HEAD (step 5)
+# Pages: English, targets html (static export) and php. Russian pages change the same way.
+# Inline <script>/<style> bodies are shown as hashes; the page script now embeds the shared lead client.
+
+--- forms (before)
++++ forms (after)
+@@ -8,7 +8,7 @@
+     "label": {
+-     "ru": "Имя",
+-     "en": "Name"
++     "ru": "Контактное лицо",
++     "en": "Contact name"
+     },
+     "required": true,
+-    "maxLength": 120
++    "maxLength": 140
+    },
+@@ -22,3 +22,3 @@
+     "required": true,
+-    "maxLength": 200
++    "maxLength": 160
+    },
+@@ -35,7 +35,27 @@
+    {
+-    "name": "message",
++    "name": "address",
++    "type": "text",
++    "label": {
++     "ru": "Адрес доставки",
++     "en": "Delivery address"
++    },
++    "required": true,
++    "maxLength": 240
++   },
++   {
++    "name": "postcode",
++    "type": "text",
++    "label": {
++     "ru": "Почтовый индекс",
++     "en": "Postal code"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "order",
+     "type": "textarea",
+     "label": {
+-     "ru": "Сообщение",
+-     "en": "Message"
++     "ru": "Заказ",
++     "en": "Order"
+     },
+@@ -45,10 +65,20 @@
+    {
+-    "name": "consent",
+-    "type": "checkbox",
++    "name": "total",
++    "type": "text",
+     "label": {
+-     "ru": "Я согласен на обработку персональных данных",
+-     "en": "I agree to the processing of my personal data"
++     "ru": "Сумма к подтверждению",
++     "en": "Total to confirm"
+     },
+-    "required": true,
+-    "maxLength": 10
++    "required": false,
++    "maxLength": 60
++   },
++   {
++    "name": "notes",
++    "type": "textarea",
++    "label": {
++     "ru": "Комментарий",
++     "en": "Comment"
++    },
++    "required": false,
++    "maxLength": 600
+    }
+@@ -56,8 +86,8 @@
+   "submitLabel": {
+-   "ru": "Отправить заявку",
+-   "en": "Send request"
++   "ru": "Отправить заказ",
++   "en": "Send order"
+   },
+   "successMessage": {
+-   "ru": "Спасибо! Мы ответим в течение одного рабочего дня.",
+-   "en": "Thank you! We will reply within one business day."
++   "ru": "Заказ отправлен. Наличие, доставку и оплату подтвердим по электронной почте.",
++   "en": "Order sent. We will confirm availability, delivery and payment by email."
+   },
+--- html:en:/ (before)
++++ html:en:/ (after)
+@@ -55,3 +55,3 @@
+ <section class="studio-lime-current" data-phase-lime="" lang="ru">
+-<style>[style fea0d1ab2be1, 10228 bytes]</style>
++<style>[style 9f35036be4cf, 10313 bytes]</style>
+ <div class="wrap">
+@@ -92,3 +92,3 @@
+ </div>
+-<script>[script ed77c97c1340, 3669 bytes]</script>
++<script>[script 9296d07c5d64, 10963 bytes]</script>
+ </section>
+--- php:en:/ (before)
++++ php:en:/ (after)
+@@ -57,3 +57,3 @@
+ <section class="studio-lime-current" data-phase-lime="" lang="ru">
+-<style>[style fea0d1ab2be1, 10228 bytes]</style>
++<style>[style 9f35036be4cf, 10313 bytes]</style>
+ <div class="wrap">
+@@ -100,3 +100,3 @@
+ </div>
+-<script>[script ed77c97c1340, 3669 bytes]</script>
++<script>[script 9296d07c5d64, 10963 bytes]</script>
+ </section>

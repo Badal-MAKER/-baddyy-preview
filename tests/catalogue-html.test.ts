@@ -3,14 +3,17 @@
 // снятый скриптом scripts/golden-html.mjs. Нормализация site.json — та же, что в скрипте.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { detailPages, renderDocument, TEMPLATES, type Site } from '../src/core';
 import '../src/catalogue';
 import { SOURCE_AHEAD } from './source-ahead.mjs';
-import { PENDING_TEMPLATES } from './golden/pending-shared';
 
 interface Doc { path: string; locale: string; sha256: string; bytes: number }
-const golden = JSON.parse(readFileSync(new URL('./golden/live-html.json', import.meta.url), 'utf8')) as { templates: { id: string; documents: Doc[] }[] };
+// GOLDEN_UPDATE=1 rewrites the baseline from the current source — only after the owner approved the change.
+const GOLDEN_FILE = fileURLToPath(new URL('./golden/live-html.json', import.meta.url));
+const UPDATE = !!process.env.GOLDEN_UPDATE;
+const golden = JSON.parse(readFileSync(GOLDEN_FILE, 'utf8')) as { source: string; documents: number; templates: { id: string; documents: Doc[] }[] };
 const byId = new Map(golden.templates.map((t) => [t.id, t.documents]));
 
 function normalise(site: unknown): Site {
@@ -52,7 +55,14 @@ describe('HTML каталога = опубликованная сборка', ()
     expect(PUBLISHED_TEMPLATES.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
   });
   // Шаблоны с русской версией, которой нет в main, сверяются по английской части: tests/catalogue-ahead.test.ts.
-  it.each(PUBLISHED_TEMPLATES.filter((t) => !SOURCE_AHEAD.includes(t.id) && !PENDING_TEMPLATES.includes(t.id)).map((t) => [t.id] as const))('%s', (id) => {
+  const digest = (id: string) => renderTemplate(id).map((d) => ({ path: d.path, locale: d.locale, sha256: H(d.html), bytes: d.html.length }));
+  it.runIf(UPDATE)('GOLDEN_UPDATE: baseline rebuilt from source', () => {
+    for (const row of golden.templates) if (!SOURCE_AHEAD.includes(row.id)) row.documents = digest(row.id);
+    const documents = golden.templates.reduce((n, t) => n + t.documents.length, 0);
+    writeFileSync(GOLDEN_FILE, JSON.stringify({ ...golden, source: 'source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)', documents }, null, 1));
+  });
+  it.each(PUBLISHED_TEMPLATES.filter((t) => !SOURCE_AHEAD.includes(t.id)).map((t) => [t.id] as const))('%s', (id) => {
+    if (UPDATE) return;
     const docs = renderTemplate(id);
     if (process.env.HTML_DUMP) {
       mkdirSync(process.env.HTML_DUMP, { recursive: true });

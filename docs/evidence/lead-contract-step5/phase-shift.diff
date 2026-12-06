@@ -1,0 +1,99 @@
+# phase-shift: source 6e4fe29 (= golden before step 4a) -> source HEAD (step 5)
+# Pages: English, targets html (static export) and php. Russian pages change the same way.
+# Inline <script>/<style> bodies are shown as hashes; the page script now embeds the shared lead client.
+
+--- forms (before)
++++ forms (after)
+@@ -5,10 +5,10 @@
+    {
+-    "name": "name",
++    "name": "session",
+     "type": "text",
+     "label": {
+-     "ru": "Имя",
+-     "en": "Name"
++     "ru": "Сессия",
++     "en": "Сессия"
+     },
+     "required": true,
+-    "maxLength": 120
++    "maxLength": 200
+    },
+@@ -18,37 +18,7 @@
+     "label": {
+-     "ru": "Эл. почта",
+-     "en": "Email"
++     "ru": "Электронная почта",
++     "en": "Электронная почта"
+     },
+     "required": true,
+-    "maxLength": 200
+-   },
+-   {
+-    "name": "phone",
+-    "type": "tel",
+-    "label": {
+-     "ru": "Телефон",
+-     "en": "Phone"
+-    },
+-    "required": false,
+-    "maxLength": 40
+-   },
+-   {
+-    "name": "message",
+-    "type": "textarea",
+-    "label": {
+-     "ru": "Сообщение",
+-     "en": "Message"
+-    },
+-    "required": true,
+-    "maxLength": 4000
+-   },
+-   {
+-    "name": "consent",
+-    "type": "checkbox",
+-    "label": {
+-     "ru": "Я согласен на обработку персональных данных",
+-     "en": "I agree to the processing of my personal data"
+-    },
+-    "required": true,
+-    "maxLength": 10
++    "maxLength": 180
+    }
+@@ -56,8 +26,8 @@
+   "submitLabel": {
+-   "ru": "Отправить заявку",
+-   "en": "Send request"
++   "ru": "Зарегистрироваться",
++   "en": "Зарегистрироваться"
+   },
+   "successMessage": {
+-   "ru": "Спасибо! Мы ответим в течение одного рабочего дня.",
+-   "en": "Thank you! We will reply within one business day."
++   "ru": "Регистрация отправлена. Мы свяжемся с вами по электронной почте.",
++   "en": "Регистрация отправлена. Мы свяжемся с вами по электронной почте."
+   },
+--- html:en:/ (before)
++++ html:en:/ (after)
+@@ -54,3 +54,3 @@
+ <section class="studio-phase-shift" data-phase-lime="" lang="ru">
+-<style>[style fea0d1ab2be1, 10228 bytes]</style>
++<style>[style 9f35036be4cf, 10313 bytes]</style>
+ <div class="wrap">
+@@ -128,3 +128,3 @@
+ </div>
+-<script>[script ed77c97c1340, 3669 bytes]</script>
++<script>[script 9296d07c5d64, 10963 bytes]</script>
+ </section>
+--- php:en:/ (before)
++++ php:en:/ (after)
+@@ -56,3 +56,3 @@
+ <section class="studio-phase-shift" data-phase-lime="" lang="ru">
+-<style>[style fea0d1ab2be1, 10228 bytes]</style>
++<style>[style 9f35036be4cf, 10313 bytes]</style>
+ <div class="wrap">
+@@ -136,3 +136,3 @@
+ </div>
+-<script>[script ed77c97c1340, 3669 bytes]</script>
++<script>[script 9296d07c5d64, 10963 bytes]</script>
+ </section>

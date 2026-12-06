@@ -2,15 +2,18 @@
 // для каждого перенесённого шаблона нормализованный site.json (ru+en) даёт тот же sha256, что и эталон
 // tests/golden/live-catalogue.json, снятый скриптом scripts/golden-live.mjs.
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { RETIRED_TEMPLATES, TEMPLATES } from '../src/core';
 import '../src/catalogue';
 import { SOURCE_AHEAD } from './source-ahead.mjs';
-import { PENDING_TEMPLATES } from './golden/pending-shared';
 
 interface GoldenRow { id: string; category: string; sha256: string }
-const golden = JSON.parse(readFileSync(new URL('./golden/live-catalogue.json', import.meta.url), 'utf8')) as { templates: GoldenRow[] };
+// GOLDEN_UPDATE=1 rewrites the baseline from the current source — only after the owner approved the change.
+const GOLDEN_FILE = fileURLToPath(new URL('./golden/live-catalogue.json', import.meta.url));
+const UPDATE = !!process.env.GOLDEN_UPDATE;
+const golden = JSON.parse(readFileSync(GOLDEN_FILE, 'utf8')) as { source: string; generated: string; templates: GoldenRow[] };
 const goldenById = new Map(golden.templates.map((t) => [t.id, t]));
 
 function normalise(site: unknown): unknown {
@@ -54,9 +57,18 @@ describe('каталог 2026', () => {
   });
 
   // Шаблоны с русской версией, которой нет в main, сверяются по английской части: tests/catalogue-ahead.test.ts.
-  it.each(PUBLISHED_TEMPLATES.filter((t) => !SOURCE_AHEAD.includes(t.id) && !PENDING_TEMPLATES.includes(t.id)).map((t) => [t.id, t] as const))('%s совпадает с эталоном', (id, t) => {
-    const site = t.build({ locales: ['ru', 'en'] });
-    const hash = createHash('sha256').update(JSON.stringify(normalise(site))).digest('hex');
+  const digest = (t: (typeof PUBLISHED_TEMPLATES)[number]) => createHash('sha256').update(JSON.stringify(normalise(t.build({ locales: ['ru', 'en'] })))).digest('hex');
+  it.runIf(UPDATE)('GOLDEN_UPDATE: эталон пересобран из source', () => {
+    for (const row of golden.templates) {
+      const t = PUBLISHED_TEMPLATES.find((x) => x.id === row.id)!;
+      if (!SOURCE_AHEAD.includes(t.id)) row.sha256 = digest(t);
+    }
+    writeFileSync(GOLDEN_FILE, JSON.stringify({ ...golden, source: 'source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)', generated: new Date().toISOString() }, null, 1));
+  });
+
+  it.each(PUBLISHED_TEMPLATES.filter((t) => !SOURCE_AHEAD.includes(t.id)).map((t) => [t.id, t] as const))('%s совпадает с эталоном', (id, t) => {
+    if (UPDATE) return;
+    const hash = digest(t);
     expect(t.category).toBe(goldenById.get(id)?.category);
     expect(hash).toBe(goldenById.get(id)?.sha256);
   });

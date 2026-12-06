@@ -1,0 +1,619 @@
+# object-mobile: source 6e4fe29 (= golden before step 4a) -> source HEAD (step 5)
+# Pages: English, targets html (static export) and php. Russian pages change the same way.
+# Inline <script>/<style> bodies are shown as hashes; the page script now embeds the shared lead client.
+
+--- forms (before)
++++ forms (after)
+@@ -1 +1,87 @@
+-[]
++[
++ {
++  "id": "n77",
++  "fields": [
++   {
++    "name": "name",
++    "type": "text",
++    "label": {
++     "ru": "Контактное лицо",
++     "en": "Contact name"
++    },
++    "required": true,
++    "maxLength": 140
++   },
++   {
++    "name": "email",
++    "type": "email",
++    "label": {
++     "ru": "Эл. почта",
++     "en": "Email"
++    },
++    "required": true,
++    "maxLength": 160
++   },
++   {
++    "name": "address",
++    "type": "text",
++    "label": {
++     "ru": "Адрес доставки",
++     "en": "Delivery address"
++    },
++    "required": true,
++    "maxLength": 240
++   },
++   {
++    "name": "postcode",
++    "type": "text",
++    "label": {
++     "ru": "Почтовый индекс",
++     "en": "Postal code"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "order",
++    "type": "textarea",
++    "label": {
++     "ru": "Заказ",
++     "en": "Order"
++    },
++    "required": true,
++    "maxLength": 4000
++   },
++   {
++    "name": "total",
++    "type": "text",
++    "label": {
++     "ru": "Сумма к подтверждению",
++     "en": "Total to confirm"
++    },
++    "required": false,
++    "maxLength": 60
++   },
++   {
++    "name": "notes",
++    "type": "textarea",
++    "label": {
++     "ru": "Комментарий",
++     "en": "Comment"
++    },
++    "required": false,
++    "maxLength": 600
++   }
++  ],
++  "submitLabel": {
++   "ru": "Отправить заказ",
++   "en": "Send order"
++  },
++  "successMessage": {
++   "ru": "Заказ отправлен. Наличие, доставку и оплату подтвердим по электронной почте.",
++   "en": "Order sent. We will confirm availability, delivery and payment by email."
++  },
++  "endpoint": "",
++  "notifyEmail": ""
++ }
++]
+--- html:en:/ (before)
++++ html:en:/ (after)
+@@ -88,3 +88,3 @@
+ <script type="application/json" data-fs-config="">[script 279d844fbb04, 54 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/accessories-o1 (before)
++++ html:en:/accessories-o1 (after)
+@@ -75,3 +75,3 @@
+ <script type="application/json" data-fs-config="">[script ee16f858e196, 63 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/accessories-o2 (before)
++++ html:en:/accessories-o2 (after)
+@@ -75,3 +75,3 @@
+ <script type="application/json" data-fs-config="">[script 68159ceb1bb5, 63 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/account (before)
++++ html:en:/account (after)
+@@ -6,6 +6,6 @@
+ <title>Orders &amp; account — OBJECT MOBILE</title>
+-<meta name="description" content="Revisit your local demo orders.">
++<meta name="description" content="Orders sent from this browser.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Orders &amp; account — OBJECT MOBILE">
+-<meta property="og:description" content="Revisit your local demo orders.">
++<meta property="og:description" content="Orders sent from this browser.">
+ <meta property="og:site_name" content="OBJECT MOBILE">
+@@ -51,3 +51,3 @@
+ <h1>Orders &amp; account</h1>
+-<p>Revisit your local demo orders.</p>
++<p>Orders sent from this browser.</p>
+ </div>
+@@ -70,3 +70,3 @@
+ <script type="application/json" data-fs-config="">[script 7fb4b6cee141, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/audio (before)
++++ html:en:/audio (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/bag (before)
++++ html:en:/bag (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 74db609e9a4a, 53 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/cases (before)
++++ html:en:/cases (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/charging (before)
++++ html:en:/charging (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/checkout (before)
++++ html:en:/checkout (after)
+@@ -6,6 +6,6 @@
+ <title>Guest checkout — OBJECT MOBILE</title>
+-<meta name="description" content="Enter fictional shipping details and try demo checkout.">
++<meta name="description" content="Enter your shipping details and send the order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Guest checkout — OBJECT MOBILE">
+-<meta property="og:description" content="Enter fictional shipping details and try demo checkout.">
++<meta property="og:description" content="Enter your shipping details and send the order.">
+ <meta property="og:site_name" content="OBJECT MOBILE">
+@@ -51,3 +51,3 @@
+ <h1>Guest checkout</h1>
+-<p>Enter fictional shipping details and try demo checkout.</p>
++<p>Enter your shipping details and send the order.</p>
+ </div>
+@@ -92,3 +92,3 @@
+ <script type="application/json" data-fs-config="">[script cfd22abfaee2, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/compare (before)
++++ html:en:/compare (after)
+@@ -71,3 +71,3 @@
+ <script type="application/json" data-fs-config="">[script 27202bd4a34b, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/compatibility (before)
++++ html:en:/compatibility (after)
+@@ -75,3 +75,3 @@
+ <script type="application/json" data-fs-config="">[script 9a04a1e94a69, 49 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/confirmation (before)
++++ html:en:/confirmation (after)
+@@ -6,6 +6,6 @@
+ <title>Order confirmation — OBJECT MOBILE</title>
+-<meta name="description" content="Review your demonstration purchase.">
++<meta name="description" content="Review your order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Order confirmation — OBJECT MOBILE">
+-<meta property="og:description" content="Review your demonstration purchase.">
++<meta property="og:description" content="Review your order.">
+ <meta property="og:site_name" content="OBJECT MOBILE">
+@@ -51,3 +51,3 @@
+ <h1>Order confirmation</h1>
+-<p>Review your demonstration purchase.</p>
++<p>Review your order.</p>
+ </div>
+@@ -70,3 +70,3 @@
+ <script type="application/json" data-fs-config="">[script 59253c6470f5, 62 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/delivery (before)
++++ html:en:/delivery (after)
+@@ -53,3 +53,3 @@
+ </div>
+-<p>Example US delivery: $5.00, or free from $100. Demonstration time: 2–4 business days.</p>
++<p>Example US delivery: $5.00, or free from $100. Example delivery time: 2–4 business days.</p>
+ <a href="/en/tracking/">Track order</a>
+@@ -69,3 +69,3 @@
+ <script type="application/json" data-fs-config="">[script 1f4cfd66955a, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/new-in (before)
++++ html:en:/new-in (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/phones (before)
++++ html:en:/phones (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/product-buds (before)
++++ html:en:/product-buds (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/product-cable (before)
++++ html:en:/product-cable (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/product-charger (before)
++++ html:en:/product-charger (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/product-clear-case (before)
++++ html:en:/product-clear-case (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/product-o1 (before)
++++ html:en:/product-o1 (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/product-o2 (before)
++++ html:en:/product-o2 (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/product-o3 (before)
++++ html:en:/product-o3 (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/product-silicone-case (before)
++++ html:en:/product-silicone-case (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/returns (before)
++++ html:en:/returns (after)
+@@ -69,3 +69,3 @@
+ <script type="application/json" data-fs-config="">[script e40918aa5362, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/search (before)
++++ html:en:/search (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script 6267346ba5d4, 56 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/seasonal (before)
++++ html:en:/seasonal (after)
+@@ -69,3 +69,3 @@
+ <script type="application/json" data-fs-config="">[script 60a9cc433f5c, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/shop-the-look (before)
++++ html:en:/shop-the-look (after)
+@@ -75,3 +75,3 @@
+ <script type="application/json" data-fs-config="">[script e02bbe85cb73, 63 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/tracking (before)
++++ html:en:/tracking (after)
+@@ -75,3 +75,3 @@
+ <script type="application/json" data-fs-config="">[script 0f797bd21e3a, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/warranty (before)
++++ html:en:/warranty (after)
+@@ -53,3 +53,3 @@
+ </div>
+-<p>Demo warranty information. Replace with your actual coverage and contact details.</p>
++<p>Example warranty information. Replace with your actual coverage and contact details.</p>
+ <a href="/en/returns/">Returns</a>
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 54eeabe754ee, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- html:en:/wishlist (before)
++++ html:en:/wishlist (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 9a7e44de65a8, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/ (before)
++++ php:en:/ (after)
+@@ -92,3 +92,3 @@
+ <script type="application/json" data-fs-config="">[script 279d844fbb04, 54 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/accessories-o1 (before)
++++ php:en:/accessories-o1 (after)
+@@ -79,3 +79,3 @@
+ <script type="application/json" data-fs-config="">[script ee16f858e196, 63 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/accessories-o2 (before)
++++ php:en:/accessories-o2 (after)
+@@ -79,3 +79,3 @@
+ <script type="application/json" data-fs-config="">[script 68159ceb1bb5, 63 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/account (before)
++++ php:en:/account (after)
+@@ -6,6 +6,6 @@
+ <title>Orders &amp; account — OBJECT MOBILE</title>
+-<meta name="description" content="Revisit your local demo orders.">
++<meta name="description" content="Orders sent from this browser.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Orders &amp; account — OBJECT MOBILE">
+-<meta property="og:description" content="Revisit your local demo orders.">
++<meta property="og:description" content="Orders sent from this browser.">
+ <meta property="og:site_name" content="OBJECT MOBILE">
+@@ -54,3 +54,3 @@
+ <p>
+-<?= wb_t('n55.n56.subheading.en', 'Revisit your local demo orders.') ?>
++<?= wb_t('n55.n56.subheading.en', 'Orders sent from this browser.') ?>
+ </p>
+@@ -74,3 +74,3 @@
+ <script type="application/json" data-fs-config="">[script 7fb4b6cee141, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/audio (before)
++++ php:en:/audio (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/bag (before)
++++ php:en:/bag (after)
+@@ -76,3 +76,3 @@
+ <script type="application/json" data-fs-config="">[script 74db609e9a4a, 53 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/cases (before)
++++ php:en:/cases (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/charging (before)
++++ php:en:/charging (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/checkout (before)
++++ php:en:/checkout (after)
+@@ -6,6 +6,6 @@
+ <title>Guest checkout — OBJECT MOBILE</title>
+-<meta name="description" content="Enter fictional shipping details and try demo checkout.">
++<meta name="description" content="Enter your shipping details and send the order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Guest checkout — OBJECT MOBILE">
+-<meta property="og:description" content="Enter fictional shipping details and try demo checkout.">
++<meta property="og:description" content="Enter your shipping details and send the order.">
+ <meta property="og:site_name" content="OBJECT MOBILE">
+@@ -54,3 +54,3 @@
+ <p>
+-<?= wb_t('n49.n50.subheading.en', 'Enter fictional shipping details and try demo checkout.') ?>
++<?= wb_t('n49.n50.subheading.en', 'Enter your shipping details and send the order.') ?>
+ </p>
+@@ -96,3 +96,3 @@
+ <script type="application/json" data-fs-config="">[script cfd22abfaee2, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/compare (before)
++++ php:en:/compare (after)
+@@ -75,3 +75,3 @@
+ <script type="application/json" data-fs-config="">[script 27202bd4a34b, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/compatibility (before)
++++ php:en:/compatibility (after)
+@@ -79,3 +79,3 @@
+ <script type="application/json" data-fs-config="">[script 9a04a1e94a69, 49 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/confirmation (before)
++++ php:en:/confirmation (after)
+@@ -6,6 +6,6 @@
+ <title>Order confirmation — OBJECT MOBILE</title>
+-<meta name="description" content="Review your demonstration purchase.">
++<meta name="description" content="Review your order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Order confirmation — OBJECT MOBILE">
+-<meta property="og:description" content="Review your demonstration purchase.">
++<meta property="og:description" content="Review your order.">
+ <meta property="og:site_name" content="OBJECT MOBILE">
+@@ -54,3 +54,3 @@
+ <p>
+-<?= wb_t('n51.n52.subheading.en', 'Review your demonstration purchase.') ?>
++<?= wb_t('n51.n52.subheading.en', 'Review your order.') ?>
+ </p>
+@@ -74,3 +74,3 @@
+ <script type="application/json" data-fs-config="">[script 59253c6470f5, 62 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/delivery (before)
++++ php:en:/delivery (after)
+@@ -57,3 +57,3 @@
+ </div>
+-<p>Example US delivery: $5.00, or free from $100. Demonstration time: 2–4 business days.</p>
++<p>Example US delivery: $5.00, or free from $100. Example delivery time: 2–4 business days.</p>
+ <a href="/en/tracking/">Track order</a>
+@@ -73,3 +73,3 @@
+ <script type="application/json" data-fs-config="">[script 1f4cfd66955a, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/new-in (before)
++++ php:en:/new-in (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/phones (before)
++++ php:en:/phones (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script c9b341be0802, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/product-buds (before)
++++ php:en:/product-buds (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/product-cable (before)
++++ php:en:/product-cable (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/product-charger (before)
++++ php:en:/product-charger (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/product-clear-case (before)
++++ php:en:/product-clear-case (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/product-o1 (before)
++++ php:en:/product-o1 (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/product-o2 (before)
++++ php:en:/product-o2 (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/product-o3 (before)
++++ php:en:/product-o3 (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/product-silicone-case (before)
++++ php:en:/product-silicone-case (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 548d3d9eb507, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/returns (before)
++++ php:en:/returns (after)
+@@ -73,3 +73,3 @@
+ <script type="application/json" data-fs-config="">[script e40918aa5362, 57 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/search (before)
++++ php:en:/search (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script 6267346ba5d4, 56 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/seasonal (before)
++++ php:en:/seasonal (after)
+@@ -73,3 +73,3 @@
+ <script type="application/json" data-fs-config="">[script 60a9cc433f5c, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/shop-the-look (before)
++++ php:en:/shop-the-look (after)
+@@ -79,3 +79,3 @@
+ <script type="application/json" data-fs-config="">[script e02bbe85cb73, 63 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/tracking (before)
++++ php:en:/tracking (after)
+@@ -79,3 +79,3 @@
+ <script type="application/json" data-fs-config="">[script 0f797bd21e3a, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/warranty (before)
++++ php:en:/warranty (after)
+@@ -57,3 +57,3 @@
+ </div>
+-<p>Demo warranty information. Replace with your actual coverage and contact details.</p>
++<p>Example warranty information. Replace with your actual coverage and contact details.</p>
+ <a href="/en/returns/">Returns</a>
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 54eeabe754ee, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>
+--- php:en:/wishlist (before)
++++ php:en:/wishlist (after)
+@@ -76,3 +76,3 @@
+ <script type="application/json" data-fs-config="">[script 9a7e44de65a8, 58 bytes]</script>
+-<script>[script 091be7bd67d9, 21129 bytes]</script>
++<script>[script 1cf529962609, 27779 bytes]</script>
+ </section>

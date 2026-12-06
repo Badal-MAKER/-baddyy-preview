@@ -1,6 +1,6 @@
 {
- "source": "main 7b96e1e (index-BIh05mbW.js + assets/* packs)",
- "generated": "2026-12-05T11:11:27.165Z",
+ "source": "source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)",
+ "generated": "2026-12-06T08:14:09.594Z",
  "count": 264,
  "templates": [
   {
@@ -495,7 +495,7 @@
    ],
    "collections": 1,
    "forms": 1,
-   "sha256": "b32220f0c11e2fca5b91036f4d1fe776ec788d6f06924d4cf252ecaa775854a8",
+   "sha256": "90b397631344ffc295b95223a94372e0956603589b822c6a79b790b54181a355",
    "bytes": 186995
   },
   {
@@ -512,7 +512,7 @@
    ],
    "collections": 0,
    "forms": 1,
-   "sha256": "ea3d262230601f872ce4bef289fefb807f691cc414f043e0f4817d1e85409f58",
+   "sha256": "5726bedf77533234261178d6f4359d67335c8796319895a9379c528f0fd15d60",
    "bytes": 2829
   },
   {
@@ -529,7 +529,7 @@
    ],
    "collections": 0,
    "forms": 1,
-   "sha256": "9ce2f8c53ee11e415411dc7dfe0e71447b66c2e8b28516c01682e1a2587a2639",
+   "sha256": "7827495bc1f63bd90d6cc7321683e2d1b1502410de3767dc005c9ca4dc3cc69f",
    "bytes": 102230
   },
   {
@@ -1242,7 +1242,7 @@
    ],
    "collections": 0,
    "forms": 1,
-   "sha256": "a9716d92ead9e7deb5c5982e261f8319065a5344c98fbd4c6407a891782180f1",
+   "sha256": "a4b822fbc19a2b83227a714ad8e580d8aa948468a60cf48113d75bfc69c5975c",
    "bytes": 7888
   },
   {
@@ -2821,7 +2821,7 @@
    ],
    "collections": 0,
    "forms": 1,
-   "sha256": "ac5d941b159df421e9dab7c6b167f3e6eeaaa44553b4b6f643243743083563a3",
+   "sha256": "f53fad7a1524358084cb47e52fdca0fdd89d6b908e81aa2620f2dc9b6405c7b2",
    "bytes": 3278
   },
   {

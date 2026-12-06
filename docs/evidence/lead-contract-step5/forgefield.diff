@@ -1,0 +1,545 @@
+# forgefield: source 6e4fe29 (= golden before step 4a) -> source HEAD (step 5)
+# Pages: English, targets html (static export) and php. Russian pages change the same way.
+# Inline <script>/<style> bodies are shown as hashes; the page script now embeds the shared lead client.
+
+--- forms (before)
++++ forms (after)
+@@ -1 +1,187 @@
+-[]
++[
++ {
++  "id": "n37",
++  "fields": [
++   {
++    "name": "company",
++    "type": "text",
++    "label": {
++     "ru": "Компания",
++     "en": "Company"
++    },
++    "required": true,
++    "maxLength": 160
++   },
++   {
++    "name": "name",
++    "type": "text",
++    "label": {
++     "ru": "Контактное лицо",
++     "en": "Contact name"
++    },
++    "required": true,
++    "maxLength": 140
++   },
++   {
++    "name": "email",
++    "type": "email",
++    "label": {
++     "ru": "Рабочий e-mail",
++     "en": "Work email"
++    },
++    "required": true,
++    "maxLength": 160
++   },
++   {
++    "name": "notes",
++    "type": "textarea",
++    "label": {
++     "ru": "Комментарий к проекту",
++     "en": "Project notes"
++    },
++    "required": false,
++    "maxLength": 2000
++   },
++   {
++    "name": "request_type",
++    "type": "text",
++    "label": {
++     "ru": "Тип запроса",
++     "en": "Request type"
++    },
++    "required": false,
++    "maxLength": 160
++   },
++   {
++    "name": "family",
++    "type": "text",
++    "label": {
++     "ru": "Тип оборудования",
++     "en": "Equipment family"
++    },
++    "required": false,
++    "maxLength": 80
++   },
++   {
++    "name": "model",
++    "type": "text",
++    "label": {
++     "ru": "Предложенная модель",
++     "en": "Proposed model"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "rate",
++    "type": "text",
++    "label": {
++     "ru": "Производительность, коробов/мин",
++     "en": "Throughput, cases/min"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "load_length",
++    "type": "text",
++    "label": {
++     "ru": "Длина груза, мм",
++     "en": "Load length, mm"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "load_width",
++    "type": "text",
++    "label": {
++     "ru": "Ширина груза, мм",
++     "en": "Load width, mm"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "load_height",
++    "type": "text",
++    "label": {
++     "ru": "Высота груза, мм",
++     "en": "Load height, mm"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "load_weight",
++    "type": "text",
++    "label": {
++     "ru": "Масса груза, кг",
++     "en": "Load weight, kg"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "pallet_length",
++    "type": "text",
++    "label": {
++     "ru": "Длина паллеты, мм",
++     "en": "Pallet length, mm"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "pallet_width",
++    "type": "text",
++    "label": {
++     "ru": "Ширина паллеты, мм",
++     "en": "Pallet width, mm"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "floor_length",
++    "type": "text",
++    "label": {
++     "ru": "Длина площадки, м",
++     "en": "Floor length, m"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "floor_width",
++    "type": "text",
++    "label": {
++     "ru": "Ширина площадки, м",
++     "en": "Floor width, m"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "checklist",
++    "type": "text",
++    "label": {
++     "ru": "Отмечено в чек-листе",
++     "en": "Checklist confirmed"
++    },
++    "required": false,
++    "maxLength": 600
++   }
++  ],
++  "submitLabel": {
++   "ru": "Отправить заявку",
++   "en": "Send request"
++  },
++  "successMessage": {
++   "ru": "Заявка отправлена. Ответим по электронной почте.",
++   "en": "Request sent. We will reply by email."
++  },
++  "endpoint": "",
++  "notifyEmail": ""
++ }
++]
+--- html:en:/ (before)
++++ html:en:/ (after)
+@@ -70,3 +70,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/configure (before)
++++ html:en:/configure (after)
+@@ -88,3 +88,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/confirmation (before)
++++ html:en:/confirmation (after)
+@@ -6,6 +6,6 @@
+ <title>Request confirmation — FORGEFIELD</title>
+-<meta name="description" content="Review the local demonstration receipt.">
++<meta name="description" content="The status of your request.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Request confirmation — FORGEFIELD">
+-<meta property="og:description" content="Review the local demonstration receipt.">
++<meta property="og:description" content="The status of your request.">
+ <meta property="og:site_name" content="FORGEFIELD">
+@@ -37,3 +37,3 @@
+ <h1>Request confirmation</h1>
+-<p>Review the local demonstration receipt.</p>
++<p>The status of your request.</p>
+ </div>
+@@ -58,3 +58,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/depallet (before)
++++ html:en:/depallet (after)
+@@ -64,3 +64,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/distribution-case (before)
++++ html:en:/distribution-case (after)
+@@ -63,3 +63,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/food-beverage (before)
++++ html:en:/food-beverage (after)
+@@ -63,3 +63,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/food-plant-case (before)
++++ html:en:/food-plant-case (after)
+@@ -6,6 +6,6 @@
+ <title>End-of-line automation for food plants</title>
+-<meta name="description" content="Explore a demonstration carton handling and palletizing workflow.">
++<meta name="description" content="Explore an example carton handling and palletizing workflow.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="End-of-line automation for food plants">
+-<meta property="og:description" content="Explore a demonstration carton handling and palletizing workflow.">
++<meta property="og:description" content="Explore an example carton handling and palletizing workflow.">
+ <meta property="og:site_name" content="FORGEFIELD">
+@@ -37,3 +37,3 @@
+ <h1>End-of-line automation for food plants</h1>
+-<p>Explore a demonstration carton handling and palletizing workflow.</p>
++<p>Explore an example carton handling and palletizing workflow.</p>
+ </div>
+@@ -63,3 +63,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/high-mix-palletizing (before)
++++ html:en:/high-mix-palletizing (after)
+@@ -63,3 +63,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/layout (before)
++++ html:en:/layout (after)
+@@ -6,6 +6,6 @@
+ <title>Layout drawing — FORGEFIELD</title>
+-<meta name="description" content="Review a demonstration floor plan and download the reference drawing.">
++<meta name="description" content="Review an example floor plan and download the reference drawing.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Layout drawing — FORGEFIELD">
+-<meta property="og:description" content="Review a demonstration floor plan and download the reference drawing.">
++<meta property="og:description" content="Review an example floor plan and download the reference drawing.">
+ <meta property="og:site_name" content="FORGEFIELD">
+@@ -37,3 +37,3 @@
+ <h1>Layout drawing</h1>
+-<p>Review a demonstration floor plan and download the reference drawing.</p>
++<p>Review an example floor plan and download the reference drawing.</p>
+ </div>
+@@ -71,3 +71,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/pack (before)
++++ html:en:/pack (after)
+@@ -64,3 +64,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/pallet (before)
++++ html:en:/pallet (after)
+@@ -64,3 +64,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/request-quote (before)
++++ html:en:/request-quote (after)
+@@ -6,6 +6,6 @@
+ <title>Request a quote — FORGEFIELD</title>
+-<meta name="description" content="Review the attachment and prepare a demonstration engineering enquiry.">
++<meta name="description" content="Review the attachment and send an engineering enquiry.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Request a quote — FORGEFIELD">
+-<meta property="og:description" content="Review the attachment and prepare a demonstration engineering enquiry.">
++<meta property="og:description" content="Review the attachment and send an engineering enquiry.">
+ <meta property="og:site_name" content="FORGEFIELD">
+@@ -37,3 +37,3 @@
+ <h1>Request a quote</h1>
+-<p>Review the attachment and prepare a demonstration engineering enquiry.</p>
++<p>Review the attachment and send an engineering enquiry.</p>
+ </div>
+@@ -80,3 +80,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/requirements (before)
++++ html:en:/requirements (after)
+@@ -68,3 +68,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/resources (before)
++++ html:en:/resources (after)
+@@ -65,3 +65,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/service (before)
++++ html:en:/service (after)
+@@ -73,3 +73,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/specification (before)
++++ html:en:/specification (after)
+@@ -62,3 +62,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- html:en:/systems (before)
++++ html:en:/systems (after)
+@@ -71,3 +71,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/ (before)
++++ php:en:/ (after)
+@@ -74,3 +74,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/configure (before)
++++ php:en:/configure (after)
+@@ -92,3 +92,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/confirmation (before)
++++ php:en:/confirmation (after)
+@@ -6,6 +6,6 @@
+ <title>Request confirmation — FORGEFIELD</title>
+-<meta name="description" content="Review the local demonstration receipt.">
++<meta name="description" content="The status of your request.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Request confirmation — FORGEFIELD">
+-<meta property="og:description" content="Review the local demonstration receipt.">
++<meta property="og:description" content="The status of your request.">
+ <meta property="og:site_name" content="FORGEFIELD">
+@@ -40,3 +40,3 @@
+ <p>
+-<?= wb_t('n35.n36.subheading.en', 'Review the local demonstration receipt.') ?>
++<?= wb_t('n35.n36.subheading.en', 'The status of your request.') ?>
+ </p>
+@@ -62,3 +62,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/depallet (before)
++++ php:en:/depallet (after)
+@@ -68,3 +68,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/distribution-case (before)
++++ php:en:/distribution-case (after)
+@@ -67,3 +67,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/food-beverage (before)
++++ php:en:/food-beverage (after)
+@@ -67,3 +67,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/food-plant-case (before)
++++ php:en:/food-plant-case (after)
+@@ -6,6 +6,6 @@
+ <title>End-of-line automation for food plants</title>
+-<meta name="description" content="Explore a demonstration carton handling and palletizing workflow.">
++<meta name="description" content="Explore an example carton handling and palletizing workflow.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="End-of-line automation for food plants">
+-<meta property="og:description" content="Explore a demonstration carton handling and palletizing workflow.">
++<meta property="og:description" content="Explore an example carton handling and palletizing workflow.">
+ <meta property="og:site_name" content="FORGEFIELD">
+@@ -40,3 +40,3 @@
+ <p>
+-<?= wb_t('n25.n26.subheading.en', 'Explore a demonstration carton handling and palletizing workflow.') ?>
++<?= wb_t('n25.n26.subheading.en', 'Explore an example carton handling and palletizing workflow.') ?>
+ </p>
+@@ -67,3 +67,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/high-mix-palletizing (before)
++++ php:en:/high-mix-palletizing (after)
+@@ -67,3 +67,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/layout (before)
++++ php:en:/layout (after)
+@@ -6,6 +6,6 @@
+ <title>Layout drawing — FORGEFIELD</title>
+-<meta name="description" content="Review a demonstration floor plan and download the reference drawing.">
++<meta name="description" content="Review an example floor plan and download the reference drawing.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Layout drawing — FORGEFIELD">
+-<meta property="og:description" content="Review a demonstration floor plan and download the reference drawing.">
++<meta property="og:description" content="Review an example floor plan and download the reference drawing.">
+ <meta property="og:site_name" content="FORGEFIELD">
+@@ -40,3 +40,3 @@
+ <p>
+-<?= wb_t('n17.n18.subheading.en', 'Review a demonstration floor plan and download the reference drawing.') ?>
++<?= wb_t('n17.n18.subheading.en', 'Review an example floor plan and download the reference drawing.') ?>
+ </p>
+@@ -75,3 +75,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/pack (before)
++++ php:en:/pack (after)
+@@ -68,3 +68,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/pallet (before)
++++ php:en:/pallet (after)
+@@ -68,3 +68,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/request-quote (before)
++++ php:en:/request-quote (after)
+@@ -6,6 +6,6 @@
+ <title>Request a quote — FORGEFIELD</title>
+-<meta name="description" content="Review the attachment and prepare a demonstration engineering enquiry.">
++<meta name="description" content="Review the attachment and send an engineering enquiry.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Request a quote — FORGEFIELD">
+-<meta property="og:description" content="Review the attachment and prepare a demonstration engineering enquiry.">
++<meta property="og:description" content="Review the attachment and send an engineering enquiry.">
+ <meta property="og:site_name" content="FORGEFIELD">
+@@ -40,3 +40,3 @@
+ <p>
+-<?= wb_t('n33.n34.subheading.en', 'Review the attachment and prepare a demonstration engineering enquiry.') ?>
++<?= wb_t('n33.n34.subheading.en', 'Review the attachment and send an engineering enquiry.') ?>
+ </p>
+@@ -84,3 +84,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/requirements (before)
++++ php:en:/requirements (after)
+@@ -72,3 +72,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/resources (before)
++++ php:en:/resources (after)
+@@ -69,3 +69,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/service (before)
++++ php:en:/service (after)
+@@ -77,3 +77,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/specification (before)
++++ php:en:/specification (after)
+@@ -66,3 +66,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>
+--- php:en:/systems (before)
++++ php:en:/systems (after)
+@@ -75,3 +75,3 @@
+ </footer>
+-<script>[script 1ee5b03d3144, 11255 bytes]</script>
++<script>[script 79a4d5904ae0, 19126 bytes]</script>
+ </section>

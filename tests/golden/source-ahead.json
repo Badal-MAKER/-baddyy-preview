@@ -1,9 +1,9 @@
 {
- "source": "main 557c24f (index-BIh05mbW.js + assets/* packs)",
+ "source": "source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)",
  "templates": [
   {
    "id": "forgefield",
-   "siteEn": "9cd5cc6af3390c1b55bec8ccf26a1125dfae82b5fec46a40a54de670814b546f",
+   "siteEn": "f18fb839698fa5521767065d6f06d7db171505a9834fc14ccd8a4764ec794980",
    "html": [
     {
      "path": "/",
@@ -35,7 +35,7 @@
     },
     {
      "path": "/layout",
-     "sha256": "9694539774413ee633502fd9e33f97734dabf4ba458da3a11f4cc6e39bf15871"
+     "sha256": "9a3304884c5616fada13d3396e4f53a3f4a9ff53dbaa520f0131c176158b6a5f"
     },
     {
      "path": "/requirements",
@@ -51,7 +51,7 @@
     },
     {
      "path": "/food-plant-case",
-     "sha256": "9b87d1f64d11e68c9bec81a7aed0aa42c00a134f7dddbc3c25643f52d3514517"
+     "sha256": "52050655d73dc0023e9a48219e7970f091c3700e526715e869df6f9bfb7d6a23"
     },
     {
      "path": "/food-beverage",
@@ -67,17 +67,17 @@
     },
     {
      "path": "/request-quote",
-     "sha256": "760c1d69ca4274ca1bf0e74dbee86cf945481c5c1252ec8af948a25a04797433"
+     "sha256": "c7c94f1b4f6e35d87ace1d6e0c54ed66e4721491a2f1d43c8df555a59c85bb91"
     },
     {
      "path": "/confirmation",
-     "sha256": "423dbed40c03bb3ef52987489eedc95f330396c0ffdedf794428898d977aab0c"
+     "sha256": "ead1d867a6ef9c82feb4a3fbc2f71e3ae90da81d4ae52d00b69c9381dbb22268"
     }
    ]
   },
   {
    "id": "field-standard",
-   "siteEn": "e93169ae46ea7d11d20ba11f6783fefc4ea2d583d35546a8e2b92ac288ccba60",
+   "siteEn": "9afde6161f79bd6e9889ca40c859ddd68a60d18c1e5ad169729ad8cb11dec129",
    "html": [
     {
      "path": "/",
@@ -185,15 +185,15 @@
     },
     {
      "path": "/checkout",
-     "sha256": "fe1f5d8de7f5857ee5d863dae7b18153bfb1ccfdaca7c182a1d5e3207e626527"
+     "sha256": "ba3029cd0e7303449c5e2657ce208b982ba23b72ee8f8f9398ba3db95ae2d438"
     },
     {
      "path": "/confirmation",
-     "sha256": "30be19a50ace34fa295e0dd23051e0c7900aa9cddc0cd19dd16b62983304a9a8"
+     "sha256": "670838a6b6e093916be5dddc4c0e1e1a28954f7177929d6435cbf3749628c45a"
     },
     {
      "path": "/tracking",
-     "sha256": "1065bb18e72e9be96944afbcd093b85340403dec3b438466cdf5212fa876ef1a"
+     "sha256": "4ad5a95aa8082962a70ac1b1121997852926820221c4622aa598be90b8511091"
     },
     {
      "path": "/account",
@@ -201,7 +201,7 @@
     },
     {
      "path": "/delivery",
-     "sha256": "3455721932b2ab5daf14fcb441e38fbb11131d5a7aabef87698b87601e4ad006"
+     "sha256": "2a7253e7a92087632a06f38fb9881518282508bfda14f04c00c8d93646c70e3f"
     },
     {
      "path": "/returns",
@@ -209,13 +209,13 @@
     },
     {
      "path": "/size-guide",
-     "sha256": "8df88e17b8b75d380f24b1f456a298f8dd6807d9023dcef7ae3fb58dffa155e2"
+     "sha256": "f232a16c0c31680de1f77916c0c6aaad71fd3d97877f81a5e31edb1ef35928d7"
     }
    ]
   },
   {
    "id": "object-mobile",
-   "siteEn": "8740a9b32a9617b0b86b5e373165bf47d663a1e7cd79f74d054727b84b414cf3",
+   "siteEn": "266f4f0a31962ef8826a3cde3fc415ec1addc1fa0e5d56dcfdf7431e4a7b52ab",
    "html": [
     {
      "path": "/",
@@ -311,11 +311,11 @@
     },
     {
      "path": "/checkout",
-     "sha256": "bcd66493f9b5045748cb1d55dcdb1d0398a4c8b351535c0f9cffc8e7bd5de120"
+     "sha256": "2cb3a22d9e4e5decebcf16e901f850e104baa0bcca4c46a7f1ae14b65882a6c2"
     },
     {
      "path": "/confirmation",
-     "sha256": "afe18a64e3e75bd10ff14d80dcab0042319f987240aadc3f96d0e24682721fe2"
+     "sha256": "a0dd9deabbc604631ac44eb43e27b8bd477c3de177288737831c352afffabf4a"
     },
     {
      "path": "/tracking",
@@ -323,11 +323,11 @@
     },
     {
      "path": "/account",
-     "sha256": "b176fa1ce2967eeca954d011f24530f33a54359ad60c479c583a6c1acae4125c"
+     "sha256": "f1fb1880fe6e1075d27067fe661e9871c64bb030d6f611bf5d0c4db8d800e84d"
     },
     {
      "path": "/delivery",
-     "sha256": "a745581ac7b3539549d055817c368681fb12ab5f393087b77c45b99e74210c43"
+     "sha256": "87cdd10fa31cf40a4ee23e690f5c47386f17254f1ca0533401b7e4b902603263"
     },
     {
      "path": "/returns",
@@ -335,7 +335,7 @@
     },
     {
      "path": "/warranty",
-     "sha256": "736577cd009aef114b89fbce9e236389f61b54e62b8fc5a601d77a109314b7e4"
+     "sha256": "406494142751cf0d050cf61213b79f61b6352b6735ffbcb64371883471e3acd8"
     }
    ]
   }

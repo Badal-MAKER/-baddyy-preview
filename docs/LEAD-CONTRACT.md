@@ -58,7 +58,7 @@
 
 Сейчас `lead` задан у: `common-hours`, `dockline` (`property-request`), `volume-studio` (`volume-request`), `fieldstand-exhibits`, `gridform-energy` (`project-request`), `field-standard`, `object-mobile`, `sprint`, `lime-current` (`order-request`), `forgefield` (`quote-request`: параметры калькулятора плоскими полями, исходное состояние — в `_raw`), `vortex-labs` (`support-request`), `pop-arcade-studio` (`brief`), `phase-shift` (`registration`).
 
-**Общая форма заказа** (`src/catalogue/order-form.ts`, `order-request`): `name`, `email`, при доставке `address` и `postcode`, `order` (позиции строками), `total` («Сумма к подтверждению»), `notes`. Онлайн-оплаты нет: на живом сайте кнопка «Отправить заказ», текст «Оплата на сайте не принимается…», без имитации сбоя оплаты; превью студии сохраняет демо-сценарий.
+**Общая форма заказа** (`src/catalogue/order-form.ts`, `order-request`): `name`, `email`, при доставке `address` и необязательный `postcode`, `order` (позиции строками), `total` («Сумма к подтверждению»), `notes`. Онлайн-оплаты нет: на живом сайте кнопка «Отправить заказ», текст «Оплата на сайте не принимается…», без имитации сбоя оплаты; превью студии сохраняет демо-сценарий.
 
 ## 8. Цены и повторный экспорт (решение владельца: вариант A, Шаг 6)
 
@@ -71,10 +71,10 @@
 0. ✅ Проверка: поведение цен, список шаблонов с формами.
 1. ✅ Этот документ, типы `lead`/`exports`, тест метаданных. Выходные файлы и golden-эталоны не менялись.
 2. ✅ Сервер: `_key`, статус доставки, админка и CSV (PHP и Next), строка о постоянном диске в README Next-экспорта (всегда, а не только с `/admin`).
-   Golden-эталоны не пересобраны: изменённые общие файлы сверяются временным списком точных хешей `tests/golden/pending-shared.ts` (новая проверенная версия → опубликованная). Всё остальное в экспортах всех шаблонов сверяется как раньше. Список удаляется при пересборке на Шаге 5.
 3. ✅ Клиент `lead-client.js`: `_key` хранится в `sessionStorage` до подтверждения сервера (повтор после сбоя сети или перезагрузки — тот же ключ), ответ `{ok, duplicate}`. Хелпер `ctx.lead(formId)` в контексте рендера (`src/core/render/context.ts`, копируется в Next `lib/core`, поэтому доступен и сериализованным через `.toString()` рендерерам): `{form, live, attrs, hidden}`, `null` в превью. `_key` в штатных формах `site.js`. README Next: уведомления только Telegram/webhook (решение владельца для v1).
-4a. ✅ Шаблоны из golden-эталонов (ждут пересборки эталонов: `PENDING_TEMPLATES` в `tests/golden/pending-shared.ts`, сквозной тест `tests/lead-contract-4a.test.ts`): `object-mobile`, `field-standard`, `sprint`, `lime-current` («Отправить заказ»), `forgefield` (калькулятор), `vortex-labs`, `pop-arcade-studio`, `phase-shift` (простые формы).
-5. **Единственная** пересборка golden-эталонов — после отдельного «да» владельца, с диффом по каждому изменившемуся шаблону.
+4a. ✅ Шаблоны из golden-эталонов (сквозной тест `tests/lead-contract-4a.test.ts`): `object-mobile`, `field-standard`, `sprint`, `lime-current` («Отправить заказ»), `forgefield` (калькулятор), `vortex-labs`, `pop-arcade-studio`, `phase-shift` (простые формы).
+5. ✅ Пересборка golden-эталонов (по «да» владельца). До неё — 4 решения владельца: корзина VORTEX LABS отправляет заказ (`order-request`); почтовый индекс необязателен; в статическом HTML без `endpoint` форма сразу показывает «Форма не подключена — свяжитесь по контактам на странице» (en/ru/id/zh), кнопки отправки отключены; образцовые тексты «Demo …» → «Example …» / «Пример …».
+   Эталоны теперь означают «одобренный вывод ветки `source`» (до публикации в `main`). Пересборка — только с согласия владельца: `GOLDEN_UPDATE=1 npx vitest run tests/catalogue-export.test.ts tests/catalogue-golden.test.ts tests/catalogue-html.test.ts tests/catalogue-ahead.test.ts`. Временная прослойка `pending-shared.ts` удалена. Дифф по шаблонам: `docs/evidence/lead-contract-step5/*.diff`; в экспортах всех шаблонов изменились только общие файлы Шагов 2–3 (`inc/bootstrap.php`, `api/form.php`, `admin/index.php`, `assets/site.js`, Next `lib/leads.ts`, `app/api/lead/route.ts`, `/admin`, `lib/core/render/context.ts`, README).
 4b. Модули вне эталонов: `property` (перевод на общий клиент), `volume`, `b2b-projects` (плоские поля), `crumb-field` («Отправить заказ», `exports: ['html','php']`).
 6. Версия каталога и плашка в `/admin` (вариант A).
 7. Общий параметризованный тест по каталогу (`tests/lead-contract.test.ts`).

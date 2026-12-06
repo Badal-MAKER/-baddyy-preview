@@ -1,14 +1,18 @@
 // Шаблоны, где source опережает main (tests/source-ahead.mjs): английская часть совпадает с опубликованной сборкой.
 // Эталон tests/golden/source-ahead.json снят скриптом scripts/golden-ahead.mjs со сборки main тем же кодом нормализации.
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { detailPages, renderDocument, TEMPLATES, type Site } from '../src/core';
 import '../src/catalogue';
 import { normaliseForHtml, siteEnJson, SOURCE_AHEAD, stripScripts } from './source-ahead.mjs';
-import { PENDING_TEMPLATES } from './golden/pending-shared';
 
-const golden = JSON.parse(readFileSync(new URL('./golden/source-ahead.json', import.meta.url), 'utf8')) as {
+// GOLDEN_UPDATE=1 rewrites the baseline from the current source — only after the owner approved the change.
+const GOLDEN_FILE = fileURLToPath(new URL('./golden/source-ahead.json', import.meta.url));
+const UPDATE = !!process.env.GOLDEN_UPDATE;
+const golden = JSON.parse(readFileSync(GOLDEN_FILE, 'utf8')) as {
+  source: string;
   templates: { id: string; siteEn: string; html: { path: string; sha256: string }[] }[];
 };
 const H = (x: string) => createHash('sha256').update(x).digest('hex');
@@ -18,15 +22,24 @@ describe('source опережает main: английская часть = оп
   it('эталон покрывает ровно эти шаблоны', () => {
     expect(golden.templates.map((t) => t.id)).toEqual(SOURCE_AHEAD);
   });
-  it.each(SOURCE_AHEAD.filter((id) => !PENDING_TEMPLATES.includes(id)).map((id) => [id] as const))('%s: английские данные и страницы совпадают с main', (id) => {
-    const expected = golden.templates.find((t) => t.id === id)!;
-    expect(H(siteEnJson(build(id)))).toBe(expected.siteEn);
+  const english = (id: string) => {
     const site = normaliseForHtml(build(id)) as Site;
     const docs = [
       ...site.pages.map((p) => ({ path: '/' + p.slug, html: renderDocument(site, p, { target: 'html', locale: 'en' }) })),
       ...detailPages(site).map((d) => ({ path: `/${d.collection.id}/${d.item.slug}`, html: renderDocument(site, d.page, { target: 'html', locale: 'en' }, d) })),
     ];
-    expect(docs.map((d) => ({ path: d.path, sha256: H(stripScripts(d.html)) }))).toEqual(expected.html);
+    return { siteEn: H(siteEnJson(build(id))), html: docs.map((d) => ({ path: d.path, sha256: H(stripScripts(d.html)) })) };
+  };
+  it.runIf(UPDATE)('GOLDEN_UPDATE: baseline rebuilt from source', () => {
+    for (const row of golden.templates) Object.assign(row, english(row.id));
+    writeFileSync(GOLDEN_FILE, JSON.stringify({ ...golden, source: 'source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)' }, null, 1));
+  });
+  it.each(SOURCE_AHEAD.map((id) => [id] as const))('%s: английские данные и страницы совпадают с эталоном', (id) => {
+    if (UPDATE) return;
+    const expected = golden.templates.find((t) => t.id === id)!;
+    const found = english(id);
+    expect(found.siteEn).toBe(expected.siteEn);
+    expect(found.html).toEqual(expected.html);
   });
   it.each(SOURCE_AHEAD.map((id) => [id] as const))('%s: у каждой страницы есть русский заголовок и описание', (id) => {
     const site = build(id) as unknown as { pages: { slug: string; title: { ru: string; en: string }; description?: { ru: string; en: string } }[] };

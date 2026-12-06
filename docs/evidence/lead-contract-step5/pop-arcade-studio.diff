@@ -1,0 +1,107 @@
+# pop-arcade-studio: source 6e4fe29 (= golden before step 4a) -> source HEAD (step 5)
+# Pages: English, targets html (static export) and php. Russian pages change the same way.
+# Inline <script>/<style> bodies are shown as hashes; the page script now embeds the shared lead client.
+
+--- forms (before)
++++ forms (after)
+@@ -12,43 +12,23 @@
+     "required": true,
+-    "maxLength": 120
++    "maxLength": 100
+    },
+    {
+-    "name": "email",
+-    "type": "email",
++    "name": "contact",
++    "type": "text",
+     "label": {
+-     "ru": "Эл. почта",
+-     "en": "Email"
++     "ru": "Email или телефон",
++     "en": "Email or phone"
+     },
+     "required": true,
+-    "maxLength": 200
++    "maxLength": 160
+    },
+    {
+-    "name": "phone",
+-    "type": "tel",
+-    "label": {
+-     "ru": "Телефон",
+-     "en": "Phone"
+-    },
+-    "required": false,
+-    "maxLength": 40
+-   },
+-   {
+-    "name": "message",
++    "name": "note",
+     "type": "textarea",
+     "label": {
+-     "ru": "Сообщение",
+-     "en": "Message"
++     "ru": "О проекте",
++     "en": "About the project"
+     },
+     "required": true,
+-    "maxLength": 4000
+-   },
+-   {
+-    "name": "consent",
+-    "type": "checkbox",
+-    "label": {
+-     "ru": "Я согласен на обработку персональных данных",
+-     "en": "I agree to the processing of my personal data"
+-    },
+-    "required": true,
+-    "maxLength": 10
++    "maxLength": 1500
+    }
+@@ -56,8 +36,8 @@
+   "submitLabel": {
+-   "ru": "Отправить заявку",
+-   "en": "Send request"
++   "ru": "Отправить бриф",
++   "en": "Send brief"
+   },
+   "successMessage": {
+-   "ru": "Спасибо! Мы ответим в течение одного рабочего дня.",
+-   "en": "Thank you! We will reply within one business day."
++   "ru": "Бриф отправлен. Ответим на указанный контакт.",
++   "en": "Brief sent. We will get back to you."
+   },
+--- html:en:/ (before)
++++ html:en:/ (after)
+@@ -51,3 +51,3 @@
+ <main id="main">
+-<section class="pop-arcade" lang="ru" data-config="{&quot;tagline&quot;:&quot;Выбери направление. Собери идею. Запусти свой проект.&quot;,&quot;colors&quot;:{&quot;yellow&quot;:&quot;#FFE600&quot;,&quot;cyan&quot;:&quot;#00E5FF&quot;,&quot;pink&quot;:&quot;#FF2E93&quot;,&quot;ink&quot;:&quot;#111115&quot;,&quot;paper&quot;:&quot;#FFFDF5&quot;},&quot;chapterTitles&quot;:[&quot;STUDIO BRAND SHOWCASE&quot;,&quot;STORY CHAPTERS&quot;,&quot;MINI-CAPSULE GAME&quot;,&quot;RELEASES &amp; ARCADE FOOTER&quot;],&quot;characters&quot;:[{&quot;id&quot;:&quot;A-1&quot;,&quot;name&quot;:&quot;Блик&quot;,&quot;color&quot;:&quot;#FFE600&quot;,&quot;bubble&quot;:&quot;Дай мне идею, которую узнают с первого взгляда!&quot;,&quot;description&quot;:&quot;Айдентика: знак, палитра и правила для команды.&quot;,&quot;stats&quot;:&quot;ХАРАКТЕР 90 / ГИБКОСТЬ 80&quot;},{&quot;id&quot;:&quot;B-2&quot;,&quot;name&quot;:&quot;Бит&quot;,&quot;color&quot;:&quot;#00E5FF&quot;,&quot;bubble&quot;:&quot;Сначала движение. Потом эффект.&quot;,&quot;description&quot;:&quot;Моушен: заставки, переходы и анимированные кампании.&quot;,&quot;stats&quot;:&quot;РИТМ 95 / ТОЧНОСТЬ 85&quot;},{&quot;id&quot;:&quot;C-3&quot;,&quot;name&quot;:&quot;Штрих&quot;,&quot;color&quot;:&quot;#FF2E93&quot;,&quot;bubble&quot;:&quot;У каждой кнопки есть работа.&quot;,&quot;description&quot;:&quot;Веб: интерактивные витрины и продуктовые страницы.&quot;,&quot;stats&quot;:&quot;UX 92 / СКОРОСТЬ 88&quot;},{&quot;id&quot;:&quot;D-4&quot;,&quot;name&quot;:&quot;Импульс&quot;,&quot;color&quot;:&quot;#C8FF62&quot;,&quot;bubble&quot;:&quot;Сделаем из запуска событие!&quot;,&quot;description&quot;:&quot;Кампании: игровой промосайт, тизеры и материалы запуска.&quot;,&quot;stats&quot;:&quot;ТЕМП 96 / ОХВАТ 81&quot;}],&quot;chapters&quot;:[{&quot;title&quot;:&quot;Сигнал&quot;,&quot;lines&quot;:[&quot;У брифа слишком много голосов. Оставим одну главную мысль.&quot;,&quot;Мы поняли, для кого проект и какое действие ждём. Теперь — к форме.&quot;]},{&quot;title&quot;:&quot;Прототип&quot;,&quot;lines&quot;:[&quot;Блик собирает первый кадр. Бит проверяет, как он двигается.&quot;,&quot;Штрих проверяет путь на телефоне. Лишний шаг вычеркнут.&quot;]},{&quot;title&quot;:&quot;Выпуск&quot;,&quot;lines&quot;:[&quot;Импульс запускает тестовый релиз. Первые гости уже здесь.&quot;,&quot;Ход за тобой: зарядить капсулу или открыть работы студии.&quot;]}],&quot;game&quot;:{&quot;seconds&quot;:20,&quot;goal&quot;:8,&quot;count&quot;:5,&quot;speed&quot;:1},&quot;releases&quot;:[{&quot;title&quot;:&quot;Neon Hour&quot;,&quot;type&quot;:&quot;Айдентика&quot;,&quot;summary&quot;:&quot;Графическая система ночной серии концертов.&quot;,&quot;details&quot;:&quot;Три световых мотива, крупный набор и шаблоны афиш. Организаторы меняют состав участников, сохраняя единый ритм серии.&quot;},{&quot;title&quot;:&quot;Soft Reset&quot;,&quot;type&quot;:&quot;Моушен&quot;,&quot;summary&quot;:&quot;Анимированные титры для выставки цифрового искусства.&quot;,&quot;details&quot;:&quot;Титры собираются из коротких циклов разной длины. Для каждого носителя предусмотрен статичный кадр.&quot;},{&quot;title&quot;:&quot;Signal Market&quot;,&quot;type&quot;:&quot;Веб&quot;,&quot;summary&quot;:&quot;Интерактивный каталог дизайнерских объектов.&quot;,&quot;details&quot;:&quot;Каталог ведёт от быстрой подборки к подробностям изделия. Поиск работает по материалу и типу объекта.&quot;}],&quot;cta&quot;:{&quot;title&quot;:&quot;Есть идея для следующего релиза?&quot;,&quot;copy&quot;:&quot;Расскажи, что запускаешь и каким должен быть результат. Пробный бриф сохраняется в этом браузере.&quot;,&quot;button&quot;:&quot;Сохранить пробный бриф&quot;}}">
++<section class="pop-arcade" lang="ru" data-config="{&quot;tagline&quot;:&quot;Выбери направление. Собери идею. Запусти свой проект.&quot;,&quot;colors&quot;:{&quot;yellow&quot;:&quot;#FFE600&quot;,&quot;cyan&quot;:&quot;#00E5FF&quot;,&quot;pink&quot;:&quot;#FF2E93&quot;,&quot;ink&quot;:&quot;#111115&quot;,&quot;paper&quot;:&quot;#FFFDF5&quot;},&quot;chapterTitles&quot;:[&quot;STUDIO BRAND SHOWCASE&quot;,&quot;STORY CHAPTERS&quot;,&quot;MINI-CAPSULE GAME&quot;,&quot;RELEASES &amp; ARCADE FOOTER&quot;],&quot;characters&quot;:[{&quot;id&quot;:&quot;A-1&quot;,&quot;name&quot;:&quot;Блик&quot;,&quot;color&quot;:&quot;#FFE600&quot;,&quot;bubble&quot;:&quot;Дай мне идею, которую узнают с первого взгляда!&quot;,&quot;description&quot;:&quot;Айдентика: знак, палитра и правила для команды.&quot;,&quot;stats&quot;:&quot;ХАРАКТЕР 90 / ГИБКОСТЬ 80&quot;},{&quot;id&quot;:&quot;B-2&quot;,&quot;name&quot;:&quot;Бит&quot;,&quot;color&quot;:&quot;#00E5FF&quot;,&quot;bubble&quot;:&quot;Сначала движение. Потом эффект.&quot;,&quot;description&quot;:&quot;Моушен: заставки, переходы и анимированные кампании.&quot;,&quot;stats&quot;:&quot;РИТМ 95 / ТОЧНОСТЬ 85&quot;},{&quot;id&quot;:&quot;C-3&quot;,&quot;name&quot;:&quot;Штрих&quot;,&quot;color&quot;:&quot;#FF2E93&quot;,&quot;bubble&quot;:&quot;У каждой кнопки есть работа.&quot;,&quot;description&quot;:&quot;Веб: интерактивные витрины и продуктовые страницы.&quot;,&quot;stats&quot;:&quot;UX 92 / СКОРОСТЬ 88&quot;},{&quot;id&quot;:&quot;D-4&quot;,&quot;name&quot;:&quot;Импульс&quot;,&quot;color&quot;:&quot;#C8FF62&quot;,&quot;bubble&quot;:&quot;Сделаем из запуска событие!&quot;,&quot;description&quot;:&quot;Кампании: игровой промосайт, тизеры и материалы запуска.&quot;,&quot;stats&quot;:&quot;ТЕМП 96 / ОХВАТ 81&quot;}],&quot;chapters&quot;:[{&quot;title&quot;:&quot;Сигнал&quot;,&quot;lines&quot;:[&quot;У брифа слишком много голосов. Оставим одну главную мысль.&quot;,&quot;Мы поняли, для кого проект и какое действие ждём. Теперь — к форме.&quot;]},{&quot;title&quot;:&quot;Прототип&quot;,&quot;lines&quot;:[&quot;Блик собирает первый кадр. Бит проверяет, как он двигается.&quot;,&quot;Штрих проверяет путь на телефоне. Лишний шаг вычеркнут.&quot;]},{&quot;title&quot;:&quot;Выпуск&quot;,&quot;lines&quot;:[&quot;Импульс запускает тестовый релиз. Первые гости уже здесь.&quot;,&quot;Ход за тобой: зарядить капсулу или открыть работы студии.&quot;]}],&quot;game&quot;:{&quot;seconds&quot;:20,&quot;goal&quot;:8,&quot;count&quot;:5,&quot;speed&quot;:1},&quot;releases&quot;:[{&quot;title&quot;:&quot;Neon Hour&quot;,&quot;type&quot;:&quot;Айдентика&quot;,&quot;summary&quot;:&quot;Графическая система ночной серии концертов.&quot;,&quot;details&quot;:&quot;Три световых мотива, крупный набор и шаблоны афиш. Организаторы меняют состав участников, сохраняя единый ритм серии.&quot;},{&quot;title&quot;:&quot;Soft Reset&quot;,&quot;type&quot;:&quot;Моушен&quot;,&quot;summary&quot;:&quot;Анимированные титры для выставки цифрового искусства.&quot;,&quot;details&quot;:&quot;Титры собираются из коротких циклов разной длины. Для каждого носителя предусмотрен статичный кадр.&quot;},{&quot;title&quot;:&quot;Signal Market&quot;,&quot;type&quot;:&quot;Веб&quot;,&quot;summary&quot;:&quot;Интерактивный каталог дизайнерских объектов.&quot;,&quot;details&quot;:&quot;Каталог ведёт от быстрой подборки к подробностям изделия. Поиск работает по материалу и типу объекта.&quot;}],&quot;cta&quot;:{&quot;title&quot;:&quot;Есть идея для следующего релиза?&quot;,&quot;copy&quot;:&quot;Расскажи, что запускаешь и каким должен быть результат. Ответим на email или по телефону.&quot;,&quot;button&quot;:&quot;Отправить бриф&quot;}}">
+ <style>[style 2ac14bc88a5b, 7769 bytes]</style>
+@@ -152,3 +152,3 @@
+ </label>
+-<button id="cta-button">Сохранить пробный бриф</button>
++<button id="cta-button">Отправить бриф</button>
+ <p id="brief-status" role="status">
+@@ -170,3 +170,3 @@
+ </canvas>
+-<script>[script ef766b1f6de0, 18186 bytes]</script>
++<script>[script 76e3a2ab2913, 23615 bytes]</script>
+ </section>
+--- php:en:/ (before)
++++ php:en:/ (after)
+@@ -53,3 +53,3 @@
+ <main id="main">
+-<section class="pop-arcade" lang="ru" data-config="{&quot;tagline&quot;:&quot;Выбери направление. Собери идею. Запусти свой проект.&quot;,&quot;colors&quot;:{&quot;yellow&quot;:&quot;#FFE600&quot;,&quot;cyan&quot;:&quot;#00E5FF&quot;,&quot;pink&quot;:&quot;#FF2E93&quot;,&quot;ink&quot;:&quot;#111115&quot;,&quot;paper&quot;:&quot;#FFFDF5&quot;},&quot;chapterTitles&quot;:[&quot;STUDIO BRAND SHOWCASE&quot;,&quot;STORY CHAPTERS&quot;,&quot;MINI-CAPSULE GAME&quot;,&quot;RELEASES &amp; ARCADE FOOTER&quot;],&quot;characters&quot;:[{&quot;id&quot;:&quot;A-1&quot;,&quot;name&quot;:&quot;Блик&quot;,&quot;color&quot;:&quot;#FFE600&quot;,&quot;bubble&quot;:&quot;Дай мне идею, которую узнают с первого взгляда!&quot;,&quot;description&quot;:&quot;Айдентика: знак, палитра и правила для команды.&quot;,&quot;stats&quot;:&quot;ХАРАКТЕР 90 / ГИБКОСТЬ 80&quot;},{&quot;id&quot;:&quot;B-2&quot;,&quot;name&quot;:&quot;Бит&quot;,&quot;color&quot;:&quot;#00E5FF&quot;,&quot;bubble&quot;:&quot;Сначала движение. Потом эффект.&quot;,&quot;description&quot;:&quot;Моушен: заставки, переходы и анимированные кампании.&quot;,&quot;stats&quot;:&quot;РИТМ 95 / ТОЧНОСТЬ 85&quot;},{&quot;id&quot;:&quot;C-3&quot;,&quot;name&quot;:&quot;Штрих&quot;,&quot;color&quot;:&quot;#FF2E93&quot;,&quot;bubble&quot;:&quot;У каждой кнопки есть работа.&quot;,&quot;description&quot;:&quot;Веб: интерактивные витрины и продуктовые страницы.&quot;,&quot;stats&quot;:&quot;UX 92 / СКОРОСТЬ 88&quot;},{&quot;id&quot;:&quot;D-4&quot;,&quot;name&quot;:&quot;Импульс&quot;,&quot;color&quot;:&quot;#C8FF62&quot;,&quot;bubble&quot;:&quot;Сделаем из запуска событие!&quot;,&quot;description&quot;:&quot;Кампании: игровой промосайт, тизеры и материалы запуска.&quot;,&quot;stats&quot;:&quot;ТЕМП 96 / ОХВАТ 81&quot;}],&quot;chapters&quot;:[{&quot;title&quot;:&quot;Сигнал&quot;,&quot;lines&quot;:[&quot;У брифа слишком много голосов. Оставим одну главную мысль.&quot;,&quot;Мы поняли, для кого проект и какое действие ждём. Теперь — к форме.&quot;]},{&quot;title&quot;:&quot;Прототип&quot;,&quot;lines&quot;:[&quot;Блик собирает первый кадр. Бит проверяет, как он двигается.&quot;,&quot;Штрих проверяет путь на телефоне. Лишний шаг вычеркнут.&quot;]},{&quot;title&quot;:&quot;Выпуск&quot;,&quot;lines&quot;:[&quot;Импульс запускает тестовый релиз. Первые гости уже здесь.&quot;,&quot;Ход за тобой: зарядить капсулу или открыть работы студии.&quot;]}],&quot;game&quot;:{&quot;seconds&quot;:20,&quot;goal&quot;:8,&quot;count&quot;:5,&quot;speed&quot;:1},&quot;releases&quot;:[{&quot;title&quot;:&quot;Neon Hour&quot;,&quot;type&quot;:&quot;Айдентика&quot;,&quot;summary&quot;:&quot;Графическая система ночной серии концертов.&quot;,&quot;details&quot;:&quot;Три световых мотива, крупный набор и шаблоны афиш. Организаторы меняют состав участников, сохраняя единый ритм серии.&quot;},{&quot;title&quot;:&quot;Soft Reset&quot;,&quot;type&quot;:&quot;Моушен&quot;,&quot;summary&quot;:&quot;Анимированные титры для выставки цифрового искусства.&quot;,&quot;details&quot;:&quot;Титры собираются из коротких циклов разной длины. Для каждого носителя предусмотрен статичный кадр.&quot;},{&quot;title&quot;:&quot;Signal Market&quot;,&quot;type&quot;:&quot;Веб&quot;,&quot;summary&quot;:&quot;Интерактивный каталог дизайнерских объектов.&quot;,&quot;details&quot;:&quot;Каталог ведёт от быстрой подборки к подробностям изделия. Поиск работает по материалу и типу объекта.&quot;}],&quot;cta&quot;:{&quot;title&quot;:&quot;Есть идея для следующего релиза?&quot;,&quot;copy&quot;:&quot;Расскажи, что запускаешь и каким должен быть результат. Пробный бриф сохраняется в этом браузере.&quot;,&quot;button&quot;:&quot;Сохранить пробный бриф&quot;}}">
++<section class="pop-arcade" lang="ru" data-config="{&quot;tagline&quot;:&quot;Выбери направление. Собери идею. Запусти свой проект.&quot;,&quot;colors&quot;:{&quot;yellow&quot;:&quot;#FFE600&quot;,&quot;cyan&quot;:&quot;#00E5FF&quot;,&quot;pink&quot;:&quot;#FF2E93&quot;,&quot;ink&quot;:&quot;#111115&quot;,&quot;paper&quot;:&quot;#FFFDF5&quot;},&quot;chapterTitles&quot;:[&quot;STUDIO BRAND SHOWCASE&quot;,&quot;STORY CHAPTERS&quot;,&quot;MINI-CAPSULE GAME&quot;,&quot;RELEASES &amp; ARCADE FOOTER&quot;],&quot;characters&quot;:[{&quot;id&quot;:&quot;A-1&quot;,&quot;name&quot;:&quot;Блик&quot;,&quot;color&quot;:&quot;#FFE600&quot;,&quot;bubble&quot;:&quot;Дай мне идею, которую узнают с первого взгляда!&quot;,&quot;description&quot;:&quot;Айдентика: знак, палитра и правила для команды.&quot;,&quot;stats&quot;:&quot;ХАРАКТЕР 90 / ГИБКОСТЬ 80&quot;},{&quot;id&quot;:&quot;B-2&quot;,&quot;name&quot;:&quot;Бит&quot;,&quot;color&quot;:&quot;#00E5FF&quot;,&quot;bubble&quot;:&quot;Сначала движение. Потом эффект.&quot;,&quot;description&quot;:&quot;Моушен: заставки, переходы и анимированные кампании.&quot;,&quot;stats&quot;:&quot;РИТМ 95 / ТОЧНОСТЬ 85&quot;},{&quot;id&quot;:&quot;C-3&quot;,&quot;name&quot;:&quot;Штрих&quot;,&quot;color&quot;:&quot;#FF2E93&quot;,&quot;bubble&quot;:&quot;У каждой кнопки есть работа.&quot;,&quot;description&quot;:&quot;Веб: интерактивные витрины и продуктовые страницы.&quot;,&quot;stats&quot;:&quot;UX 92 / СКОРОСТЬ 88&quot;},{&quot;id&quot;:&quot;D-4&quot;,&quot;name&quot;:&quot;Импульс&quot;,&quot;color&quot;:&quot;#C8FF62&quot;,&quot;bubble&quot;:&quot;Сделаем из запуска событие!&quot;,&quot;description&quot;:&quot;Кампании: игровой промосайт, тизеры и материалы запуска.&quot;,&quot;stats&quot;:&quot;ТЕМП 96 / ОХВАТ 81&quot;}],&quot;chapters&quot;:[{&quot;title&quot;:&quot;Сигнал&quot;,&quot;lines&quot;:[&quot;У брифа слишком много голосов. Оставим одну главную мысль.&quot;,&quot;Мы поняли, для кого проект и какое действие ждём. Теперь — к форме.&quot;]},{&quot;title&quot;:&quot;Прототип&quot;,&quot;lines&quot;:[&quot;Блик собирает первый кадр. Бит проверяет, как он двигается.&quot;,&quot;Штрих проверяет путь на телефоне. Лишний шаг вычеркнут.&quot;]},{&quot;title&quot;:&quot;Выпуск&quot;,&quot;lines&quot;:[&quot;Импульс запускает тестовый релиз. Первые гости уже здесь.&quot;,&quot;Ход за тобой: зарядить капсулу или открыть работы студии.&quot;]}],&quot;game&quot;:{&quot;seconds&quot;:20,&quot;goal&quot;:8,&quot;count&quot;:5,&quot;speed&quot;:1},&quot;releases&quot;:[{&quot;title&quot;:&quot;Neon Hour&quot;,&quot;type&quot;:&quot;Айдентика&quot;,&quot;summary&quot;:&quot;Графическая система ночной серии концертов.&quot;,&quot;details&quot;:&quot;Три световых мотива, крупный набор и шаблоны афиш. Организаторы меняют состав участников, сохраняя единый ритм серии.&quot;},{&quot;title&quot;:&quot;Soft Reset&quot;,&quot;type&quot;:&quot;Моушен&quot;,&quot;summary&quot;:&quot;Анимированные титры для выставки цифрового искусства.&quot;,&quot;details&quot;:&quot;Титры собираются из коротких циклов разной длины. Для каждого носителя предусмотрен статичный кадр.&quot;},{&quot;title&quot;:&quot;Signal Market&quot;,&quot;type&quot;:&quot;Веб&quot;,&quot;summary&quot;:&quot;Интерактивный каталог дизайнерских объектов.&quot;,&quot;details&quot;:&quot;Каталог ведёт от быстрой подборки к подробностям изделия. Поиск работает по материалу и типу объекта.&quot;}],&quot;cta&quot;:{&quot;title&quot;:&quot;Есть идея для следующего релиза?&quot;,&quot;copy&quot;:&quot;Расскажи, что запускаешь и каким должен быть результат. Ответим на email или по телефону.&quot;,&quot;button&quot;:&quot;Отправить бриф&quot;}}">
+ <style>[style 2ac14bc88a5b, 7769 bytes]</style>
+@@ -154,3 +154,3 @@
+ </label>
+-<button id="cta-button">Сохранить пробный бриф</button>
++<button id="cta-button">Отправить бриф</button>
+ <p id="brief-status" role="status">
+@@ -172,3 +172,3 @@
+ </canvas>
+-<script>[script ef766b1f6de0, 18186 bytes]</script>
++<script>[script 76e3a2ab2913, 23615 bytes]</script>
+ </section>

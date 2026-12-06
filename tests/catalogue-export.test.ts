@@ -1,17 +1,22 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { TEMPLATES, type Site } from '../src/core';
 import '../src/catalogue';
 import { SOURCE_AHEAD } from './source-ahead.mjs';
 import { prepareExportFiles, type ExportTarget } from '../src/export';
-import { PENDING_TEMPLATES, publishedHash } from './golden/pending-shared';
 
 const targets = ['html', 'php', 'next', 'php-update'] as const;
 type Target = typeof targets[number];
 type Digest = {files: number; sha256: string};
-const golden = JSON.parse(readFileSync(new URL('./golden/live-export.json', import.meta.url), 'utf8')) as {
+// Golden baseline = approved output of branch source (re-baselined in Lead contract v1, step 5).
+// GOLDEN_UPDATE=1 rewrites it from the current source — only after the owner approved the change.
+const GOLDEN_FILE = fileURLToPath(new URL('./golden/live-export.json', import.meta.url));
+const UPDATE = !!process.env.GOLDEN_UPDATE;
+const golden = JSON.parse(readFileSync(GOLDEN_FILE, 'utf8')) as {
+  source: string;
   count: number;
   templates: {id: string; exports: Record<Target, Digest>}[];
 };
@@ -49,7 +54,7 @@ describe('ZIP exports against the published catalogue', () => {
     if (dump) mkdirSync(dump, {recursive:true});
     for (const [index, template] of PUBLISHED_TEMPLATES.entries()) {
       // Шаблоны с русской версией, которой нет в main, сверяются по английской части: tests/catalogue-ahead.test.ts.
-      if (SOURCE_AHEAD.includes(template.id) || PENDING_TEMPLATES.includes(template.id)) continue;
+      if (SOURCE_AHEAD.includes(template.id)) continue;
       const site = normalise(template.build({locales:['ru','en']}));
       const details: Partial<Record<Target,[string,string][]>> = {};
       for (const kind of targets) {
@@ -59,14 +64,16 @@ describe('ZIP exports against the published catalogue', () => {
           badge:false,admin:target !== 'html',random:n => '0'.repeat(n*2),
         },{language:'en',qaErrors:0,update});
         const files = [...result.files].sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0)
-          .map(([path, content]): [string,string] => [path,publishedHash(target,path,content,hash)]);
+          .map(([path, content]): [string,string] => [path,hash(content)]);
         const found = {files:files.length,sha256:hash(files.map(([p,h])=>`${p}\0${h}\n`).join(''))};
+        if (UPDATE) golden.templates[index]!.exports[kind] = found;
         const expected = golden.templates[index]!.exports[kind];
         if (found.files !== expected.files || found.sha256 !== expected.sha256) mismatches.push(`${template.id}/${kind}: ${found.files} files, ${expected.files} expected`);
         if (dump) details[kind] = files;
       }
       if (dump) writeFileSync(join(dump,template.id+'.json'),JSON.stringify(details));
     }
+    if (UPDATE) writeFileSync(GOLDEN_FILE, JSON.stringify({ ...golden, source: 'source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)' }, null, 1));
     const totals = Object.fromEntries(targets.map(kind => [kind, mismatches.filter(item=>item.includes('/'+kind+':')).length]));
     expect(totals,mismatches.slice(0,12).join('\n')).toEqual({html:0,php:0,next:0,'php-update':0});
   },60000);

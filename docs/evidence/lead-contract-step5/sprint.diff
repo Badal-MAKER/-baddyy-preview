@@ -1,0 +1,317 @@
+# sprint: source 6e4fe29 (= golden before step 4a) -> source HEAD (step 5)
+# Pages: English, targets html (static export) and php. Russian pages change the same way.
+# Inline <script>/<style> bodies are shown as hashes; the page script now embeds the shared lead client.
+
+--- forms (before)
++++ forms (after)
+@@ -8,7 +8,7 @@
+     "label": {
+-     "ru": "Имя",
+-     "en": "Name"
++     "ru": "Контактное лицо",
++     "en": "Contact name"
+     },
+     "required": true,
+-    "maxLength": 120
++    "maxLength": 140
+    },
+@@ -22,3 +22,3 @@
+     "required": true,
+-    "maxLength": 200
++    "maxLength": 160
+    },
+@@ -35,7 +35,27 @@
+    {
+-    "name": "message",
++    "name": "address",
++    "type": "text",
++    "label": {
++     "ru": "Адрес доставки",
++     "en": "Delivery address"
++    },
++    "required": true,
++    "maxLength": 240
++   },
++   {
++    "name": "postcode",
++    "type": "text",
++    "label": {
++     "ru": "Почтовый индекс",
++     "en": "Postal code"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "order",
+     "type": "textarea",
+     "label": {
+-     "ru": "Сообщение",
+-     "en": "Message"
++     "ru": "Заказ",
++     "en": "Order"
+     },
+@@ -45,10 +65,20 @@
+    {
+-    "name": "consent",
+-    "type": "checkbox",
++    "name": "total",
++    "type": "text",
+     "label": {
+-     "ru": "Я согласен на обработку персональных данных",
+-     "en": "I agree to the processing of my personal data"
++     "ru": "Сумма к подтверждению",
++     "en": "Total to confirm"
+     },
+-    "required": true,
+-    "maxLength": 10
++    "required": false,
++    "maxLength": 60
++   },
++   {
++    "name": "notes",
++    "type": "textarea",
++    "label": {
++     "ru": "Комментарий",
++     "en": "Comment"
++    },
++    "required": false,
++    "maxLength": 600
+    }
+@@ -56,8 +86,8 @@
+   "submitLabel": {
+-   "ru": "Отправить заявку",
+-   "en": "Send request"
++   "ru": "Отправить заказ",
++   "en": "Send order"
+   },
+   "successMessage": {
+-   "ru": "Спасибо! Мы ответим в течение одного рабочего дня.",
+-   "en": "Thank you! We will reply within one business day."
++   "ru": "Заказ отправлен. Наличие, доставку и оплату подтвердим по электронной почте.",
++   "en": "Order sent. We will confirm availability, delivery and payment by email."
+   },
+--- html:en:/ (before)
++++ html:en:/ (after)
+@@ -53,3 +53,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="all" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -113,3 +113,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- html:en:/basket (before)
++++ html:en:/basket (after)
+@@ -6,6 +6,6 @@
+ <title>Basket — SPRINT</title>
+-<meta name="description" content="Review quantities and place a demonstration order.">
++<meta name="description" content="Review quantities and send your order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Basket — SPRINT">
+-<meta property="og:description" content="Review quantities and place a demonstration order.">
++<meta property="og:description" content="Review quantities and send your order.">
+ <meta property="og:site_name" content="SPRINT">
+@@ -51,3 +51,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="all" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -82,3 +82,3 @@
+ </div>
+-<p>Review quantities and place a demonstration order.</p>
++<p>Review quantities and send your order.</p>
+ <div class="sprint-grid" hidden>
+@@ -107,3 +107,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- html:en:/buy-again (before)
++++ html:en:/buy-again (after)
+@@ -6,6 +6,6 @@
+ <title>Buy again — SPRINT</title>
+-<meta name="description" content="Add the items from your most recent demo order.">
++<meta name="description" content="Add the items from your most recent order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Buy again — SPRINT">
+-<meta property="og:description" content="Add the items from your most recent demo order.">
++<meta property="og:description" content="Add the items from your most recent order.">
+ <meta property="og:site_name" content="SPRINT">
+@@ -51,3 +51,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="all" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -82,3 +82,3 @@
+ </div>
+-<p>Add the items from your most recent demo order.</p>
++<p>Add the items from your most recent order.</p>
+ <div class="sprint-grid" hidden>
+@@ -107,3 +107,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- html:en:/care (before)
++++ html:en:/care (after)
+@@ -51,3 +51,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="care" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -111,3 +111,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- html:en:/delivery (before)
++++ html:en:/delivery (after)
+@@ -51,3 +51,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="all" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -107,3 +107,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- html:en:/food (before)
++++ html:en:/food (after)
+@@ -51,3 +51,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="food" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -111,3 +111,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- html:en:/home (before)
++++ html:en:/home (after)
+@@ -51,3 +51,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="home" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -111,3 +111,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- php:en:/ (before)
++++ php:en:/ (after)
+@@ -55,3 +55,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="all" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -121,3 +121,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- php:en:/basket (before)
++++ php:en:/basket (after)
+@@ -6,6 +6,6 @@
+ <title>Basket — SPRINT</title>
+-<meta name="description" content="Review quantities and place a demonstration order.">
++<meta name="description" content="Review quantities and send your order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Basket — SPRINT">
+-<meta property="og:description" content="Review quantities and place a demonstration order.">
++<meta property="og:description" content="Review quantities and send your order.">
+ <meta property="og:site_name" content="SPRINT">
+@@ -53,3 +53,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="all" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -89,3 +89,3 @@
+ <p>
+-<?= wb_t('n14.n15.subheading.en', 'Review quantities and place a demonstration order.') ?>
++<?= wb_t('n14.n15.subheading.en', 'Review quantities and send your order.') ?>
+ </p>
+@@ -115,3 +115,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- php:en:/buy-again (before)
++++ php:en:/buy-again (after)
+@@ -6,6 +6,6 @@
+ <title>Buy again — SPRINT</title>
+-<meta name="description" content="Add the items from your most recent demo order.">
++<meta name="description" content="Add the items from your most recent order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Buy again — SPRINT">
+-<meta property="og:description" content="Add the items from your most recent demo order.">
++<meta property="og:description" content="Add the items from your most recent order.">
+ <meta property="og:site_name" content="SPRINT">
+@@ -53,3 +53,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="all" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -89,3 +89,3 @@
+ <p>
+-<?= wb_t('n16.n17.subheading.en', 'Add the items from your most recent demo order.') ?>
++<?= wb_t('n16.n17.subheading.en', 'Add the items from your most recent order.') ?>
+ </p>
+@@ -115,3 +115,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- php:en:/care (before)
++++ php:en:/care (after)
+@@ -53,3 +53,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="care" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -119,3 +119,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- php:en:/delivery (before)
++++ php:en:/delivery (after)
+@@ -53,3 +53,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="all" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -115,3 +115,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- php:en:/food (before)
++++ php:en:/food (after)
+@@ -53,3 +53,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="food" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -119,3 +119,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>
+--- php:en:/home (before)
++++ php:en:/home (after)
+@@ -53,3 +53,3 @@
+ <section class="sprint" data-sprint="" data-locale="en" data-shop-id="n0" data-start-category="home" data-messages="[&quot;Basket is empty.&quot;,&quot;Remove&quot;,&quot;Add&quot;,&quot;No products match your search.&quot;,&quot;Demo order confirmed.&quot;,&quot;Last order loaded into the basket.&quot;]">
+-<style>[style fd1a4cd9eb45, 4015 bytes]</style>
++<style>[style 2ca31b575818, 4226 bytes]</style>
+ <header class="sprint-bar">
+@@ -119,3 +119,3 @@
+ </button>
+-<script>[script 1807663eab44, 7360 bytes]</script>
++<script>[script 8643756cd7dc, 14010 bytes]</script>
+ </section>

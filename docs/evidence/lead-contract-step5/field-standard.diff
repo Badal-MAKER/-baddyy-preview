@@ -1,0 +1,679 @@
+# field-standard: source 6e4fe29 (= golden before step 4a) -> source HEAD (step 5)
+# Pages: English, targets html (static export) and php. Russian pages change the same way.
+# Inline <script>/<style> bodies are shown as hashes; the page script now embeds the shared lead client.
+
+--- forms (before)
++++ forms (after)
+@@ -1 +1,87 @@
+-[]
++[
++ {
++  "id": "n84",
++  "fields": [
++   {
++    "name": "name",
++    "type": "text",
++    "label": {
++     "ru": "Контактное лицо",
++     "en": "Contact name"
++    },
++    "required": true,
++    "maxLength": 140
++   },
++   {
++    "name": "email",
++    "type": "email",
++    "label": {
++     "ru": "Эл. почта",
++     "en": "Email"
++    },
++    "required": true,
++    "maxLength": 160
++   },
++   {
++    "name": "address",
++    "type": "text",
++    "label": {
++     "ru": "Адрес доставки",
++     "en": "Delivery address"
++    },
++    "required": true,
++    "maxLength": 240
++   },
++   {
++    "name": "postcode",
++    "type": "text",
++    "label": {
++     "ru": "Почтовый индекс",
++     "en": "Postal code"
++    },
++    "required": false,
++    "maxLength": 40
++   },
++   {
++    "name": "order",
++    "type": "textarea",
++    "label": {
++     "ru": "Заказ",
++     "en": "Order"
++    },
++    "required": true,
++    "maxLength": 4000
++   },
++   {
++    "name": "total",
++    "type": "text",
++    "label": {
++     "ru": "Сумма к подтверждению",
++     "en": "Total to confirm"
++    },
++    "required": false,
++    "maxLength": 60
++   },
++   {
++    "name": "notes",
++    "type": "textarea",
++    "label": {
++     "ru": "Комментарий",
++     "en": "Comment"
++    },
++    "required": false,
++    "maxLength": 600
++   }
++  ],
++  "submitLabel": {
++   "ru": "Отправить заказ",
++   "en": "Send order"
++  },
++  "successMessage": {
++   "ru": "Заказ отправлен. Наличие, доставку и оплату подтвердим по электронной почте.",
++   "en": "Order sent. We will confirm availability, delivery and payment by email."
++  },
++  "endpoint": "",
++  "notifyEmail": ""
++ }
++]
+--- html:en:/ (before)
++++ html:en:/ (after)
+@@ -84,3 +84,3 @@
+ <script type="application/json" data-fs-config="">[script 288b8aeb1ca8, 40 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/accessories (before)
++++ html:en:/accessories (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/account (before)
++++ html:en:/account (after)
+@@ -70,3 +70,3 @@
+ <script type="application/json" data-fs-config="">[script ca774bc1d37b, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/bag (before)
++++ html:en:/bag (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 77cefa0cdfda, 39 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/brand-carry-system (before)
++++ html:en:/brand-carry-system (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script 4613ccd66f3e, 41 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/brand-common-track (before)
++++ html:en:/brand-common-track (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script 4613ccd66f3e, 41 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/brand-mile-studio (before)
++++ html:en:/brand-mile-studio (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script 4613ccd66f3e, 41 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/brands (before)
++++ html:en:/brands (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script 020d45b75c3f, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/checkout (before)
++++ html:en:/checkout (after)
+@@ -6,6 +6,6 @@
+ <title>Guest checkout — FIELD STANDARD</title>
+-<meta name="description" content="Review delivery information and try a demonstration payment.">
++<meta name="description" content="Check your delivery details and send the order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Guest checkout — FIELD STANDARD">
+-<meta property="og:description" content="Review delivery information and try a demonstration payment.">
++<meta property="og:description" content="Check your delivery details and send the order.">
+ <meta property="og:site_name" content="FIELD STANDARD">
+@@ -53,3 +53,3 @@
+ <h1>Guest checkout</h1>
+-<p>Review delivery information and try a demonstration payment.</p>
++<p>Check your delivery details and send the order.</p>
+ </div>
+@@ -92,3 +92,3 @@
+ <script type="application/json" data-fs-config="">[script 3dd54bcffee1, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/clothing (before)
++++ html:en:/clothing (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/confirmation (before)
++++ html:en:/confirmation (after)
+@@ -6,6 +6,6 @@
+ <title>Order confirmation — FIELD STANDARD</title>
+-<meta name="description" content="View your demonstration order reference and items.">
++<meta name="description" content="Your order and its items.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Order confirmation — FIELD STANDARD">
+-<meta property="og:description" content="View your demonstration order reference and items.">
++<meta property="og:description" content="Your order and its items.">
+ <meta property="og:site_name" content="FIELD STANDARD">
+@@ -53,3 +53,3 @@
+ <h1>Order confirmation</h1>
+-<p>View your demonstration order reference and items.</p>
++<p>Your order and its items.</p>
+ </div>
+@@ -70,3 +70,3 @@
+ <script type="application/json" data-fs-config="">[script 7a7d596925fe, 48 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/delivery (before)
++++ html:en:/delivery (after)
+@@ -55,3 +55,3 @@
+ </div>
+-<p>Example UK delivery: £5.00, or free from £100. Demonstration time: 2–4 business days.</p>
++<p>Example UK delivery: £5.00, or free from £100. Example delivery time: 2–4 business days.</p>
+ <a href="/en/tracking/">Track order</a>
+@@ -69,3 +69,3 @@
+ <script type="application/json" data-fs-config="">[script e8bca20fd8cc, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/footwear (before)
++++ html:en:/footwear (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/launch-archive-runner (before)
++++ html:en:/launch-archive-runner (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script a9c551cb6177, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/launch-mesh-runner (before)
++++ html:en:/launch-mesh-runner (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script a9c551cb6177, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/launch-sense-cap (before)
++++ html:en:/launch-sense-cap (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script a9c551cb6177, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/new-and-noteworthy (before)
++++ html:en:/new-and-noteworthy (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/new-in (before)
++++ html:en:/new-in (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/product-archive-runner (before)
++++ html:en:/product-archive-runner (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/product-crossbody (before)
++++ html:en:/product-crossbody (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/product-mesh-runner (before)
++++ html:en:/product-mesh-runner (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/product-retro-runner (before)
++++ html:en:/product-retro-runner (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/product-running-shorts (before)
++++ html:en:/product-running-shorts (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/product-sense-cap (before)
++++ html:en:/product-sense-cap (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/product-track-jacket (before)
++++ html:en:/product-track-jacket (after)
+@@ -68,3 +68,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/releases (before)
++++ html:en:/releases (after)
+@@ -75,3 +75,3 @@
+ <script type="application/json" data-fs-config="">[script ed73406043e0, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/returns (before)
++++ html:en:/returns (after)
+@@ -69,3 +69,3 @@
+ <script type="application/json" data-fs-config="">[script dd23e38f3ff0, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/search (before)
++++ html:en:/search (after)
+@@ -107,3 +107,3 @@
+ <script type="application/json" data-fs-config="">[script ca04e18fd782, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/seasonal (before)
++++ html:en:/seasonal (after)
+@@ -69,3 +69,3 @@
+ <script type="application/json" data-fs-config="">[script eb0b471695f6, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/shop-the-look (before)
++++ html:en:/shop-the-look (after)
+@@ -71,3 +71,3 @@
+ <script type="application/json" data-fs-config="">[script e8aef96aa0be, 49 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/size-guide (before)
++++ html:en:/size-guide (after)
+@@ -6,6 +6,6 @@
+ <title>Size &amp; fit — FIELD STANDARD</title>
+-<meta name="description" content="Learn how to measure footwear and apparel for this demonstration range.">
++<meta name="description" content="Learn how to measure footwear and apparel for this example range.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Size &amp; fit — FIELD STANDARD">
+-<meta property="og:description" content="Learn how to measure footwear and apparel for this demonstration range.">
++<meta property="og:description" content="Learn how to measure footwear and apparel for this example range.">
+ <meta property="og:site_name" content="FIELD STANDARD">
+@@ -53,3 +53,3 @@
+ <h1>Size &amp; fit</h1>
+-<p>Learn how to measure footwear and apparel for this demonstration range.</p>
++<p>Learn how to measure footwear and apparel for this example range.</p>
+ </div>
+@@ -73,3 +73,3 @@
+ <script type="application/json" data-fs-config="">[script 4b8fbbab62b6, 46 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/tracking (before)
++++ html:en:/tracking (after)
+@@ -6,6 +6,6 @@
+ <title>Track your order — FIELD STANDARD</title>
+-<meta name="description" content="See the status of your demonstration order.">
++<meta name="description" content="See the status of your order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Track your order — FIELD STANDARD">
+-<meta property="og:description" content="See the status of your demonstration order.">
++<meta property="og:description" content="See the status of your order.">
+ <meta property="og:site_name" content="FIELD STANDARD">
+@@ -53,3 +53,3 @@
+ <h1>Track your order</h1>
+-<p>See the status of your demonstration order.</p>
++<p>See the status of your order.</p>
+ </div>
+@@ -75,3 +75,3 @@
+ <script type="application/json" data-fs-config="">[script 172714a32715, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- html:en:/wishlist (before)
++++ html:en:/wishlist (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script f7443dc63750, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/ (before)
++++ php:en:/ (after)
+@@ -88,3 +88,3 @@
+ <script type="application/json" data-fs-config="">[script 288b8aeb1ca8, 40 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/accessories (before)
++++ php:en:/accessories (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/account (before)
++++ php:en:/account (after)
+@@ -74,3 +74,3 @@
+ <script type="application/json" data-fs-config="">[script ca774bc1d37b, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/bag (before)
++++ php:en:/bag (after)
+@@ -76,3 +76,3 @@
+ <script type="application/json" data-fs-config="">[script 77cefa0cdfda, 39 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/brand-carry-system (before)
++++ php:en:/brand-carry-system (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script 4613ccd66f3e, 41 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/brand-common-track (before)
++++ php:en:/brand-common-track (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script 4613ccd66f3e, 41 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/brand-mile-studio (before)
++++ php:en:/brand-mile-studio (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script 4613ccd66f3e, 41 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/brands (before)
++++ php:en:/brands (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script 020d45b75c3f, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/checkout (before)
++++ php:en:/checkout (after)
+@@ -6,6 +6,6 @@
+ <title>Guest checkout — FIELD STANDARD</title>
+-<meta name="description" content="Review delivery information and try a demonstration payment.">
++<meta name="description" content="Check your delivery details and send the order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Guest checkout — FIELD STANDARD">
+-<meta property="og:description" content="Review delivery information and try a demonstration payment.">
++<meta property="og:description" content="Check your delivery details and send the order.">
+ <meta property="og:site_name" content="FIELD STANDARD">
+@@ -56,3 +56,3 @@
+ <p>
+-<?= wb_t('n55.n56.subheading.en', 'Review delivery information and try a demonstration payment.') ?>
++<?= wb_t('n55.n56.subheading.en', 'Check your delivery details and send the order.') ?>
+ </p>
+@@ -96,3 +96,3 @@
+ <script type="application/json" data-fs-config="">[script 3dd54bcffee1, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/clothing (before)
++++ php:en:/clothing (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/confirmation (before)
++++ php:en:/confirmation (after)
+@@ -6,6 +6,6 @@
+ <title>Order confirmation — FIELD STANDARD</title>
+-<meta name="description" content="View your demonstration order reference and items.">
++<meta name="description" content="Your order and its items.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Order confirmation — FIELD STANDARD">
+-<meta property="og:description" content="View your demonstration order reference and items.">
++<meta property="og:description" content="Your order and its items.">
+ <meta property="og:site_name" content="FIELD STANDARD">
+@@ -56,3 +56,3 @@
+ <p>
+-<?= wb_t('n57.n58.subheading.en', 'View your demonstration order reference and items.') ?>
++<?= wb_t('n57.n58.subheading.en', 'Your order and its items.') ?>
+ </p>
+@@ -74,3 +74,3 @@
+ <script type="application/json" data-fs-config="">[script 7a7d596925fe, 48 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/delivery (before)
++++ php:en:/delivery (after)
+@@ -59,3 +59,3 @@
+ </div>
+-<p>Example UK delivery: £5.00, or free from £100. Demonstration time: 2–4 business days.</p>
++<p>Example UK delivery: £5.00, or free from £100. Example delivery time: 2–4 business days.</p>
+ <a href="/en/tracking/">Track order</a>
+@@ -73,3 +73,3 @@
+ <script type="application/json" data-fs-config="">[script e8bca20fd8cc, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/footwear (before)
++++ php:en:/footwear (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/launch-archive-runner (before)
++++ php:en:/launch-archive-runner (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script a9c551cb6177, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/launch-mesh-runner (before)
++++ php:en:/launch-mesh-runner (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script a9c551cb6177, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/launch-sense-cap (before)
++++ php:en:/launch-sense-cap (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script a9c551cb6177, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/new-and-noteworthy (before)
++++ php:en:/new-and-noteworthy (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/new-in (before)
++++ php:en:/new-in (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script 11070f6be08c, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/product-archive-runner (before)
++++ php:en:/product-archive-runner (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/product-crossbody (before)
++++ php:en:/product-crossbody (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/product-mesh-runner (before)
++++ php:en:/product-mesh-runner (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/product-retro-runner (before)
++++ php:en:/product-retro-runner (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/product-running-shorts (before)
++++ php:en:/product-running-shorts (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/product-sense-cap (before)
++++ php:en:/product-sense-cap (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/product-track-jacket (before)
++++ php:en:/product-track-jacket (after)
+@@ -72,3 +72,3 @@
+ <script type="application/json" data-fs-config="">[script e29bf6a13137, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/releases (before)
++++ php:en:/releases (after)
+@@ -79,3 +79,3 @@
+ <script type="application/json" data-fs-config="">[script ed73406043e0, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/returns (before)
++++ php:en:/returns (after)
+@@ -73,3 +73,3 @@
+ <script type="application/json" data-fs-config="">[script dd23e38f3ff0, 43 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/search (before)
++++ php:en:/search (after)
+@@ -111,3 +111,3 @@
+ <script type="application/json" data-fs-config="">[script ca04e18fd782, 42 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/seasonal (before)
++++ php:en:/seasonal (after)
+@@ -73,3 +73,3 @@
+ <script type="application/json" data-fs-config="">[script eb0b471695f6, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/shop-the-look (before)
++++ php:en:/shop-the-look (after)
+@@ -75,3 +75,3 @@
+ <script type="application/json" data-fs-config="">[script e8aef96aa0be, 49 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/size-guide (before)
++++ php:en:/size-guide (after)
+@@ -6,6 +6,6 @@
+ <title>Size &amp; fit — FIELD STANDARD</title>
+-<meta name="description" content="Learn how to measure footwear and apparel for this demonstration range.">
++<meta name="description" content="Learn how to measure footwear and apparel for this example range.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Size &amp; fit — FIELD STANDARD">
+-<meta property="og:description" content="Learn how to measure footwear and apparel for this demonstration range.">
++<meta property="og:description" content="Learn how to measure footwear and apparel for this example range.">
+ <meta property="og:site_name" content="FIELD STANDARD">
+@@ -56,3 +56,3 @@
+ <p>
+-<?= wb_t('n67.n68.subheading.en', 'Learn how to measure footwear and apparel for this demonstration range.') ?>
++<?= wb_t('n67.n68.subheading.en', 'Learn how to measure footwear and apparel for this example range.') ?>
+ </p>
+@@ -77,3 +77,3 @@
+ <script type="application/json" data-fs-config="">[script 4b8fbbab62b6, 46 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/tracking (before)
++++ php:en:/tracking (after)
+@@ -6,6 +6,6 @@
+ <title>Track your order — FIELD STANDARD</title>
+-<meta name="description" content="See the status of your demonstration order.">
++<meta name="description" content="See the status of your order.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Track your order — FIELD STANDARD">
+-<meta property="og:description" content="See the status of your demonstration order.">
++<meta property="og:description" content="See the status of your order.">
+ <meta property="og:site_name" content="FIELD STANDARD">
+@@ -56,3 +56,3 @@
+ <p>
+-<?= wb_t('n59.n60.subheading.en', 'See the status of your demonstration order.') ?>
++<?= wb_t('n59.n60.subheading.en', 'See the status of your order.') ?>
+ </p>
+@@ -79,3 +79,3 @@
+ <script type="application/json" data-fs-config="">[script 172714a32715, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
+--- php:en:/wishlist (before)
++++ php:en:/wishlist (after)
+@@ -76,3 +76,3 @@
+ <script type="application/json" data-fs-config="">[script f7443dc63750, 44 bytes]</script>
+-<script>[script 10c54b2f68d3, 15514 bytes]</script>
++<script>[script 30a7f417bb60, 22156 bytes]</script>
+ </section>
