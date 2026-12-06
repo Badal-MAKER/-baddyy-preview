@@ -15,7 +15,7 @@
     const status=message=>{one('[data-fs-status]').textContent=message;};
     function save() {
       const data=JSON.stringify(current);
-      if(data.length>16384) {status(t('This demo session is full. Remove some saved items first.','Демо-сессия заполнена. Удалите часть сохранённых товаров.'));return false;}
+      if(data.length>16384) {status(config.live?t('This session is full. Remove some saved items first.','Сессия заполнена. Удалите часть сохранённых товаров.'):t('This demo session is full. Remove some saved items first.','Демо-сессия заполнена. Удалите часть сохранённых товаров.'));return false;}
       if(root.hasAttribute('data-export-state')) {
         root.dispatchEvent(new CustomEvent('object-mobile-state',{detail:data}));
         return true;
@@ -141,7 +141,7 @@
       for(const control of all('[data-fs-action=compare]')){
         const active=current.compare.includes(control.dataset.item);
         control.setAttribute('aria-pressed',String(active));
-        control.textContent=active?t('Remove from compare','Убрать из сравнения'):t('Add to compare','Добавить к сравнению');
+        control.textContent=active?t('Remove from compare','Не сравнивать'):t('Add to compare','Сравнить');
       }
       if(!comparison)return;
       const models=current.compare.map(id=>products.get(id)).filter(Boolean);
@@ -256,17 +256,15 @@
         return save();
       };
       form.addEventListener('input',remember);
-      const pay=event=>{
-        event.preventDefault();
-        if(!form.reportValidity()||!remember())return;
-        if(!current.bag.length||hasConflict()) {status(t('Review your bag before paying.','Проверьте корзину перед оплатой.'));return;}
-        const error=one('[data-fs-payment-error]');
-        error.hidden=!form.elements.failure.checked;
-        if(!error.hidden)return;
+      const live=!!form.dataset.lead&&typeof window.siteLead==='function';
+      let busy=false;
+      const lineText=line=>products.get(line.id).title+' × '+line.qty+' · '+colour(line.color)+(line.size==='-'?'':' · '+memory(line.size));
+      const finish=sent=>{
         const previous={...current};
-        current.receipt={id:'FS-'+Date.now().toString(36).toUpperCase(),total:subtotal()+shipping(),
+        current.receipt={id:'FS-'+Date.now().toString(36).toUpperCase(),total:subtotal()+shipping(),sent,
           lines:current.bag.map(line=>({title:products.get(line.id).title,qty:line.qty,color:line.color,size:line.size}))};
-        current.reduced=Object.fromEntries([...Object.entries(current.reduced),...current.bag.map(line=>[
+        // The demo reduces stock locally; a real order leaves stock to the shop owner.
+        if(!sent)current.reduced=Object.fromEntries([...Object.entries(current.reduced),...current.bag.map(line=>[
           sku(line.id,line.color,line.size),stock(line.id,line.color,line.size)-line.qty,
         ])]);
         current.bag=[];current.details={};
@@ -274,15 +272,36 @@
         const next=one('[data-fs-confirm-link]');
         next.click();
       };
+      const pay=event=>{
+        event.preventDefault();
+        if(busy)return;
+        if(!form.reportValidity()||!remember())return;
+        if(!current.bag.length||hasConflict()) {status(live?t('Review your bag before sending the order.','Проверьте корзину перед отправкой заказа.'):t('Review your bag before paying.','Проверьте корзину перед оплатой.'));return;}
+        const error=one('[data-fs-payment-error]');
+        if(live) {
+          const button=form.querySelector('button[type=submit]');
+          error.hidden=true;busy=true;button.disabled=true;
+          const details=current.details;
+          const sending=window.siteLead(form,{name:details.name,email:details.email,address:details.address,postcode:details.postcode,
+            order:current.bag.map(line=>lineText(line)+' · '+format((products.get(line.id)?.price||0)*line.qty)).join('\n'),
+            total:t('Subtotal ','Товары ')+format(subtotal())+t(' · Delivery ',' · Доставка ')+format(shipping())+t(' · Total ',' · Итого ')+format(subtotal()+shipping()),
+            _raw:JSON.stringify({bag:current.bag,currency:'USD'})});
+          sending.then(()=>{busy=false;button.disabled=false;finish(true);},()=>{busy=false;button.disabled=false;error.hidden=false;});
+          return;
+        }
+        error.hidden=!form.elements.failure.checked;
+        if(!error.hidden)return;
+        finish(false);
+      };
       form.addEventListener('submit',pay);
       form.querySelector('button[type=submit]').addEventListener('click',pay);
     }
     const receipt=one('[data-fs-receipt]');
     if(receipt) {
       const order=current.receipt;
-      if(!order)receipt.append(node('p',t('No demonstration order yet.','Демо-заказов пока нет.')));
+      if(!order)receipt.append(node('p',config.live?t('No orders sent from this browser yet.','Из этого браузера заказов пока не было.'):t('No demonstration order yet.','Демо-заказов пока нет.')));
       else {
-        receipt.append(node('strong',t('Demo order ','Демо-заказ ')+order.id),node('p',t('Total ','Итого ')+format(order.total)));
+        receipt.append(node('strong',order.sent?t('Order sent. We will confirm availability, delivery and payment by email.','Заказ отправлен. Наличие, доставку и оплату подтвердим по электронной почте.'):t('Demo order ','Демо-заказ ')+order.id),node('p',t('Total ','Итого ')+format(order.total)));
         for(const line of order.lines)receipt.append(node('p',line.title+' × '+line.qty+' · '+colour(line.color)+(line.size==='-'?'':' · '+memory(line.size))));
       }
     }
