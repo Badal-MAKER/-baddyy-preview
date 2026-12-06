@@ -26,3 +26,4 @@ capacitor.config.js
 !src/catalogue/*/photos.js
 !src/workspace/*.js
 .main-checks/
+dist-test-pro/
