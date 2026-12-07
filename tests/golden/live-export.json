@@ -1,6 +1,6 @@
 {
  "source": "source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)",
- "count": 264,
+ "count": 265,
  "templates": [
   {
    "id": "forgefield",
@@ -5543,6 +5543,27 @@
     "php-update": {
      "files": 37,
      "sha256": "6d0cd09f8240ead154836e240a5a57340329b1ad56e0ab181a2389ef89064e79"
+    }
+   }
+  },
+  {
+   "id": "priboy-restaurant",
+   "exports": {
+    "html": {
+     "files": 25,
+     "sha256": "d00037563b007ae9239b74e778626744e6b10883c6a054003d577bcce71153b1"
+    },
+    "php": {
+     "files": 36,
+     "sha256": "368e111c9850b26cda483a2d7f5a0733454bfe9c4136e9b553b3f799d53e148b"
+    },
+    "next": {
+     "files": 55,
+     "sha256": "3662dfcfe78b81fe6354c9a416e868e1f916c13fc29174ae17718f815bbafb76"
+    },
+    "php-update": {
+     "files": 35,
+     "sha256": "a3f0a44c1d6d1849933ef7dfff69eb6fae0c414b2c06603d8106088340374ab4"
     }
    }
   }

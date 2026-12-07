@@ -1,7 +1,7 @@
 {
  "source": "source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)",
- "generated": "2026-12-06T09:37:35.002Z",
- "count": 264,
+ "generated": "2026-12-07T20:25:01.045Z",
+ "count": 265,
  "templates": [
   {
    "id": "forgefield",
@@ -6140,6 +6140,11 @@
    "forms": 2,
    "sha256": "4ed97fb3c9fd9e35b4d1f45213d99ac2dee0aa20356295480e02c9d7fa950147",
    "bytes": 187937
+  },
+  {
+   "id": "priboy-restaurant",
+   "category": "horeca",
+   "sha256": "6407b47061e9d6a8b898632c94a0e7bd4426ba70a4b944f9798dac342cb0c05d"
   }
  ]
 }
