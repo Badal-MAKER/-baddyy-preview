@@ -1,3 +1,4 @@
+import { registerPriboy } from '../priboy/template.js';
 // Регистрация шаблонов каталога 2026 в том же порядке, что и в опубликованной сборке
 // (assets/catalogue-2026/start.js ветки main). Файлы пакетов перенесены без изменений;
 // вместо сжатых экспортов сборки им передаётся объект core с теми же полями.
@@ -38,6 +39,7 @@ export function registerPacks(core) {
   registerMedical(core);
   registerProperty(core);
   registerHoreca(core);
+  registerPriboy(core);
   registerAgency(core);
   registerRealtyStudios(core);
   registerLinkBioStudios(core);
