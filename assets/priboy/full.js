@@ -37,7 +37,9 @@ export function installFull(core, photos){
     function compile(node){
       if(typeof node==='string'){
         const ru=node.trim(),key=field(ru.length>70?'textarea':'text',ru,L=>L(english(ru),ru));
-        return (s,ctx)=>node.replace(ru,()=>ctx.str(s.props[key]));
+        const text=(s,ctx)=>node.replace(ru,()=>ctx.str(s.props[key]));
+        text.fieldKey=key;
+        return text;
       }
       const a=node.attrs, kids=node.children.map(compile);
       const img=node.tag==='img' && field('image',a.alt,L=>({src:'/assets/img/priboy-'+a.src.split('/').pop(),alt:L(english(a.alt),a.alt)}));
@@ -47,7 +49,8 @@ export function installFull(core, photos){
         if(img){const media=s.props[img];attrs.src=media?.src?ctx.asset(media.src):undefined;attrs.alt=ctx.str(media?.alt);Object.assign(attrs,ctx.field(s,img));}
         if(link)attrs.href=validLink(s.props[link]?.href);
         if(node.tag==='form' && a.class==='subscribe')attrs['data-priboy-subscribe']='';
-        return core.bX(node.tag,attrs,...kids.map(fn=>fn(s,ctx)));
+        if(kids.length===1 && kids[0].fieldKey) Object.assign(attrs,ctx.field(s,kids[0].fieldKey));
+        return core.bX(node.tag,attrs,...kids.map(fn=>kids.length>1 && fn.fieldKey && ctx.editable ? core.bX('span',ctx.field(s,fn.fieldKey),fn(s,ctx)) : fn(s,ctx)));
       };
     }
     const draw=compile(tree);
