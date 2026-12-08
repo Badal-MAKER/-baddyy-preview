@@ -1,8 +1,8 @@
 {
-  "name": "webstudio Baddyy",
-  "short_name": "Baddyy",
+  "name": "Baddy site builder",
+  "short_name": "Baddy site builder",
   "id": "com.webstudiobaddyy.app",
-  "description": "webstudio Baddyy — create, audit and export professional websites offline: templates, local AI, /admin, HTML / PHP / Next.js.",
+  "description": "Baddy site builder — create, audit and export professional websites offline: templates, local AI, /admin, HTML / PHP / Next.js.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
