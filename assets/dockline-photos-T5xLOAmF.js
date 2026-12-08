@@ -1,0 +1,1 @@
+import{r as e}from"./photo-loader-DzKvPqbr.js";const o=await Promise.all([new URL("photos/e32aa703636cf5a3.webp",import.meta.url).href,new URL("photos/4c2b66b9cad39873.webp",import.meta.url).href,new URL("photos/1c04223a50176b74.webp",import.meta.url).href,new URL("photos/c2f7d6d5b92de892.webp",import.meta.url).href].map(e)),r={0:o[0],1:o[1],2:o[2],3:o[3]};export{r as photos};
