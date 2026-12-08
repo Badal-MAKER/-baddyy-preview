@@ -49,12 +49,12 @@
         function mountLogo() {
           const heading = root.querySelector('header > .baddyy-site-name');
           if (heading && !heading.querySelector('.baddyy-logo') &&
-              heading.textContent.trim() === 'Baddy site builder') {
+              /^(?:webstudio Baddyy|Baddy site builder)$/.test(heading.textContent.trim())) {
             heading.setAttribute('aria-label', 'Baddy site builder');
             heading.replaceChildren(logo.content.cloneNode(true));
           }
         }
-        new MutationObserver(mountLogo).observe(root, { childList: true, subtree: true });
+        new MutationObserver(mountLogo).observe(root, { childList: true, subtree: true, characterData: true });
         mountLogo();
       })();
     </script>
