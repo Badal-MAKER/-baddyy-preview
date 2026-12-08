@@ -139,7 +139,9 @@ try {
   await templatePage.getByRole('button', {name: 'Use template: SPRINT', exact: true}).click();
   // Как в main: после выбора шаблона — окно выбора режима редактора.
   await templatePage.getByRole('button', { name: 'Choose Simple start', exact: true }).click();
-  await templatePage.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
+  // Phone layout: the header has no Export button, the panels live in the Settings sheet.
+  await templatePage.getByRole('navigation', { name: 'Editor' }).getByRole('button', { name: 'Settings', exact: true }).click();
+  await templatePage.getByRole('navigation', { name: 'Panels' }).getByRole('button', { name: 'Export', exact: true }).click();
   const html = await download(templatePage, () => templatePage.getByRole('button', { name: 'Download HTML' }).last().click());
   assert.equal(html.name, 'SPRINT.html');
   assert.match(html.bytes.toString('utf8'), /^<!doctype html>/);
