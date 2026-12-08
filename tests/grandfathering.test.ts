@@ -24,6 +24,6 @@ describe('grandfathering', () => {
     expect(planByProduct('com.webstudiobaddyy.app.pro.yearly:yearly')?.id).toBe('pro_yearly');
   });
   it('Free: 1 editable site, no language limit', () => {
-    expect(TIER_LIMITS.free).toEqual({ projects: 1, locales: Infinity });
+    expect(TIER_LIMITS.free).toEqual({ projects: 2, locales: Infinity });
   });
 });

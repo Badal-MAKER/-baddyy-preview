@@ -85,16 +85,6 @@ export function stageSite({ root, main, out, clean = true }) {
     await view.getByRole('status').getByText(/Order sent.*20:00/).waitFor();
   }`);
     }
-    // Free keeps one project: empty the saved projects before the second project of the transfer round trip.
-    if (name === 'project-transfer-smoke.mjs' && !code.includes('indexedDB.open')) {
-      code = code.replace("await main.goto(url+'/?demo=orbit-pulse-explorer');",
-        `await main.evaluate(async () => {
-    const db = await new Promise((ok, fail) => { const r = indexedDB.open('webstudio-baddyy'); r.onsuccess = () => ok(r.result); r.onerror = fail; });
-    for (const store of db.objectStoreNames) await new Promise((ok) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).clear(); tx.oncomplete = ok; });
-    db.close();
-  });
-  await main.goto(url+'/?demo=orbit-pulse-explorer');`);
-    }
     // build-offline-catalogue appends captureCatalogue written against main's minified names; core exports it here.
     if (name === 'build-offline-catalogue.mjs') code = code.replace(/const captureExport = `[\s\S]*?`;/, "const captureExport = '';");
     writeFileSync(file, code);

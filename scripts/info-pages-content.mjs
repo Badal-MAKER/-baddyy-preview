@@ -75,7 +75,7 @@ export function pages(lang, c) {
       lead: 'Бесплатный план — без ограничения по времени и без банковской карты. Когда понадобятся PHP, Next.js, Auto-Fix или админка, выберите Pro или Studio.',
       sections: [
         { h2: 'Сравнение планов', html: `<div class="plans">
-<section><h3>Бесплатный</h3><p class="price">$0</p><ul><li>1 сайт, любое число языков</li><li>Оба режима редактирования: «Простой старт» и «Гибкая настройка»</li><li>Экспорт HTML5 + Tailwind CSS + JS</li><li>ИИ на вашей модели: тексты, SEO-метатеги, alt</li><li>Полный QA-аудит по правилам Google</li><li>Мастер публикации и домена, ZIP</li></ul></section>
+<section><h3>Бесплатный</h3><p class="price">$0</p><ul><li>2 сайта, любое число языков</li><li>Оба режима редактирования: «Простой старт» и «Гибкая настройка»</li><li>Экспорт HTML5 + Tailwind CSS + JS</li><li>ИИ на вашей модели: тексты, SEO-метатеги, alt</li><li>Полный QA-аудит по правилам Google</li><li>Мастер публикации и домена, ZIP</li></ul></section>
 <section><h3>Pro</h3><p class="price">$180 / год (≈ $15/мес)<br><small>или $19 помесячно</small></p><ul><li>7 сайтов, любое число языков</li><li>Всё из бесплатного плана</li><li>Экспорт HTML + PHP/SQLite с /admin</li><li>Сайт по описанию и перевод с ИИ</li><li>Auto-Fix с повторной проверкой</li><li>Без пометки «Built with Baddyy»</li></ul></section>
 <section><h3>Studio</h3><p class="price">$348 / год (≈ $29/мес)<br><small>или $39 помесячно</small></p><ul><li>Без ограничения проектов и языков</li><li>Всё из Pro</li><li>Экспорт проекта Next.js</li><li>Админка /admin</li><li>White-label админки для клиентов</li></ul></section>
 </div><p class="note">Цены указаны в долларах США для ориентира. App Store и Google Play показывают итоговую цену в вашей валюте с учётом налогов.</p>` },
@@ -258,7 +258,7 @@ export function pages(lang, c) {
       lead: 'The Free plan has no time limit and needs no card. When you need PHP, Next.js, Auto-Fix or an admin panel, choose Pro or Studio.',
       sections: [
         { h2: 'Compare plans', html: `<div class="plans">
-<section><h3>Free</h3><p class="price">$0</p><ul><li>1 site, unlimited languages</li><li>Both editing modes: Simple start and Flexible editing</li><li>Export HTML5 + Tailwind CSS + JS</li><li>AI on your model: copy, SEO meta, alt text</li><li>Full QA audit by Google's rules</li><li>Publishing &amp; domain wizard, ZIP</li></ul></section>
+<section><h3>Free</h3><p class="price">$0</p><ul><li>2 sites, unlimited languages</li><li>Both editing modes: Simple start and Flexible editing</li><li>Export HTML5 + Tailwind CSS + JS</li><li>AI on your model: copy, SEO meta, alt text</li><li>Full QA audit by Google's rules</li><li>Publishing &amp; domain wizard, ZIP</li></ul></section>
 <section><h3>Pro</h3><p class="price">$180 / year (≈ $15/month)<br><small>or $19 monthly</small></p><ul><li>7 sites, unlimited languages</li><li>Everything in Free</li><li>Export HTML + PHP/SQLite with /admin</li><li>AI site from a brief and translation</li><li>Auto-Fix with re-check</li><li>No "Built with Baddyy" badge</li></ul></section>
 <section><h3>Studio</h3><p class="price">$348 / year (≈ $29/month)<br><small>or $39 monthly</small></p><ul><li>Unlimited projects and languages</li><li>Everything in Pro</li><li>Next.js project export</li><li>/admin panel</li><li>White-label admin for clients</li></ul></section>
 </div><p class="note">Prices are reference prices in US dollars. The App Store and Google Play show the final price in your currency, including taxes.</p>` },

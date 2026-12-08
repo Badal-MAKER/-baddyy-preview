@@ -30,7 +30,7 @@ export const TIER_FEATURES: Record<Tier, Feature[]> = {
 };
 
 export const TIER_LIMITS: Record<Tier, Limits> = {
-  free: { projects: 1, locales: Infinity },
+  free: { projects: 2, locales: Infinity },
   pro: { projects: 7, locales: Infinity },
   studio: { projects: Infinity, locales: Infinity },
 };

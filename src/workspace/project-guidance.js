@@ -120,9 +120,10 @@ function syncHome(root, language) {
     // Homepage of the PRISM BEAUTY demo, the same high-resolution cover as its catalogue card.
     const cover = storeCover('prism-beauty', language);
     const image = document.createElement('img');
-    image.src = cover.src;
-    image.srcset = cover.srcSet;
+    // sizes first: WebKit starts fetching as soon as srcset is set, and without sizes it picks the 1280w file.
     image.sizes = '(min-width: 820px) min(45vw, 560px), 90vw';
+    image.srcset = cover.srcSet;
+    image.src = cover.src;
     image.alt = '';
     image.width = cover.width;
     image.height = cover.height;
