@@ -63,6 +63,37 @@ export function stageSite({ root, main, out, clean = true }) {
         .replace(/await search\.selectText\(\);\s+await search\.pressSequentially\('definitely-no-such-template'\);/,
           "await search.fill('definitely-no-such-template');");
     }
+    if (name === 'release-smoke.mjs') {
+      // The shell logo is renamed at runtime by brand-name.js (Baddy site builder, SVG logo).
+      code = code.replace("'baddyy site builder'", "'Baddy site builder'")
+        .replace(/assert\.equal\(await brand\.getAttribute\('src'\), '\.\/baddyy-brand\.jpg'\);/,
+          "assert.match(await brand.getAttribute('src'), /baddyy-(?:brand\\.jpg|logo\\.svg)/);");
+    }
+    // SPRINT exports carry the lead-contract order form instead of the demo basket button.
+    if (name === 'sprint-smoke.mjs') {
+      code = code.replace(
+        /await view\.getByRole\('button',\{name:'Place demo order'\}\)\.click\(\);\s*await view\.getByRole\('status'\)\.getByText\(\/Demo order confirmed\.\*20:00\/\)\.waitFor\(\);/,
+        `if (await view.getByRole('button',{name:'Place demo order'}).count()) {
+    await view.getByRole('button',{name:'Place demo order'}).click();
+    await view.getByRole('status').getByText(/Demo order confirmed.*20:00/).waitFor();
+  } else {
+    await view.getByLabel('Contact name').fill('Release test');
+    await view.getByLabel('Email').fill('verify@example.test');
+    await view.getByLabel('Delivery address').fill('1 Test Street');
+    await view.getByRole('button',{name:'Send order'}).click();
+    await view.getByRole('status').getByText(/Order sent.*20:00/).waitFor();
+  }`);
+    }
+    // Free keeps one project: empty the saved projects before the second project of the transfer round trip.
+    if (name === 'project-transfer-smoke.mjs' && !code.includes('indexedDB.open')) {
+      code = code.replace("await main.goto(url+'/?demo=orbit-pulse-explorer');",
+        `await main.evaluate(async () => {
+    const db = await new Promise((ok, fail) => { const r = indexedDB.open('webstudio-baddyy'); r.onsuccess = () => ok(r.result); r.onerror = fail; });
+    for (const store of db.objectStoreNames) await new Promise((ok) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).clear(); tx.oncomplete = ok; });
+    db.close();
+  });
+  await main.goto(url+'/?demo=orbit-pulse-explorer');`);
+    }
     // build-offline-catalogue appends captureCatalogue written against main's minified names; core exports it here.
     if (name === 'build-offline-catalogue.mjs') code = code.replace(/const captureExport = `[\s\S]*?`;/, "const captureExport = '';");
     writeFileSync(file, code);

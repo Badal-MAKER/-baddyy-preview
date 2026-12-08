@@ -1,8 +1,4 @@
-import hero from './photos/hero.webp?inline';
-import chef from './photos/chef.webp?inline';
-import interior from './photos/interior.webp?inline';
-import seabass from './photos/dish-1.webp?inline';
-import crudo from './photos/dish-2.webp?inline';
-
+import * as photo from './photos.js';
 import {installFull} from './full.js';
-export function registerPriboy(core){installFull(core,{hero,chef,interior,'dish-1':seabass,'dish-2':crudo});}
+// Геттеры: в production фото подгружаются по требованию, и значения читаются в момент сборки шаблона.
+export function registerPriboy(core){installFull(core,{get hero(){return photo.hero},get chef(){return photo.chef},get interior(){return photo.interior},get 'dish-1'(){return photo.dish_1},get 'dish-2'(){return photo.dish_2}});}
