@@ -24,8 +24,15 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
+      - name: Install PHP CLI and Playwright for browser unit tests
+        run: |
+          sudo apt-get update && sudo apt-get install -y php8.3-cli php8.3-mbstring php8.3-sqlite3
+          npm install --prefix .e2e/playwright --no-package-lock playwright@1.56.1
+          .e2e/playwright/node_modules/.bin/playwright install --with-deps chromium
       - name: Unit tests
         run: npm test
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
       - name: Web build
         run: npm run build
       - name: Bundle report
