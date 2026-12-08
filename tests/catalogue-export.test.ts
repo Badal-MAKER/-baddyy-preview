@@ -43,7 +43,7 @@ function normalise(site: unknown): Site {
   return walk(site) as Site;
 }
 
-const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline'].includes(template.id));
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','vector-b2b'].includes(template.id));
 
 describe('ZIP exports against the published catalogue', () => {
   it('compares all four file sets for each published template', () => {

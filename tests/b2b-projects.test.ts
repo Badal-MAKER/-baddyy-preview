@@ -13,7 +13,7 @@ describe('B2B project templates', () => {
   it('lists newer releases before FORGEFIELD', () => {
     const b2b = TEMPLATES.filter(template => template.category === 'b2b');
     expect(b2b.slice(0, 4).map(template => template.id)).toEqual([
-      'fieldstand-exhibits', 'gridform-energy', 'volume-studio', 'forgefield',
+      'vector-b2b', 'fieldstand-exhibits', 'gridform-energy', 'volume-studio',
     ]);
   });
 
