@@ -18,7 +18,7 @@ export default async function SiteLayout({ children, params }: { children: React
       </head>
       <body className="bg-background font-body text-text antialiased">
         {children}
-        {CONFIG.badge ? <span className="wb-badge">Made with webstudio Baddyy</span> : null}
+        {CONFIG.badge ? <span className="wb-badge">Built with Baddyy</span> : null}
         <Script src="/site.js" strategy="afterInteractive" />
         {gtmId ? <Script id="gtm" strategy="afterInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}</Script> : null}
         {gaId ? <><Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" /><Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`}</Script></> : null}

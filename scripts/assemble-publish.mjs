@@ -34,7 +34,15 @@ if (keyAt >= 0) {
     throw new Error('dist was built without this VITE_LICENSE_PUBLIC_KEY');
 }
 
+// The custom domain lives in main's CNAME file; a publish must never drop or change it.
+const CNAME_DOMAIN = 'baddysitebuilder.com';
+const cnameFile = join(main, 'CNAME');
+const cnameBefore = existsSync(cnameFile) ? readFileSync(cnameFile, 'utf8').trim() : null;
+if (cnameBefore !== CNAME_DOMAIN) throw new Error(`main's CNAME must contain ${CNAME_DOMAIN} (found ${cnameBefore ?? 'no CNAME file'}); refusing to publish`);
+
 const { core, entry } = stageSite({ root, main, out: main, clean: false });
+const cnameAfter = existsSync(cnameFile) ? readFileSync(cnameFile, 'utf8').trim() : null;
+if (cnameAfter !== CNAME_DOMAIN) throw new Error(`CNAME was lost or changed while assembling (now ${cnameAfter ?? 'missing'}); refusing to publish`);
 // .nojekyll keeps GitHub Pages from skipping files that start with an underscore.
 if (!existsSync(join(main, '.nojekyll'))) writeFileSync(join(main, '.nojekyll'), '');
 console.log(`Assembled source build over ${main} (entry ${entry}, core ${core})${key ? ', owner licence key verified' : ''}`);

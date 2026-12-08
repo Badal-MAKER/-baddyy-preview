@@ -1,7 +1,7 @@
 {
  "source": "source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)",
  "count": 265,
- "documents": 3748,
+ "documents": 3744,
  "templates": [
   {
    "id": "forgefield",
@@ -23781,38 +23781,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "040b3930d654f51b21f1aca805bed1c58803af7e716485516b1f3d03b42530bc",
-     "bytes": 13552
+     "sha256": "49143e98f71fc3441c20600297a2c83f05e22d3e16c5aa5087ce5afcc8b49f29",
+     "bytes": 44700
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "3dbacf807532ab1d8c3fdb62b1d23c50aea1fe903e7b71f2a198d3540a131abf",
-     "bytes": 13694
-    },
-    {
-     "path": "/menu",
-     "locale": "ru",
-     "sha256": "0f95307abf2e88c214bb931ebb076a4515d97b8cfc68d5c9263a40b25b7b4447",
-     "bytes": 6286
-    },
-    {
-     "path": "/menu",
-     "locale": "en",
-     "sha256": "7ffbf0769aadfb662782fadb23ee7a000eb55b21bbdf78fb65a7b47f5825ef7f",
-     "bytes": 6334
-    },
-    {
-     "path": "/contact",
-     "locale": "ru",
-     "sha256": "07d59eeadb835e5df73ed3d1c1ae54381d03c1498330622430b9165d6b7f8295",
-     "bytes": 6100
-    },
-    {
-     "path": "/contact",
-     "locale": "en",
-     "sha256": "1e9ef92021cf10fdc81e73ce1ca0649309c00867cd6b58bc36ef382f34dcdfd2",
-     "bytes": 6108
+     "sha256": "9b6540fa988c384628b3a441b5bf49189956d3c8813a77818dfa3ab420fcb098",
+     "bytes": 44818
     }
    ]
   }

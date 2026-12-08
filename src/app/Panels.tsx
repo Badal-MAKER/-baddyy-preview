@@ -622,7 +622,7 @@ export function ExportPanel() {
             </div>
           ); })}
         </div>
-        {!ent.can('branding.remove') ? <p className="mt-3 text-[11px] text-slate-500">{T('Бесплатный тариф добавляет пометку «Made with webstudio Baddyy». Pro и выше — без пометки.', 'The free plan adds a "Made with webstudio Baddyy" badge. Pro and above remove it.')}</p> : null}
+        {!ent.can('branding.remove') ? <p className="mt-3 text-[11px] text-slate-500">{T('Бесплатный тариф добавляет пометку «Built with Baddyy». Pro и выше — без пометки.', 'The free plan adds a "Built with Baddyy" badge. Pro and above remove it.')}</p> : null}
         {site.admin.enabled && !ent.can('admin') ? <p className="mt-1 text-[11px] text-amber-300">{T('/admin включится в экспорт после перехода на Studio.', '/admin is included once you are on Studio.')}</p> : null}
       </Section>
       {lastQa ? <Section title="QA"><p className="text-sm">{lastQa.ready ? <Badge tone="green">✓ 0 {T('ошибок', 'errors')}</Badge> : <Badge tone="amber">{lastQa.errors} {T('ошибок — откройте «Проверка»', 'errors — open QA')}</Badge>}</p></Section> : null}

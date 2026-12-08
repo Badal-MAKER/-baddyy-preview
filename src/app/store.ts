@@ -10,6 +10,8 @@ import {
   type GuardNote, type Mode, type Site, type Snapshot,
 } from '../core';
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
+import { AccountProvider } from '../billing/providers/account';
+import { displacedProject, editableProjects } from './project-access';
 import { detectLang, type UiLang } from './i18n';
 import { readProjectRecord } from './project-record';
 import { materializeProjectState, readProjectRecord as readStoredProject, readProjectState, writeProjectRecord, type ProjectState } from '../workspace/project-state.js';
@@ -26,6 +28,8 @@ export interface AppState {
   lang: UiLang;
   screen: 'projects' | 'editor';
   projects: ProjectMeta[];
+  /** Projects the user chose to keep editable over the plan limit (most recent choice first). */
+  editableSelection: string[];
   storageUnavailable: boolean;
   site: EditableSite | null;
   /** Как в main (79102d1): содержимое, оформление и режим проекта хранятся раздельно (`projectStateVersion: 1`). */
@@ -47,7 +51,7 @@ export interface AppState {
 }
 
 let state: AppState = {
-  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
+  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], editableSelection: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
   pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle',
   ent: entitlementsFor(FREE_STATE), paywall: { open: false }, licenseOpen: false,
   ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null,
@@ -94,11 +98,26 @@ export async function boot(): Promise<void> {
   const platform = await createPlatform();
   const s = platform.storage;
   const providers = platform.billingProviders();
+  const accountOrigin = import.meta.env.VITE_BILLING_ACCOUNT_ORIGIN;
+  if (accountOrigin) providers.push(new AccountProvider(accountOrigin, s));
   billing = new BillingService(providers[0]!, { load: () => s.get(KEY.billing), save: (v) => s.set(KEY.billing, v) }, providers.slice(1));
+  let expiryTimer: ReturnType<typeof setTimeout> | undefined;
+  function armExpiry() {
+    clearTimeout(expiryTimer);
+    const current = billing;
+    const end = current?.billingState.expiresAt;
+    if (!current || !end) return;
+    const delay = Date.parse(end) - Date.now();
+    if (!Number.isFinite(delay)) return;
+    if (delay > 0) expiryTimer = setTimeout(armExpiry, Math.min(delay,2_147_000_000));
+    else set({ ent: entitlementsFor(current.billingState) });
+  }
   billing.subscribe((ent) => {
     // Entitlements changed (purchase, restore, licence, expiry): unlock instantly. Both editing modes are free.
     set({ ent });
+    armExpiry();
   });
+  window.addEventListener('focus', () => { void billing?.refresh(); });
   let refreshing: Promise<void> | null = null;
   let preferencesLoaded = false;
   async function loadPreferences() {
@@ -124,7 +143,13 @@ export async function boot(): Promise<void> {
       return;
     }
     await loadPreferences();
-    set({ platform, ready: true, projects, storageUnavailable: false });
+    // 'free-project' is the single choice saved by the first read-only version (Free only).
+    let editableSelection: string[] = [];
+    try { editableSelection = JSON.parse((await s.get('editable-projects')) || '[]'); } catch { /* corrupt: fall back to recency */ }
+    if (!Array.isArray(editableSelection)) editableSelection = [];
+    const legacy = await s.get('free-project');
+    if (legacy && !editableSelection.includes(legacy)) editableSelection.push(legacy);
+    set({ editableSelection: editableSelection.filter((x) => typeof x === 'string'), platform, ready: true, projects, storageUnavailable: false });
   }
   refreshProjects = () => {
     refreshing ??= readProjects().finally(() => { refreshing = null; });
@@ -212,6 +237,30 @@ export async function importProject(json: string): Promise<string | null> {
   }
 }
 
+/** Over the plan's project limit the extra projects open read-only (never locked, never deleted). */
+export function readOnlyProject(id: string, app = state): boolean {
+  const limit = app.ent.limits.projects;
+  return app.projects.length > limit && !editableProjects(app.projects, limit, app.editableSelection).has(id);
+}
+
+/** The project that becomes read-only if `id` is chosen for editing. */
+export function displacedBy(id: string, app = state): string | null {
+  return displacedProject(app.projects, app.ent.limits.projects, app.editableSelection, id);
+}
+
+export async function chooseEditableProject(id: string) {
+  if (!state.platform || !state.projects.some((project) => project.id === id)) return;
+  const selection = [id, ...editableProjects(state.projects, state.ent.limits.projects, state.editableSelection)].filter((x, i, all) => all.indexOf(x) === i)
+    .slice(0, state.ent.limits.projects);
+  try {
+    await state.platform.storage.set('editable-projects', JSON.stringify(selection));
+    set({ editableSelection: selection });
+    notifyProjects();
+  } catch {
+    toast(state.lang === 'ru' ? 'Не удалось сохранить выбор.' : 'Could not save the selection.');
+  }
+}
+
 export async function openProject(id: string) {
   await pendingWrites;
   try {
@@ -281,7 +330,7 @@ function persist(site: Site): Promise<boolean> {
   const current = () => projectSession === session && state.site === site;
   set({ saving: 'saving' });
   pendingWrites = pendingWrites.then(async () => {
-    if (!current()) return false;
+    if (!current() || readOnlyProject(site.id)) return false;
     try {
       const body = writeProjectRecord(current() ? state.projectState! : readProjectState(site, state.mode));
       const now = Date.now();
@@ -329,6 +378,7 @@ function persist(site: Site): Promise<boolean> {
 
 export async function flushSave(): Promise<boolean> {
   if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+  if (state.site && readOnlyProject(state.site.id)) return state.saving === 'saved';
   return state.site ? persist(state.site) : false;
 }
 
@@ -353,6 +403,7 @@ export async function captureSavedExport() {
  * `transient` edits (typing) do not create an undo step.
  */
 export function update(next: Site, opts: { transient?: boolean; guard?: boolean } = {}) {
+  if (state.site && readOnlyProject(state.site.id)) return;
   let site: EditableSite = next;
   let notes = state.notes;
   if (opts.guard !== false && !opts.transient) {
@@ -368,13 +419,13 @@ export function update(next: Site, opts: { transient?: boolean; guard?: boolean 
   saveTimer = setTimeout(() => void persist(saved), 600);
 }
 
-export function undo() { const s = history?.undo(); if (s) { set({ site: s }); void persist(state.site!); } }
-export function redo() { const s = history?.redo(); if (s) { set({ site: s }); void persist(state.site!); } }
+export function undo() { if (state.site && readOnlyProject(state.site.id)) return; const s = history?.undo(); if (s) { set({ site: s }); void persist(state.site!); } }
+export function redo() { if (state.site && readOnlyProject(state.site.id)) return; const s = history?.redo(); if (s) { set({ site: s }); void persist(state.site!); } }
 export const canUndo = () => !!history?.canUndo;
 export const canRedo = () => !!history?.canRedo;
 
 export async function snapshotNow(label: string) {
-  if (!state.site) return;
+  if (!state.site || readOnlyProject(state.site.id)) return;
   const snapshots = addSnapshot(state.snapshots, state.site, label, 30);
   set({ snapshots });
   const { platform, site } = state;

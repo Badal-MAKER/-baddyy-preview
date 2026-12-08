@@ -5,7 +5,7 @@
  */
 export const SITE_CONTACTS = {
   /** Public address of the website, used for canonical links and the sitemap. */
-  siteUrl: 'https://badal-maker.github.io/-baddyy-preview/',
+  siteUrl: 'https://baddysitebuilder.com/',
   /** General e-mail, e.g. hello@… (empty until the owner sets it). */
   email: '',
   /** Phone in international format, e.g. +62 21 … (empty until the owner sets it). */
@@ -22,7 +22,7 @@ export const SITE_CONTACTS = {
 export function organizationSchema(c = SITE_CONTACTS) {
   const site = c.siteUrl.replace(/\/?$/, '/');
   return {
-    '@type': 'Organization', '@id': site + '#organization', name: 'webstudio Baddyy', url: site,
+    '@type': 'Organization', '@id': site + '#organization', name: 'Baddy site builder', url: site,
     logo: site + 'baddyy-mark-512.png', foundingDate: String(c.founded),
     address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
     ...(c.email || c.phone ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', ...(c.email ? { email: c.email } : {}), ...(c.phone ? { telephone: c.phone } : {}), availableLanguage: ['English', 'Russian'] } } : {}),

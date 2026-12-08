@@ -38,7 +38,7 @@ export function pages(lang, c) {
 <li><strong>Конфиденциальность по умолчанию.</strong> Без регистрации, аналитики, рекламы и трекеров. Проекты хранятся на вашем устройстве.</li>
 <li><strong>Качество, которое можно проверить.</strong> Встроенный аудит по правилам Google: заголовки, описания, alt-тексты, контраст, ссылки.</li>
 <li><strong>ИИ под вашим контролем.</strong> Помощник работает на модели, которую вы запускаете сами, например в Ollama или LM Studio.</li>
-<li><strong>Честные тарифы.</strong> Бесплатный план без ограничения по времени, понятные подписки и покупка навсегда.</li>
+<li><strong>Честные тарифы.</strong> Бесплатный план без ограничения по времени, подписки Pro и Studio.</li>
 </ul>` },
         { h2: 'Baddyy в цифрах', html: `<ul class="facts">
 <li><strong>260+</strong> готовых шаблонов</li>
@@ -69,16 +69,15 @@ export function pages(lang, c) {
     },
     pricing: {
       nav: 'Тарифы', type: 'WebPage',
-      title: 'Тарифы Baddyy: бесплатно, Pro, Studio и покупка навсегда',
-      description: 'Бесплатный план без ограничения по времени, подписки Pro и Studio, а также Lifetime — разовая покупка. Сравните возможности и цены конструктора сайтов Baddyy.',
+      title: 'Тарифы Baddyy: бесплатно, Pro, Studio',
+      description: 'Бесплатный план без ограничения по времени, подписки Pro и Studio. Сравните возможности и цены конструктора сайтов Baddyy.',
       h1: 'Тарифы: начните бесплатно, растите вместе с проектом',
-      lead: 'Бесплатный план — без ограничения по времени и без банковской карты. Когда понадобятся PHP, Next.js, Auto-Fix или админка, выберите Pro, Studio или покупку навсегда.',
+      lead: 'Бесплатный план — без ограничения по времени и без банковской карты. Когда понадобятся PHP, Next.js, Auto-Fix или админка, выберите Pro или Studio.',
       sections: [
         { h2: 'Сравнение планов', html: `<div class="plans">
-<section><h3>Бесплатный</h3><p class="price">$0</p><ul><li>2 проекта, любое число языков</li><li>Оба режима редактирования: «Простой старт» и «Гибкая настройка»</li><li>Экспорт HTML5 + Tailwind CSS + JS</li><li>ИИ на вашей модели: тексты, SEO-метатеги, alt</li><li>Полный QA-аудит по правилам Google</li><li>Мастер публикации и домена, ZIP</li></ul></section>
-<section><h3>Pro</h3><p class="price">$9.99 / мес<br><small>или $79.99 / год</small></p><ul><li>25 проектов, любое число языков</li><li>Всё из бесплатного плана</li><li>Экспорт HTML + PHP/SQLite</li><li>Сайт по описанию и перевод с ИИ</li><li>Auto-Fix с повторной проверкой</li><li>Без пометки «Made with webstudio Baddyy»</li></ul></section>
-<section><h3>Studio</h3><p class="price">$24.99 / мес<br><small>или $199.99 / год</small></p><ul><li>Без ограничения проектов и языков</li><li>Всё из Pro</li><li>Экспорт проекта Next.js</li><li>Админка /admin</li><li>White-label админки для клиентов</li></ul></section>
-<section><h3>Навсегда</h3><p class="price">$349.99<br><small>разовая покупка</small></p><ul><li>Все функции Studio для одного пользователя</li><li>Обновления версий 1.x</li><li>Без продления</li></ul></section>
+<section><h3>Бесплатный</h3><p class="price">$0</p><ul><li>1 сайт, любое число языков</li><li>Оба режима редактирования: «Простой старт» и «Гибкая настройка»</li><li>Экспорт HTML5 + Tailwind CSS + JS</li><li>ИИ на вашей модели: тексты, SEO-метатеги, alt</li><li>Полный QA-аудит по правилам Google</li><li>Мастер публикации и домена, ZIP</li></ul></section>
+<section><h3>Pro</h3><p class="price">$180 / год (≈ $15/мес)<br><small>или $19 помесячно</small></p><ul><li>7 сайтов, любое число языков</li><li>Всё из бесплатного плана</li><li>Экспорт HTML + PHP/SQLite с /admin</li><li>Сайт по описанию и перевод с ИИ</li><li>Auto-Fix с повторной проверкой</li><li>Без пометки «Built with Baddyy»</li></ul></section>
+<section><h3>Studio</h3><p class="price">$348 / год (≈ $29/мес)<br><small>или $39 помесячно</small></p><ul><li>Без ограничения проектов и языков</li><li>Всё из Pro</li><li>Экспорт проекта Next.js</li><li>Админка /admin</li><li>White-label админки для клиентов</li></ul></section>
 </div><p class="note">Цены указаны в долларах США для ориентира. App Store и Google Play показывают итоговую цену в вашей валюте с учётом налогов.</p>` },
         { h2: 'Как работает оплата', html: '<ul><li>На iOS и Android покупка оформляется через App Store или Google Play.</li><li>Подписка продлевается автоматически, пока вы её не отмените. Отменить можно в любой момент в настройках магазина не позднее чем за 24 часа до конца периода. Доступ сохраняется до конца оплаченного периода.</li><li>Возвраты рассматривают Apple и Google по своим правилам.</li><li>Для Windows используется лицензионный ключ — он проверяется без интернета.</li></ul>' },
         { h2: 'Что остаётся у вас при отмене', html: '<p>Все проекты и уже экспортированные сайты. Код принадлежит вам и продолжает работать на вашем хостинге в любом случае.</p>' },
@@ -98,7 +97,7 @@ export function pages(lang, c) {
       ],
       faq: [
         ['Нужна ли регистрация?', 'Нет. Baddyy работает без аккаунта: проекты хранятся на вашем устройстве.'],
-        ['Сколько стоит Baddyy?', 'Начать можно бесплатно и без ограничения по времени. Платные планы Pro и Studio открывают дополнительные форматы экспорта, Auto-Fix и админку. Есть и разовая покупка навсегда.'],
+        ['Сколько стоит Baddyy?', 'Начать можно бесплатно и без ограничения по времени. Платные планы Pro и Studio открывают дополнительные форматы экспорта, Auto-Fix и админку.'],
         ['Кому принадлежит сайт?', 'Вам. Вы получаете исходный код в ZIP и можете разместить его на любом хостинге без нас.'],
         ['Где хранятся мои проекты?', 'Только на вашем устройстве — в браузере или в папке приложения. Мы их не получаем, поэтому храните резервные копии важных проектов.'],
         ['Как работает ИИ-помощник?', 'Он обращается к модели, которую вы запускаете сами, например в Ollama или LM Studio. Если вы укажете сервер не на своём компьютере, приложение сначала спросит разрешение.'],
@@ -222,7 +221,7 @@ export function pages(lang, c) {
 <li><strong>Privacy by default.</strong> No sign-up, analytics, ads or trackers. Projects stay on your device.</li>
 <li><strong>Quality you can verify.</strong> A built-in audit by Google's rules: titles, descriptions, alt text, contrast and links.</li>
 <li><strong>AI under your control.</strong> The assistant runs on a model you run yourself, for example in Ollama or LM Studio.</li>
-<li><strong>Fair pricing.</strong> A free plan with no time limit, clear subscriptions and a one-time Lifetime option.</li>
+<li><strong>Fair pricing.</strong> A free plan with no time limit and Pro and Studio subscriptions.</li>
 </ul>` },
         { h2: 'Baddyy in numbers', html: `<ul class="facts">
 <li><strong>260+</strong> ready-made templates</li>
@@ -253,16 +252,15 @@ export function pages(lang, c) {
     },
     pricing: {
       nav: 'Pricing', type: 'WebPage',
-      title: 'Baddyy pricing: Free, Pro, Studio and Lifetime',
-      description: 'A free plan with no time limit, Pro and Studio subscriptions, and Lifetime as a one-time purchase. Compare the features and prices of the Baddyy website builder.',
+      title: 'Baddyy pricing: Free, Pro and Studio',
+      description: 'A free plan with no time limit, Pro and Studio subscriptions,. Compare the features and prices of the Baddyy website builder.',
       h1: 'Pricing: start free, grow with your project',
-      lead: 'The Free plan has no time limit and needs no card. When you need PHP, Next.js, Auto-Fix or an admin panel, choose Pro, Studio or Lifetime.',
+      lead: 'The Free plan has no time limit and needs no card. When you need PHP, Next.js, Auto-Fix or an admin panel, choose Pro or Studio.',
       sections: [
         { h2: 'Compare plans', html: `<div class="plans">
-<section><h3>Free</h3><p class="price">$0</p><ul><li>2 projects, unlimited languages</li><li>Both editing modes: Simple start and Flexible editing</li><li>Export HTML5 + Tailwind CSS + JS</li><li>AI on your model: copy, SEO meta, alt text</li><li>Full QA audit by Google's rules</li><li>Publishing &amp; domain wizard, ZIP</li></ul></section>
-<section><h3>Pro</h3><p class="price">$9.99 / month<br><small>or $79.99 / year</small></p><ul><li>25 projects, unlimited languages</li><li>Everything in Free</li><li>Export HTML + PHP/SQLite</li><li>AI site from a brief and translation</li><li>Auto-Fix with re-check</li><li>No "Made with webstudio Baddyy" badge</li></ul></section>
-<section><h3>Studio</h3><p class="price">$24.99 / month<br><small>or $199.99 / year</small></p><ul><li>Unlimited projects and languages</li><li>Everything in Pro</li><li>Next.js project export</li><li>/admin panel</li><li>White-label admin for clients</li></ul></section>
-<section><h3>Lifetime</h3><p class="price">$349.99<br><small>one-time purchase</small></p><ul><li>All Studio features for one user</li><li>1.x version updates</li><li>No renewal</li></ul></section>
+<section><h3>Free</h3><p class="price">$0</p><ul><li>1 site, unlimited languages</li><li>Both editing modes: Simple start and Flexible editing</li><li>Export HTML5 + Tailwind CSS + JS</li><li>AI on your model: copy, SEO meta, alt text</li><li>Full QA audit by Google's rules</li><li>Publishing &amp; domain wizard, ZIP</li></ul></section>
+<section><h3>Pro</h3><p class="price">$180 / year (≈ $15/month)<br><small>or $19 monthly</small></p><ul><li>7 sites, unlimited languages</li><li>Everything in Free</li><li>Export HTML + PHP/SQLite with /admin</li><li>AI site from a brief and translation</li><li>Auto-Fix with re-check</li><li>No "Built with Baddyy" badge</li></ul></section>
+<section><h3>Studio</h3><p class="price">$348 / year (≈ $29/month)<br><small>or $39 monthly</small></p><ul><li>Unlimited projects and languages</li><li>Everything in Pro</li><li>Next.js project export</li><li>/admin panel</li><li>White-label admin for clients</li></ul></section>
 </div><p class="note">Prices are reference prices in US dollars. The App Store and Google Play show the final price in your currency, including taxes.</p>` },
         { h2: 'How payment works', html: '<ul><li>On iOS and Android you buy through the App Store or Google Play.</li><li>A subscription renews automatically until you cancel it. Cancel any time in your store settings at least 24 hours before the end of the period. Access continues until the end of the paid period.</li><li>Refunds are handled by Apple or Google under their policies.</li><li>Windows uses a licence key, which is verified offline.</li></ul>' },
         { h2: 'What you keep if you cancel', html: '<p>All your projects and every site you have exported. The code is yours and keeps running on your hosting either way.</p>' },
@@ -282,7 +280,7 @@ export function pages(lang, c) {
       ],
       faq: [
         ['Do I need an account?', 'No. Baddyy works without an account: your projects are stored on your device.'],
-        ['How much does Baddyy cost?', 'You can start free with no time limit. The paid Pro and Studio plans add more export formats, Auto-Fix and an admin panel. There is also a one-time Lifetime purchase.'],
+        ['How much does Baddyy cost?', 'You can start free with no time limit. The paid Pro and Studio plans add more export formats, Auto-Fix and an admin panel.'],
         ['Who owns the website?', 'You do. You get the source code as a ZIP and can host it anywhere without us.'],
         ['Where are my projects stored?', 'Only on your device — in the browser or in the app folder. We never receive them, so keep backups of important projects.'],
         ['How does the AI assistant work?', 'It talks to a model you run yourself, for example in Ollama or LM Studio. If you point it to a server that is not on your own computer, the app asks for your permission first.'],

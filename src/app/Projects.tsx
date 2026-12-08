@@ -8,13 +8,14 @@ import { blankTemplate, emptyCanvas, TEMPLATES, type TemplateInfo } from '../cor
 import { BaddyyCatalogue, useCatalogueRoute } from '../workspace/catalogue-view.js';
 import { DeleteProjectButton } from '../workspace/delete-project-button.js';
 import { BaddyyFooter, StorageNotice } from '../workspace/site-footer.js';
-import { createFromTemplate, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, refreshProjects, requireFeature, setPreferences, toast, useApp } from './store';
+import { chooseEditableProject, displacedBy, readOnlyProject, createFromTemplate, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, refreshProjects, requireFeature, setPreferences, toast, useApp } from './store';
 import { Badge, Button, Field, Modal, Textarea, cls } from './ui';
 import { TemplateDemo } from './TemplatePreview';
 
 /** Как домашний экран main (`NE`): старт, проекты, каталог BaddyyCatalogue из слоя main (src/workspace). */
 export function Projects() {
   const catalogueRoute = useCatalogueRoute(React, TEMPLATES);
+  useApp((s) => s.editableSelection);
   const projects = useApp((s) => s.projects);
   const lang = useApp((s) => s.lang);
   const ent = useApp((s) => s.ent);
@@ -81,10 +82,16 @@ export function Projects() {
                     <p className="text-xs text-slate-400">{TEMPLATES.find((t) => t.id === p.templateId)?.name[lang] ?? p.templateId} · {new Date(p.updatedAt).toLocaleString()}</p>
                   </button>
                   <div className="mt-3 flex gap-2">
-                    <Button size="sm" onClick={() => void openProject(p.id)}>{T('Открыть', 'Open')}</Button>
+                    {readOnlyProject(p.id) && <Button size="sm" variant="secondary" onClick={() => void chooseEditableProject(p.id)}
+>
+                      {T('Сделать редактируемым', 'Make editable')}</Button>}
+                    <Button size="sm" onClick={() => void openProject(p.id)}>{readOnlyProject(p.id) ? T('Только чтение', 'Read only') : T('Открыть', 'Open')}</Button>
                     <Button size="sm" variant="ghost" onClick={() => void duplicateProject(p.id)}>{T('Копия', 'Copy')}</Button>
                     <DeleteProjectButton runtime={React} jsx={jsxRuntime} Button={Button} Dialog={Modal} project={p} lang={lang} remove={deleteProject} />
                   </div>
+                  {readOnlyProject(p.id) ? (() => { const other = getState().projects.find((x) => x.id === displacedBy(p.id))?.name; return (
+                    <p className="mt-2 text-xs text-slate-400">{T('Только чтение: сайтов больше, чем позволяет тариф. Все данные сохранены.', 'Read only: more sites than your plan allows. All data is kept.')}
+                      {other ? T(` Если сделать этот сайт редактируемым, «${other}» станет только для чтения.`, ` Making this site editable turns “${other}” read-only.`) : ''}</p>); })() : null}
                 </li>
               ))}
             </ul>

@@ -108,7 +108,7 @@ describe('test adapter: connectivity, restart, restore', () => {
     expect(svc.entitlements.tier).toBe('pro');
     expect(rc.st.purchases).toBe(1);
   });
-  it('restart: cached Pro is used offline; reconciled with the store when online', async () => {
+  it('restart: cached Pro alone cannot unlock offline; reconciled with the store when online', async () => {
     const rc = fakeRc();
     const kv = memoryStore();
     const a = setup(rc, kv);
@@ -118,7 +118,7 @@ describe('test adapter: connectivity, restart, restore', () => {
     const b = setup(rc, kv); // app restarted without network
     await b.svc.init();
     await b.svc.refresh();
-    expect(b.svc.entitlements.tier).toBe('pro');
+    expect(b.svc.entitlements.tier).toBe('free');
     rc.st.online = true;
     await b.svc.refresh();
     expect(b.svc.entitlements.tier).toBe('pro');
@@ -129,7 +129,7 @@ describe('test adapter: connectivity, restart, restore', () => {
     await setup(rc).svc.purchase('pro_monthly');
     const fresh = setup(rc, memoryStore());
     await fresh.svc.init();
-    expect(fresh.svc.entitlements.tier).toBe('free');
+    expect(fresh.svc.entitlements.tier).toBe('pro');
     expect(await fresh.svc.restore()).toBe(true);
     expect(fresh.svc.entitlements.tier).toBe('pro');
   });

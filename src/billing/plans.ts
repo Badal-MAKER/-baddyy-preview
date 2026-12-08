@@ -25,13 +25,13 @@ export interface Plan {
 
 export const TIER_FEATURES: Record<Tier, Feature[]> = {
   free: ['ai.basic', 'export.html', 'qa.audit', 'publish.wizard', 'export.zip'],
-  pro: ['ai.basic', 'ai.advanced', 'export.html', 'export.php', 'qa.audit', 'qa.autofix', 'branding.remove', 'publish.wizard', 'export.zip'],
+  pro: ['admin', 'ai.basic', 'ai.advanced', 'export.html', 'export.php', 'qa.audit', 'qa.autofix', 'branding.remove', 'publish.wizard', 'export.zip'],
   studio: ['ai.basic', 'ai.advanced', 'export.html', 'export.php', 'export.next', 'admin', 'admin.whiteLabel', 'qa.audit', 'qa.autofix', 'branding.remove', 'publish.wizard', 'export.zip'],
 };
 
 export const TIER_LIMITS: Record<Tier, Limits> = {
-  free: { projects: 2, locales: Infinity },
-  pro: { projects: 25, locales: Infinity },
+  free: { projects: 1, locales: Infinity },
+  pro: { projects: 7, locales: Infinity },
   studio: { projects: Infinity, locales: Infinity },
 };
 
@@ -39,10 +39,10 @@ const AUTO = { ru: 'Подписка продлевается автоматич
 
 export const PLANS: Plan[] = [
   { id: 'free', tier: 'free', name: { ru: 'Бесплатный', en: 'Free' }, period: 'none', priceUsd: 0, renewal: { ru: 'Бесплатно, без ограничения по времени.', en: 'Free, no time limit.' }, productId: '' },
-  { id: 'pro_monthly', tier: 'pro', name: { ru: 'Pro — месяц', en: 'Pro — monthly' }, period: 'month', priceUsd: 9.99, renewal: AUTO, productId: 'com.webstudiobaddyy.app.pro.monthly' },
-  { id: 'pro_yearly', tier: 'pro', name: { ru: 'Pro — год', en: 'Pro — yearly' }, period: 'year', priceUsd: 79.99, renewal: AUTO, productId: 'com.webstudiobaddyy.app.pro.yearly' },
-  { id: 'studio_monthly', tier: 'studio', name: { ru: 'Studio — месяц', en: 'Studio — monthly' }, period: 'month', priceUsd: 24.99, renewal: AUTO, productId: 'com.webstudiobaddyy.app.studio.monthly' },
-  { id: 'studio_yearly', tier: 'studio', name: { ru: 'Studio — год', en: 'Studio — yearly' }, period: 'year', priceUsd: 199.99, renewal: AUTO, productId: 'com.webstudiobaddyy.app.studio.yearly' },
+  { id: 'pro_monthly', tier: 'pro', name: { ru: 'Pro — месяц', en: 'Pro — monthly' }, period: 'month', priceUsd: 19, renewal: AUTO, productId: 'com.webstudiobaddyy.app.pro.monthly' },
+  { id: 'pro_yearly', tier: 'pro', name: { ru: 'Pro — год', en: 'Pro — yearly' }, period: 'year', priceUsd: 180, renewal: AUTO, productId: 'com.webstudiobaddyy.app.pro.yearly' },
+  { id: 'studio_monthly', tier: 'studio', name: { ru: 'Studio — месяц', en: 'Studio — monthly' }, period: 'month', priceUsd: 39, renewal: AUTO, productId: 'com.webstudiobaddyy.app.studio.monthly' },
+  { id: 'studio_yearly', tier: 'studio', name: { ru: 'Studio — год', en: 'Studio — yearly' }, period: 'year', priceUsd: 348, renewal: AUTO, productId: 'com.webstudiobaddyy.app.studio.yearly' },
   { id: 'lifetime', tier: 'studio', name: { ru: 'Навсегда', en: 'Lifetime' }, period: 'lifetime', priceUsd: 349.99, renewal: { ru: 'Разовая покупка без продления. Все функции Studio, которые есть в приложении, и обновления версий 1.x — для одного пользователя.', en: 'One-time purchase, no renewal. All Studio features in the app and 1.x updates — for one user.' }, productId: 'com.webstudiobaddyy.app.lifetime' },
 ];
 
@@ -61,7 +61,7 @@ export const FEATURE_LABELS: Record<Feature, { ru: string; en: string }> = {
   'admin.whiteLabel': { ru: 'White-label админки для клиентов', en: 'White-label admin for clients' },
   'qa.audit': { ru: 'QA-аудит по правилам Google (полный отчёт)', en: 'Google-rules QA audit (full report)' },
   'qa.autofix': { ru: 'Auto-Fix с перепроверкой: title, описания, alt, структура заголовков, битые ссылки, контраст, изображения; что требует вашего решения (домен, контакты) — остаётся в отчёте', en: 'Auto-Fix with re-check: titles, descriptions, alt texts, heading structure, broken links, contrast, images; what needs your decision (domain, contacts) stays in the report' },
-  'branding.remove': { ru: 'Без пометки «Made with webstudio Baddyy»', en: 'No "Made with webstudio Baddyy" badge' },
+  'branding.remove': { ru: 'Без пометки «Built with Baddyy»', en: 'No "Built with Baddyy" badge' },
   'publish.wizard': { ru: 'Мастер публикации и домена', en: 'Publishing & domain wizard' },
   'export.zip': { ru: 'Упаковка в ZIP', en: 'ZIP packaging' },
 };

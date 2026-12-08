@@ -7,7 +7,7 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { RevenueCatProvider } from '../billing/providers/revenuecat';
-import { createPlayBillingProvider, createStoreKitProvider } from '../billing/providers/native';
+import { AccountProvider } from '../billing/providers/account';
 import { SandboxProvider, sandboxEnabled } from '../billing/providers/sandbox';
 import type { BillingProvider } from '../billing/providers/types';
 import { bytesToBase64, domPickFile, safeKey } from './shared';
@@ -47,10 +47,29 @@ export async function createPlatform(): Promise<Platform> {
   const os = Capacitor.getPlatform() === 'ios' ? 'ios' : 'android';
   const env = (import.meta as { env?: Record<string, string | undefined> }).env ?? {};
   const rcKey = (os === 'ios' ? env.VITE_RC_IOS_KEY : env.VITE_RC_ANDROID_KEY) ?? '';
+  const storage = fsStore();
+  const origin = env.VITE_BILLING_ACCOUNT_ORIGIN;
+  const guestReader = origin ? new AccountProvider(origin,storage,'guest-reader') : null;
+  let creating: Promise<string> | undefined;
+  async function ensureGuest() {
+    if (!origin || !guestReader) throw Error('Billing is not configured');
+    const stored = await storage.get('guest-identity');
+    if (stored) {
+      const identity=JSON.parse(stored);
+      await storage.set('guest-reader',identity.token);
+      return identity.appUser as string;
+    }
+    const response = await fetch(new URL('/billing/guest',origin),{method:'POST'});
+    if (!response.ok) throw Error('Store synchronization unavailable');
+    const identity=await response.json();
+    await storage.set('guest-identity', JSON.stringify(identity));
+    await storage.set('guest-reader', identity.token);
+    return identity.appUser as string;
+  }
   return {
     id: os,
     shell: 'capacitor',
-    storage: fsStore(),
+    storage,
     http: nativeFetch,
     corsFree: true,
     async saveFile(name, bytes) {
@@ -73,8 +92,7 @@ export async function createPlatform(): Promise<Platform> {
     async openExternal(url) { window.open(url, '_system'); },
     billingProviders: (): BillingProvider[] => [
       ...(sandboxEnabled() ? [new SandboxProvider()] : []),
-      new RevenueCatProvider(rcKey, os),
-      os === 'ios' ? createStoreKitProvider() : createPlayBillingProvider(),
+      new RevenueCatProvider(rcKey, os, undefined, () => creating ??= ensureGuest().finally(()=>{creating=undefined;}), async () => guestReader?.refresh() ?? null),
     ],
     supportsLicenseKeys: false,
     aiHint: 'http://192.168.1.10:11434/v1',

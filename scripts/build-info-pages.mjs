@@ -97,7 +97,7 @@ function render(lang, slug, page, all) {
     ] },
     ...(slug === 'pricing' || slug === 'features' ? [{ '@type': 'SoftwareApplication', name: 'Baddy site builder', applicationCategory: 'DesignApplication',
       operatingSystem: 'Web, Windows, iOS, Android', publisher: { '@id': site + '#organization' },
-      offers: [['Free', 0], ['Pro monthly', 9.99], ['Pro yearly', 79.99], ['Studio monthly', 24.99], ['Studio yearly', 199.99], ['Lifetime', 349.99]]
+      offers: [['Free', 0], ['Pro monthly', 19], ['Pro yearly', 180], ['Studio monthly', 39], ['Studio yearly', 348]]
         .map(([name, price]) => ({ '@type': 'Offer', name, price: price.toFixed(2), priceCurrency: 'USD' })) }] : []),
   ] };
   const footLinks = ORDER.map((s) => `<li><a href="${up}${ru ? 'ru/' : ''}${s}/"${s === slug ? ' aria-current="page"' : ''}>${esc(all[s].nav)}</a></li>`).join('');

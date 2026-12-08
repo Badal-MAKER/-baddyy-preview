@@ -12,7 +12,8 @@ export function withBadge(html: string, badge: boolean): string {
 export function exportHtml(site: Site, opts: ExportOptions): FileMap {
   const files: FileMap = new Map();
   for (const e of allPages(site, 'html')) {
-    const html = renderDocument(site, e.page, { target: 'html', locale: e.locale, cssHref: '/assets/site.css', jsHref: '/assets/site.js' }, e.detail);
+    let html = renderDocument(site, e.page, { target: 'html', locale: e.locale, cssHref: '/assets/site.css', jsHref: '/assets/site.js' }, e.detail);
+    if (opts.badge) html = withProFormNote(html, e.locale);
     files.set(fileForEntry(site, e, 'html'), injectAnalytics(withBadge(html, opts.badge), analyticsHead(site), analyticsBody(site)));
   }
   files.set('404.html', withBadge(renderDocument(site, notFoundPage(site), { target: 'html', cssHref: '/assets/site.css', jsHref: '/assets/site.js' }), opts.badge));
@@ -49,3 +50,17 @@ ErrorDocument 404 /404.html
 </FilesMatch>
 RedirectMatch 404 ^/src/
 `;
+
+const PRO_FORM_NOTE: Record<string, string> = {
+  en: 'Lead collection is available on Pro', ru: 'Приём заявок — в тарифе Pro',
+  id: 'Penerimaan permintaan tersedia di paket Pro', zh: '收集询单功能需 Pro 套餐',
+};
+/**
+ * Free plan (billing v1): every lead form — engine forms (data-wb-form) and template forms (data-lead) — says that
+ * lead collection is a Pro feature. A form the user pointed at an own endpoint (https action) already works: no note.
+ */
+export function withProFormNote(html: string, locale: string): string {
+  const label = PRO_FORM_NOTE[locale.slice(0, 2)] ?? PRO_FORM_NOTE.en!;
+  return html.replace(/<form\b[^>]*\s(?:data-lead|data-wb-form)=[^>]*>/gi, (form) =>
+    /\saction="https?:\/\//i.test(form) ? form : form + '<p class="wb-pro-note">' + label + '</p>');
+}

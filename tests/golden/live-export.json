@@ -5550,20 +5550,20 @@
    "id": "priboy-restaurant",
    "exports": {
     "html": {
-     "files": 25,
-     "sha256": "d00037563b007ae9239b74e778626744e6b10883c6a054003d577bcce71153b1"
+     "files": 21,
+     "sha256": "997b0b6995418c7066a3bcae44f7388dccd6827dbd5b89501e2d486bac2e0783"
     },
     "php": {
-     "files": 36,
-     "sha256": "368e111c9850b26cda483a2d7f5a0733454bfe9c4136e9b553b3f799d53e148b"
+     "files": 32,
+     "sha256": "7515b9025920e590a9bb36dcea9c3468a933eaac3cdb4759ddffd3baeb16420b"
     },
     "next": {
      "files": 55,
-     "sha256": "3662dfcfe78b81fe6354c9a416e868e1f916c13fc29174ae17718f815bbafb76"
+     "sha256": "1aa3ae5bc096afb9665e01bca6a9246f82d444aa4a7996638607f04048a92db1"
     },
     "php-update": {
-     "files": 35,
-     "sha256": "a3f0a44c1d6d1849933ef7dfff69eb6fae0c414b2c06603d8106088340374ab4"
+     "files": 31,
+     "sha256": "ae025dc2c3db4c4daefaea7a60ba5560b19504bed0dba77f364eeafdf886db20"
     }
    }
   }

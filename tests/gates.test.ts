@@ -13,7 +13,7 @@ describe('export gates', () => {
     expect(() => exportOptionsFor(site(), ent('free'), 'php')).toThrow(FeatureLockedError);
     expect(() => exportOptionsFor(site(), ent('pro_monthly'), 'next')).toThrow(FeatureLockedError);
     expect(exportOptionsFor(site(), ent('free'), 'html')).toEqual({ badge: true, admin: false, adminBrand: undefined, whiteLabel: false });
-    expect(exportOptionsFor(site(), ent('pro_yearly'), 'php')).toEqual({ badge: false, admin: false, adminBrand: undefined, whiteLabel: false });
+    expect(exportOptionsFor(site(), ent('pro_yearly'), 'php')).toEqual({ badge: false, admin: true, adminBrand: undefined, whiteLabel: false });
     expect(exportOptionsFor(site(), ent('studio_monthly'), 'next')).toEqual({ badge: false, admin: true, adminBrand: 'Acme CMS', whiteLabel: true });
     expect(exportOptionsFor(site(), ent('lifetime'), 'php').admin).toBe(true);
   });
@@ -26,4 +26,19 @@ describe('export gates', () => {
     expect(() => exportOptionsFor(many, ent('free'), 'html')).not.toThrow();
     expect(() => exportOptionsFor(many, ent('pro_monthly'), 'html')).not.toThrow();
   });
+});
+
+it('Studio archives keep customer content and remove platform branding from generated runtime files', async () => {
+  const { prepareExportFiles } = await import('../src/export');
+  for (const target of ['html','php','next'] as const) {
+    const project=site();
+    project.meta.name='My Baddyy portfolio';
+    const {files}=prepareExportFiles(project,target,exportOptionsFor(project,ent('studio_yearly'),target));
+    const source=String(files.get(target==='html'?'src/site.json':target==='php'?'data/site.json':'content/site.json'));
+    expect(JSON.parse(source).meta.name).toBe(project.meta.name);
+    expect(JSON.parse(source).$schema).toBeUndefined();
+    for(const path of ['assets/site.js','public/site.js','lib/core/schema.ts','lib/config.ts','admin/index.php','api/form.php']) {
+      if(files.has(path)) expect(String(files.get(path)),path).not.toMatch(/baddyy/i);
+    }
+  }
 });

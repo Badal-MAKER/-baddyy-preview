@@ -4,7 +4,7 @@
  */
 import { PLANS, TIER_FEATURES, TIER_LIMITS, planById, type Feature, type Limits, type PlanId, type Tier } from './plans';
 
-export type PurchaseSource = 'none' | 'appstore' | 'playstore' | 'revenuecat' | 'license' | 'sandbox';
+export type PurchaseSource = 'none' | 'account' | 'appstore' | 'playstore' | 'revenuecat' | 'license' | 'sandbox';
 
 export interface BillingState {
   plan: PlanId;

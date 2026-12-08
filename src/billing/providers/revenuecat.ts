@@ -42,7 +42,7 @@ export class RevenueCatProvider implements BillingProvider {
   private rc: RC | null = null;
   private configured = false;
 
-  constructor(private apiKey: string, public readonly platform: 'ios' | 'android', loader?: () => Promise<RC>) {
+  constructor(private apiKey: string, public readonly platform: 'ios' | 'android', loader?: () => Promise<RC>, private identity?: () => Promise<string>, private authoritative?: () => Promise<BillingState | null>) {
     this.manageUrl = platform === 'ios' ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions';
     this.loader = loader ?? (async () => (await import('@revenuecat/purchases-capacitor')).Purchases);
   }
@@ -52,7 +52,7 @@ export class RevenueCatProvider implements BillingProvider {
     if (!this.apiKey) throw new BillingError('not_configured', 'RevenueCat API key is not set (VITE_RC_IOS_KEY / VITE_RC_ANDROID_KEY)');
     if (!this.rc) this.rc = await this.loader();
     // INFORMATIONAL: RevenueCat signs its responses; a failed check is reported (and ignored above) instead of granting.
-    if (!this.configured) { await this.rc.configure({ apiKey: this.apiKey, entitlementVerificationMode: 'INFORMATIONAL' as never }); this.configured = true; }
+    if (!this.configured) { await this.rc.configure({ apiKey: this.apiKey, ...(this.identity ? {appUserID:await this.identity()} : {}), entitlementVerificationMode: 'INFORMATIONAL' as never }); this.configured = true; }
     return this.rc;
   }
 
@@ -78,7 +78,7 @@ export class RevenueCatProvider implements BillingProvider {
     if (!pkg) throw new BillingError('store', `Product ${p?.productId} is not available in the current offering`);
     try {
       const res = await rc.purchasePackage({ aPackage: pkg });
-      const state = stateFromCustomerInfo(res.customerInfo as unknown as CustomerInfoLike);
+      const state = this.authoritative ? await this.authoritative() : stateFromCustomerInfo(res.customerInfo as unknown as CustomerInfoLike);
       return state ? { status: 'purchased', state } : { status: 'pending' };
     } catch (e) {
       if ((e as { userCancelled?: boolean }).userCancelled) return { status: 'cancelled' };
@@ -89,12 +89,12 @@ export class RevenueCatProvider implements BillingProvider {
   async restore(): Promise<BillingState | null> {
     const rc = await this.sdk();
     const { customerInfo } = await rc.restorePurchases();
-    return stateFromCustomerInfo(customerInfo as unknown as CustomerInfoLike);
+    return this.authoritative ? this.authoritative() : stateFromCustomerInfo(customerInfo as unknown as CustomerInfoLike);
   }
 
   async refresh(): Promise<BillingState | null> {
     const rc = await this.sdk();
     const { customerInfo } = await rc.getCustomerInfo();
-    return stateFromCustomerInfo(customerInfo as unknown as CustomerInfoLike);
+    return this.authoritative ? this.authoritative() : stateFromCustomerInfo(customerInfo as unknown as CustomerInfoLike);
   }
 }

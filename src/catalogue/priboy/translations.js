@@ -127,7 +127,7 @@ export const translations = {
   "Поставщикам": "Suppliers",
   "Пресса": "Press",
   "© 2026 Прибой. 18+": "© 2026 Priboy. 18+",
-  "Сделано на вашем конструкторе": "Made with Baddyy",
+  "Сделано на вашем конструкторе": "Made with your site builder",
   "Позвонить": "Call",
   "Бронь стола": "Table booking",
   "Зачёркнутые слоты уже заняты": "Crossed-out times are unavailable",
