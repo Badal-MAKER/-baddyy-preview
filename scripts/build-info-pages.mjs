@@ -87,7 +87,7 @@ function render(lang, slug, page, all) {
   const faq = page.faq ? `<section id="faq"><h2>${t('Частые вопросы', 'Frequently asked questions')}</h2>${page.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : '';
   const ld = { '@context': 'https://schema.org', '@graph': [
     organization,
-    { '@type': 'WebSite', '@id': site + '#website', url: site, name: 'webstudio Baddyy', publisher: { '@id': site + '#organization' }, inLanguage: ['en', 'ru'] },
+    { '@type': 'WebSite', '@id': site + '#website', url: site, name: 'Baddy site builder', publisher: { '@id': site + '#organization' }, inLanguage: ['en', 'ru'] },
     { '@type': page.type, '@id': self, url: self, name: page.title, description: page.description, inLanguage: lang, isPartOf: { '@id': site + '#website' },
       about: { '@id': site + '#organization' }, dateModified: UPDATED.iso,
       ...(page.faq ? { mainEntity: page.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : {}) },
@@ -95,14 +95,14 @@ function render(lang, slug, page, all) {
       { '@type': 'ListItem', position: 1, name: home, item: site },
       { '@type': 'ListItem', position: 2, name: page.nav, item: self },
     ] },
-    ...(slug === 'pricing' || slug === 'features' ? [{ '@type': 'SoftwareApplication', name: 'webstudio Baddyy', applicationCategory: 'DesignApplication',
+    ...(slug === 'pricing' || slug === 'features' ? [{ '@type': 'SoftwareApplication', name: 'Baddy site builder', applicationCategory: 'DesignApplication',
       operatingSystem: 'Web, Windows, iOS, Android', publisher: { '@id': site + '#organization' },
       offers: [['Free', 0], ['Pro monthly', 9.99], ['Pro yearly', 79.99], ['Studio monthly', 24.99], ['Studio yearly', 199.99], ['Lifetime', 349.99]]
         .map(([name, price]) => ({ '@type': 'Offer', name, price: price.toFixed(2), priceCurrency: 'USD' })) }] : []),
   ] };
   const footLinks = ORDER.map((s) => `<li><a href="${up}${ru ? 'ru/' : ''}${s}/"${s === slug ? ' aria-current="page"' : ''}>${esc(all[s].nav)}</a></li>`).join('');
-  const instagram = c.instagram ? `<a class="ig" href="${esc(c.instagram)}" rel="me noopener" target="_blank" aria-label="${t('Baddyy в Instagram', 'Baddyy on Instagram')}">${IG}</a>`
-    : `<a class="ig" href="${up}${ru ? 'ru/' : ''}contact/#social" aria-label="${t('Baddyy в Instagram', 'Baddyy on Instagram')}">${IG}</a>`;
+  const instagram = c.instagram ? `<a class="ig" href="${esc(c.instagram)}" rel="me noopener" target="_blank" aria-label="${t('Baddy site builder в Instagram', 'Baddy site builder on Instagram')}">${IG}</a>`
+    : `<a class="ig" href="${up}${ru ? 'ru/' : ''}contact/#social" aria-label="${t('Baddy site builder в Instagram', 'Baddy site builder on Instagram')}">${IG}</a>`;
   const year = Math.max(new Date().getFullYear(), c.founded);
   return `<!doctype html>
 <html lang="${lang}">
@@ -117,7 +117,7 @@ function render(lang, slug, page, all) {
 <link rel="alternate" hreflang="${other}" href="${url(other, slug)}">
 <link rel="alternate" hreflang="x-default" href="${url('en', slug)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="webstudio Baddyy">
+<meta property="og:site_name" content="Baddy site builder">
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${self}">
@@ -136,7 +136,7 @@ function render(lang, slug, page, all) {
 <a class="skip" href="#content">${t('Перейти к содержанию', 'Skip to content')}</a>
 <header class="hero">
 <div class="bar">
-<a class="brand" href="${up}"><img src="${up}baddyy-mark.svg" width="32" height="32" alt="">webstudio Baddyy</a>
+<a class="brand" href="${up}"><img src="${up}baddyy-mark.svg" width="32" height="32" alt="">Baddy site builder</a>
 <nav aria-label="${t('Быстрые ссылки', 'Quick links')}"><a class="cta" href="${up}?view=templates">${t('Начать бесплатно', 'Start for free')}</a><a class="lang" href="${(ru ? '../../' : '../ru/') + slug}/" hreflang="${other}" lang="${other}">${ru ? 'English' : 'Русский'}</a></nav>
 </div>
 <div class="wrap">
@@ -155,7 +155,7 @@ ${faq}
 <div>
 ${instagram}
 <nav aria-label="${t('Информация о компании', 'Company information')}"><ul>${footLinks}</ul></nav>
-<p>${t('Головной офис: ', 'Head office: ')}${esc(c.office[lang])} · © ${c.founded}–${year} webstudio Baddyy. ${t('Все права защищены.', 'All rights reserved.')}</p>
+<p>${t('Головной офис: ', 'Head office: ')}${esc(c.office[lang])} · © ${c.founded}–${year} Baddy site builder. ${t('Все права защищены.', 'All rights reserved.')}</p>
 </div>
 </footer>
 </body>

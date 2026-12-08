@@ -1,11 +1,11 @@
 {
   "name": "webstudio-baddyy",
-  "productName": "webstudio Baddyy",
-  "description": "webstudio Baddyy — offline website studio: templates, local AI assistant, /admin, HTML / PHP / Next.js export and a Google-grade QA auditor.",
+  "productName": "Baddy site builder",
+  "description": "Baddy site builder — offline website studio: templates, local AI assistant, /admin, HTML / PHP / Next.js export and a Google-grade QA auditor.",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "author": "webstudio Baddyy",
+  "author": "Baddy site builder",
   "homepage": "https://webstudiobaddyy.app",
   "engines": {
     "node": ">=20.19"

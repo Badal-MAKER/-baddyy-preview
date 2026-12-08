@@ -3,22 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="webstudio Baddyy — студия создания, проверки и экспорта сайтов." />
-    <meta name="application-name" content="webstudio Baddyy" />
-    <meta name="apple-mobile-web-app-title" content="webstudio Baddyy" />
+    <meta name="description" content="Baddy site builder — студия создания, проверки и экспорта сайтов." />
+    <meta name="application-name" content="Baddy site builder" />
+    <meta name="apple-mobile-web-app-title" content="Baddy site builder" />
     <meta name="theme-color" content="#0B0D14" />
     <link rel="icon" href="./favicon.ico" sizes="any">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <link rel="manifest" href="./site.webmanifest">
-    <title>webstudio Baddyy</title>
+    <title>Baddy site builder</title>
     <script src="./assets/catalogue-2026/project-transfer.js"></script>
+  <script defer src="./brand-name.js"></script>
   </head>
   <body class="bg-slate-950">
     <div id="root"></div>
     <main id="baddyy-startup">
-      <span class="baddyy-brand-window" style="--baddyy-brand-width:210px"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="baddyy site builder"></span>
-      <p id="baddyy-startup-status" role="status">Opening Baddyy…</p>
+      <span class="baddyy-brand-window" style="--baddyy-brand-width:210px"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="Baddy site builder"></span>
+      <p id="baddyy-startup-status" role="status">Opening Baddy site builder…</p>
       <p id="baddyy-startup-retry" hidden><a href="./">Повторить загрузку / Retry</a></p>
     </main>
     <script>
@@ -26,19 +27,19 @@
         const en = !/^(ru|uk|be|kk)/i.test(navigator.language);
         const status = document.getElementById('baddyy-startup-status');
         if (!en) {
-          status.textContent = 'Открываем Baddyy…';
+          status.textContent = 'Открываем Baddy site builder…';
           document.documentElement.lang = 'ru';
         }
         setTimeout(() => {
           if (document.getElementById('root').hasChildNodes()) return;
-          status.textContent = en ? 'Baddyy is taking longer to open.' : 'Baddyy открывается дольше обычного.';
+          status.textContent = en ? 'Baddy site builder is taking longer to open.' : 'Baddy site builder открывается дольше обычного.';
           document.getElementById('baddyy-startup-retry').hidden = false;
         }, 6000);
       })();
     </script>
     <template id="baddyy-logo">
-      <a class="baddyy-logo" href="./" data-baddyy-home aria-label="webstudio Baddyy">
-        <span class="baddyy-brand-window"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="baddyy site builder"></span>
+      <a class="baddyy-logo" href="./" data-baddyy-home aria-label="Baddy site builder">
+        <span class="baddyy-brand-window"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="Baddy site builder"></span>
       </a>
     </template>
     <script>
@@ -48,8 +49,8 @@
         function mountLogo() {
           const heading = root.querySelector('header > .baddyy-site-name');
           if (heading && !heading.querySelector('.baddyy-logo') &&
-              heading.textContent.trim() === 'webstudio Baddyy') {
-            heading.setAttribute('aria-label', 'webstudio Baddyy');
+              heading.textContent.trim() === 'Baddy site builder') {
+            heading.setAttribute('aria-label', 'Baddy site builder');
             heading.replaceChildren(logo.content.cloneNode(true));
           }
         }

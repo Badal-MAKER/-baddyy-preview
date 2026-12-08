@@ -22,10 +22,10 @@ const copy = {
 
 const legacyLicenseTitles = ['Активация лицензии (Windows)', 'Licence activation (Windows)'];
 const licenseTitles = [...legacyLicenseTitles, ...Object.values(copy).map(value => value.licenseTitle)];
-const planTitles = ['Тарифы webstudio Baddyy', 'webstudio Baddyy plans'];
+const planTitles = ['Тарифы Baddy site builder', 'Baddy site builder plans'];
 const legacyKeyErrors = [
-  'Это не похоже на ключ webstudio Baddyy (он начинается с WSB1.).',
-  'This does not look like a webstudio Baddyy key (it starts with WSB1.).'
+  'Это не похоже на ключ Baddy site builder (он начинается с WSB1.).',
+  'This does not look like a Baddy site builder key (it starts with WSB1.).'
 ];
 function replaceText(element, text) {
   if (element && element.textContent !== text) element.textContent = text;
@@ -198,7 +198,7 @@ if (root) {
     // Язык страницы и заголовок вкладки следуют языку интерфейса (Google читает lang и title после отрисовки).
     const lang = state.lang === 'ru' ? 'ru' : 'en';
     if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
-    const title = lang === 'ru' ? `Конструктор сайтов Baddyy: ${templates.length} шаблонов и экспорт в ZIP` : `Baddyy website builder: ${templates.length} templates, ZIP export`;
+    const title = lang === 'ru' ? `Конструктор сайтов Baddy site builder: ${templates.length} шаблонов и экспорт в ZIP` : `Baddy site builder: ${templates.length} templates, ZIP export`;
     if (document.title !== title) document.title = title;
     syncDialogs(root, labels);
     syncHome(root, state.lang);

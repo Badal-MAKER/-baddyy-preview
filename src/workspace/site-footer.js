@@ -1,5 +1,5 @@
 /**
- * Site footer of the Baddyy home and catalogue (web build only): a short company intro, five link groups
+ * Site footer of the Baddy site builder home and catalogue (web build only): a short company intro, five link groups
  * (colour tiles that unfold into a link panel), Instagram, legal links and ©; plus the one-time notice about
  * browser storage. Link targets are the static info pages built by scripts/build-info-pages.mjs.
  */
@@ -83,7 +83,7 @@ function Instagram({ h, lang }) {
   return h('a', {
     className: 'baddyy-footer-social', href,
     ...(SITE_CONTACTS.instagram ? { target: '_blank', rel: 'noopener me' } : {}),
-    'aria-label': t('Baddyy в Instagram', 'Baddyy on Instagram'),
+    'aria-label': t('Baddy site builder в Instagram', 'Baddy site builder on Instagram'),
     children: h('svg', { viewBox: '0 0 24 24', width: 22, height: 22, 'aria-hidden': 'true', focusable: 'false', children:
       h('path', { fill: 'currentColor', d: INSTAGRAM_PATH }) }),
   });
@@ -172,7 +172,7 @@ export function BaddyyFooter({ runtime, jsx, lang, route, niches, templates }) {
   }, 'panel'));
   return hs('footer', { className: 'baddyy-footer', children: [
     hs('div', { className: 'baddyy-footer-head', children: [
-      h('p', { className: 'baddyy-footer-word', children: 'baddyy' }),
+      h('p', { className: 'baddyy-footer-word', children: 'Baddy site builder' }),
       hs('p', { className: 'baddyy-footer-tag', children: [t('Конструктор сайтов', 'Website builder'), h('br', {}),
         SITE_CONTACTS.office[lang === 'ru' ? 'ru' : 'en'].split(',')[0] + ' · ' + t('с ', 'since ') + SITE_CONTACTS.founded] }),
       h(Instagram, { h, lang }),
@@ -185,7 +185,7 @@ export function BaddyyFooter({ runtime, jsx, lang, route, niches, templates }) {
         link({ href: infoLink(lang, 'cookies'), label: 'Cookie' }),
         link({ href: infoLink(lang, 'accessibility'), label: t('Доступность', 'Accessibility') }),
       ]}),
-      h('p', { className: 'baddyy-footer-copy', children: `© ${SITE_CONTACTS.founded}–${year} webstudio Baddyy` }),
+      h('p', { className: 'baddyy-footer-copy', children: `© ${SITE_CONTACTS.founded}–${year} Baddy site builder` }),
     ]}),
   ]});
 }
