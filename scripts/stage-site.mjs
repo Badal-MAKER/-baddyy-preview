@@ -65,7 +65,8 @@ export function stageSite({ root, main, out, clean = true }) {
     }
     if (name === 'release-smoke.mjs') {
       // The shell logo is renamed at runtime by brand-name.js (Baddy site builder, SVG logo).
-      code = code.replace("'baddyy site builder'", "'Baddy site builder'")
+      code = code.replace("'baddyy site builder'", "'Baddy site builder'").replace("'Opening Baddyy…'", "'Opening Baddy site builder…'")
+        .replace("{ name:'webstudio Baddyy' }", "{ name:/^(?:webstudio Baddyy|Baddy site builder)$/ }")
         .replace(/assert\.equal\(await brand\.getAttribute\('src'\), '\.\/baddyy-brand\.jpg'\);/,
           "assert.match(await brand.getAttribute('src'), /baddyy-(?:brand\\.jpg|logo\\.svg)/);");
     }

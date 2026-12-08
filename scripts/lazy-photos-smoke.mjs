@@ -52,12 +52,15 @@ try {
   step('home');
   // 1. Главная: без фото шаблонов, размер передачи в бюджете.
   const home = await browser.newPage({ locale: 'en-US' });
-  const photos = []; let bytes = 0;
+  const photos = []; let bytes = 0; const sizes = [];
   home.on('response', async (response) => {
     if (response.url().includes('/assets/photos/')) photos.push(response.url());
     const body = await response.body().catch(() => null);
     // Текст хостинг отдаёт в gzip (GitHub Pages, Vercel); изображения — как есть.
-    if (body) bytes += /^(text|application\/(javascript|json|manifest))/.test(response.headers()['content-type'] ?? '') ? gzipSync(body).length : body.length;
+    if (body) {
+      const size = /^(text|application\/(javascript|json|manifest))/.test(response.headers()['content-type'] ?? '') ? gzipSync(body).length : body.length;
+      bytes += size; sizes.push([size, response.url().replace(/^https?:\/\/[^/]+/, '')]);
+    }
   });
   await home.goto(url, { waitUntil: 'load' });
   step('home: catalogue button');
@@ -162,6 +165,7 @@ try {
   });
   assert.ok(saved.length > 10000 && !saved.includes(PLACEHOLDER), `created project must hold real photos (${saved.length} chars: ${saved.slice(0, 120)})`);
   console.log(`Project created from ${first} with real photos (${(saved.length / 1e6).toFixed(2)} MB stored)`);
+  if (bytes > HOME_BUDGET) console.log('Largest home responses:\n' + sizes.sort((a, b) => b[0] - a[0]).slice(0, 14).map(([size, name]) => size + ' ' + name).join('\n'));
   assert.ok(bytes <= HOME_BUDGET, `home page transfer ${bytes} exceeds ${HOME_BUDGET}`);
 } finally {
   await browser.close();
