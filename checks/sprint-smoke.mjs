@@ -90,8 +90,16 @@ export async function verifyShop(view) {
   await view.getByRole('button',{name:'Remove Blood Oranges',exact:true}).click();
   assert.equal(await view.locator('[data-total]').textContent(),'$9.90');
   await view.getByLabel('Delivery window').selectOption('1');
-  await view.getByRole('button',{name:'Place demo order'}).click();
-  await view.getByRole('status').getByText(/Demo order confirmed.*20:00/).waitFor();
+  if (await view.getByRole('button',{name:'Place demo order'}).count()) {
+    await view.getByRole('button',{name:'Place demo order'}).click();
+    await view.getByRole('status').getByText(/Demo order confirmed.*20:00/).waitFor();
+  } else {
+    await view.getByLabel('Contact name').fill('Release test');
+    await view.getByLabel('Email').fill('verify@example.test');
+    await view.getByLabel('Delivery address').fill('1 Test Street');
+    await view.getByRole('button',{name:'Send order'}).click();
+    await view.getByRole('status').getByText(/Order sent.*20:00/).waitFor();
+  }
   assert.equal(await view.locator('[data-count]').textContent(),'0');
   await view.getByRole('button',{name:'Add last order'}).click();
   assert.equal(await view.locator('[data-total]').textContent(),'$9.90');
