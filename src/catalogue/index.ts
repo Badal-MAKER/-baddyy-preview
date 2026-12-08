@@ -6,6 +6,7 @@ import { editionTemplates, registerPacks, registerStorePacks, type LegacyCore } 
 import { fieldstandExhibits, gridformEnergy } from './b2b-projects';
 import { propertyTemplates } from './property';
 import { volumeStudio } from './volume';
+import { registerVector, vectorTemplate } from './vector';
 import { registerTrade, tradeDesk } from './trade';
 import { learnify, registerLearnify } from './learnify';
 import { clarityClinic, registerClarity } from './clarity';
@@ -50,6 +51,7 @@ export function installCatalogue(): void {
   registerClarity();
   registerLearnify();
   registerTrade();
+  registerVector();
   const list = buildCatalogue();
   const prependRelease = (template: TemplateInfo) => {
     const first = list.findIndex((item) => item.category === template.category);
@@ -60,7 +62,7 @@ export function installCatalogue(): void {
   const core: LegacyCore = { b5: list, bx: list, S: SECTIONS, bn: RENDERERS, bX: h, cd: raw, bL: buildTemplate, bJ: assertSite, bN: contactForm, lead: LEGACY_LEAD };
   const before = new Map(SECTION_TYPES.map((type) => [type, new Set(SECTIONS[type].variants)]));
   registerStorePacks(core);
-  [volumeStudio, gridformEnergy, fieldstandExhibits, ...propertyTemplates].forEach(prependRelease);
+  [volumeStudio, gridformEnergy, fieldstandExhibits, ...propertyTemplates, vectorTemplate].forEach(prependRelease);
   for (const type of SECTION_TYPES) {
     const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));
     if (added.length) BOUND_VARIANTS[type] = new Set([...(BOUND_VARIANTS[type] ?? []), ...added]);

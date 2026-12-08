@@ -37,7 +37,7 @@ function normalise(site: unknown): unknown {
   return walk(site);
 }
 
-const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline'].includes(template.id));
+const PUBLISHED_TEMPLATES = TEMPLATES.filter(template => !['crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','vector-b2b'].includes(template.id));
 
 describe('каталог 2026', () => {
   it('не содержит шаблонов, снятых с публикации', () => {
