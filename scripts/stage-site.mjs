@@ -55,10 +55,10 @@ export function stageSite({ root, main, out, clean = true }) {
       code = code.replace(
         /\['COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM','DOCKFIELD'\]/,
         "['DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM']",
-      ).replaceAll(/'B2B (?:19|20|21)'/g, "'B2B 22'")
-        .replaceAll(/'(1–6|7–12) of (?:19|20|21)'/g, "'$1 of 22'")
-        .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline|priboy-restaurant)')*\]\.includes\(id\)/,
-          "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant'].includes(id)")
+      ).replaceAll(/'B2B (?:19|2[0-3])'/g, "'B2B 23'")
+        .replaceAll(/'(1–6|7–12) of (?:19|2[0-3])'/g, "'$1 of 23'")
+        .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline|priboy-restaurant|vector-b2b)')*\]\.includes\(id\)/,
+          "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b'].includes(id)")
         // History restoration can move focus between selectText and sequential typing.
         .replace(/await search\.selectText\(\);\s+await search\.pressSequentially\('definitely-no-such-template'\);/,
           "await search.fill('definitely-no-such-template');");
