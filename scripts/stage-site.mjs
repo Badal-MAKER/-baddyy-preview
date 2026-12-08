@@ -57,8 +57,8 @@ export function stageSite({ root, main, out, clean = true }) {
         "['DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM']",
       ).replaceAll(/'B2B (?:19|20|21)'/g, "'B2B 22'")
         .replaceAll(/'(1–6|7–12) of (?:19|20|21)'/g, "'$1 of 22'")
-        .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline)')*\]\.includes\(id\)/,
-          "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline'].includes(id)")
+        .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline|priboy-restaurant)')*\]\.includes\(id\)/,
+          "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant'].includes(id)")
         // History restoration can move focus between selectText and sequential typing.
         .replace(/await search\.selectText\(\);\s+await search\.pressSequentially\('definitely-no-such-template'\);/,
           "await search.fill('definitely-no-such-template');");
