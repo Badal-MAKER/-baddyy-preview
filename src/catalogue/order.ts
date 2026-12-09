@@ -254,6 +254,8 @@ export const CATALOGUE_ORDER: readonly string[] = [
   'saas-review-room',
   'agency-product-design-studio',
   'agency-field-research-studio',
+  'shop-street-pulse',
+  'shop-organic-nectar',
   'shop-optical-frames',
   'shop-outdoor-resale',
   'realestate-home-comparison',

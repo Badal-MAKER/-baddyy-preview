@@ -782,6 +782,12 @@
  "agency-field-research-studio": [
   "src/catalogue/studio/photos.js"
  ],
+ "shop-street-pulse": [
+  "src/catalogue/collection/photos.js"
+ ],
+ "shop-organic-nectar": [
+  "src/catalogue/legacy/prism-beauty/photos.js"
+ ],
  "shop-optical-frames": [
   "src/catalogue/market/photos.js"
  ],

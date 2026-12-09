@@ -338,6 +338,98 @@
      "sha256": "406494142751cf0d050cf61213b79f61b6352b6735ffbcb64371883471e3acd8"
     }
    ]
+  },
+  {
+   "id": "shop-street-pulse",
+   "siteEn": "acaa87c388d8632ba755a4699edd44ab2c33336267658fcafb7ea225b74a4453",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "a4606686f86efb05ef1dd62454ff9a22b2bd0ec2ca7e66311a44f5038cfc9318"
+    },
+    {
+     "path": "/shop",
+     "sha256": "eb0f1e91f231825a3b6b0a62c12f471a971c3c6c81132add492921e95e87d170"
+    },
+    {
+     "path": "/drop",
+     "sha256": "a5aed458b87165de7acf0b97c788bd2709fbb434db07bc9d03853e258db73b36"
+    },
+    {
+     "path": "/contact",
+     "sha256": "3916e3542b9f08e4c76212a0e92cdd6f2f0229d8c903d9284b16c22504a227e1"
+    },
+    {
+     "path": "/n23/velocity-one",
+     "sha256": "62c14ad4e9337b8ed6fcb108b348e8f78f697c32aa0ede5e0e5cf2c2bb0a1e9a"
+    },
+    {
+     "path": "/n23/court-low-suede",
+     "sha256": "230b818bd13f10e689ad25b163c72d251c0ed105a964ca33b4ed18900252c800"
+    },
+    {
+     "path": "/n23/night-run-jacket",
+     "sha256": "fc62cc2e8bf3aac2adece4a9422c14274fc3e96563396b19c7d7a40ffa2f6760"
+    },
+    {
+     "path": "/n23/signal-tee",
+     "sha256": "f373913877fe3acc11eb9284e0311957ed079265af73d366c66d992041a30ff6"
+    },
+    {
+     "path": "/n23/utility-crossbody",
+     "sha256": "6bda78ce5ad31155df1fad1c7b065558162e5ac2c66eafac494f3ab788d7f827"
+    },
+    {
+     "path": "/n23/crew-socks",
+     "sha256": "c1b74405b51a763230a20a91e244a26d72a3438fbb45fe8eb77adc7007b52bbf"
+    }
+   ]
+  },
+  {
+   "id": "shop-organic-nectar",
+   "siteEn": "5c2edebe16bd77eeb7596d919011e359507bedb79a67e04117f4265327d5af3f",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "274671866286ea3e6bae5a99d332518d2185cb348bc1c3c5bf7adf3bb82ef9f6"
+    },
+    {
+     "path": "/shop",
+     "sha256": "c6d4af8ed0c17ee88e83ba3d4e9465ff24258bd053c91d2d54a77a3f32d74ad0"
+    },
+    {
+     "path": "/about",
+     "sha256": "550ad9e798bf00dfcf6ec33baad47494dbdca7af07f2152aceb24657f7cb8d43"
+    },
+    {
+     "path": "/contact",
+     "sha256": "a5791b00b57ab1f1c087612fd83d2ee8efe52023473005259da8fab989352cf9"
+    },
+    {
+     "path": "/n23/water-cream",
+     "sha256": "4bbb2fab5d9c2ebaed5722640fe2070f3ad869b580d71ddd6f1c6292a608d609"
+    },
+    {
+     "path": "/n23/vitamin-serum",
+     "sha256": "7b8b2fe4ebcbc10e2421863fb2bdd4a9359c5bd97ccca8ca53f0322d64bed7ff"
+    },
+    {
+     "path": "/n23/barrier-cream",
+     "sha256": "6af6e0b3ed1f55e7f2179f55eacddca2c28cc0231ef9fcec94aeb4f5121009d2"
+    },
+    {
+     "path": "/n23/daily-cleanser",
+     "sha256": "a674d43949a57d86140d88a58467a70461ba5d57d2880a4a8cecbfdb357160f8"
+    },
+    {
+     "path": "/n23/rose-mist",
+     "sha256": "5b6896542ab07eea0f47289821a1c63db101ab54f29eb72d2de21769078d0be6"
+    },
+    {
+     "path": "/n23/body-lotion",
+     "sha256": "eb7f5946cc6095b13dc728906b6e3b3b9401a081a5cffa357cc8645c974fe838"
+    }
+   ]
   }
  ]
 }
