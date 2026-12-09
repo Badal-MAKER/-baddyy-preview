@@ -226,6 +226,9 @@
  "crumb-field": [
   "src/catalogue/legacy/crumb-field/photos.js"
  ],
+ "priboy-restaurant": [
+  "src/catalogue/priboy/photos.js"
+ ],
  "horeca-atelier": [
   "src/catalogue/legacy/horeca/photos.js"
  ],
@@ -796,8 +799,5 @@
  ],
  "b2b-waymark-freight": [
   "src/catalogue/industrial/photos.js"
- ],
- "priboy-restaurant": [
-  "src/catalogue/priboy/photos.js"
  ]
 }

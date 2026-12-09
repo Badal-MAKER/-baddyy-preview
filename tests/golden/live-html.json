@@ -8279,6 +8279,23 @@
    ]
   },
   {
+   "id": "priboy-restaurant",
+   "documents": [
+    {
+     "path": "/",
+     "locale": "ru",
+     "sha256": "49143e98f71fc3441c20600297a2c83f05e22d3e16c5aa5087ce5afcc8b49f29",
+     "bytes": 44700
+    },
+    {
+     "path": "/",
+     "locale": "en",
+     "sha256": "9b6540fa988c384628b3a441b5bf49189956d3c8813a77818dfa3ab420fcb098",
+     "bytes": 44818
+    }
+   ]
+  },
+  {
    "id": "horeca-atelier",
    "documents": [
     {
@@ -23772,23 +23789,6 @@
      "locale": "en",
      "sha256": "56e07f6ba41f44f9ea075e95ea78e88d2cd66caeb41ce56657d9760f4fa695db",
      "bytes": 6928
-    }
-   ]
-  },
-  {
-   "id": "priboy-restaurant",
-   "documents": [
-    {
-     "path": "/",
-     "locale": "ru",
-     "sha256": "49143e98f71fc3441c20600297a2c83f05e22d3e16c5aa5087ce5afcc8b49f29",
-     "bytes": 44700
-    },
-    {
-     "path": "/",
-     "locale": "en",
-     "sha256": "9b6540fa988c384628b3a441b5bf49189956d3c8813a77818dfa3ab420fcb098",
-     "bytes": 44818
     }
    ]
   }

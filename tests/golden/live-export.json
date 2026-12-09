@@ -1494,6 +1494,27 @@
    }
   },
   {
+   "id": "priboy-restaurant",
+   "exports": {
+    "html": {
+     "files": 21,
+     "sha256": "997b0b6995418c7066a3bcae44f7388dccd6827dbd5b89501e2d486bac2e0783"
+    },
+    "php": {
+     "files": 32,
+     "sha256": "7515b9025920e590a9bb36dcea9c3468a933eaac3cdb4759ddffd3baeb16420b"
+    },
+    "next": {
+     "files": 55,
+     "sha256": "1aa3ae5bc096afb9665e01bca6a9246f82d444aa4a7996638607f04048a92db1"
+    },
+    "php-update": {
+     "files": 31,
+     "sha256": "ae025dc2c3db4c4daefaea7a60ba5560b19504bed0dba77f364eeafdf886db20"
+    }
+   }
+  },
+  {
    "id": "horeca-atelier",
    "exports": {
     "html": {
@@ -5543,27 +5564,6 @@
     "php-update": {
      "files": 37,
      "sha256": "6d0cd09f8240ead154836e240a5a57340329b1ad56e0ab181a2389ef89064e79"
-    }
-   }
-  },
-  {
-   "id": "priboy-restaurant",
-   "exports": {
-    "html": {
-     "files": 21,
-     "sha256": "997b0b6995418c7066a3bcae44f7388dccd6827dbd5b89501e2d486bac2e0783"
-    },
-    "php": {
-     "files": 32,
-     "sha256": "7515b9025920e590a9bb36dcea9c3468a933eaac3cdb4759ddffd3baeb16420b"
-    },
-    "next": {
-     "files": 55,
-     "sha256": "1aa3ae5bc096afb9665e01bca6a9246f82d444aa4a7996638607f04048a92db1"
-    },
-    "php-update": {
-     "files": 31,
-     "sha256": "ae025dc2c3db4c4daefaea7a60ba5560b19504bed0dba77f364eeafdf886db20"
     }
    }
   }
