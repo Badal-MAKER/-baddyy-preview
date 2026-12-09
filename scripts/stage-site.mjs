@@ -13,7 +13,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } f
 import { join } from 'node:path';
 
 /** Templates in the source catalogue (the app's "All N templates"); main's checks name an older number. */
-const CATALOGUE_COUNT = 272;
+const CATALOGUE_COUNT = 274; // 267 опубликованных + 7 снятых (PULSE/NECTAR выросли в PR #13)
 
 export function stageSite({ root, main, out, clean = true }) {
   const dist = join(root, 'dist');
@@ -48,9 +48,9 @@ export function stageSite({ root, main, out, clean = true }) {
     let code = bytes.toString('utf8').replaceAll('**/assets/catalogue-2026/start.js*', `**/assets/${entry}`)
       .replace(/\*\*\/assets\/index-[\w-]+\.js/g, `**/assets/${entry}`);
     // Adapt the published fixtures to the current release while preserving the legacy fingerprint.
-    code = code.replaceAll(/All (?:26[4-9]|27[0-2]) templates/g, `All ${CATALOGUE_COUNT} templates`)
-      .replaceAll(/1–6 of (?:26[4-9]|27[0-2])/g, `1–6 of ${CATALOGUE_COUNT}`)
-      .replaceAll(/\.size, (?:26[4-9]|27[0-2])\)/g, `.size, ${CATALOGUE_COUNT})`);
+    code = code.replaceAll(/All (?:26[4-9]|27[0-9]) templates/g, `All ${CATALOGUE_COUNT} templates`)
+      .replaceAll(/1–6 of (?:26[4-9]|27[0-9])/g, `1–6 of ${CATALOGUE_COUNT}`)
+      .replaceAll(/\.size, (?:26[4-9]|27[0-9])\)/g, `.size, ${CATALOGUE_COUNT})`);
     if (name === 'release-smoke.mjs') {
       code = code.replace(
         /\['COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM','DOCKFIELD'\]/,
