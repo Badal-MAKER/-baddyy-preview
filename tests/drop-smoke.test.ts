@@ -9,7 +9,7 @@ describe('drop series smoke', () => {
       for (const locales of [['en'], ['ru']]) {
         const site = t.build({ locales });
         expect(site.assets.length).toBeGreaterThan(1);
-        expect(site.collections[0].items.length).toBe(6);
+        expect(site.collections[0]?.items).toHaveLength(6);
         for (const page of site.pages) {
           const html = renderDocument(site, page, { target: 'html', locale: site.meta.defaultLocale });
           expect(html.length).toBeGreaterThan(2000);
