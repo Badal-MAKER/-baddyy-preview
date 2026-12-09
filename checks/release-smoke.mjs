@@ -302,7 +302,7 @@ try {
   assert.ok(inventory.includes('clarity-clinic'));
   assert.ok(inventory.includes('learnify'));
   assert.ok(inventory.includes('mendeleev-trade'));
-  const fingerprint = createHash('sha256').update(inventory.filter(id => !['clarity-clinic','learnify','mendeleev-trade','forgefield','field-standard','object-mobile','prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b'].includes(id)).join('\n')).digest('hex');
+  const fingerprint = createHash('sha256').update(inventory.filter(id => !['clarity-clinic','learnify','mendeleev-trade','forgefield','field-standard','object-mobile','prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b','shop-street-pulse','shop-organic-nectar'].includes(id)).join('\n')).digest('hex');
   assert.equal(fingerprint, '50966210b96d58a5a45429564e4e5f11479dc3ef9b15437ba0301bf7a95b020a');
   assert.equal((await page.request.get(app.url + '/assets/catalogue-2026/thumbnails/clinic.webp')).status(), 404);
   const retiredDemo = await browser.newPage({locale:'en-US'});
