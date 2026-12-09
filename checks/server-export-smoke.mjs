@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { extname, join, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import { verifyShop } from './sprint-smoke.mjs';
+const TEMPLATE_COUNT = Number(process.env.BADDYY_TEMPLATE_COUNT || 272); // main: 272; source-сборки: 274
 
 const target = process.argv[2];
 const sprint = process.argv.includes('--sprint');
@@ -38,7 +39,7 @@ try {
   const page = await browser.newPage({ locale: 'en-US' });
   await page.goto('http://127.0.0.1:' + app.address().port);
   if (sprint) {
-    await page.getByRole('button',{name:'All 274 templates',exact:true}).click();
+    await page.getByRole('button',{name:`All ${TEMPLATE_COUNT} templates`,exact:true}).click();
     await page.getByRole('searchbox',{name:'Search',exact:true}).fill('SPRINT');
     await page.getByRole('button',{name:'View demo: SPRINT',exact:true}).click();
     await page.getByRole('button',{name:'Use template',exact:true}).click();

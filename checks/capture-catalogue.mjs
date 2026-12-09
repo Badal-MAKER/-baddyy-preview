@@ -6,6 +6,7 @@ import { once } from 'node:events';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { storeCoverRoutes } from '../assets/catalogue-2026/store-previews.js';
+const TEMPLATE_COUNT = Number(process.env.BADDYY_TEMPLATE_COUNT || 272); // main: 272; source-сборки: 274
 
 process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = "1";
 
@@ -49,7 +50,7 @@ try {
     window.captureCatalogue = (await import('/assets/index-BIh05mbW.js')).captureCatalogue;
   });
   const templates = await tab.evaluate(() => window.captureCatalogue());
-  assert.equal(new Set(templates.map(template => template.id)).size, 274);
+  assert.equal(new Set(templates.map(template => template.id)).size, TEMPLATE_COUNT);
   assert.equal(new Set(templates.map(template => template.category)).size, 13);
   await mkdir(folder + '/thumbnails', {recursive:true});
   const metadata = {};

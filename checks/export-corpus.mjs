@@ -5,6 +5,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import {extname, resolve, sep} from 'node:path';
 import {performance} from 'node:perf_hooks';
 import {chromium, webkit} from 'playwright';
+const TEMPLATE_COUNT = Number(process.env.BADDYY_TEMPLATE_COUNT || 272); // main: 272; source-сборки: 274
 
 const root = process.cwd();
 const server = createServer(async (request, response) => {
@@ -31,7 +32,7 @@ try {
     const {b5: templates} = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id);
   });
-  assert.equal(new Set(inventory).size, 274);
+  assert.equal(new Set(inventory).size, TEMPLATE_COUNT);
   const reports = [];
   const context = await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',offline:true});
   const first = Number(process.env.BADDYY_CORPUS_START || 0);
