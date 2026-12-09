@@ -3,11 +3,11 @@
 // НЕКТАР — органическая косметика (крем/терракота/листва, тёплый editorial).
 import { buildTemplate } from '../../core/templates/build';
 import { page, pageHero } from '../../core/templates/helpers';
-import {
-  pulseHero, pulseStory,
-  nectarHero, nectarWaterCream, nectarVitaminSerum, nectarBarrierCream, nectarDailyCleanser,
-  nectarRoseMist, nectarBodyLotion, nectarTextureCream, nectarTextureDropper, nectarTextureMist, nectarTextureTube,
-} from './photos.js';
+import { pulseHero, pulseStory, prismPhotos } from './photos.js';
+
+/** Модули-источники отдают data: URL (collection) или сырой base64 (prism); сборщик ассетов ждёт сырой base64.
+ *  Чтение — только внутри build-функций: после ensurePhotos(id) живые привязки уже заполнены. */
+const raw64 = (s) => String(s).replace(/^data:image\/[a-z0-9.+-]+;base64,/, '');
 
 /** Товар с реальным фото: image — объект ассета (src/alt/width/height), а не генерируемый SVG. */
 const photoProduct = (L, slug, title, summary, category, price, priceValue, currency, image, alt, width, height, body) => ({
@@ -163,8 +163,8 @@ const pulseDecl = (L) => ({
 const pulseBuild = (opts = {}) => {
   const site = buildTemplate(pulseDecl, { locales: opts.locales, name: opts.name });
   site.assets.push(
-    { path: '/assets/img/pulse-hero.webp', mime: 'image/webp', data: pulseHero },
-    { path: '/assets/img/pulse-story.webp', mime: 'image/webp', data: pulseStory },
+    { path: '/assets/img/pulse-hero.webp', mime: 'image/webp', data: raw64(pulseHero) },
+    { path: '/assets/img/pulse-story.webp', mime: 'image/webp', data: raw64(pulseStory) },
   );
   return site;
 };
@@ -320,18 +320,18 @@ const nectarDecl = (L) => ({
 const nectarBuild = (opts = {}) => {
   const site = buildTemplate(nectarDecl, { locales: opts.locales, name: opts.name });
   site.assets.push(
-    { path: '/assets/img/nectar-hero.webp', mime: 'image/webp', data: nectarHero },
-    { path: '/assets/img/nectar-water-cream.webp', mime: 'image/webp', data: nectarWaterCream },
-    { path: '/assets/img/nectar-vitamin-serum.webp', mime: 'image/webp', data: nectarVitaminSerum },
-    { path: '/assets/img/nectar-barrier-cream.webp', mime: 'image/webp', data: nectarBarrierCream },
-    { path: '/assets/img/nectar-daily-cleanser.webp', mime: 'image/webp', data: nectarDailyCleanser },
-    { path: '/assets/img/nectar-rose-mist.webp', mime: 'image/webp', data: nectarRoseMist },
-    { path: '/assets/img/nectar-body-lotion.webp', mime: 'image/webp', data: nectarBodyLotion },
-    { path: '/assets/img/nectar-about.webp', mime: 'image/webp', data: nectarBodyLotion },
-    { path: '/assets/img/nectar-texture-cream.webp', mime: 'image/webp', data: nectarTextureCream },
-    { path: '/assets/img/nectar-texture-dropper.webp', mime: 'image/webp', data: nectarTextureDropper },
-    { path: '/assets/img/nectar-texture-mist.webp', mime: 'image/webp', data: nectarTextureMist },
-    { path: '/assets/img/nectar-texture-tube.webp', mime: 'image/webp', data: nectarTextureTube },
+    { path: '/assets/img/nectar-hero.webp', mime: 'image/webp', data: prismPhotos['hero'] },
+    { path: '/assets/img/nectar-water-cream.webp', mime: 'image/webp', data: prismPhotos['water-cream'] },
+    { path: '/assets/img/nectar-vitamin-serum.webp', mime: 'image/webp', data: prismPhotos['vitamin-serum'] },
+    { path: '/assets/img/nectar-barrier-cream.webp', mime: 'image/webp', data: prismPhotos['barrier-cream'] },
+    { path: '/assets/img/nectar-daily-cleanser.webp', mime: 'image/webp', data: prismPhotos['daily-cleanser'] },
+    { path: '/assets/img/nectar-rose-mist.webp', mime: 'image/webp', data: prismPhotos['rose-mist'] },
+    { path: '/assets/img/nectar-body-lotion.webp', mime: 'image/webp', data: prismPhotos['body-lotion'] },
+    { path: '/assets/img/nectar-about.webp', mime: 'image/webp', data: prismPhotos['body-lotion'] },
+    { path: '/assets/img/nectar-texture-cream.webp', mime: 'image/webp', data: prismPhotos['hero-cream'] },
+    { path: '/assets/img/nectar-texture-dropper.webp', mime: 'image/webp', data: prismPhotos['hero-dropper'] },
+    { path: '/assets/img/nectar-texture-mist.webp', mime: 'image/webp', data: prismPhotos['hero-mist'] },
+    { path: '/assets/img/nectar-texture-tube.webp', mime: 'image/webp', data: prismPhotos['hero-tube'] },
   );
   return site;
 };
