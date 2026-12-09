@@ -14,6 +14,7 @@ import { CATALOGUE_ORDER } from './order';
 import { LEGACY_LEAD } from './lead-script';
 import { BOOKING_TEMPLATES } from './booking/template.js';
 import { COLLECTION_TEMPLATES, NEXT_WAVE_TEMPLATES } from './collection/template.js';
+import { DROP_TEMPLATES } from './drop/template.js';
 import { EDITION_TEMPLATES } from './edition/template.js';
 import { INDUSTRIAL_TEMPLATES } from './industrial/template.js';
 import { MARKET_TEMPLATES } from './market/template.js';
@@ -24,7 +25,7 @@ import { STUDIO_TEMPLATES } from './studio/template.js';
  * bx = hn = [...I0, ...Z0, ...Y0, ...J0, ...Q0, ...$0, ...eA, ...U0], b5 = [...U0, ...eA, ...$0, ...Q0, ...J0, ...Y0, ...Z0, ...I0]
  * (U0 — слоты catalogue-five-*, заменённые выпуском edition). Оба массива держат одни и те же объекты, как в сборке.
  */
-const SERIES: TemplateInfo[][] = [INDUSTRIAL_TEMPLATES, MARKET_TEMPLATES, STUDIO_TEMPLATES, BOOKING_TEMPLATES, EDITION_TEMPLATES, COLLECTION_TEMPLATES, NEXT_WAVE_TEMPLATES];
+const SERIES: TemplateInfo[][] = [DROP_TEMPLATES, INDUSTRIAL_TEMPLATES, MARKET_TEMPLATES, STUDIO_TEMPLATES, BOOKING_TEMPLATES, EDITION_TEMPLATES, COLLECTION_TEMPLATES, NEXT_WAVE_TEMPLATES];
 
 export function buildCatalogue(): TemplateInfo[] {
   const core: LegacyCore = { b5: [], bx: [], S: SECTIONS, bn: RENDERERS, bX: h, cd: raw, bL: buildTemplate, bJ: assertSite, bN: contactForm, lead: LEGACY_LEAD };

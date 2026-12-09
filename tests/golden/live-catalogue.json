@@ -1,7 +1,7 @@
 {
  "source": "source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)",
- "generated": "2026-12-08T07:23:16.979Z",
- "count": 265,
+ "generated": "2026-12-09T20:03:23.212Z",
+ "count": 267,
  "templates": [
   {
    "id": "forgefield",
@@ -5999,6 +5999,16 @@
    "forms": 1,
    "sha256": "78fe958be5dc7f1d31ced004402c3ad3661c75f65b350a3d7868b91f88b63207",
    "bytes": 72661
+  },
+  {
+   "id": "shop-street-pulse",
+   "category": "ecommerce",
+   "sha256": ""
+  },
+  {
+   "id": "shop-organic-nectar",
+   "category": "ecommerce",
+   "sha256": ""
   },
   {
    "id": "shop-optical-frames",
