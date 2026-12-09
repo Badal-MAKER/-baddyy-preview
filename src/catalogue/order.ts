@@ -1,5 +1,6 @@
 // Порядок шаблонов в опубликованном каталоге (ветка main, 7b96e1e): новые шаблоны — первыми в нише.
 // Источник — tests/golden/live-catalogue.json. Шаблон, которого нет в списке, ставится в конец.
+// priboy-restaurant — первый в HoReCa: новые шаблоны первыми в нише (восстановлено 2026-12-09).
 export const CATALOGUE_ORDER: readonly string[] = [
   'b2b-meridian-commodities',
   'flagship-alloy',
@@ -67,6 +68,7 @@ export const CATALOGUE_ORDER: readonly string[] = [
   'catalogue-five-exhibit-build',
   'catalogue-five-data-visualisation',
   'catalogue-five-lighting-design',
+  'priboy-restaurant',
   'horeca-atelier',
   'horeca-express',
   'horeca-morning',

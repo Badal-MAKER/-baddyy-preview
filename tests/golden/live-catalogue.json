@@ -1542,6 +1542,11 @@
    "bytes": 58342
   },
   {
+   "id": "priboy-restaurant",
+   "category": "horeca",
+   "sha256": "5c8ec6d7fa77aec7c5fd42083b4b4585a293f44950ef1a548cfeb89203a68aab"
+  },
+  {
    "id": "horeca-atelier",
    "category": "horeca",
    "name": {
@@ -6140,11 +6145,6 @@
    "forms": 2,
    "sha256": "4ed97fb3c9fd9e35b4d1f45213d99ac2dee0aa20356295480e02c9d7fa950147",
    "bytes": 187937
-  },
-  {
-   "id": "priboy-restaurant",
-   "category": "horeca",
-   "sha256": "5c8ec6d7fa77aec7c5fd42083b4b4585a293f44950ef1a548cfeb89203a68aab"
   }
  ]
 }
