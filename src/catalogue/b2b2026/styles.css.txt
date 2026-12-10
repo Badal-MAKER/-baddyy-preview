@@ -29,7 +29,7 @@
 .b2b-drawer{display:none;flex-direction:column;gap:6px;padding:14px 24px 20px;border-top:1px solid color-mix(in srgb,var(--b2b-text) 8%,transparent)}
 .b2b-drawer a{color:var(--b2b-text);text-decoration:none;font-weight:600;padding:10px 4px}
 .b2b-drawer.open{display:flex}
-@media(max-width:900px){.b2b-nav-links{display:none}.b2b-nav-inner>div:not(:last-of-type){display:none}.b2b-burger{display:block}}
+@media(max-width:900px){.b2b-nav-links{display:none}.b2b-nav-inner>div:not(:last-of-type){display:none}.b2b-nav-cta{display:none}.b2b-burger{display:block}}
 @media(min-width:901px){.b2b-nav-links{display:flex}}
 
 /* ---------- Hero ---------- */
@@ -83,12 +83,12 @@
 .b2b-mock-chip-live i{width:7px;height:7px;border-radius:50%;background:#c6f432;animation:b2bPulse 1.6s infinite}
 .b2b-mock-editorial{padding:34px;display:flex;flex-direction:column;gap:26px}
 .b2b-ed-quote{font-size:clamp(20px,2.2vw,27px);font-weight:700;letter-spacing:-.01em;line-height:1.35;padding-left:18px;border-left:4px solid var(--b2b-accent)}
-.b2b-ed-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.b2b-ed-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .b2b-ed-stats>div{background:color-mix(in srgb,var(--b2b-primary) 7%,var(--b2b-surface));border-radius:16px;padding:16px}
 .b2b-ed-stats strong{display:block;font-size:clamp(19px,2vw,26px);letter-spacing:-.02em;color:var(--b2b-primary)}
 .b2b-ed-stats span{font-size:12px;color:var(--b2b-muted)}
 .b2b-mock-plant{padding:26px;display:flex;flex-direction:column;gap:22px}
-.b2b-plant-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.b2b-plant-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .b2b-plant-cell{background:color-mix(in srgb,var(--b2b-text) 5%,var(--b2b-surface));border:1px solid color-mix(in srgb,var(--b2b-text) 10%,transparent);border-radius:14px;padding:14px;text-align:center}
 .b2b-plant-cell b{display:block;font-size:15px;letter-spacing:.08em}
 .b2b-plant-cell span{font-size:11.5px;color:var(--b2b-muted)}
@@ -134,7 +134,7 @@
 
 /* ---------- Услуги ---------- */
 .b2b-services{display:grid;gap:18px}
-@media(min-width:820px){.b2b-services{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:820px){.b2b-services{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .b2b-service{display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:var(--b2b-surface);border:1px solid color-mix(in srgb,var(--b2b-text) 9%,transparent);border-radius:var(--r);padding:28px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .b2b-service:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--b2b-primary) 45%,transparent);box-shadow:0 26px 50px -26px color-mix(in srgb,var(--b2b-primary) 55%,transparent)}
 .b2b-service-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:color-mix(in srgb,var(--b2b-primary) 11%,transparent);margin-bottom:18px}
@@ -194,7 +194,7 @@
 .b2b-billing{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
 .b2b-billing-note{font-size:12.5px;color:var(--b2b-accent);font-weight:800}
 .b2b-pricing{display:grid;gap:18px}
-@media(min-width:820px){.b2b-pricing{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:820px){.b2b-pricing{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .b2b-tier{background:var(--b2b-surface);border:1.5px solid color-mix(in srgb,var(--b2b-text) 10%,transparent);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:18px;position:relative;transition:transform .2s ease,box-shadow .2s ease}
 .b2b-tier:hover{transform:translateY(-5px);box-shadow:0 26px 50px -26px color-mix(in srgb,var(--b2b-primary) 55%,transparent)}
 .b2b-tier.hot{border-color:var(--b2b-primary);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--b2b-primary) 65%,transparent)}
@@ -209,7 +209,7 @@
 
 /* ---------- Insight-центр (гейт отчётов) ---------- */
 .b2b-insights{display:grid;gap:18px}
-@media(min-width:820px){.b2b-insights{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:820px){.b2b-insights{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .b2b-insight{background:var(--b2b-surface);border:1px solid color-mix(in srgb,var(--b2b-text) 9%,transparent);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px}
 .b2b-insight-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .b2b-insight-tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--b2b-primary);background:color-mix(in srgb,var(--b2b-primary) 10%,transparent);border-radius:999px;padding:5px 11px}
@@ -248,8 +248,8 @@
 .b2b-cert{font-size:13px;font-weight:800;border-radius:999px;padding:9px 16px;background:color-mix(in srgb,var(--b2b-accent) 13%,transparent);color:var(--b2b-accent)}
 
 /* ---------- Линии / логистика ---------- */
-.b2b-lane-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:34px}
-@media(min-width:760px){.b2b-lane-stats{grid-template-columns:repeat(4,1fr)}}
+.b2b-lane-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:34px}
+@media(min-width:760px){.b2b-lane-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .b2b-lane-stat{background:var(--b2b-surface);border:1px solid color-mix(in srgb,var(--b2b-text) 9%,transparent);border-radius:16px;padding:20px;text-align:center}
 .b2b-lane-stat strong{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--b2b-primary)}
 .b2b-lane-stat span{font-size:12.5px;color:var(--b2b-muted)}
@@ -279,7 +279,7 @@
 
 /* ---------- Шаги ---------- */
 .b2b-steps{display:grid;gap:16px;counter-reset:step}
-@media(min-width:820px){.b2b-steps{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:820px){.b2b-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .b2b-step{background:var(--b2b-surface);border:1px solid color-mix(in srgb,var(--b2b-text) 9%,transparent);border-radius:var(--r);padding:26px}
 .b2b-step-num{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--b2b-accent);margin-bottom:14px}
 .b2b-step h3{font-size:17px;font-weight:800;margin:0 0 8px}
@@ -312,7 +312,7 @@
   .b2b-section{padding:56px 0}
   .b2b-metrics{gap:22px}
   .b2b-ed-stats{grid-template-columns:1fr}
-  .b2b-plant-grid{grid-template-columns:repeat(2,1fr)}
+  .b2b-plant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .b2b-plant-gauges{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.b2b-site *{animation:none!important;transition:none!important}}
