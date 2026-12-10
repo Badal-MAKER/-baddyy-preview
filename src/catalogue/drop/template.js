@@ -1,11 +1,10 @@
-// Серия «drop» каталога 2026: два интернет-магазина с реалистичными фото и яркими темами.
+// Серия «drop» каталога 2026: интернет-магазин с реалистичными фото и яркой темой.
 // PULSE — стритвир/кроссовки (кислотный лайм на графите, типографика дроп-культуры).
-// НЕКТАР — органическая косметика (крем/терракота/листва, тёплый editorial).
 import { buildTemplate } from '../../core/templates/build';
 import { page, pageHero } from '../../core/templates/helpers';
-import { pulseHero, pulseStory, prismPhotos } from './photos.js';
+import { pulseHero, pulseStory } from './photos.js';
 
-/** Модули-источники отдают data: URL (collection) или сырой base64 (prism); сборщик ассетов ждёт сырой base64.
+/** Модули-источники отдают data: URL; сборщик ассетов ждёт сырой base64.
  *  Чтение — только внутри build-функций: после ensurePhotos(id) живые привязки уже заполнены. */
 const raw64 = (s) => String(s).replace(/^data:image\/[a-z0-9.+-]+;base64,/, '');
 
@@ -169,193 +168,16 @@ const pulseBuild = (opts = {}) => {
   return site;
 };
 
-/* ----------------------------------------------------------------- НЕКТАР */
-
-const NECTAR_PRODUCTS = (L) => ({
-  id: 'products',
-  label: L('Bestsellers', 'Хиты'),
-  kind: 'products',
-  fields: [
-    { key: 'title', label: L('Name', 'Название'), type: 'text', required: true, localized: true },
-    { key: 'summary', label: L('Summary', 'Описание'), type: 'text', required: true, localized: true },
-    { key: 'body', label: L('Text', 'Текст'), type: 'richtext', required: false, localized: true },
-    { key: 'category', label: L('Category', 'Категория'), type: 'text', required: false, localized: false },
-    { key: 'price', label: L('Price', 'Цена'), type: 'text', required: true, localized: false },
-    { key: 'priceValue', label: L('Price (number)', 'Цена (число)'), type: 'number', required: true, localized: false },
-    { key: 'currency', label: L('Currency', 'Валюта'), type: 'text', required: false, localized: false },
-    { key: 'image', label: L('Photo', 'Фото'), type: 'image', required: false, localized: false },
-  ],
-  items: [
-    photoProduct(L, 'water-cream', ['Water Cream', 'Крем Water Cream'], ['Weightless gel-cream with triple hyaluronic complex.', 'Невесомый гель-крем с тройным комплексом гиалуроновой кислоты.'], 'Moisturise', '€34', 34, 'EUR', '/assets/img/nectar-water-cream.webp', ['Water Cream jar', 'Баночка крема Water Cream'], 207, 95),
-    photoProduct(L, 'vitamin-serum', ['Vitamin C Serum', 'Сыворотка Vitamin C'], ['12% stabilised vitamin C with ferulic acid, glass packaging.', '12% стабилизированного витамина C с феруловой кислотой, стеклянный флакон.'], 'Treat', '€46', 46, 'EUR', '/assets/img/nectar-vitamin-serum.webp', ['Vitamin C serum bottle', 'Флакон сыворотки Vitamin C'], 187, 101),
-    photoProduct(L, 'barrier-cream', ['Barrier Cream', 'Крем Barrier Cream'], ['Ceramide-rich cream for stressed and winter skin.', 'Крем с керамидами для напряжённой и зимней кожи.'], 'Moisturise', '€38', 38, 'EUR', '/assets/img/nectar-barrier-cream.webp', ['Barrier Cream jar', 'Баночка крема Barrier'], 205, 117),
-    photoProduct(L, 'daily-cleanser', ['Daily Cleanser', 'Гель Daily Cleanser'], ['Low-pH gel wash that never leaves skin tight.', 'Гель с низким pH, который никогда не стягивает кожу.'], 'Cleanse', '€26', 26, 'EUR', '/assets/img/nectar-daily-cleanser.webp', ['Daily Cleanser tube', 'Тюбик геля Daily Cleanser'], 179, 184),
-    photoProduct(L, 'rose-mist', ['Rose Mist', 'Мист Rose Mist'], ['Damask rose water in a fine, even spray.', 'Дамасская розовая вода в мелком равном распылении.'], 'Tone', '€24', 24, 'EUR', '/assets/img/nectar-rose-mist.webp', ['Rose Mist spray', 'Спрей Rose Mist'], 136, 173),
-    photoProduct(L, 'body-lotion', ['Body Lotion', 'Лосьон Body Lotion'], ['Fast-absorbing shea lotion, non-greasy finish.', 'Быстро впитывающийся лосьон с ши, без жирной плёнки.'], 'Body', '€29', 29, 'EUR', '/assets/img/nectar-body-lotion.webp', ['Body Lotion bottle', 'Флакон лосьона Body Lotion'], 178, 173),
-  ],
-});
-
-const nectarDecl = (L) => ({
-  id: 'shop-organic-nectar',
-  name: 'НЕКТАР — organic skincare',
-  preset: 'terracotta',
-  themePatch: {
-    colors: { background: '#FAF4EA', surface: '#F1E7D6', text: '#2C2118', muted: '#7A6A58', primary: '#E4572E', secondary: '#3E7C4F', accent: '#A8541A' },
-    fonts: { heading: 'humanist', body: 'humanist' },
-    radius: 'lg', spacing: 'comfortable', container: 1200,
+/** Шаблоны серии «drop». */
+export const pulseTemplate = {
+  id: 'shop-street-pulse',
+  category: 'ecommerce',
+  name: { ru: 'PULSE — магазин стритвира', en: 'PULSE — streetwear store' },
+  description: {
+    ru: 'Дроп-культура кроссовок и одежды: кислотный лайм на графите, типографика, лимитированные выпуски, список раннего доступа.',
+    en: 'Sneaker and apparel drop culture: acid lime on graphite, bold typography, limited runs and an early-access list.',
   },
-  adminPreset: 'catalog',
-  org: { email: 'hello@nectar.example', phone: '+31 20 555 0132' },
-  nav: [
-    ['/shop', 'Shop', 'Магазин'],
-    ['/about', 'Our story', 'О нас'],
-    ['/contact', 'Contact', 'Контакты'],
-  ],
-  header: { props: { cta: { label: L('Cart', 'Корзина'), href: '/shop' } } },
-  footer: { props: { text: L('НЕКТАР — slow cosmetics from Amsterdam. 98% ingredients of natural origin, vegan, cruelty-free.', 'НЕКТАР — slow-косметика из Амстердама. 98% ингредиентов натурального происхождения, веганская, без тестов на животных.') } },
-  collections: [NECTAR_PRODUCTS(L)],
-  pages: [
-    page('', ['НЕКТАР — organic skincare', 'НЕКТАР — органический уход за кожей'], ['Creams and serums you can read like a recipe. Made in small batches in Amsterdam.', 'Кремы и сыворотки, которые читаются как рецепт. Малые партии в Амстердаме.'], [
-      ['hero', {
-        props: {
-          eyebrow: L('98% NATURAL ORIGIN · VEGAN', '98% НАТУРАЛЬНОГО СОСТАВА · ВЕГАНСКАЯ'),
-          heading: L('Skincare that reads like a recipe.', 'Уход, который читается как рецепт.'),
-          subheading: L('Small batches, glass packaging, INCI you can pronounce. Shipped plastic-free.', 'Малые партии, стеклянная упаковка, состав, который произносится. Отправка без пластика.'),
-          primaryCta: { label: L('Shop bestsellers', 'Купить хиты'), href: '/shop' },
-          secondaryCta: { label: L('Our story', 'Наша история'), href: '/about' },
-          image: IMG('/assets/img/nectar-hero.webp', ['Hand holding a jar of НЕКТАР cream', 'Рука с баночкой крема НЕКТАР'], 556, 378)(L),
-        },
-      }],
-      ['features', {
-        props: {
-          eyebrow: L('Principles', 'Принципы'),
-          heading: L('Slow cosmetics, fast results.', 'Медленная косметика, быстрый результат.'),
-          items: [
-            { icon: 'leaf', title: L('98% natural origin', '98% натурального состава'), text: L('Plant oils, ferments and vitamins — nothing you cannot recognise.', 'Растительные масла, ферменты и витамины — ничего незнакомого.') },
-            { icon: 'heart', title: L('Vegan and cruelty-free', 'Веганская, без тестов'), text: L('No animal-derived ingredients and never tested on animals.', 'Без ингредиентов животного происхождения, никогда не тестируется на животных.') },
-            { icon: 'check', title: L('Dermatologist reviewed', 'Проверено дерматологами'), text: L('Every formula is reviewed by an independent clinic before launch.', 'Каждая формула проходит независимую дерматологическую экспертизу.') },
-          ],
-        },
-      }],
-      ['catalog', {
-        style: { background: 'surface', paddingY: 'xl' },
-        props: { eyebrow: L('Bestsellers', 'Хиты'), heading: L('The shelf everyone restocks', 'Полка, которую все докупают'), subheading: L('Six formulas, three steps, zero filler.', 'Шесть формул, три шага, ноль наполнителей.'), collection: 'products', limit: 6, showPrice: true, variant: 'cards', allLink: { label: L('Full catalogue', 'Весь каталог'), href: '/shop' } },
-      }],
-      ['gallery', {
-        props: {
-          eyebrow: L('Inside the formula', 'Внутри формулы'),
-          heading: L('Textures, not promises.', 'Текстуры, а не обещания.'),
-          items: [
-            { image: IMG('/assets/img/nectar-texture-cream.webp', ['Cream texture close-up', 'Текстура крема крупным планом'], 180, 176)(L), caption: L('Water Cream', 'Water Cream') },
-            { image: IMG('/assets/img/nectar-texture-dropper.webp', ['Serum dropper close-up', 'Пипетка сыворотки крупным планом'], 217, 381)(L), caption: L('Vitamin C Serum', 'Сыворотка Vitamin C') },
-            { image: IMG('/assets/img/nectar-texture-mist.webp', ['Face mist spray close-up', 'Спрей мист крупным планом'], 179, 196)(L), caption: L('Rose Mist', 'Rose Mist') },
-            { image: IMG('/assets/img/nectar-texture-tube.webp', ['Cleanser tube close-up', 'Тюбик геля крупным планом'], 145, 186)(L), caption: L('Daily Cleanser', 'Daily Cleanser') },
-          ],
-        },
-      }],
-      ['about', {
-        style: { background: 'surface', paddingY: 'xl' },
-        props: {
-          eyebrow: L('Our story', 'Наша история'),
-          heading: L('A kitchen lab that outgrew the kitchen.', 'Кухонная лаборатория, которая переросла кухню.'),
-          body: L('НЕКТАР began in 2019 as a shelf of homemade balms in an Amsterdam co-working space. Four years and forty-one formula iterations later, we run a small certified lab — but every batch is still stirred, poured and labelled by hand.\n\nWe release formulas only when they beat the previous one in blind tests. Slow is the whole point.', 'НЕКТАР начался в 2019 году с полки домашних бальзамов в амстердамском коворкинге. Четыре года и сорок одна итерация формул спустя у нас маленькая сертифицированная лаборатория — но каждую партию по-прежнему размешивают, разливают и маркируют вручную.\n\nМы выпускаем формулу только когда она побеждает предыдущую в слепых тестах. Медленность — весь смысл.'),
-          image: IMG('/assets/img/nectar-about.webp', ['НЕКТАР body lotion in hand', 'Лосьон НЕКТАР в руке'], 178, 173)(L),
-          cta: { label: L('Meet the formulas', 'Познакомиться с формулами'), href: '/shop' },
-        },
-      }],
-      ['testimonials', {
-        props: {
-          eyebrow: L('Skin diaries', 'Дневники кожи'),
-          heading: L('Six weeks in, reviewed.', 'Шесть недель — и отзыв.'),
-          items: [
-            { quote: L('The vitamin serum faded marks I had stopped noticing. Glass bottle, real results.', 'Сыворотка с витамином осветлила следы, на которые я перестала обращать внимание. Стеклянный флакон, настоящий результат.'), author: L('Sanne V.', 'Санне В.'), role: L('Amsterdam', 'Амстердам') },
-            { quote: L('My skin drinks the water cream and asks for nothing else all day.', 'Кожа выпивает water cream и больше ничего не просит весь день.'), author: L('Irina M.', 'Ирина М.'), role: L('Rotterdam', 'Роттердам') },
-            { quote: L('Ordered Monday, refilled my empties Friday — plastic-free box, paper tape.', 'Заказал в понедельник, в пятницу пополнила запасы — коробка без пластика, бумажный скотч.'), author: L('Lotte B.', 'Лотте Б.'), role: L('Utrecht', 'Утрехт') },
-          ],
-        },
-      }],
-      ['cta', {
-        style: { background: 'primary', paddingY: 'xl' },
-        props: { heading: L('Find your ritual in three steps.', 'Найдите свой ритуал в три шага.'), text: L('Cleanse, treat, seal — a routine that takes four minutes.', 'Очистить, нанести, запечатать — ритуал занимает четыре минуты.'), cta: { label: L('Build the routine', 'Собрать ритуал'), href: '/shop' } },
-      }],
-    ]),
-    page('shop', ['Shop — НЕКТАР bestsellers', 'Магазин — хиты НЕКТАР'], ['All six formulas with prices. Free shipping from €50.', 'Все шесть формул с ценами. Бесплатная доставка от 50 €.'], [
-      pageHero(L, ['Catalogue', 'Каталог'], ['The full shelf', 'Вся полка'], ['Prices include VAT. Free shipping from €50.', 'Цены с НДС. Бесплатная доставка от 50 €.']),
-      ['catalog', { props: { collection: 'products', limit: 0, showPrice: true, variant: 'cards' } }],
-      ['faq', {
-        style: { background: 'surface', paddingY: 'lg' },
-        props: {
-          eyebrow: L('Good to know', 'Полезно знать'),
-          heading: L('Before you order', 'Перед заказом'),
-          items: [
-            { q: L('How long does a jar last?', 'Как долго хватает баночки?'), a: L('About eight weeks with daily morning and evening use.', 'Около восьми недель при ежедневном использовании утром и вечером.') },
-            { q: L('Is the packaging recyclable?', 'Упаковка перерабатывается?'), a: L('Glass, aluminium and paper only. Rinse and toss in the recycling bin.', 'Только стекло, алюминий и бумага. Промойте и отправьте в переработку.') },
-            { q: L('What if the formula does not suit me?', 'Что если формула не подошла?'), a: L('30-day open-jar guarantee: a full refund, even if you started it.', '30 дней гарантии на вскрытую банку: полный возврат, даже если вы начали пользоваться.') },
-          ],
-        },
-      }],
-    ]),
-    page('about', ['About НЕКТАР', 'О НЕКТАР'], ['From a kitchen shelf to a certified lab — the slow story of slow cosmetics.', 'С кухонной полки до сертифицированной лаборатории — медленная история медленной косметики.'], [
-      pageHero(L, ['Story', 'История'], ['Slow is the whole point.', 'Медленность — весь смысл.'], ['Why we release fewer formulas than anyone else in the niche.', 'Почему мы выпускаем меньше формул, чем кто-либо в нише.']),
-      ['about', {
-        props: {
-          eyebrow: L('Craft', 'Крафт'),
-          heading: L('Stirred, poured, labelled by hand.', 'Размешано, разлито, промаркировано вручную.'),
-          body: L('Every batch is under two hundred units. Each jar carries the initials of the person who filled it and the batch number you can trace back to the lab notebook.\n\nWe would rather sell out than scale the formula down.', 'Каждая партия — меньше двухсот единиц. На каждой баночке инициалы того, кто её наполнил, и номер партии, который ведёт в лабораторный журнал.\n\nМы лучше распродадимся, чем упростим формулу.'),
-          image: IMG('/assets/img/nectar-about.webp', ['НЕКТАР body lotion in hand', 'Лосьон НЕКТАР в руке'], 178, 173)(L),
-        },
-      }],
-      ['cta', {
-        style: { background: 'surface', paddingY: 'lg' },
-        props: { heading: L('Taste the textures', 'Попробуйте текстуры'), text: L('Start with the bestseller trio — most people do.', 'Начните с тройки хитов — так делают большинство.'), cta: { label: L('Shop bestsellers', 'Купить хиты'), href: '/shop' } },
-      }],
-    ]),
-    page('contact', ['Contact НЕКТАР', 'Контакты НЕКТАР'], ['Questions about formulas, orders or wholesale — we reply within a day.', 'Вопросы о формулах, заказах или опте — отвечаем в течение дня.'], [
-      pageHero(L, ['Contact', 'Контакты'], ['Write to the lab.', 'Напишите в лабораторию.']),
-      ['contact', { variant: 'cards', props: { heading: L('Send a message', 'Отправить сообщение'), form: 'contact' } }],
-    ]),
-  ],
-});
-
-const nectarBuild = (opts = {}) => {
-  const site = buildTemplate(nectarDecl, { locales: opts.locales, name: opts.name });
-  site.assets.push(
-    { path: '/assets/img/nectar-hero.webp', mime: 'image/webp', data: prismPhotos['hero'] },
-    { path: '/assets/img/nectar-water-cream.webp', mime: 'image/webp', data: prismPhotos['water-cream'] },
-    { path: '/assets/img/nectar-vitamin-serum.webp', mime: 'image/webp', data: prismPhotos['vitamin-serum'] },
-    { path: '/assets/img/nectar-barrier-cream.webp', mime: 'image/webp', data: prismPhotos['barrier-cream'] },
-    { path: '/assets/img/nectar-daily-cleanser.webp', mime: 'image/webp', data: prismPhotos['daily-cleanser'] },
-    { path: '/assets/img/nectar-rose-mist.webp', mime: 'image/webp', data: prismPhotos['rose-mist'] },
-    { path: '/assets/img/nectar-body-lotion.webp', mime: 'image/webp', data: prismPhotos['body-lotion'] },
-    { path: '/assets/img/nectar-about.webp', mime: 'image/webp', data: prismPhotos['body-lotion'] },
-    { path: '/assets/img/nectar-texture-cream.webp', mime: 'image/webp', data: prismPhotos['hero-cream'] },
-    { path: '/assets/img/nectar-texture-dropper.webp', mime: 'image/webp', data: prismPhotos['hero-dropper'] },
-    { path: '/assets/img/nectar-texture-mist.webp', mime: 'image/webp', data: prismPhotos['hero-mist'] },
-    { path: '/assets/img/nectar-texture-tube.webp', mime: 'image/webp', data: prismPhotos['hero-tube'] },
-  );
-  return site;
+  build: (opts) => pulseBuild(opts),
 };
 
-/** Шаблоны серии «drop». */
-export const DROP_TEMPLATES = [
-  {
-    id: 'shop-street-pulse',
-    category: 'ecommerce',
-    name: { ru: 'PULSE — магазин стритвира', en: 'PULSE — streetwear store' },
-    description: {
-      ru: 'Дроп-культура кроссовок и одежды: кислотный лайм на графите, типографика, лимитированные выпуски, список раннего доступа.',
-      en: 'Sneaker and apparel drop culture: acid lime on graphite, bold typography, limited runs and an early-access list.',
-    },
-    build: (opts) => pulseBuild(opts),
-  },
-  {
-    id: 'shop-organic-nectar',
-    category: 'ecommerce',
-    name: { ru: 'НЕКТАР — органический уход', en: 'НЕКТАР — organic skincare' },
-    description: {
-      ru: 'Тёплый editorial для косметики: крем и терракота, реальные фото товаров и текстур, ритуал в три шага, 30-дневная гарантия.',
-      en: 'Warm editorial for skincare: cream and terracotta, real product and texture photography, a three-step ritual, 30-day guarantee.',
-    },
-    build: (opts) => nectarBuild(opts),
-  },
-];
+export const DROP_TEMPLATES = [pulseTemplate];

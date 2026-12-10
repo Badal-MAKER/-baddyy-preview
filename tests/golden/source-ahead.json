@@ -384,52 +384,6 @@
      "sha256": "c1b74405b51a763230a20a91e244a26d72a3438fbb45fe8eb77adc7007b52bbf"
     }
    ]
-  },
-  {
-   "id": "shop-organic-nectar",
-   "siteEn": "5c2edebe16bd77eeb7596d919011e359507bedb79a67e04117f4265327d5af3f",
-   "html": [
-    {
-     "path": "/",
-     "sha256": "274671866286ea3e6bae5a99d332518d2185cb348bc1c3c5bf7adf3bb82ef9f6"
-    },
-    {
-     "path": "/shop",
-     "sha256": "c6d4af8ed0c17ee88e83ba3d4e9465ff24258bd053c91d2d54a77a3f32d74ad0"
-    },
-    {
-     "path": "/about",
-     "sha256": "550ad9e798bf00dfcf6ec33baad47494dbdca7af07f2152aceb24657f7cb8d43"
-    },
-    {
-     "path": "/contact",
-     "sha256": "a5791b00b57ab1f1c087612fd83d2ee8efe52023473005259da8fab989352cf9"
-    },
-    {
-     "path": "/n23/water-cream",
-     "sha256": "4bbb2fab5d9c2ebaed5722640fe2070f3ad869b580d71ddd6f1c6292a608d609"
-    },
-    {
-     "path": "/n23/vitamin-serum",
-     "sha256": "7b8b2fe4ebcbc10e2421863fb2bdd4a9359c5bd97ccca8ca53f0322d64bed7ff"
-    },
-    {
-     "path": "/n23/barrier-cream",
-     "sha256": "6af6e0b3ed1f55e7f2179f55eacddca2c28cc0231ef9fcec94aeb4f5121009d2"
-    },
-    {
-     "path": "/n23/daily-cleanser",
-     "sha256": "a674d43949a57d86140d88a58467a70461ba5d57d2880a4a8cecbfdb357160f8"
-    },
-    {
-     "path": "/n23/rose-mist",
-     "sha256": "5b6896542ab07eea0f47289821a1c63db101ab54f29eb72d2de21769078d0be6"
-    },
-    {
-     "path": "/n23/body-lotion",
-     "sha256": "eb7f5946cc6095b13dc728906b6e3b3b9401a081a5cffa357cc8645c974fe838"
-    }
-   ]
   }
  ]
 }

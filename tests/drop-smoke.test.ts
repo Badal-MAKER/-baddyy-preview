@@ -4,7 +4,7 @@ import { renderDocument, TEMPLATES } from '../src/core';
 import '../src/catalogue';
 
 describe('drop series smoke', () => {
-  it('builds both shops and renders pages', () => {
+  it('builds the shop and renders pages', () => {
     for (const t of DROP_TEMPLATES) {
       for (const locales of [['en'], ['ru']]) {
         const site = t.build({ locales });
@@ -20,6 +20,6 @@ describe('drop series smoke', () => {
   });
   it('registers in catalogue', () => {
     expect(TEMPLATES.some((t) => t.id === 'shop-street-pulse')).toBe(true);
-    expect(TEMPLATES.some((t) => t.id === 'shop-organic-nectar')).toBe(true);
+    expect(TEMPLATES.some((t) => t.id === 'shop-organic-nectar')).toBe(false);
   });
 });

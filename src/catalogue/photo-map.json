@@ -65,6 +65,9 @@
  "catalogue-five-studio-availability": [
   "src/catalogue/legacy/catalogue-2026/photos/saas.js"
  ],
+ "shop-street-pulse": [
+  "src/catalogue/collection/photos.js"
+ ],
  "prism-beauty": [
   "src/catalogue/legacy/prism-beauty/photos.js"
  ],
@@ -781,12 +784,6 @@
  ],
  "agency-field-research-studio": [
   "src/catalogue/studio/photos.js"
- ],
- "shop-street-pulse": [
-  "src/catalogue/collection/photos.js"
- ],
- "shop-organic-nectar": [
-  "src/catalogue/legacy/prism-beauty/photos.js"
  ],
  "shop-optical-frames": [
   "src/catalogue/market/photos.js"

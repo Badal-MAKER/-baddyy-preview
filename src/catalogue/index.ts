@@ -64,6 +64,14 @@ export function installCatalogue(): void {
   const before = new Map(SECTION_TYPES.map((type) => [type, new Set(SECTIONS[type].variants)]));
   registerStorePacks(core);
   [volumeStudio, gridformEnergy, fieldstandExhibits, ...propertyTemplates, vectorTemplate].forEach(prependRelease);
+  // PULSE — релиз серии «drop»: новый шаблон поднимаем выше всех в своей нише (существующий элемент списка, без дубликата).
+  const pulseIdx = list.findIndex((item) => item.id === 'shop-street-pulse');
+  if (pulseIdx >= 0) {
+    const pulse = list[pulseIdx];
+    list.splice(pulseIdx, 1);
+    const first = list.findIndex((item) => item.category === pulse?.category);
+    if (pulse) list.splice(first < 0 ? list.length : first, 0, pulse);
+  }
   for (const type of SECTION_TYPES) {
     const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));
     if (added.length) BOUND_VARIANTS[type] = new Set([...(BOUND_VARIANTS[type] ?? []), ...added]);
