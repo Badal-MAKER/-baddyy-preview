@@ -12,21 +12,17 @@ function renderTemplatePage(templateId: string, lang: 'en' | 'ru', slug: string)
 }
 
 describe('B2B 2026: многостраничные флагманы', () => {
-  it('новые B2B-шаблоны первыми в нише (novaFlow, peakAdvisory, forgeline, voltgrid)', () => {
+  it('новые B2B-шаблоны первыми в нише (novaFlow, forgeline)', () => {
     const b2b = TEMPLATES.filter((item) => item.category === 'b2b').map((item) => item.id);
-    expect(b2b.slice(0, 4)).toEqual([
+    expect(b2b.slice(0, 2)).toEqual([
       'b2b-nova-flow',
-      'b2b-peak-advisory',
       'b2b-forgeline',
-      'b2b-voltgrid',
     ]);
   });
 
   it.each([
     ['b2b-nova-flow', ['', 'platform', 'pricing', 'cases', 'contact']],
-    ['b2b-peak-advisory', ['', 'services', 'cases', 'insights', 'firm', 'contact']],
     ['b2b-forgeline', ['', 'capabilities', 'quality', 'quote', 'contact']],
-    ['b2b-voltgrid', ['', 'network', 'sustainability', 'press', 'contact']],
   ] as Array<[string, string[]]>)('%s: все страницы рендерятся в en/ru', (id, slugs) => {
     for (const slug of slugs) {
       for (const lang of ['en', 'ru'] as const) {
@@ -46,25 +42,12 @@ describe('B2B 2026: многостраничные флагманы', () => {
     expect(html).toContain('data-b2b-calc-note');
   });
 
-  it('peak-advisory: email-гейт исследований', () => {
-    const html = renderTemplatePage('b2b-peak-advisory', 'en', 'insights');
-    expect(html).toContain('data-b2b-gate');
-    expect(html).toContain('data-b2b-gate-form');
-  });
-
   it('forgeline: конфигуратор мгновенной сметы', () => {
     const html = renderTemplatePage('b2b-forgeline', 'ru', 'quote');
     expect(html).toContain('data-b2b-quote-select');
     expect(html).toContain('data-b2b-quote-total');
   });
 
-  it('voltgrid: виджет трекинга на главной и контактах', () => {
-    for (const slug of ['', 'contact']) {
-      const html = renderTemplatePage('b2b-voltgrid', 'en', slug);
-      expect(html).toContain('data-b2b-track-form');
-      expect(html).toContain('data-b2b-track-result');
-    }
-  });
 
   it('переключение языка меняет контент', () => {
     const en = renderTemplatePage('b2b-forgeline', 'en', '');

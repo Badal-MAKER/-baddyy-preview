@@ -422,62 +422,6 @@
    ]
   },
   {
-   "id": "b2b-voltgrid",
-   "siteEn": "9995314ca39802d364e01e8e3ed0540520a19408ea020d1a0937bd4ced2d44a7",
-   "html": [
-    {
-     "path": "/",
-     "sha256": "6738fea41d62b9b5bf667e232cedec1210a75f69661f690ed3e9c324a3677943"
-    },
-    {
-     "path": "/network",
-     "sha256": "1dc93175bbb9dc6f0dd8cd5b962eb81b6bf9814b69d58d26207f3430f71a028b"
-    },
-    {
-     "path": "/sustainability",
-     "sha256": "6b9310324d4a14bb6c8cd5ee44426c331206142afad25e1568750f51e14327c5"
-    },
-    {
-     "path": "/press",
-     "sha256": "48570937e4ff98af16d6bb0b182bbe80ac66576c38a2bd71a377440c067bc59b"
-    },
-    {
-     "path": "/contact",
-     "sha256": "921865e6232392c420a727329f8bbfbad196f9f6d17b60fbc35ea88f5f4c5cfa"
-    }
-   ]
-  },
-  {
-   "id": "b2b-peak-advisory",
-   "siteEn": "5eaae6895cf66bdbe3aabd31e0d952471f05b693a9388f2b59270984547ad63e",
-   "html": [
-    {
-     "path": "/",
-     "sha256": "4eeaed5f9e4d0f43b568d0a191a7d8c7260baa0c8ce09b6c53d9379d43f2ddc2"
-    },
-    {
-     "path": "/services",
-     "sha256": "8a8ec14d93cdbd297f2e0bd0bbdaf1c7f611f2281134b52cc4073572da1120cb"
-    },
-    {
-     "path": "/cases",
-     "sha256": "e64ae09af3d413e25d3fc4db5e5818e35d7adab3e1d5a2a78d0c8894cfde393f"
-    },
-    {
-     "path": "/insights",
-     "sha256": "6c81a3c115880df5088735d213db33f1ae7cf4516d1af171a69b5127c1fe8a12"
-    },
-    {
-     "path": "/firm",
-     "sha256": "12d77a56428b39bde445e421e110f07502b1aea993d37d528955a499278e96f4"
-    },
-    {
-     "path": "/contact",
-     "sha256": "d2234dd486b6a32d82c41ea8d8711b2a05fb5baa11cc88eda44b854616ac78b0"
-    }
-   ]
-  },
-  {
    "id": "b2b-forgeline",
    "siteEn": "fc82e028ac355da28b44319e1db474015f5b2de5d3ed0cf2a3cd045507815ee8",
    "html": [

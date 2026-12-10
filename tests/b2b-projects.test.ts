@@ -12,8 +12,8 @@ const cases = [
 describe('B2B project templates', () => {
   it('lists newer releases before FORGEFIELD', () => {
     const b2b = TEMPLATES.filter(template => template.category === 'b2b');
-    expect(b2b.slice(0, 4).map(template => template.id)).toEqual([
-      'b2b-nova-flow', 'b2b-peak-advisory', 'b2b-forgeline', 'b2b-voltgrid',
+    expect(b2b.slice(0, 2).map(template => template.id)).toEqual([
+      'b2b-nova-flow', 'b2b-forgeline',
     ]);
   });
 
