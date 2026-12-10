@@ -360,7 +360,7 @@ try {
     await page.getByRole('button', {name:'View demo: ' + name, exact:true}).waitFor();
   }
   await page.goBack();
-  const agencyLink = categories.getByRole('link', {name:'Agency / services 23', exact:true});
+  const agencyLink = categories.getByRole('link', {name:'Agency / services 24', exact:true});
   await agencyLink.click();
   await page.getByText('1–6 of 23', {exact:true}).waitFor();
   await page.getByRole('button', {name:'View demo: POP-ARCADE STUDIO', exact:true}).waitFor();
