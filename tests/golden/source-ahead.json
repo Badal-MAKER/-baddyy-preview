@@ -384,6 +384,16 @@
      "sha256": "c1b74405b51a763230a20a91e244a26d72a3438fbb45fe8eb77adc7007b52bbf"
     }
    ]
+  },
+  {
+   "id": "aura-studio",
+   "siteEn": "1552a9b6d6917a8e597061eb0f5a1d4775b34d52a3778fa6024745f0d448ecc1",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "0a59cbac265ef125d4b63b61fed9de6bb662c6f22d3da5e3c7fee7206e18bf14"
+    }
+   ]
   }
  ]
 }

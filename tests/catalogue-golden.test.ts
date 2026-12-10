@@ -48,12 +48,15 @@ describe('каталог 2026', () => {
   it('содержит только шаблоны из эталона, без повторов', () => {
     const ids = PUBLISHED_TEMPLATES.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.filter((id) => !goldenById.has(id))).toEqual([]);
+    // Шаблоны, которых ещё нет в опубликованной сборке main, обязаны быть внесены в SOURCE_AHEAD
+    // (сверка с main по английской части: tests/catalogue-ahead.test.ts).
+    expect(ids.filter((id) => !goldenById.has(id)).every((id) => SOURCE_AHEAD.includes(id))).toBe(true);
   });
 
   it('содержит все шаблоны эталона в порядке опубликованного каталога', () => {
-    expect(PUBLISHED_TEMPLATES).toHaveLength(golden.templates.length);
-    expect(PUBLISHED_TEMPLATES.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
+    const inMain = PUBLISHED_TEMPLATES.filter((t) => goldenById.has(t.id));
+    expect(inMain).toHaveLength(golden.templates.length);
+    expect(inMain.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
   });
 
   // Шаблоны с русской версией, которой нет в main, сверяются по английской части: tests/catalogue-ahead.test.ts.

@@ -168,6 +168,7 @@ export const CATALOGUE_ORDER: readonly string[] = [
   'realestate-coliving',
   'realestate-property-auction',
   'realestate-coworking-membership',
+  'aura-studio',
   'agency-accessibility-studio',
   'agency-translation-studio',
   'agency-pop-up-design',
