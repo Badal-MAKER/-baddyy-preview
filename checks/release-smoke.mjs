@@ -362,9 +362,8 @@ try {
   await page.goBack();
   const agencyLink = categories.getByRole('link', {name:'Agency / services 24', exact:true});
   await agencyLink.click();
-  await page.getByText('1–6 of 23', {exact:true}).waitFor();
-  await page.getByRole('button', {name:'View demo: POP-ARCADE STUDIO', exact:true}).waitFor();
-  for (const name of ['Imprint Office','Flow Frame','Signal Metric','Index Office','Variant Lab']) {
+  await page.getByText('1–6 of 24', {exact:true}).waitFor();
+  for (const name of ['AURA STUDIO','POP-ARCADE STUDIO','Imprint Office','Flow Frame','Signal Metric','Index Office']) {
     await page.getByRole('button', {name:'View demo: ' + name, exact:true}).waitFor();
   }
   await page.goBack();
