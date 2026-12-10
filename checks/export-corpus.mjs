@@ -31,7 +31,7 @@ try {
     const {b5: templates} = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id);
   });
-  assert.equal(new Set(inventory).size, 274);
+  assert.equal(new Set(inventory).size, 276);
   const reports = [];
   const context = await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',offline:true});
   const first = Number(process.env.BADDYY_CORPUS_START || 0);
