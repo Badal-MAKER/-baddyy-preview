@@ -5,6 +5,10 @@ import { assertSite, BOUND_VARIANTS, buildTemplate, contactForm, h, raw, RENDERE
 import { editionTemplates, registerPacks, registerStorePacks, type LegacyCore } from './legacy/register.js';
 import { fieldstandExhibits, gridformEnergy } from './b2b-projects';
 import { auraStudio } from './aura-studio';
+import { novaFlow, registerNovaFlow } from './b2b2026/nova-flow';
+import { peakAdvisory, registerPeakAdvisory } from './b2b2026/peak-advisory';
+import { forgeline, registerForgeline } from './b2b2026/forgeline';
+import { voltgrid, registerVoltgrid } from './b2b2026/voltgrid';
 import { propertyTemplates } from './property';
 import { volumeStudio } from './volume';
 import { registerVector, vectorTemplate } from './vector';
@@ -54,6 +58,10 @@ export function installCatalogue(): void {
   registerLearnify();
   registerTrade();
   registerVector();
+  registerNovaFlow();
+  registerPeakAdvisory();
+  registerForgeline();
+  registerVoltgrid();
   const list = buildCatalogue();
   const prependRelease = (template: TemplateInfo) => {
     const first = list.findIndex((item) => item.category === template.category);
@@ -79,6 +87,13 @@ export function installCatalogue(): void {
     if (existing >= 0) list.splice(existing, 1);
     const first = list.findIndex((item) => item.category === auraStudio.category);
     list.splice(first < 0 ? list.length : first, 0, auraStudio);
+  }
+  // B2B 2026 — четыре флагманских многостраничных релиза первыми в нише B2B (порядок: novaFlow, peakAdvisory, forgeline, voltgrid).
+  for (const tpl of [voltgrid, forgeline, peakAdvisory, novaFlow]) {
+    const existing = list.findIndex((item) => item.id === tpl.id);
+    if (existing >= 0) list.splice(existing, 1);
+    const first = list.findIndex((item) => item.category === tpl.category);
+    list.splice(first < 0 ? list.length : first, 0, tpl);
   }
   for (const type of SECTION_TYPES) {
     const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));

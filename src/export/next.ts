@@ -6,6 +6,10 @@
 import { addPropertyTemplatesToNext } from '../catalogue/property';
 import { addB2bProjectsToNext } from '../catalogue/b2b-projects';
 import { addAuraStudioToNext } from '../catalogue/aura-studio';
+import { addNovaFlowToNext } from '../catalogue/b2b2026/nova-flow';
+import { addPeakAdvisoryToNext } from '../catalogue/b2b2026/peak-advisory';
+import { addForgelineToNext } from '../catalogue/b2b2026/forgeline';
+import { addVoltgridToNext } from '../catalogue/b2b2026/voltgrid';
 import { addVolumeToNext } from '../catalogue/volume';
 import { addTradeToNext } from '../catalogue/trade';
 import { addLearnifyToNext } from '../catalogue/learnify';
@@ -121,6 +125,10 @@ export function exportNext(site: Site, opts: ExportOptions): ExportResult {
   addVolumeToNext(files, site);
   addB2bProjectsToNext(files, site);
   addAuraStudioToNext(files, site);
+  if (site.meta.templateId === 'b2b-nova-flow') addNovaFlowToNext(files);
+  if (site.meta.templateId === 'b2b-peak-advisory') addPeakAdvisoryToNext(files);
+  if (site.meta.templateId === 'b2b-forgeline') addForgelineToNext(files);
+  if (site.meta.templateId === 'b2b-voltgrid') addVoltgridToNext(files);
   addPropertyTemplatesToNext(files, site);
   addForgefieldToNext(files, site);
   addFieldStandardToNext(files, site);

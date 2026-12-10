@@ -2,6 +2,10 @@
 // Источник — tests/golden/live-catalogue.json. Шаблон, которого нет в списке, ставится в конец.
 // priboy-restaurant — первый в HoReCa: новые шаблоны первыми в нише (восстановлено 2026-12-09).
 export const CATALOGUE_ORDER: readonly string[] = [
+  'b2b-nova-flow',
+  'b2b-peak-advisory',
+  'b2b-forgeline',
+  'b2b-voltgrid',
   'b2b-meridian-commodities',
   'flagship-alloy',
   'flagship-coldspan',

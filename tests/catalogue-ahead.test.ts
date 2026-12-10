@@ -31,7 +31,11 @@ describe('source опережает main: английская часть = оп
     return { siteEn: H(siteEnJson(build(id))), html: docs.map((d) => ({ path: d.path, sha256: H(stripScripts(d.html)) })) };
   };
   it.runIf(UPDATE)('GOLDEN_UPDATE: baseline rebuilt from source', () => {
-    for (const row of golden.templates) Object.assign(row, english(row.id));
+    for (const id of SOURCE_AHEAD) {
+      let row = golden.templates.find((t) => t.id === id);
+      if (!row) { row = { id } as (typeof golden.templates)[number]; golden.templates.push(row); }
+      Object.assign(row, english(id));
+    }
     writeFileSync(GOLDEN_FILE, JSON.stringify({ ...golden, source: 'source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)' }, null, 1));
   });
   it.each(SOURCE_AHEAD.map((id) => [id] as const))('%s: английские данные и страницы совпадают с эталоном', (id) => {

@@ -1,4 +1,8 @@
 {
+ "b2b-nova-flow": [],
+ "b2b-peak-advisory": [],
+ "b2b-forgeline": [],
+ "b2b-voltgrid": [],
  "vector-b2b": [],
  "fieldstand-exhibits": [
   "src/catalogue/b2b-projects/fieldstand-photos.js"

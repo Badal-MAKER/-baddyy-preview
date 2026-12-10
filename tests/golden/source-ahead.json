@@ -394,6 +394,114 @@
      "sha256": "0a59cbac265ef125d4b63b61fed9de6bb662c6f22d3da5e3c7fee7206e18bf14"
     }
    ]
+  },
+  {
+   "id": "b2b-nova-flow",
+   "siteEn": "d2ba13bc3531837f22d13a8e260458b9c6cfe9a433ab33b30797e435aaf4d4ff",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "46dbbaf03490a416b1e848041085a4e6869285781accbe59a3c4e5539b4f846b"
+    },
+    {
+     "path": "/platform",
+     "sha256": "cade1c086208fd085c11aa021710ae13d74179d89d9fec453bdc29c789f6160c"
+    },
+    {
+     "path": "/pricing",
+     "sha256": "91f21d79c684c9f9c52be33e52f1230362811d86f68911b04857ec95d712a16f"
+    },
+    {
+     "path": "/cases",
+     "sha256": "fd0ff75d7848e03dd5fe846cddb4b2fd3476ec1596e71b2b0262101592a363c7"
+    },
+    {
+     "path": "/contact",
+     "sha256": "333e812e9648d32ce2106e0e98ec06d0dc7084730be044205a7a5d95277ca67e"
+    }
+   ]
+  },
+  {
+   "id": "b2b-voltgrid",
+   "siteEn": "9995314ca39802d364e01e8e3ed0540520a19408ea020d1a0937bd4ced2d44a7",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "6738fea41d62b9b5bf667e232cedec1210a75f69661f690ed3e9c324a3677943"
+    },
+    {
+     "path": "/network",
+     "sha256": "1dc93175bbb9dc6f0dd8cd5b962eb81b6bf9814b69d58d26207f3430f71a028b"
+    },
+    {
+     "path": "/sustainability",
+     "sha256": "6b9310324d4a14bb6c8cd5ee44426c331206142afad25e1568750f51e14327c5"
+    },
+    {
+     "path": "/press",
+     "sha256": "48570937e4ff98af16d6bb0b182bbe80ac66576c38a2bd71a377440c067bc59b"
+    },
+    {
+     "path": "/contact",
+     "sha256": "921865e6232392c420a727329f8bbfbad196f9f6d17b60fbc35ea88f5f4c5cfa"
+    }
+   ]
+  },
+  {
+   "id": "b2b-peak-advisory",
+   "siteEn": "5eaae6895cf66bdbe3aabd31e0d952471f05b693a9388f2b59270984547ad63e",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "4eeaed5f9e4d0f43b568d0a191a7d8c7260baa0c8ce09b6c53d9379d43f2ddc2"
+    },
+    {
+     "path": "/services",
+     "sha256": "8a8ec14d93cdbd297f2e0bd0bbdaf1c7f611f2281134b52cc4073572da1120cb"
+    },
+    {
+     "path": "/cases",
+     "sha256": "e64ae09af3d413e25d3fc4db5e5818e35d7adab3e1d5a2a78d0c8894cfde393f"
+    },
+    {
+     "path": "/insights",
+     "sha256": "6c81a3c115880df5088735d213db33f1ae7cf4516d1af171a69b5127c1fe8a12"
+    },
+    {
+     "path": "/firm",
+     "sha256": "12d77a56428b39bde445e421e110f07502b1aea993d37d528955a499278e96f4"
+    },
+    {
+     "path": "/contact",
+     "sha256": "d2234dd486b6a32d82c41ea8d8711b2a05fb5baa11cc88eda44b854616ac78b0"
+    }
+   ]
+  },
+  {
+   "id": "b2b-forgeline",
+   "siteEn": "fc82e028ac355da28b44319e1db474015f5b2de5d3ed0cf2a3cd045507815ee8",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "0788e46621254295d08fece0a407eb9560603524d0a94d2163d057eec8bd3f30"
+    },
+    {
+     "path": "/capabilities",
+     "sha256": "856b3056044b12be3912074a2bff732d3a89e7af38485617c44c055c9a52a593"
+    },
+    {
+     "path": "/quality",
+     "sha256": "26edc9e0f0276cbfe425726c3bd84e3d98e96d8028cfc178fa9caef5339bdcce"
+    },
+    {
+     "path": "/quote",
+     "sha256": "945f7c2d921e7b6c9df8f8ad3fc5cf87694235926704fa79b21d093f895614c4"
+    },
+    {
+     "path": "/contact",
+     "sha256": "254c019303f29974111a7b28c68f3ec7f38e9305373abf2af5579ca736f0de83"
+    }
+   ]
   }
  ]
 }
