@@ -120,7 +120,7 @@ export function makeB2BRenderer(h, raw, styles, script, spec, rate) {
               h('a', { href: ctx.href(spec.hero.ctaPrimaryHref), class: 'b2b-btn b2b-btn-primary' }, t(spec.hero.ctaPrimary)),
               h('a', { href: ctx.href(spec.hero.ctaSecondaryHref), class: 'b2b-btn b2b-btn-secondary' }, t(spec.hero.ctaSecondary))),
             h('div', { class: 'b2b-metrics' },
-              ...spec.hero.metrics.map((m, i) => h('div', { class: 'b2b-metric' },
+              ...spec.hero.metrics.map((m) => h('div', { class: 'b2b-metric' },
                 h('strong', { 'data-b2b-count': '', 'data-value': t(m.value) }, t(m.value)),
                 h('span', null, t(m.label)))))),
           h('div', { class: 'b2b-showcase' },
