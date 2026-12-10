@@ -1,0 +1,189 @@
+/* AURA STUDIO — светлый pop-luxury стиль для агентства услуг.
+   Скоуп: .aura-site. Цвета — через --wb-* темы платформы (фолбэки — палитра шаблона).
+   Шрифты — системный стек платформы (внешние CDN-шрифты в экспортах не используются).
+   Все фото — рамки 4:3 с object-fit: cover (замена через медиа-менеджер не ломает пропорции). */
+.aura-site{
+  --au-bg:var(--wb-background,#F8FAFC);
+  --au-surface:var(--wb-surface,#FFFFFF);
+  --au-ink:var(--wb-text,#0F172A);
+  --au-body:var(--wb-muted,#475569);
+  --au-muted:#64748B;
+  --au-primary:var(--wb-primary,#4F46E5);
+  --au-accent:var(--wb-accent,#10B981);
+  --au-soft:#F1F5F9;
+  --au-border:rgba(15,23,42,.08);
+  --au-grad:linear-gradient(135deg,#4F46E5 0%,#7C3AED 48%,#EC4899 100%);
+  --au-grad-fresh:linear-gradient(135deg,#059669 0%,#0EA5E9 100%);
+  --au-shadow:0 20px 45px -15px rgba(15,23,42,.08),0 4px 14px -4px rgba(79,70,229,.06);
+  --au-glow:0 18px 40px -10px rgba(79,70,229,.35);
+  --au-r-xl:28px;
+  --au-r-lg:20px;
+  background-color:var(--au-bg);
+  background-image:radial-gradient(at 0% 0%,rgba(16,185,129,.14) 0,transparent 50%),radial-gradient(at 100% 0%,rgba(99,102,241,.16) 0,transparent 50%),radial-gradient(at 80% 60%,rgba(244,63,94,.10) 0,transparent 48%),radial-gradient(at 10% 90%,rgba(14,165,233,.12) 0,transparent 50%);
+  color:var(--au-ink);
+  font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  min-width:0;
+  overflow-x:hidden;
+}
+.aura-site *,.aura-site *::before,.aura-site *::after{box-sizing:border-box}
+.aura-site [hidden]{display:none!important}
+.aura-site :focus-visible{outline:3px solid var(--au-primary);outline-offset:3px;border-radius:6px}
+.aura-site img{display:block}
+.aura-site h1,.aura-site h2,.aura-site h3,.aura-site p{margin:0}
+.aura-site h1,.aura-site h2,.aura-site h3{
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-weight:900;letter-spacing:-.03em;line-height:1.12;
+}
+.aura-site a{color:inherit}
+.aura-site .container{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ── Navbar ─────────────────────────────────────────── */
+.aura-navbar{position:sticky;top:12px;z-index:900;margin:16px auto 0;max-width:1240px;padding:0 24px}
+.aura-nav-inner{background:rgba(255,255,255,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 32px -10px rgba(15,23,42,.08);border-radius:999px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.aura-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--au-ink);font-weight:900;font-size:18px;letter-spacing:-.02em}
+.aura-brand-icon{width:34px;height:34px;border-radius:11px;background:var(--au-grad);display:grid;place-items:center;color:#fff;font-size:16px;box-shadow:0 6px 16px rgba(79,70,229,.35)}
+.aura-brand em{font-style:normal;color:var(--au-primary)}
+.aura-nav-links{display:flex;align-items:center;gap:26px}
+.aura-nav-links a{text-decoration:none;color:var(--au-body);font-weight:600;font-size:14px;transition:color .2s}
+.aura-nav-links a:hover{color:var(--au-primary)}
+.aura-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px;border:none;cursor:pointer;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,color .2s ease}
+.aura-btn-primary{background:var(--au-grad);color:#fff;box-shadow:var(--au-glow)}
+.aura-btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 45px -10px rgba(79,70,229,.48)}
+.aura-btn-secondary{background:#fff;color:var(--au-ink);border:1px solid var(--au-border);box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.aura-btn-secondary:hover{border-color:var(--au-primary);color:var(--au-primary);transform:translateY(-2px)}
+.aura-burger{display:none;background:var(--au-soft);border:none;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--au-ink);place-items:center}
+.aura-drawer{display:none;margin-top:10px;background:#fff;border-radius:22px;padding:18px;box-shadow:var(--au-shadow);flex-direction:column;gap:12px}
+.aura-drawer.open{display:flex}
+.aura-drawer a{text-decoration:none;color:var(--au-ink);font-weight:700;font-size:15px;padding:8px 0;border-bottom:1px solid var(--au-soft)}
+
+/* ── Hero ───────────────────────────────────────────── */
+.aura-hero{padding:54px 0 40px}
+.aura-hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
+.aura-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#EEF2FF;border:1px solid #C7D2FE;color:var(--au-primary);font-size:12px;font-weight:700;margin-bottom:20px}
+.aura-pill .aura-live{width:8px;height:8px;border-radius:50%;background:var(--au-accent)}
+.aura-hero h1{font-size:clamp(32px,4.4vw,56px);color:var(--au-ink);margin-bottom:20px}
+.aura-gradient{background:var(--au-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.aura-hero-sub{font-size:17px;color:var(--au-body);max-width:560px;margin-bottom:28px}
+.aura-hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.aura-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:var(--au-r-lg);padding:18px 20px;box-shadow:var(--au-shadow)}
+.aura-metric strong{display:block;font-size:22px;font-weight:900;background:var(--au-grad-fresh);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.aura-metric span{font-size:12px;font-weight:600;color:var(--au-muted)}
+.aura-showcase{background:#fff;border-radius:var(--au-r-xl);padding:14px;border:1px solid rgba(255,255,255,.95);box-shadow:var(--au-shadow);position:relative}
+.aura-photo{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#E0E7FF,#FCE7F3)}
+.aura-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.aura-photo img[data-aura-slot="team"]{object-position:center 28%}
+.aura-showcase:hover .aura-photo img,.aura-case:hover .aura-photo img{transform:scale(1.03)}
+.aura-kpi{position:absolute;bottom:14px;left:14px;right:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 25px rgba(15,23,42,.12)}
+.aura-kpi-caption{font-size:11px;color:var(--au-muted);font-weight:700}
+.aura-kpi-value{font-weight:800;font-size:14px}
+.aura-kpi-tag{background:#DCFCE7;color:#047857;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+
+/* ── Лента доверия ──────────────────────────────────── */
+.aura-trust{margin:26px 0 64px;background:#fff;border-top:1px solid var(--au-border);border-bottom:1px solid var(--au-border);padding:18px 0}
+.aura-trust-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.aura-trust-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--au-muted)}
+.aura-trust-logos{display:flex;align-items:center;gap:28px;flex-wrap:wrap;font-size:14px;font-weight:700;color:#94A3B8;letter-spacing:.02em}
+
+/* ── Секции ─────────────────────────────────────────── */
+.aura-section{padding:64px 0}
+.aura-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.aura-eyebrow{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--au-primary);background:#EEF2FF;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.aura-head h2{font-size:clamp(24px,3.2vw,40px);max-width:660px}
+.aura-head p{max-width:420px;color:var(--au-body);font-size:15px}
+
+/* ── Услуги ─────────────────────────────────────────── */
+.aura-services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.aura-service{background:#fff;border-radius:var(--au-r-xl);padding:28px;border:1px solid var(--au-border);box-shadow:var(--au-shadow);display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s ease,box-shadow .25s ease}
+.aura-service:hover{transform:translateY(-6px);box-shadow:0 28px 55px -15px rgba(79,70,229,.16)}
+.aura-service-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;margin-bottom:20px}
+.aura-ic-indigo{background:#EEF2FF;color:#4F46E5}
+.aura-ic-mint{background:#ECFDF5;color:#059669}
+.aura-ic-coral{background:#FFF1F2;color:#F43F5E}
+.aura-service h3{font-size:19px;margin-bottom:10px}
+.aura-service>p{font-size:14.5px;color:var(--au-body);margin-bottom:18px}
+.aura-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.aura-tags span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--au-soft);color:var(--au-ink)}
+.aura-service-foot{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--au-border)}
+.aura-price{font-size:15px;font-weight:800;color:var(--au-ink);white-space:nowrap}
+.aura-select{font-size:12px;padding:8px 14px}
+
+/* ── Кейсы ──────────────────────────────────────────── */
+.aura-filters{display:flex;gap:8px;flex-wrap:wrap}
+.aura-filter{padding:9px 16px;border-radius:999px;border:1px solid var(--au-border);background:#fff;font-weight:700;font-size:13px;color:var(--au-body);cursor:pointer;transition:all .2s}
+.aura-filter:hover{border-color:var(--au-ink)}
+.aura-filter.active{background:var(--au-ink);color:#fff;border-color:var(--au-ink)}
+.aura-cases{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.aura-case{background:#fff;border-radius:var(--au-r-xl);padding:16px;border:1px solid var(--au-border);box-shadow:var(--au-shadow);transition:transform .25s ease}
+.aura-case:hover{transform:translateY(-4px)}
+.aura-case[hidden]{display:none}
+.aura-case-body{padding:16px 6px 6px}
+.aura-case-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.aura-case-cat{font-size:12px;font-weight:800;color:var(--au-primary);background:#EEF2FF;padding:4px 10px;border-radius:999px}
+.aura-case-roi{font-size:12px;font-weight:800;color:#047857;background:#DCFCE7;padding:4px 10px;border-radius:999px}
+.aura-case h3{font-size:19px;margin-bottom:8px}
+.aura-case p{font-size:14px;color:var(--au-body)}
+
+/* ── Калькулятор ────────────────────────────────────── */
+.aura-calc-wrap{background:linear-gradient(135deg,#EEF2FF 0%,#F0FDF4 50%,#FFF1F2 100%);border:1px solid #fff;border-radius:32px;padding:36px;box-shadow:var(--au-shadow)}
+.aura-calc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:stretch}
+.aura-calc-grid h2{font-size:clamp(22px,2.8vw,34px);margin-bottom:10px}
+.aura-calc-grid>div>p{color:var(--au-body);font-size:14.5px}
+.aura-calc-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 22px}
+.aura-calc-check{background:#fff;border:2px solid transparent;border-radius:18px;padding:16px;cursor:pointer;transition:all .2s;box-shadow:0 6px 18px rgba(15,23,42,.04);text-align:left;font:inherit;width:100%}
+.aura-calc-check.selected{border-color:var(--au-primary);background:#F5F3FF}
+.aura-calc-check-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;margin-bottom:4px;gap:8px}
+.aura-calc-check small{color:var(--au-muted);font-size:12px}
+.aura-pace-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.aura-pace-row>span{font-weight:700;font-size:13px}
+.aura-speed{display:inline-flex;background:#fff;padding:5px;border-radius:999px;gap:6px;border:1px solid var(--au-border)}
+.aura-speed button{border:none;background:transparent;padding:8px 16px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;color:var(--au-body);font:inherit}
+.aura-speed button.active{background:var(--au-grad);color:#fff}
+.aura-calc-result{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(79,70,229,.12)}
+.aura-estimate-label{font-size:12px;font-weight:800;color:var(--au-muted);text-transform:uppercase}
+.aura-total{font-size:clamp(28px,3vw,38px);font-weight:900;background:var(--au-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;margin:8px 0}
+.aura-timeline{font-size:13px;color:var(--au-body)}
+.aura-roi{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:16px;padding:14px;margin:16px 0;font-size:13px;color:#065F46}
+.aura-calc-note{font-size:12px;color:var(--au-body);margin-top:8px;min-height:16px}
+
+/* ── Команда ────────────────────────────────────────── */
+.aura-team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.aura-caption{margin-top:12px;font-size:13px;font-weight:600;color:var(--au-body);text-align:center}
+
+/* ── CTA / заявка ───────────────────────────────────── */
+.aura-brief-banner{background:var(--au-grad);border-radius:32px;padding:46px 36px;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;box-shadow:0 28px 60px -15px rgba(79,70,229,.45)}
+.aura-brief-banner h2{font-size:clamp(24px,3vw,36px);margin-bottom:12px}
+.aura-brief-banner p{opacity:.92;font-size:15px}
+.aura-brief-form{background:rgba(255,255,255,.14);backdrop-filter:blur(12px);padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,.28);display:grid;gap:10px}
+.aura-brief-form input{width:100%;padding:13px 16px;border-radius:12px;border:none;font-size:14px;outline:none;font:inherit}
+.aura-btn-white{background:#fff;color:var(--au-primary);font-weight:800;padding:14px 20px;border-radius:12px;border:none;cursor:pointer;font-size:14px;width:100%}
+.aura-btn-white:disabled{opacity:.7;cursor:default}
+.aura-form-success{display:none;font-size:13px;font-weight:700;color:#DCFCE7;text-align:center}
+.aura-form-error{display:none;font-size:13px;font-weight:700;color:#FFE4E6;text-align:center}
+
+/* ── Футер (нативный бейдж платформы добавляет экспортёр) ── */
+.aura-footer{padding:36px 0 50px;color:var(--au-muted);font-size:13px}
+.aura-footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--au-border);padding-top:24px}
+
+/* ── Мобильная адаптация ────────────────────────────── */
+@media (max-width:960px){
+  .aura-hero-grid{grid-template-columns:1fr}
+  .aura-calc-grid{grid-template-columns:1fr}
+  .aura-services{grid-template-columns:1fr}
+  .aura-cases{grid-template-columns:1fr}
+  .aura-team-grid{grid-template-columns:1fr}
+  .aura-brief-banner{grid-template-columns:1fr;padding:30px 22px}
+}
+@media (max-width:860px){
+  .aura-nav-links,.aura-nav-cta{display:none}
+  .aura-burger{display:grid}
+  .aura-hero{padding-top:28px}
+  .aura-metrics{grid-template-columns:1fr}
+  .aura-calc-options{grid-template-columns:1fr}
+  .aura-calc-wrap{padding:24px 18px}
+  .aura-section{padding:44px 0}
+  .aura-head{margin-bottom:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .aura-site *,.aura-site *::before,.aura-site *::after{transition:none!important;animation:none!important}
+  .aura-showcase:hover .aura-photo img,.aura-case:hover .aura-photo img{transform:none}
+}

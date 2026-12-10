@@ -5,6 +5,7 @@
  */
 import { addPropertyTemplatesToNext } from '../catalogue/property';
 import { addB2bProjectsToNext } from '../catalogue/b2b-projects';
+import { addAuraStudioToNext } from '../catalogue/aura-studio';
 import { addVolumeToNext } from '../catalogue/volume';
 import { addTradeToNext } from '../catalogue/trade';
 import { addLearnifyToNext } from '../catalogue/learnify';
@@ -119,6 +120,7 @@ export function exportNext(site: Site, opts: ExportOptions): ExportResult {
   addTradeToNext(files, site);
   addVolumeToNext(files, site);
   addB2bProjectsToNext(files, site);
+  addAuraStudioToNext(files, site);
   addPropertyTemplatesToNext(files, site);
   addForgefieldToNext(files, site);
   addFieldStandardToNext(files, site);

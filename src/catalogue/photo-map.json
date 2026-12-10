@@ -186,6 +186,9 @@
  "catalogue-five-retail-fitout": [
   "src/catalogue/legacy/catalogue-2026/photos/realestate.js"
  ],
+ "aura-studio": [
+  "src/catalogue/aura-studio/aura-photos.js"
+ ],
  "pop-arcade-studio": [],
  "imprint-office": [
   "src/catalogue/legacy/agency/photos.js"
