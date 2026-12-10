@@ -55,8 +55,8 @@ export function stageSite({ root, main, out, clean = true }) {
       code = code.replace(
         /\['COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM','DOCKFIELD'\]/,
         "['DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM']",
-      ).replaceAll(/'B2B (?:19|2[0-5])'/g, "'B2B 25'")
-        .replaceAll(/'(1–6|7–12) of (?:19|2[0-5])'/g, "'$1 of 25'")
+      ).replaceAll(/'B2B (?:19|2[0-3])'/g, "'B2B 25'")
+        .replaceAll(/'(1–6|7–12) of (?:19|2[0-3])'/g, "'$1 of 25'")
         .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline|priboy-restaurant|vector-b2b)')*\]\.includes\(id\)/,
           "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b'].includes(id)")
         // History restoration can move focus between selectText and sequential typing.
