@@ -51,7 +51,7 @@ async function openHomeTools(page) {
 
 async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'All 274 templates', exact: true }).waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'All 276 templates', exact: true }).waitFor({ timeout: 30000 });
   assert.equal(await page.locator('.baddyy-home-featured').getByRole('button', { name: /^View demo:/ }).count(), 5);
   await page.waitForFunction(() => {
     const img = document.querySelector('header .baddyy-logo img');
@@ -298,16 +298,16 @@ try {
     const { b5: templates } = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id).sort();
   });
-  assert.equal(new Set(inventory).size, 274);
+  assert.equal(new Set(inventory).size, 276);
   assert.ok(inventory.includes('clarity-clinic'));
   assert.ok(inventory.includes('learnify'));
   assert.ok(inventory.includes('mendeleev-trade'));
   const fingerprint = createHash('sha256').update(inventory.filter(id => !['clarity-clinic','learnify','mendeleev-trade','forgefield','field-standard','object-mobile','prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b','shop-street-pulse'].includes(id)).join('\n')).digest('hex');
-  assert.equal(fingerprint, 'b5345373d0f08da6f63909baef030f99884719c8aaf1d927a0715bb02d14d444');
+  assert.equal(fingerprint, '2ff7968fbab4f3503621ee1a524f89832ed17f2a92f857e9270780180f8896d6');
   assert.equal((await page.request.get(app.url + '/assets/catalogue-2026/thumbnails/clinic.webp')).status(), 404);
   const retiredDemo = await browser.newPage({locale:'en-US'});
   await retiredDemo.goto(app.url + '/?demo=template%3Aclinic', {waitUntil:'domcontentloaded'});
-  await retiredDemo.getByRole('button', {name:'All 274 templates', exact:true}).waitFor();
+  await retiredDemo.getByRole('button', {name:'All 276 templates', exact:true}).waitFor();
   assert.equal(await retiredDemo.getByRole('dialog').count(), 0);
   await retiredDemo.close();
 
@@ -372,9 +372,9 @@ try {
     await page.getByRole('button', {name:'View demo: ' + name, exact:true}).waitFor();
   }
   await page.goBack();
-  await categories.getByRole('link', {name:'B2B 23', exact:true}).click();
+  await categories.getByRole('link', {name:'B2B 25', exact:true}).click();
   await page.waitForURL(url => url.searchParams.get('niche') === 'b2b');
-  await page.getByText('1–6 of 23', {exact:true}).waitFor();
+  await page.getByText('1–6 of 25', {exact:true}).waitFor();
   await page.goBack();
   await categories.waitFor();
 
@@ -397,13 +397,13 @@ try {
   await search.waitFor();
   assert.equal(await niches.locator('option').count(), 14);
   assert.equal(await page.locator('#templates li').count(), 6);
-  await page.getByText('1–6 of 274', {exact:true}).waitFor();
+  await page.getByText('1–6 of 276', {exact:true}).waitFor();
   await niches.selectOption('b2b');
-  await page.getByText('1–6 of 23', {exact:true}).waitFor();
+  await page.getByText('1–6 of 25', {exact:true}).waitFor();
   await page.getByRole('button', {name:'Next', exact:true}).click();
-  await page.getByText('7–12 of 23', {exact:true}).waitFor();
+  await page.getByText('7–12 of 25', {exact:true}).waitFor();
   await page.reload({waitUntil:'domcontentloaded'});
-  await page.getByText('7–12 of 23', {exact:true}).waitFor();
+  await page.getByText('7–12 of 25', {exact:true}).waitFor();
   await search.fill('ALLOY DESK');
   const alloy = page.getByRole('button', {name:'View demo: ALLOY DESK', exact:true});
   await alloy.waitFor();
@@ -646,7 +646,7 @@ try {
   assert.equal(retiredProject.meta.templateId, 'clinic');
   const restored = await browser.newPage({locale:'en-US'});
   await restored.goto(app.url, {waitUntil:'domcontentloaded'});
-  await restored.getByRole('button', {name:'All 274 templates', exact:true}).waitFor();
+  await restored.getByRole('button', {name:'All 276 templates', exact:true}).waitFor();
   await restored.evaluate(async project => {
     const { g: getState } = await import('/assets/index-BIh05mbW.js');
     const storage = getState().platform.storage;
