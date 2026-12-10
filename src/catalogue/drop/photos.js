@@ -7,4 +7,3 @@ export {
   photo_collection_run_fitting as pulseHero,
   photo_next_wave_amateur_runner as pulseStory,
 } from '../collection/photos.js';
-export { photos as prismPhotos } from '../legacy/prism-beauty/photos.js';

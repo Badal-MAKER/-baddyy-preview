@@ -431,6 +431,11 @@
    "bytes": 77441
   },
   {
+   "id": "shop-street-pulse",
+   "category": "ecommerce",
+   "sha256": ""
+  },
+  {
    "id": "prism-beauty",
    "category": "ecommerce",
    "name": {
@@ -5999,16 +6004,6 @@
    "forms": 1,
    "sha256": "78fe958be5dc7f1d31ced004402c3ad3661c75f65b350a3d7868b91f88b63207",
    "bytes": 72661
-  },
-  {
-   "id": "shop-street-pulse",
-   "category": "ecommerce",
-   "sha256": ""
-  },
-  {
-   "id": "shop-organic-nectar",
-   "category": "ecommerce",
-   "sha256": ""
   },
   {
    "id": "shop-optical-frames",

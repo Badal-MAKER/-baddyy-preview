@@ -1,6 +1,6 @@
 {
  "source": "source (Lead contract v1, step 5 re-baseline; owner-approved output of branch source)",
- "count": 267,
+ "count": 266,
  "templates": [
   {
    "id": "forgefield",
@@ -400,6 +400,10 @@
      "sha256": "8c0e5dcfe5585c5d6dea2415e97adfe8304acc2f87de019354bd126fcf1cf4d3"
     }
    }
+  },
+  {
+   "id": "shop-street-pulse",
+   "exports": {}
   },
   {
    "id": "prism-beauty",
@@ -5440,14 +5444,6 @@
      "sha256": "0c2aa53f0957ea2a3a2592c3a2a86611813184c15f3d9da91a3d2d8ab51af3c6"
     }
    }
-  },
-  {
-   "id": "shop-street-pulse",
-   "exports": {}
-  },
-  {
-   "id": "shop-organic-nectar",
-   "exports": {}
   },
   {
    "id": "shop-optical-frames",
