@@ -456,6 +456,26 @@
      "sha256": "7b68fec748b1443500e915205c06ce6da2b283ab480a5c153cfaff6347a3043f"
     }
    ]
+  },
+  {
+   "id": "vibe-cart",
+   "siteEn": "a30b1ea8ffd78d80f039a26bdbc38b69d1ea28eefbfcd8be2e2b42aa8ff8872d",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "c07e65f73aa045f795ca24f9bf6d86d75d7094b94e6a51d62b7202b8e5fdecd8"
+    }
+   ]
+  },
+  {
+   "id": "neo-labs",
+   "siteEn": "4eea841fb9b6dcf91a6442c83f897a158c9c4fe048ed9174b57cdb922022c43c",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "d904932518901c8bae168f61edd555018ae76c86a7d9aa06e4c57ba2df09ac27"
+    }
+   ]
   }
  ]
 }
