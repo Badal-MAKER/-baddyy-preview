@@ -91,7 +91,14 @@ export function makeB2BRenderer(h, raw, styles, script, spec, rate) {
           h('strong', null, 'JKT → SIN · 4D 6H'),
           h('span', null, t(['1,240 TEU · on schedule', '1 240 TEU · по расписанию']))));
 
-    const heroVisuals = { dashboard: visualDashboard, editorial: visualEditorial, plant: visualPlant, network: visualNetwork };
+    const photoUrl = (key) => ctx.asset('/assets/img/' + spec.id + '-' + key + '.webp');
+    const photoImg = (key, extra) => (key && spec.photos && spec.photos[key]
+      ? h('img', { src: photoUrl(key), alt: t(spec.photos[key]), width: 1280, height: 720, decoding: 'async', ...extra })
+      : null);
+    const visualPhoto = () =>
+      h('div', { class: 'b2b-mock b2b-mock-photo' }, photoImg(spec.heroPhoto, { loading: 'eager', fetchpriority: 'high' }));
+
+    const heroVisuals = { dashboard: visualDashboard, editorial: visualEditorial, plant: visualPlant, network: visualNetwork, photo: visualPhoto };
 
     // ---------- Общие блоки ----------
     const navbar = () =>
@@ -158,13 +165,14 @@ export function makeB2BRenderer(h, raw, styles, script, spec, rate) {
           head(sec, 'services.eyebrow', 'services.heading', sec.heading, 'services.intro', sec.intro),
           h('div', { class: 'b2b-services' },
             ...services.map((row) => h('article', { class: 'b2b-service' },
+              row.photo ? h('div', { class: 'b2b-service-photo' }, photoImg(row.photo, { loading: 'lazy' })) : null,
               h('div', null,
-                h('div', { class: 'b2b-service-icon', 'aria-hidden': 'true' }, row.icon || '✦'),
+                row.photo ? null : h('div', { class: 'b2b-service-icon', 'aria-hidden': 'true' }, row.icon || '✦'),
                 h('h3', null, row.title),
                 h('p', null, row.summary),
                 h('div', { class: 'b2b-tags' }, ...row.tags.map((tagText) => h('span', null, tagText)))),
               h('div', { class: 'b2b-service-foot' },
-                h('span', { class: 'b2b-price' }, (ru ? 'от ' : 'from ') + money(row.price)),
+                row.price ? h('span', { class: 'b2b-price' }, (ru ? 'от ' : 'from ') + money(row.price)) : h('span', null),
                 h('a', { href: ctx.href('/contact'), class: 'b2b-btn b2b-btn-secondary b2b-select' }, t(sec.selectLabel))))))));
     };
 
@@ -178,6 +186,7 @@ export function makeB2BRenderer(h, raw, styles, script, spec, rate) {
               ...sec.filters.map((f) => h('button', { type: 'button', class: 'b2b-filter', 'data-b2b-filter': f.key }, t(f.label))))),
           h('div', { class: 'b2b-cases' },
             ...cases.map((row) => h('article', { class: 'b2b-case', 'data-b2b-case': row.cat || '' },
+              row.photo ? h('div', { class: 'b2b-case-photo' }, photoImg(row.photo, { loading: 'lazy' })) : null,
               h('div', { class: 'b2b-case-body' },
                 h('div', { class: 'b2b-case-top' },
                   h('span', { class: 'b2b-case-cat' }, row.catLabel),

@@ -13,7 +13,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } f
 import { join } from 'node:path';
 
 /** Templates in the source catalogue (the app's "All N templates"); main's checks name an older number. */
-const CATALOGUE_COUNT = 277; // 270 опубликованных + 7 снятых (PULSE в каталоге, NECTAR удалён, AURA + B2B 2026: nova-flow, forgeline + AETHER PEAK)
+const CATALOGUE_COUNT = 278; // 270 опубликованных + 8 снятых (PULSE в каталоге, NECTAR удалён, AURA + B2B 2026: nova-flow, forgeline, vutal + AETHER PEAK)
 
 export function stageSite({ root, main, out, clean = true }) {
   const dist = join(root, 'dist');

@@ -14,15 +14,17 @@ function renderTemplatePage(templateId: string, lang: 'en' | 'ru', slug: string)
 describe('B2B 2026: многостраничные флагманы', () => {
   it('новые B2B-шаблоны первыми в нише (novaFlow, forgeline)', () => {
     const b2b = TEMPLATES.filter((item) => item.category === 'b2b').map((item) => item.id);
-    expect(b2b.slice(0, 2)).toEqual([
+    expect(b2b.slice(0, 3)).toEqual([
       'b2b-nova-flow',
       'b2b-forgeline',
+      'b2b-vutal',
     ]);
   });
 
   it.each([
     ['b2b-nova-flow', ['', 'platform', 'pricing', 'cases', 'contact']],
     ['b2b-forgeline', ['', 'capabilities', 'quality', 'quote', 'contact']],
+    ['b2b-vutal', ['', 'commodities', 'trade-lanes', 'responsibility', 'insights', 'contact']],
   ] as Array<[string, string[]]>)('%s: все страницы рендерятся в en/ru', (id, slugs) => {
     for (const slug of slugs) {
       for (const lang of ['en', 'ru'] as const) {

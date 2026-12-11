@@ -1,6 +1,9 @@
 {
  "b2b-nova-flow": [],
  "b2b-forgeline": [],
+ "b2b-vutal": [
+  "src/catalogue/b2b2026/vutal/vutal-photos.js"
+ ],
  "vector-b2b": [],
  "fieldstand-exhibits": [
   "src/catalogue/b2b-projects/fieldstand-photos.js"

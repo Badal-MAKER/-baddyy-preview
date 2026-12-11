@@ -7,6 +7,7 @@ import { fieldstandExhibits, gridformEnergy } from './b2b-projects';
 import { auraStudio } from './aura-studio';
 import { novaFlow, registerNovaFlow } from './b2b2026/nova-flow';
 import { forgeline, registerForgeline } from './b2b2026/forgeline';
+import { vutal } from './b2b2026/vutal';
 import { aetherPeak } from './aether-peak';
 import { propertyTemplates } from './property';
 import { volumeStudio } from './volume';
@@ -85,8 +86,8 @@ export function installCatalogue(): void {
     const first = list.findIndex((item) => item.category === auraStudio.category);
     list.splice(first < 0 ? list.length : first, 0, auraStudio);
   }
-  // B2B 2026 — флагманские многостраничные релизы первыми в нише B2B (порядок: novaFlow, forgeline).
-  for (const tpl of [forgeline, novaFlow]) {
+  // B2B 2026 — флагманские многостраничные релизы первыми в нише B2B (порядок: novaFlow, forgeline, vutal).
+  for (const tpl of [vutal, forgeline, novaFlow]) {
     const existing = list.findIndex((item) => item.id === tpl.id);
     if (existing >= 0) list.splice(existing, 1);
     const first = list.findIndex((item) => item.category === tpl.category);
