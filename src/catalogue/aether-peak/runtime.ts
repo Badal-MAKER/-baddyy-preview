@@ -1,5 +1,6 @@
 import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
 import { makeAetherRenderer, AETHER_VARIANT } from './render';
+import { photos } from './aether-photos.js';
 import siteHtml from './site.html?raw';
 
 export const AETHER_ID = 'aether-peak';
@@ -61,5 +62,7 @@ export function buildAetherPeak(options: { locales?: string[]; name?: string } =
     },
   }), options);
   site.layout.footer = null;
+  for (const [key, data] of Object.entries(photos))
+    site.assets.push({ path: '/assets/img/aether-peak-' + key + '.webp', mime: 'image/webp', data });
   return site;
 }
