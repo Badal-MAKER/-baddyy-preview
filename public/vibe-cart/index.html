@@ -1415,6 +1415,19 @@ main[data-view].active {
     scroll-behavior: auto !important;
   }
 }
+
+/* Narrow screens: header and hero stay inside the viewport */
+html { overflow-x: clip; }
+@media (max-width: 430px) {
+  .header-row { gap: 8px; }
+  .header-actions { gap: 5px; }
+  .header-actions .icon-btn { width: 36px; height: 36px; }
+  .header-actions a.icon-btn[href="#/account"] { display: none; }
+  .brand-logo { font-size: 1.05rem; }
+  .hero-grid > *, .hero > * { min-width: 0; }
+  .angle-dots { flex-wrap: wrap; }
+  .angle-dot { padding: 5px 8px; }
+}
 </style>
 </head>
 <body>
@@ -1481,7 +1494,7 @@ main[data-view].active {
     <div class="glass-card hero-grid">
       <div>
         <span class="hero-eyebrow" data-baddy-text data-i18n="hero_eyebrow">VIBE CART // DROP 01</span>
-        <h1 data-baddy-text data-i18n="hero_title">HYPER-DROP // COLLECTIVE 2027</h1>
+        <h1 data-baddy-text data-i18n="hero_title">HYPER-DROP // COLLEC&shy;TIVE 2027</h1>
         <p class="hero-sub" data-baddy-text data-i18n="hero_sub">Iridescent technical footwear, cyber-utility layers, and spatial audio gear engineered for the 2027 streetscape.</p>
         <div class="hero-ctas">
           <a href="#/product/vibe-boost-max-neon" class="btn btn-primary" data-baddy-text data-i18n="hero_cta_primary">Shop the drop</a>
@@ -1997,7 +2010,7 @@ main[data-view].active {
       search_placeholder: 'Search sneakers, hoodies, shades, tech...',
       search_btn: 'Search',
       hero_eyebrow: 'VIBE CART // DROP 01',
-      hero_title: 'HYPER-DROP // COLLECTIVE 2027',
+      hero_title: 'HYPER-DROP // COLLEC\u00ADTIVE 2027',
       hero_sub: 'Iridescent technical footwear, cyber-utility layers, and spatial audio gear engineered for the 2027 streetscape.',
       hero_cta_primary: 'Shop the drop',
       hero_cta_secondary: 'Explore collection',
@@ -2099,7 +2112,7 @@ main[data-view].active {
       search_placeholder: 'Поиск кроссовок, худи, очков, гаджетов...',
       search_btn: 'Найти',
       hero_eyebrow: 'VIBE CART // DROP 01',
-      hero_title: 'HYPER-DROP // COLLECTIVE 2027',
+      hero_title: 'HYPER-DROP // COLLEC\u00ADTIVE 2027',
       hero_sub: 'Переливающиеся технологичные кроссовки, кибер-стритвир и аудио-гаджеты нового поколения.',
       hero_cta_primary: 'Смотреть дроп',
       hero_cta_secondary: 'Весь каталог',

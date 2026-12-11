@@ -1358,7 +1358,32 @@
       margin-top: 48px;
       background: rgba(255, 255, 255, 0.45);
     }
-  </style>
+  
+    /* Narrow screens: every column stays inside the viewport */
+    html { overflow-x: clip; }
+    .hero-grid, .inspector-grid, .product-detail-grid, .two-col-layout, .field-grid { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+      .hero-headline { font-size: min(4.85rem, 4.6vw); }
+      .product-detail-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+    }
+    .callout-bottom-right { bottom: 150px; }
+    @media (min-width: 900px) {
+      .inspector-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+      .two-col-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+    }
+    @media (min-width: 600px) { .field-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    .hero-grid > *, .inspector-grid > *, .product-detail-grid > *, .two-col-layout > *, .field-grid > *, .cards-grid > *, .telemetry-grid > * { min-width: 0; }
+    @media (max-width: 520px) {
+      .hero-headline { font-size: clamp(1.75rem, 9.4vw, 2.4rem); }
+      [data-i18n="catalog_title"] { font-size: clamp(1.5rem, 7.2vw, 2rem) !important; }
+      .hero-cta-row > * { max-width: 100%; }
+      .section-title { font-size: clamp(1.3rem, 6vw, 1.65rem); }
+      .header-inner { gap: 8px; }
+      .cart-trigger { padding: 8px 10px; gap: 6px; }
+      #detailStock { white-space: normal; max-width: 100%; }
+    }
+</style>
 </head>
 <body>
 
@@ -1401,7 +1426,7 @@
       <section class="hero-grid" data-baddy-section="hero-spatial">
         <div>
           <span class="badge-chartreuse" data-i18n="hero_badge" data-baddy-text>DROP 01 // TRANSPARENT CHASSIS ARCHITECTURE</span>
-          <h1 class="display-title hero-headline" data-i18n="hero_title" data-baddy-text>NEO / LABS // ARCHITECTURAL TECH // DROP 01</h1>
+          <h1 class="display-title hero-headline" data-i18n="hero_title" data-baddy-text>NEO / LABS // ARCHI&shy;TECTURAL TECH // DROP 01</h1>
           <p class="hero-sub" data-i18n="hero_subtitle" data-baddy-text>Precision domestic robotics, modular acoustics, and transparent polycarbonate appliances engineered with exposed titanium internals.</p>
 
           <div class="hero-cta-row">
@@ -1669,7 +1694,7 @@
           <h1 class="display-title" style="font-size:clamp(1.9rem,3.6vw,3rem);margin:14px 0 12px;" id="detailTitle" data-baddy-text>HorizonOLED Curved Spatial Display</h1>
           <p style="color:var(--ink-secondary);margin-bottom:20px;" id="detailShortDesc" data-baddy-text>Curved 1800R transparent-back OLED display with floating titanium acoustic pedestal and exposed logic board.</p>
 
-          <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:22px;">
+          <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px;margin-bottom:22px;">
             <span style="font-family:var(--font-display);font-size:2.3rem;font-weight:800;" id="detailPrice">$3,490</span>
             <span class="mono" style="text-decoration:line-through;color:var(--ink-secondary);font-size:1rem;" id="detailOldPrice">$3,890</span>
             <span class="badge-ultramarine" id="detailStock">IN STOCK // READY TO SHIP</span>
@@ -1972,7 +1997,7 @@
           nav_dashboard: 'SYSTEM DASHBOARD',
           cart_btn: 'CART',
           hero_badge: 'DROP 01 // TRANSPARENT CHASSIS ARCHITECTURE',
-          hero_title: 'NEO / LABS // ARCHITECTURAL TECH // DROP 01',
+          hero_title: 'NEO / LABS // ARCHI\u00ADTECTURAL TECH // DROP 01',
           hero_subtitle: 'Precision domestic robotics, modular acoustics, and transparent polycarbonate appliances engineered with exposed titanium internals.',
           hero_cta_primary: 'EXPLORE SPEC MATRIX',
           hero_cta_secondary: 'INSPECT NEO-01 CORE',
