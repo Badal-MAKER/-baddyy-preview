@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found — Baddy site builder</title>
+<meta name="description" content="This page does not exist on Baddy site builder. Open the home page, the template catalogue or the Help Center.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#f6fafd">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>:root{color-scheme:light;--ink:#0b0d12;--text:#2a3342;--link:#0b2f6b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(60% 70% at 0% 0%,#85bbee55 0%,#85bbee00 100%),radial-gradient(50% 70% at 100% 0%,#bde7b366 0%,#bde7b300 100%),#fff}
+a{color:var(--link);text-underline-offset:3px}
+:is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.bar,main{width:100%;max-width:72rem;margin:0 auto;padding-inline:max(16px,5vw)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;text-decoration:none}
+.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #0c142833;border-radius:999px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+main{flex:1;padding-block:48px 72px}
+.code{margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--text)}
+h1{margin:0 0 12px;font-size:clamp(30px,5vw,48px);line-height:1.15;letter-spacing:-.02em}
+p{max-width:40rem;color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.actions a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.primary{background:var(--ink);color:#fff}.secondary{border:1px solid #0c142833;color:var(--ink)}
+[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="bar">
+<a class="brand" href="/"><img src="/baddyy-mark.svg" width="32" height="32" alt="">Baddy site builder</a>
+<a class="lang" id="switch" href="#" lang="ru" hreflang="ru">Русский</a>
+</header>
+<main id="en">
+<p class="code">404</p>
+<h1>This page does not exist</h1>
+<p>The link may be outdated or mistyped. Everything you need is on the home page: templates with live demos, the editor and ZIP export.</p>
+<div class="actions"><a class="primary" href="/">Go to the home page</a><a class="secondary" href="/?view=templates">Browse templates</a><a class="secondary" href="/help/">Help Center</a></div>
+</main>
+<main id="ru" lang="ru" hidden>
+<p class="code">404</p>
+<h1>Такой страницы нет</h1>
+<p>Возможно, ссылка устарела или в адресе опечатка. Всё нужное — на главной: шаблоны с живыми демо, редактор и экспорт в ZIP.</p>
+<div class="actions"><a class="primary" href="/">На главную</a><a class="secondary" href="/?view=templates">Смотреть шаблоны</a><a class="secondary" href="/ru/help/">Центр помощи</a></div>
+</main>
+<script>
+(() => {
+  const en = document.getElementById('en'), ru = document.getElementById('ru'), sw = document.getElementById('switch');
+  const show = (lang) => {
+    const isRu = lang === 'ru';
+    en.hidden = isRu; ru.hidden = !isRu;
+    document.documentElement.lang = lang;
+    document.title = isRu ? 'Страница не найдена — Baddy site builder' : 'Page not found — Baddy site builder';
+    sw.textContent = isRu ? 'English' : 'Русский';
+    sw.lang = sw.hreflang = isRu ? 'en' : 'ru';
+  };
+  show(/^\/ru(\/|$)/.test(location.pathname) || /^(ru|uk|be|kk)/i.test(navigator.language) ? 'ru' : 'en');
+  sw.addEventListener('click', (e) => { e.preventDefault(); show(ru.hidden ? 'ru' : 'en'); });
+})();
+</script>
+</body>
+</html>
