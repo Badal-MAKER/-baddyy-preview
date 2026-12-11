@@ -446,6 +446,16 @@
      "sha256": "586260347cd68b380a77d6e95b09997d9a28f33be775e299e14b8d842aa6a064"
     }
    ]
+  },
+  {
+   "id": "aether-peak",
+   "siteEn": "2b42d25abe95ea33b7d3e649e612fcf01f4a4be2af3c6970ad9bc6b47b5e7203",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "44e627752d013128d86c1b46c25ca3553c50d859b9199bc7db06535ab8995650"
+    }
+   ]
   }
  ]
 }

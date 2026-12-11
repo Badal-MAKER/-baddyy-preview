@@ -1,0 +1,65 @@
+import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
+import { makeAetherRenderer, AETHER_VARIANT } from './render';
+import siteHtml from './site.html?raw';
+
+export const AETHER_ID = 'aether-peak';
+
+export const aetherPeak: TemplateInfo = {
+  id: AETHER_ID,
+  category: 'ecommerce',
+  name: { en: 'AETHER PEAK', ru: 'AETHER PEAK' },
+  description: {
+    en: 'Technical alpine & ski outerwear: storefront, catalogue, product page, tech lab and checkout — a complete single-file shop.',
+    ru: 'Техническая альпийская и лыжная экипировка: витрина, каталог, карточка товара, тех-лаборатория и оформление заказа — магазин в одном файле.',
+  },
+  exports: ['html', 'php'],
+  build: buildAetherPeak,
+};
+
+export function registerAetherPeak(): void {
+  if (SECTIONS.hero.variants.includes(AETHER_VARIANT)) return;
+  const previous = RENDERERS.hero;
+  const render = makeAetherRenderer(h, raw, siteHtml);
+  RENDERERS.hero = (section, ctx) => (section.variant === AETHER_VARIANT ? render(section, ctx) : previous(section, ctx));
+  SECTIONS.hero.variants.push(AETHER_VARIANT);
+  BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), AETHER_VARIANT]);
+}
+
+export function buildAetherPeak(options: { locales?: string[]; name?: string } = {}) {
+  if (!SECTIONS.hero.variants.includes(AETHER_VARIANT)) throw new Error('AETHER PEAK runtime is not registered yet');
+  // Одна секция hero с вариантом aether-peak: рендерер отдаёт разметку статического
+  // файла целиком, поэтому заголовок/подвал платформы отключены (noHeader + footer=null).
+  const site = buildTemplate(() => ({
+    id: AETHER_ID,
+    name: 'AETHER PEAK',
+    preset: 'midnight',
+    noHeader: true,
+    org: { type: 'Organization', name: 'AETHER PEAK', address: 'Jakarta, Indonesia' },
+    nav: [],
+    pages: [{
+      slug: '',
+      title: [
+        'AETHER PEAK — Technical Alpine & Ski Outerwear',
+        'AETHER PEAK — Техническая альпийская и лыжная экипировка',
+      ],
+      description: [
+        'AETHER PEAK — alpine technical apparel shop: 3L shells, down insulation, skis and expedition kits with cart and checkout.',
+        'AETHER PEAK — магазин технической альпийской одежды: 3L-куртки, пуховое утепление, лыжи и экспедиционные наборы с корзиной и оформлением заказа.',
+      ],
+      sections: [['hero', { variant: AETHER_VARIANT }]],
+    }],
+    themePatch: {
+      colors: {
+        background: '#0F172A',
+        surface: '#1E293B',
+        text: '#F8FAFC',
+        primary: '#7C3AED',
+        accent: '#CCFF00',
+        secondary: '#1E293B',
+        muted: '#94A3B8',
+      },
+    },
+  }), options);
+  site.layout.footer = null;
+  return site;
+}

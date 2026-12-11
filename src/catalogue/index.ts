@@ -7,6 +7,7 @@ import { fieldstandExhibits, gridformEnergy } from './b2b-projects';
 import { auraStudio } from './aura-studio';
 import { novaFlow, registerNovaFlow } from './b2b2026/nova-flow';
 import { forgeline, registerForgeline } from './b2b2026/forgeline';
+import { aetherPeak } from './aether-peak';
 import { propertyTemplates } from './property';
 import { volumeStudio } from './volume';
 import { registerVector, vectorTemplate } from './vector';
@@ -90,6 +91,13 @@ export function installCatalogue(): void {
     if (existing >= 0) list.splice(existing, 1);
     const first = list.findIndex((item) => item.category === tpl.category);
     list.splice(first < 0 ? list.length : first, 0, tpl);
+  }
+  // AETHER PEAK — статический альпийский магазин первым в ecommerce.
+  {
+    const existing = list.findIndex((item) => item.id === aetherPeak.id);
+    if (existing >= 0) list.splice(existing, 1);
+    const first = list.findIndex((item) => item.category === aetherPeak.category);
+    list.splice(first < 0 ? list.length : first, 0, aetherPeak);
   }
   for (const type of SECTION_TYPES) {
     const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));
