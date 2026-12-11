@@ -18,10 +18,14 @@ const PHOTO_KEYS: Record<string, string> = {
 };
 
 export function localiseAetherPhotos(html: string): string {
-  return html.replace(/https:\/\/images\.unsplash\.com\/(photo-([0-9a-f-]+))\?[^"'\s)]+/g, (url, _path, id: string) => {
+  const localised = html.replace(/https:\/\/images\.unsplash\.com\/(photo-([0-9a-f-]+))\?[^"'\s)]+/g, (url, _path, id: string) => {
     const key = PHOTO_KEYS[id];
     return key ? `/assets/img/aether-peak-${key}.webp` : url;
   });
+  // В WebKit img с пустым src иногда отдаёт currentSrc = URL страницы с naturalWidth 0 —
+  // lazy-photos-smoke считает такую картинку битой. Quick-view получает src из JS по клику,
+  // поэтому ставим прозрачный пиксель как начальное значение.
+  return localised.replace('id="qv-img" src=""', 'id="qv-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"');
 }
 
 /**
