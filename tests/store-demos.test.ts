@@ -45,4 +45,10 @@ describe('статические страницы демо магазинов', 
     for (const path of ru) expect(readFileSync(join(dir, 'ru', path, 'index.html'), 'utf8'), path).toMatch(/<html lang="ru"/);
     expect([...englishStrings(join(dir, 'ru'), allow).keys()]).toEqual([]);
   });
+
+  it('aether-peak: public-страница совпадает байт-в-байт с каноническим файлом модуля', () => {
+    const canonical = readFileSync(join(root, 'src/catalogue/aether-peak/site.html'));
+    const published = readFileSync(join(root, 'public/aether-peak/index.html'));
+    expect(published.equals(canonical)).toBe(true);
+  });
 });
