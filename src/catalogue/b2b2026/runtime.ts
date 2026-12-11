@@ -11,9 +11,8 @@ import styles from './styles.css.txt?raw';
 const script = leadClient + '\n;(() => {' + browser + '\n})();';
 
 /** Собрать рантайм одного B2B-шаблона. */
-export function makeB2BRuntime(spec: B2BSpec, photoData?: Record<string, string>) {
+export function makeB2BRuntime(spec: B2BSpec) {
   const VARIANT = spec.id;
-  const css = styles + (spec.extraCss ? '\n' + spec.extraCss : '');
 
   const buildB2X: TemplateInfo['build'] = (options) => {
     const first = options?.locales?.[0] === 'ru' ? 'ru' : 'en';
@@ -30,14 +29,12 @@ export function makeB2BRuntime(spec: B2BSpec, photoData?: Record<string, string>
             { key: 'icon', label: L('Icon (emoji)', 'Иконка (эмодзи)'), type: 'text', localized: false, required: false },
             { key: 'tags', label: L('Tags (| separated)', 'Теги (через |)'), type: 'text', localized: true, required: false },
             { key: 'price', label: L('Price, RUB', 'Цена, ₽'), type: 'number', localized: false, required: false },
-            ...(serviceSec.rows.some(r => r.photo) ? [{ key: 'photo', label: L('Photo key', 'Ключ фото'), type: 'text' as const, localized: false, required: false }] : []),
           ],
           items: serviceSec.rows.map((row, i) => ({
             id: 'service-' + (i + 1), slug: 'service-' + (i + 1), draft: false,
             data: {
               title: L(row.title[0], row.title[1]), summary: L(row.summary[0], row.summary[1]),
               icon: row.icon, tags: L(row.tags[0], row.tags[1]), price: row.price,
-              ...(row.photo ? { photo: row.photo } : {}),
             },
           })),
         });
@@ -53,14 +50,12 @@ export function makeB2BRuntime(spec: B2BSpec, photoData?: Record<string, string>
             { key: 'metric', label: L('Metric badge', 'Бейдж метрики'), type: 'text', localized: true, required: false },
             { key: 'title', label: L('Title', 'Название'), type: 'text', localized: true, required: false },
             { key: 'summary', label: L('Summary', 'Описание'), type: 'text', localized: true, required: false },
-            ...(casesSec.rows.some(r => r.photo) ? [{ key: 'photo', label: L('Photo key', 'Ключ фото'), type: 'text' as const, localized: false, required: false }] : []),
           ],
           items: casesSec.rows.map((row, i) => ({
             id: 'case-' + (i + 1), slug: 'case-' + (i + 1), draft: false,
             data: {
               cat: row.cat, catLabel: L(row.catLabel[0], row.catLabel[1]), metric: L(row.metric[0], row.metric[1]),
               title: L(row.title[0], row.title[1]), summary: L(row.summary[0], row.summary[1]),
-              ...(row.photo ? { photo: row.photo } : {}),
             },
           })),
         });
@@ -155,20 +150,13 @@ export function makeB2BRuntime(spec: B2BSpec, photoData?: Record<string, string>
       };
     }, { ...options, locales: [first, first === 'ru' ? 'en' : 'ru'] });
     site.layout.footer = null;
-    if (photoData) {
-      for (const key of Object.keys(spec.photos ?? {})) {
-        const data = photoData[key];
-        if (data) site.assets.push({ path: '/assets/img/' + spec.id + '-' + key + '.webp', mime: 'image/webp', data });
-      }
-      if (spec.heroPhoto) site.seo.ogImage = '/assets/img/' + spec.id + '-' + spec.heroPhoto + '.webp';
-    }
     return site;
   };
 
   function registerB2XTemplates() {
     if (SECTIONS.hero.variants.includes(VARIANT)) return;
     const previous = RENDERERS.hero;
-    const render = makeB2BRenderer(h, raw, css, script, spec, B2B_RATE);
+    const render = makeB2BRenderer(h, raw, styles, script, spec, B2B_RATE);
     RENDERERS.hero = (section, ctx) => section.variant === VARIANT ? render(section, ctx) : previous(section, ctx);
     SECTIONS.hero.variants.splice(1, 0, VARIANT);
     SECTIONS.hero.fields.push(
@@ -196,9 +184,9 @@ export function makeB2BRuntime(spec: B2BSpec, photoData?: Record<string, string>
     }
     files.set('lib/core/sections/' + spec.id + '.mjs', "import { h, raw } from '../render/vnode';\nexport const render" + pascalId + "Template = (" + makeB2BRenderer.toString() + ")(h, raw, '', '', " + JSON.stringify(spec) + ", " + B2B_RATE + ");\n");
     files.set('lib/core/sections/' + spec.id + '.d.mts', "import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function render" + pascalId + "Template(s: Section, ctx: RenderCtx): VNode;\n");
-    const gcss = files.get('app/globals.css');
+    const css = files.get('app/globals.css');
     const js = files.get('public/site.js');
-    if (typeof gcss !== 'string' || !gcss.includes('b2b-tier')) files.set('app/globals.css', (typeof gcss === 'string' ? gcss : '') + '\n' + css);
+    if (typeof css !== 'string' || !css.includes('b2b-tier')) files.set('app/globals.css', (typeof css === 'string' ? css : '') + '\n' + styles);
     if (typeof js !== 'string' || !js.includes('data-b2b-burger')) files.set('public/site.js', (typeof js === 'string' ? js : '') + '\n;' + script);
   }
 

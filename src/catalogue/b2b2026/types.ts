@@ -12,11 +12,10 @@ export interface B2BPalette {
   muted: string;
 }
 
-export type B2BHeroVisual = 'dashboard' | 'editorial' | 'plant' | 'network' | 'photo';
+export type B2BHeroVisual = 'dashboard' | 'editorial' | 'plant' | 'network';
 
-/** photo — ключ фото пака (spec.photos); price 0 — цена не показывается (договорные услуги). */
-export interface B2BServiceRow { icon: string; title: L; summary: L; tags: L; price: number; photo?: string }
-export interface B2BCaseRow { cat: string; catLabel: L; metric: L; title: L; summary: L; photo?: string }
+export interface B2BServiceRow { icon: string; title: L; summary: L; tags: L; price: number }
+export interface B2BCaseRow { cat: string; catLabel: L; metric: L; title: L; summary: L }
 export interface B2BCaseFilter { key: string; label: L }
 export interface B2BCalcModule { icon: string; title: L; note: L; price: number }
 export interface B2BCalcPace { mult: number; label: L; days: L }
@@ -78,11 +77,6 @@ export interface B2BSpec {
   palette: B2BPalette;
   dark?: boolean;
   heroVisual: B2BHeroVisual;
-  /** Фото пака: ключ → подпись (alt). Файлы: /assets/img/<id>-<ключ>.webp. Нужны для heroVisual 'photo' и row.photo. */
-  photos?: Record<string, L>;
-  heroPhoto?: string;
-  /** Дополнительный CSS пака (добавляется после общих стилей; другие паки не затрагивает). */
-  extraCss?: string;
   brandShort: string;
   /** Навигация: label + абсолютный путь (/services). Home — '/'. */
   nav: { label: L; href: string }[];

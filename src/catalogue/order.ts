@@ -4,7 +4,6 @@
 export const CATALOGUE_ORDER: readonly string[] = [
   'b2b-nova-flow',
   'b2b-forgeline',
-  'b2b-vutal',
   'b2b-meridian-commodities',
   'flagship-alloy',
   'flagship-coldspan',

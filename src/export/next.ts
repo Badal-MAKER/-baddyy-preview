@@ -8,7 +8,6 @@ import { addB2bProjectsToNext } from '../catalogue/b2b-projects';
 import { addAuraStudioToNext } from '../catalogue/aura-studio';
 import { addNovaFlowToNext } from '../catalogue/b2b2026/nova-flow';
 import { addForgelineToNext } from '../catalogue/b2b2026/forgeline';
-import { addVutalToNext } from '../catalogue/b2b2026/vutal';
 import { addVolumeToNext } from '../catalogue/volume';
 import { addTradeToNext } from '../catalogue/trade';
 import { addLearnifyToNext } from '../catalogue/learnify';
@@ -126,7 +125,6 @@ export function exportNext(site: Site, opts: ExportOptions): ExportResult {
   addAuraStudioToNext(files, site);
   if (site.meta.templateId === 'b2b-nova-flow') addNovaFlowToNext(files);
   if (site.meta.templateId === 'b2b-forgeline') addForgelineToNext(files);
-  if (site.meta.templateId === 'b2b-vutal') addVutalToNext(files);
   addPropertyTemplatesToNext(files, site);
   addForgefieldToNext(files, site);
   addFieldStandardToNext(files, site);
