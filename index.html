@@ -19,6 +19,7 @@
     <div id="root"></div>
     <main id="baddyy-startup">
       <span class="baddyy-brand-window" style="--baddyy-brand-width:210px"><img src="./baddyy-brand.jpg" width="2752" height="1536" alt="Baddy site builder"></span>
+      <h1 id="baddyy-startup-title">Baddy site builder: website templates, live demos and ZIP export</h1>
       <p id="baddyy-startup-status" role="status">Opening Baddy site builder…</p>
       <p id="baddyy-startup-retry" hidden><a href="./">Повторить загрузку / Retry</a></p>
     </main>
@@ -28,10 +29,11 @@
         const status = document.getElementById('baddyy-startup-status');
         if (!en) {
           status.textContent = 'Открываем Baddy site builder…';
+          document.getElementById('baddyy-startup-title').textContent = 'Baddy site builder: шаблоны сайтов, живые демо и экспорт в ZIP';
           document.documentElement.lang = 'ru';
         }
         setTimeout(() => {
-          if (document.getElementById('root').hasChildNodes()) return;
+          if (document.getElementById('root').hasChildNodes() || !document.getElementById('baddyy-startup')) return;
           status.textContent = en ? 'Baddy site builder is taking longer to open.' : 'Baddy site builder открывается дольше обычного.';
           document.getElementById('baddyy-startup-retry').hidden = false;
         }, 6000);
@@ -54,6 +56,9 @@
             heading.replaceChildren(logo.content.cloneNode(true));
           }
         }
+        // The loading screen goes once the app has rendered: the app has its own h1.
+        const dropStartup = () => { if (root.hasChildNodes()) document.getElementById('baddyy-startup')?.remove(); };
+        new MutationObserver(dropStartup).observe(root, { childList: true });
         new MutationObserver(mountLogo).observe(root, { childList: true, subtree: true, characterData: true });
         mountLogo();
       })();

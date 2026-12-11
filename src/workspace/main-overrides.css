@@ -2,6 +2,7 @@
 #baddyy-startup{display:grid;justify-content:center;align-content:center;min-height:100dvh;padding:24px;text-align:center;font:16px/1.5 system-ui,sans-serif}
 #baddyy-startup img{display:block;margin:0 auto 12px}
 #baddyy-startup a{color:#174dcc}
+#baddyy-startup h1{margin:0 0 6px;font-size:18px;font-weight:600;line-height:1.35;max-width:32rem}
 #root:not(:empty) ~ #baddyy-startup{display:none}
 #root [role=dialog]:has([data-project-delete]) button{touch-action:manipulation}
 #root [role=dialog]:has([data-project-delete]) .sticky{background:#fff;backdrop-filter:none}
