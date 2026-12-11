@@ -1,0 +1,30 @@
+import type { VNode } from '../../core/render/vnode';
+import type { Section } from '../../core/schema';
+import type { RenderCtx } from '../../core/render/context';
+
+export const VIBE_CART_VARIANT = 'vibe-cart';
+
+// Фото лежат рядом со страницей (images/<key>.webp) в public/vibe-cart/; в редакторе и экспорте
+// они подменяются на /assets/img/vibe-cart-<key>.webp, байты кладутся в site.assets (runtime.ts).
+export function localiseVibeCartPhotos(html: string): string {
+  return html.replaceAll('images/', '/assets/img/vibe-cart-');
+}
+
+/**
+ * Рендерер секции hero для VIBE CART: разметка берётся из канонического файла `site.html`
+ * (те же байты, что в public/vibe-cart/index.html) и вставляется без изменений — стили со
+ * встроенными шрифтами и всё тело документа со скриптом. Внешних запросов нет.
+ */
+export function makeVibeCartRenderer(h: unknown, raw: unknown, siteHtml: string) {
+  const html = localiseVibeCartPhotos(siteHtml);
+  const style = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+  const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
+  const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
+  const trusted = raw as (s: string) => VNode;
+  return function renderVibeCartSection(_section: Section, _ctx: RenderCtx): VNode {
+    return el('div', { id: 'vibe-cart' }, [
+      style ? el('style', {}, [trusted(style)]) : null,
+      trusted(body),
+    ]) as VNode;
+  };
+}

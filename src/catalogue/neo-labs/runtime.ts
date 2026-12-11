@@ -1,0 +1,52 @@
+import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
+import { makeNeoLabsRenderer, NEO_LABS_VARIANT } from './render';
+import { photos } from './photos.js';
+import siteHtml from './site.html?raw';
+
+export const neoLabs: TemplateInfo = {
+  id: 'neo-labs',
+  category: 'ecommerce',
+  name: { en: 'NEO / LABS', ru: 'NEO / LABS' },
+  description: {
+    en: "Architectural transparent-chassis tech store: storefront, interactive spec-matrix catalogue, product page with exploded view, checkout and owner dashboard.",
+    ru: "Магазин техники в прозрачных корпусах в архитектурном стиле: витрина, интерактивный каталог с фильтрами, карточка с послойной схемой, оформление заказа и панель владельца.",
+  },
+  exports: ['html', 'php'],
+  build: buildNeoLabs,
+};
+
+export function registerNeoLabs(): void {
+  if (SECTIONS.hero.variants.includes(NEO_LABS_VARIANT)) return;
+  const previous = RENDERERS.hero;
+  const render = makeNeoLabsRenderer(h, raw, siteHtml);
+  RENDERERS.hero = (section, ctx) => (section.variant === NEO_LABS_VARIANT ? render(section, ctx) : previous(section, ctx));
+  SECTIONS.hero.variants.push(NEO_LABS_VARIANT);
+  BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), NEO_LABS_VARIANT]);
+}
+
+export function buildNeoLabs(options: { locales?: string[]; name?: string } = {}) {
+  if (!SECTIONS.hero.variants.includes(NEO_LABS_VARIANT)) throw new Error('NEO / LABS runtime is not registered yet');
+  // Одна секция hero с вариантом neo-labs: рендерер отдаёт разметку статического файла целиком,
+  // поэтому заголовок/подвал платформы отключены (noHeader + footer=null) — как у AETHER PEAK.
+  const site = buildTemplate(() => ({
+    id: 'neo-labs',
+    name: 'NEO / LABS',
+    preset: 'midnight',
+    noHeader: true,
+    org: { type: 'Organization', name: 'NEO / LABS', address: 'Jakarta, Indonesia' },
+    nav: [],
+    pages: [{
+      slug: '',
+      title: ["NEO / LABS — Architectural Tech, Transparent Chassis", "NEO / LABS — архитектурная техника в прозрачных корпусах"],
+      description: ["NEO / LABS — store for transparent-chassis home robotics, modular audio and smart appliances with spec matrix, cart and checkout.", "NEO / LABS — магазин домашней робототехники, модульного аудио и умной техники в прозрачных корпусах: матрица характеристик, корзина и оформление заказа."],
+      sections: [['hero', { variant: NEO_LABS_VARIANT }]],
+    }],
+    themePatch: {
+      colors: {"background": "#F4F3EF", "surface": "#FFFFFF", "text": "#0B0B0B", "primary": "#FF3B1F", "accent": "#D4FF3A", "secondary": "#FFFFFF", "muted": "#5C5C5C"},
+    },
+  }), options);
+  site.layout.footer = null;
+  for (const [key, data] of Object.entries(photos))
+    site.assets.push({ path: '/assets/img/neo-labs-' + key + '.webp', mime: 'image/webp', data });
+  return site;
+}

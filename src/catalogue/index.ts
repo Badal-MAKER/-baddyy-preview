@@ -8,6 +8,8 @@ import { auraStudio } from './aura-studio';
 import { novaFlow, registerNovaFlow } from './b2b2026/nova-flow';
 import { forgeline, registerForgeline } from './b2b2026/forgeline';
 import { aetherPeak } from './aether-peak';
+import { vibeCart } from './vibe-cart';
+import { neoLabs } from './neo-labs';
 import { propertyTemplates } from './property';
 import { volumeStudio } from './volume';
 import { registerVector, vectorTemplate } from './vector';
@@ -98,6 +100,13 @@ export function installCatalogue(): void {
     if (existing >= 0) list.splice(existing, 1);
     const first = list.findIndex((item) => item.category === aetherPeak.category);
     list.splice(first < 0 ? list.length : first, 0, aetherPeak);
+  }
+  // VIBE CART и NEO / LABS — статические магазины сразу после AETHER PEAK в ecommerce.
+  for (const tpl of [neoLabs, vibeCart]) {
+    const existing = list.findIndex((item) => item.id === tpl.id);
+    if (existing >= 0) list.splice(existing, 1);
+    const anchor = list.findIndex((item) => item.id === aetherPeak.id);
+    list.splice(anchor + 1, 0, tpl);
   }
   for (const type of SECTION_TYPES) {
     const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));

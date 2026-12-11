@@ -1,0 +1,30 @@
+import type { VNode } from '../../core/render/vnode';
+import type { Section } from '../../core/schema';
+import type { RenderCtx } from '../../core/render/context';
+
+export const NEO_LABS_VARIANT = 'neo-labs';
+
+// Фото лежат рядом со страницей (images/<key>.webp) в public/neo-labs/; в редакторе и экспорте
+// они подменяются на /assets/img/neo-labs-<key>.webp, байты кладутся в site.assets (runtime.ts).
+export function localiseNeoLabsPhotos(html: string): string {
+  return html.replaceAll('images/', '/assets/img/neo-labs-');
+}
+
+/**
+ * Рендерер секции hero для NEO / LABS: разметка берётся из канонического файла `site.html`
+ * (те же байты, что в public/neo-labs/index.html) и вставляется без изменений — стили со
+ * встроенными шрифтами и всё тело документа со скриптом. Внешних запросов нет.
+ */
+export function makeNeoLabsRenderer(h: unknown, raw: unknown, siteHtml: string) {
+  const html = localiseNeoLabsPhotos(siteHtml);
+  const style = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+  const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
+  const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
+  const trusted = raw as (s: string) => VNode;
+  return function renderNeoLabsSection(_section: Section, _ctx: RenderCtx): VNode {
+    return el('div', { id: 'neo-labs' }, [
+      style ? el('style', {}, [trusted(style)]) : null,
+      trusted(body),
+    ]) as VNode;
+  };
+}

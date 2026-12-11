@@ -46,6 +46,18 @@ describe('статические страницы демо магазинов', 
     expect([...englishStrings(join(dir, 'ru'), allow).keys()]).toEqual([]);
   });
 
+  it('vibe-cart: public-страница совпадает байт-в-байт с каноническим файлом модуля', () => {
+    const canonical = readFileSync(join(root, 'src/catalogue/vibe-cart/site.html'));
+    const published = readFileSync(join(root, 'public/vibe-cart/index.html'));
+    expect(published.equals(canonical)).toBe(true);
+  });
+
+  it('neo-labs: public-страница совпадает байт-в-байт с каноническим файлом модуля', () => {
+    const canonical = readFileSync(join(root, 'src/catalogue/neo-labs/site.html'));
+    const published = readFileSync(join(root, 'public/neo-labs/index.html'));
+    expect(published.equals(canonical)).toBe(true);
+  });
+
   it('aether-peak: public-страница совпадает байт-в-байт с каноническим файлом модуля', () => {
     const canonical = readFileSync(join(root, 'src/catalogue/aether-peak/site.html'));
     const published = readFileSync(join(root, 'public/aether-peak/index.html'));

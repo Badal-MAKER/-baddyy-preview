@@ -70,6 +70,12 @@
  "aether-peak": [
   "src/catalogue/aether-peak/aether-photos.js"
  ],
+ "vibe-cart": [
+  "src/catalogue/vibe-cart/photos.js"
+ ],
+ "neo-labs": [
+  "src/catalogue/neo-labs/photos.js"
+ ],
  "shop-street-pulse": [
   "src/catalogue/collection/photos.js"
  ],
