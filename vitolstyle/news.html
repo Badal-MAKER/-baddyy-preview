@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новости и аналитика — VitolStyle</title>
+<meta name="description" content="Последние новости компании, исследования рынков нефти и газа, ESG-отчёты и аналитика.">
+<meta name="theme-color" content="#141440">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e63950'/%3E%3Cstop offset='1' stop-color='%23ec4fa0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VitolStyle">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Новости и аналитика — VitolStyle">
+<meta property="og:description" content="Последние новости компании, исследования рынков нефти и газа, ESG-отчёты и аналитика.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Новости и аналитика — VitolStyle">
+<meta name="twitter:description" content="Последние новости компании, исследования рынков нефти и газа, ESG-отчёты и аналитика.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&q=80">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="news">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header header--transparent" id="header">
+  <div class="header__inner">
+    <a href="index.html" class="header__logo" aria-label="VitolStyle — на главную"><span class="header__logo-badge" aria-hidden="true">V</span> VitolStyle</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html" class="nav__link" data-page-link="home">Главная</a>
+      <a href="about.html" class="nav__link" data-page-link="about">О компании</a>
+      <a href="what-we-do.html" class="nav__link" data-page-link="what">Направления</a>
+      <a href="esg.html" class="nav__link" data-page-link="esg">ESG</a>
+      <a href="careers.html" class="nav__link" data-page-link="careers">Карьера</a>
+      <a href="news.html" class="nav__link" data-page-link="news">Новости</a>
+      <a href="contact.html" class="nav__link" data-page-link="contact">Контакты</a>
+    </nav>
+    <div class="header__actions"><a href="contact.html" class="btn btn--primary btn--sm header__cta">Связаться</a></div>
+    <button class="hamburger" id="hamburger" aria-label="Меню" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" data-page-link="home">Главная</a>
+  <a href="about.html" data-page-link="about">О компании</a>
+  <a href="what-we-do.html" data-page-link="what">Направления</a>
+  <a href="esg.html" data-page-link="esg">ESG</a>
+  <a href="careers.html" data-page-link="careers">Карьера</a>
+  <a href="news.html" data-page-link="news">Новости</a>
+  <a href="contact.html" data-page-link="contact">Контакты</a>
+</div>
+<main id="main">
+<!-- ==================== NEWS ==================== -->
+<section class="page-hero" id="news">
+  <div class="orb orb--2"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span class="sep">/</span><span>Новости</span></div>
+    <h1 class="page-hero__title reveal">Новости и аналитика</h1>
+    <p class="page-hero__subtitle reveal reveal-delay-1">Последние новости, исследования и аналитические материалы от нашей команды.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar reveal" data-filter-group data-filter-target="#news-grid">
+      <button class="filter-chip active" data-filter="all">Все</button>
+      <button class="filter-chip" data-filter="news">Новости</button>
+      <button class="filter-chip" data-filter="insight">Аналитика</button>
+      <button class="filter-chip" data-filter="report">Отчёты</button>
+    </div>
+    <div class="grid grid--3" id="news-grid">
+      <article class="news-card reveal" data-category="news">
+        <div class="news-card__img"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80" alt="Терминал" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" decoding="async"></div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="news-card__tag">Новости</span><span>10 Дек 2026</span></div>
+          <h3 class="news-card__title">VitolStyle завершает приобретение Noble Group</h3>
+          <p class="news-card__excerpt">Сделка расширяет присутствие компании в сырьевых рынках Азии и укрепляет позиции в металлах.</p>
+          <a href="#" class="news-card__link">Читать →</a>
+        </div>
+      </article>
+      <article class="news-card reveal reveal-delay-1" data-category="insight">
+        <div class="news-card__img"><img src="https://images.unsplash.com/photo-1611270629569-8b357cb88da9?w=800&q=80" alt="Газ" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" decoding="async"></div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="news-card__tag">Аналитика</span><span>5 Дек 2026</span></div>
+          <h3 class="news-card__title">Почему углеродному рынку Европы нужен предохранительный клапан</h3>
+          <p class="news-card__excerpt">ЕС следует рассмотреть временный механизм для ETS, который смягчит давление без ослабления климатических целей.</p>
+          <a href="#" class="news-card__link">Читать →</a>
+        </div>
+      </article>
+      <article class="news-card reveal reveal-delay-2" data-category="news">
+        <div class="news-card__img"><img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=800&q=80" alt="СПГ" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" decoding="async"></div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="news-card__tag">Новости</span><span>28 Ноя 2026</span></div>
+          <h3 class="news-card__title">20-летний контракт на поставку СПГ из проекта Delfin FLNG</h3>
+          <p class="news-card__excerpt">Компания подписала долгосрочное соглашение о поставке 0.5 млн тонн СПГ в год.</p>
+          <a href="#" class="news-card__link">Читать →</a>
+        </div>
+      </article>
+      <article class="news-card reveal" data-category="insight">
+        <div class="news-card__img"><img src="https://images.unsplash.com/photo-1548337138-e87d889cc369?w=800&q=80" alt="НПЗ" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" decoding="async"></div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="news-card__tag">Аналитика</span><span>20 Ноя 2026</span></div>
+          <h3 class="news-card__title">Как сделать регулирование метана работающим для импортёров</h3>
+          <p class="news-card__excerpt">Новые правила ЕС по метану создают возможности и вызовы для глобальных энергетических компаний.</p>
+          <a href="#" class="news-card__link">Читать →</a>
+        </div>
+      </article>
+      <article class="news-card reveal reveal-delay-1" data-category="report">
+        <div class="news-card__img"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800&q=80" alt="Отчёт" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" decoding="async"></div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="news-card__tag">Отчёты</span><span>15 Ноя 2026</span></div>
+          <h3 class="news-card__title">Долгосрочный прогноз спроса на нефть обновлён</h3>
+          <p class="news-card__excerpt">Анализ ключевых факторов, формирующих глобальный спрос на нефть в ближайшие десятилетия.</p>
+          <a href="#" class="news-card__link">Читать →</a>
+        </div>
+      </article>
+      <article class="news-card reveal reveal-delay-2" data-category="news">
+        <div class="news-card__img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="ВИЭ" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" decoding="async"></div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="news-card__tag">Новости</span><span>10 Ноя 2026</span></div>
+          <h3 class="news-card__title">Инвестиции в возобновляемую энергию достигли $2 млрд</h3>
+          <p class="news-card__excerpt">Компания увеличила портфель ВИЭ-проектов в Европе и Северной Америке.</p>
+          <a href="#" class="news-card__link">Читать →</a>
+        </div>
+      </article>
+      <article class="news-card reveal" data-category="insight">
+        <div class="news-card__img"><img src="https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=800&q=80" alt="Энергосистема" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" decoding="async"></div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="news-card__tag">Аналитика</span><span>1 Ноя 2026</span></div>
+          <h3 class="news-card__title">Будущее газа в энергопереходе</h3>
+          <p class="news-card__excerpt">Роль природного газа в обеспечении надёжности энергосистем в условиях роста ВИЭ.</p>
+          <a href="#" class="news-card__link">Читать →</a>
+        </div>
+      </article>
+      <article class="news-card reveal reveal-delay-1" data-category="report">
+        <div class="news-card__img"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800&q=80" alt="ESG отчёт" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" decoding="async"></div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="news-card__tag">Отчёты</span><span>25 Окт 2026</span></div>
+          <h3 class="news-card__title">ESG-отчёт 2025: ключевые результаты</h3>
+          <p class="news-card__excerpt">Обзор достижений в области устойчивого развития за 2025 год.</p>
+          <a href="#" class="news-card__link">Читать →</a>
+        </div>
+      </article>
+      <article class="news-card reveal reveal-delay-2" data-category="news">
+        <div class="news-card__img"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80" alt="Офис" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" decoding="async"></div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="news-card__tag">Новости</span><span>20 Окт 2026</span></div>
+          <h3 class="news-card__title">Открытие нового офиса в Токио</h3>
+          <p class="news-card__excerpt">Расширение присутствия в Азиатско-Тихоокеанском регионе.</p>
+          <a href="#" class="news-card__link">Читать →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo"><span class="header__logo-badge">V</span> VitolStyle</div>
+        <p class="footer__desc">Глобальная энергетическая и товарная компания. Каждый день мы поставляем энергию по всему миру — безопасно, ответственно, эффективно.</p>
+      </div>
+      <div><h4 class="footer__heading">Компания</h4><ul class="footer__links"><li><a href="about.html">О нас</a></li><li><a href="careers.html">Команда</a></li><li><a href="esg.html">ESG</a></li></ul></div>
+      <div><h4 class="footer__heading">Направления</h4><ul class="footer__links"><li><a href="what-we-do.html">Нефть</a></li><li><a href="what-we-do.html">Газ и СПГ</a></li><li><a href="what-we-do.html">Электроэнергия</a></li><li><a href="what-we-do.html">Углерод</a></li></ul></div>
+      <div><h4 class="footer__heading">Карьера</h4><ul class="footer__links"><li><a href="careers.html">Вакансии</a></li><li><a href="careers.html">Культура</a></li></ul></div>
+      <div><h4 class="footer__heading">Ресурсы</h4><ul class="footer__links"><li><a href="news.html">Новости</a></li><li><a href="news.html">Аналитика</a></li><li><a href="contact.html">Контакты</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 VitolStyle. Все права защищены.</span>
+      <div class="footer__social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Twitter">𝕏</a><a href="#" aria-label="YouTube">▶</a></div>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
