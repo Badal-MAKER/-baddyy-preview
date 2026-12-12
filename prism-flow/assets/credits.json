@@ -1,0 +1,45 @@
+{
+  "images": [
+    {
+      "file": "assets/hero-canvas.webp",
+      "source": "User attachment IMG_8321.jpeg",
+      "license": "User-supplied statement: Commercial use permitted for Baddy Site Builder templates",
+      "width": 2688,
+      "height": 1512,
+      "conversion": "WebP quality 95; native dimensions retained; no cropping or upscaling"
+    },
+    {
+      "file": "assets/module-media.webp",
+      "source": "User attachment IMG_8322.jpeg",
+      "license": "User-supplied statement: Commercial use permitted for Baddy Site Builder templates",
+      "width": 2304,
+      "height": 1728,
+      "conversion": "WebP quality 95; native dimensions retained; no cropping or upscaling"
+    },
+    {
+      "file": "assets/module-ai.webp",
+      "source": "User attachment IMG_8323.jpeg",
+      "license": "User-supplied statement: Commercial use permitted for Baddy Site Builder templates",
+      "width": 2304,
+      "height": 1728,
+      "conversion": "WebP quality 95; native dimensions retained; no cropping or upscaling"
+    },
+    {
+      "file": "assets/module-publish.webp",
+      "source": "User attachment IMG_8324.jpeg",
+      "license": "User-supplied statement: Commercial use permitted for Baddy Site Builder templates",
+      "width": 2304,
+      "height": 1728,
+      "conversion": "WebP quality 95; native dimensions retained; no cropping or upscaling"
+    }
+  ],
+  "fonts": [
+    {
+      "file": "assets/site-sans.woff2",
+      "family": "DejaVu Sans (CSS alias: PrismSans)",
+      "source": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "license": "Bitstream Vera License; DejaVu changes are public domain; see fonts-LICENSE.txt",
+      "conversion": "Full regular font converted to WOFF2 using fontTools and Brotli; Latin and Cyrillic glyphs verified; not a variable font"
+    }
+  ]
+}

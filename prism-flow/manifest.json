@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "prism-flow",
+  "slug": "prism-flow",
+  "version": "1.1.0",
+  "root": "#prism-flow",
+  "name": {
+    "en": "PRISM FLOW",
+    "ru": "PRISM FLOW — визуальная SaaS-платформа"
+  },
+  "description": {
+    "en": "Visual workflow SaaS: pipeline inspector, searchable modules, workspace plans, ROI simulator and local demo activation.",
+    "ru": "Визуальная SaaS-платформа: инспектор процессов, поиск модулей, тарифы, калькулятор экономии и локальная демо-активация."
+  },
+  "category": "saas",
+  "entry": "index.html",
+  "locales": [
+    "en",
+    "ru"
+  ],
+  "defaultLocale": "en",
+  "navigation": "hash",
+  "views": [
+    {
+      "id": "home",
+      "route": "#/home",
+      "title": {
+        "en": "Platform",
+        "ru": "Платформа"
+      }
+    },
+    {
+      "id": "catalog",
+      "route": "#/catalog",
+      "title": {
+        "en": "Modules",
+        "ru": "Модули"
+      }
+    },
+    {
+      "id": "product",
+      "route": "#/product/ingest-studio",
+      "title": {
+        "en": "Module Detail",
+        "ru": "Карточка модуля"
+      }
+    },
+    {
+      "id": "about",
+      "route": "#/about",
+      "title": {
+        "en": "ROI & Architecture",
+        "ru": "ROI и архитектура"
+      }
+    },
+    {
+      "id": "contact",
+      "route": "#/contact",
+      "title": {
+        "en": "Book Demo",
+        "ru": "Заказать демо"
+      }
+    }
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "assetsDir": "assets",
+  "assets": [
+    "assets/hero-canvas.webp",
+    "assets/module-media.webp",
+    "assets/module-ai.webp",
+    "assets/module-publish.webp",
+    "assets/site-sans.woff2"
+  ],
+  "offline": false,
+  "demoOnly": true
+}
