@@ -60,7 +60,7 @@ export function stageSite({ root, main, out, clean = true }) {
         .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline|priboy-restaurant|vector-b2b)')*\]\.includes\(id\)/,
           "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b'].includes(id)")
         // Templates added after the last fingerprint update stay out of the legacy fingerprint.
-        .replace(/'shop-street-pulse'\]\.includes\(id\)/, "'shop-street-pulse','vibe-cart','neo-labs','botanical-alchemy'].includes(id)")
+        .replace(/'shop-street-pulse'(?:,'[\w-]+')*\]\.includes\(id\)/, "'shop-street-pulse','vibe-cart','neo-labs','botanical-alchemy'].includes(id)")
         // History restoration can move focus between selectText and sequential typing.
         .replace(/await search\.selectText\(\);\s+await search\.pressSequentially\('definitely-no-such-template'\);/,
           "await search.fill('definitely-no-such-template');");
