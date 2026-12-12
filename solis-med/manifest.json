@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "solis-med",
+  "slug": "solis-med",
+  "version": "1.0.0",
+  "root": "#solis-med",
+  "name": {
+    "en": "SOLIS MED",
+    "ru": "SOLIS MED"
+  },
+  "description": {
+    "en": "A considered approach to checkups, diagnostics and the conversations that matter. In a space that lets you exhale.",
+    "ru": "Внимательный подход к чекапам, диагностике и важным разговорам. В пространстве, где можно выдохнуть."
+  },
+  "category": "medical",
+  "entry": "index.html",
+  "locales": [
+    "en",
+    "ru"
+  ],
+  "defaultLocale": "en",
+  "navigation": "hash",
+  "views": [
+    {
+      "id": "home",
+      "route": "#/home",
+      "title": {
+        "en": "Overview",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "diagnostics",
+      "route": "#/diagnostics",
+      "title": {
+        "en": "Explore care",
+        "ru": "Диагностика"
+      }
+    },
+    {
+      "id": "checkups",
+      "route": "#/checkups",
+      "title": {
+        "en": "Annual checkups",
+        "ru": "Чекапы"
+      }
+    },
+    {
+      "id": "doctors",
+      "route": "#/doctors",
+      "title": {
+        "en": "Our clinicians",
+        "ru": "Врачи"
+      }
+    },
+    {
+      "id": "booking",
+      "route": "#/booking",
+      "title": {
+        "en": "Plan a visit",
+        "ru": "Запись"
+      }
+    }
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "assetsDir": "assets",
+  "assets": [
+    "assets/credits.json",
+    "assets/fonts-LICENSE.txt",
+    "assets/hero-clinic-800.webp",
+    "assets/hero-clinic.webp",
+    "assets/service-cardio.webp",
+    "assets/service-ultrasound.webp",
+    "assets/site-sans.woff2",
+    "assets/space-atrium.webp"
+  ],
+  "demoOnly": true,
+  "offline": true
+}

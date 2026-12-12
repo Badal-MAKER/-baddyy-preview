@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "slug": "solis-med",
+      "source": true,
+      "functions": true,
+      "widths": [
+        360,
+        390,
+        768,
+        1280,
+        1440
+      ],
+      "locales": [
+        "en",
+        "ru"
+      ],
+      "localFile": true,
+      "opaqueSandbox": true,
+      "previews": true,
+      "nativeEditor": true,
+      "offlineExport": true
+    },
+    {
+      "slug": "lumin-dental",
+      "source": true,
+      "functions": true,
+      "widths": [
+        360,
+        390,
+        768,
+        1280,
+        1440
+      ],
+      "locales": [
+        "en",
+        "ru"
+      ],
+      "localFile": true,
+      "opaqueSandbox": true,
+      "previews": true,
+      "nativeEditor": true,
+      "offlineExport": true
+    },
+    {
+      "slug": "medcore-tech",
+      "source": true,
+      "functions": true,
+      "widths": [
+        360,
+        390,
+        768,
+        1280,
+        1440
+      ],
+      "locales": [
+        "en",
+        "ru"
+      ],
+      "localFile": true,
+      "opaqueSandbox": true,
+      "previews": true,
+      "nativeEditor": true,
+      "offlineExport": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

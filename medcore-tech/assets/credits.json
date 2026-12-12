@@ -1,0 +1,52 @@
+{
+  "images": [
+    {
+      "file": "assets/hero-lab.webp",
+      "source": "IMG_8340.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "assets/hero-lab-800.webp",
+      "source": "IMG_8340.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "file": "assets/equip-ultrasound.webp",
+      "source": "IMG_8341.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "file": "assets/equip-monitor.webp",
+      "source": "IMG_8342.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "file": "assets/equip-orlight.webp",
+      "source": "IMG_8343.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 1200,
+      "height": 900
+    }
+  ],
+  "fonts": [
+    {
+      "file": "assets/site-sans.woff2",
+      "family": "DejaVu Sans",
+      "license": "Bitstream Vera / DejaVu license; see fonts-LICENSE.txt",
+      "subset": "Latin and Cyrillic; no change to outlines"
+    }
+  ]
+}

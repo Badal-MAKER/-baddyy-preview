@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "lumin-dental",
+  "slug": "lumin-dental",
+  "version": "1.0.0",
+  "root": "#lumin-dental",
+  "name": {
+    "en": "LUMIN DENTAL",
+    "ru": "LUMIN DENTAL"
+  },
+  "description": {
+    "en": "Digital precision meets a thoughtful, personal approach. Explore the possibilities before your first conversation.",
+    "ru": "Цифровая точность и внимательный персональный подход. Изучите возможности до первой консультации."
+  },
+  "category": "medical",
+  "entry": "index.html",
+  "locales": [
+    "en",
+    "ru"
+  ],
+  "defaultLocale": "en",
+  "navigation": "hash",
+  "views": [
+    {
+      "id": "home",
+      "route": "#/home",
+      "title": {
+        "en": "Overview",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "treatments",
+      "route": "#/treatments",
+      "title": {
+        "en": "Treatments",
+        "ru": "Процедуры"
+      }
+    },
+    {
+      "id": "calculator",
+      "route": "#/calculator",
+      "title": {
+        "en": "Your smile plan",
+        "ru": "План улыбки"
+      }
+    },
+    {
+      "id": "booking",
+      "route": "#/booking",
+      "title": {
+        "en": "Plan a visit",
+        "ru": "Запись"
+      }
+    }
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "assetsDir": "assets",
+  "assets": [
+    "assets/credits.json",
+    "assets/fonts-LICENSE.txt",
+    "assets/hero-dental-800.webp",
+    "assets/hero-dental.webp",
+    "assets/service-aligners.webp",
+    "assets/service-cbct.webp",
+    "assets/site-sans.woff2",
+    "assets/space-lounge.webp"
+  ],
+  "demoOnly": true,
+  "offline": true
+}

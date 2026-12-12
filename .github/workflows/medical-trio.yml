@@ -1,0 +1,37 @@
+name: Medical trio integration
+on:
+  push:
+    branches: [codex/medical-trio, main]
+    paths: ['solis-med/**', 'lumin-dental/**', 'medcore-tech/**', 'assets/medical/**', 'checks/medical-trio.mjs', '.github/workflows/medical-trio.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright sharp
+      - run: npx playwright install chromium
+      - run: node checks/medical-trio.mjs
+      - name: Save genuine previews and verified packages
+        if: github.ref == 'refs/heads/codex/medical-trio'
+        run: |
+          git config user.name 'Baddy template checks'
+          git config user.email 'template-checks@users.noreply.github.com'
+          git add solis-med lumin-dental medcore-tech checks/reports/medical-trio.json
+          git diff --cached --quiet || git commit -m 'Record verified medical previews and acceptance results [skip ci]'
+          git push origin HEAD:codex/medical-trio
+      - name: Build clean packages
+        if: success()
+        run: |
+          mkdir -p output/packages
+          for slug in solis-med lumin-dental medcore-tech; do zip -rq output/packages/$slug-baddy.zip $slug; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: medical-trio-verified-packages-and-tests
+          path: output
