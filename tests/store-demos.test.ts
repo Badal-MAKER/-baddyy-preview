@@ -52,6 +52,12 @@ describe('статические страницы демо магазинов', 
     expect(published.equals(canonical)).toBe(true);
   });
 
+  it('archive-objects: public-страница совпадает байт-в-байт с каноническим файлом модуля', () => {
+    const canonical = readFileSync(join(root, 'src/catalogue/archive-objects/site.html'));
+    const published = readFileSync(join(root, 'public/archive-objects/index.html'));
+    expect(published.equals(canonical)).toBe(true);
+  });
+
   it('neo-labs: public-страница совпадает байт-в-байт с каноническим файлом модуля', () => {
     const canonical = readFileSync(join(root, 'src/catalogue/neo-labs/site.html'));
     const published = readFileSync(join(root, 'public/neo-labs/index.html'));
