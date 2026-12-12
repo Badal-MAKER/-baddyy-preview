@@ -9,11 +9,21 @@ installStaticShopPhotos();
 prioritizeRecentTemplates(templates);
 const covers={'SOLARIS RIVIERA':'solaris-riviera','AURA SKYLINE':'aura-skyline'};
 const mountCovers=()=>{
+ const lang=document.documentElement.lang.toLowerCase().startsWith('ru')?'ru':'en';
  for(const card of document.querySelectorAll('.baddyy-template-card')){
-  const id=covers[card.querySelector('h3')?.textContent?.trim()];
-  if(!id||card.querySelector('img'))continue;
-  const img=document.createElement('img');img.src='./'+id+'/assets/'+(id==='aura-skyline'?'aura':'solaris')+'-hero.jpg';
-  img.alt=covers[card.querySelector('h3')?.textContent?.trim()];img.width=640;img.height=320;img.loading='lazy';img.decoding='async';card.prepend(img);
+  const name=card.querySelector('h3')?.textContent?.trim(),id=covers[name];
+  if(!id)continue;
+  let img=card.querySelector(':scope > img');
+  if(!img){img=document.createElement('img');card.prepend(img);}
+  const src='./assets/luxury/previews/'+id+'-'+lang+'.jpg?v=homepage-1';
+  if(img.getAttribute('src')!==src)img.setAttribute('src',src);
+  img.removeAttribute('srcset');
+  img.dataset.baddyHomePreview=id;
+  img.alt=(lang==='ru'?'Главная страница: ':'Demo homepage: ')+name;
+  img.width=720;img.height=360;img.loading='lazy';img.decoding='async';
+  img.sizes='(max-width: 599px) 90vw, (max-width: 999px) 45vw, 360px';
  }
 };
 new MutationObserver(mountCovers).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(mountCovers).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+mountCovers();
