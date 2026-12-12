@@ -18,7 +18,7 @@ export const neoLabs: TemplateInfo = {
 export function registerNeoLabs(): void {
   if (SECTIONS.hero.variants.includes(NEO_LABS_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeNeoLabsRenderer(h, raw, siteHtml);
+  const render = makeNeoLabsRenderer(h, raw, siteHtml, Object.keys(photos));
   RENDERERS.hero = (section, ctx) => (section.variant === NEO_LABS_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(NEO_LABS_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), NEO_LABS_VARIANT]);

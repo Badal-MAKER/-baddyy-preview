@@ -18,7 +18,7 @@ export const archiveObjects: TemplateInfo = {
 export function registerArchiveObjects(): void {
   if (SECTIONS.hero.variants.includes(ARCHIVE_OBJECTS_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeArchiveObjectsRenderer(h, raw, siteHtml);
+  const render = makeArchiveObjectsRenderer(h, raw, siteHtml, Object.keys(photos));
   RENDERERS.hero = (section, ctx) => (section.variant === ARCHIVE_OBJECTS_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(ARCHIVE_OBJECTS_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), ARCHIVE_OBJECTS_VARIANT]);

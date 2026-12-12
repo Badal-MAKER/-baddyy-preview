@@ -1,6 +1,7 @@
 import type { VNode } from '../../core/render/vnode';
 import type { Section } from '../../core/schema';
 import type { RenderCtx } from '../../core/render/context';
+import { previewPhotos } from '../preview-photos';
 
 export const NEO_LABS_VARIANT = 'neo-labs';
 
@@ -15,16 +16,19 @@ export function localiseNeoLabsPhotos(html: string): string {
  * (те же байты, что в public/neo-labs/index.html) и вставляется без изменений — стили со
  * встроенными шрифтами и всё тело документа со скриптом. Внешних запросов нет.
  */
-export function makeNeoLabsRenderer(h: unknown, raw: unknown, siteHtml: string) {
+export function makeNeoLabsRenderer(h: unknown, raw: unknown, siteHtml: string, photoKeys: readonly string[] = []) {
   const html = localiseNeoLabsPhotos(siteHtml);
   const style = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
   const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
   const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
   const trusted = raw as (s: string) => VNode;
-  return function renderNeoLabsSection(_section: Section, _ctx: RenderCtx): VNode {
+  return function renderNeoLabsSection(_section: Section, ctx: RenderCtx): VNode {
+    // Превью редактора: фото как data URI (см. preview-photos.ts); в экспорте разметка не меняется.
+    const photos = previewPhotos('neo-labs', photoKeys, ctx);
     return el('div', { id: 'neo-labs' }, [
-      style ? el('style', {}, [trusted(style)]) : null,
-      trusted(body),
+      photos.script ? el('script', {}, [trusted(photos.script)]) : null,
+      style ? el('style', {}, [trusted(photos.resolve(style))]) : null,
+      trusted(photos.resolve(body)),
     ]) as VNode;
   };
 }

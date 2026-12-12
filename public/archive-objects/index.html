@@ -361,8 +361,9 @@ details[open] summary::after{content:"\2212"}
 <script>
 (function(){
 'use strict';
-var IMG='images/';
-function im(k){return IMG+k+'.webp'}
+/* Полные пути (не склейка): редактор и выгрузка одним файлом подменяют их на встроенные картинки. */
+var PH={'asm04':'images/asm04.webp','asm05':'images/asm05.webp','asm08':'images/asm08.webp','cover':'images/cover.webp','int-asm05':'images/int-asm05.webp','int-lamp':'images/int-lamp.webp','j-bench':'images/j-bench.webp','j-issue01':'images/j-issue01.webp','j-issue02':'images/j-issue02.webp','p01':'images/p01.webp','p02':'images/p02.webp','p03':'images/p03.webp','p04':'images/p04.webp','p05':'images/p05.webp','p06':'images/p06.webp','p07':'images/p07.webp','p08':'images/p08.webp','p09':'images/p09.webp','p10':'images/p10.webp','p11':'images/p11.webp','p12':'images/p12.webp','p13':'images/p13.webp','p14':'images/p14.webp','p15':'images/p15.webp'};
+function im(k){return PH[k]||''}
 var store={get:function(k,d){try{var v=window.localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{window.localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var ST={lang:store.get('ao_lang_v1','en')==='ru'?'ru':'en',cart:store.get('ao_cart_v1',[]),asm:'a05',ctx:false,cat:'all',sort:'new',cols:4,promo:'',ship:'std',fin:{},bundle:{},qty:1,view:0};
 if(!Array.isArray(ST.cart))ST.cart=[];

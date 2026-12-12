@@ -18,7 +18,7 @@ export const vibeCart: TemplateInfo = {
 export function registerVibeCart(): void {
   if (SECTIONS.hero.variants.includes(VIBE_CART_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeVibeCartRenderer(h, raw, siteHtml);
+  const render = makeVibeCartRenderer(h, raw, siteHtml, Object.keys(photos));
   RENDERERS.hero = (section, ctx) => (section.variant === VIBE_CART_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(VIBE_CART_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), VIBE_CART_VARIANT]);
