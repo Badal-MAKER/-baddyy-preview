@@ -1,0 +1,629 @@
+{
+  "assets": [
+    {
+      "file": "hero.webp",
+      "mime": "image/webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "elixir.webp",
+      "mime": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "carrots.webp",
+      "mime": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "chanterelles.webp",
+      "mime": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "burrata.webp",
+      "mime": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "oil.webp",
+      "mime": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "truffle.webp",
+      "mime": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "botanical-sans.ttf",
+      "mime": "font/ttf"
+    },
+    {
+      "file": "botanical-serif.ttf",
+      "mime": "font/ttf"
+    }
+  ],
+  "fields": [
+    {
+      "id": "top",
+      "key": "bot_text_0",
+      "kind": "text",
+      "initial": {
+        "en": "Botanical gastronomy // Sculptural taste",
+        "ru": "Ботаническая гастрономия // Скульптура вкуса"
+      }
+    },
+    {
+      "id": "batch",
+      "key": "bot_text_1",
+      "kind": "text",
+      "initial": {
+        "en": "Drop 01 · Etna volcanic terroir · Demo collection",
+        "ru": "Коллекция 01 · Вулканический терруар Этны · Демо"
+      }
+    },
+    {
+      "id": "hero-title",
+      "key": "bot_text_2",
+      "kind": "text",
+      "initial": {
+        "en": "BOTANICAL ALCHEMY — SCULPTURAL TASTE",
+        "ru": "BOTANICAL ALCHEMY — СКУЛЬПТУРА ВКУСА"
+      }
+    },
+    {
+      "id": "drop",
+      "key": "bot_text_3",
+      "kind": "text",
+      "initial": {
+        "en": "THE ART OF BOTANICAL TASTE",
+        "ru": "ИСКУССТВО БОТАНИЧЕСКОГО ВКУСА"
+      }
+    },
+    {
+      "id": "featured-title",
+      "key": "bot_text_4",
+      "kind": "text",
+      "initial": {
+        "en": "A harvest worth discovering.",
+        "ru": "Урожай, который стоит открыть."
+      }
+    },
+    {
+      "id": "catalog-title",
+      "key": "bot_text_5",
+      "kind": "text",
+      "initial": {
+        "en": "The botanical catalog.",
+        "ru": "Ботанический каталог."
+      }
+    },
+    {
+      "id": "cart-title",
+      "key": "bot_text_6",
+      "kind": "text",
+      "initial": {
+        "en": "A considered collection.",
+        "ru": "Продуманная коллекция."
+      }
+    },
+    {
+      "id": "mobile-title",
+      "key": "bot_text_7",
+      "kind": "text",
+      "initial": {
+        "en": "A whole world. One effortless gesture.",
+        "ru": "Целый мир. Одно лёгкое движение."
+      }
+    },
+    {
+      "id": "hero-image",
+      "key": "bot_hero_image",
+      "kind": "image",
+      "initial": {
+        "src": "/assets/botanical-alchemy/hero.webp",
+        "alt": {
+          "en": "Botanical composition",
+          "ru": "Ботаническая композиция"
+        }
+      }
+    },
+    {
+      "id": "detail-image",
+      "key": "bot_detail_image",
+      "kind": "image",
+      "initial": {
+        "src": "/assets/botanical-alchemy/elixir.webp",
+        "alt": {
+          "en": "Botanical composition",
+          "ru": "Ботаническая композиция"
+        }
+      }
+    },
+    {
+      "id": "text-home",
+      "key": "bot_label_home",
+      "kind": "text",
+      "initial": {
+        "en": "SENSORY DROPS",
+        "ru": "КОЛЛЕКЦИЯ"
+      }
+    },
+    {
+      "id": "text-catalog",
+      "key": "bot_label_catalog",
+      "kind": "text",
+      "initial": {
+        "en": "FLAVOR MATRIX",
+        "ru": "МАТРИЦА ВКУСА"
+      }
+    },
+    {
+      "id": "text-product",
+      "key": "bot_label_product",
+      "kind": "text",
+      "initial": {
+        "en": "TERROIR STUDIO",
+        "ru": "СТУДИЯ ТЕРРУАРА"
+      }
+    },
+    {
+      "id": "text-cart",
+      "key": "bot_label_cart",
+      "kind": "text",
+      "initial": {
+        "en": "DISPATCH CART",
+        "ru": "КОРЗИНА"
+      }
+    },
+    {
+      "id": "text-mobile",
+      "key": "bot_label_mobile",
+      "kind": "text",
+      "initial": {
+        "en": "GESTURE VIEW",
+        "ru": "ЖЕСТЫ"
+      }
+    },
+    {
+      "id": "telemetry",
+      "key": "bot_label_telemetry",
+      "kind": "text",
+      "initial": {
+        "en": "TERROIR: ETNA VOLCANIC · ELEVATION: 720M · DROP 01",
+        "ru": "ТЕРРУАР: ВУЛКАНИЧЕСКАЯ ЭТНА · ВЫСОТА: 720 М · КОЛЛЕКЦИЯ 01"
+      }
+    },
+    {
+      "id": "text-heroTitle",
+      "key": "bot_label_heroTitle",
+      "kind": "text",
+      "initial": {
+        "en": "SCULPTURAL TASTE",
+        "ru": "СКУЛЬПТУРА ВКУСА"
+      }
+    },
+    {
+      "id": "hero-cta",
+      "key": "bot_label_enter",
+      "kind": "text",
+      "initial": {
+        "en": "ENTER SENSORY ORBIT ↗",
+        "ru": "ВОЙТИ В ОРБИТУ ВКУСА ↗"
+      }
+    },
+    {
+      "id": "hero-secondary",
+      "key": "bot_label_acquire",
+      "kind": "text",
+      "initial": {
+        "en": "ACQUIRE // DISCOVER",
+        "ru": "ОТКРЫТЬ // ПОПРОБОВАТЬ"
+      }
+    },
+    {
+      "id": "hero-note",
+      "key": "bot_label_heroNote",
+      "kind": "text",
+      "initial": {
+        "en": "SIX CULTIVARS · SMALL BATCH · BOTANICAL ORIGINS",
+        "ru": "ШЕСТЬ ИНГРЕДИЕНТОВ · МАЛЫЕ ПАРТИИ · ПРИРОДНЫЕ ИСТОКИ"
+      }
+    },
+    {
+      "id": "text-curated",
+      "key": "bot_label_curated",
+      "kind": "text",
+      "initial": {
+        "en": "CURATED BOTANICALS",
+        "ru": "БОТАНИЧЕСКАЯ КОЛЛЕКЦИЯ"
+      }
+    },
+    {
+      "id": "text-viewAll",
+      "key": "bot_label_viewAll",
+      "kind": "text",
+      "initial": {
+        "en": "View the collection ↗",
+        "ru": "Смотреть коллекцию ↗"
+      }
+    },
+    {
+      "id": "text-catalogEyebrow",
+      "key": "bot_label_catalogEyebrow",
+      "kind": "text",
+      "initial": {
+        "en": "MOLECULAR FLAVOR MATRIX",
+        "ru": "МОЛЕКУЛЯРНАЯ МАТРИЦА ВКУСА"
+      }
+    },
+    {
+      "id": "text-matrixText",
+      "key": "bot_label_matrixText",
+      "kind": "text",
+      "initial": {
+        "en": "EXPLORE THE MOLECULAR SIGNATURE",
+        "ru": "ИССЛЕДУЙТЕ МОЛЕКУЛЯРНЫЙ ПРОФИЛЬ"
+      }
+    },
+    {
+      "id": "text-matrixNote",
+      "key": "bot_label_matrixNote",
+      "kind": "text",
+      "initial": {
+        "en": "A sensory guide to the collection",
+        "ru": "Сенсорный путеводитель по коллекции"
+      }
+    },
+    {
+      "id": "text-sortFeatured",
+      "key": "bot_label_sortFeatured",
+      "kind": "text",
+      "initial": {
+        "en": "Curated order",
+        "ru": "Выбор куратора"
+      }
+    },
+    {
+      "id": "text-sortAsc",
+      "key": "bot_label_sortAsc",
+      "kind": "text",
+      "initial": {
+        "en": "Price: low to high",
+        "ru": "Сначала дешевле"
+      }
+    },
+    {
+      "id": "text-sortDesc",
+      "key": "bot_label_sortDesc",
+      "kind": "text",
+      "initial": {
+        "en": "Price: high to low",
+        "ru": "Сначала дороже"
+      }
+    },
+    {
+      "id": "text-rotate",
+      "key": "bot_label_rotate",
+      "kind": "text",
+      "initial": {
+        "en": "DRAG OR USE ARROW KEYS · BOTANICAL ORBIT",
+        "ru": "ПЕРЕТАЩИТЕ ИЛИ НАЖМИТЕ СТРЕЛКИ · ОРБИТА"
+      }
+    },
+    {
+      "id": "text-resetOrbit",
+      "key": "bot_label_resetOrbit",
+      "kind": "text",
+      "initial": {
+        "en": "Reset composition",
+        "ru": "Сбросить композицию"
+      }
+    },
+    {
+      "id": "text-productEyebrow",
+      "key": "bot_label_productEyebrow",
+      "kind": "text",
+      "initial": {
+        "en": "DROP 01 // SMALL-BATCH BOTANICALS",
+        "ru": "КОЛЛЕКЦИЯ 01 // МАЛЫЕ ПАРТИИ"
+      }
+    },
+    {
+      "id": "text-volume",
+      "key": "bot_label_volume",
+      "kind": "text",
+      "initial": {
+        "en": "VOLUME SELECTOR",
+        "ru": "ВЫБОР ОБЪЁМА"
+      }
+    },
+    {
+      "id": "text-acid",
+      "key": "bot_label_acid",
+      "kind": "text",
+      "initial": {
+        "en": "Bright acidity",
+        "ru": "Яркая кислотность"
+      }
+    },
+    {
+      "id": "text-floral",
+      "key": "bot_label_floral",
+      "kind": "text",
+      "initial": {
+        "en": "Floral notes",
+        "ru": "Цветочные ноты"
+      }
+    },
+    {
+      "id": "text-terroir",
+      "key": "bot_label_terroir",
+      "kind": "text",
+      "initial": {
+        "en": "Terroir character",
+        "ru": "Характер терруара"
+      }
+    },
+    {
+      "id": "text-pairings",
+      "key": "bot_label_pairings",
+      "kind": "text",
+      "initial": {
+        "en": "PAIR WITH ARTISAN BURRATA · SOURDOUGH · FRESH HERBS",
+        "ru": "СОЧЕТАЙТЕ С БУРРАТОЙ · ХЛЕБОМ НА ЗАКВАСКЕ · ТРАВАМИ"
+      }
+    },
+    {
+      "id": "text-demoNote",
+      "key": "bot_label_demoNote",
+      "kind": "text",
+      "initial": {
+        "en": "Demonstration store. No real payments or delivery.",
+        "ru": "Демонстрационный магазин. Без реальных платежей и доставки."
+      }
+    },
+    {
+      "id": "text-cartEyebrow",
+      "key": "bot_label_cartEyebrow",
+      "kind": "text",
+      "initial": {
+        "en": "ALCHEMIST CART // YOUR CURATED HARVEST",
+        "ru": "КОРЗИНА АЛХИМИКА // ВАШ ИЗБРАННЫЙ УРОЖАЙ"
+      }
+    },
+    {
+      "id": "text-addons",
+      "key": "bot_label_addons",
+      "kind": "text",
+      "initial": {
+        "en": "Sensory pairing add-ons",
+        "ru": "Дополните палитру вкуса"
+      }
+    },
+    {
+      "id": "text-summary",
+      "key": "bot_label_summary",
+      "kind": "text",
+      "initial": {
+        "en": "Dispatch summary",
+        "ru": "Состав заказа"
+      }
+    },
+    {
+      "id": "text-subtotal",
+      "key": "bot_label_subtotal",
+      "kind": "text",
+      "initial": {
+        "en": "Subtotal",
+        "ru": "Подытог"
+      }
+    },
+    {
+      "id": "text-shipping",
+      "key": "bot_label_shipping",
+      "kind": "text",
+      "initial": {
+        "en": "Demo delivery",
+        "ru": "Демо-доставка"
+      }
+    },
+    {
+      "id": "text-free",
+      "key": "bot_label_free",
+      "kind": "text",
+      "initial": {
+        "en": "FREE",
+        "ru": "БЕСПЛАТНО"
+      }
+    },
+    {
+      "id": "text-total",
+      "key": "bot_label_total",
+      "kind": "text",
+      "initial": {
+        "en": "Total",
+        "ru": "Итого"
+      }
+    },
+    {
+      "id": "text-apply",
+      "key": "bot_label_apply",
+      "kind": "text",
+      "initial": {
+        "en": "APPLY",
+        "ru": "ПРИМЕНИТЬ"
+      }
+    },
+    {
+      "id": "text-name",
+      "key": "bot_label_name",
+      "kind": "text",
+      "initial": {
+        "en": "Name",
+        "ru": "Имя"
+      }
+    },
+    {
+      "id": "text-email",
+      "key": "bot_label_email",
+      "kind": "text",
+      "initial": {
+        "en": "Email",
+        "ru": "Электронная почта"
+      }
+    },
+    {
+      "id": "text-presentation",
+      "key": "bot_label_presentation",
+      "kind": "text",
+      "initial": {
+        "en": "Demo payment presentation",
+        "ru": "Демо-способ оплаты"
+      }
+    },
+    {
+      "id": "text-checkout",
+      "key": "bot_label_checkout",
+      "kind": "text",
+      "initial": {
+        "en": "CONFIRM DEMO ORDER",
+        "ru": "ПОДТВЕРДИТЬ ДЕМО-ЗАКАЗ"
+      }
+    },
+    {
+      "id": "text-privacy",
+      "key": "bot_label_privacy",
+      "kind": "text",
+      "initial": {
+        "en": "Local demo only. Nothing is charged or transmitted. Use fictional details.",
+        "ru": "Локальная демонстрация. Нет списаний и передачи данных. Используйте вымышленные данные."
+      }
+    },
+    {
+      "id": "text-mobileEyebrow",
+      "key": "bot_label_mobileEyebrow",
+      "kind": "text",
+      "initial": {
+        "en": "THUMB-ZONE FIRST",
+        "ru": "ВСЁ ПОД БОЛЬШИМ ПАЛЬЦЕМ"
+      }
+    },
+    {
+      "id": "text-mobileText",
+      "key": "bot_label_mobileText",
+      "kind": "text",
+      "initial": {
+        "en": "Swipe through the harvest. Explore the sensory matrix. Long-press the central button to add the selected elixir to your collection.",
+        "ru": "Листайте урожай. Исследуйте матрицу вкуса. Удерживайте центральную кнопку, чтобы добавить выбранный эликсир в коллекцию."
+      }
+    },
+    {
+      "id": "text-dockHome",
+      "key": "bot_label_dockHome",
+      "kind": "text",
+      "initial": {
+        "en": "HOME",
+        "ru": "ГЛАВНАЯ"
+      }
+    },
+    {
+      "id": "text-dockMatrix",
+      "key": "bot_label_dockMatrix",
+      "kind": "text",
+      "initial": {
+        "en": "MATRIX",
+        "ru": "МАТРИЦА"
+      }
+    },
+    {
+      "id": "text-dockBuy",
+      "key": "bot_label_dockBuy",
+      "kind": "text",
+      "initial": {
+        "en": "HOLD +",
+        "ru": "ДЕРЖАТЬ +"
+      }
+    },
+    {
+      "id": "text-dockOrbit",
+      "key": "bot_label_dockOrbit",
+      "kind": "text",
+      "initial": {
+        "en": "ORBIT",
+        "ru": "ОРБИТА"
+      }
+    },
+    {
+      "id": "text-dockCart",
+      "key": "bot_label_dockCart",
+      "kind": "text",
+      "initial": {
+        "en": "CART",
+        "ru": "КОРЗИНА"
+      }
+    },
+    {
+      "id": "text-holdHint",
+      "key": "bot_label_holdHint",
+      "kind": "text",
+      "initial": {
+        "en": "HOLD + TO ACQUIRE · SWIPE TO EXPLORE",
+        "ru": "УДЕРЖИВАЙТЕ + ДЛЯ ПОКУПКИ · ЛИСТАЙТЕ КАРТОЧКИ"
+      }
+    },
+    {
+      "id": "footer",
+      "key": "bot_label_footer",
+      "kind": "text",
+      "initial": {
+        "en": "SCULPTURAL TASTE // DEMONSTRATION COLLECTION",
+        "ru": "СКУЛЬПТУРА ВКУСА // ДЕМОНСТРАЦИОННАЯ КОЛЛЕКЦИЯ"
+      }
+    },
+    {
+      "id": "text-searchTitle",
+      "key": "bot_label_searchTitle",
+      "kind": "text",
+      "initial": {
+        "en": "Search the harvest",
+        "ru": "Поиск по коллекции"
+      }
+    },
+    {
+      "id": "text-orderTitle",
+      "key": "bot_label_orderTitle",
+      "kind": "text",
+      "initial": {
+        "en": "Your demo is complete.",
+        "ru": "Демо-заказ оформлен."
+      }
+    },
+    {
+      "id": "text-orderText",
+      "key": "bot_label_orderText",
+      "kind": "text",
+      "initial": {
+        "en": "The collection has been reserved locally for this demonstration. No payment was taken and no information was sent.",
+        "ru": "Коллекция зарезервирована локально для демонстрации. Оплата не списывалась, информация никуда не отправлялась."
+      }
+    },
+    {
+      "id": "text-continue",
+      "key": "bot_label_continue",
+      "kind": "text",
+      "initial": {
+        "en": "Continue exploring",
+        "ru": "Продолжить знакомство"
+      }
+    }
+  ]
+}
