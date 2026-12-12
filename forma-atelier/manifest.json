@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "forma-atelier",
+  "name": {"en": "FORMA Atelier", "ru": "FORMA — ателье"},
+  "description": {
+    "en": "A bilingual collectible furniture boutique with an interactive 3D hero, catalog, product views and demo checkout.",
+    "ru": "Двуязычный бутик коллекционной мебели с интерактивной 3D-сценой, каталогом, карточками товаров и демо-заказом."
+  },
+  "category": "ecommerce",
+  "entry": "index.html",
+  "locales": ["en", "ru"],
+  "defaultLocale": "en",
+  "navigation": "hash",
+  "views": [
+    {"id": "home", "route": "#/home", "title": {"en": "Home", "ru": "Главная"}},
+    {"id": "catalog", "route": "#/catalog", "title": {"en": "Collection", "ru": "Коллекция"}},
+    {"id": "product", "route": "#/product/orbit", "title": {"en": "Product", "ru": "Товар"}},
+    {"id": "story", "route": "#/story", "title": {"en": "Our story", "ru": "О нас"}},
+    {"id": "contact", "route": "#/contact", "title": {"en": "Contact", "ru": "Контакты"}}
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "assetsDir": "assets",
+  "demoOnly": true
+}

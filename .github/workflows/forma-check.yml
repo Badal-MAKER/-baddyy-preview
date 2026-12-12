@@ -1,0 +1,29 @@
+name: FORMA Atelier integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'forma-atelier/**'
+      - 'assets/forma/**'
+      - 'assets/luxury/catalogue-hook.js'
+      - 'checks/forma-smoke.mjs'
+      - '.github/workflows/forma-check.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node checks/forma-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forma-integration-checks
+          path: output

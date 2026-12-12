@@ -202,7 +202,7 @@ try{
  }
  const context=await browser.newContext({locale:'en-US'}),page=await context.newPage();
  for(const [category,expected]of [
-  ['ecommerce',['BOTANICAL ALCHEMY','NEO / LABS','VIBE CART','AETHER PEAK']],
+  ['ecommerce',['FORMA Atelier','BOTANICAL ALCHEMY','NEO / LABS','VIBE CART','AETHER PEAK']],
   ['realestate',['AURA SKYLINE','SOLARIS RIVIERA']]
  ]){
   await page.goto(base+'/?view=templates&niche='+category);

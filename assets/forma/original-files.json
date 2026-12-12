@@ -1,0 +1,74 @@
+[
+  {
+    "path": "forma-atelier/index.html",
+    "sha256": "83932ed25104d7f27df3df5528715257d0b48a4b577f16270b88f873f8b4b925"
+  },
+  {
+    "path": "forma-atelier/manifest.json",
+    "sha256": "1641a1ca45b370f43a126c9dbe0b0a9a8785add3d0d0c2f026144c989d4f10cb"
+  },
+  {
+    "path": "forma-atelier/previews/home-en.webp",
+    "sha256": "99e4b76a30ff08591dc4996e4ffd5a88a5a9cd9ff70b4d9e8afb19d453906c6c"
+  },
+  {
+    "path": "forma-atelier/previews/home-ru.webp",
+    "sha256": "9e9d90eb8adc10b3fa802c80769467954f1587f9b8d3a0da9acca318c32ca959"
+  },
+  {
+    "path": "forma-atelier/assets/aurea-lamp.webp",
+    "sha256": "79b5972dbb87b747914bc48a1674c491fdd99ac3b806ba00ec11389c0e8df816"
+  },
+  {
+    "path": "forma-atelier/assets/nonna-lamp.webp",
+    "sha256": "d989e177239daf36cebe32db1bba7ed104296c7dcaa5a76d0c3a25664b41da0f"
+  },
+  {
+    "path": "forma-atelier/assets/xline-table.webp",
+    "sha256": "3b66f09e7d25448e649db9774b1945a983790fbbea409063e9af6140c30554fd"
+  },
+  {
+    "path": "forma-atelier/assets/icons.svg",
+    "sha256": "ce95f8e88c5db774346dfb1ea6df77054000b8efb9b2209ea39f35110756f7d8"
+  },
+  {
+    "path": "forma-atelier/assets/don-chair.webp",
+    "sha256": "8715f982ff7b1977397dfd3236146c3059df5d6854659a87d54cd2a0ba0c1640"
+  },
+  {
+    "path": "forma-atelier/assets/forma-sans.ttf",
+    "sha256": "3586b219326e093d246ce420db6a50785d6409a1cf3d128c757496b964d1b40e"
+  },
+  {
+    "path": "forma-atelier/assets/sitting-bull.webp",
+    "sha256": "defb5b5a4efa6af869ca28973ad7a36e7332bf557d421788e48c1a6384dc50f7"
+  },
+  {
+    "path": "forma-atelier/assets/fonts-copyright.txt",
+    "sha256": "ebc074d61c4def4eea7409808d2e150816e181c6e0b51c3891164dcf8b5d6e4c"
+  },
+  {
+    "path": "forma-atelier/assets/credits.json",
+    "sha256": "d95a642f359a5f961534a14de19e6f3ec9aef27b303c94721aed1f612de8b040"
+  },
+  {
+    "path": "forma-atelier/assets/travertine-story.webp",
+    "sha256": "8e1a6f2b898d80379adb9a2fe87b1545bd65d3dc529713000dc35847597d047f"
+  },
+  {
+    "path": "forma-atelier/assets/forma-serif.ttf",
+    "sha256": "fc2fc65ac2634b6a250e1cafea1655ba877b7696cac1b728284e08724efd18e9"
+  },
+  {
+    "path": "forma-atelier/assets/line-lamp.webp",
+    "sha256": "0df4524a38f5f2a17f21e32eeb51278e147d0e6ad6ba5881985fb5b6a5bc1ea6"
+  },
+  {
+    "path": "forma-atelier/assets/orbit-lounge.webp",
+    "sha256": "61f3766e54f3dd59c301fcf9f66833e2b12fdba5d5676e6f8abe94d8e85d1f99"
+  },
+  {
+    "path": "forma-atelier/assets/arc-chair.webp",
+    "sha256": "01c52199b325ac6a125e7c43028afcfbfa8d1e9019f952dda66ea6968a2c79f3"
+  }
+]
