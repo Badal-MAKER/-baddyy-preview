@@ -80,13 +80,13 @@ async function checkStorageStalls(browser, url) {
   await context.route(/^https:/, route => route.abort());
   try {
     const page = await context.newPage();
-    await page.route('**/assets/index-BUAFK-RQ.js', route => route.abort());
+    await page.route('**/assets/index-Myvsmc-u.js', route => route.abort());
     await page.goto(url, {waitUntil:'domcontentloaded'});
     const startup = page.locator('#baddyy-startup');
     await startup.getByText('Opening Baddy site builder…', {exact:true}).waitFor();
     assert.equal(await page.locator('body').evaluate(body=>getComputedStyle(body).backgroundColor),'rgb(255, 255, 255)');
     await startup.getByRole('link',{name:/Retry/}).waitFor({timeout:10000});
-    await page.unroute('**/assets/index-BUAFK-RQ.js');
+    await page.unroute('**/assets/index-Myvsmc-u.js');
 
     await page.addInitScript(() => {
       const open = IDBFactory.prototype.open;
@@ -265,6 +265,8 @@ try {
   const exampleZip = await page.request.get(app.url + '/examples/baddyy-html-example.zip');
   assert.equal(exampleZip.status(), 200);
   assert.equal((await exampleZip.body()).subarray(0, 4).toString('hex'), '504b0304');
+  // The featured deck renders once the catalogue has loaded (after the hero cover).
+  await page.locator('#templates img').nth(4).waitFor();
   assert.equal(await page.locator('#templates img').count(), 5);
   assert.equal(await page.locator('iframe').count(), 0);
   assert.ok(previews.size <= 6);
