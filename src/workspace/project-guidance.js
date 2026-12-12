@@ -199,8 +199,15 @@ if (root) {
     // Язык страницы и заголовок вкладки следуют языку интерфейса (Google читает lang и title после отрисовки).
     const lang = state.lang === 'ru' ? 'ru' : 'en';
     if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
-    const title = lang === 'ru' ? `Конструктор сайтов Baddy site builder: ${templates.length} шаблонов и экспорт в ZIP` : `Baddy site builder: ${templates.length} templates, ZIP export`;
+    const n = templates.length;
+    const word = { one: 'шаблон', few: 'шаблона', many: 'шаблонов' }[new Intl.PluralRules('ru').select(n)] || 'шаблонов';
+    const title = lang === 'ru' ? `Конструктор сайтов Baddy site builder: ${n} ${word} и экспорт в ZIP` : `Baddy site builder: ${n} website templates, ZIP export`;
     if (document.title !== title) document.title = title;
+    const description = lang === 'ru'
+      ? 'Бесплатный конструктор сайтов: 280+ шаблонов с живыми демо, визуальный редактор, проверка по рекомендациям Google и полный код сайта в ZIP для любого хостинга.'
+      : 'Free website builder with 280+ templates and live demos. Edit visually, check your site against Google search guidelines and download its full code as a ZIP.';
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta && meta.content !== description) meta.content = description;
     syncDialogs(root, labels);
     syncHome(root, state.lang);
     syncLimit(root, state, labels);

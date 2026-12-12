@@ -7,8 +7,8 @@ import { storeCover } from '../src/workspace/store-previews.js';
  * The app sets lang and title per interface language at runtime; this static head is what
  * crawlers and link previews read first. Windows and mobile builds stay without it.
  */
-const TITLE = 'Baddy site builder: templates, live demos, ZIP export';
-const DESCRIPTION = 'Build a website from ready templates with live demos, check it against search engine rules and download the full source as a ZIP for your own hosting. Free plan available.';
+const TITLE = 'Baddy site builder: website templates, live demos, ZIP export';
+const DESCRIPTION = 'Free website builder with 280+ templates and live demos. Edit visually, check your site against Google search guidelines and download its full code as a ZIP.';
 
 export function seoHead(): Plugin {
   const site = SITE_CONTACTS.siteUrl.replace(/\/?$/, '/');
