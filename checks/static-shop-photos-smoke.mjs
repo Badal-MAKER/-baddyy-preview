@@ -35,6 +35,100 @@ async function previewFrame(page){
  await frame.locator('h1:visible').first().waitFor();
  return frame;
 }
+async function fullShopTest(page,frame,id){
+ const hostUrl=page.url(), opened=[];
+ const onPage=p=>{opened.push(p.url());};page.context().on('page',onPage);
+ const catalog=id==='vibe-cart'?'shop':'catalog';
+ const views=id==='vibe-cart'?['home','shop','lookbook','journal','account']:['home','catalog','dashboard'];
+ async function route(view){
+  if(await frame.locator('main[data-view].active').getAttribute('data-view')===view)return;
+  const a=frame.locator('a[href="#/'+view+'"]').filter({visible:true}).first();
+  await a.click();
+  await frame.locator('main[data-view="'+view+'"].active').waitFor();
+  assert.equal(await frame.locator('main[data-view].active').count(),1);
+  assert.equal(page.url(),hostUrl,'Section navigation escaped the demo');
+  assert.equal(page.context().pages().length,1,'Section navigation opened another window');
+ }
+ for(const width of [390,768,1280]){
+  await page.getByRole('button',{name:(width===390?'Phone':width===768?'Tablet':'Desktop')+' '+width,exact:true}).click();
+  for(const view of views){await route(view);await imageHealth(frame);}
+  await route('home');
+  await frame.locator('[data-lang="ru"]').click();
+  assert.ok(/[А-Яа-я]/.test(await frame.locator('main[data-view].active').innerText()),'Russian switch did not translate content');
+  await frame.locator('[data-lang="en"]').click();
+ }
+ await route(catalog);
+ const grid=id==='vibe-cart'?'#shop-product-grid':'#catalogGrid';
+ if(id==='vibe-cart'){
+  await frame.locator('#shop-load-more').click();
+  assert.equal(await frame.locator(grid+' article').count(),16);
+  await frame.locator('#filter-category-chips button').filter({hasText:/^SNEAKERS$/i}).click();
+  assert.equal(await frame.locator(grid+' article').count(),4);
+  await frame.locator('#reset-filters-btn').click();await frame.locator('#shop-load-more').click();
+  await frame.locator('#shop-sort-select').selectOption('price-asc');
+ }else{
+  assert.equal(await frame.locator(grid+' article').count(),14);
+  await frame.locator('[data-cat="Robotics"]').click();
+  const filtered=await frame.locator(grid+' article').count();assert.ok(filtered>0&&filtered<14);
+  await frame.locator('[data-cat="All"]').click();
+  await frame.locator('#noiseFilterSelect').selectOption('silent');
+  assert.ok(await frame.locator(grid+' article').count()<14);
+  await frame.locator('#noiseFilterSelect').selectOption('all');
+  await frame.locator('#sortSelect').selectOption('price-asc');
+ }
+ const products=await frame.locator(grid+' a[href^="#/product/"]').evaluateAll(es=>[...new Set(es.map(e=>e.getAttribute('href')))]);
+ assert.equal(products.length,id==='vibe-cart'?16:14);
+ for(const href of products){
+  await frame.locator(grid+' a[href="'+href+'"]').first().click();
+  await frame.locator('main[data-view="product"].active').waitFor();
+  assert.ok((await frame.locator('main[data-view="product"] h1').innerText()).length>3);
+  await imageHealth(frame);await route(catalog);
+ }
+ const firstProduct=id==='vibe-cart'?'vibe-boost-max-neon':'espresso-01';
+ await frame.locator(grid+' a[href="#/product/'+firstProduct+'"]').first().click();
+ await frame.locator('main[data-view="product"].active').waitFor();
+ if(id==='vibe-cart'){
+  await frame.locator('#pdp-qty-inc').click();assert.equal(await frame.locator('#pdp-qty-val').innerText(),'2');
+  await frame.locator('#pdp-qty-dec').click();
+  await frame.locator('#pdp-ar-btn').click();await frame.locator('#ar-modal.active, #ar-modal.open').waitFor();
+  await imageHealth(frame);await frame.locator('#ar-close-btn').click();
+  await frame.locator('#pdp-add-btn').click();await frame.locator('#cart-open-btn').click();await frame.locator('#cart-backdrop.active, #cart-backdrop.open').waitFor();
+  await frame.locator('#cart-checkout-btn').click();await frame.locator('main[data-view="checkout"].active').waitFor();
+  assert.ok(!/\b(active|open)\b/.test(await frame.locator('#cart-backdrop').getAttribute('class')));
+  await frame.locator('#co-promo').fill('VIBE15');await frame.locator('#co-promo-btn').click();
+  assert.ok((await frame.locator('.co-totals').innerText()).includes('VIBE15'));
+  await frame.locator('[data-co-inc]').first().click();await frame.locator('[data-co-dec]').first().click();
+  await frame.locator('#checkout-form').locator('button[type="submit"]').count();
+  await frame.locator('button[form="checkout-form"][type="submit"]').click();
+  assert.ok((await frame.locator('#err-name').innerText()).length>0,'Empty checkout was not validated');
+  await frame.locator('#co-name').fill('Demo Tester');await frame.locator('#co-email').fill('demo@example.com');await frame.locator('#co-address').fill('123 Demo Street');
+  await frame.locator('button[form="checkout-form"][type="submit"]').click();
+  await frame.getByRole('heading',{name:'Drop Secured!',exact:true}).waitFor();
+  await frame.locator('a[href="#/account"]').filter({visible:true}).first().click();
+  assert.ok((await frame.locator('#account-container').innerText()).includes('VC-2027-'));
+ }else{
+  await frame.locator('#detailQtyPlus').click();assert.equal(await frame.locator('#detailQtyVal').innerText(),'2');await frame.locator('#detailQtyMinus').click();
+  await frame.locator('#modeExplodedBtn').click();await imageHealth(frame);await frame.locator('#modeStandardBtn').click();
+  await frame.locator('#openArModalBtn').click();await frame.locator('#arModal.open').waitFor();await imageHealth(frame);await frame.locator('#closeArModalBtn').click();
+  await frame.locator('#detailAddToCartBtn').click();await frame.locator('#cartDrawer.open').waitFor();
+  await frame.locator('#promoInput').fill('NEOLABS10');await frame.locator('#applyPromoBtn').click();
+  assert.ok((await frame.locator('#promoFeedback').innerText()).includes('NEOLABS10'));
+  await frame.locator('[data-cart-delta="1"]').first().click();await frame.locator('[data-cart-delta="-1"]').first().click();
+  await frame.locator('#proceedCheckoutBtn').click();await frame.locator('main[data-view="checkout"].active').waitFor();
+  assert.ok(!/\bopen\b/.test(await frame.locator('#cartDrawer').getAttribute('class')),'Cart overlay must close when navigating to checkout');
+  assert.ok(!/\bopen\b/.test(await frame.locator('#cartBackdrop').getAttribute('class')));
+  await frame.locator('#chkName').fill('');await frame.locator('#checkoutForm button[type="submit"]').click();
+  assert.equal(await frame.locator('#chkName').evaluate(e=>e.validity.valid),false);
+  await frame.locator('#chkName').fill('Demo Tester');await frame.locator('#chkEmail').fill('demo@example.com');
+  await frame.locator('#checkoutForm button[type="submit"]').click();await frame.locator('main[data-view="dashboard"].active').waitFor();
+  assert.ok((await frame.locator('#ordersListContainer').innerText()).includes('NL-'));
+  const toggle=frame.locator('[data-toggle-dev]').first(),before=await toggle.innerText();await toggle.click();assert.notEqual(await toggle.innerText(),before);
+ }
+ assert.equal(page.url(),hostUrl);assert.deepEqual(opened,[],'A new window was opened');
+ page.context().off('page',onPage);
+ return {products:products.length,widths:[390,768,1280],languages:['en','ru'],cart:true,promo:true,checkout:true,ar:true,newWindows:0};
+}
+
 try{
  for(const [id,name,count,hero] of [
   ['vibe-cart','VIBE CART',28,'#hero-360-img'],
@@ -64,6 +158,7 @@ try{
   }
   await frame.getByRole('heading',{name:id==='vibe-cart'?'Shop All Drops':'CATALOG // INTERACTIVE SPEC MATRIX',exact:true}).waitFor();
   await imageHealth(frame);
+  const interactions=await fullShopTest(page,frame,id);
   await page.getByRole('button',{name:'Use template',exact:true}).click();
   await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();
   await page.getByRole('button',{name:'Download HTML',exact:true}).waitFor();
@@ -100,7 +195,7 @@ try{
   await imageHealth(offlineFrame);
   assert.deepEqual(requests,[],'Offline export requested external resources');
   assert.deepEqual(errors,[],'Template emitted runtime errors');
-  results.push({id,status:'passed',originalPhotos:count,previewImages:initial.length,editorImages:editor.length,offlineExport:true});
+  results.push({id,status:'passed',originalPhotos:count,previewImages:initial.length,editorImages:editor.length,offlineExport:true,interactions});
   await offlineContext.close();await context.close();
  }
  const context=await browser.newContext({locale:'en-US'}),page=await context.newPage();
