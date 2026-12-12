@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "width": 390,
+      "source": "live standalone",
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "allFunctions": true,
+      "routes": 7,
+      "clippedControls": [],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "source": "live standalone",
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "allFunctions": true,
+      "routes": 7,
+      "clippedControls": [],
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "source": "live standalone",
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "allFunctions": true,
+      "routes": 7,
+      "clippedControls": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "source": "live standalone",
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "allFunctions": true,
+      "routes": 7,
+      "clippedControls": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "source": "live Baddy iframe",
+      "allFunctions": true,
+      "newWindows": 0
+    },
+    {
+      "width": 1280,
+      "source": "live Baddy iframe",
+      "allFunctions": true,
+      "newWindows": 0
+    }
+  ]
+}
