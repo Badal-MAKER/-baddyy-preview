@@ -486,6 +486,16 @@
      "sha256": "c0e4cf0a07546927bbc6e8750fc8810d558f6829bf12abdce2ce781e406dce5e"
     }
    ]
+  },
+  {
+   "id": "archive-objects",
+   "siteEn": "85b1fa3e7477f391d49747adfe5b9a404f22701d9b09ed427e222e676a0d433e",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "6f684f7af4a9520bd09f08a792259458eff4861c9fcf2a2a93404ab38d856a64"
+    }
+   ]
   }
  ]
 }

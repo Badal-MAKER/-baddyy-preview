@@ -1,7 +1,6 @@
 import type { VNode } from '../../core/render/vnode';
 import type { Section } from '../../core/schema';
 import type { RenderCtx } from '../../core/render/context';
-import { previewPhotos } from '../preview-photos';
 
 export const AETHER_VARIANT = 'aether-peak';
 
@@ -42,17 +41,15 @@ export function makeAetherRenderer(h: unknown, raw: unknown, siteHtml: string) {
   const config = configSrc.replace(/tailwind\.config/, 'if (window.tailwind) window.tailwind.config');
   const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
   const trusted = raw as (s: string) => VNode;
-  return function renderAetherSection(_section: Section, ctx: RenderCtx): VNode {
-    // Превью редактора: фото как data URI (см. preview-photos.ts); в экспорте разметка не меняется.
-    const photos = previewPhotos(AETHER_VARIANT, Object.values(PHOTO_KEYS), ctx);
+  return function renderAetherSection(_section: Section, _ctx: RenderCtx): VNode {
     return el('div', { id: AETHER_VARIANT }, [
       fonts ? el('link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }) : null,
       fonts ? el('link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true }) : null,
       fonts ? el('link', { rel: 'stylesheet', href: fonts }) : null,
       el('script', { src: 'https://cdn.tailwindcss.com' }),
       config ? el('script', {}, [trusted(config)]) : null,
-      style ? el('style', {}, [trusted(photos.resolve(style))]) : null,
-      trusted(photos.resolve(body)),
+      style ? el('style', {}, [trusted(style)]) : null,
+      trusted(body),
     ]) as VNode;
   };
 }

@@ -1,7 +1,7 @@
 import type { RenderCtx } from '../core/render/context';
 
 /**
- * Фото статических магазинов (VIBE CART, NEO / LABS, AETHER PEAK, ARCHIVE OBJECTS) записаны в разметке и в скрипте
+ * Фото статических магазинов (VIBE CART, NEO / LABS, ARCHIVE OBJECTS) записаны в разметке и в скрипте
  * строками `/assets/img/<id>-<key>.webp`, часть путей скрипт собирает на ходу (`'/assets/img/x-' + file`). В экспорте
  * эти файлы лежат рядом со страницей, а в превью редактора (srcdoc) путь не открывается — фото пустые.
  *
