@@ -63,4 +63,10 @@ describe('статические страницы демо магазинов', 
     const published = readFileSync(join(root, 'public/aether-peak/index.html'));
     expect(published.equals(canonical)).toBe(true);
   });
+
+  it('botanical-alchemy: public-страница совпадает байт-в-байт с каноническим файлом модуля', () => {
+    const canonical = readFileSync(join(root, 'src/catalogue/botanical-alchemy/site.html'));
+    const published = readFileSync(join(root, 'public/botanical-alchemy/index.html'));
+    expect(published.equals(canonical)).toBe(true);
+  });
 });
