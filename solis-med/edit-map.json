@@ -1,0 +1,1846 @@
+{
+  "schemaVersion": 1,
+  "root": "#solis-med",
+  "configurationElement": "solis-med-data",
+  "fields": [
+    {
+      "id": "brand",
+      "path": "brand",
+      "type": "text",
+      "default": "SOLIS MED"
+    },
+    {
+      "id": "copy-home",
+      "path": "copy.home",
+      "type": "text",
+      "default": {
+        "en": "Overview",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "copy-catalog",
+      "path": "copy.catalog",
+      "type": "text",
+      "default": {
+        "en": "Explore care",
+        "ru": "Диагностика"
+      }
+    },
+    {
+      "id": "copy-checkups",
+      "path": "copy.checkups",
+      "type": "text",
+      "default": {
+        "en": "Annual checkups",
+        "ru": "Чекапы"
+      }
+    },
+    {
+      "id": "copy-doctors",
+      "path": "copy.doctors",
+      "type": "text",
+      "default": {
+        "en": "Our clinicians",
+        "ru": "Врачи"
+      }
+    },
+    {
+      "id": "copy-booking",
+      "path": "copy.booking",
+      "type": "text",
+      "default": {
+        "en": "Plan a visit",
+        "ru": "Запись"
+      }
+    },
+    {
+      "id": "copy-treatments",
+      "path": "copy.treatments",
+      "type": "text",
+      "default": {
+        "en": "Treatments",
+        "ru": "Процедуры"
+      }
+    },
+    {
+      "id": "copy-calculator",
+      "path": "copy.calculator",
+      "type": "text",
+      "default": {
+        "en": "Your smile plan",
+        "ru": "План улыбки"
+      }
+    },
+    {
+      "id": "copy-specs",
+      "path": "copy.specs",
+      "type": "text",
+      "default": {
+        "en": "Engineering",
+        "ru": "Спецификации"
+      }
+    },
+    {
+      "id": "copy-quote",
+      "path": "copy.quote",
+      "type": "text",
+      "default": {
+        "en": "Request a quote",
+        "ru": "Спецификация"
+      }
+    },
+    {
+      "id": "copy-menu",
+      "path": "copy.menu",
+      "type": "text",
+      "default": {
+        "en": "Navigation menu",
+        "ru": "Меню навигации"
+      }
+    },
+    {
+      "id": "copy-close",
+      "path": "copy.close",
+      "type": "text",
+      "default": {
+        "en": "Close window",
+        "ru": "Закрыть окно"
+      }
+    },
+    {
+      "id": "copy-back",
+      "path": "copy.back",
+      "type": "text",
+      "default": {
+        "en": "Back to overview",
+        "ru": "На главную"
+      }
+    },
+    {
+      "id": "copy-explore",
+      "path": "copy.explore",
+      "type": "text",
+      "default": {
+        "en": "Explore the collection",
+        "ru": "Смотреть направления"
+      }
+    },
+    {
+      "id": "copy-book",
+      "path": "copy.book",
+      "type": "text",
+      "default": {
+        "en": "Plan your visit",
+        "ru": "Записаться на приём"
+      }
+    },
+    {
+      "id": "copy-bookShort",
+      "path": "copy.bookShort",
+      "type": "text",
+      "default": {
+        "en": "Book a visit",
+        "ru": "Записаться"
+      }
+    },
+    {
+      "id": "copy-viewAll",
+      "path": "copy.viewAll",
+      "type": "text",
+      "default": {
+        "en": "Explore all",
+        "ru": "Смотреть всё"
+      }
+    },
+    {
+      "id": "copy-details",
+      "path": "copy.details",
+      "type": "text",
+      "default": {
+        "en": "Preparation & details",
+        "ru": "Подготовка и детали"
+      }
+    },
+    {
+      "id": "copy-minutes",
+      "path": "copy.minutes",
+      "type": "text",
+      "default": {
+        "en": "min",
+        "ru": "мин"
+      }
+    },
+    {
+      "id": "copy-from",
+      "path": "copy.from",
+      "type": "text",
+      "default": {
+        "en": "from",
+        "ru": "от"
+      }
+    },
+    {
+      "id": "copy-demo",
+      "path": "copy.demo",
+      "type": "text",
+      "default": {
+        "en": "DEMONSTRATION WEBSITE",
+        "ru": "ДЕМОНСТРАЦИОННЫЙ ШАБЛОН"
+      }
+    },
+    {
+      "id": "copy-demoNote",
+      "path": "copy.demoNote",
+      "type": "text",
+      "default": {
+        "en": "All people, availability, prices and credentials are fictional examples. No clinical advice, bookings or payments are provided.",
+        "ru": "Все специалисты, расписания, цены и квалификации — демонстрационные примеры. Сайт не даёт медицинских рекомендаций, не оформляет реальную запись и оплату."
+      }
+    },
+    {
+      "id": "copy-search",
+      "path": "copy.search",
+      "type": "text",
+      "default": {
+        "en": "Search by name or reference",
+        "ru": "Поиск по названию или артикулу"
+      }
+    },
+    {
+      "id": "copy-searchPlaceholder",
+      "path": "copy.searchPlaceholder",
+      "type": "text",
+      "default": {
+        "en": "Type a name…",
+        "ru": "Введите название…"
+      }
+    },
+    {
+      "id": "copy-department",
+      "path": "copy.department",
+      "type": "text",
+      "default": {
+        "en": "Department",
+        "ru": "Направление"
+      }
+    },
+    {
+      "id": "copy-all",
+      "path": "copy.all",
+      "type": "text",
+      "default": {
+        "en": "All departments",
+        "ru": "Все направления"
+      }
+    },
+    {
+      "id": "copy-sort",
+      "path": "copy.sort",
+      "type": "text",
+      "default": {
+        "en": "Sort by",
+        "ru": "Сортировка"
+      }
+    },
+    {
+      "id": "copy-recommended",
+      "path": "copy.recommended",
+      "type": "text",
+      "default": {
+        "en": "Recommended",
+        "ru": "Рекомендуемые"
+      }
+    },
+    {
+      "id": "copy-priceAsc",
+      "path": "copy.priceAsc",
+      "type": "text",
+      "default": {
+        "en": "Price: low to high",
+        "ru": "Цена: по возрастанию"
+      }
+    },
+    {
+      "id": "copy-priceDesc",
+      "path": "copy.priceDesc",
+      "type": "text",
+      "default": {
+        "en": "Price: high to low",
+        "ru": "Цена: по убыванию"
+      }
+    },
+    {
+      "id": "copy-duration",
+      "path": "copy.duration",
+      "type": "text",
+      "default": {
+        "en": "Duration: shortest first",
+        "ru": "Длительность: сначала короткие"
+      }
+    },
+    {
+      "id": "copy-reset",
+      "path": "copy.reset",
+      "type": "text",
+      "default": {
+        "en": "Reset filters",
+        "ru": "Сбросить фильтры"
+      }
+    },
+    {
+      "id": "copy-noResults",
+      "path": "copy.noResults",
+      "type": "text",
+      "default": {
+        "en": "Nothing here just yet. Try a different combination.",
+        "ru": "Ничего не найдено. Попробуйте другую комбинацию."
+      }
+    },
+    {
+      "id": "copy-results",
+      "path": "copy.results",
+      "type": "text",
+      "default": {
+        "en": "matching options",
+        "ru": "подходящих вариантов"
+      }
+    },
+    {
+      "id": "copy-preparation",
+      "path": "copy.preparation",
+      "type": "text",
+      "default": {
+        "en": "Before your visit",
+        "ru": "Перед визитом"
+      }
+    },
+    {
+      "id": "copy-included",
+      "path": "copy.included",
+      "type": "text",
+      "default": {
+        "en": "What is included",
+        "ru": "Что входит"
+      }
+    },
+    {
+      "id": "copy-select",
+      "path": "copy.select",
+      "type": "text",
+      "default": {
+        "en": "Select",
+        "ru": "Выбрать"
+      }
+    },
+    {
+      "id": "copy-variant",
+      "path": "copy.variant",
+      "type": "text",
+      "default": {
+        "en": "Configuration",
+        "ru": "Вариант"
+      }
+    },
+    {
+      "id": "copy-quantity",
+      "path": "copy.quantity",
+      "type": "text",
+      "default": {
+        "en": "Quantity",
+        "ru": "Количество"
+      }
+    },
+    {
+      "id": "copy-decrease",
+      "path": "copy.decrease",
+      "type": "text",
+      "default": {
+        "en": "Decrease quantity",
+        "ru": "Уменьшить количество"
+      }
+    },
+    {
+      "id": "copy-increase",
+      "path": "copy.increase",
+      "type": "text",
+      "default": {
+        "en": "Increase quantity",
+        "ru": "Увеличить количество"
+      }
+    },
+    {
+      "id": "copy-total",
+      "path": "copy.total",
+      "type": "text",
+      "default": {
+        "en": "Estimated total",
+        "ru": "Расчётная стоимость"
+      }
+    },
+    {
+      "id": "copy-subtotal",
+      "path": "copy.subtotal",
+      "type": "text",
+      "default": {
+        "en": "Subtotal",
+        "ru": "Подытог"
+      }
+    },
+    {
+      "id": "copy-discount",
+      "path": "copy.discount",
+      "type": "text",
+      "default": {
+        "en": "Package saving",
+        "ru": "Скидка пакета"
+      }
+    },
+    {
+      "id": "copy-estimate",
+      "path": "copy.estimate",
+      "type": "text",
+      "default": {
+        "en": "Illustrative estimate, subject to a specialist assessment.",
+        "ru": "Примерный расчёт. Итоговые условия определяются после консультации."
+      }
+    },
+    {
+      "id": "copy-name",
+      "path": "copy.name",
+      "type": "text",
+      "default": {
+        "en": "Full name",
+        "ru": "Имя и фамилия"
+      }
+    },
+    {
+      "id": "copy-email",
+      "path": "copy.email",
+      "type": "text",
+      "default": {
+        "en": "Email address",
+        "ru": "Электронная почта"
+      }
+    },
+    {
+      "id": "copy-phone",
+      "path": "copy.phone",
+      "type": "text",
+      "default": {
+        "en": "Phone number",
+        "ru": "Номер телефона"
+      }
+    },
+    {
+      "id": "copy-notes",
+      "path": "copy.notes",
+      "type": "text",
+      "default": {
+        "en": "Scheduling preferences (optional)",
+        "ru": "Пожелания по времени (необязательно)"
+      }
+    },
+    {
+      "id": "copy-privacy",
+      "path": "copy.privacy",
+      "type": "text",
+      "default": {
+        "en": "Please do not enter symptoms, medical records or other sensitive health information.",
+        "ru": "Не указывайте симптомы, медицинские документы и другие сведения о здоровье."
+      }
+    },
+    {
+      "id": "copy-date",
+      "path": "copy.date",
+      "type": "text",
+      "default": {
+        "en": "Preferred date",
+        "ru": "Желаемая дата"
+      }
+    },
+    {
+      "id": "copy-time",
+      "path": "copy.time",
+      "type": "text",
+      "default": {
+        "en": "Available demo time",
+        "ru": "Демонстрационное время"
+      }
+    },
+    {
+      "id": "copy-doctor",
+      "path": "copy.doctor",
+      "type": "text",
+      "default": {
+        "en": "Clinician",
+        "ru": "Специалист"
+      }
+    },
+    {
+      "id": "copy-anyDoctor",
+      "path": "copy.anyDoctor",
+      "type": "text",
+      "default": {
+        "en": "First available clinician",
+        "ru": "Любой доступный специалист"
+      }
+    },
+    {
+      "id": "copy-program",
+      "path": "copy.program",
+      "type": "text",
+      "default": {
+        "en": "Selected service",
+        "ru": "Выбранная услуга"
+      }
+    },
+    {
+      "id": "copy-submit",
+      "path": "copy.submit",
+      "type": "text",
+      "default": {
+        "en": "Confirm demo request",
+        "ru": "Подтвердить демо-заявку"
+      }
+    },
+    {
+      "id": "copy-invalid",
+      "path": "copy.invalid",
+      "type": "text",
+      "default": {
+        "en": "Check the highlighted fields, a future date and an available time.",
+        "ru": "Проверьте выделенные поля, будущую дату и доступное время."
+      }
+    },
+    {
+      "id": "copy-success",
+      "path": "copy.success",
+      "type": "text",
+      "default": {
+        "en": "Your demo request is ready. Nothing was sent and no appointment was reserved.",
+        "ru": "Демо-заявка сформирована. Данные не отправлены, реальная запись не создана."
+      }
+    },
+    {
+      "id": "copy-done",
+      "path": "copy.done",
+      "type": "text",
+      "default": {
+        "en": "Back to the website",
+        "ru": "Вернуться на сайт"
+      }
+    },
+    {
+      "id": "copy-consent",
+      "path": "copy.consent",
+      "type": "text",
+      "default": {
+        "en": "I understand this is a local demonstration.",
+        "ru": "Я понимаю, что это локальная демонстрация."
+      }
+    },
+    {
+      "id": "copy-required",
+      "path": "copy.required",
+      "type": "text",
+      "default": {
+        "en": "Required field",
+        "ru": "Обязательное поле"
+      }
+    },
+    {
+      "id": "copy-faq",
+      "path": "copy.faq",
+      "type": "text",
+      "default": {
+        "en": "A few things worth knowing",
+        "ru": "Ответы на важные вопросы"
+      }
+    },
+    {
+      "id": "copy-faqLabel",
+      "path": "copy.faqLabel",
+      "type": "text",
+      "default": {
+        "en": "GOOD TO KNOW",
+        "ru": "ПОЛЕЗНО ЗНАТЬ"
+      }
+    },
+    {
+      "id": "copy-faq1",
+      "path": "copy.faq1",
+      "type": "text",
+      "default": {
+        "en": "How does the demo request work?",
+        "ru": "Как работает демо-запись?"
+      }
+    },
+    {
+      "id": "copy-faq1a",
+      "path": "copy.faq1a",
+      "type": "text",
+      "default": {
+        "en": "Choose your service and preferred time. Your details stay in this window; no request is sent.",
+        "ru": "Выберите услугу и удобное время. Данные остаются в этом окне; заявка никуда не отправляется."
+      }
+    },
+    {
+      "id": "copy-faq2",
+      "path": "copy.faq2",
+      "type": "text",
+      "default": {
+        "en": "Are the prices final?",
+        "ru": "Это окончательная стоимость?"
+      }
+    },
+    {
+      "id": "copy-faq2a",
+      "path": "copy.faq2a",
+      "type": "text",
+      "default": {
+        "en": "These are example prices for exploring the interface. A real provider would confirm scope and pricing.",
+        "ru": "Это примерные цены для изучения интерфейса. Реальный исполнитель подтверждает объём и стоимость отдельно."
+      }
+    },
+    {
+      "id": "copy-faq3",
+      "path": "copy.faq3",
+      "type": "text",
+      "default": {
+        "en": "Can I change my selection?",
+        "ru": "Можно изменить выбор?"
+      }
+    },
+    {
+      "id": "copy-faq3a",
+      "path": "copy.faq3a",
+      "type": "text",
+      "default": {
+        "en": "Yes. Your selections remain available as you explore. Reopen the planner to adjust them.",
+        "ru": "Да. Выбор сохраняется при переходах. Откройте форму повторно, чтобы изменить параметры."
+      }
+    },
+    {
+      "id": "copy-address",
+      "path": "copy.address",
+      "type": "text",
+      "default": {
+        "en": "12 Garden Avenue · demonstration address",
+        "ru": "Садовая аллея, 12 · демонстрационный адрес"
+      }
+    },
+    {
+      "id": "copy-contactTitle",
+      "path": "copy.contactTitle",
+      "type": "text",
+      "default": {
+        "en": "A thoughtful next step.",
+        "ru": "Следующий шаг — без спешки."
+      }
+    },
+    {
+      "id": "copy-contactText",
+      "path": "copy.contactText",
+      "type": "text",
+      "default": {
+        "en": "Explore your options, then choose a time that works for you.",
+        "ru": "Изучите возможности и выберите удобное время."
+      }
+    },
+    {
+      "id": "copy-hours",
+      "path": "copy.hours",
+      "type": "text",
+      "default": {
+        "en": "08:00–21:00 · UTC+3",
+        "ru": "08:00–21:00 · UTC+3"
+      }
+    },
+    {
+      "id": "copy-open",
+      "path": "copy.open",
+      "type": "text",
+      "default": {
+        "en": "Open until 21:00",
+        "ru": "Открыто до 21:00"
+      }
+    },
+    {
+      "id": "copy-closed",
+      "path": "copy.closed",
+      "type": "text",
+      "default": {
+        "en": "Next opening at 08:00",
+        "ru": "Открытие в 08:00"
+      }
+    },
+    {
+      "id": "copy-statusLabel",
+      "path": "copy.statusLabel",
+      "type": "text",
+      "default": {
+        "en": "Demo opening hours",
+        "ru": "Демонстрационный график"
+      }
+    },
+    {
+      "id": "copy-quickTitle",
+      "path": "copy.quickTitle",
+      "type": "text",
+      "default": {
+        "en": "Find your starting point",
+        "ru": "Найдите свой первый шаг"
+      }
+    },
+    {
+      "id": "copy-quickText",
+      "path": "copy.quickText",
+      "type": "text",
+      "default": {
+        "en": "A few choices. A clear next step.",
+        "ru": "Несколько параметров. Понятный следующий шаг."
+      }
+    },
+    {
+      "id": "copy-quickAction",
+      "path": "copy.quickAction",
+      "type": "text",
+      "default": {
+        "en": "Explore your options",
+        "ru": "Подобрать вариант"
+      }
+    },
+    {
+      "id": "copy-familyTitle",
+      "path": "copy.familyTitle",
+      "type": "text",
+      "default": {
+        "en": "Care that fits your circle.",
+        "ru": "Забота о близких — в одном плане."
+      }
+    },
+    {
+      "id": "copy-familyText",
+      "path": "copy.familyText",
+      "type": "text",
+      "default": {
+        "en": "Choose a programme and the number of participants. A 10% saving applies from two people.",
+        "ru": "Выберите программу и число участников. При записи от двух человек действует скидка 10%."
+      }
+    },
+    {
+      "id": "copy-people",
+      "path": "copy.people",
+      "type": "text",
+      "default": {
+        "en": "Participants",
+        "ru": "Участников"
+      }
+    },
+    {
+      "id": "copy-continue",
+      "path": "copy.continue",
+      "type": "text",
+      "default": {
+        "en": "Continue with this estimate",
+        "ru": "Продолжить с этим расчётом"
+      }
+    },
+    {
+      "id": "copy-plan",
+      "path": "copy.plan",
+      "type": "text",
+      "default": {
+        "en": "Selected plan",
+        "ru": "Выбранный план"
+      }
+    },
+    {
+      "id": "copy-materials",
+      "path": "copy.materials",
+      "type": "text",
+      "default": {
+        "en": "Material / tier",
+        "ru": "Материал / уровень"
+      }
+    },
+    {
+      "id": "copy-addons",
+      "path": "copy.addons",
+      "type": "text",
+      "default": {
+        "en": "Optional additions",
+        "ru": "Дополнительные опции"
+      }
+    },
+    {
+      "id": "copy-units",
+      "path": "copy.units",
+      "type": "text",
+      "default": {
+        "en": "Teeth / stages",
+        "ru": "Зубов / этапов"
+      }
+    },
+    {
+      "id": "copy-months",
+      "path": "copy.months",
+      "type": "text",
+      "default": {
+        "en": "Payment term, months",
+        "ru": "Срок оплаты, месяцев"
+      }
+    },
+    {
+      "id": "copy-monthly",
+      "path": "copy.monthly",
+      "type": "text",
+      "default": {
+        "en": "Illustrative monthly payment",
+        "ru": "Примерный платёж в месяц"
+      }
+    },
+    {
+      "id": "copy-zeroInterest",
+      "path": "copy.zeroInterest",
+      "type": "text",
+      "default": {
+        "en": "0% INTEREST · DEMO TERMS",
+        "ru": "0% · ДЕМОНСТРАЦИОННЫЕ УСЛОВИЯ"
+      }
+    },
+    {
+      "id": "copy-noCredit",
+      "path": "copy.noCredit",
+      "type": "text",
+      "default": {
+        "en": "Simple total ÷ term illustration. No credit offer or agreement.",
+        "ru": "Иллюстрация: сумма ÷ срок. Не кредитное предложение и не договор."
+      }
+    },
+    {
+      "id": "copy-scan",
+      "path": "copy.scan",
+      "type": "text",
+      "default": {
+        "en": "Digital 3D scan",
+        "ru": "Цифровое 3D-сканирование"
+      }
+    },
+    {
+      "id": "copy-hygiene",
+      "path": "copy.hygiene",
+      "type": "text",
+      "default": {
+        "en": "Professional hygiene",
+        "ru": "Профессиональная гигиена"
+      }
+    },
+    {
+      "id": "copy-whitening",
+      "path": "copy.whitening",
+      "type": "text",
+      "default": {
+        "en": "Studio whitening",
+        "ru": "Студийное отбеливание"
+      }
+    },
+    {
+      "id": "copy-addQuote",
+      "path": "copy.addQuote",
+      "type": "text",
+      "default": {
+        "en": "Add to specification",
+        "ru": "В спецификацию"
+      }
+    },
+    {
+      "id": "copy-openQuote",
+      "path": "copy.openQuote",
+      "type": "text",
+      "default": {
+        "en": "Quote list",
+        "ru": "Спецификация"
+      }
+    },
+    {
+      "id": "copy-emptyQuote",
+      "path": "copy.emptyQuote",
+      "type": "text",
+      "default": {
+        "en": "Your specification is empty. Add a system from the catalogue.",
+        "ru": "Спецификация пуста. Добавьте оборудование из каталога."
+      }
+    },
+    {
+      "id": "copy-remove",
+      "path": "copy.remove",
+      "type": "text",
+      "default": {
+        "en": "Remove item",
+        "ru": "Удалить позицию"
+      }
+    },
+    {
+      "id": "copy-base",
+      "path": "copy.base",
+      "type": "text",
+      "default": {
+        "en": "Essential configuration",
+        "ru": "Базовая комплектация"
+      }
+    },
+    {
+      "id": "copy-advanced",
+      "path": "copy.advanced",
+      "type": "text",
+      "default": {
+        "en": "Extended configuration",
+        "ru": "Расширенная комплектация"
+      }
+    },
+    {
+      "id": "copy-tax",
+      "path": "copy.tax",
+      "type": "text",
+      "default": {
+        "en": "Illustrative VAT",
+        "ru": "Расчётный НДС"
+      }
+    },
+    {
+      "id": "copy-taxRate",
+      "path": "copy.taxRate",
+      "type": "text",
+      "default": {
+        "en": "VAT rate, % · editable assumption",
+        "ru": "Ставка НДС, % · допущение"
+      }
+    },
+    {
+      "id": "copy-lease",
+      "path": "copy.lease",
+      "type": "text",
+      "default": {
+        "en": "Illustrative leasing, 36 months",
+        "ru": "Пример лизинга, 36 месяцев"
+      }
+    },
+    {
+      "id": "copy-leaseNote",
+      "path": "copy.leaseNote",
+      "type": "text",
+      "default": {
+        "en": "No interest, fees or residual value are modelled. This is not a financing offer.",
+        "ru": "Проценты, комиссии и выкупная стоимость не учитываются. Это не предложение финансирования."
+      }
+    },
+    {
+      "id": "copy-company",
+      "path": "copy.company",
+      "type": "text",
+      "default": {
+        "en": "Organisation",
+        "ru": "Организация"
+      }
+    },
+    {
+      "id": "copy-generate",
+      "path": "copy.generate",
+      "type": "text",
+      "default": {
+        "en": "Generate demo proposal",
+        "ru": "Сформировать демо-КП"
+      }
+    },
+    {
+      "id": "copy-quoteSuccess",
+      "path": "copy.quoteSuccess",
+      "type": "text",
+      "default": {
+        "en": "Demo proposal generated locally. No order, payment or message was sent.",
+        "ru": "Демонстрационное КП сформировано локально. Заказ, оплата и отправка не выполнялись."
+      }
+    },
+    {
+      "id": "copy-profile",
+      "path": "copy.profile",
+      "type": "text",
+      "default": {
+        "en": "Room profile",
+        "ru": "Профиль кабинета"
+      }
+    },
+    {
+      "id": "copy-configure",
+      "path": "copy.configure",
+      "type": "text",
+      "default": {
+        "en": "Add this room to the quote",
+        "ru": "Добавить кабинет в спецификацию"
+      }
+    },
+    {
+      "id": "copy-certNote",
+      "path": "copy.certNote",
+      "type": "text",
+      "default": {
+        "en": "Illustrative specifications. ISO 13485 / CE MDR labels are demo fields, not verified certifications.",
+        "ru": "Характеристики приведены для демонстрации. ISO 13485 / CE MDR — поля примера, а не подтверждённые сертификаты."
+      }
+    },
+    {
+      "id": "copy-years",
+      "path": "copy.years",
+      "type": "text",
+      "default": {
+        "en": "years of experience · demo",
+        "ru": "лет практики · демо"
+      }
+    },
+    {
+      "id": "copy-schedule",
+      "path": "copy.schedule",
+      "type": "text",
+      "default": {
+        "en": "Example schedule",
+        "ru": "Пример расписания"
+      }
+    },
+    {
+      "id": "copy-credentials",
+      "path": "copy.credentials",
+      "type": "text",
+      "default": {
+        "en": "Demo professional profile",
+        "ru": "Демонстрационный профиль специалиста"
+      }
+    },
+    {
+      "id": "copy-seeDoctor",
+      "path": "copy.seeDoctor",
+      "type": "text",
+      "default": {
+        "en": "Book with this clinician",
+        "ru": "Выбрать этого специалиста"
+      }
+    },
+    {
+      "id": "copy-readMore",
+      "path": "copy.readMore",
+      "type": "text",
+      "default": {
+        "en": "Learn about our approach",
+        "ru": "Узнать о нашем подходе"
+      }
+    },
+    {
+      "id": "copy-compare",
+      "path": "copy.compare",
+      "type": "text",
+      "default": {
+        "en": "Compare the essentials",
+        "ru": "Сравните главное"
+      }
+    },
+    {
+      "id": "copy-tableFeature",
+      "path": "copy.tableFeature",
+      "type": "text",
+      "default": {
+        "en": "Included / specification",
+        "ru": "Состав / характеристика"
+      }
+    },
+    {
+      "id": "copy-notification",
+      "path": "copy.notification",
+      "type": "text",
+      "default": {
+        "en": "Added to your specification",
+        "ru": "Добавлено в спецификацию"
+      }
+    },
+    {
+      "id": "copy-package",
+      "path": "copy.package",
+      "type": "text",
+      "default": {
+        "en": "Configured package",
+        "ru": "Рассчитанный пакет"
+      }
+    },
+    {
+      "id": "copy-availability",
+      "path": "copy.availability",
+      "type": "text",
+      "default": {
+        "en": "Example availability · not a live schedule",
+        "ru": "Пример доступности · не реальное расписание"
+      }
+    },
+    {
+      "id": "copy-eyebrow",
+      "path": "copy.eyebrow",
+      "type": "text",
+      "default": {
+        "en": "PREVENTIVE CARE, WITH A HUMAN RHYTHM",
+        "ru": "ПРЕВЕНТИВНАЯ МЕДИЦИНА В ВАШЕМ РИТМЕ"
+      }
+    },
+    {
+      "id": "copy-heroTitle",
+      "path": "copy.heroTitle",
+      "type": "text",
+      "default": {
+        "en": "More clarity.\nMore life.",
+        "ru": "Больше ясности.\nБольше жизни."
+      }
+    },
+    {
+      "id": "copy-heroText",
+      "path": "copy.heroText",
+      "type": "text",
+      "default": {
+        "en": "A considered approach to checkups, diagnostics and the conversations that matter. In a space that lets you exhale.",
+        "ru": "Внимательный подход к чекапам, диагностике и важным разговорам. В пространстве, где можно выдохнуть."
+      }
+    },
+    {
+      "id": "copy-heroCta",
+      "path": "copy.heroCta",
+      "type": "text",
+      "default": {
+        "en": "Find your care pathway",
+        "ru": "Подобрать маршрут заботы"
+      }
+    },
+    {
+      "id": "copy-sectionTitle",
+      "path": "copy.sectionTitle",
+      "type": "text",
+      "default": {
+        "en": "Start with understanding.",
+        "ru": "Начните с понимания."
+      }
+    },
+    {
+      "id": "copy-sectionText",
+      "path": "copy.sectionText",
+      "type": "text",
+      "default": {
+        "en": "Six ways to make room for your wellbeing. Clear scope, transparent example pricing, a personal next step.",
+        "ru": "Шесть направлений заботы о себе. Понятный состав, прозрачные примерные цены и персональный следующий шаг."
+      }
+    },
+    {
+      "id": "copy-spaceTitle",
+      "path": "copy.spaceTitle",
+      "type": "text",
+      "default": {
+        "en": "Architecture that\ngives you space.",
+        "ru": "Архитектура,\nв которой спокойно."
+      }
+    },
+    {
+      "id": "copy-spaceText",
+      "path": "copy.spaceText",
+      "type": "text",
+      "default": {
+        "en": "Natural light, quiet corners and warm materials. Our demonstration clinic puts comfort at the centre of the visit.",
+        "ru": "Естественный свет, тихие зоны и тёплые материалы. В нашей демонстрационной клинике комфорт сопровождает каждый визит."
+      }
+    },
+    {
+      "id": "copy-reviewsTitle",
+      "path": "copy.reviewsTitle",
+      "type": "text",
+      "default": {
+        "en": "Small details. Lasting impressions.",
+        "ru": "Из небольших деталей складывается доверие."
+      }
+    },
+    {
+      "id": "copy-review1",
+      "path": "copy.review1",
+      "type": "text",
+      "default": {
+        "en": "“I could explore every step before choosing a visit.”",
+        "ru": "«Я смогла спокойно изучить каждый шаг до выбора визита»."
+      }
+    },
+    {
+      "id": "copy-review2",
+      "path": "copy.review2",
+      "type": "text",
+      "default": {
+        "en": "“Clear descriptions made the first appointment feel simpler.”",
+        "ru": "«Понятные описания помогли подготовиться к первому приёму»."
+      }
+    },
+    {
+      "id": "copy-reviewLabel",
+      "path": "copy.reviewLabel",
+      "type": "text",
+      "default": {
+        "en": "Illustrative patient story · not a real review",
+        "ru": "Пример истории пациента · не реальный отзыв"
+      }
+    },
+    {
+      "id": "copy-catalogTitle",
+      "path": "copy.catalogTitle",
+      "type": "text",
+      "default": {
+        "en": "Diagnostics, made clear.",
+        "ru": "Диагностика без лишних вопросов."
+      }
+    },
+    {
+      "id": "copy-plansTitle",
+      "path": "copy.plansTitle",
+      "type": "text",
+      "default": {
+        "en": "A year of thoughtful care.",
+        "ru": "Год внимательной заботы."
+      }
+    },
+    {
+      "id": "copy-doctorsTitle",
+      "path": "copy.doctorsTitle",
+      "type": "text",
+      "default": {
+        "en": "People you can talk to.",
+        "ru": "Люди, с которыми можно поговорить."
+      }
+    },
+    {
+      "id": "copy-bookingTitle",
+      "path": "copy.bookingTitle",
+      "type": "text",
+      "default": {
+        "en": "Make space for yourself.",
+        "ru": "Найдите время для себя."
+      }
+    },
+    {
+      "id": "copy-stat1",
+      "path": "copy.stat1",
+      "type": "text",
+      "default": {
+        "en": "06",
+        "ru": "06"
+      }
+    },
+    {
+      "id": "copy-stat1Label",
+      "path": "copy.stat1Label",
+      "type": "text",
+      "default": {
+        "en": "care pathways",
+        "ru": "направлений заботы"
+      }
+    },
+    {
+      "id": "copy-stat2",
+      "path": "copy.stat2",
+      "type": "text",
+      "default": {
+        "en": "08—21",
+        "ru": "08—21"
+      }
+    },
+    {
+      "id": "copy-stat2Label",
+      "path": "copy.stat2Label",
+      "type": "text",
+      "default": {
+        "en": "every day · UTC+3",
+        "ru": "ежедневно · UTC+3"
+      }
+    },
+    {
+      "id": "copy-stat3",
+      "path": "copy.stat3",
+      "type": "text",
+      "default": {
+        "en": "One",
+        "ru": "Один"
+      }
+    },
+    {
+      "id": "copy-stat3Label",
+      "path": "copy.stat3Label",
+      "type": "text",
+      "default": {
+        "en": "considered next step",
+        "ru": "понятный следующий шаг"
+      }
+    },
+    {
+      "id": "images-hero",
+      "path": "images.hero",
+      "type": "image",
+      "default": {
+        "src": "assets/hero-clinic.webp",
+        "alt": {
+          "en": "Sunlit clinic lounge and a consultation",
+          "ru": "Светлая зона клиники и консультация"
+        },
+        "width": 1600,
+        "small": "assets/hero-clinic-800.webp"
+      }
+    },
+    {
+      "id": "images-service1",
+      "path": "images.service1",
+      "type": "image",
+      "default": {
+        "src": "assets/service-ultrasound.webp",
+        "alt": {
+          "en": "Ultrasound examination room",
+          "ru": "Кабинет ультразвуковой диагностики"
+        },
+        "width": 1200
+      }
+    },
+    {
+      "id": "images-service2",
+      "path": "images.service2",
+      "type": "image",
+      "default": {
+        "src": "assets/service-cardio.webp",
+        "alt": {
+          "en": "Cardiology consultation room",
+          "ru": "Кабинет кардиологии"
+        },
+        "width": 1200
+      }
+    },
+    {
+      "id": "images-space",
+      "path": "images.space",
+      "type": "image",
+      "default": {
+        "src": "assets/space-atrium.webp",
+        "alt": {
+          "en": "Green atrium and reception",
+          "ru": "Зелёный атриум и стойка администратора"
+        },
+        "width": 1400
+      }
+    },
+    {
+      "id": "items-balance-name",
+      "path": "items.balance.name",
+      "type": "text",
+      "default": {
+        "en": "Essential Balance",
+        "ru": "Essential Balance"
+      }
+    },
+    {
+      "id": "items-balance-desc",
+      "path": "items.balance.desc",
+      "type": "text",
+      "default": {
+        "en": "A baseline preventive consultation and example laboratory panel.",
+        "ru": "Базовая профилактическая консультация и пример лабораторной панели."
+      }
+    },
+    {
+      "id": "items-balance-price",
+      "path": "items.balance.price",
+      "type": "number",
+      "default": 180
+    },
+    {
+      "id": "items-balance-minutes",
+      "path": "items.balance.minutes",
+      "type": "number",
+      "default": 60
+    },
+    {
+      "id": "items-balance-prep",
+      "path": "items.balance.prep",
+      "type": "text",
+      "default": {
+        "en": "Confirm the personal preparation instructions with your clinician.",
+        "ru": "Уточните индивидуальную подготовку у специалиста."
+      }
+    },
+    {
+      "id": "items-balance-sku",
+      "path": "items.balance.sku",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "items-balance-extra",
+      "path": "items.balance.extra",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "id": "items-ultrasound-name",
+      "path": "items.ultrasound.name",
+      "type": "text",
+      "default": {
+        "en": "Abdominal ultrasound",
+        "ru": "УЗИ органов брюшной полости"
+      }
+    },
+    {
+      "id": "items-ultrasound-desc",
+      "path": "items.ultrasound.desc",
+      "type": "text",
+      "default": {
+        "en": "A focused imaging visit with a written demonstration report.",
+        "ru": "Прицельное исследование с демонстрационным описанием."
+      }
+    },
+    {
+      "id": "items-ultrasound-price",
+      "path": "items.ultrasound.price",
+      "type": "number",
+      "default": 85
+    },
+    {
+      "id": "items-ultrasound-minutes",
+      "path": "items.ultrasound.minutes",
+      "type": "number",
+      "default": 30
+    },
+    {
+      "id": "items-ultrasound-prep",
+      "path": "items.ultrasound.prep",
+      "type": "text",
+      "default": {
+        "en": "Preparation depends on the examination; request individual instructions.",
+        "ru": "Подготовка зависит от исследования; запросите индивидуальную инструкцию."
+      }
+    },
+    {
+      "id": "items-ultrasound-sku",
+      "path": "items.ultrasound.sku",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "items-ultrasound-extra",
+      "path": "items.ultrasound.extra",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "id": "items-echo-name",
+      "path": "items.echo.name",
+      "type": "text",
+      "default": {
+        "en": "Cardiac ultrasound",
+        "ru": "УЗИ сердца"
+      }
+    },
+    {
+      "id": "items-echo-desc",
+      "path": "items.echo.desc",
+      "type": "text",
+      "default": {
+        "en": "An appointment dedicated to cardiac imaging and discussion.",
+        "ru": "Приём с исследованием сердца и обсуждением результатов."
+      }
+    },
+    {
+      "id": "items-echo-price",
+      "path": "items.echo.price",
+      "type": "number",
+      "default": 120
+    },
+    {
+      "id": "items-echo-minutes",
+      "path": "items.echo.minutes",
+      "type": "number",
+      "default": 45
+    },
+    {
+      "id": "items-echo-prep",
+      "path": "items.echo.prep",
+      "type": "text",
+      "default": {
+        "en": "Bring previous reports if available.",
+        "ru": "При наличии возьмите предыдущие заключения."
+      }
+    },
+    {
+      "id": "items-echo-sku",
+      "path": "items.echo.sku",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "items-echo-extra",
+      "path": "items.echo.extra",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "id": "items-cardio-name",
+      "path": "items.cardio.name",
+      "type": "text",
+      "default": {
+        "en": "Cardio & Metabolic",
+        "ru": "Cardio & Metabolic"
+      }
+    },
+    {
+      "id": "items-cardio-desc",
+      "path": "items.cardio.desc",
+      "type": "text",
+      "default": {
+        "en": "An expanded cardiology and metabolic assessment package.",
+        "ru": "Расширенный пакет кардиологической и метаболической диагностики."
+      }
+    },
+    {
+      "id": "items-cardio-price",
+      "path": "items.cardio.price",
+      "type": "number",
+      "default": 340
+    },
+    {
+      "id": "items-cardio-minutes",
+      "path": "items.cardio.minutes",
+      "type": "number",
+      "default": 120
+    },
+    {
+      "id": "items-cardio-prep",
+      "path": "items.cardio.prep",
+      "type": "text",
+      "default": {
+        "en": "The coordinator confirms the sequence of visits.",
+        "ru": "Координатор уточнит последовательность визитов."
+      }
+    },
+    {
+      "id": "items-cardio-sku",
+      "path": "items.cardio.sku",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "items-cardio-extra",
+      "path": "items.cardio.extra",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "id": "items-lab-name",
+      "path": "items.lab.name",
+      "type": "text",
+      "default": {
+        "en": "Laboratory essentials",
+        "ru": "Базовая лабораторная панель"
+      }
+    },
+    {
+      "id": "items-lab-desc",
+      "path": "items.lab.desc",
+      "type": "text",
+      "default": {
+        "en": "An illustrative collection of baseline laboratory tests.",
+        "ru": "Пример набора базовых лабораторных исследований."
+      }
+    },
+    {
+      "id": "items-lab-price",
+      "path": "items.lab.price",
+      "type": "number",
+      "default": 65
+    },
+    {
+      "id": "items-lab-minutes",
+      "path": "items.lab.minutes",
+      "type": "number",
+      "default": 20
+    },
+    {
+      "id": "items-lab-prep",
+      "path": "items.lab.prep",
+      "type": "text",
+      "default": {
+        "en": "Test-specific instructions are confirmed individually.",
+        "ru": "Подготовка к каждому анализу уточняется индивидуально."
+      }
+    },
+    {
+      "id": "items-lab-sku",
+      "path": "items.lab.sku",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "items-lab-extra",
+      "path": "items.lab.extra",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "id": "items-executive-name",
+      "path": "items.executive.name",
+      "type": "text",
+      "default": {
+        "en": "Executive Longevity",
+        "ru": "Executive Longevity"
+      }
+    },
+    {
+      "id": "items-executive-desc",
+      "path": "items.executive.desc",
+      "type": "text",
+      "default": {
+        "en": "A coordinated extended checkup with a personal care review.",
+        "ru": "Расширенный чекап с координацией визитов и персональным разбором."
+      }
+    },
+    {
+      "id": "items-executive-price",
+      "path": "items.executive.price",
+      "type": "number",
+      "default": 590
+    },
+    {
+      "id": "items-executive-minutes",
+      "path": "items.executive.minutes",
+      "type": "number",
+      "default": 180
+    },
+    {
+      "id": "items-executive-prep",
+      "path": "items.executive.prep",
+      "type": "text",
+      "default": {
+        "en": "A coordinator prepares a personalised visit itinerary.",
+        "ru": "Координатор подготовит индивидуальный маршрут визита."
+      }
+    },
+    {
+      "id": "items-executive-sku",
+      "path": "items.executive.sku",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "items-executive-extra",
+      "path": "items.executive.extra",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "id": "doctors-mira-name",
+      "path": "doctors.mira.name",
+      "type": "text",
+      "default": {
+        "en": "Mira Orlova",
+        "ru": "Мира Орлова"
+      }
+    },
+    {
+      "id": "doctors-mira-role",
+      "path": "doctors.mira.role",
+      "type": "text",
+      "default": {
+        "en": "Preventive care physician",
+        "ru": "Врач превентивной медицины"
+      }
+    },
+    {
+      "id": "doctors-mira-years",
+      "path": "doctors.mira.years",
+      "type": "number",
+      "default": 12
+    },
+    {
+      "id": "doctors-mira-schedule",
+      "path": "doctors.mira.schedule",
+      "type": "text",
+      "default": {
+        "en": "Mon / Wed / Fri · 09:00–17:00",
+        "ru": "Пн / Ср / Пт · 09:00–17:00"
+      }
+    },
+    {
+      "id": "doctors-mira-credential",
+      "path": "doctors.mira.credential",
+      "type": "text",
+      "default": {
+        "en": "Illustrative specialist profile; qualifications not verified.",
+        "ru": "Пример профиля специалиста; квалификации не подтверждены."
+      }
+    },
+    {
+      "id": "doctors-alex-name",
+      "path": "doctors.alex.name",
+      "type": "text",
+      "default": {
+        "en": "Alex Levin",
+        "ru": "Алекс Левин"
+      }
+    },
+    {
+      "id": "doctors-alex-role",
+      "path": "doctors.alex.role",
+      "type": "text",
+      "default": {
+        "en": "Cardiologist",
+        "ru": "Кардиолог"
+      }
+    },
+    {
+      "id": "doctors-alex-years",
+      "path": "doctors.alex.years",
+      "type": "number",
+      "default": 15
+    },
+    {
+      "id": "doctors-alex-schedule",
+      "path": "doctors.alex.schedule",
+      "type": "text",
+      "default": {
+        "en": "Tue / Thu · 10:00–18:00",
+        "ru": "Вт / Чт · 10:00–18:00"
+      }
+    },
+    {
+      "id": "doctors-alex-credential",
+      "path": "doctors.alex.credential",
+      "type": "text",
+      "default": {
+        "en": "Illustrative specialist profile; qualifications not verified.",
+        "ru": "Пример профиля специалиста; квалификации не подтверждены."
+      }
+    },
+    {
+      "id": "doctors-anna-name",
+      "path": "doctors.anna.name",
+      "type": "text",
+      "default": {
+        "en": "Anna Volkova",
+        "ru": "Анна Волкова"
+      }
+    },
+    {
+      "id": "doctors-anna-role",
+      "path": "doctors.anna.role",
+      "type": "text",
+      "default": {
+        "en": "Ultrasound specialist",
+        "ru": "Врач УЗ-диагностики"
+      }
+    },
+    {
+      "id": "doctors-anna-years",
+      "path": "doctors.anna.years",
+      "type": "number",
+      "default": 9
+    },
+    {
+      "id": "doctors-anna-schedule",
+      "path": "doctors.anna.schedule",
+      "type": "text",
+      "default": {
+        "en": "Mon–Fri · 08:00–16:00",
+        "ru": "Пн–Пт · 08:00–16:00"
+      }
+    },
+    {
+      "id": "doctors-anna-credential",
+      "path": "doctors.anna.credential",
+      "type": "text",
+      "default": {
+        "en": "Illustrative specialist profile; qualifications not verified.",
+        "ru": "Пример профиля специалиста; квалификации не подтверждены."
+      }
+    },
+    {
+      "id": "doctors-leo-name",
+      "path": "doctors.leo.name",
+      "type": "text",
+      "default": {
+        "en": "Leo Markov",
+        "ru": "Лев Марков"
+      }
+    },
+    {
+      "id": "doctors-leo-role",
+      "path": "doctors.leo.role",
+      "type": "text",
+      "default": {
+        "en": "Clinical laboratory physician",
+        "ru": "Врач лабораторной диагностики"
+      }
+    },
+    {
+      "id": "doctors-leo-years",
+      "path": "doctors.leo.years",
+      "type": "number",
+      "default": 11
+    },
+    {
+      "id": "doctors-leo-schedule",
+      "path": "doctors.leo.schedule",
+      "type": "text",
+      "default": {
+        "en": "Tue / Sat · 09:00–15:00",
+        "ru": "Вт / Сб · 09:00–15:00"
+      }
+    },
+    {
+      "id": "doctors-leo-credential",
+      "path": "doctors.leo.credential",
+      "type": "text",
+      "default": {
+        "en": "Illustrative specialist profile; qualifications not verified.",
+        "ru": "Пример профиля специалиста; квалификации не подтверждены."
+      }
+    },
+    {
+      "id": "categories-checkup",
+      "path": "categories.checkup",
+      "type": "text",
+      "default": {
+        "en": "Checkups",
+        "ru": "Чекапы"
+      }
+    },
+    {
+      "id": "categories-imaging",
+      "path": "categories.imaging",
+      "type": "text",
+      "default": {
+        "en": "Ultrasound & imaging",
+        "ru": "УЗИ и визуализация"
+      }
+    },
+    {
+      "id": "categories-cardio",
+      "path": "categories.cardio",
+      "type": "text",
+      "default": {
+        "en": "Cardiology",
+        "ru": "Кардиология"
+      }
+    },
+    {
+      "id": "categories-lab",
+      "path": "categories.lab",
+      "type": "text",
+      "default": {
+        "en": "Laboratory",
+        "ru": "Лаборатория"
+      }
+    }
+  ],
+  "notes": "Paths refer to the embedded configuration. Computed totals are derived outputs, not independent editable prices."
+}

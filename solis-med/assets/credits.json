@@ -1,0 +1,52 @@
+{
+  "images": [
+    {
+      "file": "assets/hero-clinic.webp",
+      "source": "IMG_8332.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "assets/hero-clinic-800.webp",
+      "source": "IMG_8332.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "file": "assets/service-ultrasound.webp",
+      "source": "IMG_8333.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "file": "assets/service-cardio.webp",
+      "source": "IMG_8334.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "file": "assets/space-atrium.webp",
+      "source": "IMG_8335.jpeg",
+      "sourceType": "User-provided attachment",
+      "rights": "Provided by user for this project; independent license not verified",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "fonts": [
+    {
+      "file": "assets/site-sans.woff2",
+      "family": "DejaVu Sans",
+      "license": "Bitstream Vera / DejaVu license; see fonts-LICENSE.txt",
+      "subset": "Latin and Cyrillic; no change to outlines"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "medcore-tech",
+  "slug": "medcore-tech",
+  "version": "1.0.0",
+  "root": "#medcore-tech",
+  "name": {
+    "en": "MEDCORE TECH",
+    "ru": "MEDCORE TECH"
+  },
+  "description": {
+    "en": "From a single workstation to a complete room. Compare systems, configure your scope and build a transparent specification.",
+    "ru": "От одного рабочего места до целого кабинета. Сравнивайте системы, выбирайте комплектацию и формируйте прозрачную спецификацию."
+  },
+  "category": "medical",
+  "entry": "index.html",
+  "locales": [
+    "en",
+    "ru"
+  ],
+  "defaultLocale": "en",
+  "navigation": "hash",
+  "views": [
+    {
+      "id": "home",
+      "route": "#/home",
+      "title": {
+        "en": "Overview",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "catalog",
+      "route": "#/catalog",
+      "title": {
+        "en": "Equipment",
+        "ru": "Каталог"
+      }
+    },
+    {
+      "id": "specs",
+      "route": "#/specs",
+      "title": {
+        "en": "Engineering",
+        "ru": "Спецификации"
+      }
+    },
+    {
+      "id": "quote",
+      "route": "#/quote",
+      "title": {
+        "en": "Request a quote",
+        "ru": "Спецификация"
+      }
+    }
+  ],
+  "previews": null,
+  "assetsDir": "assets",
+  "assets": [
+    "assets/credits.json",
+    "assets/equip-monitor.webp",
+    "assets/equip-orlight.webp",
+    "assets/equip-ultrasound.webp",
+    "assets/fonts-LICENSE.txt",
+    "assets/hero-lab-800.webp",
+    "assets/hero-lab.webp",
+    "assets/site-sans.woff2"
+  ],
+  "demoOnly": true,
+  "offline": false
+}
