@@ -117,11 +117,13 @@ async function fullShopTest(page,frame,id){
   await frame.locator('#proceedCheckoutBtn').click();await frame.locator('main[data-view="checkout"].active').waitFor();
   assert.ok(!/\bopen\b/.test(await frame.locator('#cartDrawer').getAttribute('class')),'Cart overlay must close when navigating to checkout');
   assert.ok(!/\bopen\b/.test(await frame.locator('#cartBackdrop').getAttribute('class')));
+  const expectedTotal=await frame.locator('#chkTotal').innerText();
   await frame.locator('#chkName').fill('');await frame.locator('#checkoutForm button[type="submit"]').click();
   assert.equal(await frame.locator('#chkName').evaluate(e=>e.validity.valid),false);
   await frame.locator('#chkName').fill('Demo Tester');await frame.locator('#chkEmail').fill('demo@example.com');
   await frame.locator('#checkoutForm button[type="submit"]').click();await frame.locator('main[data-view="dashboard"].active').waitFor();
   assert.ok((await frame.locator('#ordersListContainer').innerText()).includes('NL-'));
+  assert.ok((await frame.locator('#ordersListContainer > div').first().innerText()).includes(expectedTotal),'Order history total must match checkout including delivery');
   const toggle=frame.locator('[data-toggle-dev]').first(),before=await toggle.innerText();await toggle.click();assert.notEqual(await toggle.innerText(),before);
  }
  assert.equal(page.url(),hostUrl);assert.deepEqual(opened,[],'A new window was opened');

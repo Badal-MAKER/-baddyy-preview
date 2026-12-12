@@ -1,7 +1,7 @@
 // Additive registration only: the existing Baddy entry and store are preserved.
 import '../store-BrlRHSEv.js';
 import {installLuxuryTemplates} from './register.js?v=4';
-import {installStaticShopPhotos} from '../static-shop-photo-install-v4.js';
+import {installStaticShopPhotos} from '../static-shop-photo-install-v5.js';
 import {prioritizeRecentTemplates} from '../catalogue-2026/recent-templates.js';
 import {T as templates} from '../library-BmaWqP7l.js';
 installLuxuryTemplates();
