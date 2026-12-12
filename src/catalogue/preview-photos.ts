@@ -19,8 +19,13 @@ export function previewPhotos(id: string, keys: readonly string[], ctx: RenderCt
   }
   const pattern = new RegExp(`${prefix.replace(/[/-]/g, '\\$&')}[\\w-]+\\.webp`, 'g');
   const resolve = (s: string) => (Object.keys(map).length ? s.replace(pattern, (p) => map[p] ?? p) : s);
+  // The standalone HTML exporter substitutes virtual asset paths globally.
+  // Escape lookup keys, while keeping image values available for deduplication.
+  const serializedMap = '{' + Object.entries(map).map(([path, url]) =>
+    JSON.stringify(path).replace(/\//g, '\\u002f') + ':' + JSON.stringify(url),
+  ).join(',') + '}';
   const script = Object.keys(map).length
-    ? `(function(){var m=${JSON.stringify(map).replace(/</g, '\\u003c')},d=new WeakMap();` +
+    ? `(function(){var m=${serializedMap.replace(/</g, '\\u003c')},d=new WeakMap();` +
       // Каждый адрес картинки меняется не больше одного раза: выгрузка одним файлом сама переписывает src,
       // и без этой метки скрипт и выгрузка перебрасывали адрес друг другу бесконечно (страница не загружалась).
       'function f(e){var s=e.getAttribute("src");if(!s||!m[s]||d.get(e)===s)return;d.set(e,s);e.setAttribute("src",m[s])}' +
@@ -28,5 +33,8 @@ export function previewPhotos(id: string, keys: readonly string[], ctx: RenderCt
       'new MutationObserver(function(r){r.forEach(function(x){if(x.type==="attributes")f(x.target);else x.addedNodes.forEach(w)})})' +
       '.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});})();'
     : '';
-  return { resolve, script };
+  const route=Object.keys(map).length && (id === 'vibe-cart' || id === 'neo-labs')
+    ? '(function(){var id='+JSON.stringify(id)+';window.addEventListener("click",function(event){if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;var target=event.target&&event.target.closest?event.target.closest("a[href]"):null,root=document.getElementById(id);if(!target||!root||!root.contains(target))return;var href=target.getAttribute("href");if(!href||href.slice(0,2)!=="#/")return;event.preventDefault();event.stopImmediatePropagation();window.location.hash=href;},true);})();'
+    : '';
+  return { resolve, script: route + script };
 }
