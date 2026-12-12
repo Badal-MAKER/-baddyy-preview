@@ -1,6 +1,6 @@
 // Additive registration only: the existing Baddy entry and store are preserved.
 import '../store-BrlRHSEv.js';
-import {installLuxuryTemplates} from './register.js';
+import {installLuxuryTemplates} from './register.js?v=2';
 installLuxuryTemplates();
 const covers={'SOLARIS RIVIERA':'solaris-riviera','AURA SKYLINE':'aura-skyline'};
 const mountCovers=()=>{
