@@ -7,7 +7,7 @@ const fs=require('node:fs/promises');
   await fs.mkdir('output/luxury-previews',{recursive:true});
   for(const id of ['solaris-riviera','aura-skyline']){
    for(const lang of ['en','ru']){
-    const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:0.5});
+    const page=await browser.newPage({viewport:{width:1440,height:720},deviceScaleFactor:0.5});
     await page.goto('http://localhost:8080/'+id+'/?lang='+lang,{waitUntil:'networkidle'});
     await page.locator('h1').waitFor();
     await page.evaluate(()=>document.fonts.ready);
