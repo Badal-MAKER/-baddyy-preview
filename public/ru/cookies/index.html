@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Политика cookie и хранения данных Baddy site builder</title>
-<meta name="description" content="Baddy site builder не использует рекламные и аналитические cookie. Какие данные сохраняются в браузере для работы редактора и как их удалить.">
+<meta name="description" content="Baddy site builder не использует рекламные и аналитические cookie. Что редактор хранит в браузере, как изменить выбор в отношении cookie и как удалить данные.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://baddysitebuilder.com/ru/cookies/">
 <link rel="alternate" hreflang="ru" href="https://baddysitebuilder.com/ru/cookies/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Baddy site builder">
 <meta property="og:title" content="Политика cookie и хранения данных Baddy site builder">
-<meta property="og:description" content="Baddy site builder не использует рекламные и аналитические cookie. Какие данные сохраняются в браузере для работы редактора и как их удалить.">
+<meta property="og:description" content="Baddy site builder не использует рекламные и аналитические cookie. Что редактор хранит в браузере, как изменить выбор в отношении cookie и как удалить данные.">
 <meta property="og:url" content="https://baddysitebuilder.com/ru/cookies/">
 <meta property="og:image" content="https://baddysitebuilder.com/baddyy-brand.jpg">
 <meta property="og:locale" content="ru_RU">
@@ -59,6 +59,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;
 th{color:var(--ink)}.table{overflow-x:auto}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:0}dt{font-weight:600}dd{margin:0}
 .soon{color:var(--muted);font-style:italic}
+.reset-consent{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.consent-status{color:var(--muted);margin-left:8px}
 details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
 summary{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1}details[open] summary::after{content:"−"}
@@ -70,7 +72,7 @@ details p{margin:0 0 16px}
 .foot p{margin:0;font-size:14px;color:var(--muted)}
 .ig{display:inline-grid;place-items:center;width:44px;height:44px;margin-bottom:16px;border-radius:50%;background:var(--ink);color:#fff}
 @media (max-width:560px){.bar nav .cta{display:none}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://baddysitebuilder.com/#organization","name":"Baddy site builder","url":"https://baddysitebuilder.com/","logo":"https://baddysitebuilder.com/baddyy-mark-512.png","foundingDate":"2025","address":{"@type":"PostalAddress","addressLocality":"Jakarta","addressCountry":"ID"}},{"@type":"WebSite","@id":"https://baddysitebuilder.com/#website","url":"https://baddysitebuilder.com/","name":"Baddy site builder","publisher":{"@id":"https://baddysitebuilder.com/#organization"},"inLanguage":["en","ru"]},{"@type":"WebPage","@id":"https://baddysitebuilder.com/ru/cookies/","url":"https://baddysitebuilder.com/ru/cookies/","name":"Политика cookie и хранения данных Baddy site builder","description":"Baddy site builder не использует рекламные и аналитические cookie. Какие данные сохраняются в браузере для работы редактора и как их удалить.","inLanguage":"ru","isPartOf":{"@id":"https://baddysitebuilder.com/#website"},"about":{"@id":"https://baddysitebuilder.com/#organization"},"dateModified":"2026-12-05"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://baddysitebuilder.com/"},{"@type":"ListItem","position":2,"name":"Cookie и хранение","item":"https://baddysitebuilder.com/ru/cookies/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://baddysitebuilder.com/#organization","name":"Baddy site builder","url":"https://baddysitebuilder.com/","logo":"https://baddysitebuilder.com/baddyy-mark-512.png","foundingDate":"2025","address":{"@type":"PostalAddress","addressLocality":"Jakarta","addressCountry":"ID"}},{"@type":"WebSite","@id":"https://baddysitebuilder.com/#website","url":"https://baddysitebuilder.com/","name":"Baddy site builder","publisher":{"@id":"https://baddysitebuilder.com/#organization"},"inLanguage":["en","ru"]},{"@type":"WebPage","@id":"https://baddysitebuilder.com/ru/cookies/","url":"https://baddysitebuilder.com/ru/cookies/","name":"Политика cookie и хранения данных Baddy site builder","description":"Baddy site builder не использует рекламные и аналитические cookie. Что редактор хранит в браузере, как изменить выбор в отношении cookie и как удалить данные.","inLanguage":"ru","isPartOf":{"@id":"https://baddysitebuilder.com/#website"},"about":{"@id":"https://baddysitebuilder.com/#organization"},"dateModified":"2026-12-12"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://baddysitebuilder.com/"},{"@type":"ListItem","position":2,"name":"Cookie и хранение","item":"https://baddysitebuilder.com/ru/cookies/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -82,21 +84,23 @@ details p{margin:0 0 16px}
 <div class="wrap">
 <nav class="crumbs" aria-label="Навигационная цепочка"><ol><li><a href="../../">Главная</a></li><li aria-current="page">Cookie и хранение</li></ol></nav>
 <h1>Cookie и хранение данных</h1>
-<p class="lead">Последнее обновление: 5 декабря 2026 года. Мы не используем рекламные, аналитические и сторонние отслеживающие cookie.</p>
+<p class="lead">Последнее обновление: 12 декабря 2026 года. Мы не используем рекламные, аналитические и сторонние отслеживающие cookie.</p>
 </div>
 </header>
 <main id="content">
 <div class="wrap">
-<section><h2>Что мы храним в вашем браузере</h2><p>Чтобы редактор работал без аккаунта и без интернета, Baddy site builder сохраняет данные в хранилище вашего браузера. Эти данные не передаются нам.</p>
-<div class="table"><table><thead><tr><th>Что</th><th>Где</th><th>Зачем</th><th>Срок</th></tr></thead><tbody>
-<tr><td>Проекты и резервные копии</td><td>IndexedDB</td><td>Сохранять ваши сайты</td><td>Пока вы их не удалите</td></tr>
-<tr><td>Язык и настройки</td><td>localStorage</td><td>Помнить ваш выбор</td><td>Пока вы их не удалите</td></tr>
-<tr><td>Режим редактора</td><td>localStorage</td><td>Открывать проект в выбранном режиме</td><td>Пока вы их не удалите</td></tr>
-<tr><td>Отметка об этом уведомлении</td><td>localStorage</td><td>Не показывать уведомление повторно</td><td>Пока вы её не удалите</td></tr>
+<section><h2>Что мы храним в вашем браузере</h2><p>Чтобы редактор работал без аккаунта и без интернета, Baddy site builder сохраняет данные в хранилище вашего браузера. Нам эти данные не передаются.</p>
+<div class="table"><table><thead><tr><th>Что</th><th>Где</th><th>Зачем</th><th>Как долго</th></tr></thead><tbody>
+<tr><td>Проекты и резервные копии</td><td>IndexedDB</td><td>Хранить ваши сайты</td><td>Пока вы их не удалите</td></tr>
+<tr><td>Язык и настройки</td><td>localStorage</td><td>Запоминать ваш выбор</td><td>Пока вы их не удалите</td></tr>
+<tr><td>Режим редактора</td><td>localStorage</td><td>Открывать проект в выбранном режиме</td><td>Пока вы его не удалите</td></tr>
+<tr><td>Ваш выбор в отношении cookie</td><td>localStorage</td><td>Не спрашивать повторно при каждом визите</td><td>Пока вы его не измените или не удалите</td></tr>
 </tbody></table></div></section>
-<section><h2>Нужно ли согласие</h2><p>Это хранение строго необходимо для работы функций, которые вы сами запускаете, поэтому согласие на него не требуется. Мы просто сообщаем о нём один раз при первом посещении.</p></section>
-<section><h2>Сторонние сервисы</h2><p>Хостинг GitHub Pages может устанавливать технические параметры для защиты сервиса. Страницы-примеры экспорта загружают шрифты Google Fonts. Сайты, созданные в Baddy site builder, не содержат наших трекеров. Если вы добавите на свой сайт аналитику или рекламу, вам понадобится собственный баннер согласия.</p></section>
-<section><h2>Как удалить данные</h2><p>Удалите проект в разделе «Проекты» или очистите данные сайта в настройках браузера. Внимание: очистка удалит проекты безвозвратно. Сначала сохраните резервную копию или экспортируйте сайт.</p></section>
+<section id="choice"><h2>Ваш выбор</h2><p>При первом посещении мы спрашиваем, разрешаете ли вы необязательные cookie или оставляете только необходимые. Сейчас необязательных cookie у нас нет совсем — ни аналитики, ни рекламы, — поэтому сайт работает одинаково при любом выборе. Если необязательные cookie когда-нибудь появятся, они будут работать только с вашего разрешения. Хранилище из таблицы выше строго необходимо для функций, которые вы запускаете сами, поэтому для него согласие не требуется.</p>
+<p><button type="button" class="reset-consent" data-done="Готово: при следующем открытии главной страницы мы спросим снова.">Изменить выбор</button> <span class="consent-status" role="status"></span></p>
+<script>document.querySelector('.reset-consent').addEventListener('click',function(){try{localStorage.removeItem('baddyy-cookie-choice-v1');localStorage.removeItem('baddyy-storage-notice-v1')}catch(e){}document.querySelector('.consent-status').textContent=this.dataset.done})</script></section>
+<section><h2>Сторонние сервисы</h2><p>Хостинг GitHub Pages может устанавливать технические параметры для защиты сервиса. Страницы с примерами экспорта загружают шрифты Google Fonts. В сайтах, созданных в Baddy site builder, наших трекеров нет. Если вы добавите на свой сайт аналитику или рекламу, вам понадобится собственный баннер согласия.</p></section>
+<section><h2>Как удалить данные</h2><p>Удалите проект в разделе «Проекты» или очистите данные сайта в настройках браузера. Внимание: очистка удаляет проекты безвозвратно, поэтому сначала сделайте резервную копию или экспортируйте сайт.</p></section>
 
 </div>
 </main>

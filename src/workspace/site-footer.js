@@ -9,7 +9,8 @@ import { animatable, morphEase } from './morph.js';
 /** Instagram glyph (simple outline), shared with the static info pages. */
 export const INSTAGRAM_PATH = 'M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Zm5.1-9.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z';
 
-const NOTICE_KEY = 'baddyy-storage-notice-v1';
+/** Visitor's cookie choice: 'all' or 'necessary'. Cleared by the "Change my choice" button on the cookie page. */
+const NOTICE_KEY = 'baddyy-cookie-choice-v1';
 
 /** Landing names of the niches for the "Solutions" group (search phrases people actually type). */
 const SOLUTIONS = {
@@ -190,19 +191,25 @@ export function BaddyyFooter({ runtime, jsx, lang, route, niches, templates }) {
   ]});
 }
 
-/** One-time, non-blocking notice: the site keeps projects in this browser and uses no advertising or analytics cookies. */
+/**
+ * Cookie choice, asked once: "Necessary only" or "Accept all", two equal buttons. The site has no optional cookies today,
+ * so both keep it working the same; anything optional added later must check NOTICE_KEY === 'all' first.
+ */
 export function StorageNotice({ runtime, jsx, lang }) {
   const { jsx: h, jsxs: hs } = jsx;
   const t = (ru, en) => lang === 'ru' ? ru : en;
-  const [shown, setShown] = runtime.useState(() => safeStorage.get(NOTICE_KEY) !== '1');
+  const [shown, setShown] = runtime.useState(() => !safeStorage.get(NOTICE_KEY));
   if (!shown) return null;
-  const close = () => { safeStorage.set(NOTICE_KEY, '1'); setShown(false); };
+  const choose = value => { safeStorage.set(NOTICE_KEY, value); setShown(false); };
   return hs('aside', { className: 'baddyy-storage-notice', 'aria-label': t('Cookie и хранение данных', 'Cookies and storage'), children: [
     hs('p', { children: [
-      t('Мы не используем рекламные и аналитические cookie. Проекты и настройки хранятся только в этом браузере — так работает редактор. ',
-        'We use no advertising or analytics cookies. Your projects and settings are stored only in this browser — that is how the editor works. '),
+      t('Рекламных и аналитических cookie у нас нет. Проекты и настройки хранятся только в этом браузере — без этого редактор не работает. Необязательные cookie включатся, только если вы их разрешите. ',
+        'We use no advertising or analytics cookies. Your projects and settings are stored only in this browser, which the editor needs to work. Optional cookies stay off unless you allow them. '),
       h('a', { href: infoLink(lang, 'cookies'), children: t('Подробнее о cookie', 'About cookies') }),
     ]}),
-    h('button', { type: 'button', onClick: close, children: t('Понятно', 'Got it') }),
+    hs('div', { className: 'baddyy-storage-actions', children: [
+      h('button', { type: 'button', onClick: () => choose('necessary'), children: t('Только необходимые', 'Necessary only') }),
+      h('button', { type: 'button', onClick: () => choose('all'), children: t('Принять все', 'Accept all') }),
+    ]}),
   ]});
 }

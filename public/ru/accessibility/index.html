@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Заявление о доступности Baddy site builder</title>
-<meta name="description" content="Как мы делаем Baddy site builder и создаваемые в нём сайты доступными: ориентир WCAG 2.2 AA, клавиатура, контраст, альтернативные тексты. Сообщите нам о барьерах.">
+<meta name="description" content="Как мы делаем Baddy site builder и созданные в нём сайты доступными: ориентир WCAG 2.2 AA, управление с клавиатуры, контраст и alt-тексты. Сообщите нам о барьерах.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://baddysitebuilder.com/ru/accessibility/">
 <link rel="alternate" hreflang="ru" href="https://baddysitebuilder.com/ru/accessibility/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Baddy site builder">
 <meta property="og:title" content="Заявление о доступности Baddy site builder">
-<meta property="og:description" content="Как мы делаем Baddy site builder и создаваемые в нём сайты доступными: ориентир WCAG 2.2 AA, клавиатура, контраст, альтернативные тексты. Сообщите нам о барьерах.">
+<meta property="og:description" content="Как мы делаем Baddy site builder и созданные в нём сайты доступными: ориентир WCAG 2.2 AA, управление с клавиатуры, контраст и alt-тексты. Сообщите нам о барьерах.">
 <meta property="og:url" content="https://baddysitebuilder.com/ru/accessibility/">
 <meta property="og:image" content="https://baddysitebuilder.com/baddyy-brand.jpg">
 <meta property="og:locale" content="ru_RU">
@@ -59,6 +59,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;
 th{color:var(--ink)}.table{overflow-x:auto}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:0}dt{font-weight:600}dd{margin:0}
 .soon{color:var(--muted);font-style:italic}
+.reset-consent{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.consent-status{color:var(--muted);margin-left:8px}
 details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
 summary{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1}details[open] summary::after{content:"−"}
@@ -70,7 +72,7 @@ details p{margin:0 0 16px}
 .foot p{margin:0;font-size:14px;color:var(--muted)}
 .ig{display:inline-grid;place-items:center;width:44px;height:44px;margin-bottom:16px;border-radius:50%;background:var(--ink);color:#fff}
 @media (max-width:560px){.bar nav .cta{display:none}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://baddysitebuilder.com/#organization","name":"Baddy site builder","url":"https://baddysitebuilder.com/","logo":"https://baddysitebuilder.com/baddyy-mark-512.png","foundingDate":"2025","address":{"@type":"PostalAddress","addressLocality":"Jakarta","addressCountry":"ID"}},{"@type":"WebSite","@id":"https://baddysitebuilder.com/#website","url":"https://baddysitebuilder.com/","name":"Baddy site builder","publisher":{"@id":"https://baddysitebuilder.com/#organization"},"inLanguage":["en","ru"]},{"@type":"WebPage","@id":"https://baddysitebuilder.com/ru/accessibility/","url":"https://baddysitebuilder.com/ru/accessibility/","name":"Заявление о доступности Baddy site builder","description":"Как мы делаем Baddy site builder и создаваемые в нём сайты доступными: ориентир WCAG 2.2 AA, клавиатура, контраст, альтернативные тексты. Сообщите нам о барьерах.","inLanguage":"ru","isPartOf":{"@id":"https://baddysitebuilder.com/#website"},"about":{"@id":"https://baddysitebuilder.com/#organization"},"dateModified":"2026-12-05"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://baddysitebuilder.com/"},{"@type":"ListItem","position":2,"name":"Доступность","item":"https://baddysitebuilder.com/ru/accessibility/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://baddysitebuilder.com/#organization","name":"Baddy site builder","url":"https://baddysitebuilder.com/","logo":"https://baddysitebuilder.com/baddyy-mark-512.png","foundingDate":"2025","address":{"@type":"PostalAddress","addressLocality":"Jakarta","addressCountry":"ID"}},{"@type":"WebSite","@id":"https://baddysitebuilder.com/#website","url":"https://baddysitebuilder.com/","name":"Baddy site builder","publisher":{"@id":"https://baddysitebuilder.com/#organization"},"inLanguage":["en","ru"]},{"@type":"WebPage","@id":"https://baddysitebuilder.com/ru/accessibility/","url":"https://baddysitebuilder.com/ru/accessibility/","name":"Заявление о доступности Baddy site builder","description":"Как мы делаем Baddy site builder и созданные в нём сайты доступными: ориентир WCAG 2.2 AA, управление с клавиатуры, контраст и alt-тексты. Сообщите нам о барьерах.","inLanguage":"ru","isPartOf":{"@id":"https://baddysitebuilder.com/#website"},"about":{"@id":"https://baddysitebuilder.com/#organization"},"dateModified":"2026-12-12"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://baddysitebuilder.com/"},{"@type":"ListItem","position":2,"name":"Доступность","item":"https://baddysitebuilder.com/ru/accessibility/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -82,15 +84,15 @@ details p{margin:0 0 16px}
 <div class="wrap">
 <nav class="crumbs" aria-label="Навигационная цепочка"><ol><li><a href="../../">Главная</a></li><li aria-current="page">Доступность</li></ol></nav>
 <h1>Заявление о доступности</h1>
-<p class="lead">Последнее обновление: 5 декабря 2026 года. Мы хотим, чтобы Baddy site builder и сайты, созданные в нём, были удобны каждому, в том числе людям с ограниченными возможностями.</p>
+<p class="lead">Последнее обновление: 12 декабря 2026 года. Мы хотим, чтобы Baddy site builder и созданными в нём сайтами было удобно пользоваться всем, в том числе людям с инвалидностью.</p>
 </div>
 </header>
 <main id="content">
 <div class="wrap">
-<section><h2>Наш ориентир</h2><p>Мы ориентируемся на рекомендации WCAG 2.2 уровня AA. Сайт и приложение соответствуют им частично: мы постоянно проверяем и улучшаем интерфейс.</p></section>
-<section><h2>Что уже сделано</h2><ul><li>Управление с клавиатуры и заметный фокус.</li><li>Контраст текста по требованиям AA на главной и в подвале.</li><li>Смысловая разметка: заголовки, ориентиры, подписи к кнопкам.</li><li>Учёт настройки «уменьшить движение».</li><li>QA-аудит проверяет alt-тексты, контраст и структуру заголовков в ваших сайтах.</li></ul></section>
-<section><h2>Известные ограничения</h2><p>В некоторых демо-шаблонах встречаются изображения без заданных размеров и ссылки с недостаточным контрастом. Аудит перед экспортом показывает эти места, чтобы вы могли их исправить.</p></section>
-<section><h2>Обратная связь</h2><p>Если вы столкнулись с барьером, напишите нам через <a href="../contact/">страницу «Контакты»</a>. Укажите страницу, устройство и вспомогательную технологию — мы постараемся решить проблему как можно скорее.</p></section>
+<section><h2>Наш ориентир</h2><p>Мы ориентируемся на рекомендации WCAG 2.2 уровня AA. Сайт и приложения соответствуют им частично; мы продолжаем тестировать и улучшать интерфейс.</p></section>
+<section><h2>Что уже сделано</h2><ul><li>Полное управление с клавиатуры и хорошо заметный фокус.</li><li>Контраст текста на уровне AA на главной странице и в подвале.</li><li>Семантическая разметка: заголовки, ориентиры и подписи кнопок.</li><li>Учёт системной настройки «Уменьшить движение».</li><li>Аудит качества проверяет alt-тексты, контраст и структуру заголовков на ваших сайтах.</li></ul></section>
+<section><h2>Известные ограничения</h2><p>В некоторых демо-шаблонах есть изображения без заданных размеров и ссылки с недостаточным контрастом. Аудит перед экспортом указывает на такие места, чтобы вы могли их исправить.</p></section>
+<section><h2>Обратная связь</h2><p>Если вы столкнулись с барьером, напишите нам через <a href="../contact/">страницу «Контакты»</a>. Укажите страницу, устройство и вспомогательную технологию, которой пользуетесь, — мы постараемся всё исправить как можно быстрее.</p></section>
 
 </div>
 </main>

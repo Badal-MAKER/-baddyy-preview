@@ -215,6 +215,7 @@
 }
 .baddyy-storage-notice p { flex:1 1 16rem; margin:0; font-size:14px; line-height:1.5; color:#2a3342; }
 .baddyy-storage-notice a { color:#0b2f6b; text-decoration:underline; text-underline-offset:3px; }
+.baddyy-storage-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .baddyy-storage-notice button {
   min-height:44px; padding:0 20px; border:0; border-radius:999px; background:#0b0d12; color:#fff; font:inherit; font-size:14px; font-weight:600; cursor:pointer;
 }
