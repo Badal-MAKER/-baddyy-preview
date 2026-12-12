@@ -92,7 +92,7 @@ async function fullShopTest(page,frame,id){
   await frame.locator('#pdp-qty-dec').click();
   await frame.locator('#pdp-ar-btn').click();await frame.locator('#ar-modal.active, #ar-modal.open').waitFor();
   await imageHealth(frame);await frame.locator('#ar-close-btn').click();
-  await frame.locator('#pdp-add-btn').click();await frame.locator('#cart-open-btn').click();await frame.locator('#cart-backdrop.active, #cart-backdrop.open').waitFor();
+  await frame.locator('#pdp-add-btn').click();await frame.locator('#cart-backdrop.active, #cart-backdrop.open').waitFor();
   await frame.locator('#cart-checkout-btn').click();await frame.locator('main[data-view="checkout"].active').waitFor();
   assert.ok(!/\b(active|open)\b/.test(await frame.locator('#cart-backdrop').getAttribute('class')));
   await frame.locator('#co-promo').fill('VIBE15');await frame.locator('#co-promo-btn').click();
