@@ -95,13 +95,6 @@ export function installCatalogue(): void {
     const first = list.findIndex((item) => item.category === tpl.category);
     list.splice(first < 0 ? list.length : first, 0, tpl);
   }
-  // BOTANICAL ALCHEMY — статический ботанический гастрономический магазин первым в ecommerce.
-  {
-    const existing = list.findIndex((item) => item.id === botanicalAlchemy.id);
-    if (existing >= 0) list.splice(existing, 1);
-    const first = list.findIndex((item) => item.category === botanicalAlchemy.category);
-    list.splice(first < 0 ? list.length : first, 0, botanicalAlchemy);
-  }
   // AETHER PEAK — статический альпийский магазин первым в ecommerce.
   {
     const existing = list.findIndex((item) => item.id === aetherPeak.id);
@@ -115,6 +108,14 @@ export function installCatalogue(): void {
     if (existing >= 0) list.splice(existing, 1);
     const anchor = list.findIndex((item) => item.id === aetherPeak.id);
     list.splice(anchor + 1, 0, tpl);
+  }
+  // BOTANICAL ALCHEMY — статический ботанический гастрономический магазин первым в ecommerce.
+  // Блок последним: вставка идёт на первую позицию ниши, поэтому после блоков AETHER/VIBE/NEO.
+  {
+    const existing = list.findIndex((item) => item.id === botanicalAlchemy.id);
+    if (existing >= 0) list.splice(existing, 1);
+    const first = list.findIndex((item) => item.category === botanicalAlchemy.category);
+    list.splice(first < 0 ? list.length : first, 0, botanicalAlchemy);
   }
   for (const type of SECTION_TYPES) {
     const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));
