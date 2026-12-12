@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import type { RenderCtx } from '../src/core/render/context';
 import { previewPhotos } from '../src/catalogue/preview-photos';
@@ -12,7 +13,22 @@ describe('static shop photos in previews and offline exports', () => {
     expect(result.script).not.toContain('"' + path + '"');
     expect(result.script).toContain('\\u002fassets\\u002fimg\\u002f');
     expect(result.script).toContain('window.location.hash=href');
-    expect(result.script).toContain('WeakMap');
+    let observer: (changes: unknown[]) => void = () => {};
+    runInNewContext(result.script, {
+      window: { addEventListener() {} },
+      document: { documentElement: {} },
+      MutationObserver: class {
+        constructor(callback: (changes: unknown[]) => void) { observer = callback; }
+        observe() {}
+      },
+    });
+    let src = path;
+    const element = { getAttribute: () => src, setAttribute: (_: string, value: string) => { src = value; } };
+    for (let render = 0; render < 3; render++) {
+      src = path;
+      observer([{ type: 'attributes', target: element }]);
+      expect(src).toBe(image);
+    }
   });
 
   it('leaves real export paths and scripts unchanged when assets already resolve to files', () => {
