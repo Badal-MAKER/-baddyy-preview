@@ -76,6 +76,7 @@
  "neo-labs": [
   "src/catalogue/neo-labs/photos.js"
  ],
+ "botanical-alchemy": [],
  "shop-street-pulse": [
   "src/catalogue/collection/photos.js"
  ],

@@ -1,0 +1,65 @@
+import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
+import { makeBotanicalRenderer, BOTANICAL_VARIANT } from './render';
+import siteHtml from './site.html?raw';
+
+export const BOTANICAL_ID = 'botanical-alchemy';
+
+export const botanicalAlchemy: TemplateInfo = {
+  id: BOTANICAL_ID,
+  category: 'ecommerce',
+  name: { en: 'BOTANICAL ALCHEMY', ru: 'BOTANICAL ALCHEMY' },
+  description: {
+    en: 'Botanical gastronomy storefront: spatial home with sensory radar, molecular flavor catalog, 360° terroir sphere, alchemist cart and a mobile gesture dock — a complete single-file shop.',
+    ru: 'Витрина ботанической гастрономии: пространственная главная с сенсорным радаром, молекулярный каталог вкусов, 360°-сфера терруара, корзина алхимика и мобильный док жестов — магазин в одном файле.',
+  },
+  exports: ['html', 'php'],
+  build: buildBotanicalAlchemy,
+};
+
+export function registerBotanicalAlchemy(): void {
+  if (SECTIONS.hero.variants.includes(BOTANICAL_VARIANT)) return;
+  const previous = RENDERERS.hero;
+  const render = makeBotanicalRenderer(h, raw, siteHtml);
+  RENDERERS.hero = (section, ctx) => (section.variant === BOTANICAL_VARIANT ? render(section, ctx) : previous(section, ctx));
+  SECTIONS.hero.variants.push(BOTANICAL_VARIANT);
+  BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), BOTANICAL_VARIANT]);
+}
+
+export function buildBotanicalAlchemy(options: { locales?: string[]; name?: string } = {}) {
+  if (!SECTIONS.hero.variants.includes(BOTANICAL_VARIANT)) throw new Error('BOTANICAL ALCHEMY runtime is not registered yet');
+  // Одна секция hero с вариантом botanical-alchemy: рендерер отдаёт разметку статического
+  // файла целиком, поэтому заголовок/подвал платформы отключены (noHeader + footer=null).
+  const site = buildTemplate(() => ({
+    id: BOTANICAL_ID,
+    name: 'BOTANICAL ALCHEMY',
+    preset: 'midnight',
+    noHeader: true,
+    org: { type: 'Organization', name: 'BOTANICAL ALCHEMY', address: 'Jakarta, Indonesia' },
+    nav: [],
+    pages: [{
+      slug: '',
+      title: [
+        'BOTANICAL ALCHEMY — Botanical Gastronomy & Sculptural Taste',
+        'BOTANICAL ALCHEMY — Ботаническая гастрономия и скульптурный вкус',
+      ],
+      description: [
+        'BOTANICAL ALCHEMY — botanical gastronomy shop: spatial home with sensory radar, molecular flavor catalog, 360° terroir sphere, alchemist cart with add-ons and promo SENSORY10, plus a mobile gesture dock.',
+        'BOTANICAL ALCHEMY — магазин ботанической гастрономии: главная с сенсорным радаром, молекулярный каталог, 360°-сфера терруара, корзина с допами и промокодом SENSORY10, плюс мобильный док жестов.',
+      ],
+      sections: [['hero', { variant: BOTANICAL_VARIANT }]],
+    }],
+    themePatch: {
+      colors: {
+        background: '#F7F5F0',
+        surface: '#E4ECE6',
+        text: '#1E0B36',
+        primary: '#00F5D4',
+        accent: '#FF2E4C',
+        secondary: '#FFB800',
+        muted: '#6B5A85',
+      },
+    },
+  }), options);
+  site.layout.footer = null;
+  return site;
+}
