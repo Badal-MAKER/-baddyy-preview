@@ -3,11 +3,16 @@
 // and with minified export names. This script writes small compatibility modules that re-export the live instances of
 // the current build (entry assets/hooks-api-*.js) under those names, and maps the old file URLs onto them with an import
 // map in dist/index.html. The hooks' own files are never changed.
-//   node scripts/main-compat.mjs [dist]
+//   node scripts/main-compat.mjs [dist] [--hooks-from <main index.html>]
+// --hooks-from lists main's extra module scripts (template hooks) as <meta name="baddy-hook"> in dist/index.html: the app
+// imports them right after the catalogue (src/app/catalogue-loader.ts), so they never block or race the first paint.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dist = process.argv[2] ?? 'dist';
+const args = process.argv.slice(2);
+const hooksAt = args.indexOf('--hooks-from');
+const hooksFrom = hooksAt >= 0 ? args[hooksAt + 1] : undefined;
+const dist = args.find((arg, i) => !arg.startsWith('--') && (hooksAt < 0 || i !== hooksAt + 1)) ?? 'dist';
 const api = readdirSync(join(dist, 'assets')).find((name) => /^hooks-api-[\w-]+\.js$/.test(name));
 if (!api) throw new Error('hooks-api entry missing in ' + dist);
 
@@ -36,5 +41,14 @@ let page = readFileSync(html, 'utf8').replace(/\s*<script type="importmap">[\s\S
 const map = `<script type="importmap">${JSON.stringify({ imports })}</script>`;
 // The import map must come before every module script.
 page = page.replace(/(\s*)(<script[^>]*type="module")/, `$1${map}$1$2`);
+if (hooksFrom) {
+  const entry = /src="\.\/assets\/(index-[\w-]+\.js)"/.exec(page)?.[1];
+  const hooks = [...readFileSync(hooksFrom, 'utf8').matchAll(/<script\b[^>]*type="module"[^>]*\ssrc="([^"]+)"[^>]*><\/script>/g)]
+    .map((m) => m[1]).filter((src) => !/^\.\/assets\/index-[\w-]+\.js$/.test(src) && !src.includes(entry));
+  page = page.replace(/\s*<meta name="baddy-hook"[^>]*>/g, '');
+  const tags = hooks.map((src) => `<meta name="baddy-hook" content="${src}">`).join('\n    ');
+  if (tags) page = page.replace(/(\s*)(<script type="importmap">)/, `$1${tags}$1$2`);
+  console.log('hooks:', hooks.join(', ') || 'none');
+}
 writeFileSync(html, page);
 console.log('compat:', Object.keys(imports).length, 'files →', api);

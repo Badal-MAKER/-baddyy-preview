@@ -1,8 +1,9 @@
 /**
- * The template catalogue (all renderers, ~3 MB) loads in parallel with the first paint instead of before it,
+ * The template catalogue (all renderers, ~3 MB) loads after the first paint instead of before it,
  * so the homepage shows without waiting for it. Everything that builds or lists templates awaits `loadCatalogue()`.
- * Extra module scripts in index.html (template hooks added directly to the published site) run after the catalogue:
- * importing their URL again resolves once they have finished, so the app sees the templates they register.
+ * Template hooks added directly to the published site run right after the catalogue, one by one:
+ * `<meta name="baddy-hook" content="./assets/…/hook.js">` in index.html (scripts/main-compat.mjs writes these),
+ * or a plain module script, whose evaluation is awaited by importing its URL again.
  */
 let loading: Promise<void> | null = null;
 let markRequested: () => void = () => {};
@@ -17,8 +18,10 @@ export const catalogueRequested = new Promise<void>((resolve) => { markRequested
 export function afterFirstScreen(): Promise<void> {
   if (typeof document === 'undefined') return Promise.resolve();
   return new Promise((resolve) => {
-    const start = () => { clearTimeout(deadline); requestAnimationFrame(() => resolve()); };
-    const deadline = setTimeout(resolve, 4000);
+    const done = () => resolve();
+    setTimeout(done, 4000);
+    // After the cover has loaded: the next frame, or 100 ms if frames are throttled.
+    const start = () => { requestAnimationFrame(done); setTimeout(done, 100); };
     const check = () => {
       const cover = document.querySelector<HTMLImageElement>('.baddyy-home-preview img');
       if (!cover) { setTimeout(check, 100); return; }
@@ -34,10 +37,14 @@ export function loadCatalogue(): Promise<void> {
     markRequested();
     await import('../catalogue');
     if (typeof document === 'undefined') return;
-    const hooks = [...document.querySelectorAll<HTMLScriptElement>('script[type="module"][src]')]
+    const listed = [...document.querySelectorAll<HTMLMetaElement>('meta[name="baddy-hook"]')]
+      .map((meta) => new URL(meta.content, document.baseURI).href);
+    const scripts = [...document.querySelectorAll<HTMLScriptElement>('script[type="module"][src]')]
       .map((script) => script.src)
       .filter((src) => !/\/assets\/index-[\w-]+\.js$/.test(new URL(src).pathname));
-    await Promise.all(hooks.map((src) => import(/* @vite-ignore */ src).catch(() => undefined)));
+    for (const src of [...listed, ...scripts]) {
+      await import(/* @vite-ignore */ src).catch((error: unknown) => console.warn('Template hook failed:', src, error));
+    }
   })();
   return loading;
 }
