@@ -2955,6 +2955,8 @@ ARCHI&shy;TECTURAL TECH
       }
 
       function syncRoute() {
+        // Dismiss transient UI on every route, including demo-captured links and back/forward.
+        closeCartDrawer();
         const { route, param } = parseHash();
         const validViews = ['home', 'catalog', 'product', 'checkout', 'dashboard'];
         const targetView = validViews.includes(route) ? route : 'home';
