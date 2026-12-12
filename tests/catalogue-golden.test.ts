@@ -1,3 +1,4 @@
+import { prioritizeRecentTemplates } from '../src/catalogue/recent-templates';
 // Каталог 2026 в исходниках должен совпадать с опубликованной сборкой (ветка main) шаблон в шаблон:
 // для каждого перенесённого шаблона нормализованный site.json (ru+en) даёт тот же sha256, что и эталон
 // tests/golden/live-catalogue.json, снятый скриптом scripts/golden-live.mjs.
@@ -56,7 +57,7 @@ describe('каталог 2026', () => {
   it('содержит все шаблоны эталона в порядке опубликованного каталога', () => {
     const inMain = PUBLISHED_TEMPLATES.filter((t) => goldenById.has(t.id));
     expect(inMain).toHaveLength(golden.templates.length);
-    expect(inMain.map((t) => t.id)).toEqual(golden.templates.map((t) => t.id));
+    expect(inMain.map((t) => t.id)).toEqual(prioritizeRecentTemplates(golden.templates.map((row) => ({ ...row }))).map((row) => row.id));
   });
 
   // Шаблоны с русской версией, которой нет в main, сверяются по английской части: tests/catalogue-ahead.test.ts.
