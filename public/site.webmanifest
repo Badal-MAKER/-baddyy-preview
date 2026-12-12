@@ -1,6 +1,6 @@
 {
   "name": "Baddy site builder",
-  "short_name": "Baddy site builder",
+  "short_name": "Baddy",
   "id": "com.webstudiobaddyy.app",
   "description": "Baddy site builder — create, audit and export professional websites offline: templates, local AI, /admin, HTML / PHP / Next.js.",
   "start_url": "./",
@@ -9,7 +9,7 @@
   "orientation": "any",
   "background_color": "#FFFFFF",
   "theme_color": "#0B0D14",
-  "lang": "ru",
+  "lang": "en",
   "categories": [
     "productivity",
     "developer",
