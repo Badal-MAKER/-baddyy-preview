@@ -1,6 +1,6 @@
 // Additive registration only: the existing Baddy entry and store are preserved.
 import '../store-BrlRHSEv.js';
-import {installForma,installFormaCovers} from '../forma/register.js';
+import {installForma,installFormaCovers} from '../forma/register-v2.js';
 import {installNovaPulse,installNovaCovers} from '../nova/register.js';
 import {installLuxuryTemplates} from './register.js?v=4';
 import {installStaticShopPhotos} from '../static-shop-photo-install-v5.js';
