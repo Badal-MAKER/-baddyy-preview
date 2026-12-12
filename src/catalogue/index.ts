@@ -7,6 +7,7 @@ import { fieldstandExhibits, gridformEnergy } from './b2b-projects';
 import { auraStudio } from './aura-studio';
 import { novaFlow, registerNovaFlow } from './b2b2026/nova-flow';
 import { forgeline, registerForgeline } from './b2b2026/forgeline';
+import { botanicalAlchemy } from './botanical-alchemy';
 import { aetherPeak } from './aether-peak';
 import { vibeCart } from './vibe-cart';
 import { neoLabs } from './neo-labs';
@@ -93,6 +94,13 @@ export function installCatalogue(): void {
     if (existing >= 0) list.splice(existing, 1);
     const first = list.findIndex((item) => item.category === tpl.category);
     list.splice(first < 0 ? list.length : first, 0, tpl);
+  }
+  // BOTANICAL ALCHEMY — статический ботанический гастрономический магазин первым в ecommerce.
+  {
+    const existing = list.findIndex((item) => item.id === botanicalAlchemy.id);
+    if (existing >= 0) list.splice(existing, 1);
+    const first = list.findIndex((item) => item.category === botanicalAlchemy.category);
+    list.splice(first < 0 ? list.length : first, 0, botanicalAlchemy);
   }
   // AETHER PEAK — статический альпийский магазин первым в ecommerce.
   {

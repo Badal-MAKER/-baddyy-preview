@@ -4,7 +4,7 @@
 // (tests/catalogue-ahead.test.ts, эталон tests/golden/source-ahead.json из scripts/golden-ahead.mjs)
 // и проверкой русской версии (tests/store-demos.test.ts). Функции ниже выполняются и в тесте, и в браузере со сборкой main,
 // поэтому они самодостаточны (без замыканий и импортов).
-export const SOURCE_AHEAD = ['forgefield', 'field-standard', 'object-mobile', 'shop-street-pulse', 'aura-studio', 'b2b-nova-flow', 'b2b-forgeline', 'aether-peak', 'vibe-cart', 'neo-labs'];
+export const SOURCE_AHEAD = ['forgefield', 'field-standard', 'object-mobile', 'shop-street-pulse', 'aura-studio', 'b2b-nova-flow', 'b2b-forgeline', 'aether-peak', 'botanical-alchemy', 'vibe-cart', 'neo-labs'];
 
 /** site.json для сравнения английской части: id → #0, #1…, даты → <date>, каждое {ru,en} → en. */
 export function siteEnJson(site) {
