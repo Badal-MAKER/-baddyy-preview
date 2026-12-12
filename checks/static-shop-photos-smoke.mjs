@@ -32,7 +32,7 @@ async function previewFrame(page){
  await page.locator('iframe').first().waitFor();
  const handle=await page.locator('iframe').first().elementHandle();
  const frame=await handle.contentFrame();
- await frame.locator('h1').waitFor();
+ await frame.locator('h1:visible').first().waitFor();
  return frame;
 }
 try{
@@ -69,13 +69,20 @@ try{
   frame=await previewFrame(page);
   const editor=await imageHealth(frame);
   assert.ok(editor.every(image=>image.embedded&&image.width>0),'Editor photos must load');
-  const site=await page.evaluate(async()=>{
+  const site=await page.evaluate(async id=>{
    const {g:getState}=await import('/assets/store-BrlRHSEv.js');
-   const site=getState().site;
-   return {assets:site.assets.filter(asset=>asset.path.startsWith('/assets/img/')).map(asset=>({path:asset.path,bytes:asset.data.length,placeholder:asset.data==='UklGRgAAAABXRUJQVlA4IA=='}))};
-  });
+   const prefix='/assets/img/'+id+'-';
+   const assets=getState().site.assets.filter(asset=>asset.path.startsWith(prefix));
+   return {assets:await Promise.all(assets.map(async asset=>{
+    const image=new Image();image.src='data:image/webp;base64,'+asset.data;await image.decode();
+    const key=asset.path.slice(prefix.length,-5);
+    const original=new Uint8Array(await (await fetch('/'+id+'/images/'+key+'.webp')).arrayBuffer());
+    const bytes=Uint8Array.from(atob(asset.data),character=>character.charCodeAt(0));
+    return {path:asset.path,bytes:asset.data.length,placeholder:asset.data==='UklGRgAAAABXRUJQVlA4IA==',width:image.naturalWidth,height:image.naturalHeight,originalMatches:bytes.length===original.length&&bytes.every((value,index)=>value===original[index])};
+   }))};
+  },id);
   assert.equal(site.assets.length,count);
-  assert.ok(site.assets.every(asset=>!asset.placeholder&&asset.bytes>1000));
+  assert.ok(site.assets.every(asset=>!asset.placeholder&&asset.bytes>1000&&asset.width>0&&asset.height>0&&asset.originalMatches),'All original photographs must remain byte-for-byte intact and decodable');
   // Every loaded site asset has its original file and a distinct full image payload.
   assert.equal(new Set(site.assets.map(asset=>asset.path)).size,count);
   const downloadPromise=page.waitForEvent('download',{timeout:90000});
