@@ -25,7 +25,7 @@ await mkdir('output',{recursive:true});
 
 async function imageHealth(frame){
  await frame.locator('img').evaluateAll(images=>images.forEach(image=>{image.loading='eager';}));
- await frame.waitForFunction(()=>[...document.images].filter(image=>image.getAttribute('src')).every(image=>image.complete&&image.naturalWidth>0),null,{timeout:30000});
+ try{await frame.waitForFunction(()=>[...document.images].filter(image=>image.getAttribute('src')).every(image=>image.complete&&image.naturalWidth>0),null,{timeout:30000});}catch(error){console.error('Image health diagnostic',await frame.locator('img').evaluateAll(images=>images.filter(image=>image.getAttribute('src')&&!image.naturalWidth).map(image=>({src:image.getAttribute('src').slice(0,160),complete:image.complete,alt:image.alt}))));throw error;}
  return frame.locator('img').evaluateAll(images=>images.filter(image=>image.getAttribute('src')).map(image=>({embedded:image.currentSrc.startsWith('data:'),width:image.naturalWidth})));
 }
 async function previewFrame(page){
@@ -62,6 +62,7 @@ try{
    await frame.locator(hero).evaluate(image=>image.decode());
    await frame.locator('a[href="#/catalog"]').first().click();
   }
+  await frame.getByRole('heading',{name:id==='vibe-cart'?'Shop All Drops':'CATALOG // INTERACTIVE SPEC MATRIX',exact:true}).waitFor();
   await imageHealth(frame);
   await page.getByRole('button',{name:'Use template',exact:true}).click();
   await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();
