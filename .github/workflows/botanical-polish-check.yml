@@ -1,0 +1,42 @@
+name: Botanical polish and application regression
+on:
+  push:
+    branches: [codex/botanical-polish]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b4615fac79dc02df1ce84d08aa010bbedb52a0b
+          path: .legacy-baddyy
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node checks/release-smoke.mjs
+        env:
+          BADDYY_BROWSER: ${{ matrix.browser }}
+      - name: Keep the verified HTML example
+        if: matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: baddyy-verified-html-example
+          path: baddyy-html-example.zip
+          if-no-files-found: error
+
