@@ -5,6 +5,7 @@
       "slug": "solis-med",
       "source": true,
       "functions": true,
+      "comparison": true,
       "widths": [
         360,
         390,
@@ -26,6 +27,7 @@
       "slug": "lumin-dental",
       "source": true,
       "functions": true,
+      "comparison": true,
       "widths": [
         360,
         390,
@@ -47,6 +49,7 @@
       "slug": "medcore-tech",
       "source": true,
       "functions": true,
+      "comparison": true,
       "widths": [
         360,
         390,
@@ -66,5 +69,11 @@
     }
   ],
   "errors": [],
-  "network": []
+  "network": [],
+  "browsers": [
+    "chromium",
+    "webkit"
+  ],
+  "verifiedSourceCommit": "7d51835b16439e7d7ac7d1944b30d61dc1f3f3c6",
+  "workflowRun": 49008560833
 }

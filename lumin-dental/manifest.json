@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lumin-dental",
   "slug": "lumin-dental",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "root": "#lumin-dental",
   "name": {
     "en": "LUMIN DENTAL",
@@ -67,7 +67,9 @@
     "assets/service-aligners.webp",
     "assets/service-cbct.webp",
     "assets/site-sans.woff2",
-    "assets/space-lounge.webp"
+    "assets/space-lounge.webp",
+    "assets/hero-editorial-v2.webp",
+    "assets/hero-editorial-v2-800.webp"
   ],
   "demoOnly": true,
   "offline": true

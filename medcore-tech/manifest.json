@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "medcore-tech",
   "slug": "medcore-tech",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "root": "#medcore-tech",
   "name": {
     "en": "MEDCORE TECH",
@@ -67,7 +67,9 @@
     "assets/fonts-LICENSE.txt",
     "assets/hero-lab-800.webp",
     "assets/hero-lab.webp",
-    "assets/site-sans.woff2"
+    "assets/site-sans.woff2",
+    "assets/hero-editorial-v2.webp",
+    "assets/hero-editorial-v2-800.webp"
   ],
   "demoOnly": true,
   "offline": true
