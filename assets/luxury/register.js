@@ -33,6 +33,7 @@ export function installLuxuryTemplates(){
       const json=JSON.stringify(edits).replace(/</g,'\\u003c');
       const start=JSON.stringify(ctx.page.slug||'home');
       const code=script.replace('const EDIT={};','const EDIT='+json+';').replace("let lang=(new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en')", "let lang=(new URLSearchParams(location.search).get('lang')||"+JSON.stringify(ctx.locale)+")")
+        .replace("if(push)history.pushState(null,'','#'+page+(page==='detail'?'?lot='+selected:''));","if(push){try{history.pushState(null,'','#'+page+(page==='detail'?'?lot='+selected:''));}catch{}}")
         .replace('readHash();render(false);','page='+start+";if(!['home','catalog','detail','invest','booking'].includes(page))page='home';render(false);");
       const setup=ctx.editable?'document.body.dataset.baddySection='+JSON.stringify(section.id)+';':'';
       return h('div',{'data-wb-section':ctx.editable?section.id:undefined},h('style',null,raw(css)),h('div',{id:'app'}),h('script',null,raw(setup+code)));
