@@ -292,7 +292,7 @@
     var submit=e.target.closest&&e.target.closest('#pf-demo-form button[type="submit"]');
     if(submit&&root.contains(submit)){e.preventDefault();e.stopImmediatePropagation();demoForm.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}
   },true);
-  window.addEventListener('hashchange',function(){navigate(window.location.hash);});
+  window.addEventListener('hashchange',function(){if(window.location.hash!==state.route)navigate(window.location.hash);});
   applyTranslations();renderNodes();renderHomeModules();renderCart();updateCalculator();navigate(window.location.hash||'#/home');
 })();
 </script>
