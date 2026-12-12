@@ -67,6 +67,7 @@
  "catalogue-five-studio-availability": [
   "src/catalogue/legacy/catalogue-2026/photos/saas.js"
  ],
+ "botanical-alchemy": [],
  "aether-peak": [
   "src/catalogue/aether-peak/aether-photos.js"
  ],
@@ -76,7 +77,6 @@
  "neo-labs": [
   "src/catalogue/neo-labs/photos.js"
  ],
- "botanical-alchemy": [],
  "shop-street-pulse": [
   "src/catalogue/collection/photos.js"
  ],
