@@ -179,6 +179,9 @@ export function BaddyyFooter({ runtime, jsx, lang, route, niches, templates }) {
       h(Instagram, { h, lang }),
     ]}),
     h('nav', { ref: nav, className: 'baddyy-footer-tiles', 'aria-label': t('Разделы сайта', 'Site sections'), children: cells }),
+    // Links of closed tiles stay in the page (hidden), so search engines find every section; a tile opens its list.
+    ...groups.filter((_, i) => i !== open).map(group => h('ul', { id: 'footer-' + group.id, className: 'baddyy-footer-index', hidden: true,
+      children: group.links.map(({ href, label }) => h('li', { children: h('a', { href, children: label }) }, label)) }, 'index-' + group.id)),
     hs('div', { className: 'baddyy-footer-base', children: [
       hs('ul', { className: 'baddyy-footer-legal', 'aria-label': t('Правовая информация', 'Legal'), children: [
         link({ href: infoLink(lang, 'terms'), label: t('Условия', 'Terms of Use') }),

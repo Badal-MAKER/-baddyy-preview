@@ -60,10 +60,73 @@ function syncDialogs(root, labels) {
   }
 }
 
+// The H1 carries a short keyword label above the slogan; rebuilt only when its text differs (no observer loop).
+function setHeading(title, kicker, slogan) {
+  const label = title.firstElementChild;
+  if (title.childElementCount === 2 && label.className === 'baddyy-hero-kicker' && label.textContent === kicker &&
+    title.lastElementChild.textContent === slogan && title.childNodes.length === 2) return;
+  const top = document.createElement('span');
+  top.className = 'baddyy-hero-kicker';
+  top.textContent = kicker;
+  const line = document.createElement('span');
+  line.className = 'baddyy-hero-slogan';
+  line.textContent = slogan;
+  title.replaceChildren(top, line);
+}
+
+const HOME_STEPS = {
+  en: { title: 'How it works', steps: [
+    ['Pick a template', 'Browse 280+ templates by industry and open a live demo before you choose.'],
+    ['Edit it on the page', 'Change text, photos and sections right on the layout. No coding needed.'],
+    ['Check it for search', 'The built-in check flags missing titles, descriptions, image alt text and other issues covered by Google’s guidelines.'],
+    ['Download the ZIP', 'Get the full code of your site as HTML, PHP or Next.js and host it wherever you like.'],
+  ]},
+  ru: { title: 'Как это работает', steps: [
+    ['Выберите шаблон', 'Более 280 шаблонов по отраслям. Откройте живое демо, прежде чем выбрать.'],
+    ['Отредактируйте на странице', 'Меняйте тексты, фото и блоки прямо на макете — без программирования.'],
+    ['Проверьте SEO', 'Встроенная проверка найдёт пропущенные заголовки, описания, подписи к фото и другие недочёты по рекомендациям Google.'],
+    ['Скачайте ZIP', 'Полный код сайта в HTML, PHP или Next.js — разместите его на любом хостинге.'],
+  ]},
+};
+
+// «Как это работает» at the end of the homepage: crawlable text that explains the product in four steps.
+function syncSteps(main, language) {
+  const lang = language === 'ru' ? 'ru' : 'en';
+  let section = main.querySelector(':scope > .baddyy-home-steps');
+  if (section?.dataset.lang === lang && !section.nextElementSibling) return;
+  if (!section) {
+    section = document.createElement('section');
+    section.className = 'baddyy-home-steps';
+    section.setAttribute('aria-labelledby', 'home-steps-title');
+  }
+  if (section.dataset.lang !== lang) {
+    const copy = HOME_STEPS[lang];
+    const heading = document.createElement('h2');
+    heading.id = 'home-steps-title';
+    heading.textContent = copy.title;
+    const list = document.createElement('ol');
+    for (const [name, text] of copy.steps) {
+      const item = document.createElement('li');
+      const head = document.createElement('h3');
+      head.textContent = name;
+      const body = document.createElement('p');
+      body.textContent = text;
+      item.append(head, body);
+      list.append(item);
+    }
+    section.replaceChildren(heading, list);
+    section.dataset.lang = lang;
+  }
+  if (section.parentElement !== main || section.nextElementSibling) main.append(section);
+}
+
 function syncHome(root, language) {
   const title = root.querySelector('#start-title');
   const intro = title?.nextElementSibling;
-  if (intro?.tagName !== 'P') return;
+  if (intro?.tagName !== 'P') {
+    root.querySelector('.baddyy-home-steps')?.remove();
+    return;
+  }
   const hero = title.closest('section');
   const ru = language === 'ru';
   const proof = hero.querySelector('.baddyy-zip-example');
@@ -71,7 +134,7 @@ function syncHome(root, language) {
   if (proof?.getAttribute('href') !== proofHref) proof?.setAttribute('href', proofHref);
   replaceText(proof, ru ? 'Посмотреть пример ZIP' : 'See an example ZIP');
   hero.classList.add('baddyy-home-hero');
-  replaceText(title, ru ? 'Соберите сайт.\nЗаберите исходники.' : 'Build a site.\nKeep the code.');
+  setHeading(title, ru ? 'Конструктор сайтов' : 'Website builder', ru ? 'Соберите сайт.\nЗаберите исходники.' : 'Build a site.\nKeep the code.');
   replaceText(intro, ru ? `${templates.length} шаблонов с живыми демо. Скачайте готовый сайт в ZIP для своего хостинга.` :
     `${templates.length} templates with live demos. Download your site as a ZIP for your own hosting.`);
   const tools = hero.querySelector(':scope > .flex');
@@ -161,6 +224,7 @@ function syncHome(root, language) {
     hero.append(local);
   }
   replaceText(local, ru ? 'Проекты хранятся на этом устройстве.' : 'Projects stay on this device.');
+  if (hero.parentElement?.tagName === 'MAIN') syncSteps(hero.parentElement, language);
 }
 
 function syncLimit(root, state, labels) {
