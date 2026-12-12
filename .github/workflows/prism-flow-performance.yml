@@ -1,0 +1,39 @@
+name: PRISM FLOW live performance audit
+on:
+  push:
+    branches: [codex/prism-performance]
+    paths: ['checks/prism-flow-performance.mjs', 'checks/prism-flow-mobile-audit.mjs', '.github/workflows/prism-flow-performance.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright sharp lighthouse chrome-launcher
+      - run: npx playwright install chromium
+      - name: Recheck every function at all four widths and live mobile iframe
+        run: node checks/prism-flow-mobile-audit.mjs
+      - name: Lighthouse live mobile and desktop with cold cache
+        if: always()
+        run: node checks/prism-flow-performance.mjs
+      - name: Save audit summary on isolated audit branch
+        if: always()
+        run: |
+          mkdir -p checks/reports/prism-flow
+          cp output/prism-audit/summary.json checks/reports/prism-flow/ 2>/dev/null || true
+          cp output/prism-audit/functional.json checks/reports/prism-flow/ 2>/dev/null || true
+          git config user.name 'Baddy template checks'
+          git config user.email 'template-checks@users.noreply.github.com'
+          git add checks/reports/prism-flow
+          git diff --cached --quiet || git commit -m 'Record real PRISM FLOW live audit results [skip ci]'
+          git push origin HEAD:codex/prism-performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prism-flow-desktop-mobile-lighthouse
+          path: output/prism-audit
