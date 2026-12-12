@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 
+# Template demo stores and export samples: sample content, not pages for search.
+# Add each new template demo folder here.
+Disallow: /aether-peak/
+Disallow: /aura-skyline/
+Disallow: /botanical-alchemy/
+Disallow: /field-standard/
+Disallow: /forgefield/
+Disallow: /forma-atelier/
+Disallow: /neo-labs/
+Disallow: /nova-pulse-landing/
+Disallow: /object-mobile/
+Disallow: /prism-beauty/
+Disallow: /solaris-riviera/
+Disallow: /sprint/
+Disallow: /vibe-cart/
+Disallow: /examples/
+
 Sitemap: https://baddysitebuilder.com/sitemap.xml
