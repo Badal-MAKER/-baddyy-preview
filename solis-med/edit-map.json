@@ -1040,8 +1040,8 @@
       "path": "copy.compare",
       "type": "text",
       "default": {
-        "en": "Compare the essentials",
-        "ru": "Сравните главное"
+        "en": "Compare options",
+        "ru": "Сравнить варианты"
       }
     },
     {
@@ -1283,13 +1283,11 @@
       "path": "images.hero",
       "type": "image",
       "default": {
-        "src": "assets/hero-clinic.webp",
+        "src": "assets/hero-editorial-v2.webp",
         "alt": {
-          "en": "Sunlit clinic lounge and a consultation",
-          "ru": "Светлая зона клиники и консультация"
-        },
-        "width": 1600,
-        "small": "assets/hero-clinic-800.webp"
+          "en": "Sunlit travertine atrium with an olive tree and burgundy lounge chair",
+          "ru": "Залитый солнцем атриум с оливковым деревом и креслом цвета бордо"
+        }
       }
     },
     {
@@ -1839,6 +1837,123 @@
       "default": {
         "en": "Laboratory",
         "ru": "Лаборатория"
+      }
+    },
+    {
+      "id": "copy-compareAdd",
+      "path": "copy.compareAdd",
+      "type": "text",
+      "default": {
+        "en": "Compare",
+        "ru": "Сравнить"
+      }
+    },
+    {
+      "id": "copy-compareRemove",
+      "path": "copy.compareRemove",
+      "type": "text",
+      "default": {
+        "en": "Remove from comparison",
+        "ru": "Убрать из сравнения"
+      }
+    },
+    {
+      "id": "copy-compareHint",
+      "path": "copy.compareHint",
+      "type": "text",
+      "default": {
+        "en": "Choose up to three options. Compare details and prices before the next step.",
+        "ru": "Выберите до трёх вариантов. Сравните детали и стоимость перед следующим шагом."
+      }
+    },
+    {
+      "id": "copy-compareClear",
+      "path": "copy.compareClear",
+      "type": "text",
+      "default": {
+        "en": "Clear comparison",
+        "ru": "Очистить сравнение"
+      }
+    },
+    {
+      "id": "copy-compareLimit",
+      "path": "copy.compareLimit",
+      "type": "text",
+      "default": {
+        "en": "Three options selected. Remove one to add another.",
+        "ru": "Выбрано три варианта. Уберите один, чтобы добавить другой."
+      }
+    },
+    {
+      "id": "copy-journeyTitle",
+      "path": "copy.journeyTitle",
+      "type": "text",
+      "default": {
+        "en": "A clear next step. At your pace.",
+        "ru": "Понятный следующий шаг. В вашем ритме."
+      }
+    },
+    {
+      "id": "copy-journeyOne",
+      "path": "copy.journeyOne",
+      "type": "text",
+      "default": {
+        "en": "Explore your options",
+        "ru": "Изучите варианты"
+      }
+    },
+    {
+      "id": "copy-journeyOneText",
+      "path": "copy.journeyOneText",
+      "type": "text",
+      "default": {
+        "en": "Browse the catalogue and compare the details that matter to you.",
+        "ru": "Посмотрите каталог и сравните важные для вас детали."
+      }
+    },
+    {
+      "id": "copy-journeyTwo",
+      "path": "copy.journeyTwo",
+      "type": "text",
+      "default": {
+        "en": "Make it yours",
+        "ru": "Настройте под себя"
+      }
+    },
+    {
+      "id": "copy-journeyTwoText",
+      "path": "copy.journeyTwoText",
+      "type": "text",
+      "default": {
+        "en": "Explore the available plans and see how the total changes.",
+        "ru": "Выберите подходящий план и сразу увидите, как меняется итоговая стоимость."
+      }
+    },
+    {
+      "id": "copy-journeyThree",
+      "path": "copy.journeyThree",
+      "type": "text",
+      "default": {
+        "en": "Take the next step",
+        "ru": "Перейдите к следующему шагу"
+      }
+    },
+    {
+      "id": "copy-journeyThreeText",
+      "path": "copy.journeyThreeText",
+      "type": "text",
+      "default": {
+        "en": "Review your selection and prepare your request in one place.",
+        "ru": "Проверьте выбранные варианты и подготовьте заявку в одном месте."
+      }
+    },
+    {
+      "id": "copy-backTop",
+      "path": "copy.backTop",
+      "type": "text",
+      "default": {
+        "en": "Back to top",
+        "ru": "Наверх"
       }
     }
   ],

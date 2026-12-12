@@ -1,0 +1,50 @@
+name: Medical templates acceptance
+on:
+  pull_request:
+    paths:
+      - 'solis-med/**'
+      - 'lumin-dental/**'
+      - 'medcore-tech/**'
+      - 'checks/medical-trio.mjs'
+      - '.github/workflows/medical-trio-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'solis-med/**'
+      - 'lumin-dental/**'
+      - 'medcore-tech/**'
+      - 'checks/medical-trio.mjs'
+      - '.github/workflows/medical-trio-check.yml'
+permissions:
+  contents: read
+jobs:
+  medical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1 sharp@0.34.5
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node checks/medical-trio.mjs
+        env:
+          BADDYY_BROWSER: ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: medical-acceptance-${{ matrix.browser }}
+          path: |
+            checks/reports/medical-trio.json
+            solis-med/previews
+            lumin-dental/previews
+            medcore-tech/previews
+            solis-med/tests/acceptance.md
+            lumin-dental/tests/acceptance.md
+            medcore-tech/tests/acceptance.md
+            output

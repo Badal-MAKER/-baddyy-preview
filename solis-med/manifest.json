@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "solis-med",
   "slug": "solis-med",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "root": "#solis-med",
   "name": {
     "en": "SOLIS MED",
@@ -75,7 +75,9 @@
     "assets/service-cardio.webp",
     "assets/service-ultrasound.webp",
     "assets/site-sans.woff2",
-    "assets/space-atrium.webp"
+    "assets/space-atrium.webp",
+    "assets/hero-editorial-v2.webp",
+    "assets/hero-editorial-v2-800.webp"
   ],
   "demoOnly": true,
   "offline": true
