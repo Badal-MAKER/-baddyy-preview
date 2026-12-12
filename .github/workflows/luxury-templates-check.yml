@@ -8,6 +8,7 @@ on:
       - 'assets/luxury/**'
       - 'checks/luxury-smoke.cjs'
       - '.github/workflows/luxury-templates-check.yml'
+      - 'checks/luxury-covers.cjs'
 permissions:
   contents: read
 jobs:
@@ -26,6 +27,8 @@ jobs:
           mkdir -p output
           python3 -m http.server 8080 > /tmp/luxury-server.log 2>&1 &
           node checks/luxury-smoke.cjs
+      - name: Capture real homepage catalogue previews
+        run: node checks/luxury-covers.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
