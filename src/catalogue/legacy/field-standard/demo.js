@@ -3,7 +3,7 @@ import { ru } from './ru.js';
 import { keepFrameOutOfHistory } from '../store-frame.js';
 import { storePreviewWidth } from '../../../workspace/store-previews.js';
 
-export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,store}) {
+export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,store,tip}) {
   const {jsx:h,jsxs:hs}=jsx;
   // Русская версия: свои статические страницы (field-standard/ru/…) и переведённые названия в списке страниц.
   const ruStore=lang==='ru'&&!store;
@@ -57,7 +57,7 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
     setVisible(next);
     iframe.current.contentWindow.location.replace(new URL('./'+id+'/'+(next?next+'/':''),document.baseURI).href);
   };
-  return hs('dialog',{ref:dialog,'aria-label':'Demo: '+name,className:'baddyy-workspace-dialog baddyy-field-demo',
+  return hs('dialog',{ref:dialog,'aria-label':t('Demo: ','Демо: ')+name,className:'baddyy-workspace-dialog baddyy-field-demo',
     onCancel:event=>{event.preventDefault();onClose();},
     children:[
       hs('header',{className:'baddyy-field-demo-title',children:[
@@ -78,7 +78,7 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
             src:'./'+id+'/'+(slug?slug+'/':''),onLoad:onFrameLoad,
             style:{width,height:Math.ceil(bounds.height/scale),transform:'scale('+scale+')'}})})}),
       hs('footer',{className:'baddyy-field-demo-footer',children:[
-        hs('p',{children:[h('strong',{children:screenTitle+' · '}),screenDescription,' ',actions[view]?actions[view]+'.':'']}),
+        hs('p',{children:[h('strong',{children:screenTitle+' · '}),screenDescription,' ',actions[view]?actions[view]+'.':'',tip?' '+tip:'']}),
         h('button',{type:'button',className:'baddyy-workspace-choice',onClick:onUse,children:t('Use template','Использовать шаблон')}),
       ]}),
     ]});

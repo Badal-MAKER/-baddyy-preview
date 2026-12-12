@@ -21,11 +21,11 @@ const previewMetadata = {'vector-b2b':{pages:1,terms:['SaaS','B2B','ROI','Procur
 
 const pageSize = 6;
 const examples = [
-  ['media', 'ORBIT PULSE EXPLORER', 'Найдите Jakarta Hub или нажмите RANDOM BEACON.', 'Find Jakarta Hub or press RANDOM BEACON.'],
-  ['b2b', 'ALLOY DESK', 'Измените объём партии в калькуляторе.', 'Change the batch size in the calculator.'],
-  ['medical', 'IVA CLINIC', 'Посмотрите, как устроена запись в клинику.', 'Explore the clinic booking flow.'],
-  ['ecommerce', 'SIGNAL FORM', 'Попробуйте собрать комплект.', 'Try configuring a bundle.'],
-  ['agency', 'WAYWORD', 'Откройте бриф и посмотрите, что нужно заполнить.', 'Open the brief and explore its fields.']
+  ['agency', 'POP-ARCADE STUDIO', 'Выберите направление, сыграйте в мини-игру и откройте бриф.', 'Pick a direction, play the mini-game and open the brief.'],
+  ['horeca', 'Прибой — ресторан', 'Посмотрите улов дня и забронируйте стол.', 'Check the catch of the day and book a table.'],
+  ['ecommerce', 'VIBE CART', 'Покрутите кроссовок в обзоре 360° и добавьте его в корзину.', 'Turn a sneaker in the 360° view and add it to your cart.'],
+  ['ecommerce', 'FIELD STANDARD', 'Посмотрите новинки и оформите демо-заказ.', 'Browse the new arrivals and place a demo order.'],
+  ['ecommerce', 'BOTANICAL ALCHEMY', 'Попробуйте промокод SENSORY10 в корзине.', 'Try promo code SENSORY10 in the cart.']
 ];
 const legacyTitles = {
   medical: 'IVA CLINIC', horeca: 'ATELIER TABLE', agency: 'WAYWORD',
@@ -194,11 +194,11 @@ function matches(templates, niches, query, niche, lang) {
 
 // Главная: веер избранных шаблонов и «Полка» категорий (вариант A, утверждён владельцем).
 const fanSubtitles = {
-  'ORBIT PULSE EXPLORER': ['Интерактивный глобус', 'Interactive globe'],
-  'ALLOY DESK': ['B2B-калькулятор партии', 'B2B batch calculator'],
-  'IVA CLINIC': ['Запись в клинику', 'Clinic booking'],
-  'SIGNAL FORM': ['Конфигуратор аудио', 'Audio configurator'],
-  'WAYWORD': ['Бриф для агентства', 'Agency brief']
+  'POP-ARCADE STUDIO': ['Комикс-витрина студии', 'Comic-style studio showcase'],
+  'Прибой — ресторан': ['Рыбный ресторан с бронью', 'Seafood restaurant with booking'],
+  'VIBE CART': ['Магазин кроссовок', 'Sneaker store'],
+  'FIELD STANDARD': ['Мультибрендовый магазин', 'Multi-brand store'],
+  'BOTANICAL ALCHEMY': ['Ботаническая гастрономия', 'Botanical gastronomy']
 };
 const shelfCovers = {
   ecommerce:'ecommerce-custom-framing', realestate:'realestate-coliving', agency:'agency-packaging-studio',

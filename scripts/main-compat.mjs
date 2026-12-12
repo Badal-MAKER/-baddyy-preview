@@ -43,8 +43,12 @@ const map = `<script type="importmap">${JSON.stringify({ imports })}</script>`;
 page = page.replace(/(\s*)(<script[^>]*type="module")/, `$1${map}$1$2`);
 if (hooksFrom) {
   const entry = /src="\.\/assets\/(index-[\w-]+\.js)"/.exec(page)?.[1];
-  const hooks = [...readFileSync(hooksFrom, 'utf8').matchAll(/<script\b[^>]*type="module"[^>]*\ssrc="([^"]+)"[^>]*><\/script>/g)]
+  const main = readFileSync(hooksFrom, 'utf8');
+  // main lists hooks as <meta name="baddy-hook"> since the lazy catalogue; older pages had module scripts.
+  const listed = [...main.matchAll(/<meta name="baddy-hook" content="([^"]+)">/g)].map((m) => m[1]);
+  const scripts = [...main.matchAll(/<script\b[^>]*type="module"[^>]*\ssrc="([^"]+)"[^>]*><\/script>/g)]
     .map((m) => m[1]).filter((src) => !/^\.\/assets\/index-[\w-]+\.js$/.test(src) && !src.includes(entry));
+  const hooks = [...new Set([...listed, ...scripts])];
   page = page.replace(/\s*<meta name="baddy-hook"[^>]*>/g, '');
   const tags = hooks.map((src) => `<meta name="baddy-hook" content="${src}">`).join('\n    ');
   if (tags) page = page.replace(/(\s*)(<script type="importmap">)/, `$1${tags}$1$2`);

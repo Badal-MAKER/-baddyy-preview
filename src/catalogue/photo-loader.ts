@@ -9,7 +9,7 @@ import photoMap from './photo-map.json';
 // SOLARIS RIVIERA and AURA SKYLINE are registered at runtime by main's assets/luxury hook and carry no bundled photos.
 const PHOTO_MAP: Record<string, string[]> = {
   // Templates added on main with their own resources (assets/*/register*.js) need no catalogue photo modules.
-  'solaris-riviera': [], 'aura-skyline': [], 'forma-atelier': [], 'nova-pulse-landing': [],
+  'prism-flow': [], 'solaris-riviera': [], 'aura-skyline': [], 'forma-atelier': [], 'nova-pulse-landing': [],
   ...photoMap };
 
 /** Тот же заполнитель, что ставит build/external-photos.ts (проверяется в tests/photo-map.test.ts). */
