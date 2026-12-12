@@ -1,1 +1,1 @@
-import '../index-BUAFK-RQ.js';
+import '../index-DSeECWw3.js';
