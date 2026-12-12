@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "slug": "botanical-alchemy",
+  "name": {
+    "en": "BOTANICAL ALCHEMY",
+    "ru": "BOTANICAL ALCHEMY"
+  },
+  "category": "ecommerce",
+  "root": "#botanical-alchemy",
+  "entry": "index.html",
+  "version": "2.0.0",
+  "locales": [
+    "en",
+    "ru"
+  ],
+  "routes": [
+    "#/home",
+    "#/catalog",
+    "#/product",
+    "#/cart",
+    "#/mobile"
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "offline": true,
+  "demoCheckout": true,
+  "assets": [
+    "assets/hero.webp",
+    "assets/elixir.webp",
+    "assets/carrots.webp",
+    "assets/chanterelles.webp",
+    "assets/burrata.webp",
+    "assets/oil.webp",
+    "assets/truffle.webp",
+    "assets/botanical-sans.ttf",
+    "assets/botanical-serif.ttf"
+  ]
+}

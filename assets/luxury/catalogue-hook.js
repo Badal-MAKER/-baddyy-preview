@@ -1,5 +1,6 @@
 // Additive registration only: the existing Baddy entry and store are preserved.
 import '../store-BrlRHSEv.js';
+import {installBotanical,installBotanicalCovers} from '../botanical/register-v2.js';
 import {installForma,installFormaCovers} from '../forma/register-v2.js';
 import {installNovaPulse,installNovaCovers} from '../nova/register.js';
 import {installLuxuryTemplates} from './register.js?v=4';
@@ -13,6 +14,8 @@ installStaticShopPhotos();
 prioritizeRecentTemplates(templates);
 installForma();
 installFormaCovers();
+installBotanical();
+installBotanicalCovers();
 const covers={'SOLARIS RIVIERA':'solaris-riviera','AURA SKYLINE':'aura-skyline'};
 const mountCovers=()=>{
  const lang=document.documentElement.lang.toLowerCase().startsWith('ru')?'ru':'en';

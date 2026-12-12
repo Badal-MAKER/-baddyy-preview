@@ -1,0 +1,32 @@
+name: Botanical Alchemy v2 integration
+on:
+  push:
+    branches: [main, codex/botanical-v2]
+    paths: ['botanical-alchemy/**', 'assets/botanical/**', 'checks/botanical-smoke.mjs', '.github/workflows/botanical-check.yml', 'assets/luxury/catalogue-hook.js']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright sharp
+      - run: npx playwright install chromium
+      - run: node checks/botanical-smoke.mjs
+      - name: Save genuine homepage screenshots on isolated branch
+        if: github.ref == 'refs/heads/codex/botanical-v2'
+        run: |
+          git config user.name 'Baddy template checks'
+          git config user.email 'template-checks@users.noreply.github.com'
+          git add botanical-alchemy/previews/
+          git diff --cached --quiet || git commit -m 'Add verified Botanical homepage screenshots [skip ci]'
+          git push origin HEAD:codex/botanical-v2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: botanical-integration-checks
+          path: output
