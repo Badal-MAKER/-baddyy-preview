@@ -1,0 +1,31 @@
+name: Static shop photos and recent templates
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/static-shop*'
+      - 'assets/runtime-vibe-cart-photos-*'
+      - 'assets/runtime-neo-labs-photos-*'
+      - 'assets/catalogue-2026/recent-templates.js'
+      - 'assets/luxury/catalogue-hook.js'
+      - 'checks/static-shop-photos-smoke.mjs'
+      - '.github/workflows/static-shop-photos-check.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node checks/static-shop-photos-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: static-shop-photo-checks
+          path: output/static-shop-photo-results.json

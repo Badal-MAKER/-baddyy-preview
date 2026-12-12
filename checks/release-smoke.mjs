@@ -368,7 +368,7 @@ try {
   }
   await page.goBack();
   await categories.locator('a[href*="niche=realestate"]').click();
-  for (const name of ['DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM']) {
+  for (const name of ['AURA SKYLINE','SOLARIS RIVIERA','DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE']) {
     await page.getByRole('button', {name:'View demo: ' + name, exact:true}).waitFor();
   }
   await page.goBack();
