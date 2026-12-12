@@ -21,4 +21,4 @@ All services, people, credentials, stock, availability and technical specificati
 Four user-provided photographs in original order; hero has 1600/800 WebP variants. Credits record original filenames. Full-size originals were not upscaled. DejaVu Sans Latin/Cyrillic WOFF2 subset and original license included.
 
 ## Verification
-Browser tests and real 1440x900 EN/RU screenshots pending. See tests/acceptance.md for the final measured status. No synthetic screenshots.
+Browser tests passed in Chromium at 360/390/768/1280/1440 px in EN/RU. Real 1440x900 homepage previews included. Native Baddy editor and offline export passed. See tests/acceptance.md.

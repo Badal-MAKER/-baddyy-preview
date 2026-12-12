@@ -62,7 +62,10 @@
       }
     }
   ],
-  "previews": null,
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
   "assetsDir": "assets",
   "assets": [
     "assets/credits.json",
@@ -75,5 +78,5 @@
     "assets/space-atrium.webp"
   ],
   "demoOnly": true,
-  "offline": false
+  "offline": true
 }
