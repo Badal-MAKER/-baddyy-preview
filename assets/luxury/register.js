@@ -30,6 +30,17 @@ export function installLuxuryTemplates(){
       if(section.variant!==id)return previous(section,ctx);
       const edits={};for(const key of keys){const value=section.props[key];if(value&&JSON.stringify(value)!==JSON.stringify(initial[key]))edits[key]=value;}
       for(const [key,value] of Object.entries(section.props))if(key.startsWith('image_')&&value?.src)edits[key]={src:ctx.asset(value.src)};
+      // Inline edits contain formatted currency and localized percentages.
+      for(const key of Object.keys(edits))if(/^lot_.*_(price|area|beds|yield)$/.test(key)){
+        const normalize=value=>{
+          let text=String(value).replace(/[^0-9.,-]/g,'');
+          const last=Math.max(text.lastIndexOf('.'),text.lastIndexOf(','));
+          const decimal=last>=0&&text.length-last-1<=2;
+          text=decimal?text.slice(0,last).replace(/[.,]/g,'')+'.'+text.slice(last+1):text.replace(/[.,]/g,'');
+          const number=Number(text);return Number.isFinite(number)?String(number):String(value);
+        };
+        edits[key]=typeof edits[key]==='object'?Object.fromEntries(Object.entries(edits[key]).map(([locale,value])=>[locale,normalize(value)])):normalize(edits[key]);
+      }
       const json=JSON.stringify(edits).replace(/</g,'\\u003c');
       const start=JSON.stringify(ctx.page.slug||'home');
       const code=script.replace('const EDIT={};','const EDIT='+json+';').replace("let lang=(new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en')", "let lang=(new URLSearchParams(location.search).get('lang')||"+JSON.stringify(ctx.locale)+")")
