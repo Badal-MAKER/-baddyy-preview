@@ -1,10 +1,13 @@
 // Additive registration only: the existing Baddy entry and store are preserved.
 import '../store-BrlRHSEv.js';
+import {installNovaPulse,installNovaCovers} from '../nova/register.js';
 import {installLuxuryTemplates} from './register.js?v=4';
 import {installStaticShopPhotos} from '../static-shop-photo-install-v5.js';
 import {prioritizeRecentTemplates} from '../catalogue-2026/recent-templates.js';
 import {T as templates} from '../library-BmaWqP7l.js';
 installLuxuryTemplates();
+installNovaPulse();
+installNovaCovers();
 installStaticShopPhotos();
 prioritizeRecentTemplates(templates);
 const covers={'SOLARIS RIVIERA':'solaris-riviera','AURA SKYLINE':'aura-skyline'};

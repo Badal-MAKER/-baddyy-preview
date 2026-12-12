@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "nova-pulse-landing",
+  "name": {
+    "en": "Nova Pulse — Vibrant Launch & Growth Landing",
+    "ru": "Nova Pulse — Яркий мульти-лендинг для запуска и роста"
+  },
+  "description": {
+    "en": "High-converting dopamine-design landing template with 5 SPA views, interactive ROI calculator, live palette switcher, filterable cases, and order bag.",
+    "ru": "Высококонверсионный шаблон в стиле dopamine design: 5 SPA-разделов, интерактивный ROI-калькулятор, переключатель палитр, фильтруемые кейсы и корзина."
+  },
+  "category": "landing",
+  "entry": "index.html",
+  "locales": ["en", "ru"],
+  "defaultLocale": "en",
+  "navigation": "hash",
+  "views": [
+    {"id": "home", "route": "#/home", "title": {"en": "Home", "ru": "Главная"}},
+    {"id": "features", "route": "#/features", "title": {"en": "Features & Studio", "ru": "Возможности"}},
+    {"id": "pricing", "route": "#/pricing", "title": {"en": "Pricing & ROI", "ru": "Тарифы и ROI"}},
+    {"id": "cases", "route": "#/cases", "title": {"en": "Cases & Gallery", "ru": "Кейсы и галерея"}},
+    {"id": "contact", "route": "#/contact", "title": {"en": "Contact & Brief", "ru": "Контакты и бриф"}}
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "assetsDir": "assets",
+  "demoOnly": true
+}
