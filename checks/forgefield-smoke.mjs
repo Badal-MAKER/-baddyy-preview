@@ -19,7 +19,9 @@ export async function checkForgefield(browser, base, published = false) {
     await frame.getByRole('link',{name:'Systems',exact:true}).click();
     await frame.getByRole('link',{name:'View system',exact:true}).first().click();
     await frame.getByRole('link',{name:'Configure this system'}).click();
-    const config=frame.locator('[data-ff-config]');
+    // A new document exposes its HTML form before deferred hydration restores the selected family.
+    const config=frame.locator('[data-forgefield][data-ready] [data-ff-config]');
+    await config.waitFor();
     assert.equal(await config.locator('[name=family]').inputValue(),'pallet');
     const values={rate:20,length:450,width:320,height:230,weight:18,palletLength:1200,palletWidth:1000,floorLength:3.2,floorWidth:4};
     for (const [name,value] of Object.entries(values)) await config.locator('[name='+name+']').fill(String(value));
@@ -66,7 +68,8 @@ export async function checkForgefield(browser, base, published = false) {
     await offline.getByRole('link',{name:'Systems',exact:true}).click();
     await offline.getByRole('link',{name:'View system',exact:true}).first().click();
     await offline.getByRole('link',{name:'Configure this system'}).click();
-    const offlineConfig=offline.locator('[data-ff-config]');
+    const offlineConfig=offline.locator('[data-forgefield][data-ready] [data-ff-config]');
+    await offlineConfig.waitFor();
     assert.equal(await offlineConfig.locator('[name=family]').inputValue(),'pallet');
     for(const [name,value] of Object.entries({...values,floorLength:5})) {
       await offlineConfig.locator('[name='+name+']').fill(String(value));
@@ -74,6 +77,7 @@ export async function checkForgefield(browser, base, published = false) {
     await offlineConfig.getByRole('button',{name:'Check configuration'}).click();
     await offline.locator('[data-ff-spec]').filter({hasText:'FF-P24'}).waitFor();
     await offline.getByRole('link',{name:'Edit inputs'}).click();
+    await offlineConfig.waitFor();
     assert.equal(await offlineConfig.locator('[name=rate]').inputValue(),'20');
     await page.setViewportSize({width:1280,height:900});
     await page.goto(base+'/forgefield/food-beverage/');
@@ -81,3 +85,4 @@ export async function checkForgefield(browser, base, published = false) {
     assert.ok(await page.locator('html').evaluate(el=>el.scrollWidth<=1280));
   } finally {await page.close();if(scratch) await rm(scratch,{recursive:true,force:true});}
 }
+

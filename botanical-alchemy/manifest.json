@@ -8,7 +8,7 @@
   "category": "ecommerce",
   "root": "#botanical-alchemy",
   "entry": "index.html",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "locales": [
     "en",
     "ru"
