@@ -26,4 +26,4 @@ Browser tests passed in Chromium at 360/390/768/1280/1440 px in EN/RU. Real 1440
 
 ## Version 2.0
 
-Redesigned layout and palette, larger typography, linked journey and comparison of up to three options. Comparison updates prices for selected configurations and retains choices while navigating or changing language during this session. New editable copy is included in edit-map.json. Version 2.0 browser verification runs in the Medical templates acceptance workflow.
+Redesigned layout and palette, larger typography, linked journey and comparison of up to three options. Comparison updates prices for selected configurations and retains choices while navigating or changing language during this session. New editable copy is included in edit-map.json. Version 2.0 passed Chromium and WebKit acceptance at 360/390/768/1280/1440px in EN/RU, including comparison, native editing and offline export. Verified source commit: 7d51835b16439e7d7ac7d1944b30d61dc1f3f3c6; workflow run 49008560833.

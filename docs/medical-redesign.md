@@ -6,7 +6,7 @@ The redesign changes the templates themselves: responsive hero layouts, palettes
 
 Visitors can compare up to three services or products by price, description, duration or specification and selected configuration. Comparison follows navigation and language changes within the current page session and offers the existing booking, treatment-planning or quotation action. It does not store contact details. The new copy is included in the native editor field map and offline export.
 
-`checks/medical-trio.mjs` exercises comparison capacity, removal and reset, existing calculations and forms, all routes in EN/RU at 360, 390, 768, 1280 and 1440px, opaque iframes, native editor changes and offline export. The medical acceptance workflow runs this suite in Chromium and WebKit and retains measured results and real previews as artifacts. The original 1.0 acceptance files are historical until a successful 2.0 run replaces them.
+`checks/medical-trio.mjs` exercises comparison capacity, removal and reset, existing calculations and forms, all routes in EN/RU at 360, 390, 768, 1280 and 1440px, opaque iframes, native editor changes and offline export. The medical acceptance workflow runs this suite in Chromium and WebKit and retains measured results and real previews as artifacts. Version 2.0 passed both browser jobs in workflow run 49008560833 (source commit 7d51835b16439e7d7ac7d1944b30d61dc1f3f3c6). The general Baddyy release checks also passed in both engines. Review branch: redesign/medical-trio-v2; pull request #36.
 
 ## Generated editorial assets
 
