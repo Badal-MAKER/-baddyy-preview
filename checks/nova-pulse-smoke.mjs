@@ -9,13 +9,13 @@ const root=resolve('.'),types={'.html':'text/html','.js':'text/javascript','.jso
 const server=createServer(async(req,res)=>{try{let path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(path!==root&&!path.startsWith(root+'/'))throw Error('path');if((await stat(path)).isDirectory())path=join(path,'index.html');res.writeHead(200,{'content-type':types[extname(path)]||'application/octet-stream'}).end(await readFile(path));}catch{res.writeHead(404).end();}});
 server.listen(0,'127.0.0.1');await once(server,'listening');const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch();await mkdir('output',{recursive:true});const results=[];
-async function health(frame){await frame.locator('img[src]').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));await frame.evaluate(()=>document.fonts.ready);}
+async function health(frame){await frame.locator('img[src]').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));await frame.evaluate(()=>document.fonts.ready);assert.ok(await frame.evaluate(()=>document.fonts.check('16px NovaSans')&&document.fonts.check('16px NovaMono')),'Local fonts did not load');}
 async function go(frame,view){const link=frame.locator('[data-route="#/'+view+'"]').filter({visible:true}).first();if(!await link.count())await frame.locator('#np-burger-btn').click();await frame.locator('[data-route="#/'+view+'"]').filter({visible:true}).first().click();await frame.locator('.np-view.is-active[data-view="'+view+'"]').waitFor();assert.equal(await frame.locator('.np-view.is-active').count(),1);}
 async function interactions(frame){
  await health(frame);
  await go(frame,'home');const initial=await frame.locator('#np-hero-sim-out').innerText();await frame.locator('#np-hero-sim-range').evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event('input',{bubbles:true}));});assert.notEqual(await frame.locator('#np-hero-sim-out').innerText(),initial);
  await go(frame,'features');
- for(const theme of ['sunset','aurora','dopamine']){await frame.locator('[data-set-theme="'+theme+'"]').filter({visible:true}).first().click();assert.equal(await frame.locator('#nova-pulse-landing').getAttribute('data-theme'),theme);}
+ for(const theme of ['mango','aurora','dopamine']){await frame.locator('[data-set-theme="'+theme+'"]').filter({visible:true}).first().click();assert.equal(await frame.locator('#nova-pulse-landing').getAttribute('data-theme'),theme);}
  const title=await frame.locator('#np-feat-stage-title').innerText();await frame.locator('[data-feat-tab]').nth(1).click();assert.notEqual(await frame.locator('#np-feat-stage-title').innerText(),title);
  await frame.locator('.np-faq-q').nth(1).click();assert.ok((await frame.locator('.np-faq-item').nth(1).getAttribute('class')).includes('is-open'));
  await go(frame,'pricing');const roi=await frame.locator('#np-roi-lift').innerText();await frame.locator('#np-roi-traffic').evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event('input',{bubbles:true}));});assert.notEqual(await frame.locator('#np-roi-lift').innerText(),roi);
@@ -34,7 +34,7 @@ try{
  for(const lang of ['en','ru']){
   await standalone.goto(base+'/nova-pulse-landing/?lang='+lang);await health(standalone);assert.equal(await standalone.locator('html').getAttribute('lang'),lang);
   const image=await standalone.screenshot({type:'jpeg',quality:85,animations:'disabled'});await writeFile('output/home-'+lang+'.jpg',image);
-  console.log('NOVA_PREVIEW_JSON='+JSON.stringify({path:'nova-pulse-landing/previews/home-'+lang+'.jpg',data:image.toString('base64')}));
+  console.log('Captured homepage: '+lang);
  }
  await standalone.close();
  const context=await browser.newContext({viewport:{width:1440,height:1000},locale:'en-US',acceptDownloads:true});const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));

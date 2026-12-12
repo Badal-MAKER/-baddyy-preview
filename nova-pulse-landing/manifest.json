@@ -11,19 +11,57 @@
   },
   "category": "landing",
   "entry": "index.html",
-  "locales": ["en", "ru"],
+  "locales": [
+    "en",
+    "ru"
+  ],
   "defaultLocale": "en",
   "navigation": "hash",
   "views": [
-    {"id": "home", "route": "#/home", "title": {"en": "Home", "ru": "Главная"}},
-    {"id": "features", "route": "#/features", "title": {"en": "Features & Studio", "ru": "Возможности"}},
-    {"id": "pricing", "route": "#/pricing", "title": {"en": "Pricing & ROI", "ru": "Тарифы и ROI"}},
-    {"id": "cases", "route": "#/cases", "title": {"en": "Cases & Gallery", "ru": "Кейсы и галерея"}},
-    {"id": "contact", "route": "#/contact", "title": {"en": "Contact & Brief", "ru": "Контакты и бриф"}}
+    {
+      "id": "home",
+      "route": "#/home",
+      "title": {
+        "en": "Home",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "features",
+      "route": "#/features",
+      "title": {
+        "en": "Features & Studio",
+        "ru": "Возможности"
+      }
+    },
+    {
+      "id": "pricing",
+      "route": "#/pricing",
+      "title": {
+        "en": "Pricing & ROI",
+        "ru": "Тарифы и ROI"
+      }
+    },
+    {
+      "id": "cases",
+      "route": "#/cases",
+      "title": {
+        "en": "Cases & Gallery",
+        "ru": "Кейсы и галерея"
+      }
+    },
+    {
+      "id": "contact",
+      "route": "#/contact",
+      "title": {
+        "en": "Contact & Brief",
+        "ru": "Контакты и бриф"
+      }
+    }
   ],
   "previews": {
-    "en": "previews/home-en.webp",
-    "ru": "previews/home-ru.webp"
+    "en": "previews/home-en.jpg",
+    "ru": "previews/home-ru.jpg"
   },
   "assetsDir": "assets",
   "demoOnly": true
