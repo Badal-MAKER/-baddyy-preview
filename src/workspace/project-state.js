@@ -1,4 +1,4 @@
-import * as core from './core';
+import * as core from './core-api';
 
 export function workspaceCoreExport(name, type = 'function') {
   const member = core[name];

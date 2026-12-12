@@ -1,4 +1,4 @@
-import { g as getState } from './core';
+import { g as getState } from './core-api';
 
 let chain = Promise.resolve();
 

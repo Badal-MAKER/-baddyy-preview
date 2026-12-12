@@ -1,4 +1,4 @@
-import { aD as setNativePreferences } from './core';
+import { aD as setNativePreferences } from './core-api';
 
 const orbit = 'orbit-pulse-explorer';
 const interactive = /^(?:pop-arcade|vortex|flagship-|commerce-|agency-|property-|medical-|currents-|vesper-|phase-|lime-|b2b-aether)/;

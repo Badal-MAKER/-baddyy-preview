@@ -18,12 +18,15 @@ import { materializeProjectState, readProjectRecord as readStoredProject, readPr
 import { isProjectTransfer, readProjectTransfer, type EditableSite } from './project-transfer';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { assertPhotosLoaded, ensurePhotos, recordTemplateId } from '../catalogue/photo-loader';
+import { afterFirstScreen, loadCatalogue, needsCatalogueFirst } from './catalogue-loader';
 
 export type { ProjectMeta } from '../platform';
 export type Panel = 'inspector' | 'theme' | 'seo' | 'data' | 'ai' | 'qa' | 'export' | 'publish' | 'settings';
 
 export interface AppState {
   ready: boolean;
+  /** All catalogue templates are registered (see catalogue-loader.ts). */
+  catalogue: boolean;
   platform: Platform | null;
   lang: UiLang;
   screen: 'projects' | 'editor';
@@ -51,7 +54,7 @@ export interface AppState {
 }
 
 let state: AppState = {
-  ready: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], editableSelection: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
+  ready: false, catalogue: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], editableSelection: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
   pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle',
   ent: entitlementsFor(FREE_STATE), paywall: { open: false }, licenseOpen: false,
   ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null,
@@ -95,6 +98,8 @@ export function toast(msg: string) {
  * настройки и права читаются только после первого успешного чтения, поэтому зависшая база не держит запуск.
  */
 export async function boot(): Promise<void> {
+  const catalogue = (needsCatalogueFirst() ? loadCatalogue() : afterFirstScreen().then(loadCatalogue)).then(() => set({ catalogue: true }));
+  if (needsCatalogueFirst()) await catalogue;
   const platform = await createPlatform();
   const s = platform.storage;
   const providers = platform.billingProviders();
@@ -220,6 +225,7 @@ export async function createProject(site: Site): Promise<boolean> {
 }
 
 export async function createFromTemplate(templateId: string, name?: string) {
+  await loadCatalogue();
   const tpl = templateById(templateId);
   const locales = state.lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'];
   if (tpl) await ensurePhotos(tpl.id);
@@ -227,6 +233,7 @@ export async function createFromTemplate(templateId: string, name?: string) {
 }
 
 export async function importProject(json: string): Promise<string | null> {
+  await loadCatalogue();
   try {
     const value: unknown = JSON.parse(json);
     const r = isProjectTransfer(value) ? readProjectTransfer(value) : readProjectRecord(value);
@@ -262,6 +269,7 @@ export async function chooseEditableProject(id: string) {
 }
 
 export async function openProject(id: string) {
+  await loadCatalogue();
   await pendingWrites;
   try {
     const raw = await state.platform!.storage.get(KEY.project(id));
@@ -300,6 +308,7 @@ export async function deleteProject(id: string) {
 }
 
 export async function duplicateProject(id: string) {
+  await loadCatalogue();
   try {
     const raw = await state.platform!.storage.get(KEY.project(id));
     if (!raw) return;

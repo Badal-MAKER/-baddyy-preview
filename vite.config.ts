@@ -37,6 +37,8 @@ export default defineConfig(({ mode }) => ({
       input: {
         index: fileURLToPath(new URL('./index.html', import.meta.url)),
         core: fileURLToPath(new URL('./src/workspace/core.ts', import.meta.url)),
+        // Stable API for template hooks added directly to the published site (see scripts/main-compat.mjs).
+        'hooks-api': fileURLToPath(new URL('./src/workspace/hooks-api.ts', import.meta.url)),
         // Модули, которые проверки main импортируют по пути assets/catalogue-2026/<имя>.js.
         ...Object.fromEntries(['workspace-export', 'project-archive', 'project-state'].map((name) => [name, fileURLToPath(new URL(`./src/workspace/${name}.js`, import.meta.url))])),
       },

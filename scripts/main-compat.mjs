@@ -1,0 +1,40 @@
+// Prepares a fresh dist/ for the published site (branch main), where other contributors add template hooks directly
+// (assets/luxury/catalogue-hook.js and the files it imports). Those hooks import chunk files of an earlier build by name
+// and with minified export names. This script writes small compatibility modules that re-export the live instances of
+// the current build (entry assets/hooks-api-*.js) under those names, and maps the old file URLs onto them with an import
+// map in dist/index.html. The hooks' own files are never changed.
+//   node scripts/main-compat.mjs [dist]
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const dist = process.argv[2] ?? 'dist';
+const api = readdirSync(join(dist, 'assets')).find((name) => /^hooks-api-[\w-]+\.js$/.test(name));
+if (!api) throw new Error('hooks-api entry missing in ' + dist);
+
+// Old chunk file → { old export name: hooks-api export }. Add an entry when a new hook imports another build file.
+const LEGACY = {
+  'library-BmaWqP7l.js': { T: 'TEMPLATES' },
+  'catalogue-variants-C3NDyviM.js': { S: 'SECTIONS', B: 'BOUND_VARIANTS', R: 'RENDERERS', b: 'buildTemplate', h: 'h', r: 'raw' },
+  'photo-loader-CGKfTwtA.js': { a: 'registerPhotoModule', b: 'registerTemplateResource', c: 'assertPhotosLoaded', d: 'recordTemplateId', e: 'ensurePhotos', f: 'fillPhotos', r: 'readPhoto' },
+};
+// Hooks import this store chunk for its side effect: the catalogue being installed before they register templates.
+const STORE = 'store-BrlRHSEv.js';
+
+mkdirSync(join(dist, 'assets/compat'), { recursive: true });
+const imports = {};
+for (const [file, names] of Object.entries(LEGACY)) {
+  const list = Object.entries(names).map(([old, name]) => `${name} as ${old}`).join(', ');
+  writeFileSync(join(dist, 'assets/compat', file), `export { ${list} } from '../${api}';\n`);
+  imports[`./assets/${file}`] = `./assets/compat/${file}`;
+}
+// Checks on main also read the app state from it: g = getState, e = update.
+writeFileSync(join(dist, 'assets/compat', STORE), `import { catalogueInstalled } from '../${api}';\nexport { getState as g, update as e } from '../${api}';\nawait catalogueInstalled();\n`);
+imports[`./assets/${STORE}`] = `./assets/compat/${STORE}`;
+
+const html = join(dist, 'index.html');
+let page = readFileSync(html, 'utf8').replace(/\s*<script type="importmap">[\s\S]*?<\/script>/, '');
+const map = `<script type="importmap">${JSON.stringify({ imports })}</script>`;
+// The import map must come before every module script.
+page = page.replace(/(\s*)(<script[^>]*type="module")/, `$1${map}$1$2`);
+writeFileSync(html, page);
+console.log('compat:', Object.keys(imports).length, 'files →', api);

@@ -1,4 +1,4 @@
-import { g as getState, ct as closeProject, aD as settings, av as plans, e as applySite, saveCurrentProject, captureSavedExport } from './core';
+import { g as getState, ct as closeProject, aD as settings, av as plans, e as applySite, saveCurrentProject, captureSavedExport } from './core-api';
 import { applyWorkspaceMode } from './workspace-mode.js';
 import { restoreProjectState, showProjectData } from './project-state.js';
 import { downloadProject } from './workspace-export.js';

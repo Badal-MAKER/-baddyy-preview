@@ -1,4 +1,4 @@
-import { g as getState, aq as notify, importPortableProject } from './core';
+import { g as getState, aq as notify, importPortableProject } from './core-api';
 import { ProjectArchiveError, readProjectArchive } from './project-archive.js';
 
 const messages = {

@@ -1,6 +1,5 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './catalogue';
 import { App } from './app/App';
 import './app/app.css';
 // Слой интерфейса опубликованной сборки (main: index.html <style>, brand/catalogue-view/workspace.css, start.js).

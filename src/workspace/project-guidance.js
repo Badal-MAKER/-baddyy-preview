@@ -1,4 +1,4 @@
-import { g as getState, b5 as templates } from './core';
+import { g as getState, b5 as templates } from './core-api';
 import { storeCover } from './store-previews.js';
 
 const copy = {
@@ -135,8 +135,10 @@ function syncHome(root, language) {
   replaceText(proof, ru ? 'Посмотреть пример ZIP' : 'See an example ZIP');
   hero.classList.add('baddyy-home-hero');
   setHeading(title, ru ? 'Конструктор сайтов' : 'Website builder', ru ? 'Соберите сайт.\nЗаберите исходники.' : 'Build a site.\nKeep the code.');
-  replaceText(intro, ru ? `${templates.length} шаблонов с живыми демо. Скачайте готовый сайт в ZIP для своего хостинга.` :
-    `${templates.length} templates with live demos. Download your site as a ZIP for your own hosting.`);
+  // Until the catalogue has loaded the count is unknown: the sentence starts without it.
+  const count = getState().catalogue ? templates.length : 0;
+  replaceText(intro, ru ? `${count ? count + ' шаблонов' : 'Шаблоны'} с живыми демо. Скачайте готовый сайт в ZIP для своего хостинга.` :
+    `${count ? count + ' templates' : 'Templates'} with live demos. Download your site as a ZIP for your own hosting.`);
   const tools = hero.querySelector(':scope > .flex');
   let toggle = hero.querySelector('.baddyy-home-tools');
   if (tools && !toggle) {
@@ -266,7 +268,7 @@ if (root) {
     const n = templates.length;
     const word = { one: 'шаблон', few: 'шаблона', many: 'шаблонов' }[new Intl.PluralRules('ru').select(n)] || 'шаблонов';
     const title = lang === 'ru' ? `Конструктор сайтов Baddy site builder: ${n} ${word} и экспорт в ZIP` : `Baddy site builder: ${n} website templates, ZIP export`;
-    if (document.title !== title) document.title = title;
+    if (state.catalogue && document.title !== title) document.title = title;
     const description = lang === 'ru'
       ? 'Бесплатный конструктор сайтов: 280+ шаблонов с живыми демо, визуальный редактор, проверка по рекомендациям Google и полный код сайта в ZIP для любого хостинга.'
       : 'Free website builder with 280+ templates and live demos. Edit visually, check your site against Google search guidelines and download its full code as a ZIP.';

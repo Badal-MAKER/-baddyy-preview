@@ -3,20 +3,6 @@
  * lead API and an optional /admin. The site is rendered by the SAME core renderer the studio uses
  * (its sources are copied into lib/core), so admin edits of content/site.json render identically.
  */
-import { addPropertyTemplatesToNext } from '../catalogue/property';
-import { addB2bProjectsToNext } from '../catalogue/b2b-projects';
-import { addAuraStudioToNext } from '../catalogue/aura-studio';
-import { addNovaFlowToNext } from '../catalogue/b2b2026/nova-flow';
-import { addForgelineToNext } from '../catalogue/b2b2026/forgeline';
-import { addVolumeToNext } from '../catalogue/volume';
-import { addTradeToNext } from '../catalogue/trade';
-import { addLearnifyToNext } from '../catalogue/learnify';
-import { addClarityToNext } from '../catalogue/clarity';
-import { addAetherToNext } from '../catalogue/legacy/aether/next-export.js';
-import { addForgefieldToNext } from '../catalogue/legacy/forgefield/next-export.js';
-import { addFieldStandardToNext } from '../catalogue/legacy/field-standard/next-export.js';
-import { addObjectMobileToNext } from '../catalogue/legacy/object-mobile/next-export.js';
-import { addPrismToNext } from '../catalogue/legacy/prism-beauty/next-export.js';
 import { serializeSite, type Site } from '../core';
 import ADMIN_ACTIONS from './assets/next/admin-actions.ts?raw';
 import ADMIN_CSV from './assets/next/admin-csv.ts?raw';
@@ -36,6 +22,11 @@ import { adminBrandOf, assetFiles, faviconSvg, randomHex, SITE_JS, TAILWIND_INPU
 
 /** Core renderer sources copied verbatim into the exported project (pure TS, only depends on zod). */
 const CORE_SOURCES = import.meta.glob(['../core/schema.ts', '../core/ids.ts', '../core/tokens.ts', '../core/art.ts', '../core/demo.ts', '../core/render/*.ts', '../core/sections/*.ts'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+export type NextAddon = (files: FileMap, site: Site) => void;
+const NEXT_ADDONS: NextAddon[] = [];
+/** Called by the catalogue once loaded; keeps the export pipeline free of the ~3 MB template renderers. */
+export function registerNextAddons(addons: NextAddon[]) { NEXT_ADDONS.splice(0, NEXT_ADDONS.length, ...addons); }
 
 export const NEXT_VERSIONS = { next: '16.4.6', react: '19.3.1', 'react-dom': '19.3.1', zod: '4.6.7', 'server-only': '0.0.1', tailwindcss: '4.3.5', '@tailwindcss/postcss': '4.3.5', typescript: '5.9.3', '@types/react': '19.3.3', '@types/react-dom': '19.3.0', '@types/node': '22.19.17' };
 
@@ -116,20 +107,9 @@ export function exportNext(site: Site, opts: ExportOptions): ExportResult {
   files.set('public/favicon.svg', faviconSvg(site));
   files.set('public/manifest.webmanifest', webManifest(site));
   for (const [k, v] of assetFiles(site)) files.set(`public/${k}`, v);
-  addAetherToNext(files, site);
-  addClarityToNext(files, site);
-  addLearnifyToNext(files, site);
-  addTradeToNext(files, site);
-  addVolumeToNext(files, site);
-  addB2bProjectsToNext(files, site);
-  addAuraStudioToNext(files, site);
-  if (site.meta.templateId === 'b2b-nova-flow') addNovaFlowToNext(files);
-  if (site.meta.templateId === 'b2b-forgeline') addForgelineToNext(files);
-  addPropertyTemplatesToNext(files, site);
-  addForgefieldToNext(files, site);
-  addFieldStandardToNext(files, site);
-  addObjectMobileToNext(files, site);
-  addPrismToNext(files, site);
+  // Template-specific Next.js files come from the catalogue (src/catalogue/next-addons.ts), registered when it loads;
+  // a catalogue template's site can only be built or opened once the catalogue is loaded.
+  for (const add of NEXT_ADDONS) add(files, site);
 
   files.set('package.json', JSON.stringify({
     name: site.meta.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site',

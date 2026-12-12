@@ -6,6 +6,9 @@
  */
 import photoMap from './photo-map.json';
 
+// SOLARIS RIVIERA and AURA SKYLINE are registered at runtime by main's assets/luxury hook and carry no bundled photos.
+const PHOTO_MAP: Record<string, string[]> = { 'solaris-riviera': [], 'aura-skyline': [], ...photoMap };
+
 /** Тот же заполнитель, что ставит build/external-photos.ts (проверяется в tests/photo-map.test.ts). */
 export const PHOTO_PLACEHOLDER = 'UklGRgAAAABXRUJQVlA4IA==';
 
@@ -71,7 +74,7 @@ function load(key: string): Promise<void> {
  * Без id или для id вне карты (снятый шаблон, старый проект) загружаются все модули фото.
  */
 export async function ensurePhotos(templateId?: string): Promise<void> {
-  const mapped = templateId ? (photoMap as Record<string, string[]>)[templateId] : undefined;
+  const mapped = templateId ? (PHOTO_MAP as Record<string, string[]>)[templateId] : undefined;
   const resources = templateId && mapped ? [templateResources.get(templateId)] : [...templateResources.values()];
   await Promise.all(resources.filter((key): key is string => !!key).map(load));
   const keys = mapped ?? [...loaders.keys()];

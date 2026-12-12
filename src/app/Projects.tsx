@@ -14,6 +14,8 @@ import { TemplateDemo } from './TemplatePreview';
 
 /** Как домашний экран main (`NE`): старт, проекты, каталог BaddyyCatalogue из слоя main (src/workspace). */
 export function Projects() {
+  // Re-render once the catalogue has registered every template (it loads after the first paint).
+  const catalogueReady = useApp((s) => s.catalogue);
   const catalogueRoute = useCatalogueRoute(React, TEMPLATES);
   useApp((s) => s.editableSelection);
   const projects = useApp((s) => s.projects);
@@ -79,7 +81,7 @@ export function Projects() {
                 <li key={p.id} className="rounded-xl bg-slate-900 p-4 ring-1 ring-slate-800">
                   <button type="button" className="w-full text-left" onClick={() => void openProject(p.id)}>
                     <p className="font-semibold text-white">{p.name}</p>
-                    <p className="text-xs text-slate-400">{TEMPLATES.find((t) => t.id === p.templateId)?.name[lang] ?? p.templateId} · {new Date(p.updatedAt).toLocaleString()}</p>
+                    <p className="text-xs text-slate-400">{TEMPLATES.find((t) => t.id === p.templateId)?.name[lang] ?? (catalogueReady ? p.templateId : '')} · {new Date(p.updatedAt).toLocaleString()}</p>
                   </button>
                   <div className="mt-3 flex gap-2">
                     {readOnlyProject(p.id) && <Button size="sm" variant="secondary" onClick={() => void chooseEditableProject(p.id)}
@@ -97,10 +99,10 @@ export function Projects() {
             </ul>
           </section>
         ) : null}
-        <BaddyyCatalogue runtime={React} jsx={jsxRuntime} route={catalogueRoute} templates={TEMPLATES} niches={NICHES} lang={lang} projects={projects}
-          openProject={openProject} createProject={createFromTemplate} Demo={TemplateDemo} />
+        {catalogueReady ? <BaddyyCatalogue runtime={React} jsx={jsxRuntime} route={catalogueRoute} templates={TEMPLATES} niches={NICHES} lang={lang} projects={projects}
+          openProject={openProject} createProject={createFromTemplate} Demo={TemplateDemo} /> : <div className="baddyy-catalogue-pending" aria-busy="true" />}
       </main>
-      {__WB_SHELL__ === 'web' ? <BaddyyFooter runtime={React} jsx={jsxRuntime} lang={lang} route={catalogueRoute} niches={NICHES} templates={TEMPLATES} /> : null}
+      {__WB_SHELL__ === 'web' && catalogueReady ? <BaddyyFooter runtime={React} jsx={jsxRuntime} lang={lang} route={catalogueRoute} niches={NICHES} templates={TEMPLATES} /> : null}
       {__WB_SHELL__ === 'web' && !catalogueRoute.demo ? <StorageNotice runtime={React} jsx={jsxRuntime} lang={lang} /> : null}
       {aiOpen ? <AiBrief onClose={() => setAiOpen(false)} /> : null}
     </div>

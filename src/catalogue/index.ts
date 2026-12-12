@@ -1,4 +1,5 @@
 import { prioritizeRecentTemplates } from './recent-templates';
+import './next-addons';
 // Каталог шаблонов 2026: пакеты шаблонов и выпуск «catalogue-five» из опубликованной сборки,
 // подключённые к движку исходников. Пакеты получают объект core с теми же полями, что и
 // в сжатой сборке (b5, bx, S, bn, bX, cd, bL, bJ, bN), поэтому их файлы перенесены без изменений.
@@ -123,6 +124,11 @@ export function installCatalogue(): void {
   for (const type of SECTION_TYPES) {
     const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));
     if (added.length) BOUND_VARIANTS[type] = new Set([...(BOUND_VARIANTS[type] ?? []), ...added]);
+  }
+  // ARCHIVE OBJECTS is held back from the published site until the owner releases it (tests and dev still include it).
+  if (import.meta.env.PROD && !import.meta.env.VITE_ARCHIVE_OBJECTS) {
+    const held = list.findIndex((item) => item.id === archiveObjects.id);
+    if (held >= 0) list.splice(held, 1);
   }
   prioritizeRecentTemplates(list);
   TEMPLATES.splice(0, TEMPLATES.length, ...list);
