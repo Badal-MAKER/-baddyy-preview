@@ -1,0 +1,32 @@
+name: PRISM FLOW integration
+on:
+  push:
+    branches: [main, codex/prism-flow]
+    paths: ['prism-flow/**', 'assets/prism/**', 'assets/luxury/catalogue-hook.js', 'checks/prism-flow-smoke.mjs', '.github/workflows/prism-flow-check.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright sharp
+      - run: npx playwright install chromium
+      - run: node checks/prism-flow-smoke.mjs
+      - name: Save genuine homepage screenshots on integration branch
+        if: github.ref == 'refs/heads/codex/prism-flow'
+        run: |
+          git config user.name 'Baddy template checks'
+          git config user.email 'template-checks@users.noreply.github.com'
+          git add prism-flow/previews/ prism-flow/manifest.json
+          git diff --cached --quiet || git commit -m 'Save verified PRISM FLOW homepage screenshots [skip ci]'
+          git push origin HEAD:codex/prism-flow
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prism-flow-integration
+          path: output

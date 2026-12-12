@@ -1,0 +1,623 @@
+{
+  "fields": [
+    {
+      "id": "brand-name",
+      "key": "prism_brand_name",
+      "kind": "text",
+      "initial": {
+        "en": "PRISM FLOW",
+        "ru": "PRISM FLOW"
+      }
+    },
+    {
+      "id": "hero-eyebrow",
+      "key": "prism_hero_eyebrow",
+      "kind": "text",
+      "initial": {
+        "en": "VISUAL WORKFLOW OS // RELEASE 4.2",
+        "ru": "ВИЗУАЛЬНАЯ ПЛАТФОРМА ПРОЦЕССОВ // ВЕРСИЯ 4.2"
+      }
+    },
+    {
+      "id": "hero-title",
+      "key": "prism_hero_title",
+      "kind": "text",
+      "initial": {
+        "en": "Automate Your Creative Architecture.",
+        "ru": "Автоматизируйте творческие процессы."
+      }
+    },
+    {
+      "id": "hero-subtitle",
+      "key": "prism_hero_subtitle",
+      "kind": "text",
+      "initial": {
+        "en": "The visual workflow canvas that unites media production, client reviews, and architectural publishing in one fluid space.",
+        "ru": "Визуальное пространство, которое объединяет производство медиа, согласование с клиентами и публикацию проектов в едином потоке."
+      }
+    },
+    {
+      "id": "hero-showcase-image",
+      "key": "prism_hero_showcase_image",
+      "kind": "image",
+      "initial": {
+        "src": "/assets/prism-flow/hero-canvas.webp",
+        "alt": {
+          "en": "PRISM FLOW visual automation workspace",
+          "ru": "Рабочее пространство визуальной автоматизации PRISM FLOW"
+        }
+      }
+    },
+    {
+      "id": "hero-card-title",
+      "key": "prism_hero_card_title",
+      "kind": "text",
+      "initial": {
+        "en": "Client Media & Video Slot",
+        "ru": "Клиентские фото и видео"
+      }
+    },
+    {
+      "id": "hero-card-meta",
+      "key": "prism_hero_card_meta",
+      "kind": "text",
+      "initial": {
+        "en": "Replaceable cover for your media project",
+        "ru": "Заменяемая обложка вашего медиапроекта"
+      }
+    },
+    {
+      "id": "canvas-title",
+      "key": "prism_canvas_title",
+      "kind": "text",
+      "initial": {
+        "en": "Interactive Pipeline Inspector",
+        "ru": "Интерактивный инспектор процессов"
+      }
+    },
+    {
+      "id": "product-ingest-image",
+      "key": "prism_product_ingest_image",
+      "kind": "image",
+      "initial": {
+        "src": "/assets/prism-flow/module-media.webp",
+        "alt": {
+          "en": "Ingest & Media Studio",
+          "ru": "Студия приёма медиа"
+        }
+      }
+    },
+    {
+      "id": "product-ingest-title",
+      "key": "prism_product_ingest_title",
+      "kind": "text",
+      "initial": {
+        "en": "Ingest & Media Studio",
+        "ru": "Студия приёма медиа"
+      }
+    },
+    {
+      "id": "product-ai-image",
+      "key": "prism_product_ai_image",
+      "kind": "image",
+      "initial": {
+        "src": "/assets/prism-flow/module-ai.webp",
+        "alt": {
+          "en": "AI Curate & Tag Engine",
+          "ru": "Движок AI-курации"
+        }
+      }
+    },
+    {
+      "id": "product-ai-title",
+      "key": "prism_product_ai_title",
+      "kind": "text",
+      "initial": {
+        "en": "AI Curate & Tag Engine",
+        "ru": "Движок AI-курации"
+      }
+    },
+    {
+      "id": "product-publish-image",
+      "key": "prism_product_publish_image",
+      "kind": "image",
+      "initial": {
+        "src": "/assets/prism-flow/module-publish.webp",
+        "alt": {
+          "en": "Web Publish Grid",
+          "ru": "Сетка веб-публикации"
+        }
+      }
+    },
+    {
+      "id": "product-publish-title",
+      "key": "prism_product_publish_title",
+      "kind": "text",
+      "initial": {
+        "en": "Web Publish Grid",
+        "ru": "Сетка веб-публикации"
+      }
+    },
+    {
+      "id": "about-title",
+      "key": "prism_about_title",
+      "kind": "text",
+      "initial": {
+        "en": "Built for High-Velocity Product Teams",
+        "ru": "Для команд с быстрым темпом работы"
+      }
+    },
+    {
+      "id": "about-desc",
+      "key": "prism_about_desc",
+      "kind": "text",
+      "initial": {
+        "en": "PRISM FLOW eliminates manual asset handoffs between creative directors, developers, and client stakeholders. Estimate your monthly savings below.",
+        "ru": "PRISM FLOW упрощает передачу материалов между креативной командой, разработчиками и клиентами. Оцените потенциальную экономию времени ниже."
+      }
+    },
+    {
+      "id": "contact-title",
+      "key": "prism_contact_title",
+      "kind": "text",
+      "initial": {
+        "en": "Request Guided Workspace Demo",
+        "ru": "Закажите демонстрацию платформы"
+      }
+    },
+    {
+      "id": "footer-copy",
+      "key": "prism_footer_copy",
+      "kind": "text",
+      "initial": {
+        "en": "© 2026 PRISM FLOW Inc. — Visual Workflow Platform",
+        "ru": "© 2026 PRISM FLOW — платформа визуальных процессов"
+      }
+    },
+    {
+      "id": "label-nav_home",
+      "key": "prism_label_nav_home",
+      "kind": "text",
+      "initial": {
+        "en": "Platform",
+        "ru": "Платформа"
+      }
+    },
+    {
+      "id": "label-nav_catalog",
+      "key": "prism_label_nav_catalog",
+      "kind": "text",
+      "initial": {
+        "en": "Modules",
+        "ru": "Модули"
+      }
+    },
+    {
+      "id": "label-nav_about",
+      "key": "prism_label_nav_about",
+      "kind": "text",
+      "initial": {
+        "en": "ROI & Architecture",
+        "ru": "ROI и архитектура"
+      }
+    },
+    {
+      "id": "label-nav_contact",
+      "key": "prism_label_nav_contact",
+      "kind": "text",
+      "initial": {
+        "en": "Book Demo",
+        "ru": "Заказать демо"
+      }
+    },
+    {
+      "id": "label-plan_bag",
+      "key": "prism_label_plan_bag",
+      "kind": "text",
+      "initial": {
+        "en": "Stack",
+        "ru": "Стек"
+      }
+    },
+    {
+      "id": "label-cta_explore",
+      "key": "prism_label_cta_explore",
+      "kind": "text",
+      "initial": {
+        "en": "Explore SaaS Modules",
+        "ru": "Смотреть модули SaaS"
+      }
+    },
+    {
+      "id": "label-cta_calc",
+      "key": "prism_label_cta_calc",
+      "kind": "text",
+      "initial": {
+        "en": "Calculate Team ROI",
+        "ru": "Рассчитать ROI команды"
+      }
+    },
+    {
+      "id": "label-cta_inspect",
+      "key": "prism_label_cta_inspect",
+      "kind": "text",
+      "initial": {
+        "en": "Inspect Node",
+        "ru": "Открыть узел"
+      }
+    },
+    {
+      "id": "label-canvas_sub",
+      "key": "prism_label_canvas_sub",
+      "kind": "text",
+      "initial": {
+        "en": "Select any pipeline stage to inspect live event payloads and latency.",
+        "ru": "Выберите этап пайплайна, чтобы увидеть JSON-событие и задержку."
+      }
+    },
+    {
+      "id": "label-demo_metrics",
+      "key": "prism_label_demo_metrics",
+      "kind": "text",
+      "initial": {
+        "en": "DEMO // simulated 14ms edge",
+        "ru": "ДЕМО // условная задержка 14 мс"
+      }
+    },
+    {
+      "id": "label-featured_heading",
+      "key": "prism_label_featured_heading",
+      "kind": "text",
+      "initial": {
+        "en": "Core Platform Modules",
+        "ru": "Ключевые модули платформы"
+      }
+    },
+    {
+      "id": "label-view_all",
+      "key": "prism_label_view_all",
+      "kind": "text",
+      "initial": {
+        "en": "View All Modules →",
+        "ru": "Все модули →"
+      }
+    },
+    {
+      "id": "label-catalog_title",
+      "key": "prism_label_catalog_title",
+      "kind": "text",
+      "initial": {
+        "en": "SaaS Modules & Cloud Connectors",
+        "ru": "Модули SaaS и облачные коннекторы"
+      }
+    },
+    {
+      "id": "label-catalog_sub",
+      "key": "prism_label_catalog_sub",
+      "kind": "text",
+      "initial": {
+        "en": "Filter by pipeline layer, search capabilities, and build your monthly workspace stack.",
+        "ru": "Фильтруйте по уровню пайплайна, ищите функции и собирайте свой стек."
+      }
+    },
+    {
+      "id": "label-lbl_search",
+      "key": "prism_label_lbl_search",
+      "kind": "text",
+      "initial": {
+        "en": "Search modules",
+        "ru": "Поиск модулей"
+      }
+    },
+    {
+      "id": "label-lbl_category",
+      "key": "prism_label_lbl_category",
+      "kind": "text",
+      "initial": {
+        "en": "Layer",
+        "ru": "Уровень"
+      }
+    },
+    {
+      "id": "label-opt_all",
+      "key": "prism_label_opt_all",
+      "kind": "text",
+      "initial": {
+        "en": "All Layers",
+        "ru": "Все уровни"
+      }
+    },
+    {
+      "id": "label-opt_media",
+      "key": "prism_label_opt_media",
+      "kind": "text",
+      "initial": {
+        "en": "Media & Video",
+        "ru": "Медиа и видео"
+      }
+    },
+    {
+      "id": "label-opt_ai",
+      "key": "prism_label_opt_ai",
+      "kind": "text",
+      "initial": {
+        "en": "AI Curation",
+        "ru": "AI-курация"
+      }
+    },
+    {
+      "id": "label-opt_publish",
+      "key": "prism_label_opt_publish",
+      "kind": "text",
+      "initial": {
+        "en": "Web Publishing",
+        "ru": "Веб-публикация"
+      }
+    },
+    {
+      "id": "label-lbl_sort",
+      "key": "prism_label_lbl_sort",
+      "kind": "text",
+      "initial": {
+        "en": "Sort by",
+        "ru": "Сортировка"
+      }
+    },
+    {
+      "id": "label-sort_featured",
+      "key": "prism_label_sort_featured",
+      "kind": "text",
+      "initial": {
+        "en": "Featured",
+        "ru": "Рекомендуемые"
+      }
+    },
+    {
+      "id": "label-sort_asc",
+      "key": "prism_label_sort_asc",
+      "kind": "text",
+      "initial": {
+        "en": "Price: Low to High",
+        "ru": "Цена: по возрастанию"
+      }
+    },
+    {
+      "id": "label-sort_desc",
+      "key": "prism_label_sort_desc",
+      "kind": "text",
+      "initial": {
+        "en": "Price: High to Low",
+        "ru": "Цена: по убыванию"
+      }
+    },
+    {
+      "id": "label-btn_reset",
+      "key": "prism_label_btn_reset",
+      "kind": "text",
+      "initial": {
+        "en": "Reset",
+        "ru": "Сбросить"
+      }
+    },
+    {
+      "id": "label-empty_msg",
+      "key": "prism_label_empty_msg",
+      "kind": "text",
+      "initial": {
+        "en": "No modules match your current filter.",
+        "ru": "По выбранным фильтрам модули не найдены."
+      }
+    },
+    {
+      "id": "label-back_catalog",
+      "key": "prism_label_back_catalog",
+      "kind": "text",
+      "initial": {
+        "en": "← Back to Modules",
+        "ru": "← Назад к модулям"
+      }
+    },
+    {
+      "id": "label-calc_heading",
+      "key": "prism_label_calc_heading",
+      "kind": "text",
+      "initial": {
+        "en": "Team Efficiency & Cost Simulator",
+        "ru": "Калькулятор эффективности и экономии"
+      }
+    },
+    {
+      "id": "label-calc_seats",
+      "key": "prism_label_calc_seats",
+      "kind": "text",
+      "initial": {
+        "en": "Active team seats (1 – 250)",
+        "ru": "Участников в команде (1 – 250)"
+      }
+    },
+    {
+      "id": "label-calc_assets",
+      "key": "prism_label_calc_assets",
+      "kind": "text",
+      "initial": {
+        "en": "Monthly media releases (5 – 500)",
+        "ru": "Медиа-релизов в месяц (5 – 500)"
+      }
+    },
+    {
+      "id": "label-calc_rate",
+      "key": "prism_label_calc_rate",
+      "kind": "text",
+      "initial": {
+        "en": "Avg. specialist hourly rate ($20 – $250/hr)",
+        "ru": "Ставка специалиста ($20 – $250/ч)"
+      }
+    },
+    {
+      "id": "label-res_hours",
+      "key": "prism_label_res_hours",
+      "kind": "text",
+      "initial": {
+        "en": "Estimated Hours Saved / Month",
+        "ru": "Экономия часов в месяц"
+      }
+    },
+    {
+      "id": "label-res_savings",
+      "key": "prism_label_res_savings",
+      "kind": "text",
+      "initial": {
+        "en": "Gross Monthly Time Value",
+        "ru": "Стоимость сэкономленного времени / мес"
+      }
+    },
+    {
+      "id": "label-calc_note",
+      "key": "prism_label_calc_note",
+      "kind": "text",
+      "initial": {
+        "en": "Illustrative estimate: 2.4 hours per release + 0.5 hours per team member. Recovered time value excludes subscription fees.",
+        "ru": "Условная оценка: 2,4 часа на релиз + 0,5 часа на участника. Стоимость сэкономленного времени рассчитана без вычета подписки."
+      }
+    },
+    {
+      "id": "label-contact_sub",
+      "key": "prism_label_contact_sub",
+      "kind": "text",
+      "initial": {
+        "en": "Local interactive demo form — test validation and instant confirmation in sandbox mode.",
+        "ru": "Локальная демо-форма — проверка валидации и подтверждения в режиме песочницы."
+      }
+    },
+    {
+      "id": "label-frm_name",
+      "key": "prism_label_frm_name",
+      "kind": "text",
+      "initial": {
+        "en": "Full Name *",
+        "ru": "Имя и фамилия *"
+      }
+    },
+    {
+      "id": "label-frm_email",
+      "key": "prism_label_frm_email",
+      "kind": "text",
+      "initial": {
+        "en": "Work Email *",
+        "ru": "Рабочий Email *"
+      }
+    },
+    {
+      "id": "label-frm_notes",
+      "key": "prism_label_frm_notes",
+      "kind": "text",
+      "initial": {
+        "en": "Workflow Goals",
+        "ru": "Задачи по автоматизации"
+      }
+    },
+    {
+      "id": "label-frm_submit",
+      "key": "prism_label_frm_submit",
+      "kind": "text",
+      "initial": {
+        "en": "Submit Demo Request",
+        "ru": "Отправить демо-запрос"
+      }
+    },
+    {
+      "id": "label-drawer_title",
+      "key": "prism_label_drawer_title",
+      "kind": "text",
+      "initial": {
+        "en": "Workspace Module Stack",
+        "ru": "Выбранный стек модулей"
+      }
+    },
+    {
+      "id": "label-promo_label",
+      "key": "prism_label_promo_label",
+      "kind": "text",
+      "initial": {
+        "en": "Promo code (try PRISM20)",
+        "ru": "Промокод (попробуйте PRISM20)"
+      }
+    },
+    {
+      "id": "label-promo_apply",
+      "key": "prism_label_promo_apply",
+      "kind": "text",
+      "initial": {
+        "en": "Apply",
+        "ru": "Применить"
+      }
+    },
+    {
+      "id": "label-subtotal_lbl",
+      "key": "prism_label_subtotal_lbl",
+      "kind": "text",
+      "initial": {
+        "en": "Subtotal",
+        "ru": "Подытог"
+      }
+    },
+    {
+      "id": "label-discount_lbl",
+      "key": "prism_label_discount_lbl",
+      "kind": "text",
+      "initial": {
+        "en": "Discount",
+        "ru": "Скидка"
+      }
+    },
+    {
+      "id": "label-total_lbl",
+      "key": "prism_label_total_lbl",
+      "kind": "text",
+      "initial": {
+        "en": "Monthly Total",
+        "ru": "Итого в месяц"
+      }
+    },
+    {
+      "id": "label-checkout_btn",
+      "key": "prism_label_checkout_btn",
+      "kind": "text",
+      "initial": {
+        "en": "Simulate Stack Activation",
+        "ru": "Симулировать активацию"
+      }
+    },
+    {
+      "id": "label-demo_notice",
+      "key": "prism_label_demo_notice",
+      "kind": "text",
+      "initial": {
+        "en": "Interactive demo storefront for Baddy Site Builder",
+        "ru": "Интерактивный демо-шаблон для Baddy Site Builder"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "file": "hero-canvas.webp",
+      "mime": "image/webp"
+    },
+    {
+      "file": "module-media.webp",
+      "mime": "image/webp"
+    },
+    {
+      "file": "module-ai.webp",
+      "mime": "image/webp"
+    },
+    {
+      "file": "module-publish.webp",
+      "mime": "image/webp"
+    },
+    {
+      "file": "site-sans.woff2",
+      "mime": "font/woff2"
+    }
+  ]
+}

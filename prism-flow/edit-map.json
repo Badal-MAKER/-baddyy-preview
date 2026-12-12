@@ -1,0 +1,161 @@
+{
+  "root": "#prism-flow",
+  "fields": [
+    {
+      "id": "brand-name",
+      "type": "text",
+      "default": {
+        "en": "PRISM FLOW",
+        "ru": "PRISM FLOW"
+      }
+    },
+    {
+      "id": "hero-eyebrow",
+      "type": "text",
+      "default": {
+        "en": "VISUAL WORKFLOW OS // RELEASE 4.2",
+        "ru": "ВИЗУАЛЬНАЯ ПЛАТФОРМА ПРОЦЕССОВ // ВЕРСИЯ 4.2"
+      }
+    },
+    {
+      "id": "hero-title",
+      "type": "text",
+      "default": {
+        "en": "Automate Your Creative Architecture.",
+        "ru": "Автоматизируйте творческие процессы."
+      }
+    },
+    {
+      "id": "hero-subtitle",
+      "type": "text",
+      "default": {
+        "en": "The visual workflow canvas that unites media production, client reviews, and architectural publishing in one fluid space.",
+        "ru": "Визуальное пространство, которое объединяет производство медиа, согласование с клиентами и публикацию проектов в едином потоке."
+      }
+    },
+    {
+      "id": "hero-showcase-image",
+      "type": "image",
+      "default": {
+        "src": "assets/hero-canvas.webp",
+        "alt": {
+          "en": "PRISM FLOW visual automation workspace",
+          "ru": "Рабочее пространство визуальной автоматизации PRISM FLOW"
+        }
+      }
+    },
+    {
+      "id": "hero-card-title",
+      "type": "text",
+      "default": {
+        "en": "Client Media & Video Slot",
+        "ru": "Клиентские фото и видео"
+      }
+    },
+    {
+      "id": "hero-card-meta",
+      "type": "text",
+      "default": {
+        "en": "Replaceable cover for your media project",
+        "ru": "Заменяемая обложка вашего медиапроекта"
+      }
+    },
+    {
+      "id": "canvas-title",
+      "type": "text",
+      "default": {
+        "en": "Interactive Pipeline Inspector",
+        "ru": "Интерактивный инспектор процессов"
+      }
+    },
+    {
+      "id": "product-ingest-image",
+      "type": "image",
+      "default": {
+        "src": "assets/module-media.webp",
+        "alt": {
+          "en": "Ingest & Media Studio",
+          "ru": "Студия приёма медиа"
+        }
+      }
+    },
+    {
+      "id": "product-ingest-title",
+      "type": "text",
+      "default": {
+        "en": "Ingest & Media Studio",
+        "ru": "Студия приёма медиа"
+      }
+    },
+    {
+      "id": "product-ai-image",
+      "type": "image",
+      "default": {
+        "src": "assets/module-ai.webp",
+        "alt": {
+          "en": "AI Curate & Tag Engine",
+          "ru": "Движок AI-курации"
+        }
+      }
+    },
+    {
+      "id": "product-ai-title",
+      "type": "text",
+      "default": {
+        "en": "AI Curate & Tag Engine",
+        "ru": "Движок AI-курации"
+      }
+    },
+    {
+      "id": "product-publish-image",
+      "type": "image",
+      "default": {
+        "src": "assets/module-publish.webp",
+        "alt": {
+          "en": "Web Publish Grid",
+          "ru": "Сетка веб-публикации"
+        }
+      }
+    },
+    {
+      "id": "product-publish-title",
+      "type": "text",
+      "default": {
+        "en": "Web Publish Grid",
+        "ru": "Сетка веб-публикации"
+      }
+    },
+    {
+      "id": "about-title",
+      "type": "text",
+      "default": {
+        "en": "Built for High-Velocity Product Teams",
+        "ru": "Для команд с быстрым темпом работы"
+      }
+    },
+    {
+      "id": "about-desc",
+      "type": "text",
+      "default": {
+        "en": "PRISM FLOW eliminates manual asset handoffs between creative directors, developers, and client stakeholders. Estimate your monthly savings below.",
+        "ru": "PRISM FLOW упрощает передачу материалов между креативной командой, разработчиками и клиентами. Оцените потенциальную экономию времени ниже."
+      }
+    },
+    {
+      "id": "contact-title",
+      "type": "text",
+      "default": {
+        "en": "Request Guided Workspace Demo",
+        "ru": "Закажите демонстрацию платформы"
+      }
+    },
+    {
+      "id": "footer-copy",
+      "type": "text",
+      "default": {
+        "en": "© 2026 PRISM FLOW Inc. — Visual Workflow Platform",
+        "ru": "© 2026 PRISM FLOW — платформа визуальных процессов"
+      }
+    }
+  ]
+}
