@@ -1,1 +1,1 @@
-import '../index-Myvsmc-u.js';
+import '../index-BUAFK-RQ.js';

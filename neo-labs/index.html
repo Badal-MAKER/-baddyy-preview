@@ -2955,8 +2955,6 @@ ARCHI&shy;TECTURAL TECH
       }
 
       function syncRoute() {
-        // Dismiss transient UI on every route, including demo-captured links and back/forward.
-        closeCartDrawer();
         const { route, param } = parseHash();
         const validViews = ['home', 'catalog', 'product', 'checkout', 'dashboard'];
         const targetView = validViews.includes(route) ? route : 'home';
@@ -3502,8 +3500,7 @@ ARCHI&shy;TECTURAL TECH
 
         const discount = Math.round(subtotal * state.promoDiscount);
         const total = Math.max(0, subtotal - discount);
-        const shipping = subtotal >= 2500 || subtotal === 0 ? 0 : 120;
-        return { enriched, subtotal, discount, total, totalCount, shipping, grandTotal: total + shipping };
+        return { enriched, subtotal, discount, total, totalCount };
       }
 
       function renderCart() {
@@ -3561,7 +3558,7 @@ ARCHI&shy;TECTURAL TECH
       }
 
       function completeOrder(paymentMethod) {
-        const { enriched, grandTotal: total } = computeCartTotals();
+        const { enriched, total } = computeCartTotals();
         if (enriched.length === 0) {
           showToast('CART IS EMPTY // ADD A MODULE FIRST');
           return;
@@ -3650,7 +3647,7 @@ ARCHI&shy;TECTURAL TECH
       }
 
       function renderCheckout() {
-        const { enriched, subtotal, shipping, grandTotal } = computeCartTotals();
+        const { enriched, subtotal, total } = computeCartTotals();
         const listEl = document.getElementById('checkoutItemsList');
         if (!listEl) return;
 
@@ -3665,9 +3662,10 @@ ARCHI&shy;TECTURAL TECH
           `).join('');
         }
 
+        const shipping = subtotal >= 2500 || subtotal === 0 ? 0 : 120;
         document.getElementById('chkSubtotal').textContent = formatUSD(subtotal);
         document.getElementById('chkShipping').textContent = shipping === 0 ? 'FREE' : formatUSD(shipping);
-        document.getElementById('chkTotal').textContent = formatUSD(grandTotal);
+        document.getElementById('chkTotal').textContent = formatUSD(total + shipping);
       }
 
       function initCheckoutForm() {
