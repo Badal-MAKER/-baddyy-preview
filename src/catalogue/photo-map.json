@@ -71,6 +71,9 @@
  "aether-peak": [
   "src/catalogue/aether-peak/aether-photos.js"
  ],
+ "archive-objects": [
+  "src/catalogue/archive-objects/photos.js"
+ ],
  "vibe-cart": [
   "src/catalogue/vibe-cart/photos.js"
  ],

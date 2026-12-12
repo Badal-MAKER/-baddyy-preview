@@ -11,6 +11,7 @@ import { botanicalAlchemy } from './botanical-alchemy';
 import { aetherPeak } from './aether-peak';
 import { vibeCart } from './vibe-cart';
 import { neoLabs } from './neo-labs';
+import { archiveObjects } from './archive-objects';
 import { propertyTemplates } from './property';
 import { volumeStudio } from './volume';
 import { registerVector, vectorTemplate } from './vector';
@@ -102,8 +103,9 @@ export function installCatalogue(): void {
     const first = list.findIndex((item) => item.category === aetherPeak.category);
     list.splice(first < 0 ? list.length : first, 0, aetherPeak);
   }
-  // VIBE CART и NEO / LABS — статические магазины сразу после AETHER PEAK в ecommerce.
-  for (const tpl of [neoLabs, vibeCart]) {
+  // VIBE CART, NEO / LABS и ARCHIVE OBJECTS — статические магазины сразу после AETHER PEAK в ecommerce
+  // (последний в списке встаёт первым после якоря).
+  for (const tpl of [neoLabs, vibeCart, archiveObjects]) {
     const existing = list.findIndex((item) => item.id === tpl.id);
     if (existing >= 0) list.splice(existing, 1);
     const anchor = list.findIndex((item) => item.id === aetherPeak.id);
