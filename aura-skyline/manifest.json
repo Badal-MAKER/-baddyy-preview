@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "aura-skyline",
+  "name": {
+    "en": "AURA SKYLINE",
+    "ru": "AURA SKYLINE"
+  },
+  "version": "1.0.0",
+  "category": "realestate",
+  "description": {
+    "en": "Ultra-high-altitude glass penthouses and biophilic sky terraces engineered for autonomous living.",
+    "ru": "Панорамные пентхаусы и зелёные небесные террасы, созданные для жизни на новой высоте."
+  },
+  "entry": "index.html",
+  "preview": "index.html",
+  "locales": [
+    "en",
+    "ru"
+  ],
+  "defaultLocale": "en",
+  "architecture": "standalone-spa",
+  "pages": [
+    {
+      "id": "home",
+      "path": "#home",
+      "name": [
+        "Home",
+        "Главная"
+      ]
+    },
+    {
+      "id": "catalog",
+      "path": "#catalog",
+      "name": [
+        "Properties",
+        "Объекты"
+      ]
+    },
+    {
+      "id": "detail",
+      "path": "#detail",
+      "name": [
+        "Private collection",
+        "Частная коллекция"
+      ]
+    },
+    {
+      "id": "invest",
+      "path": "#invest",
+      "name": [
+        "Investment",
+        "Инвестиции"
+      ]
+    },
+    {
+      "id": "booking",
+      "path": "#booking",
+      "name": [
+        "Private tours",
+        "Приватные туры"
+      ]
+    }
+  ],
+  "editor": {
+    "attribute": "data-baddy-edit",
+    "integration": "assets/luxury/register.js"
+  },
+  "assets": {
+    "pattern": "assets/aura-*.jpg",
+    "fallback": "embedded-data-uri"
+  },
+  "features": [
+    "bilingual",
+    "property-filters",
+    "comparison-3",
+    "interactive-floorplan",
+    "investment-calculator",
+    "local-booking-request"
+  ],
+  "booking": {
+    "storage": "localStorage",
+    "liveEndpoint": null
+  }
+}
