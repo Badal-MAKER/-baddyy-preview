@@ -6,6 +6,7 @@ import './app/app.css';
 import './workspace/main-overrides.css';
 import './workspace/brand.css';
 import './workspace/catalogue-view.css';
+import './workspace/home-how.css';
 import './workspace/workspace.css';
 import './workspace/project-guidance.js';
 import './workspace/project-archive-ui.js';

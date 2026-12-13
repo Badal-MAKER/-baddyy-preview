@@ -1,5 +1,6 @@
 import { g as getState, b5 as templates } from './core-api';
 import { storeCover } from './store-previews.js';
+import { createHowItWorks } from './home-how.js';
 
 const copy = {
   ru: {
@@ -74,49 +75,18 @@ function setHeading(title, kicker, slogan) {
   title.replaceChildren(top, line);
 }
 
-const HOME_STEPS = {
-  en: { title: 'How it works', steps: [
-    ['Pick a template', 'Browse 280+ templates by industry and open a live demo before you choose.'],
-    ['Edit it on the page', 'Change text, photos and sections right on the layout. No coding needed.'],
-    ['Check it for search', 'The built-in check flags missing titles, descriptions, image alt text and other issues covered by Google’s guidelines.'],
-    ['Download the ZIP', 'Get the full code of your site as HTML, PHP or Next.js and host it wherever you like.'],
-  ]},
-  ru: { title: 'Как это работает', steps: [
-    ['Выберите шаблон', 'Более 280 шаблонов по отраслям. Откройте живое демо, прежде чем выбрать.'],
-    ['Отредактируйте на странице', 'Меняйте тексты, фото и блоки прямо на макете — без программирования.'],
-    ['Проверьте SEO', 'Встроенная проверка найдёт пропущенные заголовки, описания, подписи к фото и другие недочёты по рекомендациям Google.'],
-    ['Скачайте ZIP', 'Полный код сайта в HTML, PHP или Next.js — разместите его на любом хостинге.'],
-  ]},
-};
-
-// «Как это работает» at the end of the homepage: crawlable text that explains the product in four steps.
+// «Как это работает» at the end of the homepage: the glass capsule with the draggable ring (home-how.js).
+// Rebuilt only when the language changes; the template count is updated in place.
+let howBlock = null;
 function syncSteps(main, language) {
   const lang = language === 'ru' ? 'ru' : 'en';
-  let section = main.querySelector(':scope > .baddyy-home-steps');
-  if (section?.dataset.lang === lang && !section.nextElementSibling) return;
-  if (!section) {
-    section = document.createElement('section');
-    section.className = 'baddyy-home-steps';
-    section.setAttribute('aria-labelledby', 'home-steps-title');
-  }
-  if (section.dataset.lang !== lang) {
-    const copy = HOME_STEPS[lang];
-    const heading = document.createElement('h2');
-    heading.id = 'home-steps-title';
-    heading.textContent = copy.title;
-    const list = document.createElement('ol');
-    for (const [name, text] of copy.steps) {
-      const item = document.createElement('li');
-      const head = document.createElement('h3');
-      head.textContent = name;
-      const body = document.createElement('p');
-      body.textContent = text;
-      item.append(head, body);
-      list.append(item);
-    }
-    section.replaceChildren(heading, list);
-    section.dataset.lang = lang;
-  }
+  const count = getState().catalogue ? templates.length : 0;
+  if (!howBlock || howBlock.section.dataset.lang !== lang || !main.contains(howBlock.section)) {
+    howBlock?.destroy();
+    main.querySelector(':scope > .baddyy-home-steps')?.remove();
+    howBlock = createHowItWorks(lang, count);
+  } else howBlock.setCount(count);
+  const section = howBlock.section;
   if (section.parentElement !== main || section.nextElementSibling) main.append(section);
 }
 
@@ -125,6 +95,8 @@ function syncHome(root, language) {
   const intro = title?.nextElementSibling;
   if (intro?.tagName !== 'P') {
     root.querySelector('.baddyy-home-steps')?.remove();
+    howBlock?.destroy();
+    howBlock = null;
     return;
   }
   const hero = title.closest('section');
