@@ -13,7 +13,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } f
 import { join } from 'node:path';
 
 /** Templates in the source catalogue (the app's "All N templates"); main's checks name an older number. */
-const CATALOGUE_COUNT = 284; // 270 опубликованных + 7 снятых (PULSE в каталоге, NECTAR удалён, AURA + B2B 2026: nova-flow, forgeline + AETHER PEAK, VIBE CART, NEO / LABS, BOTANICAL ALCHEMY, ARCHIVE OBJECTS + недвижимость: UrbanKey, FORMA PROPERTY, SOLA)
+const CATALOGUE_COUNT = 285; // 270 опубликованных + 7 снятых (PULSE в каталоге, NECTAR удалён, AURA + B2B 2026: nova-flow, forgeline + AETHER PEAK, VIBE CART, NEO / LABS, BOTANICAL ALCHEMY, ARCHIVE OBJECTS + недвижимость: UrbanKey, FORMA PROPERTY, SOLA + мероприятия: SOLSTICE // PULSE)
 
 export function stageSite({ root, main, out, clean = true }) {
   const dist = join(root, 'dist');
@@ -66,7 +66,7 @@ export function stageSite({ root, main, out, clean = true }) {
         .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline|priboy-restaurant|vector-b2b)')*\]\.includes\(id\)/,
           "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b'].includes(id)")
         // Templates added after the last fingerprint update stay out of the legacy fingerprint.
-        .replace(/'shop-street-pulse'(?:,'[\w-]+')*\]\.includes\(id\)/, "'shop-street-pulse','vibe-cart','neo-labs','botanical-alchemy','archive-objects','urbankey','forma-homes','sola-quarter'].includes(id)")
+        .replace(/'shop-street-pulse'(?:,'[\w-]+')*\]\.includes\(id\)/, "'shop-street-pulse','vibe-cart','neo-labs','botanical-alchemy','archive-objects','urbankey','forma-homes','sola-quarter','solstice-pulse'].includes(id)")
         // History restoration can move focus between selectText and sequential typing.
         .replace(/await search\.selectText\(\);\s+await search\.pressSequentially\('definitely-no-such-template'\);/,
           "await search.fill('definitely-no-such-template');");

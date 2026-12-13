@@ -425,6 +425,9 @@
  "catalogue-five-small-museum-index": [
   "src/catalogue/legacy/catalogue-2026/photos/media.js"
  ],
+ "solstice-pulse": [
+  "src/catalogue/estates/solstice-pulse/photos.js"
+ ],
  "phase-shift": [],
  "currents-27": [
   "src/catalogue/legacy/approved-studios/photos.js"

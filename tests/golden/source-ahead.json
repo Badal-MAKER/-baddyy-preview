@@ -526,6 +526,16 @@
      "sha256": "2e1406bb469b2f73157c0d8198b5e665e2660431adad3b85094e7ef8b2169341"
     }
    ]
+  },
+  {
+   "id": "solstice-pulse",
+   "siteEn": "892fac2a27e6989dacc878a694713b5431d7eb1c9f3f04112ade370ee06a82d3",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "aa366a89e0fa49cc1b4576f53047ff7c3578a301b810a457cd5421ec42875af9"
+    }
+   ]
   }
  ]
 }

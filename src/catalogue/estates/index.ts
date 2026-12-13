@@ -8,6 +8,7 @@ const imports: Record<EstateId, () => Promise<Module>> = {
   urbankey: () => import('./urbankey/runtime'),
   'forma-homes': () => import('./forma-homes/runtime'),
   'sola-quarter': () => import('./sola-quarter/runtime'),
+  'solstice-pulse': () => import('./solstice-pulse/runtime'),
 };
 const runtimes = new Map<EstateId, Module>();
 async function load(id: EstateId) {
@@ -21,7 +22,7 @@ if (import.meta.env.MODE === 'test') await Promise.all(ESTATE_IDS.map(load));
 
 export const estateTemplates: TemplateInfo[] = ESTATE_IDS.map((id) => ({
   id,
-  category: 'realestate',
+  category: ESTATES[id].category,
   name: { en: ESTATES[id].name, ru: ESTATES[id].name },
   description: { en: ESTATES[id].summary[0], ru: ESTATES[id].summary[1] },
   lead: { formId: ESTATES[id].form.id },

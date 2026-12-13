@@ -1,4 +1,4 @@
-// Смоук трёх шаблонов недвижимости (UrbanKey, FORMA PROPERTY, SOLA): одна страница со статической разметкой,
+// Смоук однофайловых шаблонов (недвижимость: UrbanKey, FORMA PROPERTY, SOLA; мероприятия: SOLSTICE // PULSE): одна страница,
 // фото — локальные WebP, шрифты встроены (без внешних запросов), русская и английская версии,
 // заявка подключена к Lead contract v1 только в экспорте.
 import { describe, expect, it } from 'vitest';
@@ -14,18 +14,18 @@ describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
   const site = template(id).build({ locales: ['ru', 'en'] });
   const page = site.pages[0]!;
 
-  it('каталог: категория «Недвижимость», форма заявки из контракта', () => {
-    expect(template(id).category).toBe('realestate');
+  it('каталог: категория из спецификации, форма заявки из контракта', () => {
+    expect(template(id).category).toBe(id === 'solstice-pulse' ? 'events' : 'realestate');
     expect(template(id).lead?.formId).toBe(spec.form.id);
     expect(site.forms?.map((f) => f.id)).toEqual([spec.form.id]);
   });
 
-  it('build: одна страница, hero с собственным вариантом, без шапки и подвала, 3 фото', () => {
+  it('build: одна страница, hero с собственным вариантом, без шапки и подвала, все фото', () => {
     expect(site.pages).toHaveLength(1);
     expect(page.sections[0]?.variant).toBe(id);
     expect(site.layout.header).toBeNull();
     expect(site.layout.footer).toBeNull();
-    expect(site.assets.filter((a) => a.path.startsWith(`/assets/img/${id}-`))).toHaveLength(3);
+    expect(site.assets.filter((a) => a.path.startsWith(`/assets/img/${id}-`))).toHaveLength(id === 'solstice-pulse' ? 6 : 3);
   });
 
   it('render: язык страницы, локальные фото, без внешних шрифтов и CDN', () => {
@@ -37,7 +37,7 @@ describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
     }
     expect(en).toContain('lang="en"');
     expect(ru).toContain('lang="ru"');
-    expect(ru).toMatch(/Отправить|Записаться|Запросить|Начать разговор/);
+    expect(ru).toMatch(/Отправить|Записаться|Запросить|Начать разговор|Заказать билеты/);
   });
 
   it('export php: форма помечена data-lead, поля формы совпадают с контрактом', () => {
@@ -47,7 +47,7 @@ describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
       const form = html.match(new RegExp(`<form\\b[^>]*data-lead="${spec.form.id}"[^>]*>`));
       expect(form?.[0], path).toContain('data-lead-action="/api/form.php"');
       // Each sendLead(f, {…}) call sends only contract fields; together the calls cover all of them.
-      const sent = [...html.matchAll(/sendLead\(f,\{(.+?)\},'/g)].map((m) => [...m[1]!.matchAll(/(?:^|,)(\w+)(?=:|,|$)/g)].map((k) => k[1]!));
+      const sent = [...html.matchAll(/sendLead\(f,\{(.+?)\},/g)].map((m) => [...m[1]!.matchAll(/(?:^|,)(\w+)(?=:|,|$)/g)].map((k) => k[1]!));
       const names = spec.form.fields.map(([name]) => name);
       expect(sent.length, path).toBeGreaterThan(0);
       for (const keys of sent) expect(names, path).toEqual(expect.arrayContaining(keys));

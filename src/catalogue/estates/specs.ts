@@ -1,9 +1,11 @@
-// Catalogue facts of the single-file real-estate templates: English first, Russian second in every pair.
+// Catalogue facts of the single-file templates (real estate, plus the SOLSTICE // PULSE festival in Events):
+// English first, Russian second in every pair.
 type Pair = readonly [string, string];
-type Field = readonly [name: string, type: 'text' | 'textarea', label: Pair, required: boolean, maxLength: number];
+type Field = readonly [name: string, type: 'text' | 'textarea' | 'email', label: Pair, required: boolean, maxLength: number];
 
 export interface EstateSpec {
   name: string;
+  category: 'realestate' | 'events';
   summary: Pair;
   title: Pair;
   description: Pair;
@@ -18,6 +20,7 @@ const notes = (label: Pair): Field => ['notes', 'textarea', label, false, 1000];
 export const ESTATES = {
   urbankey: {
     name: 'UrbanKey',
+    category: 'realestate',
     summary: ['Home search with neighborhood guides: listings with filters and search, property pages, a saved list and viewing requests.',
       'Подбор жилья с гидами по районам: каталог с фильтрами и поиском, карточки объектов, избранное и запись на просмотр.'],
     title: ['UrbanKey — Find the place you’ll call home', 'UrbanKey — найти место, которое станет домом'],
@@ -35,6 +38,7 @@ export const ESTATES = {
   },
   'forma-homes': {
     name: 'FORMA PROPERTY',
+    category: 'realestate',
     summary: ['Curated architectural homes: an editorial collection, residence pages, a field journal and private viewing requests.',
       'Кураторская коллекция архитектурных домов: редакционный каталог, страницы резиденций, полевой журнал и запись на частный просмотр.'],
     title: ['FORMA — Homes where architecture becomes a way of life', 'FORMA — дома, в которых архитектура становится жизнью'],
@@ -52,6 +56,7 @@ export const ESTATES = {
   },
   'sola-quarter': {
     name: 'SOLA',
+    category: 'realestate',
     summary: ['New residential development: launch page, residences, floor plans with a payment calculator, neighborhood and presentation booking.',
       'Новый жилой квартал: старт продаж, резиденции, планировки с калькулятором платежа, район и запись на презентацию.'],
     title: ['SOLA — A new neighborhood on a new wave', 'SOLA — новый квартал на новой волне'],
@@ -66,6 +71,25 @@ export const ESTATES = {
         ['interest', 'text', ['Interested in', 'Что интересно'], false, 80], ['time', 'text', ['Preferred time', 'Удобное время'], false, 40],
         notes(['Question', 'Вопрос менеджеру']), ['listing', 'text', ['Residence', 'Резиденция'], false, 200],
         ['estimate', 'text', ['Payment estimate', 'Расчёт платежа'], false, 120]],
+    },
+  },
+  'solstice-pulse': {
+    name: 'SOLSTICE // PULSE',
+    category: 'events',
+    summary: ['Music festival: lineup with sound previews, a schedule that flags clashing sets, a grounds map with a golden-hour mode, a wristband designer with pass requests, and a newsletter.',
+      'Музыкальный фестиваль: лайн-ап с превью звука, программа с поиском накладок, карта площадки с режимом «Золотой час», конструктор браслета с заявкой на билеты и подписка.'],
+    title: ['SOLSTICE PULSE — Festival of Sound, Light & Kinetic Art', 'SOLSTICE PULSE — фестиваль звука, света и кинетического искусства'],
+    description: ['Solstice Pulse 2026 — a multi-sensory festival of sound, light and kinetic art. 21–24 June, Lisbon, Portugal.',
+      'Solstice Pulse 2026 — мультисенсорный фестиваль звука, света и кинетического искусства. 21–24 июня, Лиссабон, Португалия.'],
+    address: 'Lisbon, Portugal',
+    colors: { background: '#FAF8F3', surface: '#FFFFFF', text: '#19142A', primary: '#FF5E3A', accent: '#00E5B0', secondary: '#8A4FFF', muted: '#5E5872' },
+    form: {
+      id: 'pass-request', submit: ['Request passes', 'Заказать билеты'],
+      success: ['Request received. We’ll email payment details and your pass.', 'Заявка принята. Пришлём на почту реквизиты для оплаты и пропуск.'],
+      // One form for both requests on the page: passes (with the order) and the newsletter (request = Newsletter).
+      fields: [['contact', 'email', ['Email', 'Email'], true, 160], ['request', 'text', ['Request', 'Запрос'], false, 40],
+        ['pass', 'text', ['Pass type', 'Тип билета'], false, 40], ['quantity', 'text', ['Quantity', 'Количество'], false, 4],
+        ['total', 'text', ['Order total', 'Сумма заказа'], false, 20], ['wristband', 'text', ['Wristband', 'Браслет'], false, 80]],
     },
   },
 } satisfies Record<string, EstateSpec>;
