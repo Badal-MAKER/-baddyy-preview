@@ -1,0 +1,89 @@
+{
+  "name": "VALMONT // PALACE",
+  "slug": "valmont-palace",
+  "category": "realestate",
+  "version": "1.0.0",
+  "description": "Luxury Swiss Alpine palace, private chalet, dining, and spa hospitality template with floating booking bar, complimentary-night calculator, filterable suites, and EN/RU localization.",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "defaultLanguage": "en",
+  "pages": [
+    {
+      "id": "home",
+      "hash": "#/home",
+      "title": {
+        "en": "Home",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "suites",
+      "hash": "#/suites",
+      "title": {
+        "en": "Suites & Apartments",
+        "ru": "Люксы и апартаменты"
+      }
+    },
+    {
+      "id": "suite",
+      "hash": "#/suite/junior-suite",
+      "title": {
+        "en": "Suite Detail",
+        "ru": "Описание люкса"
+      }
+    },
+    {
+      "id": "chalet",
+      "hash": "#/chalet",
+      "title": {
+        "en": "The Chalet",
+        "ru": "Частное шале"
+      }
+    },
+    {
+      "id": "offer",
+      "hash": "#/offer",
+      "title": {
+        "en": "Special Offer",
+        "ru": "Спецпредложение"
+      }
+    },
+    {
+      "id": "dining",
+      "hash": "#/dining",
+      "title": {
+        "en": "Restaurant & Bar",
+        "ru": "Ресторан и бар"
+      }
+    },
+    {
+      "id": "spa",
+      "hash": "#/spa",
+      "title": {
+        "en": "Spa & Wellness",
+        "ru": "Спа и велнес"
+      }
+    }
+  ],
+  "palette": {
+    "alpineChalk": "#FAF7F2",
+    "limestoneMist": "#F2ECE4",
+    "espressoBronze": "#1F1A17",
+    "champagneGold": "#B8925A",
+    "glacierSlate": "#4A5D68",
+    "white": "#FFFFFF"
+  },
+  "assets": [
+    "images/hero-alpine-palace.jpg",
+    "images/suite-fireplace.jpg",
+    "images/dining-bar.jpg",
+    "images/spa-pool.jpg"
+  ],
+  "entry": "index.html",
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  }
+}

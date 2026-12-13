@@ -1,0 +1,23 @@
+{
+  "template": "valmont-palace",
+  "sections": [
+    { "id": "announcement", "selector": "[data-baddy-section='announcement']", "type": "banner" },
+    { "id": "header", "selector": "[data-baddy-section='header']", "type": "chrome" },
+    { "id": "hero", "selector": "[data-baddy-section='hero']", "type": "hero" },
+    { "id": "booking-bar", "selector": "[data-baddy-widget='booking-bar']", "type": "widget" },
+    { "id": "intro", "selector": "[data-baddy-section='intro']", "type": "editorial" },
+    { "id": "accommodations", "selector": "[data-baddy-section='accommodations']", "type": "catalog" },
+    { "id": "dining", "selector": "[data-baddy-section='dining']", "type": "feature" },
+    { "id": "spa", "selector": "[data-baddy-section='spa']", "type": "feature" },
+    { "id": "gallery", "selector": "[data-baddy-section='gallery']", "type": "gallery" },
+    { "id": "footer", "selector": "[data-baddy-section='footer']", "type": "chrome" }
+  ],
+  "editableElements": [
+    { "id": "brand-name", "type": "text", "selector": "[data-baddy-text='brand-name']" },
+    { "id": "hero-title", "type": "text", "selector": "[data-baddy-text='hero-title']" },
+    { "id": "hero-image", "type": "image", "selector": "[data-baddy-image='hero-image']" },
+    { "id": "suite-image", "type": "image", "selector": "[data-baddy-image='suite-image']" },
+    { "id": "dining-image", "type": "image", "selector": "[data-baddy-image='dining-image']" },
+    { "id": "spa-image", "type": "image", "selector": "[data-baddy-image='spa-image']" }
+  ]
+}
