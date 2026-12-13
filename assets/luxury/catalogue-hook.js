@@ -1,4 +1,4 @@
-import {installChroma,installChromaCovers} from '../chroma/register.js?v=1';
+import {installChroma,installChromaCovers} from '../chroma/register.js?v=2';
 import {installSoiree,installSoireeCovers} from '../soiree/register.js?v=4';
 // Additive registration only: the existing Baddy entry and store are preserved.
 import '../store-BrlRHSEv.js';
