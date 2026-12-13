@@ -9,12 +9,15 @@ Disallow: /botanical-alchemy/
 Disallow: /field-standard/
 Disallow: /forgefield/
 Disallow: /forma-atelier/
+Disallow: /forma-homes/
 Disallow: /neo-labs/
 Disallow: /nova-pulse-landing/
 Disallow: /object-mobile/
 Disallow: /prism-beauty/
+Disallow: /sola-quarter/
 Disallow: /solaris-riviera/
 Disallow: /sprint/
+Disallow: /urbankey/
 Disallow: /vibe-cart/
 Disallow: /examples/
 
