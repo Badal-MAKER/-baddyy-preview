@@ -444,7 +444,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
           hs('div', {className:'baddyy-card-body', children:[
             template.badge && h('p', {className:'baddyy-card-count', children:template.badge[lang]}),
             h('h3', {children:name}),
-            route.catalogue && h('p', {children:description}),
+            route.catalogue && h('p', {className:'baddyy-card-desc', title:description, children:description}),
             route.catalogue && metadata && h('p', {className:'baddyy-card-count', children:t(
               new Intl.NumberFormat('ru').format(metadata.pages) + ' ' + ({one:'страница',few:'страницы',many:'страниц'}[new Intl.PluralRules('ru').select(metadata.pages)] || 'страниц'),
               metadata.pages + (metadata.pages === 1 ? ' page' : ' pages'))}),

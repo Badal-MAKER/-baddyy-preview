@@ -18,6 +18,8 @@
 .baddyy-card-body h3 { font-size:17px; font-weight:700; }
 .baddyy-card-body p { color:var(--muted); line-height:1.4; }
 .baddyy-card-count { font-size:13px; }
+/* One long description must not stretch a whole row of cards: at most four lines. */
+.baddyy-card-desc { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; line-clamp:4; overflow:hidden; }
 .baddyy-card-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding-top:8px; margin-top:auto; }
 .baddyy-demo-button { background:var(--blue); color:white; }
 .baddyy-demo-button:hover { background:var(--blue-hover); }
