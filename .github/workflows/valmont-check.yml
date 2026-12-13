@@ -3,9 +3,12 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, install-valmont-palace]
     paths: ['valmont-palace/**','assets/valmont/**','checks/valmont*','.github/workflows/valmont-check.yml']
   workflow_dispatch:
+concurrency:
+  group: valmont-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
