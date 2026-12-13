@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "sections": [
+    { "id": "hero", "selector": "[data-baddy-section=\"hero\"]", "editable": ["[data-baddy-edit=\"award\"]", "[data-baddy-edit=\"hero-title\"]", "[data-baddy-edit=\"hero-subtitle\"]", "[data-baddy-edit=\"hero-meta\"]", "img[data-baddy-image=\"hero\"]"] },
+    { "id": "estimator", "selector": "[data-baddy-section=\"estimator\"]", "widgets": ["[data-baddy-widget=\"availability\"]", "[data-baddy-widget=\"featured-cases\"]"] },
+    { "id": "calculator", "selector": "[data-baddy-section=\"calculator\"]", "widgets": ["#event-types", "#calc-guests", "#style-options", ".investment-card"] },
+    { "id": "portfolio", "selector": "[data-baddy-section=\"portfolio\"]", "widgets": ["#portfolio-grid", "#time-toggle"] },
+    { "id": "services", "selector": "[data-baddy-section=\"services\"]" },
+    { "id": "about", "selector": "[data-baddy-section=\"about\"]", "editable": ["img[data-baddy-image=\"about\"]"] },
+    { "id": "footer", "selector": "[data-baddy-section=\"footer\"]", "widgets": ["#subscribe-form"] }
+  ],
+  "attributes": {
+    "section": "data-baddy-section",
+    "edit": "data-baddy-edit",
+    "text": "data-baddy-text",
+    "image": "data-baddy-image",
+    "widget": "data-baddy-widget"
+  }
+}

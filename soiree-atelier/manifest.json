@@ -1,0 +1,32 @@
+{
+  "name": "SOIRÉE // ATELIER",
+  "slug": "soiree-atelier",
+  "category": "events",
+  "entry": "index.html",
+  "pages": [
+    { "id": "home", "route": "#/home", "title": "Home" },
+    { "id": "portfolio", "route": "#/portfolio", "title": "Portfolio" },
+    { "id": "services", "route": "#/services", "title": "Services" },
+    { "id": "calculator", "route": "#/calculator", "title": "Calculator" },
+    { "id": "about", "route": "#/about", "title": "About" }
+  ],
+  "languages": ["en", "ru"],
+  "palette": {
+    "bg-canvas": "#FAF7F2",
+    "bg-surface": "rgba(255, 255, 255, 0.82)",
+    "text-ink": "#221A1D",
+    "text-muted": "#6E6266",
+    "accent-rose": "#E86A58",
+    "accent-sage": "#5E8B7E",
+    "accent-gold": "#D4A373",
+    "border-subtle": "rgba(34, 26, 29, 0.08)"
+  },
+  "assets": {
+    "images": [
+      "images/hero-garden-gala.jpg",
+      "images/evening-candlelight.jpg",
+      "images/corporate-brand-event.jpg"
+    ],
+    "previews": ["previews/home-en.webp", "previews/home-ru.webp"]
+  }
+}
