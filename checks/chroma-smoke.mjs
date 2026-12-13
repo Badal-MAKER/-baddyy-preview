@@ -15,7 +15,7 @@ async function go(view,route,mobile=false){
  const selector=mobile?'.mobile-bottom-nav [data-route-link="'+route+'"]':'a[href="#/'+route+'"]:visible';
  await view.locator(selector).first().click();await view.locator('#view-'+route+'.active').waitFor();assert.equal(await view.locator('.view.active').count(),1);
 }
-async function images(view){await view.locator('img[src]').evaluateAll(list=>Promise.all(list.map(image=>image.decode())));}
+async function images(view){await view.locator('img[src]').evaluateAll(list=>Promise.all(list.map(image=>{image.loading='eager';return image.decode();})));}
 async function features(view){
  await view.locator('[data-lang="en"]').click();await view.locator('#reset-demo').click();await go(view,'schedule');
  await view.locator('#clear-track').click();assert.equal(await view.locator('#custom-count').innerText(),'0');
@@ -53,8 +53,11 @@ try{
  for(const route of ['home','schedule','speakers','venue','tickets']){await go(page,route,true);assert.ok(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth+1),route+' mobile overflow');}
  console.log('CHROMA: standalone personal track persistence and five mobile navigation buttons verified');
  await page.setViewportSize({width:1280,height:1000});await page.goto(app.url+'/?view=templates&niche=events&q=CHROMA');
+ const demoRequests=[];page.on('request',request=>demoRequests.push(request.url()));
  await page.getByRole('button',{name:'View demo: CHROMA // LIVE',exact:true}).click();const demo=page.getByRole('dialog',{name:'Demo: CHROMA // LIVE',exact:true});const view=demo.frameLocator('iframe');
- await view.locator('#view-home.active').waitFor();await features(view);
+ await view.locator('#view-home.active').waitFor();
+ const previewDoc=await demo.locator('iframe').getAttribute('srcdoc');assert.ok(previewDoc.length<160000);assert.doesNotMatch(previewDoc,/data:image\//);assert.equal(demoRequests.filter(url=>/\/chroma-live\/(?:images\/|(?:manifest|edit-map)\.json|index\.html)/.test(url)).length,0,'demo must not hydrate export package');
+ await features(view);
  for(const [width,label] of [[390,'Phone'],[768,'Tablet'],[1280,'Desktop']]){await demo.getByRole('button',{name:label+' '+width,exact:true}).click();for(const route of ['home','schedule','speakers','venue','tickets']){await go(view,route,width===390);assert.ok(await view.locator('html').evaluate(el=>el.scrollWidth<=innerWidth+1),'demo '+route+' at '+width);}}
  await demo.getByRole('button',{name:'Use template',exact:true}).click();await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();try{await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).waitFor({timeout:40000});}catch(error){console.error('CHROMA editor diagnostics:',(await page.locator('body').innerText()).slice(-14000));console.error('CHROMA runtime errors:',errors);throw error;}
  const editor=page.frameLocator('iframe').first();await editor.locator('[data-baddy-edit="hero-lede"][data-wb-field]').waitFor();await editor.locator('[data-baddy-image="main-stage"][data-wb-field]').waitFor();
