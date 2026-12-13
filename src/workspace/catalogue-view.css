@@ -9,6 +9,7 @@
 .baddyy-catalogue [disabled] { opacity:.45; cursor:default; }
 .baddyy-filters { display:grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap:12px; margin-bottom:12px; }
 .baddyy-filters label { display:grid; gap:4px; font-size:14px; font-weight:600; min-width:0; }
+.baddyy-filters select { contain:paint; }
 .baddyy-filters :is(input, select) { width:100%; min-height:44px; border:1px solid var(--line); border-radius:10px; padding:8px; font-size:16px; }
 .baddyy-card-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin:14px 0; }
 .baddyy-template-card { display:flex; flex-direction:column; min-width:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
