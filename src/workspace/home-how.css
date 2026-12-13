@@ -115,6 +115,18 @@
   #root main > .bhw > ol.bhw-steps { padding-bottom:8.4em; }
   #root main > .bhw > ol.bhw-steps p { height:8.4em; font-size:15px; }
 }
+/* Desktop: compact layout — title and stats on one line, capsule, steps with the call to action beside them. */
+@media (min-width:1024px) {
+  #root main > .bhw { --bhw-desc:3.6em; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; column-gap:32px; padding:40px max(4vw,32px) 36px; text-align:left; }
+  #root main > .bhw > h2 { grid-area:1 / 1 / 2 / -1; justify-self:start; margin:0; padding-right:min(520px,48%); font-size:clamp(40px,3.6vw,52px); }
+  .bhw-stats { grid-area:1 / 1 / 2 / -1; justify-self:end; }
+  .bhw-capw { grid-column:1 / -1; width:100%; max-width:none; margin:26px 0 0; }
+  .bhw-cap { max-width:900px; margin:0 auto; }
+  .bhw-hint { display:none; }
+  #root main > .bhw > ol.bhw-steps { grid-column:1; justify-content:flex-start; max-width:none; margin:22px 0 0; padding-bottom:var(--bhw-desc); }
+  #root main > .bhw > ol.bhw-steps p { height:var(--bhw-desc); padding-top:8px; }
+  .bhw-cta { grid-column:2; justify-self:end; align-self:start; margin-top:22px; padding:14px 28px; font-size:16px; }
+}
 @media (prefers-reduced-motion:reduce) {
   .bhw-gl, .bhw-cube, .bhw-cubeg, .bhw-spark { animation:none; }
   .bhw-stage, .bhw-pill, .bhw-badge, .bhw-hint, .bhw-done, .bhw-cta, .bhw-cta span, .bhw-handle, .bhw-steps p { transition:none; }

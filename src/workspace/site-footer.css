@@ -119,7 +119,7 @@
   .baddyy-footer {
     --u: clamp(.8px, calc(100vw / 1288), 1.12px);
     --muted: #24313d;
-    padding: calc(59 * var(--u)) max(calc(67 * var(--u)), calc((100% - 1154 * var(--u)) / 2)) calc(18 * var(--u) + env(safe-area-inset-bottom));
+    padding: calc(40 * var(--u)) max(calc(67 * var(--u)), calc((100% - 1154 * var(--u)) / 2)) calc(18 * var(--u) + env(safe-area-inset-bottom));
     background:
       radial-gradient(42% 52% at 0% 0%, #ffffff 0%, #ffffff00 100%),
       radial-gradient(36% 56% at 100% 0%, #d8eaf6 0%, #d8eaf600 100%),
@@ -149,11 +149,11 @@
   .baddyy-footer-panel { padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u)); }
   .baddyy-footer-panel-title { font-size: calc(22 * var(--u)); }
   .baddyy-footer-sheet a { font-size: calc(15.5 * var(--u)); }
-  .baddyy-footer-art { margin-top: calc(51 * var(--u)); }
+  .baddyy-footer-art { width: 42%; margin: calc(10 * var(--u)) auto 0; }
   .baddyy-footer-glass { top: -2.5cqw; width: 30.4cqw; }
   .baddyy-footer-base {
     flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 8px 24px;
-    margin-top: calc(-22 * var(--u)); padding-top: calc(14.5 * var(--u)); border-top: 1px solid #bec7ce;
+    margin-top: calc(14 * var(--u)); padding-top: calc(14.5 * var(--u)); border-top: 1px solid #bec7ce;
   }
   .baddyy-footer-legal li + li::before { padding: 0 calc(9 * var(--u)); }
   .baddyy-footer-legal a, .baddyy-footer-copy { font-size: max(12px, calc(12.8 * var(--u))); }
