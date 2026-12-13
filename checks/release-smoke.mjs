@@ -1,3 +1,4 @@
+import {checkSoiree} from './soiree-smoke.mjs';
 import { checkPrismBeauty } from "./prism-beauty-smoke.mjs";
 import { checkObjectMobile } from './object-mobile-smoke.mjs';
 import { checkFieldStandard } from './field-standard-smoke.mjs';
@@ -226,6 +227,7 @@ try {
   const engine = process.env.BADDYY_BROWSER === 'webkit' ? webkit : chromium;
   const browser = await engine.launch();
   browsers.push(browser);
+  await checkSoiree(browser, app.url, serve);
   await checkSprint(browser, app.url);
   await checkClarity(browser, app.url);
   await checkLearnify(browser, app.url, true);
