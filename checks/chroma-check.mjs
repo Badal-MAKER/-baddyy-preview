@@ -35,6 +35,8 @@ for(const locale of ['en','ru']){
  for(const match of output.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
  new vm.Script(output.slice(output.indexOf('(function(){')));
 }
+section.props.chroma_image_images_main_stage_jpg={src:'/images/expo-hall.jpg',alt:{en:'Edited stage image',ru:'Изменённое фото сцены'}};
 section.props.chroma_home_lede={en:'Verified Chroma description',ru:'Проверенное описание CHROMA'};
 const edited=collect(core.R.hero(section,{site,locale:'ru',editable:false,asset:path=>path}));assert.match(edited,/Проверенное описание CHROMA/);
+const stage=edited.match(/<img[^>]*data-baddy-image="main-stage"[^>]*>/)[0];assert.match(stage,/src="\/images\/expo-hall.jpg"/);assert.match(stage,/alt="Изменённое фото сцены"/);
 console.log('CHROMA: package structure, original asset hashes, manifest routes, every edit-map selector, standard QR vectors, native build, 118 editor fields, EN/RU runtime and embedded resources verified.');

@@ -42,7 +42,16 @@ export function installChroma(){
    let code=source.replace('var I18N=','state.lang='+json(ctx.locale==='ru'?'ru':'en')+';var I18N=');
    code=code.replace('function t(path)', 'I18N='+json(translations)+';function t(path)');
    code=code.replace(/(['"])(images\/[^'"\s]+)\1/g,(match,quote,file)=>urls[file]?json(urls[file]):match);
-   const markup=body.replace(/src="(images\/[^\"]+)"/g,(match,file)=>urls[file]?'src="'+esc(urls[file])+'"':match);
+   const markup=body.replace(/<img\b[^>]*>/g,tag=>{
+    const file=tag.match(/\bsrc="([^"]+)"/)?.[1];if(!urls[file])return tag;
+    let result=tag.replace(/\bsrc="[^"]*"/,'src="'+esc(urls[file])+'"');
+    const field=fields.find(item=>item.file===file),image=field&&section.props[field.key];
+    if(image?.alt&&JSON.stringify(image.alt)!==JSON.stringify(field.initial.alt)){
+     const alt=typeof image.alt==='string'?image.alt:image.alt[ctx.locale]??image.alt.en??'';
+     result=result.replace(/\balt="[^"]*"/,'alt="'+esc(alt)+'"');
+    }
+    return result;
+   });
    const bridge=';('+editorBridge.toString()+')('+json({id,section:section.id,editable:ctx.editable,fields:fields.filter(f=>f.selector).map(({key,selector})=>({key,selector})),mapped:mapped.map(({key,selector,type})=>({key,selector,type}))})+');';
    return h('div',{id,'data-wb-section':ctx.editable?section.id:undefined},h('link',{rel:'icon',type:'image/svg+xml',href:urls['favicon.svg']}),h('style',null,raw(css)),raw(markup),h('script',null,raw(code+bridge)));
   };
