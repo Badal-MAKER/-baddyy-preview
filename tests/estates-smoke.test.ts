@@ -1,0 +1,57 @@
+// Смоук трёх шаблонов недвижимости (UrbanKey, FORMA PROPERTY, SOLA): одна страница со статической разметкой,
+// фото — локальные WebP, шрифты встроены (без внешних запросов), русская и английская версии,
+// заявка подключена к Lead contract v1 только в экспорте.
+import { describe, expect, it } from 'vitest';
+import { renderDocument, TEMPLATES } from '../src/core';
+import { exportSite } from '../src/export';
+import '../src/catalogue';
+import { ESTATE_IDS, ESTATES } from '../src/catalogue/estates/specs';
+
+const template = (id: string) => TEMPLATES.find((t) => t.id === id)!;
+
+describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
+  const spec = ESTATES[id];
+  const site = template(id).build({ locales: ['ru', 'en'] });
+  const page = site.pages[0]!;
+
+  it('каталог: категория «Недвижимость», форма заявки из контракта', () => {
+    expect(template(id).category).toBe('realestate');
+    expect(template(id).lead?.formId).toBe(spec.form.id);
+    expect(site.forms?.map((f) => f.id)).toEqual([spec.form.id]);
+  });
+
+  it('build: одна страница, hero с собственным вариантом, без шапки и подвала, 3 фото', () => {
+    expect(site.pages).toHaveLength(1);
+    expect(page.sections[0]?.variant).toBe(id);
+    expect(site.layout.header).toBeNull();
+    expect(site.layout.footer).toBeNull();
+    expect(site.assets.filter((a) => a.path.startsWith(`/assets/img/${id}-`))).toHaveLength(3);
+  });
+
+  it('render: язык страницы, локальные фото, без внешних шрифтов и CDN', () => {
+    const en = renderDocument(site, page, { target: 'html', locale: 'en' });
+    const ru = renderDocument(site, page, { target: 'html', locale: 'ru' });
+    for (const html of [en, ru]) {
+      expect(html).toContain(`/assets/img/${id}-cover.webp`);
+      expect(html).not.toMatch(/fonts\.(googleapis|gstatic)|cdn\.|unpkg\.com|data-lead-slot|baddyy/);
+    }
+    expect(en).toContain('lang="en"');
+    expect(ru).toContain('lang="ru"');
+    expect(ru).toMatch(/Отправить|Записаться|Запросить|Начать разговор/);
+  });
+
+  it('export php: форма помечена data-lead, поля формы совпадают с контрактом', () => {
+    const files = exportSite(site, 'php', { badge: false, admin: false }).files;
+    for (const path of ['index.php', 'en/index.php']) {
+      const html = String(files.get(path));
+      const form = html.match(new RegExp(`<form\\b[^>]*data-lead="${spec.form.id}"[^>]*>`));
+      expect(form?.[0], path).toContain('data-lead-action="/api/form.php"');
+      for (const field of spec.form.fields) expect(html, `${path}: ${field.name}`).toContain(`'${field.name}'`);
+    }
+  });
+
+  it('предпросмотр редактора: заявка без адреса отправки', () => {
+    const preview = renderDocument(site, page, { target: 'preview', locale: 'ru' });
+    expect(preview).not.toContain('data-lead=');
+  });
+});

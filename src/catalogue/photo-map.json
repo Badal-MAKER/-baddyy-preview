@@ -67,18 +67,18 @@
  "catalogue-five-studio-availability": [
   "src/catalogue/legacy/catalogue-2026/photos/saas.js"
  ],
- "botanical-alchemy": [],
- "aether-peak": [
-  "src/catalogue/aether-peak/aether-photos.js"
- ],
  "archive-objects": [
   "src/catalogue/archive-objects/photos.js"
+ ],
+ "botanical-alchemy": [],
+ "neo-labs": [
+  "src/catalogue/neo-labs/photos.js"
  ],
  "vibe-cart": [
   "src/catalogue/vibe-cart/photos.js"
  ],
- "neo-labs": [
-  "src/catalogue/neo-labs/photos.js"
+ "aether-peak": [
+  "src/catalogue/aether-peak/aether-photos.js"
  ],
  "shop-street-pulse": [
   "src/catalogue/collection/photos.js"
@@ -146,6 +146,15 @@
  ],
  "catalogue-five-desk-light-shop": [
   "src/catalogue/legacy/catalogue-2026/photos/ecommerce.js"
+ ],
+ "urbankey": [
+  "src/catalogue/estates/urbankey/photos.js"
+ ],
+ "forma-homes": [
+  "src/catalogue/estates/forma-homes/photos.js"
+ ],
+ "sola-quarter": [
+  "src/catalogue/estates/sola-quarter/photos.js"
  ],
  "dockline": [
   "src/catalogue/property/dockline-photos.js"

@@ -496,6 +496,36 @@
      "sha256": "6f684f7af4a9520bd09f08a792259458eff4861c9fcf2a2a93404ab38d856a64"
     }
    ]
+  },
+  {
+   "id": "urbankey",
+   "siteEn": "cfffcb2350512dd7ad414531b737ac1ac22100302906c7d723e50a0a03765f5a",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "2af51c1d4bc1d0b55c0c2845f1fc99c3b05f7a6693b36fe99e14914e58278461"
+    }
+   ]
+  },
+  {
+   "id": "forma-homes",
+   "siteEn": "b6a2b29bb8a2843c1a3c5f90fab062c7f5b475fe4581d009b0fe2f1db31513e4",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "475efa007abc66b2a2fdc20b9e56ea49b41cd01fb35e55089e31fcb03be87fdc"
+    }
+   ]
+  },
+  {
+   "id": "sola-quarter",
+   "siteEn": "62fc9b8140c18799127658a89e1358cfb20f4b190a71f4e75731a5e11a380cfc",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "2e1406bb469b2f73157c0d8198b5e665e2660431adad3b85094e7ef8b2169341"
+    }
+   ]
   }
  ]
 }

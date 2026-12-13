@@ -33,7 +33,8 @@ export function previewPhotos(id: string, keys: readonly string[], ctx: RenderCt
       'new MutationObserver(function(r){r.forEach(function(x){if(x.type==="attributes")f(x.target);else x.addedNodes.forEach(w)})})' +
       '.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});})();'
     : '';
-  const route=Object.keys(map).length && (id === 'vibe-cart' || id === 'neo-labs')
+  // The editor canvas is a sandbox without allow-forms: submit buttons are replayed as submit events.
+  const route=Object.keys(map).length && ['vibe-cart', 'neo-labs', 'urbankey', 'forma-homes', 'sola-quarter'].includes(id)
     ? '(function(){var id='+JSON.stringify(id)+';window.addEventListener("click",function(event){if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;var control=event.target&&event.target.closest?event.target.closest("button,input"):null,root=document.getElementById(id);if(control&&control.type==="submit"&&control.form&&root&&root.contains(control.form)){event.preventDefault();var form=control.form;if(form.noValidate||control.formNoValidate||form.reportValidity())form.dispatchEvent(new SubmitEvent("submit",{bubbles:true,cancelable:true,submitter:control}));return;}var target=event.target&&event.target.closest?event.target.closest("a[href]"):null,root=document.getElementById(id);if(!target||!root||!root.contains(target))return;var href=target.getAttribute("href");if(!href||href.slice(0,2)!=="#/")return;event.preventDefault();event.stopImmediatePropagation();window.location.hash=href;},true);})();'
     : '';
   return { resolve, script: route + script };

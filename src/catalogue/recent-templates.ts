@@ -1,4 +1,5 @@
 export const recentTemplateIds = [
+  'urbankey', 'forma-homes', 'sola-quarter',
   'aura-skyline', 'solaris-riviera', 'archive-objects',
   'botanical-alchemy', 'neo-labs', 'vibe-cart', 'aether-peak',
 ] as const;

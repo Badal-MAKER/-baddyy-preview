@@ -15,6 +15,7 @@ import { vibeCart } from './vibe-cart';
 import { neoLabs } from './neo-labs';
 import { archiveObjects } from './archive-objects';
 import { propertyTemplates } from './property';
+import { estateTemplates } from './estates';
 import { volumeStudio } from './volume';
 import { registerVector, vectorTemplate } from './vector';
 import { registerTrade, tradeDesk } from './trade';
@@ -75,7 +76,7 @@ export function installCatalogue(): void {
   const core: LegacyCore = { b5: list, bx: list, S: SECTIONS, bn: RENDERERS, bX: h, cd: raw, bL: buildTemplate, bJ: assertSite, bN: contactForm, lead: LEGACY_LEAD };
   const before = new Map(SECTION_TYPES.map((type) => [type, new Set(SECTIONS[type].variants)]));
   registerStorePacks(core);
-  [volumeStudio, gridformEnergy, fieldstandExhibits, ...propertyTemplates, vectorTemplate].forEach(prependRelease);
+  [volumeStudio, gridformEnergy, fieldstandExhibits, ...propertyTemplates, vectorTemplate, ...estateTemplates].forEach(prependRelease);
   // PULSE — релиз серии «drop»: новый шаблон поднимаем выше всех в своей нише (существующий элемент списка, без дубликата).
   const pulseIdx = list.findIndex((item) => item.id === 'shop-street-pulse');
   if (pulseIdx >= 0) {

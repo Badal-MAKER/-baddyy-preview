@@ -75,4 +75,16 @@ describe('статические страницы демо магазинов', 
     const published = readFileSync(join(root, 'public/botanical-alchemy/index.html'));
     expect(published.equals(canonical)).toBe(true);
   });
+  it.each(['urbankey', 'forma-homes', 'sola-quarter'])('%s: демо EN/RU и фото совпадают с файлами шаблона', (id) => {
+    const dir = join(root, 'src/catalogue/estates', id);
+    expect(readFileSync(join(root, 'public', id, 'index.html')).equals(readFileSync(join(dir, 'site.en.html')))).toBe(true);
+    // Русская страница лежит в ru/, фото — уровнем выше.
+    const ru = readFileSync(join(dir, 'site.ru.html'), 'utf8').replaceAll('images/', '../images/');
+    expect(readFileSync(join(root, 'public', id, 'ru/index.html'), 'utf8')).toBe(ru);
+    const photos = (readFileSync(join(dir, 'photos.js'), 'utf8').match(/"(\w+)": "([^"]+)"/g) ?? [])
+      .map((pair) => pair.match(/"(\w+)": "([^"]+)"/)!.slice(1) as [string, string]);
+    expect(photos.map(([key]) => key)).toEqual(['cover', 'listing1', 'listing2']);
+    for (const [key, data] of photos)
+      expect(readFileSync(join(root, 'public', id, 'images', key + '.webp')).equals(Buffer.from(data.replace(/^data:image\/webp;base64,/, ''), 'base64'))).toBe(true);
+  });
 });

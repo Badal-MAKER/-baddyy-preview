@@ -1,0 +1,48 @@
+import type { VNode } from '../../core/render/vnode';
+import type { Section } from '../../core/schema';
+import type { RenderCtx } from '../../core/render/context';
+import { escapeHtml, toHtml } from '../../core/render/vnode';
+import { previewPhotos } from '../preview-photos';
+
+/**
+ * Real-estate templates made as single files (UrbanKey, FORMA PROPERTY, SOLA): the hero section renders the whole
+ * canonical page (`site.en.html` / `site.ru.html` — the same bytes as the catalogue demo in public/<id>/).
+ *
+ * - Language: the page for the section's locale; English text is baked in, Russian is the authored source. The page's
+ *   own EN/RU toggle switches in place both ways.
+ * - Photos: `images/<key>.webp` → `/assets/img/<id>-<key>.webp` (bytes in site.assets); the editor preview gets data URIs.
+ * - Forms marked `data-lead-slot` get the lead contract attributes and hidden inputs in an export (PHP / static HTML);
+ *   the page script sends them with window.siteLead. In the preview there is no binding and the page keeps its local reply.
+ */
+export function localiseEstatePhotos(id: string, html: string): string {
+  return html.replaceAll('images/', `/assets/img/${id}-`);
+}
+
+export interface EstatePages { en: string; ru: string }
+
+export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: EstatePages, photoKeys: readonly string[], formId: string, leadClient: string) {
+  const split = (page: string) => {
+    const html = localiseEstatePhotos(id, page);
+    return {
+      style: [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n'),
+      body: html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '',
+    };
+  };
+  const parts = { en: split(pages.en), ru: split(pages.ru) };
+  const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
+  const trusted = raw as (s: string) => VNode;
+  return function renderEstateSection(_section: Section, ctx: RenderCtx): VNode {
+    const { style, body } = ctx.locale === 'ru' ? parts.ru : parts.en;
+    const photos = previewPhotos(id, photoKeys, ctx);
+    const lead = ctx.lead(formId);
+    const markup = lead
+      ? body.replaceAll(' data-lead-slot>', Object.entries(lead.attrs).map(([k, v]) => ` ${k}="${escapeHtml(v)}"`).join('') + '>' + toHtml(lead.hidden))
+      : body.replaceAll(' data-lead-slot>', '>');
+    return el('div', { id }, [
+      photos.script ? el('script', {}, [trusted(photos.script)]) : null,
+      style ? el('style', {}, [trusted(photos.resolve(style))]) : null,
+      el('script', {}, [trusted(leadClient)]),
+      trusted(photos.resolve(markup)),
+    ]) as VNode;
+  };
+}

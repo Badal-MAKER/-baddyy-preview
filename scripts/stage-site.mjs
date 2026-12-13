@@ -13,7 +13,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } f
 import { join } from 'node:path';
 
 /** Templates in the source catalogue (the app's "All N templates"); main's checks name an older number. */
-const CATALOGUE_COUNT = 281; // 270 опубликованных + 7 снятых (PULSE в каталоге, NECTAR удалён, AURA + B2B 2026: nova-flow, forgeline + AETHER PEAK, VIBE CART, NEO / LABS, BOTANICAL ALCHEMY, ARCHIVE OBJECTS)
+const CATALOGUE_COUNT = 284; // 270 опубликованных + 7 снятых (PULSE в каталоге, NECTAR удалён, AURA + B2B 2026: nova-flow, forgeline + AETHER PEAK, VIBE CART, NEO / LABS, BOTANICAL ALCHEMY, ARCHIVE OBJECTS + недвижимость: UrbanKey, FORMA PROPERTY, SOLA)
 
 export function stageSite({ root, main, out, clean = true }) {
   const dist = join(root, 'dist');
@@ -57,12 +57,16 @@ export function stageSite({ root, main, out, clean = true }) {
       code = code.replace(
         /\['COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM','DOCKFIELD'\]/,
         "['DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM']",
+      ).replace(
+        // Newest real-estate releases open the niche (recent-templates.ts): page 1 shows six cards.
+        /\['AURA SKYLINE','SOLARIS RIVIERA','DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE'\]/,
+        "['UrbanKey','FORMA PROPERTY','SOLA','AURA SKYLINE','SOLARIS RIVIERA','DOCKLINE']",
       ).replaceAll(/'B2B (?:19|2[0-3])'/g, "'B2B 25'")
         .replaceAll(/'(1–6|7–12) of (?:19|2[0-3])'/g, "'$1 of 25'")
         .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline|priboy-restaurant|vector-b2b)')*\]\.includes\(id\)/,
           "'prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b'].includes(id)")
         // Templates added after the last fingerprint update stay out of the legacy fingerprint.
-        .replace(/'shop-street-pulse'(?:,'[\w-]+')*\]\.includes\(id\)/, "'shop-street-pulse','vibe-cart','neo-labs','botanical-alchemy','archive-objects'].includes(id)")
+        .replace(/'shop-street-pulse'(?:,'[\w-]+')*\]\.includes\(id\)/, "'shop-street-pulse','vibe-cart','neo-labs','botanical-alchemy','archive-objects','urbankey','forma-homes','sola-quarter'].includes(id)")
         // History restoration can move focus between selectText and sequential typing.
         .replace(/await search\.selectText\(\);\s+await search\.pressSequentially\('definitely-no-such-template'\);/,
           "await search.fill('definitely-no-such-template');");
