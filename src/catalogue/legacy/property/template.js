@@ -12,7 +12,7 @@ export function registerProperty(core) {
   if(catalogue.some(item=>item.id==='property-varenne'))return;
   const render=makePropertyRenderer(h,raw,propertyCSS,propertyScript);
   const fallback=renderers.hero;
-  renderers.hero=(section,ctx)=>section.variant===variant?render(section,ctx):fallback(section,ctx);
+  renderers.hero=(section,ctx)=>section.variant===variant?shareMedia(render(section,ctx),ctx,h,raw):fallback(section,ctx);
   sections.hero.variants.push(variant);
   const entries=Object.entries(designs).map(([mode,design])=>{
     const id='property-'+mode;
@@ -149,4 +149,30 @@ function propertySite(t,mode,design,id,photo,defaultForm,extra) {
     ],
     forms:[form],collections:[properties,offices,documents,milestones,evidence,team],
   };
+}
+
+// Editor and demo previews inline photos as data URIs, and one photo sits on many cards of every property section:
+// the terrain demo carried 18 copies (10 MB). Ship each photo once per page and expand the references in the page.
+// Exports keep plain paths, so they are unchanged (and the renderer itself stays as the Next.js export copies it).
+const PAGE_MEDIA=new WeakMap();
+const MEDIA_EXPAND='(function(root){var c=root.querySelector("[data-re-config]"),e=root.querySelector("[data-re-media]"),'+
+  'w=window.__reMedia||(window.__reMedia=[]),at=+e.getAttribute("data-re-media");'+
+  'JSON.parse(e.textContent).forEach(function(v,i){w[at+i]=v});'+
+  'c.textContent=c.textContent.replace(/"bd-media:(\\d+)"/g,function(_,i){return JSON.stringify(w[+i])});})(document.currentScript.parentNode);';
+function shareMedia(node,ctx,h,raw) {
+  const kids=node&&node.c;
+  const at=Array.isArray(kids)?kids.findIndex(k=>k&&k.t==='script'&&k.a&&'data-re-config' in k.a):-1;
+  const text=at<0?'':kids[at].c?.[0]?.raw;
+  if(typeof text!=='string'||!text.includes('"data:'))return node;
+  const media=PAGE_MEDIA.get(ctx)||[];PAGE_MEDIA.set(ctx,media);
+  const first=media.length;let used=false;
+  const json=JSON.stringify(JSON.parse(text),(key,value)=>{
+    if(key!=='src'||typeof value!=='string'||!value.startsWith('data:')||value.length<2048)return value;
+    used=true;const found=media.indexOf(value);return 'bd-media:'+(found<0?media.push(value)-1:found);
+  }).replace(/</g,'\\u003c');
+  if(!used)return node;
+  kids[at]=h('script',kids[at].a,raw(json));
+  kids.splice(at+1,0,h('script',{type:'application/json','data-re-media':String(first)},raw(JSON.stringify(media.slice(first)).replace(/</g,'\\u003c'))),
+    h('script',null,raw(MEDIA_EXPAND)));
+  return node;
 }
