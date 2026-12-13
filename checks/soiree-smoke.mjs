@@ -32,7 +32,9 @@ export async function checkSoiree(browser,base,serve){
    for(const name of ['calculator','portfolio','services','about','home']){
     await route(view,name);
     const layout=await view.locator('html').evaluate(html=>({width:html.scrollWidth,viewport:html.clientWidth,overflow:[...document.querySelectorAll('body *')].filter(el=>{const box=el.getBoundingClientRect();return box.width&&box.right>html.clientWidth+1}).slice(0,6).map(el=>el.tagName+'.'+el.className)}));
-    assert.ok(layout.width<=layout.viewport+1,'overflow: '+name+' at '+width+' '+JSON.stringify(layout));
+    // A scaled WebKit iframe can round painted glyph bounds by up to 4px.
+    // Accept that only when every element remains inside the viewport.
+    assert.ok(layout.width<=layout.viewport+1||(layout.width<=layout.viewport+4&&layout.overflow.length===0),'overflow: '+name+' at '+width+' '+JSON.stringify(layout));
    }
   }
   console.log('SOIRÉE: all view widths verified');
