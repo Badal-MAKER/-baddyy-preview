@@ -80,13 +80,13 @@ async function checkStorageStalls(browser, url) {
   await context.route(/^https:/, route => route.abort());
   try {
     const page = await context.newPage();
-    await page.route('**/assets/index-Df30GrMr.js', route => route.abort());
+    await page.route('**/assets/index-BbRtUkGg.js', route => route.abort());
     await page.goto(url, {waitUntil:'domcontentloaded'});
     const startup = page.locator('#baddyy-startup');
     await startup.getByText('Opening Baddy site builder…', {exact:true}).waitFor();
     assert.equal(await page.locator('body').evaluate(body=>getComputedStyle(body).backgroundColor),'rgb(255, 255, 255)');
     await startup.getByRole('link',{name:/Retry/}).waitFor({timeout:10000});
-    await page.unroute('**/assets/index-Df30GrMr.js');
+    await page.unroute('**/assets/index-BbRtUkGg.js');
 
     await page.addInitScript(() => {
       const open = IDBFactory.prototype.open;
