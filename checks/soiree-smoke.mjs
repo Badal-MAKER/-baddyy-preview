@@ -85,14 +85,15 @@ export async function checkSoiree(browser,base,serve){
   const approval=page.locator('.baddyy-action-dialog[open]');
   await Promise.race([archive,approval.waitFor()]);if(await approval.isVisible())await approval.getByRole('button',{name:'Continue'}).click();
   const zip=join(scratch,'soiree.zip');await (await archive).saveAs(zip);execFileSync('unzip',['-tq',zip]);
+  execFileSync('unzip',['-q',zip,'-d',scratch]);
   const paths=execFileSync('unzip',['-Z1',zip],{encoding:'utf8'}).trim().split('\n');
   const index=paths.find(path=>path.split('/').length===2&&path.endsWith('/index.html'));assert.ok(index);
   const project=paths.find(path=>path.endsWith('/site.json'));assert.ok(project);
-  const saved=JSON.parse(execFileSync('unzip',['-p',zip,project],{encoding:'utf8'}));
+  const saved=JSON.parse(await readFile(join(scratch,project),'utf8'));
   assert.equal(saved.pages[0].sections[0].props.soiree_heroSubtitle.ru,'Проверенная студия праздников');
   assert.ok(paths.some(path=>path.endsWith('/ru/index.html')));
   for(const asset of assets)assert.ok(paths.some(path=>path.endsWith(asset.path)),asset.path);
-  execFileSync('unzip',['-q',zip,'-d',scratch]);exportedHost=await serve(join(scratch,index.split('/')[0]));
+  exportedHost=await serve(join(scratch,index.split('/')[0]));
   const exported=await context.newPage();exported.on('pageerror',error=>errors.push(error.message));
   for(const [path,heading] of [['/','Verified celebration studio'],['/ru/','Проверенная студия праздников']]){
    await exported.goto(exportedHost.url+path);await exported.getByText(heading,{exact:true}).waitFor();await photos(exported);
