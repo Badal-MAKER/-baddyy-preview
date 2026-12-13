@@ -1,7 +1,7 @@
 (() => {
   const brand = 'Baddy site builder';
   const rename = value => value.replace(/(?:webstudio\s+Baddyy|Baddyy\s+(?:website|site) builder|Конструктор сайтов Baddyy|(?<![\w./@-])Baddyy(?![\w./@-]))/gi, brand);
-  const logo = new URL('./baddyy-logo.svg?v=baddy1',document.currentScript.src).href;
+  const logo = new URL('./baddyy-logo.svg?v=baddy2',document.currentScript.src).href;
   const excluded = 'script,style,textarea,input,[contenteditable],iframe,.baddyy-project-list';
   function update(el) {
     if (!el || el.nodeType !== 1 || el.closest(excluded)) return;
