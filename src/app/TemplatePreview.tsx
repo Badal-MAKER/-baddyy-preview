@@ -4,7 +4,7 @@
  * creates or saves a project — only "Use template" does.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { detailPages, pagePath, renderDocument, t, type DetailPage, type Site, type TemplateInfo } from '../core';
+import { defaultAssetUrl, detailPages, pagePath, renderDocument, t, type DetailPage, type Site, type TemplateInfo } from '../core';
 import { SITE_JS, siteCss } from '../export/files';
 import { isPropertyTemplate } from '../catalogue/property';
 import { isB2bProjectTemplate } from '../catalogue/b2b-projects';
@@ -27,9 +27,11 @@ const statefulDemo = (id: string | undefined) => id === 'crumb-field' || id === 
 
 export function pageDoc(site: Site, pageIndex: number, withScript: boolean, search = '', detail?: DetailPage, locale = site.meta.defaultLocale, frameState = ''): string {
   const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
+  // Built-in placeholder art has no file on the site: the preview inlines it (as the editor canvas does).
+  const fallbackUrl = defaultAssetUrl(site, 'preview');
   const assetUrl = (path: string) => {
     const asset = site.assets.find(item => item.path === path);
-    return asset ? 'data:' + asset.mime + ';base64,' + asset.data : path;
+    return asset ? 'data:' + asset.mime + ';base64,' + asset.data : fallbackUrl(path);
   };
   let html = renderDocument(site, page, { target: 'preview', locale, editable: false, inlineCss: siteCss(site), assetUrl }, detail);
   // Demo only: long words (Russian especially) in narrow hero columns wrap instead of pushing the page sideways.
