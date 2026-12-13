@@ -50,6 +50,10 @@ export interface TemplateInfo {
   lead?: TemplateLead;
   /** Supported export formats; omitted = all three. */
   exports?: readonly ExportTarget[];
+  /** Hook templates (registered at runtime on main): a lighter site for the catalogue demo, e.g. metadata-only. */
+  buildPreview?: (opts?: { locales?: string[]; name?: string }) => Site;
+  /** Hook templates: loads what the demo needs instead of the bundled photo map. */
+  preparePreview?: () => Promise<unknown>;
 }
 
 /** Export formats of a template (all three unless the template narrows them). */

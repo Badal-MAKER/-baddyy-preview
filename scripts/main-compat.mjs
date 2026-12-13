@@ -25,16 +25,18 @@ const LEGACY = {
 // Hooks import this store chunk for its side effect: the catalogue being installed before they register templates.
 const STORE = 'store-BrlRHSEv.js';
 
+// Compat files keep their names across builds; the query makes browsers fetch the new ones after a release.
+const ver = api.replace(/^hooks-api-|\.js$/g, '');
 mkdirSync(join(dist, 'assets/compat'), { recursive: true });
 const imports = {};
 for (const [file, names] of Object.entries(LEGACY)) {
   const list = Object.entries(names).map(([old, name]) => `${name} as ${old}`).join(', ');
   writeFileSync(join(dist, 'assets/compat', file), `export { ${list} } from '../${api}';\n`);
-  imports[`./assets/${file}`] = `./assets/compat/${file}`;
+  imports[`./assets/${file}`] = `./assets/compat/${file}?v=${ver}`;
 }
 // Checks on main also read the app state from it: g = getState, e = update.
 writeFileSync(join(dist, 'assets/compat', STORE), `import { catalogueInstalled } from '../${api}';\nexport { getState as g, update as e } from '../${api}';\nawait catalogueInstalled();\n`);
-imports[`./assets/${STORE}`] = `./assets/compat/${STORE}`;
+imports[`./assets/${STORE}`] = `./assets/compat/${STORE}?v=${ver}`;
 
 const html = join(dist, 'index.html');
 let page = readFileSync(html, 'utf8').replace(/\s*<script type="importmap">[\s\S]*?<\/script>/, '');

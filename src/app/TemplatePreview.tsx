@@ -16,7 +16,7 @@ const cache = new Map<string, Site>();
 /** The template as a site in the UI language (built once per template and language). */
 export function templateSite(tpl: TemplateInfo, lang: 'ru' | 'en'): Site {
   const key = `${tpl.id}:${lang}`;
-  if (!cache.has(key)) cache.set(key, tpl.build({ locales: lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'] }));
+  if (!cache.has(key)) cache.set(key, (tpl.buildPreview ?? tpl.build).call(tpl, { locales: lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'] }));
   return cache.get(key)!;
 }
 
@@ -66,7 +66,7 @@ export function TemplateDemo(props: DemoProps) {
   useEffect(() => {
     let live = true;
     const id = props.tpl.id;
-    ensurePhotos(id).then(() => { if (live) setStatus({ id, ok: true }); }, () => { if (live) setStatus({ id, ok: false }); });
+    (props.tpl.preparePreview ? props.tpl.preparePreview() : ensurePhotos(id)).then(() => { if (live) setStatus({ id, ok: true }); }, () => { if (live) setStatus({ id, ok: false }); });
     return () => { live = false; };
   }, [props.tpl.id]);
   const failed = status?.id === props.tpl.id && !status.ok;
