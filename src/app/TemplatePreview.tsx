@@ -34,7 +34,8 @@ export function pageDoc(site: Site, pageIndex: number, withScript: boolean, sear
   const assetUrl = (path: string) => {
     const asset = site.assets.find(item => item.path === path);
     if (!asset) return fallbackUrl(path);
-    return (linkFiles && assetSource(asset.data)) || 'data:' + asset.mime + ';base64,' + asset.data;
+    // Images only: the sandboxed frame has an opaque origin, and fonts by URL would need CORS headers.
+    return (linkFiles && asset.mime.startsWith('image/') && assetSource(asset.data)) || 'data:' + asset.mime + ';base64,' + asset.data;
   };
   let html = renderDocument(site, page, { target: 'preview', locale, editable: false, inlineCss: siteCss(site), assetUrl }, detail);
   // Demo only: long words (Russian especially) in narrow hero columns wrap instead of pushing the page sideways.
