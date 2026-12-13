@@ -58,9 +58,9 @@ export function stageSite({ root, main, out, clean = true }) {
         /\['COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM','DOCKFIELD'\]/,
         "['DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM']",
       ).replace(
-        // Newest real-estate releases open the niche (recent-templates.ts): page 1 shows six cards.
+        // New real-estate releases follow AURA SKYLINE and SOLARIS RIVIERA (recent-templates.ts): page 1 shows six cards.
         /\['AURA SKYLINE','SOLARIS RIVIERA','DOCKLINE','COMMON HOURS','COURTYARD HOMES','LEASE LINE'\]/,
-        "['UrbanKey','FORMA PROPERTY','SOLA','AURA SKYLINE','SOLARIS RIVIERA','DOCKLINE']",
+        "['AURA SKYLINE','SOLARIS RIVIERA','UrbanKey','FORMA PROPERTY','SOLA','DOCKLINE']",
       ).replaceAll(/'B2B (?:19|2[0-3])'/g, "'B2B 25'")
         .replaceAll(/'(1–6|7–12) of (?:19|2[0-3])'/g, "'$1 of 25'")
         .replace(/'prism-beauty'(?:,'(?:crumb-field|volume-studio|fieldstand-exhibits|gridform-energy|common-hours|dockline|priboy-restaurant|vector-b2b)')*\]\.includes\(id\)/,
