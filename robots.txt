@@ -16,6 +16,7 @@ Disallow: /object-mobile/
 Disallow: /prism-beauty/
 Disallow: /sola-quarter/
 Disallow: /solaris-riviera/
+Disallow: /solstice-pulse/
 Disallow: /sprint/
 Disallow: /urbankey/
 Disallow: /vibe-cart/

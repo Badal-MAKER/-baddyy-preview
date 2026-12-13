@@ -1,0 +1,71 @@
+[
+  {
+    "id": "vibe-cart",
+    "status": "passed",
+    "originalPhotos": 28,
+    "previewImages": 19,
+    "editorImages": 19,
+    "offlineExport": true,
+    "interactions": {
+      "products": 16,
+      "widths": [
+        390,
+        768,
+        1280
+      ],
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "cart": true,
+      "promo": true,
+      "checkout": true,
+      "ar": true,
+      "newWindows": 0
+    }
+  },
+  {
+    "id": "neo-labs",
+    "status": "passed",
+    "originalPhotos": 19,
+    "previewImages": 27,
+    "editorImages": 27,
+    "offlineExport": true,
+    "interactions": {
+      "products": 14,
+      "widths": [
+        390,
+        768,
+        1280
+      ],
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "cart": true,
+      "promo": true,
+      "checkout": true,
+      "ar": true,
+      "newWindows": 0
+    }
+  },
+  {
+    "category": "ecommerce",
+    "newestFirst": [
+      "FORMA Atelier",
+      "BOTANICAL ALCHEMY",
+      "NEO / LABS",
+      "VIBE CART",
+      "AETHER PEAK"
+    ],
+    "status": "passed"
+  },
+  {
+    "category": "realestate",
+    "newestFirst": [
+      "AURA SKYLINE",
+      "SOLARIS RIVIERA"
+    ],
+    "status": "passed"
+  }
+]
