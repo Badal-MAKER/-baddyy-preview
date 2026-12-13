@@ -46,7 +46,12 @@ describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
       const html = String(files.get(path));
       const form = html.match(new RegExp(`<form\\b[^>]*data-lead="${spec.form.id}"[^>]*>`));
       expect(form?.[0], path).toContain('data-lead-action="/api/form.php"');
-      for (const field of spec.form.fields) expect(html, `${path}: ${field.name}`).toContain(`'${field.name}'`);
+      // Each sendLead(f, {…}) call sends only contract fields; together the calls cover all of them.
+      const sent = [...html.matchAll(/sendLead\(f,\{(.+?)\},'/g)].map((m) => [...m[1]!.matchAll(/(?:^|,)(\w+)(?=:|,|$)/g)].map((k) => k[1]!));
+      const names = spec.form.fields.map(([name]) => name);
+      expect(sent.length, path).toBeGreaterThan(0);
+      for (const keys of sent) expect(names, path).toEqual(expect.arrayContaining(keys));
+      expect([...new Set(sent.flat())].sort(), path).toEqual([...names].sort());
     }
   });
 
