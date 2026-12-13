@@ -1,0 +1,29 @@
+{
+  "template": "vela-nila",
+  "sections": [
+    { "id": "header", "selector": "[data-baddy-section='header']", "type": "chrome" },
+    { "id": "hero", "selector": "[data-baddy-section='hero']", "type": "hero" },
+    { "id": "showcase", "selector": "[data-baddy-section='showcase']", "type": "grid" },
+    { "id": "nila-story", "selector": "[data-baddy-section='nila-story']", "type": "story" },
+    { "id": "community", "selector": "[data-baddy-section='community']", "type": "gallery" },
+    { "id": "shop-grid", "selector": "[data-baddy-section='shop-grid']", "type": "catalog" },
+    { "id": "product-detail", "selector": "[data-baddy-section='product-detail']", "type": "product" },
+    { "id": "our-story", "selector": "[data-baddy-section='our-story']", "type": "narrative" },
+    { "id": "faq", "selector": "[data-baddy-section='faq']", "type": "accordion" },
+    { "id": "legal", "selector": "[data-baddy-section='legal']", "type": "document" },
+    { "id": "footer", "selector": "[data-baddy-section='footer']", "type": "chrome" }
+  ],
+  "editableElements": [
+    { "id": "brand-mark", "type": "text", "selector": "[data-baddy-text='brand-mark']" },
+    { "id": "hero-headline", "type": "text", "selector": "[data-baddy-text='hero-headline']" },
+    { "id": "hero-cta", "type": "text", "selector": "[data-baddy-text='hero-cta']" },
+    { "id": "hero-image", "type": "image", "selector": "[data-baddy-image='hero-image']" },
+    { "id": "editorial-quote", "type": "text", "selector": "[data-baddy-text='editorial-quote']" },
+    { "id": "nila-heading", "type": "text", "selector": "[data-baddy-text='nila-heading']" },
+    { "id": "nila-image", "type": "image", "selector": "[data-baddy-image='nila-image']" },
+    { "id": "story-portrait", "type": "image", "selector": "[data-baddy-image='story-portrait']" },
+    { "id": "cart-drawer", "type": "widget", "selector": "[data-baddy-widget='cart-drawer']" },
+    { "id": "orbital-ritual", "type": "widget", "selector": "[data-baddy-widget='orbital-ritual']" },
+    { "id": "faq-accordion", "type": "widget", "selector": "[data-baddy-widget='faq-accordion']" }
+  ]
+}

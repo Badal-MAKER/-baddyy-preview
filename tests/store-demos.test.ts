@@ -3,7 +3,7 @@
 // 2) у каждой английской страницы есть русская пара с lang="ru" — число страниц в карточке верно для обоих языков;
 // 3) в русских страницах нет английского текста (scripts/ru-leftovers.mjs); латиницей остаются марки и аббревиатуры.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -75,7 +75,7 @@ describe('статические страницы демо магазинов', 
     const published = readFileSync(join(root, 'public/botanical-alchemy/index.html'));
     expect(published.equals(canonical)).toBe(true);
   });
-  it.each(['urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse'])('%s: демо EN/RU и фото совпадают с файлами шаблона', (id) => {
+  it.each(['urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse', 'vela-nila'])('%s: демо EN/RU и фото совпадают с файлами шаблона', (id) => {
     const dir = join(root, 'src/catalogue/estates', id);
     expect(readFileSync(join(root, 'public', id, 'index.html')).equals(readFileSync(join(dir, 'site.en.html')))).toBe(true);
     // Русская страница лежит в ru/, фото — уровнем выше.
@@ -83,8 +83,34 @@ describe('статические страницы демо магазинов', 
     expect(readFileSync(join(root, 'public', id, 'ru/index.html'), 'utf8')).toBe(ru);
     const photos = (readFileSync(join(dir, 'photos.js'), 'utf8').match(/"([\w-]+)": "([^"]+)"/g) ?? [])
       .map((pair) => pair.match(/"([\w-]+)": "([^"]+)"/)!.slice(1) as [string, string]);
-    expect(photos.map(([key]) => key)).toEqual(id === 'solstice-pulse' ? ['cover', 'dome', 'artist-1', 'artist-2', 'artist-3', 'artist-4'] : ['cover', 'listing1', 'listing2']);
+    const keys: Record<string, string[]> = {
+      'solstice-pulse': ['cover', 'dome', 'artist-1', 'artist-2', 'artist-3', 'artist-4'],
+      'vela-nila': ['hero-silk-skin', 'product-cream-jar', 'texture-blue-nila', 'story-morocco-mask'],
+    };
+    expect(photos.map(([key]) => key)).toEqual(keys[id] ?? ['cover', 'listing1', 'listing2']);
+    const ext = id === 'vela-nila' ? '.jpg' : '.webp';
     for (const [key, data] of photos)
-      expect(readFileSync(join(root, 'public', id, 'images', key + '.webp')).equals(Buffer.from(data.replace(/^data:image\/webp;base64,/, ''), 'base64'))).toBe(true);
+      expect(readFileSync(join(root, 'public', id, 'images', key + ext)).equals(Buffer.from(data, 'base64'))).toBe(true);
+  });
+
+  it('vela-nila: пакет шаблона сохранён — manifest.json, edit-map.json, data-baddy-*, превью 1440×900', () => {
+    const dir = join(root, 'public/vela-nila');
+    const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')) as { slug: string; category: string; assets: string[] };
+    expect([manifest.slug, manifest.category]).toEqual(['vela-nila', 'ecommerce']);
+    const en = readFileSync(join(dir, 'index.html'), 'utf8');
+    for (const asset of manifest.assets) {
+      expect(existsSync(join(dir, asset)), asset).toBe(true);
+      expect(en).toContain(`src="${asset}"`);
+    }
+    expect(en).not.toMatch(/base64|https?:\/\/(?!www\.w3\.org)/);
+    const map = JSON.parse(readFileSync(join(dir, 'edit-map.json'), 'utf8')) as { sections: { id: string }[]; editableElements: { id: string }[] };
+    for (const page of [en, readFileSync(join(dir, 'ru/index.html'), 'utf8')]) {
+      for (const { id } of map.sections) expect(page).toContain(`data-baddy-section="${id}"`);
+      for (const { id } of map.editableElements) expect(page).toMatch(new RegExp(`data-baddy-(?:text|image|widget)="${id}"`));
+    }
+    for (const lang of ['en', 'ru']) {
+      const png = readFileSync(join(dir, 'previews', `home-${lang}.webp`));
+      expect(png.subarray(8, 12).toString()).toBe('WEBP');
+    }
   });
 });

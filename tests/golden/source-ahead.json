@@ -536,6 +536,16 @@
      "sha256": "aa366a89e0fa49cc1b4576f53047ff7c3578a301b810a457cd5421ec42875af9"
     }
    ]
+  },
+  {
+   "id": "vela-nila",
+   "siteEn": "8dc056b97398b82823703ad82b457e475fec2feda10a4cc6a9cbf446ebd37727",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "c2b6732e8d1d3aa9115ebf5bdd3a985d0c342814fb37960b2aebc52f8ed193df"
+    }
+   ]
   }
  ]
 }

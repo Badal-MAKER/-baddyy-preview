@@ -9,6 +9,7 @@ const imports: Record<EstateId, () => Promise<Module>> = {
   'forma-homes': () => import('./forma-homes/runtime'),
   'sola-quarter': () => import('./sola-quarter/runtime'),
   'solstice-pulse': () => import('./solstice-pulse/runtime'),
+  'vela-nila': () => import('./vela-nila/runtime'),
 };
 const runtimes = new Map<EstateId, Module>();
 async function load(id: EstateId) {

@@ -9,15 +9,15 @@ import type { RenderCtx } from '../core/render/context';
  * маленький скрипт с картой «путь → data URI», который один раз подменяет src у появляющихся картинок. В экспорте ctx.asset
  * возвращает путь без изменений, поэтому разметка экспорта не меняется и скрипт не добавляется.
  */
-export function previewPhotos(id: string, keys: readonly string[], ctx: RenderCtx) {
+export function previewPhotos(id: string, keys: readonly string[], ctx: RenderCtx, ext: 'webp' | 'jpg' = 'webp') {
   const prefix = `/assets/img/${id}-`;
   const map: Record<string, string> = {};
   for (const key of keys) {
-    const path = `${prefix}${key}.webp`;
+    const path = `${prefix}${key}.${ext}`;
     const url = ctx.asset(path);
     if (url !== path) map[path] = url;
   }
-  const pattern = new RegExp(`${prefix.replace(/[/-]/g, '\\$&')}[\\w-]+\\.webp`, 'g');
+  const pattern = new RegExp(`${prefix.replace(/[/-]/g, '\\$&')}[\\w-]+\\.${ext}`, 'g');
   const resolve = (s: string) => (Object.keys(map).length ? s.replace(pattern, (p) => map[p] ?? p) : s);
   // The standalone HTML exporter substitutes virtual asset paths globally.
   // Escape lookup keys, while keeping image values available for deduplication.
@@ -34,7 +34,7 @@ export function previewPhotos(id: string, keys: readonly string[], ctx: RenderCt
       '.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});})();'
     : '';
   // The editor canvas is a sandbox without allow-forms: submit buttons are replayed as submit events.
-  const route=Object.keys(map).length && ['vibe-cart', 'neo-labs', 'urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse'].includes(id)
+  const route=Object.keys(map).length && ['vibe-cart', 'neo-labs', 'urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse', 'vela-nila'].includes(id)
     ? '(function(){var id='+JSON.stringify(id)+';window.addEventListener("click",function(event){if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;var control=event.target&&event.target.closest?event.target.closest("button,input"):null,root=document.getElementById(id);if(control&&control.type==="submit"&&control.form&&root&&root.contains(control.form)){event.preventDefault();var form=control.form;if(form.noValidate||control.formNoValidate||form.reportValidity())form.dispatchEvent(new SubmitEvent("submit",{bubbles:true,cancelable:true,submitter:control}));return;}var target=event.target&&event.target.closest?event.target.closest("a[href]"):null,root=document.getElementById(id);if(!target||!root||!root.contains(target))return;var href=target.getAttribute("href");if(!href||href.slice(0,2)!=="#/")return;event.preventDefault();event.stopImmediatePropagation();window.location.hash=href;},true);})();'
     : '';
   return { resolve, script: route + script };

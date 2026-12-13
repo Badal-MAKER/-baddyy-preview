@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELA // NILA — уход в духе честного минимализма</title>
+  <meta name="description" content="VELA // NILA — ботанический уход за телом с марокканской пудрой Blue Nila: четыре средства, карточки товаров, корзина и заявка на заказ.">
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --grey: #F2F2F2;
+      --black: #000000;
+      --muted: rgba(0, 0, 0, 0.52);
+      --muted-light: rgba(255, 255, 255, 0.72);
+      --lavender: #BFC9FF;
+      --cornflower: #668AFF;
+      --persian: #243DBE;
+      --grad-predawn: linear-gradient(180deg, #000000 0%, #243DBE 38%, #668AFF 72%, #BFC9FF 100%);
+      --grad-morning: linear-gradient(180deg, #243DBE 0%, #668AFF 52%, #BFC9FF 100%);
+      --grad-daylight: linear-gradient(180deg, #BFC9FF 0%, #F2F2F2 55%, #FFFFFF 100%);
+      --dash: 1px dashed rgba(0, 0, 0, 0.22);
+      --dash-light: 1px dashed rgba(255, 255, 255, 0.34);
+      --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --slow: 0.75s var(--ease);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--black);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+
+    /* Strictly 2 text styles: Titles & Body text */
+    .t-title {
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin: 0;
+    }
+    .t-title--xl { font-size: clamp(34px, 5vw, 72px); }
+    .t-title--lg { font-size: clamp(26px, 3.2vw, 46px); }
+    .t-title--md { font-size: clamp(20px, 2vw, 28px); }
+    .t-body {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .t-muted { color: var(--muted); }
+    .t-white { color: var(--white); }
+
+    /* Floating viewport stars */
+    .sky-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+    }
+    .sky-star {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      color: var(--cornflower);
+      opacity: 0.65;
+      transition: transform 6.5s ease-in-out, opacity 3s ease-in-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sky-star { transition: none; }
+      * { scroll-behavior: auto !important; }
+    }
+
+    /* Fixed Top Minimalist Header */
+    .vn-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px clamp(20px, 4vw, 48px);
+      mix-blend-mode: normal;
+      pointer-events: none;
+    }
+    .vn-header__group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .vn-nav-link {
+      font-size: 14px;
+      transition: color 0.35s var(--ease);
+    }
+    .vn-nav-link:hover, .vn-nav-link.is-active { color: var(--persian); }
+    .vn-lang-btn {
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(0, 0, 0, 0.25);
+      transition: background 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    .vn-lang-btn:hover { background: var(--lavender); }
+
+    /* Fixed Bottom-Left Brand Wordmark (stays visible over frosted cart blur) */
+    .vn-wordmark {
+      position: fixed;
+      left: clamp(20px, 4vw, 48px);
+      bottom: 28px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(22px, 2.4vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      color: var(--black);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: transform var(--slow);
+    }
+    .vn-wordmark:hover { transform: translateY(-2px); }
+    .vn-wordmark svg { width: 20px; height: 20px; color: var(--persian); }
+
+    /* Mobile Bottom Navigation Bar */
+    .vn-mobile-bar {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 85;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 999px;
+      padding: 10px 16px;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    /* Layout Helpers */
+    .container {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+    .view { display: none; min-height: 100vh; }
+    .view.is-active { display: block; animation: viewFade 0.65s var(--ease); }
+    @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
+
+    .btn-star {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 15px;
+      transition: background 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .btn-star:hover { background: var(--persian); transform: translateY(-2px); }
+    .btn-star--light { background: var(--white); color: var(--black); }
+    .btn-star--light:hover { background: var(--lavender); color: var(--black); }
+    .btn-dashed {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: var(--dash);
+      font-size: 14px;
+      transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
+    }
+    .btn-dashed:hover { background: var(--lavender); border-color: var(--persian); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 0 96px;
+      background: var(--black);
+      color: var(--white);
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.84;
+    }
+    .hero__scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(36,61,190,0.34) 55%, rgba(0,0,0,0.68) 100%);
+    }
+    .hero__inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: end;
+      width: 100%;
+    }
+    .hero__right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+      padding-bottom: 12px;
+    }
+    .hero__scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--lavender);
+      margin-top: 8px;
+    }
+
+    /* ASYMMETRIC SHOWCASE */
+    .showcase { padding: clamp(72px, 10vw, 130px) 0; background: var(--white); }
+    .showcase__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: clamp(20px, 3vw, 44px);
+      align-items: start;
+    }
+    .showcase__aside {
+      position: sticky;
+      top: 110px;
+      padding-left: 20px;
+      border-left: var(--dash);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* PRODUCT CARD WITH HOVER MACRO-TEXTURE REVEAL */
+    .p-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: var(--dash);
+      transition: transform var(--slow);
+    }
+    .p-card__media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--lavender);
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    .p-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.75s var(--ease), transform 0.9s var(--ease);
+    }
+    .p-card__texture {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.75s var(--ease), transform 0.9s var(--ease);
+    }
+    .p-card:hover .p-card__texture { opacity: 1; transform: scale(1); }
+    .p-card:hover .p-card__img { opacity: 0.15; }
+    .p-card__meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    /* PRE-DAWN INGREDIENT STORY */
+    .nila-band {
+      background: var(--grad-predawn);
+      color: var(--white);
+      padding: clamp(80px, 11vw, 140px) 0;
+    }
+    .nila-band__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+    }
+    .nila-band__media {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: var(--grey);
+    }
+    .nila-band__media img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* COMMUNITY #HonestRitual */
+    .community { padding: clamp(72px, 9vw, 120px) 0; background: var(--white); }
+    .community__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 20px;
+      border-bottom: var(--dash);
+      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .community__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .ugc-card {
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      background: var(--grey);
+    }
+    .ugc-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+    .ugc-card:hover img { transform: scale(1.04); }
+    .ugc-card__handle {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255, 255, 255, 0.86);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .ugc-more {
+      aspect-ratio: 4 / 5;
+      border: var(--dash);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.4s var(--ease);
+    }
+    .ugc-more:hover { background: var(--grey); }
+
+    /* SHOP PAGE */
+    .page-pad { padding: 120px 0 96px; }
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 24px;
+      border-bottom: var(--dash);
+      margin-bottom: 44px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(28px, 4vw, 60px);
+    }
+    .shop-grid .p-card:nth-child(even) { margin-top: 48px; }
+
+    /* PRODUCT PAGE */
+    .pd-grid {
+      display: grid;
+      grid-template-columns: 92px 1.05fr 1fr;
+      gap: clamp(20px, 3vw, 44px);
+      align-items: start;
+      padding-bottom: 64px;
+      border-bottom: var(--dash);
+    }
+    .pd-thumbs { display: flex; flex-direction: column; gap: 12px; }
+    .pd-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      background: var(--grey);
+      opacity: 0.65;
+      transition: opacity 0.3s, border-color 0.3s;
+    }
+    .pd-thumb.is-active, .pd-thumb:hover { opacity: 1; border-color: var(--persian); }
+    .pd-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .pd-main {
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--lavender);
+    }
+    .pd-main img { width: 100%; height: 100%; object-fit: cover; }
+    .pd-info { display: flex; flex-direction: column; gap: 22px; }
+    .pd-pair {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px;
+      border: var(--dash);
+      border-radius: 8px;
+    }
+    .pd-letters {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding-top: 12px;
+      border-top: var(--dash);
+    }
+    .pd-letter-item { display: flex; gap: 10px; align-items: baseline; }
+    .pd-badge {
+      font-size: 13px;
+      color: var(--persian);
+      font-weight: 500;
+      min-width: 22px;
+    }
+    .ing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .ing-card {
+      background: var(--grey);
+      border-radius: 6px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ing-card img { aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; }
+
+    /* OUR STORY: ZOOM-IN + SPLIT TEXT + ORBITAL RING + FAQ 1-7 */
+    .story-hero { padding: 130px 0 60px; text-align: center; }
+    .story-zoom-wrap {
+      margin: 48px auto;
+      width: min(58%, 680px);
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: width 0.25s linear, border-radius 0.25s linear;
+    }
+    .story-zoom-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .split-band {
+      padding: 96px 0;
+      background: var(--grad-morning);
+      color: var(--white);
+      overflow: hidden;
+      text-align: center;
+    }
+    .split-words {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(16px, 4vw, 60px);
+      flex-wrap: wrap;
+    }
+    .split-word { transition: transform 0.25s linear; display: inline-block; }
+
+    /* Orbital Ritual Ring */
+    .orbital-sec { padding: 96px 0; background: var(--white); }
+    .orbital-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .orbital-ring {
+      position: relative;
+      width: min(100%, 420px);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border: var(--dash);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+    }
+    .orbit-node {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--white);
+      box-shadow: 0 10px 26px rgba(36, 61, 190, 0.16);
+      background: var(--lavender);
+      transition: transform 0.5s var(--ease);
+    }
+    .orbit-node:hover { transform: scale(1.12); }
+    .orbit-node img { width: 100%; height: 100%; object-fit: cover; }
+    .orbit-node--1 { top: -30px; left: 50%; transform: translateX(-50%); }
+    .orbit-node--2 { right: -30px; top: 50%; transform: translateY(-50%); }
+    .orbit-node--3 { bottom: -30px; left: 50%; transform: translateX(-50%); }
+    .orbit-node--4 { left: -30px; top: 50%; transform: translateY(-50%); }
+
+    /* Scenario Switcher */
+    .scenario-box {
+      padding: 28px;
+      border-top: var(--dash);
+      border-bottom: var(--dash);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .scenario-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .scenario-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: var(--dash);
+      font-size: 13px;
+    }
+    .scenario-tab.is-active { background: var(--lavender); border-color: var(--persian); }
+
+    /* FAQ 1-7 + Portrait */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
+      padding: 80px 0;
+    }
+    .faq-portrait { border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--grey); }
+    .faq-portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .faq-item { border-bottom: var(--dash); }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      text-align: left;
+      gap: 16px;
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.55s var(--ease), padding 0.45s var(--ease);
+    }
+    .faq-item.is-open .faq-a { max-height: 220px; padding-bottom: 20px; }
+
+    /* LEGAL 3-COLUMN ASYMMETRIC */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: 240px 0.35fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .legal-nav { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 110px; }
+    .legal-link { font-size: 15px; color: var(--muted); text-align: left; }
+    .legal-link.is-active { color: var(--black); font-weight: 500; }
+    .legal-block { padding: 24px 0; border-bottom: var(--dash); }
+
+    /* 404 PAGE */
+    .error-404 {
+      min-height: 100vh;
+      background: var(--grad-predawn);
+      color: var(--white);
+      padding: 130px 0 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .error-404__code {
+      font-size: clamp(80px, 16vw, 190px);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .error-404__mini {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 40px 0;
+    }
+    .mini-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mini-card img { aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; }
+
+    /* FOOTER */
+    .vn-footer {
+      background: var(--grad-daylight);
+      padding: 72px 0 110px;
+      border-top: var(--dash);
+    }
+    .vn-footer__grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+    .vn-footer__list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+    /* CART DRAWER WITH LAVENDER FROSTED BLUR */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(191, 201, 255, 0.48);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s var(--ease);
+    }
+    .cart-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      z-index: 80;
+      background: var(--white);
+      border-left: var(--dash);
+      padding: 28px clamp(20px, 4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.6s var(--ease);
+    }
+    .cart-drawer.is-open { transform: translateX(0); }
+    .cart-items { flex: 1; overflow-y: auto; margin: 24px 0; display: flex; flex-direction: column; gap: 16px; }
+    .cart-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: var(--dash);
+      align-items: center;
+    }
+    .cart-row img { width: 72px; height: 84px; object-fit: cover; border-radius: 4px; background: var(--lavender); }
+    .qty-box { display: inline-flex; align-items: center; gap: 10px; border: var(--dash); border-radius: 999px; padding: 4px 12px; }
+    .checkout-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 15px;
+      text-align: center;
+    }
+    .checkout-btn .hl { color: var(--cornflower); font-weight: 500; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero__inner, .nila-band__grid, .orbital-wrap, .faq-grid { grid-template-columns: 1fr; }
+      .showcase__grid { grid-template-columns: 1fr 1fr; }
+      .showcase__aside { grid-column: 1 / -1; position: static; border-left: 0; border-top: var(--dash); padding: 24px 0 0; }
+      .pd-grid { grid-template-columns: 1fr; }
+      .pd-thumbs { flex-direction: row; }
+      .pd-thumb { width: 70px; }
+      .community__grid, .ing-grid, .error-404__mini, .vn-footer__grid { grid-template-columns: repeat(2, 1fr); }
+      .legal-grid { grid-template-columns: 1fr; }
+      .legal-nav { position: static; flex-direction: row; flex-wrap: wrap; }
+    }
+    @media (max-width: 767px) {
+      .vn-header__nav { display: none; }
+      .vn-wordmark { display: none; }
+      .vn-mobile-bar { display: flex; }
+      .showcase__grid, .shop-grid { grid-template-columns: 1fr; }
+      .shop-grid .p-card:nth-child(even) { margin-top: 0; }
+      .community__grid, .ing-grid, .error-404__mini, .vn-footer__grid { grid-template-columns: 1fr; }
+      .vn-footer { padding-bottom: 100px; }
+    }
+    /* Baddy fixes: no clipped cards or orbit nodes on phones, closed cart out of the tab order, checkout form */
+    html { overflow-x: clip; }
+    .shop-grid--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .shop-grid--trio .p-card { min-width: 0; }
+    .cart-backdrop { z-index: 95; }
+    .cart-drawer { z-index: 100; visibility: hidden; transition: transform 0.6s var(--ease), visibility 0s linear 0.6s; }
+    .cart-drawer.is-open { visibility: visible; transition: transform 0.6s var(--ease); }
+    .checkout-form { display: flex; flex-direction: column; gap: 10px; }
+    .checkout-form.is-empty .checkout-field { display: none; }
+    .checkout-label { font-size: 13px; color: var(--muted); }
+    .checkout-input {
+      width: 100%; padding: 13px 16px; border: var(--dash); border-radius: 999px;
+      font: inherit; font-size: 16px; color: var(--black); background: var(--white);
+    }
+    .checkout-input:focus { outline: 2px solid var(--cornflower); outline-offset: 2px; }
+    .checkout-input[aria-invalid="true"] { border-color: var(--persian); border-style: solid; }
+    .checkout-note { margin: 0; min-height: 1.2em; font-size: 13px; color: var(--persian); }
+    .checkout-note:empty { min-height: 0; }
+    .checkout-btn:disabled { opacity: 0.6; cursor: progress; }
+    @media (max-width: 767px) {
+      .shop-grid--trio { grid-template-columns: 1fr; }
+      .orbital-ring { width: min(calc(100% - 72px), 420px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating 4-point sky stars -->
+  <div class="sky-stars" id="skyStars" aria-hidden="true"></div>
+
+  <!-- Baddy Section: header -->
+  <header class="vn-header" data-baddy-section="header">
+    <nav class="vn-header__group vn-header__nav" aria-label="Основное меню" data-i18n-aria="ariaNav">
+      <a href="#/home" class="vn-nav-link" data-route="home" data-i18n="navHome">Главная</a>
+      <a href="#/story" class="vn-nav-link" data-route="story" data-i18n="navStory">История</a>
+      <a href="#/shop" class="vn-nav-link" data-route="shop" data-i18n="navShop">Каталог</a>
+    </nav>
+    <div class="vn-header__group">
+      <button type="button" class="vn-lang-btn" id="langToggle" aria-label="Сменить язык" data-i18n-aria="ariaLang">EN / RU</button>
+      <button type="button" class="vn-nav-link" id="openCartBtn" aria-label="Открыть корзину" data-i18n-aria="ariaOpenCart">
+        <span data-i18n="navCart">Корзина</span> (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Fixed Bottom-Left Brand Wordmark -->
+  <a href="#/home" class="vn-wordmark" data-baddy-text="brand-mark" aria-label="VELA NILA — главная" data-i18n-aria="ariaHome">
+    <span>vela nila</span>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z"/></svg>
+  </a>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="vn-mobile-bar" aria-label="Мобильное меню" data-i18n-aria="ariaMobileNav">
+    <a href="#/home" class="vn-nav-link" data-i18n="navHome">Главная</a>
+    <a href="#/shop" class="vn-nav-link" data-i18n="navShop">Каталог</a>
+    <a href="#/story" class="vn-nav-link" data-i18n="navStory">История</a>
+    <button type="button" class="vn-nav-link" id="mobileCartBtn" aria-label="Открыть корзину" data-i18n-aria="ariaOpenCart">
+      <span data-i18n="navCart">Корзина</span> (<span id="cartCountMobile">0</span>)
+    </button>
+  </nav>
+
+  <main id="app">
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section class="view" id="view-home">
+      <!-- Baddy Section: hero -->
+      <section class="hero" data-baddy-section="hero">
+        <img src="images/hero-silk-skin.jpg" alt="Сияющая кожа в голубом шёлке" data-i18n-alt="altHero" class="hero__bg" data-baddy-image="hero-image">
+        <div class="hero__scrim"></div>
+        <div class="container hero__inner">
+          <div>
+            <p class="t-body" style="color: var(--lavender); margin-bottom: 12px;" data-i18n="heroEyebrow">МАРОККАНСКИЙ РИТУАЛ BLUE NILA</p>
+            <h1 class="t-title t-title--xl" data-baddy-text="hero-headline" data-i18n="heroTitle">Ты сияешь уже сейчас.</h1>
+          </div>
+          <div class="hero__right">
+            <p class="t-body t-white" data-i18n="heroSub">Честный минимализм в уходе за телом — чистые ботанические текстуры, которыми хочется пользоваться каждый день.</p>
+            <a href="#/shop" class="btn-star btn-star--light" data-baddy-text="hero-cta">
+              <span aria-hidden="true">✦</span>
+              <span data-i18n="shopNow">В каталог</span>
+            </a>
+            <a href="#home-showcase" class="hero__scroll">
+              <span aria-hidden="true">↓</span>
+              <span data-i18n="scrollDown">Листайте вниз</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Baddy Section: showcase -->
+      <section class="showcase" id="home-showcase" data-baddy-section="showcase">
+        <div class="container showcase__grid">
+          <div id="homeFeaturedCards" style="display: contents;"></div>
+          <aside class="showcase__aside">
+            <h2 class="t-title t-title--md" data-baddy-text="editorial-quote" data-i18n="asideQuote">Одни дни быстрые. Другие — нет.</h2>
+            <p class="t-body t-muted" data-i18n="asideDesc">Формулы без визуального шума. Наведите на карточку, чтобы увидеть взбитую текстуру Blue Nila.</p>
+            <a href="#/shop" class="btn-dashed" data-i18n="exploreAll">Все 4 средства →</a>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Baddy Section: nila-story -->
+      <section class="nila-band" data-baddy-section="nila-story">
+        <div class="container nila-band__grid">
+          <div class="nila-band__media">
+            <img src="images/texture-blue-nila.jpg" alt="Взбитая текстура и пудра Blue Nila" data-i18n-alt="altNila" data-baddy-image="nila-image">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start;">
+            <p class="t-body" style="color: var(--lavender);" data-i18n="nilaTag">ШЕФШАУЭН • ЧИСТАЯ БОТАНИКА</p>
+            <h2 class="t-title t-title--lg" data-baddy-text="nila-heading" data-i18n="nilaHeading">Голубой секрет марокканской красоты для тихого утра.</h2>
+            <p class="t-body" style="color: var(--muted-light);" data-i18n="nilaBody">Минеральный индиго и масла холодного отжима успокаивают, выравнивают тон и увлажняют без тяжёлых силиконов.</p>
+            <a href="#/story" class="btn-star btn-star--light">
+              <span aria-hidden="true">✦</span>
+              <span data-i18n="learnMore">Подробнее</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Baddy Section: community -->
+      <section class="community" data-baddy-section="community">
+        <div class="container">
+          <div class="community__head">
+            <div>
+              <p class="t-body t-muted">#HonestRitual</p>
+              <h2 class="t-title t-title--md" data-i18n="communityTitle">Тихие моменты с Vela Nila</h2>
+            </div>
+            <a href="#/story" class="btn-dashed" data-i18n="readStory">Читать историю →</a>
+          </div>
+          <div class="community__grid">
+            <div class="ugc-card">
+              <img src="images/story-morocco-mask.jpg" alt="Ритуал ухода" data-i18n-alt="altUgc1">
+              <span class="ugc-card__handle">@amina.atlas</span>
+            </div>
+            <div class="ugc-card">
+              <img src="images/product-cream-jar.jpg" alt="Баночка Blue Nila" data-i18n-alt="altUgc2">
+              <span class="ugc-card__handle">@studio.sora</span>
+            </div>
+            <div class="ugc-card">
+              <img src="images/texture-blue-nila.jpg" alt="Мазок текстуры" data-i18n-alt="altUgc3">
+              <span class="ugc-card__handle">@nordic.skin</span>
+            </div>
+            <a href="#/shop" class="ugc-more">
+              <span class="t-title t-title--md">+</span>
+              <span class="t-body" data-i18n="seeMore">Смотреть всё</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. SHOP VIEW ==================== -->
+    <section class="view page-pad" id="view-shop" data-baddy-section="shop-grid">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <p class="t-body t-muted" data-i18n="shopEyebrow">КОЛЛЕКЦИЯ 01</p>
+            <h1 class="t-title t-title--lg" data-i18n="shopTitle">Создано на каждый день</h1>
+          </div>
+          <p class="t-body t-muted" data-i18n="shopHint">Наведите на карточку для просмотра макро-текстуры.</p>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PRODUCT DETAIL VIEW ==================== -->
+    <section class="view page-pad" id="view-product" data-baddy-section="product-detail">
+      <div class="container" id="productDetailRoot"></div>
+    </section>
+
+    <!-- ==================== 4. OUR STORY VIEW ==================== -->
+    <section class="view" id="view-story" data-baddy-section="our-story">
+      <div class="container story-hero">
+        <p class="t-body t-muted" data-i18n="storyTag">ЧЕСТНЫЙ МИНИМАЛИЗМ</p>
+        <h1 class="t-title t-title--xl" style="margin-top: 14px;" data-i18n="storyTitle">Меньше шума. Больше неба.</h1>
+        <div class="story-zoom-wrap" id="storyZoomBox">
+          <img src="images/hero-silk-skin.jpg" alt="Шёлк и кожа в сумерках" data-i18n-alt="altStory">
+        </div>
+      </div>
+
+      <!-- Splitting Text Band -->
+      <section class="split-band">
+        <div class="container">
+          <div class="split-words">
+            <span class="t-title t-title--xl split-word" id="splitLeft" data-i18n="rootedLeft">Корнями из</span>
+            <span class="t-title t-title--xl split-word" id="splitRight" data-i18n="rootedRight">Марокко</span>
+          </div>
+          <p class="t-body" style="max-width: 520px; margin: 24px auto 0; color: var(--lavender);" data-i18n="splitSub">Вдохновлено кобальтовыми стенами Шефшауэна и первыми минутами после заката.</p>
+        </div>
+      </section>
+
+      <!-- Orbital Ritual Ring & Scenario Switcher -->
+      <section class="orbital-sec">
+        <div class="container orbital-wrap">
+          <div class="orbital-ring" data-baddy-widget="orbital-ritual">
+            <a href="#/product/body-cream" class="orbit-node orbit-node--1" data-pname="body-cream" aria-label="Крем для тела Vela Nila"><img src="images/product-cream-jar.jpg" alt="Крем для тела Vela Nila"></a>
+            <a href="#/product/body-scrub" class="orbit-node orbit-node--2" data-pname="body-scrub" aria-label="Скраб для тела Vela Nila"><img src="images/texture-blue-nila.jpg" alt="Скраб для тела Vela Nila"></a>
+            <a href="#/product/nila-powder" class="orbit-node orbit-node--3" data-pname="nila-powder" aria-label="Чистая пудра Vela Nila"><img src="images/story-morocco-mask.jpg" alt="Чистая пудра Vela Nila"></a>
+            <a href="#/product/ritual-pouch" class="orbit-node orbit-node--4" data-pname="ritual-pouch" aria-label="Косметичка Vela Ritual"><img src="images/hero-silk-skin.jpg" alt="Косметичка Vela Ritual"></a>
+            <p class="t-title t-title--md" data-i18n="orbitalQuote">Ритуалы меняются вслед за погодой и временем дня.</p>
+          </div>
+          <div class="scenario-box">
+            <p class="t-body t-muted" data-i18n="scenarioLabel">СЦЕНАРИИ УХОДА</p>
+            <div class="scenario-tabs" id="scenarioTabs"></div>
+            <h2 class="t-title t-title--md" id="scenarioTitle"></h2>
+            <p class="t-body t-muted" id="scenarioText"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ 1-7 + Portrait -->
+      <section class="container faq-grid" data-baddy-section="faq" data-baddy-widget="faq-accordion">
+        <div class="faq-portrait">
+          <img src="images/story-morocco-mask.jpg" alt="Маска для лица Blue Nila" data-i18n-alt="altMask" data-baddy-image="story-portrait">
+        </div>
+        <div>
+          <h2 class="t-title t-title--lg" style="margin-bottom: 24px;" data-i18n="faqTitle">Частые вопросы</h2>
+          <div id="faqList"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 5. LEGAL VIEW ==================== -->
+    <section class="view page-pad" id="view-legal" data-baddy-section="legal">
+      <div class="container legal-grid">
+        <div class="legal-nav">
+          <button type="button" class="legal-link" data-doc="shipping" data-i18n="legShipping">Доставка и возврат</button>
+          <button type="button" class="legal-link" data-doc="privacy" data-i18n="legPrivacy">Политика конфиденциальности</button>
+          <button type="button" class="legal-link" data-doc="terms" data-i18n="legTerms">Условия использования</button>
+        </div>
+        <div></div>
+        <div id="legalContent"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 404 VIEW ==================== -->
+    <section class="view error-404" id="view-404">
+      <div class="container">
+        <h1 class="error-404__code">4<span style="color: var(--lavender);">✦</span>4</h1>
+        <p class="t-title t-title--md" style="margin-top: 16px;" data-i18n="errSub">Эту страницу мы не нашли, но нашли кое-что лучше.</p>
+        <div class="error-404__mini" id="errMiniGrid"></div>
+        <a href="#/shop" class="btn-star btn-star--light">
+          <span aria-hidden="true">✦</span>
+          <span data-i18n="shopProducts">Перейти в каталог</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Baddy Section: footer -->
+  <footer class="vn-footer" data-baddy-section="footer">
+    <div class="container vn-footer__grid">
+      <div>
+        <p class="t-title t-title--md">vela nila ✦</p>
+        <p class="t-body t-muted" style="margin-top: 12px;" data-i18n="footerTag">Спокойный ботанический уход родом из Марокко.</p>
+      </div>
+      <div>
+        <p class="t-body t-muted" data-i18n="footerProd">Продукты</p>
+        <div class="vn-footer__list">
+          <a href="#/product/body-cream" class="t-body" data-pname="body-cream">Крем для тела Vela Nila</a>
+          <a href="#/product/body-scrub" class="t-body" data-pname="body-scrub">Скраб для тела Vela Nila</a>
+          <a href="#/product/nila-powder" class="t-body" data-pname="nila-powder">Чистая пудра Vela Nila</a>
+          <a href="#/product/ritual-pouch" class="t-body" data-pname="ritual-pouch">Косметичка Vela Ritual</a>
+        </div>
+      </div>
+      <div>
+        <p class="t-body t-muted" data-i18n="footerPages">Страницы</p>
+        <div class="vn-footer__list">
+          <a href="#/home" class="t-body" data-i18n="navHome">Главная</a>
+          <a href="#/story" class="t-body" data-i18n="navStory">История</a>
+          <a href="#/legal/shipping" class="t-body" data-i18n="legShipping">Доставка и возврат</a>
+          <a href="#/legal/privacy" class="t-body" data-i18n="legPrivacy">Политика конфиденциальности</a>
+          <a href="#/legal/terms" class="t-body" data-i18n="legTerms">Условия использования</a>
+        </div>
+      </div>
+      <div>
+        <p class="t-body t-muted" data-i18n="footerContact">Контакты</p>
+        <div class="vn-footer__list">
+          <span class="t-body">care@velanila.studio</span>
+          <span class="t-body">@velanila</span>
+          <span class="t-body t-muted">© 2026 VELA // NILA</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer & Lavender Frosted Blur Backdrop -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" data-baddy-widget="cart-drawer" aria-label="Корзина" data-i18n-aria="ariaCart">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: var(--dash); padding-bottom: 16px;">
+      <p class="t-title t-title--md" data-i18n="cartTitle">Корзина</p>
+      <button type="button" id="closeCartBtn" aria-label="Закрыть корзину" data-i18n-aria="ariaCloseCart" style="font-size: 20px;">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div style="border-top: var(--dash); padding-top: 18px;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 14px;">
+        <span class="t-body t-muted" data-i18n="estTotal">Итого</span>
+        <span class="t-body" id="cartTotal">$0</span>
+      </div>
+      <form class="checkout-form is-empty" id="checkoutForm" novalidate data-lead-slot>
+        <label class="checkout-label checkout-field" for="checkoutEmail" data-i18n="emailLabel">Email для подтверждения заказа</label>
+        <input class="checkout-input checkout-field" id="checkoutEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required placeholder="you@example.com">
+        <p class="checkout-note" id="checkoutNote" role="status" aria-live="polite"></p>
+        <button type="submit" class="checkout-btn" id="checkoutBtn">
+          <span class="hl" data-i18n="proceedWord">Перейти</span> <span data-i18n="toCheckout">к оформлению</span>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Safe storage wrapper for sandboxed iframes */
+      var memStore = {};
+      function storeGet(k, fallback) {
+        try { var v = window.localStorage.getItem(k); return v !== null ? v : fallback; }
+        catch (e) { return k in memStore ? memStore[k] : fallback; }
+      }
+      function storeSet(k, v) {
+        memStore[k] = v;
+        try { window.localStorage.setItem(k, v); } catch (e) {}
+      }
+
+      var I18N = {
+        en: {
+          navHome: 'Home', navStory: 'Our story', navShop: 'Shop', navCart: 'Cart',
+          heroEyebrow: 'MOROCCAN BLUE NILA RITUAL',
+          heroTitle: 'You are luminous as you are.',
+          heroSub: "Body care built around honest minimalism — pure botanical textures you'll actually keep using.",
+          shopNow: 'Shop now', scrollDown: 'Scroll down',
+          asideQuote: "Some days are quick. Some aren't.",
+          asideDesc: 'Formulas stripped of visual noise. Hover any piece to reveal its whipped Blue Nila texture.',
+          exploreAll: 'Explore all 4 essentials →',
+          nilaTag: 'CHEFCHAOUEN • PURE BOTANICAL',
+          nilaHeading: 'A blue Moroccan beauty secret, refined for quiet mornings.',
+          nilaBody: 'Harvested mineral indigo meets cold-pressed botanicals to calm, brighten, and hydrate without synthetic heaviness.',
+          learnMore: 'Learn more',
+          communityTitle: 'Quiet moments with Vela Nila', readStory: 'Read our story →', seeMore: 'See more',
+          shopEyebrow: 'COLLECTION 01', shopTitle: 'Built for everyday use',
+          shopHint: 'Hover any card to reveal the macro texture.',
+          addToCart: 'Add to cart', pairWith: 'Pair with:',
+          goodToKnow: 'Good to know', application: 'Application', ingredients: 'Ingredients',
+          completeCollection: 'Complete the collection',
+          storyTag: 'HONEST MINIMALISM', storyTitle: 'Less noise. More sky.',
+          rootedLeft: 'Rooted in', rootedRight: 'Morocco',
+          splitSub: "Inspired by Chefchaouen's cobalt walls and the calm minutes right after sunset.",
+          orbitalQuote: 'Some rotate depending on weather or time.',
+          scenarioLabel: 'RITUAL SCENARIOS',
+          faqTitle: 'Frequently asked questions',
+          legShipping: 'Shipping & returns', legPrivacy: 'Privacy policy', legTerms: 'Terms & conditions',
+          errSub: "We couldn't find this page, but we found something better.",
+          shopProducts: 'Shop our products',
+          footerTag: 'Quiet botanical skincare rooted in Morocco.',
+          footerProd: 'Products', footerPages: 'Pages', footerContact: 'Contact',
+          cartTitle: 'Your Cart', cartEmpty: 'Your cart is quietly empty.',
+          estTotal: 'Estimated total', proceedWord: 'Proceed', toCheckout: 'to checkout',
+          remove: 'Remove', orderPlaced: "Thank you — we'll confirm your order by email ✦",
+          emailLabel: "Email for order confirmation",
+          emailErr: "Please enter a valid email.",
+          sending: "Sending…",
+          failed: "Not sent — please try again.",
+          productView: "Product view",
+          textureView: "Texture view",
+          decrease: "Decrease",
+          increase: "Increase",
+          ariaNav: "Main navigation",
+          ariaLang: "Switch language",
+          ariaOpenCart: "Open cart",
+          ariaHome: "VELA NILA home",
+          ariaMobileNav: "Mobile navigation",
+          ariaCart: "Shopping cart",
+          ariaCloseCart: "Close cart",
+          altHero: "Luminous skin in blue silk",
+          altNila: "Whipped Blue Nila texture and powder",
+          altUgc1: "Community ritual",
+          altUgc2: "Blue Nila jar",
+          altUgc3: "Texture swatch",
+          altStory: "Silk and twilight skin",
+          altMask: "Blue Nila facial mask",
+          docTitle: "VELA // NILA — Honest Minimalism Skincare"
+        },
+        ru: {
+          navHome: 'Главная', navStory: 'История', navShop: 'Каталог', navCart: 'Корзина',
+          heroEyebrow: 'МАРОККАНСКИЙ РИТУАЛ BLUE NILA',
+          heroTitle: 'Ты сияешь уже сейчас.',
+          heroSub: 'Честный минимализм в уходе за телом — чистые ботанические текстуры, которыми хочется пользоваться каждый день.',
+          shopNow: 'В каталог', scrollDown: 'Листайте вниз',
+          asideQuote: 'Одни дни быстрые. Другие — нет.',
+          asideDesc: 'Формулы без визуального шума. Наведите на карточку, чтобы увидеть взбитую текстуру Blue Nila.',
+          exploreAll: 'Все 4 средства →',
+          nilaTag: 'ШЕФШАУЭН • ЧИСТАЯ БОТАНИКА',
+          nilaHeading: 'Голубой секрет марокканской красоты для тихого утра.',
+          nilaBody: 'Минеральный индиго и масла холодного отжима успокаивают, выравнивают тон и увлажняют без тяжёлых силиконов.',
+          learnMore: 'Подробнее',
+          communityTitle: 'Тихие моменты с Vela Nila', readStory: 'Читать историю →', seeMore: 'Смотреть всё',
+          shopEyebrow: 'КОЛЛЕКЦИЯ 01', shopTitle: 'Создано на каждый день',
+          shopHint: 'Наведите на карточку для просмотра макро-текстуры.',
+          addToCart: 'В корзину', pairWith: 'Сочетается с:',
+          goodToKnow: 'Важно знать', application: 'Применение', ingredients: 'Ингредиенты',
+          completeCollection: 'Собрать коллекцию',
+          storyTag: 'ЧЕСТНЫЙ МИНИМАЛИЗМ', storyTitle: 'Меньше шума. Больше неба.',
+          rootedLeft: 'Корнями из', rootedRight: 'Марокко',
+          splitSub: 'Вдохновлено кобальтовыми стенами Шефшауэна и первыми минутами после заката.',
+          orbitalQuote: 'Ритуалы меняются вслед за погодой и временем дня.',
+          scenarioLabel: 'СЦЕНАРИИ УХОДА',
+          faqTitle: 'Частые вопросы',
+          legShipping: 'Доставка и возврат', legPrivacy: 'Политика конфиденциальности', legTerms: 'Условия использования',
+          errSub: 'Эту страницу мы не нашли, но нашли кое-что лучше.',
+          shopProducts: 'Перейти в каталог',
+          footerTag: 'Спокойный ботанический уход родом из Марокко.',
+          footerProd: 'Продукты', footerPages: 'Страницы', footerContact: 'Контакты',
+          cartTitle: 'Корзина', cartEmpty: 'В вашей корзине пока пусто.',
+          estTotal: 'Итого', proceedWord: 'Перейти', toCheckout: 'к оформлению',
+          remove: 'Удалить', orderPlaced: "Спасибо — подтвердим заказ по email ✦",
+          emailLabel: "Email для подтверждения заказа",
+          emailErr: "Введите корректный email.",
+          sending: "Отправляем…",
+          failed: "Не отправилось — попробуйте ещё раз.",
+          productView: "Фото продукта",
+          textureView: "Текстура",
+          decrease: "Меньше",
+          increase: "Больше",
+          ariaNav: "Основное меню",
+          ariaLang: "Сменить язык",
+          ariaOpenCart: "Открыть корзину",
+          ariaHome: "VELA NILA — главная",
+          ariaMobileNav: "Мобильное меню",
+          ariaCart: "Корзина",
+          ariaCloseCart: "Закрыть корзину",
+          altHero: "Сияющая кожа в голубом шёлке",
+          altNila: "Взбитая текстура и пудра Blue Nila",
+          altUgc1: "Ритуал ухода",
+          altUgc2: "Баночка Blue Nila",
+          altUgc3: "Мазок текстуры",
+          altStory: "Шёлк и кожа в сумерках",
+          altMask: "Маска для лица Blue Nila",
+          docTitle: "VELA // NILA — уход в духе честного минимализма"
+        }
+      };
+
+      var PRODUCTS = [
+        {
+          id: 'body-cream',
+          price: 48,
+          volume: '200 ml / 6.7 fl oz',
+          img: 'images/product-cream-jar.jpg',
+          texture: 'images/texture-blue-nila.jpg',
+          pairId: 'body-scrub',
+          name: { en: 'Vela Nila Body Cream', ru: 'Крем для тела Vela Nila' },
+          short: { en: 'Whipped botanical hydration with pure Blue Nila.', ru: 'Взбитое ботаническое увлажнение с чистой пудрой Blue Nila.' },
+          good: { en: 'Absorbs in 40 seconds with zero residue on silk or linen.', ru: 'Впитывается за 40 секунд и не оставляет следов на одежде.' },
+          apply: { en: 'Warm a pearl-sized scoop between palms and press onto damp skin.', ru: 'Разогрейте каплю крема в ладонях и нанесите на влажную кожу.' },
+          benefits: {
+            en: ['Deep 24h barrier lock', 'Brightens uneven tone', 'Zero synthetic dye', 'Calm twilight scent'],
+            ru: ['Увлажнение на 24 часа', 'Выравнивание тона кожи', 'Без синтетических красителей', 'Спокойный вечерний аромат']
+          }
+        },
+        {
+          id: 'body-scrub',
+          price: 44,
+          volume: '250 g / 8.8 oz',
+          img: 'images/texture-blue-nila.jpg',
+          texture: 'images/product-cream-jar.jpg',
+          pairId: 'body-cream',
+          name: { en: 'Vela Nila Body Scrub', ru: 'Скраб для тела Vela Nila' },
+          short: { en: 'Fine mineral polish infused with sweet almond oil.', ru: 'Деликатный минеральный пилинг с маслом сладкого миндаля.' },
+          good: { en: 'Melts into a milky emulsion on contact with warm water.', ru: 'При контакте с тёплой водой превращается в нежное молочко.' },
+          apply: { en: 'Massage gently in circular motions twice a week, then rinse.', ru: 'Массируйте влажную кожу круговыми движениями 2 раза в неделю.' },
+          benefits: {
+            en: ['Micro-fine mineral grains', 'Silky oil-to-milk rinse', 'Preps skin for cream', 'Soothes dry patches'],
+            ru: ['Микро-кристаллы без травм', 'Превращается в молочко', 'Готовит кожу к крему', 'Смягчает сухие участки']
+          }
+        },
+        {
+          id: 'nila-powder',
+          price: 38,
+          volume: '80 g / 2.8 oz',
+          img: 'images/story-morocco-mask.jpg',
+          texture: 'images/texture-blue-nila.jpg',
+          pairId: 'ritual-pouch',
+          name: { en: 'Vela Nila Pure Powder', ru: 'Чистая пудра Vela Nila' },
+          short: { en: 'Single-origin Moroccan indigo clay for custom masks.', ru: 'Аутентичная марокканская глина для домашних масок.' },
+          good: { en: '100% unblended mineral pigment sourced from cooperative harvests.', ru: '100% чистый минеральный пигмент прямого сбора.' },
+          apply: { en: 'Mix 1 tsp with rosewater or yogurt, leave 8 minutes, rinse.', ru: 'Смешайте 1 ч.л. с гидролатом розы, оставьте на 8 минут и смойте.' },
+          benefits: {
+            en: ['Visibly calms redness', 'Refines skin texture', 'Mixes with any hydrosol', '60+ rituals per jar'],
+            ru: ['Снимает покраснения', 'Выравнивает рельеф', 'Сочетается с любым тоником', 'Хватает на 60+ ритуалов']
+          }
+        },
+        {
+          id: 'ritual-pouch',
+          price: 54,
+          volume: 'Limited Object', volumeRu: 'Лимитированный аксессуар',
+          img: 'images/hero-silk-skin.jpg',
+          texture: 'images/product-cream-jar.jpg',
+          pairId: 'body-cream',
+          name: { en: 'The Vela Ritual Pouch', ru: 'Косметичка Vela Ritual' },
+          short: { en: 'Sculpted cobalt canvas pouch with star hardware.', ru: 'Структурная кобальтовая косметичка с фирменной звездой.' },
+          good: { en: 'Water-resistant lining tailored to fit all three jars upright.', ru: 'Влагостойкая подкладка вмещает все три баночки вертикально.' },
+          apply: { en: 'Spot clean with cool water and air dry flat.', ru: 'Протирайте прохладной водой и сушите в расправленном виде.' },
+          benefits: {
+            en: ['Cobalt water-repellent twill', 'Custom ✦ zipper pull', 'Fits full 3-step set', 'Zero-waste cotton dustbag'],
+            ru: ['Плотный водостойкий твил', 'Фурнитура со звездой ✦', 'Вмещает весь набор', 'Хлопковый пыльник']
+          }
+        }
+      ];
+
+      var INGREDIENTS = {
+        en: ['Blue Nila Indigo', 'Sweet Almond Oil', 'Shea Botanical Butter', 'Damask Rose Hydrosol'],
+        ru: ['Индиго Blue Nila', 'Масло сладкого миндаля', 'Масло ши', 'Гидролат дамасской розы']
+      };
+      var SCENARIOS = [
+        {
+          label: { en: 'Quick Morning', ru: 'Быстрое утро' },
+          title: { en: 'Some days are three minutes.', ru: 'Иногда есть всего три минуты.' },
+          text: { en: 'Press Body Cream onto towel-dried skin right after your shower — zero wait time before dressing.', ru: 'Нанесите крем сразу после душа на влажную кожу — не нужно ждать, пока впитается.' }
+        },
+        {
+          label: { en: 'Pure Powder', ru: 'Только пудра' },
+          title: { en: 'Some people only use the powder.', ru: 'Кто-то выбирает только пудру.' },
+          text: { en: 'A Sunday 8-minute Blue Nila mask restores clarity after long flights or city weeks.', ru: 'Воскресная 8-минутная маска из чистой пудры Blue Nila возвращает коже свежесть после перелётов.' }
+        },
+        {
+          label: { en: 'Full Twilight', ru: 'Вечерний ритуал' },
+          title: { en: 'Scrub, mask, then seal.', ru: 'Скраб, маска и питание.' },
+          text: { en: 'Layer all three formulas after sunset for deeply rested, luminous skin by morning.', ru: 'Последовательное нанесение всех трёх средств перед сном глубоко восстанавливает кожу.' }
+        }
+      ];
+
+      var FAQS = [
+        { q: { en: 'What is Moroccan Blue Nila?', ru: 'Что такое марокканская пудра Blue Nila?' }, a: { en: 'A natural mineral indigo clay traditionally used in southern Morocco to brighten and soothe skin.', ru: 'Природная минеральная глина индиго с юга Марокко, известная мягким осветляющим и успокаивающим действием.' } },
+        { q: { en: 'Will the blue cream stain my skin or clothes?', ru: 'Оставляет ли голубой крем следы на коже или одежде?' }, a: { en: 'No. Our whipped emulsion blends clear on contact and leaves zero pigment on fabrics.', ru: 'Нет. Взбитая эмульсия становится прозрачной при нанесении и не окрашивает ткань.' } },
+        { q: { en: 'Is it safe for sensitive skin?', ru: 'Подходит ли уход для чувствительной кожи?' }, a: { en: 'Yes, all formulas are free of parabens, silicones, and synthetic fragrance.', ru: 'Да, формулы не содержат парабенов, силиконов и синтетических отдушек.' } },
+        { q: { en: 'How often should I use the Body Scrub?', ru: 'Как часто использовать скраб?' }, a: { en: 'Two times a week is ideal for smooth texture without over-exfoliating.', ru: 'Достаточно 2 раз в неделю для гладкого рельефа без раздражения.' } },
+        { q: { en: 'Where do you ship?', ru: 'Куда вы доставляете заказы?' }, a: { en: 'Worldwide express delivery within 3–6 business days.', ru: 'Экспресс-доставка по всему миру за 3–6 рабочих дней.' } },
+        { q: { en: 'Are jars recyclable?', ru: 'Подлежат ли баночки переработке?' }, a: { en: 'Yes, heavy frosted glass jars are 100% recyclable and refill-friendly.', ru: 'Да, матовое стекло полностью перерабатывается.' } },
+        { q: { en: 'Can I return an unopened set?', ru: 'Можно ли вернуть закрытый набор?' }, a: { en: 'Yes, within 14 days of delivery in original sealed condition.', ru: 'Да, в течение 14 дней с момента получения при сохранении пломбы.' } }
+      ];
+
+      var LEGAL_DOCS = {
+        shipping: {
+          title: { en: 'Shipping & returns', ru: 'Доставка и возврат' },
+          sections: [
+            { h: { en: 'A. Dispatch & Transit', ru: 'A. Отправка и сроки' }, p: { en: 'Orders ship within 24 hours in insulated cobalt packaging. Express courier takes 3–6 business days.', ru: 'Заказы отправляются в течение 24 часов в защитной упаковке. Курьерская доставка занимает 3–6 дней.' } },
+            { h: { en: 'B. Returns & Exchanges', ru: 'B. Возврат и обмен' }, p: { en: 'Unopened items may be returned within 14 days via care@velanila.studio.', ru: 'Закрытые продукты можно вернуть в течение 14 дней через care@velanila.studio.' } }
+          ]
+        },
+        privacy: {
+          title: { en: 'Privacy policy', ru: 'Политика конфиденциальности' },
+          sections: [
+            { h: { en: 'A. Data Minimalism', ru: 'A. Минимум данных' }, p: { en: 'We collect only the contact details required to fulfill your order and never sell personal data.', ru: 'Мы собираем только контакты, нужные для доставки заказа, и не передаём данные третьим лицам.' } },
+            { h: { en: 'B. Local Preferences', ru: 'B. Локальные настройки' }, p: { en: 'Language and cart items stay locally in your browser.', ru: 'Язык интерфейса и корзина сохраняются локально в вашем браузере.' } }
+          ]
+        },
+        terms: {
+          title: { en: 'Terms & conditions', ru: 'Условия использования' },
+          sections: [
+            { h: { en: 'A. Product Use', ru: 'A. Использование продукции' }, p: { en: 'All Vela Nila formulations are for external cosmetic use only. Perform a patch test before first ritual.', ru: 'Средства предназначены только для наружного применения. Перед первым использованием проведите тест на сгибе локтя.' } },
+            { h: { en: 'B. Intellectual Property', ru: 'B. Авторские права' }, p: { en: 'All photography, star emblems, and editorial copy belong to VELA // NILA Studio.', ru: 'Все фотографии, символика и тексты принадлежат VELA // NILA Studio.' } }
+          ]
+        }
+      };
+
+      var state = {
+        lang: 'ru',
+        cart: [],
+        scenario: 0,
+        openFaq: 0
+      };
+      try {
+        var savedCart = storeGet('vn_cart', '[]');
+        state.cart = JSON.parse(savedCart);
+      } catch (e) { state.cart = []; }
+
+      function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
+
+      function applyI18n() {
+        document.documentElement.lang = state.lang;
+        document.title = t('docTitle');
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          el.textContent = t(el.getAttribute('data-i18n'));
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+          el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+        });
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+          el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
+        });
+        document.querySelectorAll('[data-pname]').forEach(function (el) {
+          var p = PRODUCTS.find(function (x) { return x.id === el.getAttribute('data-pname'); });
+          if (!p) return;
+          if (el.classList.contains('orbit-node')) {
+            el.setAttribute('aria-label', p.name[state.lang]);
+            var img = el.querySelector('img');
+            if (img) img.setAttribute('alt', p.name[state.lang]);
+          } else {
+            el.textContent = p.name[state.lang];
+          }
+        });
+        renderHomeFeatured();
+        renderShopGrid();
+        render404Mini();
+        renderStoryExtras();
+        renderCart();
+        var hash = window.location.hash || '#/home';
+        if (hash.indexOf('#/product/') === 0) renderProductDetail(hash.replace('#/product/', ''));
+        if (hash.indexOf('#/legal/') === 0) renderLegal(hash.replace('#/legal/', ''));
+      }
+
+      function cardHTML(p) {
+        return (
+          '<a href="#/product/' + p.id + '" class="p-card">' +
+            '<div class="p-card__media">' +
+              '<img src="' + p.img + '" alt="' + p.name[state.lang] + '" class="p-card__img">' +
+              '<img src="' + p.texture + '" alt="" class="p-card__texture" aria-hidden="true">' +
+            '</div>' +
+            '<div class="p-card__meta">' +
+              '<span class="t-body">' + p.name[state.lang] + '</span>' +
+              '<span class="t-body t-muted">$' + p.price + '</span>' +
+            '</div>' +
+            '<p class="t-body t-muted">' + p.short[state.lang] + '</p>' +
+          '</a>'
+        );
+      }
+
+      function renderHomeFeatured() {
+        var box = document.getElementById('homeFeaturedCards');
+        if (box) box.innerHTML = PRODUCTS.slice(0, 2).map(cardHTML).join('');
+      }
+
+      function renderShopGrid() {
+        var box = document.getElementById('shopGrid');
+        if (box) box.innerHTML = PRODUCTS.map(cardHTML).join('');
+      }
+
+      function renderProductDetail(id) {
+        var p = PRODUCTS.find(function (x) { return x.id === id; }) || PRODUCTS[0];
+        var pair = PRODUCTS.find(function (x) { return x.id === p.pairId; }) || PRODUCTS[1];
+        var others = PRODUCTS.filter(function (x) { return x.id !== p.id; }).slice(0, 3);
+        var letters = ['A.', 'B.', 'C.', 'D.'];
+        var root = document.getElementById('productDetailRoot');
+        if (!root) return;
+
+        root.innerHTML =
+          '<div class="pd-grid">' +
+            '<div class="pd-thumbs">' +
+              '<button type="button" class="pd-thumb is-active" data-src="' + p.img + '" aria-label="' + t('productView') + '"><img src="' + p.img + '" alt=""></button>' +
+              '<button type="button" class="pd-thumb" data-src="' + p.texture + '" aria-label="' + t('textureView') + '"><img src="' + p.texture + '" alt=""></button>' +
+            '</div>' +
+            '<div class="pd-main"><img id="pdMainImg" src="' + p.img + '" alt="' + p.name[state.lang] + '"></div>' +
+            '<div class="pd-info">' +
+              '<p class="t-body t-muted">' + (state.lang === 'ru' && p.volumeRu ? p.volumeRu : p.volume) + '</p>' +
+              '<h1 class="t-title t-title--lg">' + p.name[state.lang] + '</h1>' +
+              '<p class="t-title t-title--md">$' + p.price + '</p>' +
+              '<p class="t-body t-muted">' + p.short[state.lang] + '</p>' +
+              '<button type="button" class="btn-star" id="pdAddBtn" data-id="' + p.id + '"><span aria-hidden="true">✦</span><span>' + t('addToCart') + '</span></button>' +
+              '<div class="pd-pair">' +
+                '<div><p class="t-body t-muted">' + t('pairWith') + '</p><a href="#/product/' + pair.id + '" class="t-body">' + pair.name[state.lang] + ' ($' + pair.price + ') →</a></div>' +
+                '<button type="button" class="btn-dashed" data-quick-add="' + pair.id + '">+ ' + t('addToCart') + '</button>' +
+              '</div>' +
+              '<div class="pd-letters">' +
+                p.benefits[state.lang].map(function (b, i) {
+                  return '<div class="pd-letter-item"><span class="pd-badge">' + letters[i] + '</span><span class="t-body">' + b + '</span></div>';
+                }).join('') +
+              '</div>' +
+              '<div style="border-top: var(--dash); padding-top: 16px;">' +
+                '<p class="t-body" style="font-weight: 500;">' + t('goodToKnow') + '</p>' +
+                '<p class="t-body t-muted" style="margin-top: 6px;">' + p.good[state.lang] + '</p>' +
+                '<p class="t-body" style="font-weight: 500; margin-top: 16px;">' + t('application') + '</p>' +
+                '<p class="t-body t-muted" style="margin-top: 6px;">' + p.apply[state.lang] + '</p>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="padding: 56px 0; border-bottom: var(--dash);">' +
+            '<h2 class="t-title t-title--md">' + t('ingredients') + '</h2>' +
+            '<div class="ing-grid">' +
+              INGREDIENTS[state.lang].map(function (ing, idx) {
+                return '<div class="ing-card"><span class="pd-badge">' + letters[idx] + '</span><img src="' + (idx % 2 === 0 ? 'images/texture-blue-nila.jpg' : 'images/product-cream-jar.jpg') + '" alt="' + ing + '"><p class="t-body">' + ing + '</p></div>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div style="padding-top: 56px;">' +
+            '<h2 class="t-title t-title--md" style="margin-bottom: 28px;">' + t('completeCollection') + '</h2>' +
+            '<div class="shop-grid shop-grid--trio">' + others.map(cardHTML).join('') + '</div>' +
+          '</div>';
+
+        root.querySelectorAll('.pd-thumb').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            root.querySelectorAll('.pd-thumb').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            document.getElementById('pdMainImg').src = btn.getAttribute('data-src');
+          });
+        });
+        var addBtn = document.getElementById('pdAddBtn');
+        if (addBtn) addBtn.addEventListener('click', function () { addToCart(p.id); });
+        root.querySelectorAll('[data-quick-add]').forEach(function (btn) {
+          btn.addEventListener('click', function () { addToCart(btn.getAttribute('data-quick-add')); });
+        });
+      }
+
+      function renderStoryExtras() {
+        var tabs = document.getElementById('scenarioTabs');
+        var stTitle = document.getElementById('scenarioTitle');
+        var stText = document.getElementById('scenarioText');
+        if (tabs && stTitle && stText) {
+          tabs.innerHTML = SCENARIOS.map(function (s, idx) {
+            return '<button type="button" class="scenario-tab ' + (idx === state.scenario ? 'is-active' : '') + '" data-sc="' + idx + '">' + s.label[state.lang] + '</button>';
+          }).join('');
+          stTitle.textContent = SCENARIOS[state.scenario].title[state.lang];
+          stText.textContent = SCENARIOS[state.scenario].text[state.lang];
+          tabs.querySelectorAll('[data-sc]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              state.scenario = Number(b.getAttribute('data-sc'));
+              renderStoryExtras();
+            });
+          });
+        }
+        var faqBox = document.getElementById('faqList');
+        if (faqBox) {
+          faqBox.innerHTML = FAQS.map(function (item, i) {
+            return (
+              '<div class="faq-item ' + (i === state.openFaq ? 'is-open' : '') + '">' +
+                '<button type="button" class="faq-q" data-fq="' + i + '">' +
+                  '<span class="t-body"><span class="pd-badge">' + (i + 1) + '.</span> ' + item.q[state.lang] + '</span>' +
+                  '<span aria-hidden="true">' + (i === state.openFaq ? '−' : '+') + '</span>' +
+                '</button>' +
+                '<div class="faq-a"><p class="t-body t-muted">' + item.a[state.lang] + '</p></div>' +
+              '</div>'
+            );
+          }).join('');
+          faqBox.querySelectorAll('[data-fq]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var idx = Number(b.getAttribute('data-fq'));
+              state.openFaq = state.openFaq === idx ? -1 : idx;
+              renderStoryExtras();
+            });
+          });
+        }
+      }
+
+      function renderLegal(docKey) {
+        var doc = LEGAL_DOCS[docKey] || LEGAL_DOCS.shipping;
+        document.querySelectorAll('.legal-link').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-doc') === (LEGAL_DOCS[docKey] ? docKey : 'shipping'));
+        });
+        var box = document.getElementById('legalContent');
+        if (!box) return;
+        box.innerHTML =
+          '<h1 class="t-title t-title--lg" style="margin-bottom: 24px;">' + doc.title[state.lang] + '</h1>' +
+          doc.sections.map(function (s) {
+            return '<div class="legal-block"><p class="t-body" style="font-weight: 500; margin-bottom: 8px;">' + s.h[state.lang] + '</p><p class="t-body t-muted">' + s.p[state.lang] + '</p></div>';
+          }).join('');
+      }
+
+      function render404Mini() {
+        var box = document.getElementById('errMiniGrid');
+        if (!box) return;
+        box.innerHTML = PRODUCTS.map(function (p) {
+          return '<a href="#/product/' + p.id + '" class="mini-card"><img src="' + p.img + '" alt="' + p.name[state.lang] + '"><span class="t-body">' + p.name[state.lang] + '</span></a>';
+        }).join('');
+      }
+
+      /* Cart Logic */
+      function saveCart() { storeSet('vn_cart', JSON.stringify(state.cart)); }
+      function addToCart(id) {
+        var item = state.cart.find(function (c) { return c.id === id; });
+        if (item) item.qty += 1;
+        else state.cart.push({ id: id, qty: 1 });
+        saveCart();
+        renderCart();
+        openCart();
+      }
+      function updateQty(id, delta) {
+        state.cart = state.cart.map(function (c) {
+          return c.id === id ? { id: c.id, qty: c.qty + delta } : c;
+        }).filter(function (c) { return c.qty > 0; });
+        saveCart();
+        renderCart();
+      }
+      function renderCart() {
+        var totalQty = state.cart.reduce(function (s, c) { return s + c.qty; }, 0);
+        document.getElementById('cartCount').textContent = totalQty;
+        document.getElementById('cartCountMobile').textContent = totalQty;
+        var list = document.getElementById('cartItems');
+        var totalEl = document.getElementById('cartTotal');
+        var checkoutForm = document.getElementById('checkoutForm');
+        if (checkoutForm) checkoutForm.classList.toggle('is-empty', !state.cart.length);
+        if (!state.cart.length) {
+          list.innerHTML = '<div style="text-align: center; padding: 64px 0;"><p class="t-body t-muted" style="margin-bottom: 18px;">' + t('cartEmpty') + '</p><a href="#/shop" class="btn-dashed" id="emptyShopLink">' + t('shopProducts') + '</a></div>';
+          totalEl.textContent = '$0';
+          var link = document.getElementById('emptyShopLink');
+          if (link) link.addEventListener('click', closeCart);
+          return;
+        }
+        var sum = 0;
+        list.innerHTML = state.cart.map(function (c) {
+          var p = PRODUCTS.find(function (x) { return x.id === c.id; }) || PRODUCTS[0];
+          sum += p.price * c.qty;
+          return (
+            '<div class="cart-row">' +
+              '<img src="' + p.img + '" alt="' + p.name[state.lang] + '">' +
+              '<div>' +
+                '<p class="t-body">' + p.name[state.lang] + '</p>' +
+                '<p class="t-body t-muted">$' + p.price + '</p>' +
+                '<div class="qty-box" style="margin-top: 8px;">' +
+                  '<button type="button" data-qminus="' + p.id + '" aria-label="' + t('decrease') + '">−</button>' +
+                  '<span class="t-body">' + c.qty + '</span>' +
+                  '<button type="button" data-qplus="' + p.id + '" aria-label="' + t('increase') + '">+</button>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="t-body t-muted" data-qdel="' + p.id + '">' + t('remove') + '</button>' +
+            '</div>'
+          );
+        }).join('');
+        totalEl.textContent = '$' + sum;
+        list.querySelectorAll('[data-qminus]').forEach(function (b) { b.addEventListener('click', function () { updateQty(b.getAttribute('data-qminus'), -1); }); });
+        list.querySelectorAll('[data-qplus]').forEach(function (b) { b.addEventListener('click', function () { updateQty(b.getAttribute('data-qplus'), 1); }); });
+        list.querySelectorAll('[data-qdel]').forEach(function (b) { b.addEventListener('click', function () { updateQty(b.getAttribute('data-qdel'), -999); }); });
+      }
+      var cartReturn = null;
+      function openCart() {
+        var drawer = document.getElementById('cartDrawer');
+        if (!drawer.classList.contains('is-open')) cartReturn = document.activeElement;
+        document.getElementById('cartBackdrop').classList.add('is-open');
+        drawer.classList.add('is-open');
+        var close = document.getElementById('closeCartBtn');
+        if (close) close.focus({ preventScroll: true });
+      }
+      function closeCart() {
+        var drawer = document.getElementById('cartDrawer');
+        var wasOpen = drawer.classList.contains('is-open');
+        document.getElementById('cartBackdrop').classList.remove('is-open');
+        drawer.classList.remove('is-open');
+        if (wasOpen && cartReturn && document.contains(cartReturn) && cartReturn.focus) cartReturn.focus({ preventScroll: true });
+        cartReturn = null;
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && document.getElementById('cartDrawer').classList.contains('is-open')) closeCart();
+      });
+
+      /* Hash Router */
+      function route() {
+        var hash = window.location.hash || '#/home';
+        document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('is-active'); });
+        document.querySelectorAll('.vn-nav-link[data-route]').forEach(function (a) { a.classList.remove('is-active'); });
+
+        var target = 'view-404';
+        if (hash === '#/home' || hash === '#' || hash === '') {
+          target = 'view-home';
+          document.querySelector('[data-route="home"]').classList.add('is-active');
+        } else if (hash === '#/shop') {
+          target = 'view-shop';
+          document.querySelector('[data-route="shop"]').classList.add('is-active');
+        } else if (hash.indexOf('#/product/') === 0) {
+          target = 'view-product';
+          renderProductDetail(hash.replace('#/product/', ''));
+        } else if (hash === '#/story') {
+          target = 'view-story';
+          document.querySelector('[data-route="story"]').classList.add('is-active');
+        } else if (hash.indexOf('#/legal/') === 0) {
+          target = 'view-legal';
+          renderLegal(hash.replace('#/legal/', ''));
+        }
+        document.getElementById(target).classList.add('is-active');
+        window.scrollTo(0, 0);
+      }
+
+      /* Floating 4-point viewport stars */
+      function initStars() {
+        var wrap = document.getElementById('skyStars');
+        if (!wrap) return;
+        var svgStar = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z"/></svg>';
+        var stars = [];
+        for (var i = 0; i < 6; i++) {
+          var el = document.createElement('div');
+          el.className = 'sky-star';
+          el.innerHTML = svgStar;
+          el.style.left = (12 + i * 15) + '%';
+          el.style.top = (15 + (i % 3) * 26) + '%';
+          wrap.appendChild(el);
+          stars.push(el);
+        }
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setInterval(function () {
+            stars.forEach(function (s) {
+              var dx = (Math.random() - 0.5) * 140;
+              var dy = (Math.random() - 0.5) * 140;
+              s.style.transform = 'translate(' + dx.toFixed(0) + 'px,' + dy.toFixed(0) + 'px)';
+              s.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+            });
+          }, 4500);
+        }
+      }
+
+      /* Scroll-driven Zoom-in & Splitting Text on Our Story */
+      function initStoryScroll() {
+        window.addEventListener('scroll', function () {
+          if (!document.getElementById('view-story').classList.contains('is-active')) return;
+          var y = window.scrollY || 0;
+          var zoom = document.getElementById('storyZoomBox');
+          if (zoom) {
+            var w = Math.min(100, 58 + y * 0.14);
+            zoom.style.width = w + '%';
+          }
+          var l = document.getElementById('splitLeft');
+          var r = document.getElementById('splitRight');
+          if (l && r) {
+            var shift = Math.min(90, Math.max(0, (y - 300) * 0.18));
+            l.style.transform = 'translateX(-' + shift + 'px)';
+            r.style.transform = 'translateX(' + shift + 'px)';
+          }
+        }, { passive: true });
+      }
+
+      /* Event bindings */
+      document.getElementById('langToggle').addEventListener('click', function () {
+        state.lang = state.lang === 'en' ? 'ru' : 'en';
+        storeSet('vn_lang', state.lang);
+        applyI18n();
+      });
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('mobileCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+      function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+      /* Lead contract v1: in an exported site window.siteLead posts the order request to the owner; without it the page keeps its local reply. */
+      function sendLead(form, fields, done) {
+        var button = document.getElementById('checkoutBtn');
+        var note = document.getElementById('checkoutNote');
+        var sending = typeof window.siteLead === 'function' ? window.siteLead(form, fields) : null;
+        if (!sending) { done(); return; }
+        button.disabled = true;
+        note.textContent = t('sending');
+        sending.then(done, function () { note.textContent = t('failed'); })
+          .then(function () { button.disabled = false; });
+      }
+      document.getElementById('checkoutEmail').addEventListener('input', function () {
+        if (this.getAttribute('aria-invalid') !== 'true') return;
+        this.setAttribute('aria-invalid', 'false');
+        document.getElementById('checkoutNote').textContent = '';
+      });
+      document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!state.cart.length) return;
+        var f = e.currentTarget;
+        var input = document.getElementById('checkoutEmail');
+        var note = document.getElementById('checkoutNote');
+        var email = input.value.trim();
+        if (!validEmail(email)) {
+          input.setAttribute('aria-invalid', 'true');
+          note.textContent = t('emailErr');
+          input.focus();
+          return;
+        }
+        input.setAttribute('aria-invalid', 'false');
+        note.textContent = '';
+        var sum = 0;
+        var lines = state.cart.map(function (c) {
+          var p = PRODUCTS.find(function (x) { return x.id === c.id; }) || PRODUCTS[0];
+          sum += p.price * c.qty;
+          return p.name[state.lang] + ' × ' + c.qty + ' — $' + (p.price * c.qty);
+        });
+        sendLead(f,{contact:email,order:lines.join('; '),total:'$'+sum}, function () {
+          state.cart = [];
+          saveCart();
+          renderCart();
+          f.reset();
+          note.textContent = '';
+          document.getElementById('cartItems').innerHTML = '<p class="t-body" style="padding: 40px 0; text-align: center;">' + t('orderPlaced') + '</p>';
+        });
+      });
+      document.querySelectorAll('.legal-link').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          window.location.hash = '#/legal/' + btn.getAttribute('data-doc');
+        });
+      });
+
+      window.addEventListener('hashchange', route);
+      applyI18n();
+      route();
+      initStars();
+      initStoryScroll();
+    })();
+  </script>
+</body>
+</html>

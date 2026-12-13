@@ -1,21 +1,24 @@
-// Смоук однофайловых шаблонов (недвижимость: UrbanKey, FORMA PROPERTY, SOLA; мероприятия: SOLSTICE // PULSE): одна страница,
-// фото — локальные WebP, шрифты встроены (без внешних запросов), русская и английская версии,
+// Смоук однофайловых шаблонов (недвижимость: UrbanKey, FORMA PROPERTY, SOLA; мероприятия: SOLSTICE // PULSE;
+// магазин: VELA // NILA): одна страница, фото — локальные WebP (у VELA // NILA — JPEG из пакета), шрифты встроены (без внешних запросов), русская и английская версии,
 // заявка подключена к Lead contract v1 только в экспорте.
 import { describe, expect, it } from 'vitest';
 import { renderDocument, TEMPLATES } from '../src/core';
 import { exportSite } from '../src/export';
 import '../src/catalogue';
-import { ESTATE_IDS, ESTATES } from '../src/catalogue/estates/specs';
+import { ESTATE_IDS, ESTATES, type EstateSpec } from '../src/catalogue/estates/specs';
 
 const template = (id: string) => TEMPLATES.find((t) => t.id === id)!;
+const CATEGORY: Record<string, string> = { 'solstice-pulse': 'events', 'vela-nila': 'ecommerce' };
+const PHOTOS: Record<string, number> = { 'solstice-pulse': 6, 'vela-nila': 4 };
 
 describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
-  const spec = ESTATES[id];
+  const spec: EstateSpec = ESTATES[id];
+  const cover = `/assets/img/${id}-${spec.photos?.cover ?? 'cover'}.${spec.photos?.ext ?? 'webp'}`;
   const site = template(id).build({ locales: ['ru', 'en'] });
   const page = site.pages[0]!;
 
   it('каталог: категория из спецификации, форма заявки из контракта', () => {
-    expect(template(id).category).toBe(id === 'solstice-pulse' ? 'events' : 'realestate');
+    expect(template(id).category).toBe(CATEGORY[id] ?? 'realestate');
     expect(template(id).lead?.formId).toBe(spec.form.id);
     expect(site.forms?.map((f) => f.id)).toEqual([spec.form.id]);
   });
@@ -25,19 +28,21 @@ describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
     expect(page.sections[0]?.variant).toBe(id);
     expect(site.layout.header).toBeNull();
     expect(site.layout.footer).toBeNull();
-    expect(site.assets.filter((a) => a.path.startsWith(`/assets/img/${id}-`))).toHaveLength(id === 'solstice-pulse' ? 6 : 3);
+    expect(site.assets.filter((a) => a.path.startsWith(`/assets/img/${id}-`))).toHaveLength(PHOTOS[id] ?? 3);
+    expect(site.seo.ogImage).toBe(cover);
+    expect(site.assets.find((a) => a.path === cover)?.mime).toBe(spec.photos?.ext === 'jpg' ? 'image/jpeg' : 'image/webp');
   });
 
   it('render: язык страницы, локальные фото, без внешних шрифтов и CDN', () => {
     const en = renderDocument(site, page, { target: 'html', locale: 'en' });
     const ru = renderDocument(site, page, { target: 'html', locale: 'ru' });
     for (const html of [en, ru]) {
-      expect(html).toContain(`/assets/img/${id}-cover.webp`);
+      expect(html).toContain(cover);
       expect(html).not.toMatch(/fonts\.(googleapis|gstatic)|cdn\.|unpkg\.com|data-lead-slot|baddyy/);
     }
     expect(en).toContain('lang="en"');
     expect(ru).toContain('lang="ru"');
-    expect(ru).toMatch(/Отправить|Записаться|Запросить|Начать разговор|Заказать билеты/);
+    expect(ru).toMatch(/Отправить|Записаться|Запросить|Начать разговор|Заказать билеты|к оформлению/);
   });
 
   it('export php: форма помечена data-lead, поля формы совпадают с контрактом', () => {

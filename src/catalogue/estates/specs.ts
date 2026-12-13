@@ -1,17 +1,20 @@
-// Catalogue facts of the single-file templates (real estate, plus the SOLSTICE // PULSE festival in Events):
+// Catalogue facts of the single-file templates (real estate, the SOLSTICE // PULSE festival in Events and the
+// VELA // NILA shop in E-commerce):
 // English first, Russian second in every pair.
 type Pair = readonly [string, string];
 type Field = readonly [name: string, type: 'text' | 'textarea' | 'email', label: Pair, required: boolean, maxLength: number];
 
 export interface EstateSpec {
   name: string;
-  category: 'realestate' | 'events';
+  category: 'realestate' | 'events' | 'ecommerce';
   summary: Pair;
   title: Pair;
   description: Pair;
   address: string;
   colors: Record<'background' | 'surface' | 'text' | 'primary' | 'accent' | 'secondary' | 'muted', string>;
   form: { id: string; submit: Pair; success: Pair; fields: readonly Field[] };
+  /** Photo files: WebP with a `cover` key unless the template ships its own JPEGs. */
+  photos?: { ext: 'jpg'; cover: string };
 }
 
 const name: Field = ['name', 'text', ['Name', 'Имя'], true, 100];
@@ -90,6 +93,26 @@ export const ESTATES = {
       fields: [['contact', 'email', ['Email', 'Email'], true, 160], ['request', 'text', ['Request', 'Запрос'], false, 40],
         ['pass', 'text', ['Pass type', 'Тип билета'], false, 40], ['quantity', 'text', ['Quantity', 'Количество'], false, 4],
         ['total', 'text', ['Order total', 'Сумма заказа'], false, 20], ['wristband', 'text', ['Wristband', 'Браслет'], false, 80]],
+    },
+  },
+  'vela-nila': {
+    name: 'VELA // NILA',
+    category: 'ecommerce',
+    summary: ['Botanical skincare shop: a home page with a texture-reveal showcase, a four-product catalogue, product pages with pairings and ingredients, a brand story with ritual scenarios and FAQ, legal pages, and a cart drawer that sends order requests.',
+      'Магазин ботанической косметики: главная с витриной текстур, каталог из четырёх средств, карточки товаров с сочетаниями и составом, история бренда со сценариями ухода и FAQ, правовые страницы и корзина с заявкой на заказ.'],
+    title: ['VELA // NILA — Honest Minimalism Skincare', 'VELA // NILA — уход в духе честного минимализма'],
+    description: ['VELA // NILA — botanical body care with Moroccan Blue Nila: four essentials, product pages, a cart and order requests.',
+      'VELA // NILA — ботанический уход за телом с марокканской пудрой Blue Nila: четыре средства, карточки товаров, корзина и заявка на заказ.'],
+    address: 'Morocco',
+    colors: { background: '#FFFFFF', surface: '#F2F2F2', text: '#000000', primary: '#243DBE', accent: '#668AFF', secondary: '#BFC9FF', muted: '#5C5C5C' },
+    // The package ships its photos as JPEGs referenced from manifest.json; they keep their names (cover = hero).
+    photos: { ext: 'jpg', cover: 'hero-silk-skin' },
+    form: {
+      id: 'order-request', submit: ['Proceed to checkout', 'Перейти к оформлению'],
+      success: ['Thank you — we’ll confirm your order by email.', 'Спасибо — подтвердим заказ по email.'],
+      // The cart drawer sends the basket: items with quantities and the total.
+      fields: [['contact', 'email', ['Email', 'Email'], true, 160], ['order', 'textarea', ['Order', 'Заказ'], true, 2000],
+        ['total', 'text', ['Order total', 'Сумма заказа'], true, 20]],
     },
   },
 } satisfies Record<string, EstateSpec>;

@@ -10,7 +10,8 @@ import { previewPhotos } from '../preview-photos';
  *
  * - Language: the page for the section's locale; English text is baked in, Russian is the authored source. The page's
  *   own EN/RU toggle switches in place both ways.
- * - Photos: `images/<key>.webp` → `/assets/img/<id>-<key>.webp` (bytes in site.assets); the editor preview gets data URIs.
+ * - Photos: `images/<key>.webp` (or `.jpg` for a template that ships JPEGs) → `/assets/img/<id>-<key>.<ext>` (bytes in
+ *   site.assets); the editor preview gets data URIs.
  * - Forms marked `data-lead-slot` get the lead contract attributes and hidden inputs in an export (PHP / static HTML);
  *   the page script sends them with window.siteLead. In the preview there is no binding and the page keeps its local reply.
  */
@@ -20,7 +21,7 @@ export function localiseEstatePhotos(id: string, html: string): string {
 
 export interface EstatePages { en: string; ru: string }
 
-export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: EstatePages, photoKeys: readonly string[], formId: string, leadClient: string) {
+export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: EstatePages, photoKeys: readonly string[], formId: string, leadClient: string, photoExt: 'webp' | 'jpg' = 'webp') {
   const split = (page: string) => {
     const html = localiseEstatePhotos(id, page);
     return {
@@ -33,7 +34,7 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
   const trusted = raw as (s: string) => VNode;
   return function renderEstateSection(_section: Section, ctx: RenderCtx): VNode {
     const { style, body } = ctx.locale === 'ru' ? parts.ru : parts.en;
-    const photos = previewPhotos(id, photoKeys, ctx);
+    const photos = previewPhotos(id, photoKeys, ctx, photoExt);
     const lead = ctx.lead(formId);
     const markup = lead
       ? body.replaceAll(' data-lead-slot>', Object.entries(lead.attrs).map(([k, v]) => ` ${k}="${escapeHtml(v)}"`).join('') + '>' + toHtml(lead.hidden))
