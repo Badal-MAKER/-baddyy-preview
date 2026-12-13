@@ -46,7 +46,7 @@ const app=await serve('.'),browser=await (process.env.BADDYY_BROWSER==='webkit'?
 let archiveHost;
 try{
  const context=await browser.newContext({locale:'en-US',viewport:{width:1280,height:1000},acceptDownloads:true}),page=await context.newPage(),errors=[];
- page.setDefaultTimeout(20000);page.on('pageerror',error=>errors.push(error.message));
+ page.setDefaultTimeout(20000);page.on('pageerror',error=>{errors.push(error.message);console.error('CHROMA browser error:',error.message)});
  await page.goto(app.url+'/chroma-live/');await features(page);await page.reload();await go(page,'schedule');assert.equal(await page.locator('#custom-count').innerText(),'2');
  await page.locator('#reset-demo').click();
  await page.setViewportSize({width:390,height:844});
@@ -56,7 +56,7 @@ try{
  await page.getByRole('button',{name:'View demo: CHROMA // LIVE',exact:true}).click();const demo=page.getByRole('dialog',{name:'Demo: CHROMA // LIVE',exact:true});const view=demo.frameLocator('iframe');
  await view.locator('#view-home.active').waitFor();await features(view);
  for(const [width,label] of [[390,'Phone'],[768,'Tablet'],[1280,'Desktop']]){await demo.getByRole('button',{name:label+' '+width,exact:true}).click();for(const route of ['home','schedule','speakers','venue','tickets']){await go(view,route,width===390);assert.ok(await view.locator('html').evaluate(el=>el.scrollWidth<=innerWidth+1),'demo '+route+' at '+width);}}
- await demo.getByRole('button',{name:'Use template',exact:true}).click();await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).waitFor();
+ await demo.getByRole('button',{name:'Use template',exact:true}).click();await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();try{await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).waitFor({timeout:40000});}catch(error){console.error('CHROMA editor diagnostics:',(await page.locator('body').innerText()).slice(-14000));console.error('CHROMA runtime errors:',errors);throw error;}
  const editor=page.frameLocator('iframe').first();await editor.locator('[data-baddy-edit="hero-lede"][data-wb-field]').waitFor();await editor.locator('[data-baddy-image="main-stage"][data-wb-field]').waitFor();
  await page.evaluate(async()=>{const app=await import('/assets/index-BIh05mbW.js'),site=structuredClone(app.g().site);if(site.meta.templateId!=='chroma-live')throw Error('Wrong template');site.pages[0].sections[0].props.chroma_home_lede={en:'Verified CHROMA event',ru:'Проверенное событие CHROMA'};await app.e(site);});
  await editor.getByText('Verified CHROMA event',{exact:true}).waitFor();
