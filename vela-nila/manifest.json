@@ -1,0 +1,31 @@
+{
+  "name": "VELA // NILA",
+  "slug": "vela-nila",
+  "category": "ecommerce",
+  "version": "1.0.0",
+  "description": "Honest minimalism skincare e-commerce template inspired by Moroccan Blue Nila botanical rituals, featuring atmospheric twilight gradients, floating stars, orbital storytelling, and a frosted-lavender cart drawer.",
+  "languages": ["en", "ru"],
+  "defaultLanguage": "en",
+  "pages": [
+    { "id": "home", "hash": "#/home", "title": { "en": "Home", "ru": "Главная" } },
+    { "id": "shop", "hash": "#/shop", "title": { "en": "Shop", "ru": "Каталог" } },
+    { "id": "product", "hash": "#/product/body-cream", "title": { "en": "Product", "ru": "Товар" } },
+    { "id": "story", "hash": "#/story", "title": { "en": "Our Story", "ru": "Наша история" } },
+    { "id": "legal", "hash": "#/legal/shipping", "title": { "en": "Legal & Care", "ru": "Условия и доставка" } },
+    { "id": "404", "hash": "#/404", "title": { "en": "404", "ru": "404" } }
+  ],
+  "palette": {
+    "white": "#FFFFFF",
+    "lightGrey": "#F2F2F2",
+    "black": "#000000",
+    "lavenderBlue": "#BFC9FF",
+    "cornflowerBlue": "#668AFF",
+    "persianBlue": "#243DBE"
+  },
+  "assets": [
+    "images/hero-silk-skin.jpg",
+    "images/product-cream-jar.jpg",
+    "images/texture-blue-nila.jpg",
+    "images/story-morocco-mask.jpg"
+  ]
+}

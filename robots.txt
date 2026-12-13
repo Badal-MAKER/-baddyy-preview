@@ -19,6 +19,7 @@ Disallow: /solaris-riviera/
 Disallow: /solstice-pulse/
 Disallow: /sprint/
 Disallow: /urbankey/
+Disallow: /vela-nila/
 Disallow: /vibe-cart/
 Disallow: /examples/
 
