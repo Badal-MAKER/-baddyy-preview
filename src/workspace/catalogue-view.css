@@ -164,49 +164,6 @@
   }
 }
 
-/* Подвал «Бенто» (вариант A): строка бренда, пять цветных плиток «Сияния» — по одной на раздел, ссылки раскрываются чипсами. */
-.baddyy-footer { margin-top:8px; padding:24px max(5vw,16px) calc(18px + env(safe-area-inset-bottom)); color:#0b0d12; background:#f6fafd; border-top:1px solid #0c14281a; }
-.baddyy-footer > * { max-width:72rem; margin-inline:auto; }
-.baddyy-footer a { color:inherit; text-decoration:none; }
-.baddyy-footer :is(a, button):focus-visible { outline:2px solid #0b0d12; outline-offset:3px; }
-.baddyy-footer-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
-.baddyy-footer-head p { margin:0; }
-.baddyy-footer-word { font-size:30px; font-weight:800; letter-spacing:-.05em; line-height:1; }
-.baddyy-footer-tag { font-size:13px; line-height:1.35; color:#2a3342; }
-.baddyy-footer-social { display:grid; place-items:center; flex:none; width:44px; height:44px; margin-left:auto; border-radius:50%; background:#0b0d12; color:#fff !important; transition:background .2s; }
-.baddyy-footer-social:hover { background:#2a2e38; }
-.baddyy-footer-tiles { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
-.baddyy-footer-tile {
-  position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:12px; min-height:88px; padding:13px 14px;
-  border:0; border-radius:18px; color:#0b0d12; font:inherit; text-align:left; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease;
-}
-.baddyy-footer-tile:hover { transform:translateY(-2px); box-shadow:0 12px 24px -18px #1e3c7899; }
-.baddyy-footer-tile::after { content:"↗"; position:absolute; top:11px; right:13px; font-size:16px; line-height:1; transition:transform .2s ease; }
-.baddyy-footer-tile[aria-expanded="true"]::after { content:"×"; font-size:20px; top:9px; }
-.baddyy-footer-tile[aria-expanded="true"] { box-shadow:inset 0 0 0 2px #0b0d12; }
-.baddyy-footer-tile-title { padding-right:20px; font-size:16px; font-weight:650; }
-.baddyy-footer-tile-count { font-size:13px; color:#1c2431; }
-.baddyy-footer-tile[data-group="product"] { background:linear-gradient(140deg,#85bbee,#a3ced8); }
-.baddyy-footer-tile[data-group="solutions"] { background:linear-gradient(140deg,#bde7b3,#c4f29a); }
-.baddyy-footer-tile[data-group="resources"] { background:linear-gradient(140deg,#95bef0,#bde7b3); }
-.baddyy-footer-tile[data-group="support"] { background:linear-gradient(140deg,#c4f29a,#e7f7c8); }
-.baddyy-footer-tile[data-group="company"] { grid-column:1 / -1; min-height:64px; background:linear-gradient(90deg,#a3ced8,#85bbee 60%,#95bef0); }
-.baddyy-footer-sheet { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:12px; list-style:none; border-radius:18px; background:#fff; box-shadow:inset 0 0 0 1px #0c14281a; }
-.baddyy-footer-sheet a { display:inline-flex; align-items:center; min-height:36px; padding:0 13px; border-radius:999px; background:#eef4fb; font-size:14px; color:#1c2431; }
-.baddyy-footer-sheet a:hover { background:#dfeaf7; }
-.baddyy-footer-base { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 16px; margin-top:16px; }
-.baddyy-footer-legal { display:flex; flex-wrap:wrap; gap:0 16px; margin:0; padding:0; list-style:none; }
-.baddyy-footer-legal a { display:inline-block; padding:6px 0; font-size:13px; color:#2a3342; text-decoration:underline; text-underline-offset:3px; }
-.baddyy-footer-copy { margin:0; font-size:13px; color:#4a4e63; }
-@media (prefers-reduced-motion:reduce) { .baddyy-footer-tile, .baddyy-footer-tile::after, .baddyy-footer-social { transition:none; } .baddyy-footer-tile:hover { transform:none; } }
-@media (min-width:820px) {
-  .baddyy-footer { margin-top:24px; padding-top:36px; }
-  .baddyy-footer-word { font-size:34px; }
-  .baddyy-footer-tiles { grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px; }
-  .baddyy-footer-tile { min-height:118px; padding:16px; }
-  .baddyy-footer-tile[data-group="company"] { grid-column:auto; min-height:118px; }
-}
-
 /* Уведомление о cookie и хранении данных: один раз, не перекрывает работу. */
 .baddyy-storage-notice {
   position:fixed; z-index:40; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom));
@@ -294,7 +251,6 @@
 .baddyy-shelf-all span { font-size:14px; font-weight:600; }
 .baddyy-shelf-all button:hover { background:#2a2e38; }
 .baddyy-shelf-hint { margin:0; padding-inline:var(--shelf-pad); font-size:12.5px; color:#4a4e63; }
-.baddyy-footer { border-top:0; border-radius:32px 32px 0 0; box-shadow:0 -1px 0 #0c14281a; }
 @media (prefers-reduced-motion:reduce) { .baddyy-fan .baddyy-template-card, .baddyy-fan-dots i, .baddyy-shelf a { transition:none; } .baddyy-shelf a:hover { transform:none; } }
 @media (min-width:820px) {
   #root main > section.baddyy-home-hero:has(~ .baddyy-deck) { padding-bottom:calc(clamp(36px,7vh,72px) + 48px); }
@@ -307,7 +263,6 @@
   .baddyy-shelf-arrows { display:flex; }
   .baddyy-shelf { grid-auto-columns:minmax(200px, calc((100% - 60px) / 6.5)); padding-bottom:18px; }
   .baddyy-shelf-hint { display:none; }
-  .baddyy-footer { border-radius:44px 44px 0 0; }
 }
 /* Колода и «Полка» на всю ширину: перекрываем общее ограничение 1240px для секций главной (main-overrides.css). */
 #root main:has(> .baddyy-deck) > section:is(.baddyy-catalogue.baddyy-deck, .baddyy-home-shelf.baddyy-home-shelf) { width:100%; max-width:none; padding-inline:0; }
@@ -350,37 +305,10 @@
 .baddyy-catalogue:not(.baddyy-deck) .baddyy-card-grid > li:nth-child(n+6) { animation-delay:.3s; }
 @media (prefers-reduced-motion:reduce) { .baddyy-catalogue:not(.baddyy-deck) .baddyy-card-grid > li { animation:none; } }
 
-/* Footer «Морф»: the panel lies over all tiles (rows stretch to fit its links). */
-.baddyy-footer-panel {
-  grid-column:1 / -1; grid-row:1 / span 3; z-index:1; display:flex; flex-direction:column; gap:12px;
-  min-height:100%; padding:16px; border-radius:18px; background:linear-gradient(140deg,#85bbee,#a3ced8);
-}
-.baddyy-footer-panel[data-group="solutions"] { background:linear-gradient(140deg,#bde7b3,#c4f29a); }
-.baddyy-footer-panel[data-group="resources"] { background:linear-gradient(140deg,#95bef0,#bde7b3); }
-.baddyy-footer-panel[data-group="support"] { background:linear-gradient(140deg,#c4f29a,#e7f7c8); }
-.baddyy-footer-panel[data-group="company"] { background:linear-gradient(90deg,#a3ced8,#85bbee 60%,#95bef0); }
-.baddyy-footer-panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.baddyy-footer-panel-title { margin:0; font-size:20px; font-weight:700; letter-spacing:-.01em; }
-.baddyy-footer-close {
-  display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; border:0; border-radius:50%;
-  background:#0b0d12; color:#fff; font-size:24px; line-height:1; cursor:pointer;
-}
-.baddyy-footer-panel .baddyy-footer-sheet { padding:0; background:none; box-shadow:none; }
-.baddyy-footer-panel .baddyy-footer-sheet a { background:#ffffffd9; }
-.baddyy-footer-panel .baddyy-footer-sheet a:hover { background:#fff; }
-@keyframes baddyy-chip-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
-.baddyy-footer-panel .baddyy-footer-sheet li { animation:baddyy-chip-in .36s cubic-bezier(.3,0,.1,1) both; animation-delay:calc(.16s + var(--i,0) * 30ms); }
-@media (min-width:820px) {
-  .baddyy-footer-panel { grid-row:1 / span 1; padding:20px 22px; }
-  .baddyy-footer-panel-title { font-size:24px; }
-}
-@media (prefers-reduced-motion:reduce) { .baddyy-footer-panel .baddyy-footer-sheet li { animation:none; } }
-
-/* Homepage H1: keyword label above the slogan; hidden footer link index ("How it works" is in home-how.css). */
+/* Homepage H1: keyword label above the slogan ("How it works" is in home-how.css). */
 #root main > section.baddyy-home-hero > #start-title > .baddyy-hero-kicker {
   display:block; margin:0 0 8px; font-size:13px; line-height:1.3; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#3a4a63;
 }
 #root main > section.baddyy-home-hero > #start-title > .baddyy-hero-slogan { display:block; }
-.baddyy-footer-index[hidden] { display:none !important; }
 /* Space held for the catalogue while it loads after the first paint (keeps the footer from jumping). */
 .baddyy-catalogue-pending { min-height:100vh; }

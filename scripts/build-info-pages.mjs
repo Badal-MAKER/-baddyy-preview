@@ -10,10 +10,10 @@
  *
  *   npm run build:info
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { SITE_CONTACTS as c, organizationSchema } from '../src/workspace/site-contacts.js';
-import { INSTAGRAM_PATH } from '../src/workspace/site-footer.js';
+import { FOOTER_ART, INSTAGRAM_OUTLINE, SOLUTIONS, footerGroups, footerText, infoLink } from '../src/workspace/site-footer.js';
 import { pages, UPDATED } from './info-pages-content.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -33,7 +33,7 @@ body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-seri
 a{color:var(--link);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
 :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;background:#fff;padding:8px 12px}
-.bar,.wrap,.foot>div{max-width:72rem;margin:auto;padding-inline:max(16px,5vw)}
+.bar,.wrap{max-width:72rem;margin:auto;padding-inline:max(16px,5vw)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;text-decoration:none;letter-spacing:-.01em}
 .bar nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
@@ -69,15 +69,42 @@ details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px
 summary{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1}details[open] summary::after{content:"−"}
 details p{margin:0 0 16px}
-.foot{border-top:1px solid var(--line);background:radial-gradient(50% 80% at 0% 100%,#85bbee33 0%,#85bbee00 100%),radial-gradient(44% 70% at 100% 100%,#c4f29a3d 0%,#c4f29a00 100%),#fbfdff}
-.foot>div{padding-block:40px calc(28px + env(safe-area-inset-bottom))}
-.foot ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 20px;padding:0;list-style:none}
-.foot li+li{margin:0}.foot ul a{display:inline-block;padding:6px 0;font-size:15px;color:var(--text)}
-.foot p{margin:0;font-size:14px;color:var(--muted)}
-.ig{display:inline-grid;place-items:center;width:44px;height:44px;margin-bottom:16px;border-radius:50%;background:var(--ink);color:#fff}
 @media (max-width:560px){.bar nav .cta{display:none}}`;
 
-const IG = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="${INSTAGRAM_PATH}"/></svg>`;
+// The site footer (src/workspace/site-footer.js + .css), as static HTML: the same look, links and texts.
+const FOOTER_CSS = readFileSync(join(root, 'src/workspace/site-footer.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '');
+const ARROW = '<svg class="baddyy-footer-arrow" viewBox="5.5 5.5 13 13" width="11" height="11" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CLOSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const IG = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="${INSTAGRAM_OUTLINE}"/></svg>`;
+// Pills open their group's panel over the pills; × or Esc closes it (no script: the links stay in the page).
+const FOOTER_JS = `(()=>{const nav=document.querySelector('.baddyy-footer-nav');if(!nav)return;let open=null;
+const pill=id=>nav.querySelector('[aria-controls="'+id+'"]');
+const show=id=>{const last=open;if(last){document.getElementById(last).hidden=true;pill(last).setAttribute('aria-expanded','false');}open=id;
+nav.querySelectorAll('.baddyy-footer-pill,.baddyy-footer-social').forEach(x=>{x.inert=!!id;});
+if(id){nav.dataset.open=id;const p=document.getElementById(id);p.hidden=false;pill(id).setAttribute('aria-expanded','true');p.querySelector('.baddyy-footer-close').focus({preventScroll:true});}
+else{delete nav.dataset.open;if(last)pill(last).focus({preventScroll:true});}};
+nav.addEventListener('click',e=>{const b=e.target.closest('.baddyy-footer-pill');if(b)show(b.getAttribute('aria-controls'));else if(e.target.closest('.baddyy-footer-close'))show(null);});
+nav.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)show(null);});})();`.replace(/\n/g, '');
+
+function footer(lang, up) {
+  const text = footerText(lang);
+  const rel = (href) => href.startsWith('./') ? up + href.slice(2) : href;
+  const route = { nicheLink: (id) => ({ href: `./?view=templates${id ? '&niche=' + id : ''}` }) };
+  const groups = footerGroups({ lang, route, niches: Object.keys(SOLUTIONS).map((id) => ({ id })), templates: null });
+  const set = (list) => list.split(', ').map((item) => up + item).join(', ');
+  const pills = groups.map((g, i) => `<button type="button" class="baddyy-footer-pill" data-group="${g.id}" aria-expanded="false" aria-controls="footer-${g.id}">${esc(g.title)}<span class="baddyy-footer-count">· ${g.links.length}</span>${ARROW}</button>`
+    + (i === 1 || i === 3 ? '<span class="baddyy-footer-break" data-on="phone" aria-hidden="true"></span>' : i === 2 ? '<span class="baddyy-footer-break" data-on="desktop" aria-hidden="true"></span>' : '')).join('');
+  const panels = groups.map((g) => `<div id="footer-${g.id}" class="baddyy-footer-panel" role="region" aria-label="${esc(g.title)}" hidden><div class="baddyy-footer-panel-head"><p class="baddyy-footer-panel-title">${esc(g.title)}</p><button type="button" class="baddyy-footer-close" aria-label="${text.close}">${CLOSE}</button></div><ul class="baddyy-footer-sheet">${g.links.map((l) => `<li><a href="${esc(rel(l.href))}">${esc(l.label)}</a></li>`).join('')}</ul></div>`).join('');
+  const instagram = `<a class="baddyy-footer-social" href="${c.instagram ? esc(c.instagram) : up + (lang === 'ru' ? 'ru/' : '') + 'contact/#social'}"${c.instagram ? ' rel="me noopener" target="_blank"' : ''} aria-label="${text.instagram}">${IG}</a>`;
+  const legal = text.legalLinks.map(([label, wide, slug, desktopOnly]) => `<li${desktopOnly ? ' data-on="desktop"' : ''}><a href="${rel(infoLink(lang, slug))}">${esc(label)}${wide ? `<span class="baddyy-footer-wide">${esc(wide)}</span>` : ''}</a></li>`).join('');
+  return `<footer class="baddyy-footer">
+<div class="baddyy-footer-top"><div class="baddyy-footer-brand"><img class="baddyy-footer-mark" src="${up}assets/footer/baddy-mark-320.webp" srcset="${set(FOOTER_ART.mark)}" sizes="(min-width:1024px) 135px, 60px" width="866" height="1044" alt="" loading="lazy" decoding="async"><div class="baddyy-footer-name"><p class="baddyy-footer-word"><span class="baddyy-footer-wordmark" role="img" aria-label="Baddy" style="-webkit-mask-image:url(${up}${FOOTER_ART.watermark});mask-image:url(${up}${FOOTER_ART.watermark})"></span> <span class="baddyy-footer-badge">site builder</span></p><p class="baddyy-footer-tag"><span class="baddyy-footer-wide">${text.builder} · </span>${esc(text.place)}</p></div></div>
+<nav class="baddyy-footer-nav" aria-label="${text.nav}"><div class="baddyy-footer-pills">${pills}${instagram}</div>${panels}</nav></div>
+<div class="baddyy-footer-art" aria-hidden="true"><img class="baddyy-footer-watermark" src="${up}${FOOTER_ART.watermark}" width="4019" height="1525" alt="" loading="lazy" decoding="async"><img class="baddyy-footer-glass" src="${up}assets/footer/baddy-mark-640.webp" srcset="${set(FOOTER_ART.mark)}" sizes="(min-width:1024px) 31vw, 45vw" width="866" height="1044" alt="" loading="lazy" decoding="async"></div>
+<div class="baddyy-footer-base"><ul class="baddyy-footer-legal" aria-label="${text.legal}">${legal}</ul><p class="baddyy-footer-copy">${esc(text.copy)}</p></div>
+</footer>
+<script>${FOOTER_JS}</script>`;
+}
 
 function render(lang, slug, page, all) {
   const ru = lang === 'ru';
@@ -102,10 +129,6 @@ function render(lang, slug, page, all) {
       offers: [['Free', 0], ['Pro monthly', 19], ['Pro yearly', 180], ['Studio monthly', 39], ['Studio yearly', 348]]
         .map(([name, price]) => ({ '@type': 'Offer', name, price: price.toFixed(2), priceCurrency: 'USD' })) }] : []),
   ] };
-  const footLinks = ORDER.map((s) => `<li><a href="${up}${ru ? 'ru/' : ''}${s}/"${s === slug ? ' aria-current="page"' : ''}>${esc(all[s].nav)}</a></li>`).join('');
-  const instagram = c.instagram ? `<a class="ig" href="${esc(c.instagram)}" rel="me noopener" target="_blank" aria-label="${t('Baddy site builder в Instagram', 'Baddy site builder on Instagram')}">${IG}</a>`
-    : `<a class="ig" href="${up}${ru ? 'ru/' : ''}contact/#social" aria-label="${t('Baddy site builder в Instagram', 'Baddy site builder on Instagram')}">${IG}</a>`;
-  const year = Math.max(new Date().getFullYear(), c.founded);
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -131,7 +154,7 @@ function render(lang, slug, page, all) {
 <link rel="icon" href="${up}favicon.ico" sizes="any">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
-<style>${STYLE}</style>
+<style>${STYLE}${FOOTER_CSS}</style>
 <script type="application/ld+json">${json(ld)}</script>
 </head>
 <body>
@@ -153,13 +176,7 @@ ${page.sections.map((s) => `<section${s.id ? ` id="${s.id}"` : ''}><h2>${esc(s.h
 ${faq}
 </div>
 </main>
-<footer class="foot">
-<div>
-${instagram}
-<nav aria-label="${t('Информация о компании', 'Company information')}"><ul>${footLinks}</ul></nav>
-<p>${t('Головной офис: ', 'Head office: ')}${esc(c.office[lang])} · © ${c.founded}–${year} Baddy site builder. ${t('Все права защищены.', 'All rights reserved.')}</p>
-</div>
-</footer>
+${footer(lang, up)}
 </body>
 </html>
 `;
