@@ -23,7 +23,9 @@ export function stageSite({ root, main, out, clean = true }) {
   if (!entry) throw new Error('entry script not found in dist/index.html');
   // Read main's checks before anything is written: `out` may be the main checkout itself.
   const checksDir = join(main, 'checks');
-  const checks = readdirSync(checksDir).map((name) => [name, readFileSync(join(checksDir, name))]);
+  // Files only: main keeps sub-folders (checks/reports) that a publish leaves as they are.
+  const checks = readdirSync(checksDir, { withFileTypes: true }).filter((item) => item.isFile())
+    .map((item) => [item.name, readFileSync(join(checksDir, item.name))]);
 
   if (clean) rmSync(out, { recursive: true, force: true });
   cpSync(dist, out, { recursive: true });
