@@ -26,14 +26,16 @@ export async function checkSoiree(browser,base,serve){
   await card.getByRole('img').evaluate(image=>image.decode());
   await card.getByRole('button',{name:'View demo: SOIRÉE // ATELIER',exact:true}).click();
   const demo=page.getByRole('dialog',{name:'Demo: SOIRÉE // ATELIER',exact:true}),view=demo.frameLocator('iframe');
-  await view.locator('#view-home.active').waitFor();await photos(view);
+  await view.locator('#view-home.active').waitFor();await photos(view);console.log('SOIRÉE: demo and photographs loaded');
   for(const [width,label] of [[390,'Phone'],[768,'Tablet'],[1280,'Desktop']]){
    await demo.getByRole('button',{name:label+' '+width,exact:true}).click();
    for(const name of ['calculator','portfolio','services','about','home']){
     await route(view,name);
-    assert.ok(await view.locator('html').evaluate(html=>html.scrollWidth<=html.clientWidth+1),'overflow: '+name+' at '+width);
+    const layout=await view.locator('html').evaluate(html=>({width:html.scrollWidth,viewport:html.clientWidth,overflow:[...document.querySelectorAll('body *')].filter(el=>{const box=el.getBoundingClientRect();return box.width&&box.right>html.clientWidth+1}).slice(0,6).map(el=>el.tagName+'.'+el.className)}));
+    assert.ok(layout.width<=layout.viewport+1,'overflow: '+name+' at '+width+' '+JSON.stringify(layout));
    }
   }
+  console.log('SOIRÉE: all view widths verified');
   await route(view,'calculator');const initial=await view.locator('#calc-total').innerText();
   await view.locator('#calc-guests').press('ArrowRight');await view.locator('[data-type="gala"]').click();
   assert.notEqual(await view.locator('#calc-total').innerText(),initial);
@@ -52,6 +54,7 @@ export async function checkSoiree(browser,base,serve){
   await demo.getByRole('button',{name:'Use template',exact:true}).click();
   await page.getByRole('button',{name:'Choose Simple start',exact:true}).click();
   await page.getByRole('banner').getByRole('button',{name:'Projects',exact:true}).waitFor();
+  console.log('SOIRÉE: isolated editor opened');
   const editor=page.frameLocator('iframe').first();
   await editor.locator('[data-i18n="heroSubtitle"][data-wb-field]').waitFor();
   await editor.locator('img[data-baddy-image="hero"][data-wb-field]').waitFor();
@@ -64,6 +67,7 @@ export async function checkSoiree(browser,base,serve){
   });
   assert.equal(assets.length,3);assert.ok(assets.every(asset=>asset.bytes>100000));
   await editor.getByText('Verified celebration studio',{exact:true}).waitFor();
+  console.log('SOIRÉE: text and image bindings and saved model edit verified');
   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download HTML',exact:true}).click()]);
   const file=join(scratch,'soiree.html');await download.saveAs(file);
   const offline=await context.newPage(),external=[];offline.on('pageerror',error=>errors.push(error.message));
@@ -73,6 +77,7 @@ export async function checkSoiree(browser,base,serve){
   await standalone.getByText('Verified celebration studio',{exact:true}).waitFor();await photos(standalone);
   await route(standalone,'calculator');assert.match(await standalone.locator('#calc-total').innerText(),/\$/);
   assert.deepEqual(external,[]);
+  console.log('SOIRÉE: offline HTML verified');
   await page.getByRole('banner').getByRole('button',{name:'Export',exact:true}).click();
   const archive=page.waitForEvent('download');await page.getByRole('button',{name:'Export ZIP',exact:true}).click();
   const approval=page.locator('.baddyy-action-dialog[open]');

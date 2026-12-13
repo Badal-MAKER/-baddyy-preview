@@ -25,6 +25,7 @@ for(const locale of ['en','ru'])for(const target of ['preview','html','php']){
  assert.match(output,/Object.assign\(I18N.en,/);
  assert.match(output,/assets\/soiree-atelier\/hero-garden-gala.jpg/);
  assert.doesNotMatch(output,/src="images\//);
+ assert.match(output,/data-soiree-file="images\/hero-garden-gala.jpg"/);
  if(target!=='preview'){assert.match(output,/data-lead="soiree-request"/);assert.match(output,/data-lead="soiree-newsletter"/)}
  for(const match of output.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
 }

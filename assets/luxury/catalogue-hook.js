@@ -1,4 +1,4 @@
-import {installSoiree,installSoireeCovers} from '../soiree/register.js?v=2';
+import {installSoiree,installSoireeCovers} from '../soiree/register.js?v=3';
 // Additive registration only: the existing Baddy entry and store are preserved.
 import '../store-BrlRHSEv.js';
 import {installMedical,installMedicalCovers} from '../medical/register.js';

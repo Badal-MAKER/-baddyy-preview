@@ -10,7 +10,7 @@ export function installSoiree(){
  let buildLoaded;
  registerResource(id,async()=>{
   const base=new URL('../../soiree-atelier/',import.meta.url);
-  const [html,metadata]=await Promise.all([fetch(new URL('index.html?v=soiree-2',base)).then(read),fetch(new URL('./metadata.json',import.meta.url)).then(read).then(JSON.parse)]);
+  const [html,metadata]=await Promise.all([fetch(new URL('index.html?v=soiree-3',base)).then(read),fetch(new URL('./metadata.json',import.meta.url)).then(read).then(JSON.parse)]);
   const assets=await Promise.all(metadata.images.map(async file=>{
    const response=await fetch(new URL(file,base));if(!response.ok)throw Error('SOIRÉE photo: '+response.status);
    const bytes=new Uint8Array(await response.arrayBuffer());let binary='';
@@ -39,7 +39,9 @@ export function installSoiree(){
     .replace("const KEY='soiree-language'",'Object.assign(I18N.en,'+json(text.en)+');Object.assign(I18N.ru,'+json(text.ru)+");const KEY='soiree-language'")
     .replace(/lang=new URLSearchParams\(location.search\).get\('lang'\)==='ru'\?'ru':safeGet\(KEY\)==='ru'\?'ru':'en'/,'lang='+json(ctx.locale==='ru'?'ru':'en'));
    const bridge=';('+editorBridge.toString()+')('+json({section:section.id,editable:ctx.editable,fields:fields.map(({id,key,file})=>({id,key,file}))})+');';
-   const chunks=[];let end=0;const markup=resolve(body);
+   const chunks=[];let end=0;
+   const escapeAttr=value=>String(value).replace(/[&<>\"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
+   const markup=body.replace(/src="(images\/[^"]+)"/g,(match,file)=>resolved[file]?'src="'+escapeAttr(resolved[file])+'"':match);
    for(const match of markup.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)){
     chunks.push(raw(markup.slice(end,match.index)));
     const formId=match[1].includes('booking-form')?'soiree-request':'soiree-newsletter';
