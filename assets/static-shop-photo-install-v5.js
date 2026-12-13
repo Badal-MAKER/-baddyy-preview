@@ -5,8 +5,8 @@ import {b as registerResource} from './photo-loader-CGKfTwtA.js';
 // two lazy runtime loaders and builders with the corrected photo adapters.
 export function installStaticShopPhotos(){
  for(const [id,load,register,build] of [
-  ['vibe-cart',()=>import('./runtime-vibe-cart-photos-v4.js'),'registerVibeCart','buildVibeCart'],
-  ['neo-labs',()=>import('./runtime-neo-labs-photos-v5.js'),'registerNeoLabs','buildNeoLabs']
+  ['vibe-cart',()=>import('./runtime-vibe-cart-photos-v4.js?v=lang-1'),'registerVibeCart','buildVibeCart'],
+  ['neo-labs',()=>import('./runtime-neo-labs-photos-v5.js?v=lang-1'),'registerNeoLabs','buildNeoLabs']
  ]){
   const template=templates.find(item=>item.id===id);
   if(!template)continue;
