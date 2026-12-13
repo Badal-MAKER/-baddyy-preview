@@ -10,7 +10,7 @@ export function installSoiree(){
  let buildLoaded;
  registerResource(id,async()=>{
   const base=new URL('../../soiree-atelier/',import.meta.url);
-  const [html,metadata]=await Promise.all([fetch(new URL('index.html?v=soiree-3',base)).then(read),fetch(new URL('./metadata.json',import.meta.url)).then(read).then(JSON.parse)]);
+  const [html,metadata]=await Promise.all([fetch(new URL('index.html?v=soiree-4',base)).then(read),fetch(new URL('./metadata.json',import.meta.url)).then(read).then(JSON.parse)]);
   const assets=await Promise.all(metadata.images.map(async file=>{
    const response=await fetch(new URL(file,base));if(!response.ok)throw Error('SOIRÉE photo: '+response.status);
    const bytes=new Uint8Array(await response.arrayBuffer());let binary='';
