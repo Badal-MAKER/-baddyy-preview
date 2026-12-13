@@ -1,0 +1,29 @@
+name: VALMONT PALACE integration
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['valmont-palace/**','assets/valmont/**','checks/valmont*','.github/workflows/valmont-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  valmont:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node checks/valmont-check.mjs
+      - run: node checks/valmont-smoke.mjs
+        env:
+          BADDYY_BROWSER: ${{ matrix.browser }}
