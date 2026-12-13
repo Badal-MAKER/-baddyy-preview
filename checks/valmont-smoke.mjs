@@ -12,7 +12,7 @@ async function features(view){
  await view.locator('#newsForm [name="email"]').fill('ada@example.test');await view.locator('#newsForm [type="submit"]').click();assert.match(await view.locator('#newsMsg').innerText(),/Demo: no information was sent/);
  await go(view,'suites');for(const [filter,count] of [['suites',3],['apartments',2],['chalet',1],['all',6]]){await view.locator('#catTabs [data-f="'+filter+'"]').click();assert.equal(await view.locator('#catRoomGrid .room-card').count(),count);}
  for(const route of routes)await go(view,route);
- await go(view,'suite/junior-suite');await view.locator('#langBtn').click();assert.equal(await view.locator('html').getAttribute('lang'),'ru');assert.match(await view.locator('#suiteDetailRoot').innerText(),/Оснащение объекта/);await view.locator('#sdBookBtn').click();await view.locator('#bookDrawer.is-open').waitFor();await view.locator('#closeBookBtn').click();
+ await go(view,'suite/junior-suite');await view.locator('#langBtn').click();assert.equal(await view.locator('html').getAttribute('lang'),'ru');assert.match(await view.locator('#suiteDetailRoot').innerText(),/Оснащение объекта/);assert.match(await view.locator('#suiteDetailRoot').innerText(),/кв\. футов/);await view.locator('#sdBookBtn').click();await view.locator('#bookDrawer.is-open').waitFor();await view.locator('#closeBookBtn').click();
  await go(view,'home');await view.locator('#bbNights').selectOption('4');assert.match(await view.locator('#bbPromoNote').innerText(),/1 ночь/);assert.match(await view.locator('#bbGuests option').first().innerText(),/взрослых/);await view.locator('#langBtn').click();
  console.log('VALMONT: seven routes, EN/RU, gift nights 4→1/7→2, all filters, inquiry drawer and explicit demo form behavior verified');
 }

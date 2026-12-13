@@ -622,6 +622,8 @@
         el.textContent = n >= 7 ? t('promo7') : (n >= 4 ? t('promo4') : '');
       }
 
+      function roomSize(room) { return state.lang === 'ru' ? room.size.replace(/,/g, ' ').replace('sq.ft', 'кв. футов').replace('sq. m', 'кв. м') : room.size; }
+
       function renderTabs(containerId, gridId) {
         var cats = [
           { id: 'all', en: 'All rooms', ru: 'Все номера' },
@@ -641,7 +643,7 @@
             '<article class="room-card">' +
               '<div class="room-card__img"><img loading="lazy" decoding="async" src="' + r.img + '" alt="' + r.title[state.lang] + '"></div>' +
               '<div class="room-card__body">' +
-                '<p class="room-card__specs">' + r.guests + ' ' + (state.lang === 'ru' ? 'гостей' : 'guests') + ' · ' + r.size + '</p>' +
+                '<p class="room-card__specs">' + r.guests + ' ' + (state.lang === 'ru' ? 'гостей' : 'guests') + ' · ' + roomSize(r) + '</p>' +
                 '<h3 class="f-serif h-md">' + r.title[state.lang] + '</h3>' +
                 '<p class="body muted">' + r.desc[state.lang] + '</p>' +
                 '<div class="room-card__foot">' +
@@ -673,7 +675,7 @@
           '<div class="detail-grid" style="margin-top: 24px;">' +
             '<div class="split__media" style="aspect-ratio: 4/3;"><img loading="lazy" decoding="async" src="' + r.img + '" alt="' + r.title[state.lang] + '"></div>' +
             '<div>' +
-              '<p class="eyebrow">' + r.guests + ' ' + t('guestsLabel') + ' · ' + r.size + '</p>' +
+              '<p class="eyebrow">' + r.guests + ' ' + t('guestsLabel') + ' · ' + roomSize(r) + '</p>' +
               '<h1 class="f-serif h-xl" style="margin-top: 8px;">' + r.title[state.lang] + '</h1>' +
               '<p class="body muted" style="margin-top: 14px;">' + r.desc[state.lang] + '</p>' +
               '<div style="margin-top: 24px;"><button type="button" class="btn-gold" id="sdBookBtn">' + t('bookStay') + '</button></div>' +
