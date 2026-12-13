@@ -34,14 +34,17 @@ export function installSoiree(){
     const f=fields.find(f=>f.file===a.file),value=section.props[f.key]??f.initial;
     return [a.file,ctx.asset(value.src||a.path)];
    }));
-   const resolve=s=>Object.entries(resolved).reduce((s,[file,url])=>s.split(file).join(url),s);
+   // Editor and demo previews get photos as data URIs: keep one copy per photo (a map in the script) instead of one per <img>.
+   const inline=Object.values(resolved).some(url=>String(url).startsWith('data:'));
+   const resolve=s=>inline?Object.keys(resolved).reduce((s,file)=>s.split("'"+file+"'").join('__soireeImg['+json(file)+']'),s):Object.entries(resolved).reduce((s,[file,url])=>s.split(file).join(url),s);
+   const photoMap=inline?'var __soireeImg='+json(resolved)+';document.querySelectorAll("#soiree-atelier img[data-soiree-file]").forEach(function(i){var u=__soireeImg[i.getAttribute("data-soiree-file")];if(u)i.src=u});\n':'';
    const code=resolve(source)
     .replace("const KEY='soiree-language'",'Object.assign(I18N.en,'+json(text.en)+');Object.assign(I18N.ru,'+json(text.ru)+");const KEY='soiree-language'")
     .replace(/lang=new URLSearchParams\(location.search\).get\('lang'\)==='ru'\?'ru':safeGet\(KEY\)==='ru'\?'ru':'en'/,'lang='+json(ctx.locale==='ru'?'ru':'en'));
    const bridge=';('+editorBridge.toString()+')('+json({section:section.id,editable:ctx.editable,fields:fields.map(({id,key,file})=>({id,key,file}))})+');';
    const chunks=[];let end=0;
    const escapeAttr=value=>String(value).replace(/[&<>\"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
-   const markup=body.replace(/src="(images\/[^"]+)"/g,(match,file)=>resolved[file]?'src="'+escapeAttr(resolved[file])+'"':match);
+   const markup=body.replace(/src="(images\/[^"]+)"/g,(match,file)=>resolved[file]?'src="'+escapeAttr(inline?'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==':resolved[file])+'"':match);
    for(const match of markup.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)){
     chunks.push(raw(markup.slice(end,match.index)));
     const formId=match[1].includes('booking-form')?'soiree-request':'soiree-newsletter';
@@ -50,7 +53,7 @@ export function installSoiree(){
     chunks.push(h('form',{...attrs,...binding?.attrs},...(binding?.hidden||[]),raw(match[2])));end=match.index+match[0].length;
    }
    chunks.push(raw(markup.slice(end)));
-   return h('div',{id,'data-wb-section':ctx.editable?section.id:undefined},h('style',null,raw(css)),...chunks,h('script',null,raw(leadClient+'\n;'+code+bridge)));
+   return h('div',{id,'data-wb-section':ctx.editable?section.id:undefined},h('style',null,raw(css)),...chunks,h('script',null,raw(leadClient+'\n;'+photoMap+code+bridge)));
   };
   SECTIONS.hero.variants.push(id);BOUND.hero=new Set([...(BOUND.hero||[]),id]);
   buildLoaded=(options={})=>{
@@ -82,7 +85,7 @@ export function installSoireeCovers(){
  const update=()=>{const lang=document.documentElement.lang.startsWith('ru')?'ru':'en';for(const card of document.querySelectorAll('.baddyy-template-card')){
   if(card.querySelector('h3')?.textContent?.trim()!=='SOIRÉE // ATELIER')continue;
   let image=card.querySelector(':scope > img');if(!image){image=document.createElement('img');card.prepend(image);}
-  const src='./soiree-atelier/previews/home-'+lang+'.webp?v=1';if(image.getAttribute('src')!==src)image.setAttribute('src',src);
+  const src='./soiree-atelier/previews/card-'+lang+'.webp?v=c1';if(image.getAttribute('src')!==src)image.setAttribute('src',src);
   image.removeAttribute('srcset');image.width=1440;image.height=900;image.loading='lazy';image.decoding='async';image.alt=(lang==='ru'?'Главная страница: ':'Homepage: ')+'SOIRÉE // ATELIER';
  }};
  new MutationObserver(update).observe(document.body,{childList:true,subtree:true});new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();

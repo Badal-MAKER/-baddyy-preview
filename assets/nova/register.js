@@ -71,7 +71,7 @@ export function installNovaCovers(){
   for(const card of document.querySelectorAll('.baddyy-template-card')){
    if(card.querySelector('h3')?.textContent?.trim()!=='NOVA PULSE')continue;
    let image=card.querySelector(':scope > img');if(!image){image=document.createElement('img');card.prepend(image);}
-   const src='./nova-pulse-landing/previews/home-'+lang+'.jpg?v=1';
+   const src='./nova-pulse-landing/previews/card-'+lang+'.webp?v=c1';
    if(image.getAttribute('src')!==src)image.setAttribute('src',src);
    image.dataset.novaHomepage=lang;image.width=720;image.height=360;image.loading='lazy';image.decoding='async';image.alt=(lang==='ru'?'Главная страница: ':'Demo homepage: ')+'NOVA PULSE';
   }

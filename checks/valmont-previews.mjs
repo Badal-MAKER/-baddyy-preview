@@ -13,6 +13,6 @@ try{
   if(locale==='ru')await page.locator('#langBtn').click();await page.locator('#view-home.is-active').waitFor();
   await page.locator('[data-baddy-image="hero-image"]').evaluate(img=>img.decode());
   const png='valmont-palace/previews/home-'+locale+'.png',webp=png.replace('.png','.webp');await page.screenshot({path:png,animations:'disabled'});
-  execFileSync('python',['-c','from PIL import Image;import sys;im=Image.open(sys.argv[1]);assert im.size==(1440,900);im.save(sys.argv[2],"WEBP",quality=85,method=6)',png,webp]);await rm(png);console.log('VALMONT preview',webp);
+  execFileSync('python',['-c','from PIL import Image;import sys;im=Image.open(sys.argv[1]);assert im.size==(1440,900);im.save(sys.argv[2],"WEBP",quality=85,method=6);im.convert("RGB").resize((720,450),Image.LANCZOS).save(sys.argv[3],"WEBP",quality=80,method=6)',png,webp,webp.replace('/home-','/card-')]);await rm(png);console.log('VALMONT preview',webp);
  }
 }finally{await browser.close();server.close();}

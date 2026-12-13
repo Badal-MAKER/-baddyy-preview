@@ -12,7 +12,7 @@ export function installChroma(){
  const base=new URL('../../chroma-live/',import.meta.url);
  const preparePreview=()=>previewPending||(previewPending=loadPreview().catch(error=>{previewPending=null;throw error;}));
  async function loadPreview(){
-  const {html,manifest,map,metadata,variants}=await fetch(new URL('./preview-data.json?v=2',import.meta.url)).then(read).then(JSON.parse);
+  const {html,manifest,map,metadata,variants}=await fetch(new URL('./preview-data.json?v=3',import.meta.url)).then(read).then(JSON.parse);
   if(manifest.entry!=='index.html'||manifest.category!=='events')throw Error('Unsupported CHROMA manifest');
   const document=new DOMParser().parseFromString(html,'text/html');
   const mapped=map.editableElements.map(entry=>({...entry,i18n:document.querySelector(entry.selector)?.getAttribute('data-i18n'),file:document.querySelector(entry.selector)?.getAttribute('src')}));
@@ -93,7 +93,7 @@ export function installChromaCovers(){
  function update(){const lang=document.documentElement.lang.startsWith('ru')?'ru':'en';for(const card of document.querySelectorAll('.baddyy-template-card')){
   if(card.querySelector('h3')?.textContent?.trim()!=='CHROMA // LIVE')continue;
   let image=card.querySelector(':scope > img');if(!image){image=document.createElement('img');card.prepend(image);}
-  const src='./chroma-live/previews/home-'+lang+'.webp?v=1';if(image.getAttribute('src')!==src)image.setAttribute('src',src);
+  const src='./chroma-live/previews/card-'+lang+'.webp?v=c1';if(image.getAttribute('src')!==src)image.setAttribute('src',src);
   image.removeAttribute('srcset');image.width=1440;image.height=900;image.loading='lazy';image.decoding='async';image.alt=(lang==='ru'?'Главная страница: ':'Homepage: ')+'CHROMA // LIVE';
  }}
  new MutationObserver(update).observe(document.body,{childList:true,subtree:true});new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();

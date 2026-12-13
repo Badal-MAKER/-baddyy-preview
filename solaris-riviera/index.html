@@ -28,7 +28,7 @@ const itemPrice=i=>Number(EV('lot_'+i.id+'_price'))||i.price;
 const itemArea=i=>Number(EV('lot_'+i.id+'_area'))||i.area;
 const itemBeds=i=>Number(EV('lot_'+i.id+'_beds'))||i.beds;
 const itemYield=i=>Number(EV('lot_'+i.id+'_yield'))||i.yield;
-const asset=(key='hero')=>EV('image_'+key)||`assets/${aura?'aura':'solaris'}-${key}.jpg`;
+const asset=(key='hero')=>EV('image_'+key)||FALLBACK;
 const pic=(key='hero',cls='',alt=CONFIG.brand,style='')=>`<img data-baddy-edit="image_${key}" src="${esc(asset(key))}" data-fallback="${key}" class="${cls}" alt="${esc(alt)}" style="${style}">`;
 const button=(key,action,cls='primary',attrs='')=>`<button type="button" class="${cls}" data-action="${action}" ${attrs}>${tr(key)}</button>`;
 const nav=(key,target)=>`<button type="button" data-page="${target}" ${page===target?'aria-current="page"':''}>${tr(key)}</button>`;

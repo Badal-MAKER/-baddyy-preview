@@ -101,7 +101,7 @@ export function installValmontCovers(){
  function update(){const lang=document.documentElement.lang.startsWith('ru')?'ru':'en';for(const card of document.querySelectorAll('.baddyy-template-card')){
   if(card.querySelector('h3')?.textContent?.trim()!=='VALMONT // PALACE')continue;
   let image=card.querySelector(':scope > img');if(!image){image=document.createElement('img');card.prepend(image);}
-  const src='./valmont-palace/previews/home-'+lang+'.webp?v=1';if(image.getAttribute('src')!==src)image.setAttribute('src',src);
+  const src='./valmont-palace/previews/card-'+lang+'.webp?v=c1';if(image.getAttribute('src')!==src)image.setAttribute('src',src);
   image.removeAttribute('srcset');image.width=1440;image.height=900;image.loading='lazy';image.decoding='async';image.alt=(lang==='ru'?'Главная страница: ':'Homepage: ')+'VALMONT // PALACE';
  }}
  new MutationObserver(update).observe(document.body,{childList:true,subtree:true});new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();
