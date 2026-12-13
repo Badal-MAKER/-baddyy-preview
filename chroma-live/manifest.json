@@ -1,0 +1,51 @@
+{
+  "name": "CHROMA // LIVE",
+  "slug": "chroma-live",
+  "category": "events",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "description": "A bilingual interactive event template with schedule builder, speaker profiles, venue map, ticketing checkout and instant QR pass.",
+  "pages": [
+    { "route": "#/home", "id": "home", "title": { "en": "Home", "ru": "Главная" } },
+    { "route": "#/schedule", "id": "schedule", "title": { "en": "Schedule", "ru": "Программа" } },
+    { "route": "#/speakers", "id": "speakers", "title": { "en": "Speakers", "ru": "Спикеры" } },
+    { "route": "#/venue", "id": "venue", "title": { "en": "Venue", "ru": "Площадка" } },
+    { "route": "#/tickets", "id": "tickets", "title": { "en": "Tickets", "ru": "Билеты" } }
+  ],
+  "languages": ["en", "ru"],
+  "defaultLanguage": "en",
+  "palette": {
+    "bgCanvas": "#F5F4EF",
+    "bgSurface": "#F8F7F3",
+    "textInk": "#18182E",
+    "textMuted": "#5A5A68",
+    "accentViolet": "#6C5CE7",
+    "accentPeach": "#FF7E5F",
+    "accentMint": "#00D2D3",
+    "borderSubtle": "rgba(24,24,46,0.08)"
+  },
+  "assets": [
+    "images/venue-atrium.jpg",
+    "images/main-stage.jpg",
+    "images/expo-hall.jpg",
+    "images/speaker-elena.jpg",
+    "images/speaker-marcus.jpg",
+    "images/speaker-yuki.jpg",
+    "images/speaker-amara.jpg",
+    "images/home-elena.jpg",
+    "images/home-marcus.jpg",
+    "images/home-amira.jpg"
+  ],
+  "features": [
+    "hash-routing",
+    "bilingual-en-ru",
+    "countdown",
+    "vip-tilt-card",
+    "schedule-track-builder",
+    "speaker-modal",
+    "interactive-venue-map",
+    "ticket-checkout-drawer",
+    "instant-svg-qr-pass",
+    "mobile-bottom-navigation"
+  ]
+}

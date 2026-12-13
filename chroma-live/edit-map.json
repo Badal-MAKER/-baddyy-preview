@@ -1,0 +1,337 @@
+{
+  "template": "chroma-live",
+  "version": "1.0.0",
+  "generatedFrom": "index.html",
+  "editableElements": [
+    {
+      "selector": "header[data-baddy-section=\"header\"]",
+      "type": "text",
+      "key": "navbar",
+      "attributes": {
+        "data-baddy-section": "header",
+        "data-baddy-edit": "navbar"
+      }
+    },
+    {
+      "selector": "div[data-baddy-widget=\"language-switcher\"]",
+      "type": "widget",
+      "key": "language-switcher",
+      "attributes": {
+        "data-baddy-widget": "language-switcher"
+      }
+    },
+    {
+      "selector": "section[data-baddy-section=\"home\"]",
+      "type": "section",
+      "key": "home",
+      "attributes": {
+        "data-baddy-section": "home"
+      }
+    },
+    {
+      "selector": "div[data-baddy-widget=\"countdown\"]",
+      "type": "widget",
+      "key": "countdown",
+      "attributes": {
+        "data-baddy-widget": "countdown"
+      }
+    },
+    {
+      "selector": "div[data-baddy-edit=\"hero-kicker\"]",
+      "type": "text",
+      "key": "hero-kicker",
+      "attributes": {
+        "data-baddy-edit": "hero-kicker"
+      }
+    },
+    {
+      "selector": "h1[data-baddy-edit=\"hero-title\"]",
+      "type": "text",
+      "key": "hero-title",
+      "attributes": {
+        "data-baddy-edit": "hero-title"
+      }
+    },
+    {
+      "selector": "p[data-baddy-edit=\"hero-lede\"]",
+      "type": "text",
+      "key": "hero-lede",
+      "attributes": {
+        "data-baddy-edit": "hero-lede"
+      }
+    },
+    {
+      "selector": "a[data-baddy-edit=\"hero-cta-primary\"]",
+      "type": "text",
+      "key": "hero-cta-primary",
+      "attributes": {
+        "data-baddy-edit": "hero-cta-primary"
+      }
+    },
+    {
+      "selector": "a[data-baddy-edit=\"hero-cta-secondary\"]",
+      "type": "text",
+      "key": "hero-cta-secondary",
+      "attributes": {
+        "data-baddy-edit": "hero-cta-secondary"
+      }
+    },
+    {
+      "selector": "div[data-baddy-section=\"bento\"]",
+      "type": "section",
+      "key": "bento",
+      "attributes": {
+        "data-baddy-section": "bento"
+      }
+    },
+    {
+      "selector": "article[data-baddy-widget=\"main-stage-card\"]",
+      "type": "widget",
+      "key": "main-stage-card",
+      "attributes": {
+        "data-baddy-widget": "main-stage-card"
+      }
+    },
+    {
+      "selector": "img[data-baddy-image=\"main-stage\"]",
+      "type": "image",
+      "key": "main-stage",
+      "attributes": {
+        "data-baddy-image": "main-stage"
+      }
+    },
+    {
+      "selector": "article[data-baddy-widget=\"vip-tilt-card\"]",
+      "type": "widget",
+      "key": "vip-tilt-card",
+      "attributes": {
+        "data-baddy-widget": "vip-tilt-card"
+      }
+    },
+    {
+      "selector": "article[data-baddy-section=\"featured-speakers\"]",
+      "type": "widget",
+      "key": "featured-speakers",
+      "attributes": {
+        "data-baddy-section": "featured-speakers",
+        "data-baddy-widget": "featured-speakers"
+      }
+    },
+    {
+      "selector": "a[data-baddy-widget=\"event-stats\"]",
+      "type": "widget",
+      "key": "event-stats",
+      "attributes": {
+        "data-baddy-widget": "event-stats"
+      }
+    },
+    {
+      "selector": "article[data-baddy-widget=\"mini-program\"]",
+      "type": "widget",
+      "key": "mini-program",
+      "attributes": {
+        "data-baddy-widget": "mini-program"
+      }
+    },
+    {
+      "selector": "article[data-baddy-widget=\"mini-map\"]",
+      "type": "widget",
+      "key": "mini-map",
+      "attributes": {
+        "data-baddy-widget": "mini-map"
+      }
+    },
+    {
+      "selector": "article[data-baddy-section=\"early-bird\"]",
+      "type": "widget",
+      "key": "early-bird",
+      "attributes": {
+        "data-baddy-section": "early-bird",
+        "data-baddy-widget": "early-bird"
+      }
+    },
+    {
+      "selector": "section[data-baddy-section=\"schedule\"]",
+      "type": "section",
+      "key": "schedule",
+      "attributes": {
+        "data-baddy-section": "schedule"
+      }
+    },
+    {
+      "selector": "h1[data-baddy-edit=\"schedule-title\"]",
+      "type": "text",
+      "key": "schedule-title",
+      "attributes": {
+        "data-baddy-edit": "schedule-title"
+      }
+    },
+    {
+      "selector": "div[data-baddy-widget=\"schedule-filters\"]",
+      "type": "widget",
+      "key": "schedule-filters",
+      "attributes": {
+        "data-baddy-widget": "schedule-filters"
+      }
+    },
+    {
+      "selector": "div[data-baddy-section=\"session-list\"]",
+      "type": "widget",
+      "key": "session-list",
+      "attributes": {
+        "data-baddy-section": "session-list",
+        "data-baddy-widget": "session-list"
+      }
+    },
+    {
+      "selector": "aside[data-baddy-section=\"custom-track\"]",
+      "type": "widget",
+      "key": "custom-track",
+      "attributes": {
+        "data-baddy-section": "custom-track",
+        "data-baddy-widget": "custom-track"
+      }
+    },
+    {
+      "selector": "section[data-baddy-section=\"speakers\"]",
+      "type": "section",
+      "key": "speakers",
+      "attributes": {
+        "data-baddy-section": "speakers"
+      }
+    },
+    {
+      "selector": "h1[data-baddy-edit=\"speakers-title\"]",
+      "type": "text",
+      "key": "speakers-title",
+      "attributes": {
+        "data-baddy-edit": "speakers-title"
+      }
+    },
+    {
+      "selector": "div[data-baddy-widget=\"speaker-filters\"]",
+      "type": "widget",
+      "key": "speaker-filters",
+      "attributes": {
+        "data-baddy-widget": "speaker-filters"
+      }
+    },
+    {
+      "selector": "div[data-baddy-section=\"speaker-grid\"]",
+      "type": "widget",
+      "key": "speaker-grid",
+      "attributes": {
+        "data-baddy-section": "speaker-grid",
+        "data-baddy-widget": "speaker-grid"
+      }
+    },
+    {
+      "selector": "section[data-baddy-section=\"venue\"]",
+      "type": "section",
+      "key": "venue",
+      "attributes": {
+        "data-baddy-section": "venue"
+      }
+    },
+    {
+      "selector": "h1[data-baddy-edit=\"venue-title\"]",
+      "type": "text",
+      "key": "venue-title",
+      "attributes": {
+        "data-baddy-edit": "venue-title"
+      }
+    },
+    {
+      "selector": "div[data-baddy-section=\"venue-zones\"]",
+      "type": "widget",
+      "key": "venue-zones",
+      "attributes": {
+        "data-baddy-section": "venue-zones",
+        "data-baddy-widget": "venue-zones"
+      }
+    },
+    {
+      "selector": "article[data-baddy-widget=\"venue-map\"]",
+      "type": "widget",
+      "key": "venue-map",
+      "attributes": {
+        "data-baddy-widget": "venue-map"
+      }
+    },
+    {
+      "selector": "img[data-baddy-image=\"venue-atrium\"]",
+      "type": "image",
+      "key": "venue-atrium",
+      "attributes": {
+        "data-baddy-image": "venue-atrium"
+      }
+    },
+    {
+      "selector": "section[data-baddy-section=\"tickets\"]",
+      "type": "section",
+      "key": "tickets",
+      "attributes": {
+        "data-baddy-section": "tickets"
+      }
+    },
+    {
+      "selector": "h1[data-baddy-edit=\"tickets-title\"]",
+      "type": "text",
+      "key": "tickets-title",
+      "attributes": {
+        "data-baddy-edit": "tickets-title"
+      }
+    },
+    {
+      "selector": "article[data-baddy-section=\"access-pass\"]",
+      "type": "widget",
+      "key": "access-pass",
+      "attributes": {
+        "data-baddy-section": "access-pass",
+        "data-baddy-widget": "access-pass"
+      }
+    },
+    {
+      "selector": "article[data-baddy-section=\"vip-pass\"]",
+      "type": "widget",
+      "key": "vip-pass",
+      "attributes": {
+        "data-baddy-section": "vip-pass",
+        "data-baddy-widget": "vip-pass"
+      }
+    },
+    {
+      "selector": "article[data-baddy-section=\"registration\"]",
+      "type": "widget",
+      "key": "registration",
+      "attributes": {
+        "data-baddy-section": "registration",
+        "data-baddy-widget": "registration"
+      }
+    },
+    {
+      "selector": "footer[data-baddy-section=\"footer\"]",
+      "type": "section",
+      "key": "footer",
+      "attributes": {
+        "data-baddy-section": "footer"
+      }
+    },
+    {
+      "selector": "nav[data-baddy-widget=\"mobile-bottom-nav\"]",
+      "type": "widget",
+      "key": "mobile-bottom-nav",
+      "attributes": {
+        "data-baddy-widget": "mobile-bottom-nav"
+      }
+    },
+    {
+      "selector": "aside[data-baddy-widget=\"checkout-drawer\"]",
+      "type": "widget",
+      "key": "checkout-drawer",
+      "attributes": {
+        "data-baddy-widget": "checkout-drawer"
+      }
+    }
+  ]
+}

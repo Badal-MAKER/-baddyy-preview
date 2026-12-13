@@ -1,0 +1,17 @@
+[
+  {
+    "seed": "CHROMA-VIP-0482",
+    "payload": "CHROMA-29C1D2D6",
+    "sha256": "3eedc7ade8352432a4620bf20e1733945959a08839e029efc129c00905099889"
+  },
+  {
+    "seed": "Ada Exampleada@example.testvip2",
+    "payload": "CHROMA-B6009D92",
+    "sha256": "56db7564f2244f5c2d282f43185bb144223c06ff9d2aa0c473a6c1e8080e2149"
+  },
+  {
+    "seed": "Алёнаалёна@example.testaccess1",
+    "payload": "CHROMA-C355C69E",
+    "sha256": "ca33dee6f99900f8bd59c191f9db87a4389b118059257a6751f194e881e7e35e"
+  }
+]

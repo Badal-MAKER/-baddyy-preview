@@ -1,0 +1,1408 @@
+{
+  "fields": [
+    {
+      "key": "chroma_nav_home",
+      "path": "nav.home",
+      "kind": "text",
+      "label": {
+        "en": "nav / home",
+        "ru": "Главная"
+      },
+      "initial": {
+        "en": "Home",
+        "ru": "Главная"
+      }
+    },
+    {
+      "key": "chroma_nav_schedule",
+      "path": "nav.schedule",
+      "kind": "text",
+      "label": {
+        "en": "nav / schedule",
+        "ru": "Программа"
+      },
+      "initial": {
+        "en": "Schedule",
+        "ru": "Программа"
+      }
+    },
+    {
+      "key": "chroma_nav_speakers",
+      "path": "nav.speakers",
+      "kind": "text",
+      "label": {
+        "en": "nav / speakers",
+        "ru": "Спикеры"
+      },
+      "initial": {
+        "en": "Speakers",
+        "ru": "Спикеры"
+      }
+    },
+    {
+      "key": "chroma_nav_venue",
+      "path": "nav.venue",
+      "kind": "text",
+      "label": {
+        "en": "nav / venue",
+        "ru": "Площадка"
+      },
+      "initial": {
+        "en": "Venue",
+        "ru": "Площадка"
+      }
+    },
+    {
+      "key": "chroma_nav_tickets",
+      "path": "nav.tickets",
+      "kind": "text",
+      "label": {
+        "en": "nav / tickets",
+        "ru": "Билеты"
+      },
+      "initial": {
+        "en": "Tickets",
+        "ru": "Билеты"
+      }
+    },
+    {
+      "key": "chroma_nav_getTickets",
+      "path": "nav.getTickets",
+      "kind": "text",
+      "label": {
+        "en": "nav / getTickets",
+        "ru": "Регистрация"
+      },
+      "initial": {
+        "en": "Register",
+        "ru": "Регистрация"
+      }
+    },
+    {
+      "key": "chroma_home_kicker",
+      "path": "home.kicker",
+      "kind": "text",
+      "label": {
+        "en": "home / kicker",
+        "ru": "CHROMA LIVE 2026"
+      },
+      "initial": {
+        "en": "CHROMA LIVE 2026",
+        "ru": "CHROMA LIVE 2026"
+      }
+    },
+    {
+      "key": "chroma_home_title",
+      "path": "home.title",
+      "kind": "text",
+      "label": {
+        "en": "home / title",
+        "ru": "ХРОМАТИЧЕСКОЕ|БУДУЩЕЕ КРЕАТИВНЫХ|ТЕХНОЛОГИЙ И ЗВУКА"
+      },
+      "initial": {
+        "en": "THE CHROMATIC|FUTURE OF CREATIVE|TECHNOLOGY & SOUND",
+        "ru": "ХРОМАТИЧЕСКОЕ|БУДУЩЕЕ КРЕАТИВНЫХ|ТЕХНОЛОГИЙ И ЗВУКА"
+      }
+    },
+    {
+      "key": "chroma_home_lede",
+      "path": "home.lede",
+      "kind": "text",
+      "label": {
+        "en": "home / lede",
+        "ru": "Где дизайн, пространственный звук и AI пересекаются."
+      },
+      "initial": {
+        "en": "Where design, spatial audio, and AI intersect.",
+        "ru": "Где дизайн, пространственный звук и AI пересекаются."
+      }
+    },
+    {
+      "key": "chroma_home_dates",
+      "path": "home.dates",
+      "kind": "text",
+      "label": {
+        "en": "home / dates",
+        "ru": "14–16 октября • Копенгаген, Дания."
+      },
+      "initial": {
+        "en": "Oct 14–16 • Copenhagen, DK.",
+        "ru": "14–16 октября • Копенгаген, Дания."
+      }
+    },
+    {
+      "key": "chroma_home_format",
+      "path": "home.format",
+      "kind": "text",
+      "label": {
+        "en": "home / format",
+        "ru": "3 СЦЕНЫ • 18 ВОРКШОПОВ • 4 500+ УЧАСТНИКОВ"
+      },
+      "initial": {
+        "en": "3 STAGES • 18 WORKSHOPS • 4,500+ ATTENDEES",
+        "ru": "3 СЦЕНЫ • 18 ВОРКШОПОВ • 4 500+ УЧАСТНИКОВ"
+      }
+    },
+    {
+      "key": "chroma_home_ctaPrimary",
+      "path": "home.ctaPrimary",
+      "kind": "text",
+      "label": {
+        "en": "home / ctaPrimary",
+        "ru": "Купить билет"
+      },
+      "initial": {
+        "en": "Get Tickets",
+        "ru": "Купить билет"
+      }
+    },
+    {
+      "key": "chroma_home_ctaSecondary",
+      "path": "home.ctaSecondary",
+      "kind": "text",
+      "label": {
+        "en": "home / ctaSecondary",
+        "ru": "Смотреть программу"
+      },
+      "initial": {
+        "en": "Explore Schedule",
+        "ru": "Смотреть программу"
+      }
+    },
+    {
+      "key": "chroma_home_mainStageBadge",
+      "path": "home.mainStageBadge",
+      "kind": "text",
+      "label": {
+        "en": "home / mainStageBadge",
+        "ru": "ГЛАВНАЯ СЦЕНА • АРХИТЕКТУРА КЕЙНОУТА"
+      },
+      "initial": {
+        "en": "MAIN STAGE • KEYNOTE ARCHITECTURE",
+        "ru": "ГЛАВНАЯ СЦЕНА • АРХИТЕКТУРА КЕЙНОУТА"
+      }
+    },
+    {
+      "key": "chroma_home_capacity",
+      "path": "home.capacity",
+      "kind": "text",
+      "label": {
+        "en": "home / capacity",
+        "ru": "Вместимость: 2 400"
+      },
+      "initial": {
+        "en": "Capacity: 2,400",
+        "ru": "Вместимость: 2 400"
+      }
+    },
+    {
+      "key": "chroma_home_mainStageTitle",
+      "path": "home.mainStageTitle",
+      "kind": "text",
+      "label": {
+        "en": "home / mainStageTitle",
+        "ru": "01 / ОТКРЫВАЮЩИЙ АДРЕС"
+      },
+      "initial": {
+        "en": "01 / OPENING ADDRESS",
+        "ru": "01 / ОТКРЫВАЮЩИЙ АДРЕС"
+      }
+    },
+    {
+      "key": "chroma_home_mainStageText",
+      "path": "home.mainStageText",
+      "kind": "text",
+      "label": {
+        "en": "home / mainStageText",
+        "ru": "Кинематографичная среда для кейноутов: пространственный звук, живые ге"
+      },
+      "initial": {
+        "en": "A cinematic keynote environment with spatial sound, live generative visuals, and a 270-degree presentation surface.",
+        "ru": "Кинематографичная среда для кейноутов: пространственный звук, живые генеративные визуалы и подача на 270 градусов."
+      }
+    },
+    {
+      "key": "chroma_home_holoHint",
+      "path": "home.holoHint",
+      "kind": "text",
+      "label": {
+        "en": "home / holoHint",
+        "ru": "ГОЛОГРАФИЧЕСКОЕ ПРЕВЬЮ"
+      },
+      "initial": {
+        "en": "HOLOGRAPHIC PREVIEW",
+        "ru": "ГОЛОГРАФИЧЕСКОЕ ПРЕВЬЮ"
+      }
+    },
+    {
+      "key": "chroma_home_speakersKicker",
+      "path": "home.speakersKicker",
+      "kind": "text",
+      "label": {
+        "en": "home / speakersKicker",
+        "ru": "СПИКЕРЫ • 48+ МИРОВЫХ ВИЗИОНЕРОВ"
+      },
+      "initial": {
+        "en": "SPEAKERS • 48+ GLOBAL VISIONARIES",
+        "ru": "СПИКЕРЫ • 48+ МИРОВЫХ ВИЗИОНЕРОВ"
+      }
+    },
+    {
+      "key": "chroma_home_speakersTitle",
+      "path": "home.speakersTitle",
+      "kind": "text",
+      "label": {
+        "en": "home / speakersTitle",
+        "ru": "Люди, создающие следующий креативный интерфейс"
+      },
+      "initial": {
+        "en": "Humans shaping the next creative interface",
+        "ru": "Люди, создающие следующий креативный интерфейс"
+      }
+    },
+    {
+      "key": "chroma_home_speakersText",
+      "path": "home.speakersText",
+      "kind": "text",
+      "label": {
+        "en": "home / speakersText",
+        "ru": "Пространственные вычисления, саунд-дизайн, генеративное искусство, кре"
+      },
+      "initial": {
+        "en": "Spatial computing, sound design, generative art, creative code, and the culture around future tools.",
+        "ru": "Пространственные вычисления, саунд-дизайн, генеративное искусство, креативный код и культура инструментов будущего."
+      }
+    },
+    {
+      "key": "chroma_home_exploreSpeakers",
+      "path": "home.exploreSpeakers",
+      "kind": "text",
+      "label": {
+        "en": "home / exploreSpeakers",
+        "ru": "Смотреть спикеров"
+      },
+      "initial": {
+        "en": "Explore speakers",
+        "ru": "Смотреть спикеров"
+      }
+    },
+    {
+      "key": "chroma_home_agendaKicker",
+      "path": "home.agendaKicker",
+      "kind": "text",
+      "label": {
+        "en": "home / agendaKicker",
+        "ru": "МНОГОТРЕКОВАЯ ПРОГРАММА"
+      },
+      "initial": {
+        "en": "MULTI-TRACK AGENDA",
+        "ru": "МНОГОТРЕКОВАЯ ПРОГРАММА"
+      }
+    },
+    {
+      "key": "chroma_home_openAgenda",
+      "path": "home.openAgenda",
+      "kind": "text",
+      "label": {
+        "en": "home / openAgenda",
+        "ru": "Открыть программу"
+      },
+      "initial": {
+        "en": "Open agenda",
+        "ru": "Открыть программу"
+      }
+    },
+    {
+      "key": "chroma_home_mapKicker",
+      "path": "home.mapKicker",
+      "kind": "text",
+      "label": {
+        "en": "home / mapKicker",
+        "ru": "ИНТЕРАКТИВНАЯ КАРТА СЦЕН"
+      },
+      "initial": {
+        "en": "INTERACTIVE STAGE MAP",
+        "ru": "ИНТЕРАКТИВНАЯ КАРТА СЦЕН"
+      }
+    },
+    {
+      "key": "chroma_home_openMap",
+      "path": "home.openMap",
+      "kind": "text",
+      "label": {
+        "en": "home / openMap",
+        "ru": "Открыть карту площадки"
+      },
+      "initial": {
+        "en": "Open venue map",
+        "ru": "Открыть карту площадки"
+      }
+    },
+    {
+      "key": "chroma_home_earlyKicker",
+      "path": "home.earlyKicker",
+      "kind": "text",
+      "label": {
+        "en": "home / earlyKicker",
+        "ru": "РАННИЕ БИЛЕТЫ"
+      },
+      "initial": {
+        "en": "EARLY-BIRD TICKETS",
+        "ru": "РАННИЕ БИЛЕТЫ"
+      }
+    },
+    {
+      "key": "chroma_home_pass",
+      "path": "home.pass",
+      "kind": "text",
+      "label": {
+        "en": "home / pass",
+        "ru": "БИЛЕТ"
+      },
+      "initial": {
+        "en": "PASS",
+        "ru": "БИЛЕТ"
+      }
+    },
+    {
+      "key": "chroma_home_sold",
+      "path": "home.sold",
+      "kind": "text",
+      "label": {
+        "en": "home / sold",
+        "ru": "ПРОДАНО 74%"
+      },
+      "initial": {
+        "en": "74% SOLD",
+        "ru": "ПРОДАНО 74%"
+      }
+    },
+    {
+      "key": "chroma_home_securePass",
+      "path": "home.securePass",
+      "kind": "text",
+      "label": {
+        "en": "home / securePass",
+        "ru": "Оформить билет"
+      },
+      "initial": {
+        "en": "Secure Pass",
+        "ru": "Оформить билет"
+      }
+    },
+    {
+      "key": "chroma_home_roleSpatial",
+      "path": "home.roleSpatial",
+      "kind": "text",
+      "label": {
+        "en": "home / roleSpatial",
+        "ru": "Пространственные вычисления"
+      },
+      "initial": {
+        "en": "Spatial Computing",
+        "ru": "Пространственные вычисления"
+      }
+    },
+    {
+      "key": "chroma_home_roleSound",
+      "path": "home.roleSound",
+      "kind": "text",
+      "label": {
+        "en": "home / roleSound",
+        "ru": "Саунд-дизайн"
+      },
+      "initial": {
+        "en": "Sound Design",
+        "ru": "Саунд-дизайн"
+      }
+    },
+    {
+      "key": "chroma_home_roleArt",
+      "path": "home.roleArt",
+      "kind": "text",
+      "label": {
+        "en": "home / roleArt",
+        "ru": "Генеративное искусство"
+      },
+      "initial": {
+        "en": "Generative Art",
+        "ru": "Генеративное искусство"
+      }
+    },
+    {
+      "key": "chroma_home_trackSpatial",
+      "path": "home.trackSpatial",
+      "kind": "text",
+      "label": {
+        "en": "home / trackSpatial",
+        "ru": "Пространственный звук"
+      },
+      "initial": {
+        "en": "Spatial Audio",
+        "ru": "Пространственный звук"
+      }
+    },
+    {
+      "key": "chroma_home_trackAi",
+      "path": "home.trackAi",
+      "kind": "text",
+      "label": {
+        "en": "home / trackAi",
+        "ru": "AI и синтез"
+      },
+      "initial": {
+        "en": "AI & Synthesis",
+        "ru": "AI и синтез"
+      }
+    },
+    {
+      "key": "chroma_home_trackFuture",
+      "path": "home.trackFuture",
+      "kind": "text",
+      "label": {
+        "en": "home / trackFuture",
+        "ru": "Интерфейсы будущего"
+      },
+      "initial": {
+        "en": "Future Interfaces",
+        "ru": "Интерфейсы будущего"
+      }
+    },
+    {
+      "key": "chroma_tracks_tech",
+      "path": "tracks.tech",
+      "kind": "text",
+      "label": {
+        "en": "tracks / tech",
+        "ru": "Технологии и AI"
+      },
+      "initial": {
+        "en": "Tech & AI",
+        "ru": "Технологии и AI"
+      }
+    },
+    {
+      "key": "chroma_tracks_design",
+      "path": "tracks.design",
+      "kind": "text",
+      "label": {
+        "en": "tracks / design",
+        "ru": "Дизайн и крафт"
+      },
+      "initial": {
+        "en": "Design & Craft",
+        "ru": "Дизайн и крафт"
+      }
+    },
+    {
+      "key": "chroma_tracks_code",
+      "path": "tracks.code",
+      "kind": "text",
+      "label": {
+        "en": "tracks / code",
+        "ru": "Креативный код"
+      },
+      "initial": {
+        "en": "Creative Code",
+        "ru": "Креативный код"
+      }
+    },
+    {
+      "key": "chroma_tracks_culture",
+      "path": "tracks.culture",
+      "kind": "text",
+      "label": {
+        "en": "tracks / culture",
+        "ru": "Культура будущего"
+      },
+      "initial": {
+        "en": "Future Culture",
+        "ru": "Культура будущего"
+      }
+    },
+    {
+      "key": "chroma_filters_all",
+      "path": "filters.all",
+      "kind": "text",
+      "label": {
+        "en": "filters / all",
+        "ru": "Все треки"
+      },
+      "initial": {
+        "en": "All Tracks",
+        "ru": "Все треки"
+      }
+    },
+    {
+      "key": "chroma_schedule_kicker",
+      "path": "schedule.kicker",
+      "kind": "text",
+      "label": {
+        "en": "schedule / kicker",
+        "ru": "Интерактивная программа и конструктор трека"
+      },
+      "initial": {
+        "en": "Interactive schedule & track builder",
+        "ru": "Интерактивная программа и конструктор трека"
+      }
+    },
+    {
+      "key": "chroma_schedule_title",
+      "path": "schedule.title",
+      "kind": "text",
+      "label": {
+        "en": "schedule / title",
+        "ru": "Соберите личный трек на три дня события"
+      },
+      "initial": {
+        "en": "Build your custom track across three days",
+        "ru": "Соберите личный трек на три дня события"
+      }
+    },
+    {
+      "key": "chroma_schedule_lede",
+      "path": "schedule.lede",
+      "kind": "text",
+      "label": {
+        "en": "schedule / lede",
+        "ru": "Фильтруйте по дням и направлениям, сохраняйте сессии в личный трек. Вы"
+      },
+      "initial": {
+        "en": "Filter by day and discipline, then save sessions to your personal track. Your selection stays on this device.",
+        "ru": "Фильтруйте по дням и направлениям, сохраняйте сессии в личный трек. Выбор остаётся на этом устройстве."
+      }
+    },
+    {
+      "key": "chroma_schedule_customKicker",
+      "path": "schedule.customKicker",
+      "kind": "text",
+      "label": {
+        "en": "schedule / customKicker",
+        "ru": "Ваш личный трек"
+      },
+      "initial": {
+        "en": "Your Custom Track",
+        "ru": "Ваш личный трек"
+      }
+    },
+    {
+      "key": "chroma_schedule_sessions",
+      "path": "schedule.sessions",
+      "kind": "text",
+      "label": {
+        "en": "schedule / sessions",
+        "ru": "сессий"
+      },
+      "initial": {
+        "en": "sessions",
+        "ru": "сессий"
+      }
+    },
+    {
+      "key": "chroma_schedule_clear",
+      "path": "schedule.clear",
+      "kind": "text",
+      "label": {
+        "en": "schedule / clear",
+        "ru": "Очистить трек"
+      },
+      "initial": {
+        "en": "Clear track",
+        "ru": "Очистить трек"
+      }
+    },
+    {
+      "key": "chroma_schedule_add",
+      "path": "schedule.add",
+      "kind": "text",
+      "label": {
+        "en": "schedule / add",
+        "ru": "+ В трек"
+      },
+      "initial": {
+        "en": "+ Add to Track",
+        "ru": "+ В трек"
+      }
+    },
+    {
+      "key": "chroma_schedule_added",
+      "path": "schedule.added",
+      "kind": "text",
+      "label": {
+        "en": "schedule / added",
+        "ru": "✓ Добавлено"
+      },
+      "initial": {
+        "en": "✓ Added",
+        "ru": "✓ Добавлено"
+      }
+    },
+    {
+      "key": "chroma_schedule_empty",
+      "path": "schedule.empty",
+      "kind": "text",
+      "label": {
+        "en": "schedule / empty",
+        "ru": "По этому фильтру пока нет сессий."
+      },
+      "initial": {
+        "en": "No sessions match this filter yet.",
+        "ru": "По этому фильтру пока нет сессий."
+      }
+    },
+    {
+      "key": "chroma_speakers_kicker",
+      "path": "speakers.kicker",
+      "kind": "text",
+      "label": {
+        "en": "speakers / kicker",
+        "ru": "Спикеры и checkout-drawer"
+      },
+      "initial": {
+        "en": "Speaker lineup & checkout drawer",
+        "ru": "Спикеры и checkout-drawer"
+      }
+    },
+    {
+      "key": "chroma_speakers_title",
+      "path": "speakers.title",
+      "kind": "text",
+      "label": {
+        "en": "speakers / title",
+        "ru": "Мировые визионеры креативных технологий"
+      },
+      "initial": {
+        "en": "Global visionaries across creative technology",
+        "ru": "Мировые визионеры креативных технологий"
+      }
+    },
+    {
+      "key": "chroma_speakers_lede",
+      "path": "speakers.lede",
+      "kind": "text",
+      "label": {
+        "en": "speakers / lede",
+        "ru": "Ищите по имени или фильтруйте по направлению. Откройте профиль, чтобы "
+      },
+      "initial": {
+        "en": "Search by name or filter by direction. Open a profile to read the bio and add that speaker’s sessions to your custom track.",
+        "ru": "Ищите по имени или фильтруйте по направлению. Откройте профиль, чтобы прочитать био и добавить сессии спикера в личный трек."
+      }
+    },
+    {
+      "key": "chroma_speakers_search",
+      "path": "speakers.search",
+      "kind": "text",
+      "label": {
+        "en": "speakers / search",
+        "ru": "Поиск спикеров"
+      },
+      "initial": {
+        "en": "Search speakers",
+        "ru": "Поиск спикеров"
+      }
+    },
+    {
+      "key": "chroma_speakers_sessions",
+      "path": "speakers.sessions",
+      "kind": "text",
+      "label": {
+        "en": "speakers / sessions",
+        "ru": "Сессии"
+      },
+      "initial": {
+        "en": "Sessions",
+        "ru": "Сессии"
+      }
+    },
+    {
+      "key": "chroma_speakers_addSession",
+      "path": "speakers.addSession",
+      "kind": "text",
+      "label": {
+        "en": "speakers / addSession",
+        "ru": "В трек"
+      },
+      "initial": {
+        "en": "Add to track",
+        "ru": "В трек"
+      }
+    },
+    {
+      "key": "chroma_speakers_view",
+      "path": "speakers.view",
+      "kind": "text",
+      "label": {
+        "en": "speakers / view",
+        "ru": "Открыть профиль"
+      },
+      "initial": {
+        "en": "View profile",
+        "ru": "Открыть профиль"
+      }
+    },
+    {
+      "key": "chroma_venue_kicker",
+      "path": "venue.kicker",
+      "kind": "text",
+      "label": {
+        "en": "venue / kicker",
+        "ru": "Интерактивная площадка и карта посадки"
+      },
+      "initial": {
+        "en": "Interactive venue & stage seating map",
+        "ru": "Интерактивная площадка и карта посадки"
+      }
+    },
+    {
+      "key": "chroma_venue_title",
+      "path": "venue.title",
+      "kind": "text",
+      "label": {
+        "en": "venue / title",
+        "ru": "Исследуйте атриум, сцены и экспо-зоны"
+      },
+      "initial": {
+        "en": "Explore the atrium, stages, and expo zones",
+        "ru": "Исследуйте атриум, сцены и экспо-зоны"
+      }
+    },
+    {
+      "key": "chroma_venue_lede",
+      "path": "venue.lede",
+      "kind": "text",
+      "label": {
+        "en": "venue / lede",
+        "ru": "Выберите зону, чтобы обновить текущую сессию и подсветить её на схеме."
+      },
+      "initial": {
+        "en": "Choose a zone to update the live session status and highlight it on the seating map. Use zoom controls for detail.",
+        "ru": "Выберите зону, чтобы обновить текущую сессию и подсветить её на схеме. Для деталей используйте масштаб."
+      }
+    },
+    {
+      "key": "chroma_venue_main",
+      "path": "venue.main",
+      "kind": "text",
+      "label": {
+        "en": "venue / main",
+        "ru": "Главная сцена"
+      },
+      "initial": {
+        "en": "Main Stage",
+        "ru": "Главная сцена"
+      }
+    },
+    {
+      "key": "chroma_venue_vip",
+      "path": "venue.vip",
+      "kind": "text",
+      "label": {
+        "en": "venue / vip",
+        "ru": "VIP-лаунж"
+      },
+      "initial": {
+        "en": "VIP Lounge",
+        "ru": "VIP-лаунж"
+      }
+    },
+    {
+      "key": "chroma_venue_expo",
+      "path": "venue.expo",
+      "kind": "text",
+      "label": {
+        "en": "venue / expo",
+        "ru": "Экспо-холл"
+      },
+      "initial": {
+        "en": "Expo Hall",
+        "ru": "Экспо-холл"
+      }
+    },
+    {
+      "key": "chroma_venue_mainMeta",
+      "path": "venue.mainMeta",
+      "kind": "text",
+      "label": {
+        "en": "venue / mainMeta",
+        "ru": "1 500 мест • Текущая сессия: кейноут"
+      },
+      "initial": {
+        "en": "1,500 seats • Current session: Keynote",
+        "ru": "1 500 мест • Текущая сессия: кейноут"
+      }
+    },
+    {
+      "key": "chroma_venue_vipMeta",
+      "path": "venue.vipMeta",
+      "kind": "text",
+      "label": {
+        "en": "venue / vipMeta",
+        "ru": "Нетворкинг и панели • Закрытые круглые столы"
+      },
+      "initial": {
+        "en": "Networking & panels • Invite-only roundtables",
+        "ru": "Нетворкинг и панели • Закрытые круглые столы"
+      }
+    },
+    {
+      "key": "chroma_venue_expoMeta",
+      "path": "venue.expoMeta",
+      "kind": "text",
+      "label": {
+        "en": "venue / expoMeta",
+        "ru": "120+ интерактивных стендов • Живые демо"
+      },
+      "initial": {
+        "en": "120+ interactive booths • Live demos",
+        "ru": "120+ интерактивных стендов • Живые демо"
+      }
+    },
+    {
+      "key": "chroma_tickets_kicker",
+      "path": "tickets.kicker",
+      "kind": "text",
+      "label": {
+        "en": "tickets / kicker",
+        "ru": "CHROMA passes // checkout"
+      },
+      "initial": {
+        "en": "CHROMA passes // checkout",
+        "ru": "CHROMA passes // checkout"
+      }
+    },
+    {
+      "key": "chroma_tickets_title",
+      "path": "tickets.title",
+      "kind": "text",
+      "label": {
+        "en": "tickets / title",
+        "ru": "Выберите билет и мгновенно получите QR-пропуск"
+      },
+      "initial": {
+        "en": "Choose your pass and generate an instant QR badge",
+        "ru": "Выберите билет и мгновенно получите QR-пропуск"
+      }
+    },
+    {
+      "key": "chroma_tickets_lede",
+      "path": "tickets.lede",
+      "kind": "text",
+      "label": {
+        "en": "tickets / lede",
+        "ru": "Выберите тип, количество и завершите регистрацию. QR-пропуск создаётся"
+      },
+      "initial": {
+        "en": "Select a pass, set the quantity, and complete registration. The QR pass renders instantly in the browser.",
+        "ru": "Выберите тип, количество и завершите регистрацию. QR-пропуск создаётся сразу в браузере."
+      }
+    },
+    {
+      "key": "chroma_tickets_accessKicker",
+      "path": "tickets.accessKicker",
+      "kind": "text",
+      "label": {
+        "en": "tickets / accessKicker",
+        "ru": "Access Pass — $299"
+      },
+      "initial": {
+        "en": "Access Pass — $299",
+        "ru": "Access Pass — $299"
+      }
+    },
+    {
+      "key": "chroma_tickets_vipKicker",
+      "path": "tickets.vipKicker",
+      "kind": "text",
+      "label": {
+        "en": "tickets / vipKicker",
+        "ru": "All-Access VIP — $649"
+      },
+      "initial": {
+        "en": "All-Access VIP — $649",
+        "ru": "All-Access VIP — $649"
+      }
+    },
+    {
+      "key": "chroma_tickets_accessDesc",
+      "path": "tickets.accessDesc",
+      "kind": "text",
+      "label": {
+        "en": "tickets / accessDesc",
+        "ru": "Для участников кейноутов, экспо-зон, сообщества и вечерней программы."
+      },
+      "initial": {
+        "en": "For attendees joining keynotes, expo halls, community sessions, and evening performances.",
+        "ru": "Для участников кейноутов, экспо-зон, сообщества и вечерней программы."
+      }
+    },
+    {
+      "key": "chroma_tickets_vipDesc",
+      "path": "tickets.vipDesc",
+      "kind": "text",
+      "label": {
+        "en": "tickets / vipDesc",
+        "ru": "Первый ряд для коллекционеров, студий и команд, которым важны приорите"
+      },
+      "initial": {
+        "en": "A front-row pass for collectors, studios, and teams who want priority access and intimate sessions.",
+        "ru": "Первый ряд для коллекционеров, студий и команд, которым важны приоритетный доступ и камерные сессии."
+      }
+    },
+    {
+      "key": "chroma_tickets_f1",
+      "path": "tickets.f1",
+      "kind": "text",
+      "label": {
+        "en": "tickets / f1",
+        "ru": "Доступ к главной сцене"
+      },
+      "initial": {
+        "en": "Main Stage access",
+        "ru": "Доступ к главной сцене"
+      }
+    },
+    {
+      "key": "chroma_tickets_f2",
+      "path": "tickets.f2",
+      "kind": "text",
+      "label": {
+        "en": "tickets / f2",
+        "ru": "Экспо-холл и воркшопы"
+      },
+      "initial": {
+        "en": "Expo Hall and workshops",
+        "ru": "Экспо-холл и воркшопы"
+      }
+    },
+    {
+      "key": "chroma_tickets_f3",
+      "path": "tickets.f3",
+      "kind": "text",
+      "label": {
+        "en": "tickets / f3",
+        "ru": "Вечерняя программа сообщества"
+      },
+      "initial": {
+        "en": "Community evening program",
+        "ru": "Вечерняя программа сообщества"
+      }
+    },
+    {
+      "key": "chroma_tickets_v1",
+      "path": "tickets.v1",
+      "kind": "text",
+      "label": {
+        "en": "tickets / v1",
+        "ru": "Доступ в VIP-лаунж"
+      },
+      "initial": {
+        "en": "VIP Lounge access",
+        "ru": "Доступ в VIP-лаунж"
+      }
+    },
+    {
+      "key": "chroma_tickets_v2",
+      "path": "tickets.v2",
+      "kind": "text",
+      "label": {
+        "en": "tickets / v2",
+        "ru": "Афтепати и мастер-класс"
+      },
+      "initial": {
+        "en": "Afterparty and masterclass",
+        "ru": "Афтепати и мастер-класс"
+      }
+    },
+    {
+      "key": "chroma_tickets_v3",
+      "path": "tickets.v3",
+      "kind": "text",
+      "label": {
+        "en": "tickets / v3",
+        "ru": "Приоритетные места"
+      },
+      "initial": {
+        "en": "Priority seating",
+        "ru": "Приоритетные места"
+      }
+    },
+    {
+      "key": "chroma_tickets_selectAccess",
+      "path": "tickets.selectAccess",
+      "kind": "text",
+      "label": {
+        "en": "tickets / selectAccess",
+        "ru": "Выбрать Access Pass"
+      },
+      "initial": {
+        "en": "Select Access Pass",
+        "ru": "Выбрать Access Pass"
+      }
+    },
+    {
+      "key": "chroma_tickets_selectVip",
+      "path": "tickets.selectVip",
+      "kind": "text",
+      "label": {
+        "en": "tickets / selectVip",
+        "ru": "Выбрать VIP Pass"
+      },
+      "initial": {
+        "en": "Select VIP Pass",
+        "ru": "Выбрать VIP Pass"
+      }
+    },
+    {
+      "key": "chroma_tickets_regKicker",
+      "path": "tickets.regKicker",
+      "kind": "text",
+      "label": {
+        "en": "tickets / regKicker",
+        "ru": "Мгновенный QR pass"
+      },
+      "initial": {
+        "en": "Instant QR pass",
+        "ru": "Мгновенный QR pass"
+      }
+    },
+    {
+      "key": "chroma_tickets_name",
+      "path": "tickets.name",
+      "kind": "text",
+      "label": {
+        "en": "tickets / name",
+        "ru": "Полное имя"
+      },
+      "initial": {
+        "en": "Full name",
+        "ru": "Полное имя"
+      }
+    },
+    {
+      "key": "chroma_tickets_email",
+      "path": "tickets.email",
+      "kind": "text",
+      "label": {
+        "en": "tickets / email",
+        "ru": "Email"
+      },
+      "initial": {
+        "en": "Email",
+        "ru": "Email"
+      }
+    },
+    {
+      "key": "chroma_tickets_quantity",
+      "path": "tickets.quantity",
+      "kind": "text",
+      "label": {
+        "en": "tickets / quantity",
+        "ru": "Количество"
+      },
+      "initial": {
+        "en": "Quantity",
+        "ru": "Количество"
+      }
+    },
+    {
+      "key": "chroma_tickets_checkout",
+      "path": "tickets.checkout",
+      "kind": "text",
+      "label": {
+        "en": "tickets / checkout",
+        "ru": "Завершить регистрацию"
+      },
+      "initial": {
+        "en": "Complete Registration",
+        "ru": "Завершить регистрацию"
+      }
+    },
+    {
+      "key": "chroma_tickets_nameError",
+      "path": "tickets.nameError",
+      "kind": "text",
+      "label": {
+        "en": "tickets / nameError",
+        "ru": "Введите минимум 2 символа."
+      },
+      "initial": {
+        "en": "Enter at least 2 characters.",
+        "ru": "Введите минимум 2 символа."
+      }
+    },
+    {
+      "key": "chroma_tickets_emailError",
+      "path": "tickets.emailError",
+      "kind": "text",
+      "label": {
+        "en": "tickets / emailError",
+        "ru": "Введите корректный email."
+      },
+      "initial": {
+        "en": "Enter a valid email address.",
+        "ru": "Введите корректный email."
+      }
+    },
+    {
+      "key": "chroma_drawer_kicker",
+      "path": "drawer.kicker",
+      "kind": "text",
+      "label": {
+        "en": "drawer / kicker",
+        "ru": "CHROMA passes // checkout"
+      },
+      "initial": {
+        "en": "CHROMA passes // checkout",
+        "ru": "CHROMA passes // checkout"
+      }
+    },
+    {
+      "key": "chroma_drawer_title",
+      "path": "drawer.title",
+      "kind": "text",
+      "label": {
+        "en": "drawer / title",
+        "ru": "Проверка регистрации"
+      },
+      "initial": {
+        "en": "Review registration",
+        "ru": "Проверка регистрации"
+      }
+    },
+    {
+      "key": "chroma_drawer_pass",
+      "path": "drawer.pass",
+      "kind": "text",
+      "label": {
+        "en": "drawer / pass",
+        "ru": "Билет"
+      },
+      "initial": {
+        "en": "Pass",
+        "ru": "Билет"
+      }
+    },
+    {
+      "key": "chroma_drawer_holder",
+      "path": "drawer.holder",
+      "kind": "text",
+      "label": {
+        "en": "drawer / holder",
+        "ru": "Участник"
+      },
+      "initial": {
+        "en": "Holder",
+        "ru": "Участник"
+      }
+    },
+    {
+      "key": "chroma_drawer_total",
+      "path": "drawer.total",
+      "kind": "text",
+      "label": {
+        "en": "drawer / total",
+        "ru": "Итого"
+      },
+      "initial": {
+        "en": "Total",
+        "ru": "Итого"
+      }
+    },
+    {
+      "key": "chroma_drawer_complete",
+      "path": "drawer.complete",
+      "kind": "text",
+      "label": {
+        "en": "drawer / complete",
+        "ru": "Завершить регистрацию"
+      },
+      "initial": {
+        "en": "Complete Registration",
+        "ru": "Завершить регистрацию"
+      }
+    },
+    {
+      "key": "chroma_drawer_note",
+      "path": "drawer.note",
+      "kind": "text",
+      "label": {
+        "en": "drawer / note",
+        "ru": "Демо-checkout: данные остаются в браузере, платёж не обрабатывается."
+      },
+      "initial": {
+        "en": "Demo checkout: data stays in this browser and no payment is processed.",
+        "ru": "Демо-checkout: данные остаются в браузере, платёж не обрабатывается."
+      }
+    },
+    {
+      "key": "chroma_drawer_success",
+      "path": "drawer.success",
+      "kind": "text",
+      "label": {
+        "en": "drawer / success",
+        "ru": "Регистрация завершена — QR-пропуск готов."
+      },
+      "initial": {
+        "en": "Registration complete — your QR pass is ready.",
+        "ru": "Регистрация завершена — QR-пропуск готов."
+      }
+    },
+    {
+      "key": "chroma_footer_kicker",
+      "path": "footer.kicker",
+      "kind": "text",
+      "label": {
+        "en": "footer / kicker",
+        "ru": "Оставайтесь в хроматическом потоке"
+      },
+      "initial": {
+        "en": "Stay in the chromatic loop",
+        "ru": "Оставайтесь в хроматическом потоке"
+      }
+    },
+    {
+      "key": "chroma_footer_title",
+      "path": "footer.title",
+      "kind": "text",
+      "label": {
+        "en": "footer / title",
+        "ru": "Получайте новые имена, релизы билетов и материалы сессий."
+      },
+      "initial": {
+        "en": "Get line-up drops, ticket releases, and session recaps.",
+        "ru": "Получайте новые имена, релизы билетов и материалы сессий."
+      }
+    },
+    {
+      "key": "chroma_footer_placeholder",
+      "path": "footer.placeholder",
+      "kind": "text",
+      "label": {
+        "en": "footer / placeholder",
+        "ru": "Email"
+      },
+      "initial": {
+        "en": "Email address",
+        "ru": "Email"
+      }
+    },
+    {
+      "key": "chroma_footer_subscribe",
+      "path": "footer.subscribe",
+      "kind": "text",
+      "label": {
+        "en": "footer / subscribe",
+        "ru": "Подписаться"
+      },
+      "initial": {
+        "en": "Subscribe",
+        "ru": "Подписаться"
+      }
+    },
+    {
+      "key": "chroma_footer_error",
+      "path": "footer.error",
+      "kind": "text",
+      "label": {
+        "en": "footer / error",
+        "ru": "Введите корректный email."
+      },
+      "initial": {
+        "en": "Enter a valid email address.",
+        "ru": "Введите корректный email."
+      }
+    },
+    {
+      "key": "chroma_footer_backHome",
+      "path": "footer.backHome",
+      "kind": "text",
+      "label": {
+        "en": "footer / backHome",
+        "ru": "На главную"
+      },
+      "initial": {
+        "en": "Back to home",
+        "ru": "На главную"
+      }
+    },
+    {
+      "key": "chroma_footer_reset",
+      "path": "footer.reset",
+      "kind": "text",
+      "label": {
+        "en": "footer / reset",
+        "ru": "Сбросить демо-данные"
+      },
+      "initial": {
+        "en": "Reset demo data",
+        "ru": "Сбросить демо-данные"
+      }
+    },
+    {
+      "key": "chroma_footer_legal",
+      "path": "footer.legal",
+      "kind": "text",
+      "label": {
+        "en": "footer / legal",
+        "ru": "Конфиденциальность • Условия • Доступность"
+      },
+      "initial": {
+        "en": "Privacy • Terms • Accessibility",
+        "ru": "Конфиденциальность • Условия • Доступность"
+      }
+    },
+    {
+      "key": "chroma_toast_lang",
+      "path": "toast.lang",
+      "kind": "text",
+      "label": {
+        "en": "toast / lang",
+        "ru": "Язык переключён на русский"
+      },
+      "initial": {
+        "en": "Language switched to English",
+        "ru": "Язык переключён на русский"
+      }
+    },
+    {
+      "key": "chroma_toast_track",
+      "path": "toast.track",
+      "kind": "text",
+      "label": {
+        "en": "toast / track",
+        "ru": "Сессия добавлена в трек"
+      },
+      "initial": {
+        "en": "Session added to your track",
+        "ru": "Сессия добавлена в трек"
+      }
+    },
+    {
+      "key": "chroma_toast_untrack",
+      "path": "toast.untrack",
+      "kind": "text",
+      "label": {
+        "en": "toast / untrack",
+        "ru": "Сессия удалена"
+      },
+      "initial": {
+        "en": "Session removed",
+        "ru": "Сессия удалена"
+      }
+    },
+    {
+      "key": "chroma_toast_reset",
+      "path": "toast.reset",
+      "kind": "text",
+      "label": {
+        "en": "toast / reset",
+        "ru": "Демо-данные сброшены"
+      },
+      "initial": {
+        "en": "Demo data reset",
+        "ru": "Демо-данные сброшены"
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {installChroma,installChromaCovers} from '../chroma/register.js?v=1';
 import {installSoiree,installSoireeCovers} from '../soiree/register.js?v=4';
 // Additive registration only: the existing Baddy entry and store are preserved.
 import '../store-BrlRHSEv.js';
@@ -11,6 +12,8 @@ import {installStaticShopPhotos} from '../static-shop-photo-install-v5.js';
 import {prioritizeRecentTemplates} from '../catalogue-2026/recent-templates.js';
 import {T as templates} from '../library-BmaWqP7l.js';
 installSoiree();
+installChroma();
+installChromaCovers();
 installSoireeCovers();
 installLuxuryTemplates();
 installNovaPulse();

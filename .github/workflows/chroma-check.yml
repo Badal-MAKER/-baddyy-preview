@@ -1,0 +1,34 @@
+name: CHROMA LIVE integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'chroma-live/**'
+      - 'assets/chroma/**'
+      - 'assets/luxury/catalogue-hook.js'
+      - 'checks/chroma*'
+      - '.github/workflows/chroma-check.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chroma:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node checks/chroma-check.mjs
+      - run: node checks/chroma-smoke.mjs
+        env:
+          BADDYY_BROWSER: ${{ matrix.browser }}
