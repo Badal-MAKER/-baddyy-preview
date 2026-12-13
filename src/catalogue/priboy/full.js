@@ -24,7 +24,7 @@ function findNode(node, id) {
   for (const child of node.c || []) { const found=findNode(child,id); if(found)return found; }
 }
 const validLink=s=>typeof s==='string' && /^(?:#|\/(?!\/)|https?:\/\/|tel:|mailto:)/i.test(s) ? s : undefined;
-export function installFull(core, photos){
+export function installFull(core, photos, fonts = () => ''){
   const id='priboy-restaurant', registry=core.S.features;
   const buildSection={}, renderBlock={};
   for(const [block,tree] of Object.entries(blueprint.blocks)){
@@ -75,7 +75,7 @@ export function installFull(core, photos){
         if(previewList)previewList.c=menu.raw.map(d=>core.bX('article',{class:'dish'},core.bX('h3',null,d.n),core.bX('span',{class:'dish-price'},d.p),core.bX('p',null,d.d)));
         out.c.push(core.bX('script',{type:'application/json','data-priboy-menu':''},{raw:escJson(menu)}));
       }
-      if(block==='header')return [core.bX('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap'}),core.bX('style',null,{raw:blueprint.css+'\n.reveal{opacity:1;transform:none}#main{display:block}'}),out];
+      if(block==='header')return [core.bX('style',null,{raw:fonts()+'\n'+blueprint.css+'\n.reveal{opacity:1;transform:none}#main{display:block}'}),out];
       if(block==='booking')return [out,core.bX('script',null,{raw:blueprint.script+"\ndocument.querySelector('[data-priboy-subscribe]')?.addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('button').textContent=document.documentElement.lang==='en'?'Demo: email not sent':'Демо: email не отправлен'});"} )];
       return out;
     };

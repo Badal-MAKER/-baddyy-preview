@@ -1134,14 +1134,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "7193c31dc5b6175bf369c123bc5eece7ace900869efaaf2eff5afaf370f0c6b1",
-     "bytes": 15636
+     "sha256": "9cb0242951e08af39996b7ce6e604691c180097082bbd7d49cf5ba4d82f6b272",
+     "bytes": 15638
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "006936746fe1e3e88fd8d0bbf604e1d8583088ae66284924a57634e7c3461055",
-     "bytes": 15708
+     "sha256": "b7ea0a2a95f00f2d15577ea92b04b0f2d5a0035128ffea3fb3e24542f9d411e1",
+     "bytes": 15710
     },
     {
      "path": "/options",
@@ -1875,14 +1875,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "b938b361674958d2f5ce899df7bafe34bf29b94ab8dada0e51c85063d55e2e73",
-     "bytes": 13922
+     "sha256": "d7763997993a20b682729b4cfd9e3c75e3f396bb2d6527c31397da231457743a",
+     "bytes": 13924
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "a2c9ba8a4d3b306489f9c4404bb9cd5938f107d9824f84d1666f3d524a05ffb9",
-     "bytes": 13963
+     "sha256": "b8f9e1988d86f4929f8dc266d9915b998e961651003fa4a67e46732c47876e7e",
+     "bytes": 13965
     },
     {
      "path": "/options",
@@ -5692,14 +5692,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "fd95c0cc24cefe62ee6b4bef0a9ca2c99f36a7133f5d62c3d86f8419ddc25271",
-     "bytes": 15548
+     "sha256": "3c7a6a5926498651003710f3ca8cff302a24c3f73f92c713b3c024e7ae11d1da",
+     "bytes": 15550
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "9e878b8f16fb14f7d87b324a2505b3670f045484b0d7a64eeaff379494e218b1",
-     "bytes": 15758
+     "sha256": "75e8a3dfafc7c3393f5aaf28d2e61aedeef4d08903a03df2a8ae16663a550d4b",
+     "bytes": 15760
     },
     {
      "path": "/options",
@@ -6005,14 +6005,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "6c1b163a56618e8d56071eb72c15422ec28481dad7254f6a85e3ac525b3bab7d",
-     "bytes": 9098
+     "sha256": "fe17414f53c25c7d4e7276684db4d41efd89f8bbab23c1165cbb36f1c2415337",
+     "bytes": 9100
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "547bb1f64aa3deac81e76d553fe713fb79e2c4b01d01a864876904e7cf0e6dea",
-     "bytes": 9094
+     "sha256": "cd6cb838997d060d1fab6f30c1e78d7d1bd02041a80d1a83bc488114dd8d9ed4",
+     "bytes": 9096
     },
     {
      "path": "/explore",
@@ -6998,14 +6998,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "6643ef85583e303959e5e7485161ea388d50339957314c0336cf2aa336d56e86",
-     "bytes": 15701
+     "sha256": "5bef78c4a7ba1152b0f930bc5e4008dc92ea4017a39e4687b772a239158cf924",
+     "bytes": 15703
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "32a54745d094aae454c88bfb4596068984eb6a34c68081692299c5408bcb5d17",
-     "bytes": 15746
+     "sha256": "9b4a36b429c3e2dabfe415bf706d5ac0219c9b2f4b2eb2ec750e9ed1c76149c6",
+     "bytes": 15748
     },
     {
      "path": "/options",
@@ -7306,14 +7306,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "664bdd8461dc75b4c9a9e62da95f06507c1ecb6d1def3c454e4c155f29871fcf",
-     "bytes": 42570
+     "sha256": "804b40bda86dc71876fda9080340d158ce926ebc3e9ff5ba3dedd29c7e27c49d",
+     "bytes": 42662
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "671d9ccecc7c6730f1c1c9d374af11d5c0c21b9f5b8568ac1648e2a10b4c966b",
-     "bytes": 42570
+     "sha256": "bd490ec29219116aedda80e2da1d2c08446e27858032b6a0a36d937abe3046b2",
+     "bytes": 42662
     }
    ]
   },
@@ -7583,14 +7583,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "5a601f18998b4e1d91e1ebc0baa9e037c82105ab3b59bb34de644ff5f1fa1ada",
-     "bytes": 10271
+     "sha256": "7f0d51c2c7d1db5c32df933f9abae68ad061ed95f177a9a8535622c44f3da489",
+     "bytes": 10273
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "56aad1a556707ca4d7483824a9036afc612c6c998bc2f2e16daa18eec172b2a2",
-     "bytes": 10323
+     "sha256": "c0df70ba682740dc1e26733e4e5f8491803520c705178ca6ec953d746b9b544a",
+     "bytes": 10325
     },
     {
      "path": "/service",
@@ -7607,14 +7607,14 @@
     {
      "path": "/work",
      "locale": "ru",
-     "sha256": "a5b6bc7a5b92617765922df68e935cd3ab17118f62e86e35d6d5b8facdd50aa1",
-     "bytes": 9017
+     "sha256": "7fda7012f991aa3554dc520e06af6e34f6d7d64b89f7f840badfbfbf67a616be",
+     "bytes": 9019
     },
     {
      "path": "/work",
      "locale": "en",
-     "sha256": "eb1819ef7368202f6a752ff1648810e56543af7300d5fe5a2c113b4b5352b850",
-     "bytes": 9048
+     "sha256": "9aa2999416881ecf447a501b7e08ead0f8dda53c5fe9c726998dc67c3281363c",
+     "bytes": 9050
     },
     {
      "path": "/brief",
@@ -8057,14 +8057,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "9aadc2982f3ea691413c5420c34d8c95e9faa92d304083975a1b55ff9a740a57",
-     "bytes": 11560
+     "sha256": "2190a629c116fee4652c364f0909bfc4295bc5f70a8c8be6ea0777855b9cbf42",
+     "bytes": 11562
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "364b3f216b3872f334dee1d53fd9f40896c7ab60032f94b76ec6a3b4ab3798f5",
-     "bytes": 11664
+     "sha256": "17fdd8753b52129af282c3e88706bd7e3ce4c5bf9373b709a3db1e5cdc4d5cad",
+     "bytes": 11666
     },
     {
      "path": "/options",
@@ -8288,14 +8288,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "49143e98f71fc3441c20600297a2c83f05e22d3e16c5aa5087ce5afcc8b49f29",
-     "bytes": 44700
+     "sha256": "1cf03951de40d26375f86ac503eab8407139ad70fdf98dbb159c6d3909d6e574",
+     "bytes": 186904
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "9b6540fa988c384628b3a441b5bf49189956d3c8813a77818dfa3ab420fcb098",
-     "bytes": 44818
+     "sha256": "d7de3656f07de1602af79fb2c96bfcfea98e6f2234762ec53983ecc46b7ddc3b",
+     "bytes": 187022
     }
    ]
   },
@@ -9142,14 +9142,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "56a04e3cf08b3eb798e3c06426e006a03e7858c1a2b19d1b46f3811b62691da7",
-     "bytes": 15721
+     "sha256": "700527ec8273e112fa2cbd89e2fb9077bd9342fb750fc8957258d9ca8173cf1b",
+     "bytes": 15723
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "f4a583d732493167a5cca8a889000203aeeeef664a3c69df4200d286b149ee0d",
-     "bytes": 15781
+     "sha256": "c9dd4320f7f9bdb6f94ab5957aa2f7a79dd4658354a26b0b28494bb45a3047ea",
+     "bytes": 15783
     },
     {
      "path": "/options",
@@ -10390,14 +10390,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "d390781cdc291a13b9a222cdc797b67cb4c7f7f10873f8e8c607f06c6a174f2c",
-     "bytes": 13969
+     "sha256": "6b5159be9674eb3e926889ca71aaeb8d74bfefb8da7f197ab4de3907acaedbd7",
+     "bytes": 13971
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "ee1032443ecd6a15637cdd91ea130add866bcb7508d8acf441d043cd855dd00a",
-     "bytes": 13933
+     "sha256": "fa2acb1de5b0eb99f640cb8c22f09c7cdbef4a564678815c803cb2f2ef66500a",
+     "bytes": 13935
     },
     {
      "path": "/options",
@@ -11050,14 +11050,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "f8a9fddceb8bf869ba738c3805812ed7a555447ccdfb582b173df961e0b88526",
-     "bytes": 13164
+     "sha256": "3eba16d657fe0a50982deca526cf228510e3a942bc44a9c1cfb15404c065168b",
+     "bytes": 13166
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "02e928d1219a879b2319fdf9738ac594a3fe43c9e212a280cd048d46b1cce0d3",
-     "bytes": 13179
+     "sha256": "8708eafd14ecb7ae3c97508fd58a736b5df69aa5e94df5ba78e3725351ef4047",
+     "bytes": 13181
     },
     {
      "path": "/options",
@@ -11517,14 +11517,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "7bca4c1d58c65e0f5ac36d8898d5b62db732cf35a5fc7e2cae424ff89761fd07",
-     "bytes": 11016
+     "sha256": "187804ade5ccfceee03fba907e60eba79724c8f1913b284811067203546eec6a",
+     "bytes": 11018
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "2332c7051a0771bfe4f0ed0574f38facbbe563aa4df3d470d835daf648e16505",
-     "bytes": 11038
+     "sha256": "ca8bc0c0b08630153b352d2536a71ab32878b79f8285d4716d384f52dd8c1e47",
+     "bytes": 11040
     },
     {
      "path": "/explore",
@@ -12181,14 +12181,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "6c45bde9874767df224ee6e188f173621c8744804338f2b2a3f825a30b06d9fd",
-     "bytes": 14922
+     "sha256": "e1343b8081ed305637e73f375fd1ee5728ff62b914cb5021927a07b435febeeb",
+     "bytes": 14924
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "cf6d4361915acf64ef3cec26bacc4eb8d2e3619cf4816b415e3561e5bee3dbee",
-     "bytes": 14959
+     "sha256": "5f74673980e46b5a0fe88d143299e41ace2ad48898c764421d88220fbea24be9",
+     "bytes": 14961
     },
     {
      "path": "/options",
@@ -12655,14 +12655,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "b2adc4dfc6fa297db3cac16220f5f400bfe138865d863e8945876bea6c532b72",
-     "bytes": 12828
+     "sha256": "4b95ebec2b7e089686eee1d6f2c26024ad36175d407e58fb94ff589eb4517541",
+     "bytes": 12830
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "f51ff46d373780b6f99ae0aedba0e4d79d4f4f7c07ae424da34c447cb8b08524",
-     "bytes": 12972
+     "sha256": "3f2db1a7477cc6d71cf1b45efd9c90bb91303b554270a12fea21620ae2a5e4c5",
+     "bytes": 12974
     },
     {
      "path": "/options",
@@ -13408,14 +13408,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "d11fc6eb118b86dd6520a2216d30c4b441952d94e818ca2b57be58e1f8d11262",
-     "bytes": 13621
+     "sha256": "ae92671bc7298cc68251ef0a5aab98ea42195c03f083924d13b50f6a20e98082",
+     "bytes": 13623
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "fc5ebd24256384e0747c737cb3818ccd295b1771c24c80db496883752c28f992",
-     "bytes": 13668
+     "sha256": "d3b1878d1340a8fb4f0bd333491e8932861cb6784b8da73e070c7cd8d26dac52",
+     "bytes": 13670
     },
     {
      "path": "/options",
@@ -14214,14 +14214,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "19256e29435885365a8a741d3d6adc02b659db582869dbcdab47cb0e15a4b949",
-     "bytes": 11577
+     "sha256": "270c39ac748682657840da37312c16a0d2fff9c79a89d4c72fa655cf4c265991",
+     "bytes": 11579
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "62105e87a8a99784aee10bcbd44d6873c3b3eac4de8a1bd15f80b9c0ee77a4ce",
-     "bytes": 11665
+     "sha256": "35cfa7e77a45a32c9a5bd30d765a2b18f69b2f06f5d29d15d3490af1d866ca52",
+     "bytes": 11667
     },
     {
      "path": "/options",

@@ -27,27 +27,27 @@ export function localiseAetherPhotos(html: string): string {
 /**
  * Рендерер секции hero для AETHER PEAK. Разметка извлекается из единственного
  * канонического файла `site.html` (те же байты, что в public/aether-peak/index.html)
- * и вставляется без изменений: шрифты, Tailwind CDN + конфиг, свои стили и всё тело
- * документа со встроенным скриптом. «Один в один» — без перерисовки.
+ * и вставляется без изменений: свои стили и всё тело документа со встроенным скриптом.
+ * Шрифты и Tailwind — локальные (fonts.css, tailwind.css). «Один в один» — без перерисовки.
  */
-export function makeAetherRenderer(h: unknown, raw: unknown, siteHtml: string) {
-  const html = localiseAetherPhotos(siteHtml);
+/** The original page fell back to placehold.co when a photo failed: the fallback is now a local photo. */
+export function localiseAetherFallbacks(html: string): string {
+  return html.replace(/this\.src='https:\/\/placehold\.co\/[^']*'/g, "this.onerror=null;this.src='/assets/img/aether-peak-ridge.webp'");
+}
+
+/**
+ * Offline styles: Tailwind compiled ahead of time (tailwind.css.txt) and self-hosted fonts (fonts.css.txt) replace the
+ * Play CDN script and Google Fonts, so the demo and exports make no external request and render without a network.
+ */
+export function makeAetherRenderer(h: unknown, raw: unknown, siteHtml: string, css: { tailwind: string; fonts: string }) {
+  const html = localiseAetherFallbacks(localiseAetherPhotos(siteHtml));
   const style = html.match(/<style[^>]*>([\s\S]*?)<\/style>/i)?.[1] ?? '';
   const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
-  const fonts = html.match(/<link href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"[^>]*>/i)?.[1] ?? '';
-  // В export-окружении CDN скриптов нет: обращение к голому `tailwind` давало ReferenceError
-  // (export-corpus считает это ошибкой шаблона). Guard: конфиг применяется только если CDN загрузился.
-  const configSrc = html.match(/<script>\s*(tailwind\.config[\s\S]*?)<\/script>/i)?.[1] ?? '';
-  const config = configSrc.replace(/tailwind\.config/, 'if (window.tailwind) window.tailwind.config');
   const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
   const trusted = raw as (s: string) => VNode;
   return function renderAetherSection(_section: Section, _ctx: RenderCtx): VNode {
     return el('div', { id: AETHER_VARIANT }, [
-      fonts ? el('link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }) : null,
-      fonts ? el('link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true }) : null,
-      fonts ? el('link', { rel: 'stylesheet', href: fonts }) : null,
-      el('script', { src: 'https://cdn.tailwindcss.com' }),
-      config ? el('script', {}, [trusted(config)]) : null,
+      el('style', {}, [trusted(css.fonts + '\n' + css.tailwind)]),
       style ? el('style', {}, [trusted(style)]) : null,
       trusted(body),
     ]) as VNode;

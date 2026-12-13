@@ -259,7 +259,8 @@ const hero: Renderer = (s, ctx) => {
     ], { className: 'wb-hero' });
   }
   const text = h('div', { class: cx('max-w-2xl', center && 'mx-auto text-center') },
-    para(s, ctx, 'eyebrow', 'mb-4 text-sm font-semibold uppercase tracking-widest text-accent'),
+    // Over a photo the accent colour can lose contrast against the dark overlay: use a light eyebrow there.
+    para(s, ctx, 'eyebrow', cx('mb-4 text-sm font-semibold uppercase tracking-widest', s.variant === 'image-bg' && lcp ? 'text-white/90' : 'text-accent')),
     heading(s, ctx, 'heading', { preferH1: true }),
     para(s, ctx, 'subheading', cx('mt-6 text-lg leading-relaxed sm:text-xl', mutedCls(s))),
     h('div', { class: cx('mt-8 flex flex-wrap gap-3', center && 'justify-center') }, button(s, ctx, 'primaryCta'), button(s, ctx, 'secondaryCta', 'secondary')));

@@ -23,8 +23,12 @@ describe('aether-peak', () => {
     const [page] = site.pages;
     const html = renderDocument(site, page!, { target: 'html', locale: 'en' });
     expect(html).toContain('id="builder-toolbar"');
-    expect(html).toContain('cdn.tailwindcss.com');
-    expect(html).toContain('tailwind.config');
+    // Offline: compiled Tailwind and self-hosted fonts, no CDN, Google Fonts or placeholder service.
+    expect(html).not.toContain('cdn.tailwindcss.com');
+    expect(html).not.toContain('fonts.googleapis.com');
+    expect(html).not.toContain('placehold.co');
+    expect(html).toContain('.bg-limevolt{');
+    expect(html).toContain("font-family:'Space Grotesk'");
     expect(html).toContain('id="lb-prod-img"');
     expect(html).toContain('AETHER PEAK — Technical Alpine &amp; Ski Outerwear');
   });

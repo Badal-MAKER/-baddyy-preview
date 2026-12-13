@@ -2,6 +2,8 @@ import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type Templa
 import { makeAetherRenderer, AETHER_VARIANT } from './render';
 import { photos } from './aether-photos.js';
 import siteHtml from './site.html?raw';
+import tailwind from './tailwind.css.txt?raw';
+import fonts from './fonts.css.txt?raw';
 
 export const AETHER_ID = 'aether-peak';
 
@@ -20,7 +22,7 @@ export const aetherPeak: TemplateInfo = {
 export function registerAetherPeak(): void {
   if (SECTIONS.hero.variants.includes(AETHER_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeAetherRenderer(h, raw, siteHtml);
+  const render = makeAetherRenderer(h, raw, siteHtml, { tailwind, fonts });
   RENDERERS.hero = (section, ctx) => (section.variant === AETHER_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(AETHER_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), AETHER_VARIANT]);
