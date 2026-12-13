@@ -5,6 +5,7 @@
  * `ensurePhotos(templateId)`.
  */
 import photoMap from './photo-map.json';
+import { rememberAssetSource } from './asset-sources';
 
 // SOLARIS RIVIERA and AURA SKYLINE are registered at runtime by main's assets/luxury hook and carry no bundled photos.
 const PHOTO_MAP: Record<string, string[]> = {
@@ -63,7 +64,9 @@ export async function readPhoto(url: string): Promise<string> {
   const bytes = new Uint8Array(await response.arrayBuffer());
   let binary = '';
   for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(binary);
+  const data = btoa(binary);
+  try { rememberAssetSource(data, new URL(url, globalThis.location?.href).href); } catch { /* no base URL: keep inlining */ }
+  return data;
 }
 
 function load(key: string): Promise<void> {

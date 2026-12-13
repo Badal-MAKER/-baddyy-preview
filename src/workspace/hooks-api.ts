@@ -5,6 +5,7 @@
  */
 export { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, TEMPLATES } from '../core';
 export { assertPhotosLoaded, ensurePhotos, fillPhotos, readPhoto, recordTemplateId, registerPhotoModule, registerTemplateResource } from '../catalogue/photo-loader';
+export { rememberAssetSource } from '../catalogue/asset-sources';
 export { getState, update } from '../app/store';
 import { catalogueRequested } from '../app/catalogue-loader';
 

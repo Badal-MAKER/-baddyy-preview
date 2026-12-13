@@ -20,7 +20,7 @@ if (!api) throw new Error('hooks-api entry missing in ' + dist);
 const LEGACY = {
   'library-BmaWqP7l.js': { T: 'TEMPLATES' },
   'catalogue-variants-C3NDyviM.js': { S: 'SECTIONS', B: 'BOUND_VARIANTS', R: 'RENDERERS', b: 'buildTemplate', h: 'h', r: 'raw' },
-  'photo-loader-CGKfTwtA.js': { a: 'registerPhotoModule', b: 'registerTemplateResource', c: 'assertPhotosLoaded', d: 'recordTemplateId', e: 'ensurePhotos', f: 'fillPhotos', r: 'readPhoto' },
+  'photo-loader-CGKfTwtA.js': { a: 'registerPhotoModule', b: 'registerTemplateResource', c: 'assertPhotosLoaded', d: 'recordTemplateId', e: 'ensurePhotos', f: 'fillPhotos', r: 'readPhoto', s: 'rememberAssetSource' },
 };
 // Hooks import this store chunk for its side effect: the catalogue being installed before they register templates.
 const STORE = 'store-BrlRHSEv.js';

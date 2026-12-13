@@ -9,6 +9,7 @@ import { SITE_JS, siteCss } from '../export/files';
 import { isPropertyTemplate } from '../catalogue/property';
 import { isB2bProjectTemplate } from '../catalogue/b2b-projects';
 import { ensurePhotos } from '../catalogue/photo-loader';
+import { assetSource } from '../catalogue/asset-sources';
 import { useApp } from './store';
 
 
@@ -25,13 +26,15 @@ const DEMO_JS = (captureNavigation: boolean) => `document.addEventListener('clic
 
 const statefulDemo = (id: string | undefined) => id === 'crumb-field' || id === 'volume-studio' || isB2bProjectTemplate(id) || isPropertyTemplate(id);
 
-export function pageDoc(site: Site, pageIndex: number, withScript: boolean, search = '', detail?: DetailPage, locale = site.meta.defaultLocale, frameState = ''): string {
+/** `linkFiles`: photos loaded from the site's own files are referenced by URL instead of inlined (live demo window only). */
+export function pageDoc(site: Site, pageIndex: number, withScript: boolean, search = '', detail?: DetailPage, locale = site.meta.defaultLocale, frameState = '', linkFiles = false): string {
   const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
   // Built-in placeholder art has no file on the site: the preview inlines it (as the editor canvas does).
   const fallbackUrl = defaultAssetUrl(site, 'preview');
   const assetUrl = (path: string) => {
     const asset = site.assets.find(item => item.path === path);
-    return asset ? 'data:' + asset.mime + ';base64,' + asset.data : fallbackUrl(path);
+    if (!asset) return fallbackUrl(path);
+    return (linkFiles && assetSource(asset.data)) || 'data:' + asset.mime + ';base64,' + asset.data;
   };
   let html = renderDocument(site, page, { target: 'preview', locale, editable: false, inlineCss: siteCss(site), assetUrl }, detail);
   // Demo only: long words (Russian especially) in narrow hero columns wrap instead of pushing the page sideways.
@@ -147,7 +150,7 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
   }, [site, details, locale, tpl.id]);
-  const doc = useMemo(() => pageDoc(site, pageIndex, true, search, detail, locale, initialFrameState), [site, pageIndex, search, detail, locale, initialFrameState]);
+  const doc = useMemo(() => pageDoc(site, pageIndex, true, search, detail, locale, initialFrameState, true), [site, pageIndex, search, detail, locale, initialFrameState]);
   const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
   const pageName = (p: Site['pages'][number]) => (p.slug ? t(p.title, locale).split(' — ')[0] : T('Главная', 'Home'));
   const pageText = (page.slug ? t(page.description, locale) : '') || tpl.description[lang];
