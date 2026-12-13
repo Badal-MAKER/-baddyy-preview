@@ -138,7 +138,7 @@ function render(lang, slug, page, all) {
 <a class="skip" href="#content">${t('Перейти к содержанию', 'Skip to content')}</a>
 <header class="hero">
 <div class="bar">
-<a class="brand" href="${up}"><img src="${up}baddyy-mark.svg" width="32" height="32" alt="">Baddy site builder</a>
+<a class="brand" href="${up}"><img src="${up}baddyy-logo.svg" width="146" height="36" alt="Baddy site builder"></a>
 <nav aria-label="${t('Быстрые ссылки', 'Quick links')}"><a class="cta" href="${up}?view=templates">${t('Начать бесплатно', 'Start for free')}</a><a class="lang" href="${(ru ? '../../' : '../ru/') + slug}/" hreflang="${other}" lang="${other}">${ru ? 'English' : 'Русский'}</a></nav>
 </div>
 <div class="wrap">

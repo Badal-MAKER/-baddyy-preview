@@ -35,10 +35,10 @@ function mountTools(nav) {
   const brand = document.createElement('span');
   brand.className = 'baddyy-brand-window baddyy-editor-brand';
   const brandImage = document.createElement('img');
-  brandImage.src = './baddyy-brand.jpg';
-  brandImage.alt = 'baddyy site builder';
-  brandImage.width = 2752;
-  brandImage.height = 1536;
+  brandImage.src = './baddyy-logo.svg';
+  brandImage.alt = 'Baddy site builder';
+  brandImage.width = 713;
+  brandImage.height = 176;
   brand.append(brandImage);
   const status = document.createElement('span');
   status.setAttribute('role', 'status');

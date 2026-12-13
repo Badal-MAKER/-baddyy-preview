@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appId: 'com.webstudiobaddyy.app',
   appName: 'webstudio Baddyy',
   webDir: 'dist-mobile',
-  backgroundColor: '#0B0B1A',
+  backgroundColor: '#FFFFFF',
   server: {
     androidScheme: 'https',
     // Local AI on a PC in the same Wi-Fi network is plain http (e.g. http://192.168.1.10:11434).
@@ -19,7 +19,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 1200,
       launchAutoHide: true,
-      backgroundColor: '#0B0B1A',
+      backgroundColor: '#FFFFFF',
       showSpinner: false,
       androidScaleType: 'CENTER_CROP',
     },

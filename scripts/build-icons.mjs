@@ -23,7 +23,7 @@ async function render(svg, size, out, { round = false, pad = 0, bg = null } = {}
 await render(icon, 1024, 'resources/icon-1024.png');
 await render(icon, 192, 'public/icons/icon-192.png');
 await render(icon, 512, 'public/icons/icon-512.png');
-await render(icon, 512, 'public/icons/icon-512-maskable.png', { pad: 52, bg: '#4F46E5' });
+await render(icon, 512, 'public/icons/icon-512-maskable.png', { pad: 52, bg: '#FFFFFF' });
 await render(icon, 180, 'public/icons/apple-touch-icon.png');
 
 if (existsSync('android/app/src/main/res')) {
@@ -33,11 +33,11 @@ if (existsSync('android/app/src/main/res')) {
     await render(icon, s, `android/app/src/main/res/mipmap-${d}/ic_launcher_round.png`, { round: true });
     await render(icon, Math.round(s * 2.25), `android/app/src/main/res/mipmap-${d}/ic_launcher_foreground.png`, { pad: Math.round(s * 0.375) });
   }
-  for (const d of ['drawable', 'drawable-port-xxxhdpi', 'drawable-land-xxxhdpi']) if (existsSync(`android/app/src/main/res/${d}`)) await render(splash, 2732, `android/app/src/main/res/${d}/splash.png`, { bg: '#0B0B1A' });
+  for (const d of ['drawable', 'drawable-port-xxxhdpi', 'drawable-land-xxxhdpi']) if (existsSync(`android/app/src/main/res/${d}`)) await render(splash, 2732, `android/app/src/main/res/${d}/splash.png`, { bg: '#FFFFFF' });
 }
 if (existsSync('ios/App/App/Assets.xcassets')) {
-  await render(icon, 1024, 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png', { bg: '#4F46E5' }); // App Store icons must be opaque
-  for (const f of ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png']) await render(splash, 2732, `ios/App/App/Assets.xcassets/Splash.imageset/${f}`, { bg: '#0B0B1A' });
+  await render(icon, 1024, 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png', { bg: '#FFFFFF' }); // App Store icons must be opaque
+  for (const f of ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png']) await render(splash, 2732, `ios/App/App/Assets.xcassets/Splash.imageset/${f}`, { bg: '#FFFFFF' });
 }
 await browser.close();
 // Windows / macOS / Linux icons for Tauri (ico, icns, png set)
