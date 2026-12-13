@@ -367,6 +367,8 @@ body::after{background:radial-gradient(ellipse at center,rgba(255,255,255,.30),t
 @media (max-width:520px){.home-side .hero-ctas .btn{width:100%}.speaker-mini-grid{grid-template-columns:repeat(2,1fr);row-gap:16px}.home-side h1{font-size:clamp(29px,8.3vw,42px);transform:scaleX(.88)}.home-main-stage{min-height:390px}.home-side .countdown-text{font-size:13px}}
 @media (min-width:1181px){.home-side h1{font-family:var(--font-sans);font-size:58px;font-weight:950;line-height:.99;letter-spacing:-.065em;width:max-content;max-width:none;transform:scaleX(.70);transform-origin:left top}.home-stats strong{font-size:12.5px;white-space:nowrap;letter-spacing:-.025em}}
 
+/* Labels must not intercept clicks on the interactive venue zones. */
+#venue-svg text{pointer-events:none}
 </style>
 </head>
 <body>
