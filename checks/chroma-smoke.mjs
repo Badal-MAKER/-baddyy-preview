@@ -27,7 +27,7 @@ async function features(view){
  await view.locator('[data-open-speaker="yuki"]').click();await view.locator('#speaker-modal.is-open').waitFor();await view.locator('#modal-name').getByText('Yuki Sato',{exact:true}).waitFor();
  await view.locator('#modal-sessions [data-add-session="s8"]').click();await view.locator('#close-modal').click();
  await go(view,'schedule');assert.equal(await view.locator('#custom-count').innerText(),'2');
- await go(view,'venue');await view.locator('[data-zone-card="expo"]').click();assert.equal(await view.locator('#venue-svg [data-zone="expo"]').getAttribute('class'),'map-zone is-active');
+ await go(view,'venue');await view.locator('[data-zone-card="expo"]').evaluate(el=>el.scrollIntoView({block:'center',behavior:'auto'}));await view.locator('[data-zone-card="expo"]').click();assert.equal(await view.locator('#venue-svg [data-zone="expo"]').getAttribute('class'),'map-zone is-active');
  await view.locator('#venue-svg [data-zone="vip"]').click();await view.locator('#map-info strong').getByText('VIP Lounge',{exact:true}).waitFor();
  await view.locator('#zoom-in').click();assert.match(await view.locator('#venue-svg').getAttribute('style'),/1\.15/);await view.locator('#zoom-out').click();
  await go(view,'tickets');await view.locator('#reg-name').fill('A');await view.locator('#reg-email').fill('not-an-email');await view.locator('#open-checkout').click();
@@ -45,7 +45,7 @@ async function features(view){
 const app=await serve('.'),browser=await (process.env.BADDYY_BROWSER==='webkit'?webkit:chromium).launch(),scratch=await mkdtemp(join(tmpdir(),'chroma-smoke-'));
 let archiveHost;
 try{
- const context=await browser.newContext({locale:'en-US',viewport:{width:1280,height:1000},acceptDownloads:true}),page=await context.newPage(),errors=[];
+ const context=await browser.newContext({locale:'en-US',viewport:{width:1280,height:1000},acceptDownloads:true,reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
  page.setDefaultTimeout(20000);page.on('pageerror',error=>{errors.push(error.message);console.error('CHROMA browser error:',error.message)});
  await page.goto(app.url+'/chroma-live/');await features(page);await page.reload();await go(page,'schedule');assert.equal(await page.locator('#custom-count').innerText(),'2');
  await page.locator('#reset-demo').click();
