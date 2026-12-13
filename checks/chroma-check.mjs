@@ -25,18 +25,18 @@ const moduleURL=new URL('../assets/chroma/register.js',import.meta.url);let sour
 const templates=[],loaders=new Map(),context=vm.createContext({SECTIONS:core.S,RENDERERS:core.R,BOUND:{},buildTemplate:core.b,h:core.h,raw:core.r,templates,registerResource:(id,load)=>loaders.set(id,load),URL,structuredClone,Uint8Array,btoa,DOMParser:DOMParserMock,
  fetch:async url=>{const bytes=await fs.readFile(fileURLToPath(url));return {ok:true,status:200,text:async()=>bytes.toString(),arrayBuffer:async()=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)}}});
 vm.runInContext(source+'\ninstallChroma();installChroma();',context);assert.equal(templates.length,1);await loaders.get('chroma-live')();
-const site=templates[0].build({locales:['en','ru']});assert.equal(site.assets.length,15);assert.equal(site.meta.templateId,'chroma-live');
-for(const file of [...manifest.assets,'favicon.svg','manifest.json','edit-map.json','previews/home-en.webp','previews/home-ru.webp'])assert.ok(site.assets.some(asset=>asset.path==='/'+file),file);
+const site=templates[0].build({locales:['en','ru']});core.B(site);assert.equal(site.assets.length,16);assert.equal(site.meta.templateId,'chroma-live');
+for(const file of [manifest.entry,...manifest.assets,'favicon.svg','manifest.json','edit-map.json','previews/home-en.webp','previews/home-ru.webp'])assert.ok(site.assets.some(asset=>asset.path==='/assets/chroma-live/'+file),file);
 const section=site.pages[0].sections[0];assert.equal(section.variant,'chroma-live');
 function collect(node){if(node==null||node===false)return '';if(Array.isArray(node))return node.map(collect).join('');if(typeof node!=='object')return String(node);return 'raw'in node?node.raw:node.c.map(collect).join('');}
 for(const locale of ['en','ru']){
  const output=collect(core.R.hero(section,{site,locale,editable:true,asset:path=>'./'+path.slice(1)}));
- assert.match(output,new RegExp('state.lang="'+locale+'"'));assert.doesNotMatch(output,/src="images\//);assert.match(output,/\.\/images\/main-stage\.jpg/);
+ assert.match(output,new RegExp('state.lang="'+locale+'"'));assert.doesNotMatch(output,/src="images\//);assert.match(output,/\.\/assets\/chroma-live\/images\/main-stage\.jpg/);
  for(const match of output.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
  new vm.Script(output.slice(output.indexOf('(function(){')));
 }
-section.props.chroma_image_images_main_stage_jpg={src:'/images/expo-hall.jpg',alt:{en:'Edited stage image',ru:'Изменённое фото сцены'}};
+section.props.chroma_image_images_main_stage_jpg={src:'/assets/chroma-live/images/expo-hall.jpg',alt:{en:'Edited stage image',ru:'Изменённое фото сцены'}};
 section.props.chroma_home_lede={en:'Verified Chroma description',ru:'Проверенное описание CHROMA'};
 const edited=collect(core.R.hero(section,{site,locale:'ru',editable:false,asset:path=>path}));assert.match(edited,/Проверенное описание CHROMA/);
-const stage=edited.match(/<img[^>]*data-baddy-image="main-stage"[^>]*>/)[0];assert.match(stage,/src="\/images\/expo-hall.jpg"/);assert.match(stage,/alt="Изменённое фото сцены"/);
+const stage=edited.match(/<img[^>]*data-baddy-image="main-stage"[^>]*>/)[0];assert.match(stage,/src="\/assets\/chroma-live\/images\/expo-hall.jpg"/);assert.match(stage,/alt="Изменённое фото сцены"/);
 console.log('CHROMA: package structure, original asset hashes, manifest routes, every edit-map selector, standard QR vectors, native build, 118 editor fields, EN/RU runtime and embedded resources verified.');

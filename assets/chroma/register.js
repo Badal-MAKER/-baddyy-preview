@@ -20,14 +20,14 @@ export function installChroma(){
   const mapped=map.editableElements.map(entry=>({...entry,i18n:document.querySelector(entry.selector)?.getAttribute('data-i18n'),file:document.querySelector(entry.selector)?.getAttribute('src')}));
   const fields=metadata.fields.map(field=>({...field,selector:mapped.find(entry=>entry.type==='text'&&entry.i18n===field.path)?.selector||'[data-i18n="'+field.path+'"],[data-i18n-placeholder="'+field.path+'"]'}));
   const imageFiles=manifest.assets.filter(file=>/\.(?:jpg|jpeg|png|webp|svg)$/i.test(file));
-  for(const file of imageFiles){const entry=mapped.find(entry=>entry.type==='image'&&entry.file===file);fields.push({key:'chroma_image_'+file.replace(/[^a-zA-Z0-9]+/g,'_'),file,selector:entry?.selector,kind:'image',label:{en:entry?.key||file,ru:entry?.key||file},initial:{src:'/'+file,alt:{en:entry?document.querySelector(entry.selector).getAttribute('alt')||'CHROMA LIVE':'CHROMA LIVE',ru:'CHROMA LIVE'}}});}
+  for(const file of imageFiles){const entry=mapped.find(entry=>entry.type==='image'&&entry.file===file);fields.push({key:'chroma_image_'+file.replace(/[^a-zA-Z0-9]+/g,'_'),file,selector:entry?.selector,kind:'image',label:{en:entry?.key||file,ru:entry?.key||file},initial:{src:'/assets/chroma-live/'+file,alt:{en:entry?document.querySelector(entry.selector).getAttribute('alt')||'CHROMA LIVE':'CHROMA LIVE',ru:'CHROMA LIVE'}}});}
   const initial=Object.fromEntries(fields.map(field=>[field.key,field.initial]));
-  const files=[...manifest.assets,'favicon.svg','manifest.json','edit-map.json','previews/home-en.webp','previews/home-ru.webp'];
+  const files=[manifest.entry,...manifest.assets,'favicon.svg','manifest.json','edit-map.json','previews/home-en.webp','previews/home-ru.webp'];
   const assets=await Promise.all([...new Set(files)].map(async file=>{
    const response=await fetch(new URL(file,base));if(!response.ok)throw Error('CHROMA asset '+file+': '+response.status);
    const bytes=new Uint8Array(await response.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
-   const mime=/\.json$/.test(file)?'application/json':/\.svg$/.test(file)?'image/svg+xml':/\.webp$/.test(file)?'image/webp':'image/jpeg';
-   return {file,path:'/'+file,mime,data:btoa(binary)};
+   const mime=/\.html$/.test(file)?'application/octet-stream':/\.json$/.test(file)?'application/json':/\.svg$/.test(file)?'image/svg+xml':/\.webp$/.test(file)?'image/webp':'image/jpeg';
+   return {file,path:'/assets/chroma-live/'+file,mime,data:btoa(binary)};
   }));
   for(const field of fields)if(!SECTIONS.hero.fields.some(item=>item.key===field.key))SECTIONS.hero.fields.push({key:field.key,label:field.label,kind:field.kind,localized:field.kind==='text',variants:[id],max:10000});
   const css=html.match(/<style>([\s\S]*?)<\/style>/i)[1],source=html.match(/<script>([\s\S]*?)<\/script>/i)[1];
