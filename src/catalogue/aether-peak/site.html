@@ -100,7 +100,10 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-  </style>
+  
+/* Phone header: keep every control inside 320–479px */
+@media(max-width:479px){header>div:first-child{gap:.5rem}header button[onclick="toggleDrawer('cart')"]{padding:.5rem .6rem;gap:.35rem}header button[onclick="toggleDrawer('cart')"]>span:not([id]){display:none}header .gap-1\.5>button.p-2\.5{padding:.5rem}}@media(max-width:374px){header>div:first-child{padding-left:.75rem;padding-right:.75rem}header a.shrink-0>div:first-child{display:none}header a.shrink-0 span.font-mono{display:none}header .gap-1\.5{gap:.125rem}}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-limevolt selection:text-obsidian">
 
@@ -197,7 +200,7 @@
           </button>
 
           <!-- Cart Trigger -->
-          <button onclick="toggleDrawer('cart')" class="px-3.5 py-2 rounded-xl bg-limevolt hover:brightness-95 text-obsidian font-display font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
+          <button onclick="toggleDrawer('cart')" aria-label="Bag" class="px-3.5 py-2 rounded-xl bg-limevolt hover:brightness-95 text-obsidian font-display font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             <span>Bag</span>
             <span id="cart-count-pill" class="px-1.5 py-0.5 rounded-md bg-obsidian text-limevolt font-mono text-xs">2</span>
