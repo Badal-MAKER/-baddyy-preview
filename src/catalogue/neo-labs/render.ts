@@ -20,6 +20,10 @@ export function makeNeoLabsRenderer(h: unknown, raw: unknown, siteHtml: string, 
   const html = localiseNeoLabsPhotos(siteHtml);
   const style = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
   const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
+  // Язык при открытии = язык страницы сайта (ctx.locale), а не прошлый выбор из localStorage:
+  // в RU-конструкторе и в /ru/ экспорта магазин сразу на русском; переключатель EN/RU работает как прежде.
+  const LANG_INIT = "safeGetStorage(STORAGE_LANG_KEY, 'en')";
+  if (!body.includes(LANG_INIT)) throw new Error('neo-labs: language init marker not found');
   const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
   const trusted = raw as (s: string) => VNode;
   return function renderNeoLabsSection(_section: Section, ctx: RenderCtx): VNode {
@@ -28,7 +32,7 @@ export function makeNeoLabsRenderer(h: unknown, raw: unknown, siteHtml: string, 
     return el('div', { id: 'neo-labs' }, [
       photos.script ? el('script', {}, [trusted(photos.script)]) : null,
       style ? el('style', {}, [trusted(photos.resolve(style))]) : null,
-      trusted(photos.resolve(body)),
+      trusted(photos.resolve(body.replace(LANG_INIT, ctx.locale === 'ru' ? "'ru'" : "'en'"))),
     ]) as VNode;
   };
 }
