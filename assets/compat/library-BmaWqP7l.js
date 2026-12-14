@@ -1,1 +1,1 @@
-export { TEMPLATES as T } from '../hooks-api-Xrg0nwxi.js';
+export { TEMPLATES as T } from '../hooks-api-De9cpMza.js';

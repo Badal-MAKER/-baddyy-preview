@@ -52,7 +52,7 @@ async function openHomeTools(page) {
 
 async function checkShell(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'All 299 templates', exact: true }).waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'All 300 templates', exact: true }).waitFor({ timeout: 30000 });
   assert.equal(await page.locator('.baddyy-home-featured').getByRole('button', { name: /^View demo:/ }).count(), 5);
   await page.waitForFunction(() => {
     const img = document.querySelector('header .baddyy-logo img');
@@ -81,13 +81,13 @@ async function checkStorageStalls(browser, url) {
   await context.route(/^https:/, route => route.abort());
   try {
     const page = await context.newPage();
-    await page.route('**/assets/index-BovE6Jt9.js', route => route.abort());
+    await page.route('**/assets/index-CPOs8T7E.js', route => route.abort());
     await page.goto(url, {waitUntil:'domcontentloaded'});
     const startup = page.locator('#baddyy-startup');
     await startup.getByText('Opening Baddy site builder…', {exact:true}).waitFor();
     assert.equal(await page.locator('body').evaluate(body=>getComputedStyle(body).backgroundColor),'rgb(255, 255, 255)');
     await startup.getByRole('link',{name:/Retry/}).waitFor({timeout:10000});
-    await page.unroute('**/assets/index-BovE6Jt9.js');
+    await page.unroute('**/assets/index-CPOs8T7E.js');
 
     await page.addInitScript(() => {
       const open = IDBFactory.prototype.open;
@@ -302,16 +302,16 @@ try {
     const { b5: templates } = await import('/assets/index-BIh05mbW.js');
     return templates.map(template => template.id).sort();
   });
-  assert.equal(new Set(inventory).size, 299);
+  assert.equal(new Set(inventory).size, 300);
   assert.ok(inventory.includes('clarity-clinic'));
   assert.ok(inventory.includes('learnify'));
   assert.ok(inventory.includes('mendeleev-trade'));
-  const fingerprint = createHash('sha256').update(inventory.filter(id => !['solis-med','lumin-dental','medcore-tech','prism-flow','forma-atelier','nova-pulse-landing','solaris-riviera','aura-skyline','clarity-clinic','learnify','mendeleev-trade','forgefield','field-standard','object-mobile','prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b','shop-street-pulse','vibe-cart','neo-labs','botanical-alchemy','urbankey','forma-homes','sola-quarter','soiree-atelier','chroma-live','solstice-pulse','vela-nila','valmont-palace','mono-volt','azulejo-mar','koji'].includes(id)).join('\n')).digest('hex');
+  const fingerprint = createHash('sha256').update(inventory.filter(id => !['solis-med','lumin-dental','medcore-tech','prism-flow','forma-atelier','nova-pulse-landing','solaris-riviera','aura-skyline','clarity-clinic','learnify','mendeleev-trade','forgefield','field-standard','object-mobile','prism-beauty','crumb-field','volume-studio','fieldstand-exhibits','gridform-energy','common-hours','dockline','priboy-restaurant','vector-b2b','shop-street-pulse','vibe-cart','neo-labs','botanical-alchemy','urbankey','forma-homes','sola-quarter','soiree-atelier','chroma-live','solstice-pulse','vela-nila','valmont-palace','mono-volt','azulejo-mar','koji','arcline'].includes(id)).join('\n')).digest('hex');
   assert.equal(fingerprint, '895642a7624367d263de340cc05618e0b1634240f0c676fda5835be03ae0a2b8');
   assert.equal((await page.request.get(app.url + '/assets/catalogue-2026/thumbnails/clinic.webp')).status(), 404);
   const retiredDemo = await browser.newPage({locale:'en-US'});
   await retiredDemo.goto(app.url + '/?demo=template%3Aclinic', {waitUntil:'domcontentloaded'});
-  await retiredDemo.getByRole('button', {name:'All 299 templates', exact:true}).waitFor();
+  await retiredDemo.getByRole('button', {name:'All 300 templates', exact:true}).waitFor();
   assert.equal(await retiredDemo.getByRole('dialog').count(), 0);
   await retiredDemo.close();
 
@@ -376,9 +376,9 @@ try {
     await page.getByRole('button', {name:'View demo: ' + name, exact:true}).waitFor();
   }
   await page.goBack();
-  await categories.getByRole('link', {name:'B2B 25', exact:true}).click();
+  await categories.getByRole('link', {name:'B2B 26', exact:true}).click();
   await page.waitForURL(url => url.searchParams.get('niche') === 'b2b');
-  await page.getByText('1–6 of 25', {exact:true}).waitFor();
+  await page.getByText('1–6 of 26', {exact:true}).waitFor();
   await page.goBack();
   await categories.waitFor();
 
@@ -401,13 +401,13 @@ try {
   await search.waitFor();
   assert.equal(await niches.locator('option').count(), 14);
   assert.equal(await page.locator('#templates li').count(), 6);
-  await page.getByText('1–6 of 299', {exact:true}).waitFor();
+  await page.getByText('1–6 of 300', {exact:true}).waitFor();
   await niches.selectOption('b2b');
-  await page.getByText('1–6 of 25', {exact:true}).waitFor();
+  await page.getByText('1–6 of 26', {exact:true}).waitFor();
   await page.getByRole('button', {name:'Next', exact:true}).click();
-  await page.getByText('7–12 of 25', {exact:true}).waitFor();
+  await page.getByText('7–12 of 26', {exact:true}).waitFor();
   await page.reload({waitUntil:'domcontentloaded'});
-  await page.getByText('7–12 of 25', {exact:true}).waitFor();
+  await page.getByText('7–12 of 26', {exact:true}).waitFor();
   await search.fill('ALLOY DESK');
   const alloy = page.getByRole('button', {name:'View demo: ALLOY DESK', exact:true});
   await alloy.waitFor();
@@ -650,7 +650,7 @@ try {
   assert.equal(retiredProject.meta.templateId, 'clinic');
   const restored = await browser.newPage({locale:'en-US'});
   await restored.goto(app.url, {waitUntil:'domcontentloaded'});
-  await restored.getByRole('button', {name:'All 299 templates', exact:true}).waitFor();
+  await restored.getByRole('button', {name:'All 300 templates', exact:true}).waitFor();
   await restored.evaluate(async project => {
     const { g: getState } = await import('/assets/index-BIh05mbW.js');
     const storage = getState().platform.storage;

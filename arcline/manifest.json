@@ -1,0 +1,149 @@
+{
+  "name": "ARCLINE — Copper Wire & Cable Manufacturer",
+  "slug": "arcline",
+  "version": "1.0.0",
+  "category": "b2b",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "defaultLanguage": "en",
+  "pages": [
+    {
+      "id": "home",
+      "hash": "#/home",
+      "title": {
+        "en": "Home",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "products",
+      "hash": "#/products",
+      "title": {
+        "en": "Catalogue",
+        "ru": "Каталог"
+      }
+    },
+    {
+      "id": "industries",
+      "hash": "#/industries",
+      "title": {
+        "en": "Industries",
+        "ru": "Отрасли"
+      }
+    },
+    {
+      "id": "custom",
+      "hash": "#/custom",
+      "title": {
+        "en": "Made to order",
+        "ru": "Под заказ"
+      }
+    },
+    {
+      "id": "copper",
+      "hash": "#/copper",
+      "title": {
+        "en": "Copper price",
+        "ru": "Цена меди"
+      }
+    },
+    {
+      "id": "tools",
+      "hash": "#/tools",
+      "title": {
+        "en": "Calculators",
+        "ru": "Калькуляторы"
+      }
+    },
+    {
+      "id": "quote",
+      "hash": "#/quote",
+      "title": {
+        "en": "Get a quote",
+        "ru": "Котировка"
+      }
+    },
+    {
+      "id": "insights",
+      "hash": "#/insights",
+      "title": {
+        "en": "Insights",
+        "ru": "Статьи"
+      }
+    },
+    {
+      "id": "news",
+      "hash": "#/news",
+      "title": {
+        "en": "News",
+        "ru": "Новости"
+      }
+    },
+    {
+      "id": "about",
+      "hash": "#/about",
+      "title": {
+        "en": "About",
+        "ru": "О компании"
+      }
+    },
+    {
+      "id": "careers",
+      "hash": "#/careers",
+      "title": {
+        "en": "Careers",
+        "ru": "Карьера"
+      }
+    },
+    {
+      "id": "faq",
+      "hash": "#/faq",
+      "title": {
+        "en": "FAQ",
+        "ru": "Вопросы"
+      }
+    },
+    {
+      "id": "contacts",
+      "hash": "#/contacts",
+      "title": {
+        "en": "Contact",
+        "ru": "Контакты"
+      }
+    }
+  ],
+  "theme": {
+    "defaultMode": "light",
+    "supportsDarkModeToggle": false,
+    "palette": {
+      "canvas": "#EEF0EE",
+      "ink": "#16191D",
+      "accent": "#D0743C"
+    }
+  },
+  "assets": [
+    "images/hero.webp",
+    "images/industrial.webp",
+    "images/lab.webp",
+    "images/pipeline.webp",
+    "images/solar.webp",
+    "images/spools.webp",
+    "images/strands.webp",
+    "images/team.webp",
+    "images/utility.webp",
+    "images/warehouse.webp"
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "baddySpec": {
+    "autonomous": true,
+    "externalRequests": false,
+    "hashRouting": true,
+    "sandboxSafeStorage": true,
+    "languageSwitch": true
+  }
+}
