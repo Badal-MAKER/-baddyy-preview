@@ -257,6 +257,12 @@
  "catalogue-five-lighting-design": [
   "src/catalogue/legacy/catalogue-2026/photos/agency.js"
  ],
+ "azulejo-mar": [
+  "src/catalogue/estates/azulejo-mar/photos.js"
+ ],
+ "koji": [
+  "src/catalogue/estates/koji/photos.js"
+ ],
  "crumb-field": [
   "src/catalogue/legacy/crumb-field/photos.js"
  ],

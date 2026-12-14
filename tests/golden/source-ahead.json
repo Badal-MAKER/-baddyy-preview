@@ -556,6 +556,26 @@
      "sha256": "8da95edf9e7840648e5125c6d1cccb639e14dc7473720d4feaa84e2cb596c793"
     }
    ]
+  },
+  {
+   "id": "azulejo-mar",
+   "siteEn": "38496cd783d936db2004635aedb6f54b2d15444884e41b35eb383baebb452f68",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "8d9397177e4e2531d122b9d620fc98474df58c4116fe2662a25584378d307b38"
+    }
+   ]
+  },
+  {
+   "id": "koji",
+   "siteEn": "ed296ae7861751ceb9b2e4bb53872feefd6accf39a1a6adc8b0726aa714e915b",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "ca69397e128a438fbe76886aff8d5ba3f429ce41e289e629db3a09c31c2e69b1"
+    }
+   ]
   }
  ]
 }

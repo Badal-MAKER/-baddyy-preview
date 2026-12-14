@@ -1,0 +1,72 @@
+{
+  "template": "azulejo-mar",
+  "sections": [
+    {
+      "id": "home",
+      "label": "Home",
+      "route": "#/home"
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "route": "#/menu"
+    },
+    {
+      "id": "catch",
+      "label": "Catch of the day",
+      "route": "#/catch"
+    },
+    {
+      "id": "wine",
+      "label": "Wine",
+      "route": "#/wine"
+    },
+    {
+      "id": "events",
+      "label": "Events",
+      "route": "#/events"
+    },
+    {
+      "id": "story",
+      "label": "Our story",
+      "route": "#/story"
+    },
+    {
+      "id": "gallery",
+      "label": "Gallery",
+      "route": "#/gallery"
+    },
+    {
+      "id": "reserve",
+      "label": "Book a table",
+      "route": "#/reserve"
+    },
+    {
+      "id": "gift",
+      "label": "Gift cards",
+      "route": "#/gift"
+    },
+    {
+      "id": "faq",
+      "label": "FAQ",
+      "route": "#/faq"
+    },
+    {
+      "id": "contacts",
+      "label": "Contact",
+      "route": "#/contacts"
+    }
+  ],
+  "editableImages": [
+    "images/hero.webp",
+    "images/catch.webp",
+    "images/chef.webp",
+    "images/event.webp",
+    "images/nata.webp",
+    "images/octopus.webp",
+    "images/oysters.webp",
+    "images/sardines.webp",
+    "images/terrace.webp",
+    "images/wine.webp"
+  ]
+}

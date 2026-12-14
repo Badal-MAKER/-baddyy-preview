@@ -4,6 +4,8 @@ export const recentTemplateIds = [
   'botanical-alchemy', 'neo-labs', 'vibe-cart', 'aether-peak', 'vela-nila',
   // AURA STUDIO keeps the top of the agency niche; MONO // VOLT follows it.
   'aura-studio', 'mono-volt',
+  // AZULEJO MAR opens the HoReCa niche; KOJI follows it.
+  'azulejo-mar', 'koji',
 ] as const;
 
 /** Keep releases newest first in their own category without changing inventory. */

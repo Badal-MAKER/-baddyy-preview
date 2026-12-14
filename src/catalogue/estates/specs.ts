@@ -1,12 +1,12 @@
 // Catalogue facts of the single-file templates (real estate, the SOLSTICE // PULSE festival in Events and the
-// VELA // NILA shop in E-commerce, the MONO // VOLT studio in Agency / services):
+// VELA // NILA shop in E-commerce, the MONO // VOLT studio in Agency / services, AZULEJO MAR and KOJI in HoReCa):
 // English first, Russian second in every pair.
 type Pair = readonly [string, string];
 type Field = readonly [name: string, type: 'text' | 'textarea' | 'email', label: Pair, required: boolean, maxLength: number];
 
 export interface EstateSpec {
   name: string;
-  category: 'realestate' | 'events' | 'ecommerce' | 'agency';
+  category: 'realestate' | 'events' | 'ecommerce' | 'agency' | 'horeca';
   summary: Pair;
   title: Pair;
   description: Pair;
@@ -133,6 +133,49 @@ export const ESTATES = {
       // The five-step brief: one answer per step, the email last.
       fields: [name, ['brand', 'text', ['Brand or product', 'Бренд или продукт'], true, 160], ['goal', 'text', ['Launch goal', 'Цель запуска'], true, 300],
         ['timeline', 'text', ['Timeline', 'Сроки'], true, 100], ['contact', 'email', ['Email', 'Email'], true, 160]],
+    },
+  },
+  'azulejo-mar': {
+    name: 'AZULEJO MAR',
+    category: 'horeca',
+    summary: ['A bright Mediterranean template with living azulejo tiles, table booking on a floor plan, a catch-of-the-day calculator, a wine quiz, a bill planner and gift cards.',
+      'Светлый средиземноморский шаблон с живой плиткой азулежу, бронью столов на плане зала, калькулятором улова дня, винным квизом, планировщиком счёта и подарочными сертификатами.'],
+    title: ['AZULEJO MAR — Lisbon Seafood Restaurant', 'AZULEJO MAR — морская кухня Лиссабона'],
+    description: ['AZULEJO MAR — Lisbon seafood on crushed ice and live coals: catch of the day, table booking on the floor plan, wine list and gift cards.',
+      'AZULEJO MAR — морская кухня Лиссабона на колотом льду и живых углях: улов дня, бронь стола по плану зала, винная карта и подарочные сертификаты.'],
+    address: 'Lisbon, Portugal',
+    colors: { background: '#F7F8FB', surface: '#FFFFFF', text: '#0D1838', primary: '#1B3FA0', accent: '#F3C82B', secondary: '#DCE4F2', muted: '#4A5677' },
+    // Photos from the package, WebP 1600 px with their names kept (cover = hero).
+    photos: { ext: 'webp', cover: 'hero' },
+    form: {
+      id: 'table-booking', submit: ['Confirm booking', 'Подтвердить бронь'],
+      success: ['Your table is booked — see you soon!', 'Стол забронирован — ждём вас!'],
+      // One contract for the three forms: table booking, gift card and newsletter (`request` says which).
+      fields: [['name', 'text', ['Name', 'Имя'], false, 100], ['contact', 'text', ['Phone or email', 'Телефон или email'], true, 160],
+        ['request', 'text', ['Request', 'Запрос'], false, 60], ['date', 'text', ['Date', 'Дата'], false, 60], ['time', 'text', ['Time', 'Время'], false, 10],
+        ['guests', 'text', ['Guests', 'Гости'], false, 4], ['table', 'text', ['Table', 'Стол'], false, 10], ['details', 'textarea', ['Details', 'Подробности'], false, 1000]],
+    },
+  },
+  koji: {
+    name: 'KOJI',
+    category: 'horeca',
+    summary: ['A late-night template with a noren curtain intro, a ramen builder, a sake flavor map, counter seat booking, delivery with live tracking, karaoke and a stamp card.',
+      'Ночной шаблон с занавесом-норэн, конструктором рамена, картой вкуса сакэ, бронью мест у стойки, доставкой с трекером, караоке и картой штампов.'],
+    title: ['KOJI — Ramen, Grill & Sake Bar', 'KOJI — рамен, угли и сакэ'],
+    description: ['KOJI — ramen, charcoal grill and sake until 3 am: build your bowl, book counter seats, order delivery or a karaoke room.',
+      'KOJI — рамен, угли и сакэ до трёх ночи: соберите свой рамен, забронируйте места у стойки, закажите доставку или комнату караоке.'],
+    address: 'Moscow',
+    colors: { background: '#121014', surface: '#241F21', text: '#F2ECE1', primary: '#D7262E', accent: '#F2C14E', secondary: '#241F21', muted: '#A79E95' },
+    // Photos from the package, WebP 1600 px with their names kept (cover = hero).
+    photos: { ext: 'webp', cover: 'hero' },
+    form: {
+      id: 'koji-request', submit: ['Book seats', 'Забронировать'],
+      success: ['Request received — see you at the counter!', 'Заявка принята — ждём вас у стойки!'],
+      // One contract for seat booking, delivery and karaoke (`request` says which).
+      fields: [['name', 'text', ['Name', 'Имя'], false, 100], ['contact', 'text', ['Phone', 'Телефон'], true, 160],
+        ['request', 'text', ['Request', 'Запрос'], false, 60], ['date', 'text', ['Date', 'Дата'], false, 60], ['time', 'text', ['Time', 'Время'], false, 40],
+        ['guests', 'text', ['Guests', 'Гости'], false, 4], ['seats', 'text', ['Seats', 'Места'], false, 60], ['address', 'text', ['Address', 'Адрес'], false, 300],
+        ['order', 'textarea', ['Order', 'Заказ'], false, 2000], ['total', 'text', ['Total', 'Сумма'], false, 40]],
     },
   },
 } satisfies Record<string, EstateSpec>;

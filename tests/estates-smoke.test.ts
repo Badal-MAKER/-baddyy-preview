@@ -8,8 +8,8 @@ import '../src/catalogue';
 import { ESTATE_IDS, ESTATES, type EstateSpec } from '../src/catalogue/estates/specs';
 
 const template = (id: string) => TEMPLATES.find((t) => t.id === id)!;
-const CATEGORY: Record<string, string> = { 'solstice-pulse': 'events', 'vela-nila': 'ecommerce', 'mono-volt': 'agency' };
-const PHOTOS: Record<string, number> = { 'solstice-pulse': 6, 'vela-nila': 4, 'mono-volt': 6 };
+const CATEGORY: Record<string, string> = { 'solstice-pulse': 'events', 'vela-nila': 'ecommerce', 'mono-volt': 'agency', 'azulejo-mar': 'horeca', koji: 'horeca' };
+const PHOTOS: Record<string, number> = { 'solstice-pulse': 6, 'vela-nila': 4, 'mono-volt': 6, 'azulejo-mar': 10, koji: 10 };
 
 describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
   const spec: EstateSpec = ESTATES[id];
@@ -42,7 +42,7 @@ describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
     }
     expect(en).toContain('lang="en"');
     expect(ru).toContain('lang="ru"');
-    expect(ru).toMatch(/Отправить|Записаться|Запросить|Начать разговор|Заказать билеты|к оформлению/);
+    expect(ru).toMatch(/Отправить|Записаться|Запросить|Начать разговор|Заказать билеты|к оформлению|Забронировать/);
   });
 
   it('export php: форма помечена data-lead, поля формы совпадают с контрактом', () => {
