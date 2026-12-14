@@ -1,5 +1,5 @@
 // Смоук однофайловых шаблонов (недвижимость: UrbanKey, FORMA PROPERTY, SOLA; мероприятия: SOLSTICE // PULSE;
-// магазин: VELA // NILA): одна страница, фото — локальные WebP (у VELA // NILA — JPEG из пакета), шрифты встроены (без внешних запросов), русская и английская версии,
+// магазин: VELA // NILA; агентство: MONO // VOLT): одна страница, фото — локальные WebP (у VELA // NILA — JPEG из пакета), шрифты встроены (без внешних запросов), русская и английская версии,
 // заявка подключена к Lead contract v1 только в экспорте.
 import { describe, expect, it } from 'vitest';
 import { renderDocument, TEMPLATES } from '../src/core';
@@ -8,8 +8,8 @@ import '../src/catalogue';
 import { ESTATE_IDS, ESTATES, type EstateSpec } from '../src/catalogue/estates/specs';
 
 const template = (id: string) => TEMPLATES.find((t) => t.id === id)!;
-const CATEGORY: Record<string, string> = { 'solstice-pulse': 'events', 'vela-nila': 'ecommerce' };
-const PHOTOS: Record<string, number> = { 'solstice-pulse': 6, 'vela-nila': 4 };
+const CATEGORY: Record<string, string> = { 'solstice-pulse': 'events', 'vela-nila': 'ecommerce', 'mono-volt': 'agency' };
+const PHOTOS: Record<string, number> = { 'solstice-pulse': 6, 'vela-nila': 4, 'mono-volt': 6 };
 
 describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
   const spec: EstateSpec = ESTATES[id];

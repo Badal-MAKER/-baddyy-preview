@@ -546,6 +546,16 @@
      "sha256": "c2b6732e8d1d3aa9115ebf5bdd3a985d0c342814fb37960b2aebc52f8ed193df"
     }
    ]
+  },
+  {
+   "id": "mono-volt",
+   "siteEn": "99b66c54013bc6601b0a6f73d2c34431c13f2714c3a08a21a30235c4772da2fb",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "8da95edf9e7840648e5125c6d1cccb639e14dc7473720d4feaa84e2cb596c793"
+    }
+   ]
   }
  ]
 }

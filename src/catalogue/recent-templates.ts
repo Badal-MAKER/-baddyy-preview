@@ -2,6 +2,8 @@ export const recentTemplateIds = [
   // AURA SKYLINE and SOLARIS RIVIERA (main's luxury hook) keep the top of the real estate niche.
   'aura-skyline', 'solaris-riviera', 'urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse', 'archive-objects',
   'botanical-alchemy', 'neo-labs', 'vibe-cart', 'aether-peak', 'vela-nila',
+  // AURA STUDIO keeps the top of the agency niche; MONO // VOLT follows it.
+  'aura-studio', 'mono-volt',
 ] as const;
 
 /** Keep releases newest first in their own category without changing inventory. */

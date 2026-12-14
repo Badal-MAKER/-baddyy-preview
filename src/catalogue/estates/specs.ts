@@ -1,20 +1,20 @@
 // Catalogue facts of the single-file templates (real estate, the SOLSTICE // PULSE festival in Events and the
-// VELA // NILA shop in E-commerce):
+// VELA // NILA shop in E-commerce, the MONO // VOLT studio in Agency / services):
 // English first, Russian second in every pair.
 type Pair = readonly [string, string];
 type Field = readonly [name: string, type: 'text' | 'textarea' | 'email', label: Pair, required: boolean, maxLength: number];
 
 export interface EstateSpec {
   name: string;
-  category: 'realestate' | 'events' | 'ecommerce';
+  category: 'realestate' | 'events' | 'ecommerce' | 'agency';
   summary: Pair;
   title: Pair;
   description: Pair;
   address: string;
   colors: Record<'background' | 'surface' | 'text' | 'primary' | 'accent' | 'secondary' | 'muted', string>;
   form: { id: string; submit: Pair; success: Pair; fields: readonly Field[] };
-  /** Photo files: WebP with a `cover` key unless the template ships its own JPEGs. */
-  photos?: { ext: 'jpg'; cover: string };
+  /** Photo files: WebP with a `cover` key unless the template ships its own named photos (JPEG or WebP). */
+  photos?: { ext: 'jpg' | 'webp'; cover: string };
 }
 
 const name: Field = ['name', 'text', ['Name', 'Имя'], true, 100];
@@ -113,6 +113,26 @@ export const ESTATES = {
       // The cart drawer sends the basket: items with quantities and the total.
       fields: [['contact', 'email', ['Email', 'Email'], true, 160], ['order', 'textarea', ['Order', 'Заказ'], true, 2000],
         ['total', 'text', ['Order total', 'Сумма заказа'], true, 20]],
+    },
+  },
+  'mono-volt': {
+    name: 'MONO // VOLT',
+    category: 'agency',
+    summary: ['Brand and motion studio: a kinetic showreel hero, case studies, studio and services pages, a journal, a light/dark theme and a five-step brief that sends leads.',
+      'Студия брендинга и моушн-дизайна: кинетический шоурил на первом экране, кейсы, страницы студии и услуг, журнал, светлая и тёмная тема и бриф из пяти шагов с отправкой заявки.'],
+    title: ['MONO // VOLT — Brand & Motion Studio', 'MONO // VOLT — студия брендинга и моушн-дизайна'],
+    description: ['MONO // VOLT — independent brand, motion and digital flagship studio: case studies, services and a five-step project brief.',
+      'MONO // VOLT — независимая студия брендинга, моушн-дизайна и digital-флагманов: кейсы, услуги и бриф проекта из пяти шагов.'],
+    address: 'Paris',
+    colors: { background: '#F5F3EE', surface: '#FFFFFF', text: '#0E0E0E', primary: '#FF331F', accent: '#FF331F', secondary: '#0A0A0A', muted: '#5C5C5C' },
+    // Photos from the package, re-encoded to WebP 1920×1080 with their names kept (cover = showreel).
+    photos: { ext: 'webp', cover: 'showreel-vibrant' },
+    form: {
+      id: 'brief-request', submit: ['Send brief', 'Отправить бриф'],
+      success: ['Brief received! Our directors will reply within 24h.', 'Бриф получен! Ответим в течение 24 часов.'],
+      // The five-step brief: one answer per step, the email last.
+      fields: [name, ['brand', 'text', ['Brand or product', 'Бренд или продукт'], true, 160], ['goal', 'text', ['Launch goal', 'Цель запуска'], true, 300],
+        ['timeline', 'text', ['Timeline', 'Сроки'], true, 100], ['contact', 'email', ['Email', 'Email'], true, 160]],
     },
   },
 } satisfies Record<string, EstateSpec>;

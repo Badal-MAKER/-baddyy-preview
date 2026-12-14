@@ -214,6 +214,9 @@
  "aura-studio": [
   "src/catalogue/aura-studio/aura-photos.js"
  ],
+ "mono-volt": [
+  "src/catalogue/estates/mono-volt/photos.js"
+ ],
  "pop-arcade-studio": [],
  "imprint-office": [
   "src/catalogue/legacy/agency/photos.js"

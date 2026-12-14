@@ -20,6 +20,7 @@ Disallow: /solstice-pulse/
 Disallow: /sprint/
 Disallow: /urbankey/
 Disallow: /vela-nila/
+Disallow: /mono-volt/
 Disallow: /vibe-cart/
 Disallow: /examples/
 

@@ -75,7 +75,7 @@ describe('статические страницы демо магазинов', 
     const published = readFileSync(join(root, 'public/botanical-alchemy/index.html'));
     expect(published.equals(canonical)).toBe(true);
   });
-  it.each(['urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse', 'vela-nila'])('%s: демо EN/RU и фото совпадают с файлами шаблона', (id) => {
+  it.each(['urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse', 'vela-nila', 'mono-volt'])('%s: демо EN/RU и фото совпадают с файлами шаблона', (id) => {
     const dir = join(root, 'src/catalogue/estates', id);
     expect(readFileSync(join(root, 'public', id, 'index.html')).equals(readFileSync(join(dir, 'site.en.html')))).toBe(true);
     // Русская страница лежит в ru/, фото — уровнем выше.
@@ -86,6 +86,7 @@ describe('статические страницы демо магазинов', 
     const keys: Record<string, string[]> = {
       'solstice-pulse': ['cover', 'dome', 'artist-1', 'artist-2', 'artist-3', 'artist-4'],
       'vela-nila': ['hero-silk-skin', 'product-cream-jar', 'texture-blue-nila', 'story-morocco-mask'],
+      'mono-volt': ['showreel-vibrant', 'sky-leap', 'case-branding', 'agency-rooftop', 'studio-motion', 'interview-duo'],
     };
     expect(photos.map(([key]) => key)).toEqual(keys[id] ?? ['cover', 'listing1', 'listing2']);
     const ext = id === 'vela-nila' ? '.jpg' : '.webp';
