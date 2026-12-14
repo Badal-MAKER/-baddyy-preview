@@ -118,8 +118,8 @@ export const ESTATES = {
   'mono-volt': {
     name: 'MONO // VOLT',
     category: 'agency',
-    summary: ['Brand and motion studio: a kinetic showreel hero, case studies, studio and services pages, a journal, a light/dark theme and a five-step brief that sends leads.',
-      'Студия брендинга и моушн-дизайна: кинетический шоурил на первом экране, кейсы, страницы студии и услуг, журнал, светлая и тёмная тема и бриф из пяти шагов с отправкой заявки.'],
+    summary: ['Brand and motion studio: showreel hero, case studies, services, journal, light and dark themes and a five-step brief.',
+      'Студия брендинга и моушн-дизайна: шоурил, кейсы, услуги, журнал, светлая и тёмная тема, бриф из пяти шагов.'],
     title: ['MONO // VOLT — Brand & Motion Studio', 'MONO // VOLT — студия брендинга и моушн-дизайна'],
     description: ['MONO // VOLT — independent brand, motion and digital flagship studio: case studies, services and a five-step project brief.',
       'MONO // VOLT — независимая студия брендинга, моушн-дизайна и digital-флагманов: кейсы, услуги и бриф проекта из пяти шагов.'],
