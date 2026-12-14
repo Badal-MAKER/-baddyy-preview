@@ -69,11 +69,5 @@
     }
   ],
   "errors": [],
-  "network": [],
-  "browsers": [
-    "chromium",
-    "webkit"
-  ],
-  "verifiedSourceCommit": "7d51835b16439e7d7ac7d1944b30d61dc1f3f3c6",
-  "workflowRun": 49008560833
+  "network": []
 }

@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "category": "saas",
+  "firstInCategory": true,
+  "views": 5,
+  "products": 3,
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "widths": [
+    390,
+    768,
+    1280,
+    1440
+  ],
+  "pipeline": true,
+  "filters": true,
+  "search": true,
+  "sort": true,
+  "variants": true,
+  "quantityFocus": true,
+  "cart": true,
+  "promo": true,
+  "demoActivation": true,
+  "roi": true,
+  "formValidation": true,
+  "mobileMenu": true,
+  "focusTrap": true,
+  "editor": true,
+  "offlineExport": true,
+  "externalRequests": [],
+  "errors": [],
+  "newWindows": 0
+}
