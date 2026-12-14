@@ -14,6 +14,8 @@ import { getState, goFlexible, select, toast, update, useApp } from './store';
 import { Badge, Button, Field, Input, Section as Group, Select, Textarea, cls } from './ui';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { fieldOrder, orderFields, unusedFields } from './field-probe';
+import { KitEditor } from './KitEditor';
+import { kitFor } from '../catalogue/estates/kit';
 
 /** Every photo of the selected section (path + readable name), so one photo can trade places with another. */
 type SectionPhoto = { path: string; label: string };
@@ -108,7 +110,7 @@ async function saveImage(dataUrl: string, name: string): Promise<{ src: string; 
 type Img = Record<string, unknown>;
 
 /** Photo field: preview with focal point, replace (with crop), crop, remove, fill / whole photo, alt text. */
-function ImageField({ label, value, onChange, site, locale, lang, pro, path }: { label: string; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean; path?: string }) {
+export function ImageField({ label, value, onChange, site, locale, lang, pro, path, reset }: { label: string; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean; path?: string; /** Kit photo slots: the button brings back the template photo instead of removing it. */ reset?: string }) {
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const img = isObj(value) ? (value as Img) : null;
   const [crop, setCrop] = useState<{ src: string; name: string; fresh: boolean } | null>(null);
@@ -135,13 +137,13 @@ function ImageField({ label, value, onChange, site, locale, lang, pro, path }: {
             <img src={thumb} alt="" className="h-full w-full" style={{ objectFit: fit, objectPosition: `${focus.x}% ${focus.y}%` }} />
             {fit === 'cover' ? <span aria-hidden="true" className="absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-indigo-600 shadow" style={{ left: `${focus.x}%`, top: `${focus.y}%` }} /> : null}
           </button>
-          <p className="mb-2 text-[11px] text-slate-400">{fit === 'cover' ? T('Так фото выглядит в блоке. Нажмите на главное место — оно всегда останется в кадре на телефоне и компьютере.', 'This is how the block shows the photo. Tap the key part and it stays in frame on phones and computers.') : T('Фото показано целиком, без обрезки.', 'The whole photo is shown, nothing is cropped.')} {String(img.width)}×{String(img.height)} px{pro ? ` · ${String(img.src)}` : ''} {isBuiltinArt(String(img.src)) ? <Badge>{T('иллюстрация', 'illustration')}</Badge> : null}</p>
+          <p className="mb-2 text-[11px] text-slate-400">{fit === 'cover' ? T('Так фото выглядит в блоке. Нажмите на главное место — оно всегда останется в кадре на телефоне и компьютере.', 'This is how the block shows the photo. Tap the key part and it stays in frame on phones and computers.') : T('Фото показано целиком, без обрезки.', 'The whole photo is shown, nothing is cropped.')} {img.width && img.height ? `${String(img.width)}×${String(img.height)} px` : ''}{pro ? ` · ${String(img.src)}` : ''} {isBuiltinArt(String(img.src)) ? <Badge>{T('иллюстрация', 'illustration')}</Badge> : null}</p>
         </>
       ) : img ? null : <p className="mb-2 text-xs text-slate-400">{T('Фото нет — блок показывается без него.', 'No photo — the block is shown without one.')}</p>}
       <div className="mb-2 flex flex-wrap gap-2">
         <Button size="sm" variant="secondary" onClick={() => void replace()}>{img ? T('Заменить фото', 'Replace photo') : T('Добавить фото', 'Add photo')}</Button>
         {img && thumb ? <Button size="sm" variant="secondary" onClick={() => setCrop({ src: thumb, name: String(img.src).split('/').pop() ?? 'photo', fresh: false })}>{T('Кадрировать', 'Crop')}</Button> : null}
-        {img ? <Button size="sm" variant="ghost" onClick={() => { onChange(undefined); toast(T('Фото удалено. Вернуть — кнопка ↶ вверху.', 'Photo removed. Undo with ↶ at the top.')); }}>{T('Удалить фото', 'Remove photo')}</Button> : <Button size="sm" variant="ghost" onClick={() => onChange({ src: '/assets/img/wb-abstract-1.svg', width: 1600, height: 1000, alt: {} })}>{T('Вставить иллюстрацию', 'Insert illustration')}</Button>}
+        {img && reset ? <Button size="sm" variant="ghost" onClick={() => onChange(undefined)}>{reset}</Button> : img ? <Button size="sm" variant="ghost" onClick={() => { onChange(undefined); toast(T('Фото удалено. Вернуть — кнопка ↶ вверху.', 'Photo removed. Undo with ↶ at the top.')); }}>{T('Удалить фото', 'Remove photo')}</Button> : <Button size="sm" variant="ghost" onClick={() => onChange({ src: '/assets/img/wb-abstract-1.svg', width: 1600, height: 1000, alt: {} })}>{T('Вставить иллюстрацию', 'Insert illustration')}</Button>}
       </div>
       {img ? (
         <div className="mb-2 flex rounded-lg bg-slate-900 p-0.5 ring-1 ring-slate-800" role="group" aria-label={T('Как фото вписано в блок', 'How the photo fits the block')}>
@@ -352,6 +354,11 @@ export function Inspector() {
     window.addEventListener(PEEK_EVENT, peek);
     return () => { window.removeEventListener(FOCUS_EVENT, go); window.removeEventListener(PEEK_EVENT, peek); highlightOnCanvas(null); };
   }, [sectionId]);
+  // A kit template (one page made as a whole, e.g. AZULEJO MAR): its own panel of texts, lists, photos, colours and pages.
+  const kitTarget = found
+    ? (found.section.type === 'hero' && kitFor(found.section.variant) ? found.section : undefined)
+    : (site.pages.find((p) => p.id === getState().pageId) ?? site.pages[0]!).sections.find((x) => x.type === 'hero' && kitFor(x.variant));
+  if (kitTarget) return <KitEditor key={kitTarget.id} section={kitTarget} kit={kitFor(kitTarget.variant)!} />;
   if (!found) return <EditGuide lang={lang} pro={pro} />;
   const s = found.section;
   const meta = SECTIONS[s.type];

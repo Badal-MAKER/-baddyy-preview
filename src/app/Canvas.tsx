@@ -3,6 +3,7 @@
  * click a section to select it. The iframe never navigates (links are intercepted).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { kitFor } from '../catalogue/estates/kit';
 import { defaultAssetUrl, detailPages, getPath, setPath, t, duplicateSection, findSection, isObj, moveSection, removeSection, renderDocument, setText, updateSection, type Site } from '../core';
 import { HIGHLIGHT_EVENT, peekField, requestFocus, setSlotAspects } from './focus';
 import { siteCss } from '../export/files';
@@ -184,6 +185,8 @@ function barInfo(site: Site, id: string | null) {
   const f = findSection(site, id);
   if (!f) return null;
   if (f.loc.where === 'layout') return { layout: true };
+  // A kit template is the whole page: its bar only opens the panel (moving, hiding or deleting it would empty the site).
+  if (f.section.type === 'hero' && kitFor(f.section.variant)) return { layout: true };
   const list = site.pages[f.loc.pageIndex]!.sections;
   return { layout: false, first: f.loc.index === 0, last: f.loc.index === list.length - 1 };
 }

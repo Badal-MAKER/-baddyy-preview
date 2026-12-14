@@ -2,9 +2,11 @@ import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type FormFi
 import leadClient from '../lead-client.js?raw';
 import { makeEstateRenderer, type EstatePages } from './render';
 import { ESTATES, type EstateId, type EstateSpec } from './specs';
+import { registerKit, type KitManifest } from './kit';
+import { KIT_HINTS } from './kit-hints';
 
 type Pair = readonly [string, string];
-export interface EstateResources { pages: EstatePages; photos: Record<string, string> }
+export interface EstateResources { pages: EstatePages; photos: Record<string, string>; kit?: KitManifest }
 
 const registered = new Map<EstateId, EstateResources>();
 
@@ -20,7 +22,10 @@ export function registerEstate(id: EstateId, resources: EstateResources): void {
   if (registered.has(id)) return;
   registered.set(id, resources);
   const previous = RENDERERS.hero;
-  const render = makeEstateRenderer(id, h, raw, resources.pages, Object.keys(resources.photos), ESTATES[id].form.id, leadClient, photoFormat(id).ext);
+  const hints = KIT_HINTS[id];
+  const kit = resources.kit && hints ? { manifest: resources.kit, hints } : undefined;
+  if (kit) registerKit(id, kit.manifest, kit.hints);
+  const render = makeEstateRenderer(id, h, raw, resources.pages, Object.keys(resources.photos), ESTATES[id].form.id, leadClient, photoFormat(id).ext, kit);
   RENDERERS.hero = (section, ctx) => (section.variant === id ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(id);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), id]);

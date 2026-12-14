@@ -3,6 +3,7 @@ import type { Section } from '../../core/schema';
 import type { RenderCtx } from '../../core/render/context';
 import { escapeHtml, toHtml } from '../../core/render/vnode';
 import { previewPhotos } from '../preview-photos';
+import { kitRuntime, kitState, type KitHints, type KitManifest } from './kit';
 
 /**
  * Real-estate templates made as single files (UrbanKey, FORMA PROPERTY, SOLA): the hero section renders the whole
@@ -21,7 +22,7 @@ export function localiseEstatePhotos(id: string, html: string): string {
 
 export interface EstatePages { en: string; ru: string }
 
-export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: EstatePages, photoKeys: readonly string[], formId: string, leadClient: string, photoExt: 'webp' | 'jpg' = 'webp') {
+export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: EstatePages, photoKeys: readonly string[], formId: string, leadClient: string, photoExt: 'webp' | 'jpg' = 'webp', kit?: { manifest: KitManifest; hints: KitHints }) {
   const split = (page: string) => {
     const html = localiseEstatePhotos(id, page);
     return {
@@ -32,16 +33,22 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
   const parts = { en: split(pages.en), ru: split(pages.ru) };
   const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
   const trusted = raw as (s: string) => VNode;
-  return function renderEstateSection(_section: Section, ctx: RenderCtx): VNode {
+  return function renderEstateSection(section: Section, ctx: RenderCtx): VNode {
     const { style, body } = ctx.locale === 'ru' ? parts.ru : parts.en;
+    // Kit templates: the owner's edits (texts, content, photos, colours, hidden pages) are passed to the page script.
+    const edits = kit ? kitRuntime(kit.manifest, kit.hints, kitState(section.props), { lang: ctx.locale === 'ru' ? 'ru' : 'en', edit: ctx.editable ? section.id : undefined, asset: (p) => ctx.asset(p) }) : null;
+    const oneLanguage = kit && ctx.site.meta.locales.filter((l) => l === 'en' || l === 'ru').length < 2 ? '[data-lang-to]{display:none!important}' : '';
     const photos = previewPhotos(id, photoKeys, ctx, photoExt);
     const lead = ctx.lead(formId);
     const markup = lead
       ? body.replaceAll(' data-lead-slot>', Object.entries(lead.attrs).map(([k, v]) => ` ${k}="${escapeHtml(v)}"`).join('') + '>' + toHtml(lead.hidden))
       : body.replaceAll(' data-lead-slot>', '>');
-    return el('div', { id }, [
+    const extraCss = [edits?.css, oneLanguage].filter(Boolean).join('\n');
+    return el('div', { id, 'data-wb-section': ctx.editable ? section.id : undefined }, [
       photos.script ? el('script', {}, [trusted(photos.script)]) : null,
       style ? el('style', {}, [trusted(photos.resolve(style))]) : null,
+      extraCss ? el('style', {}, [trusted(extraCss)]) : null,
+      edits ? el('script', {}, [trusted(edits.script)]) : null,
       el('script', {}, [trusted(leadClient)]),
       trusted(photos.resolve(markup)),
     ]) as VNode;

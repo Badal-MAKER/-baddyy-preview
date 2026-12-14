@@ -5,6 +5,7 @@
  */
 import { useMemo } from 'react';
 import { isDemo, isObj, TEMPLATES, t, type Site } from '../core';
+import { kitBrand, kitFor, kitState } from '../catalogue/estates/kit';
 import { requestFocus } from './focus';
 import { select, setPanel, useApp } from './store';
 import { cls } from './ui';
@@ -68,9 +69,20 @@ export function readiness(site: Site, locale: string, lang: 'ru' | 'en'): ReadyI
   }
   const home = site.pages[0]!;
   const hero = home.sections.find((s) => s.type === 'hero' && !s.hidden);
-  if (hero) items.push({ id: 'hero', done: mine(hero.props.heading), label: T('Свой главный заголовок', 'Your own main heading'),
+  const kit = hero && kitFor(hero.variant);
+  if (hero && kit) {
+    // A whole-page template: its name, texts and photos are kept as overrides in props.kit (see estates/kit.ts).
+    const st = kitState(hero.props);
+    const named = kitBrand(kit.manifest, st) !== kitBrand(kit.manifest, {});
+    items.push({ id: 'hero', done: named, label: T('Своё название', 'Your own name'),
+      go: () => { select(hero.id); requestFocus({ panel: 'inspector', path: 'kit.brand.name' }); } });
+    const n = Object.keys(st.photos ?? {}).filter((k) => kit.manifest.photos.includes(k)).length;
+    items.push({ id: 'photos', done: n === kit.manifest.photos.length, label: T('Свои фото', 'Your own photos'), detail: `${n} ${T('из', 'of')} ${kit.manifest.photos.length}`,
+      go: () => { select(hero.id); requestFocus({ panel: 'inspector', path: `kit.photos.${kit.manifest.photos.find((k) => !st.photos?.[k]) ?? kit.manifest.photos[0]}` }); } });
+  }
+  if (hero && !kit) items.push({ id: 'hero', done: mine(hero.props.heading), label: T('Свой главный заголовок', 'Your own main heading'),
     go: () => { select(hero.id); requestFocus({ panel: 'inspector', path: 'heading' }); } });
-  const ph = photos(site);
+  const ph = kit ? [] : photos(site);
   if (ph.length) {
     const n = ph.filter((p) => p.own).length;
     const next = ph.find((p) => !p.own);
