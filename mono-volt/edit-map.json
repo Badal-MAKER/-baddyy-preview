@@ -1,0 +1,80 @@
+{
+  "template": "mono-volt",
+  "sections": [
+    {
+      "id": "header",
+      "label": "Smart Sticky Header",
+      "editableTexts": ["brand.name", "nav.projects", "nav.studio", "nav.services", "nav.journal", "nav.brief", "nav.contact"]
+    },
+    {
+      "id": "hero-motion-banner",
+      "label": "Hero Kinetic Showreel Banner",
+      "editableTexts": ["hero.title", "hero.subtitle", "hero.manifesto"],
+      "editableImages": ["images/showreel-vibrant.webp", "images/sky-leap.webp", "images/case-branding.webp", "images/agency-rooftop.webp"],
+      "widgets": ["showreel-player"]
+    },
+    {
+      "id": "studio-pulse",
+      "label": "Studio Pulse & Metrics",
+      "editableTexts": ["pulse.word", "pulse.lead", "pulse.cta"]
+    },
+    {
+      "id": "editorial-break",
+      "label": "Fullscreen Editorial Break",
+      "editableTexts": ["editorial.headline"],
+      "editableImages": ["images/sky-leap.webp"]
+    },
+    {
+      "id": "capabilities",
+      "label": "Capabilities (Always Black)",
+      "editableTexts": ["cap.heading", "cap.r1", "cap.r2", "cap.r3", "cap.r4"]
+    },
+    {
+      "id": "projects-asymmetric",
+      "label": "Flagship & Asymmetric Case Grid",
+      "editableTexts": ["work.heading", "work.viewAll", "work.p1.title", "work.p2.title", "work.p3.title"],
+      "editableImages": ["images/case-branding.webp", "images/showreel-vibrant.webp", "images/agency-rooftop.webp"]
+    },
+    {
+      "id": "process-sprint",
+      "label": "4-Phase Sprint Method",
+      "editableTexts": ["sprint.heading", "sprint.s1.title", "sprint.s2.title", "sprint.s3.title", "sprint.s4.title"]
+    },
+    {
+      "id": "director-talk",
+      "label": "Director Talk Video Block",
+      "editableTexts": ["talk.cta", "talk.heading"],
+      "editableImages": ["images/interview-duo.webp"],
+      "widgets": ["talk-modal"]
+    },
+    {
+      "id": "engagement-tracks",
+      "label": "Chamfered Engagement Tracks",
+      "editableTexts": ["tracks.heading", "tracks.viewAll", "tracks.t1.title", "tracks.t2.title", "tracks.t3.title", "tracks.t4.title"],
+      "editableImages": ["images/studio-motion.webp"],
+      "widgets": ["tracks-slider"]
+    },
+    {
+      "id": "recognition",
+      "label": "Industry Recognition",
+      "editableTexts": ["awards.heading", "awards.a1.title", "awards.a2.title"]
+    },
+    {
+      "id": "journal",
+      "label": "Studio Journal",
+      "editableTexts": ["journal.heading", "journal.all", "journal.j1.title", "journal.j2.title", "journal.j3.title"]
+    },
+    {
+      "id": "prefooter-brief",
+      "label": "Pre-Footer 5-Step Project Brief",
+      "editableTexts": ["brief.heading", "brief.cta"],
+      "editableImages": ["images/sky-leap.webp"],
+      "widgets": ["step-lead-form"]
+    },
+    {
+      "id": "footer",
+      "label": "Footer & Giant Vermilion Wordmark",
+      "editableTexts": ["footer.tagline", "footer.copyright", "brand.wordmark"]
+    }
+  ]
+}

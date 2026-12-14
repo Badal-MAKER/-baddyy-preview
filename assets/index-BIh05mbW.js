@@ -1,3 +1,3 @@
-export * from './core-C0rTS265.js';
-import { ensurePhotos } from './core-C0rTS265.js';
+export * from './core-iQ-320-a.js';
+import { ensurePhotos } from './core-iQ-320-a.js';
 await ensurePhotos();

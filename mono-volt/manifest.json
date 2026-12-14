@@ -1,0 +1,45 @@
+{
+  "name": "MONO // VOLT — Brand & Motion Studio",
+  "slug": "mono-volt",
+  "version": "1.0.0",
+  "category": "agency",
+  "languages": ["en", "ru"],
+  "defaultLanguage": "en",
+  "pages": [
+    { "id": "home", "hash": "#/home", "title": { "en": "Home", "ru": "Главная" } },
+    { "id": "projects", "hash": "#/projects", "title": { "en": "Projects", "ru": "Проекты" } },
+    { "id": "studio", "hash": "#/studio", "title": { "en": "Studio", "ru": "Студия" } },
+    { "id": "services", "hash": "#/services", "title": { "en": "Services", "ru": "Услуги" } },
+    { "id": "journal", "hash": "#/journal", "title": { "en": "Journal", "ru": "Журнал" } },
+    { "id": "brief", "hash": "#/brief", "title": { "en": "Brand Brief", "ru": "Бриф" } },
+    { "id": "contact", "hash": "#/contact", "title": { "en": "Contact", "ru": "Контакты" } }
+  ],
+  "theme": {
+    "defaultMode": "light",
+    "supportsDarkModeToggle": true,
+    "palette": {
+      "canvasLight": "#F5F3EE",
+      "canvasDark": "#0A0A0A",
+      "inkLight": "#0E0E0E",
+      "accent": "#FF331F"
+    }
+  },
+  "assets": [
+    "images/showreel-vibrant.webp",
+    "images/sky-leap.webp",
+    "images/case-branding.webp",
+    "images/agency-rooftop.webp",
+    "images/studio-motion.webp",
+    "images/interview-duo.webp"
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "baddySpec": {
+    "autonomous": true,
+    "externalRequests": false,
+    "hashRouting": true,
+    "sandboxSafeStorage": true
+  }
+}
