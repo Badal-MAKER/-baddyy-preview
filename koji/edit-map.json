@@ -1,0 +1,77 @@
+{
+  "template": "koji",
+  "sections": [
+    {
+      "id": "home",
+      "label": "Home",
+      "route": "#/home"
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "route": "#/menu"
+    },
+    {
+      "id": "ramen",
+      "label": "Ramen builder",
+      "route": "#/ramen"
+    },
+    {
+      "id": "sake",
+      "label": "Sake",
+      "route": "#/sake"
+    },
+    {
+      "id": "karaoke",
+      "label": "Karaoke",
+      "route": "#/karaoke"
+    },
+    {
+      "id": "nights",
+      "label": "Nights",
+      "route": "#/nights"
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "route": "#/delivery"
+    },
+    {
+      "id": "loyalty",
+      "label": "Stamps",
+      "route": "#/loyalty"
+    },
+    {
+      "id": "reserve",
+      "label": "Counter seats",
+      "route": "#/reserve"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "route": "#/about"
+    },
+    {
+      "id": "gallery",
+      "label": "Gallery",
+      "route": "#/gallery"
+    },
+    {
+      "id": "contacts",
+      "label": "Contact",
+      "route": "#/contacts"
+    }
+  ],
+  "editableImages": [
+    "images/hero.webp",
+    "images/chef.webp",
+    "images/entrance.webp",
+    "images/gyoza.webp",
+    "images/highball.webp",
+    "images/mochi.webp",
+    "images/ramen.webp",
+    "images/room.webp",
+    "images/sake.webp",
+    "images/yakitori.webp"
+  ]
+}

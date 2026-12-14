@@ -1,1 +1,1 @@
-export { registerPhotoModule as a, registerTemplateResource as b, assertPhotosLoaded as c, recordTemplateId as d, ensurePhotos as e, fillPhotos as f, readPhoto as r, rememberAssetSource as s } from '../hooks-api-ulXMyLYJ.js';
+export { registerPhotoModule as a, registerTemplateResource as b, assertPhotosLoaded as c, recordTemplateId as d, ensurePhotos as e, fillPhotos as f, readPhoto as r, rememberAssetSource as s } from '../hooks-api-BkIK802h.js';

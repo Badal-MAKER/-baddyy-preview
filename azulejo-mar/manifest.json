@@ -1,0 +1,133 @@
+{
+  "name": "AZULEJO MAR — Lisbon Seafood Restaurant",
+  "slug": "azulejo-mar",
+  "version": "1.0.0",
+  "category": "horeca",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "defaultLanguage": "en",
+  "pages": [
+    {
+      "id": "home",
+      "hash": "#/home",
+      "title": {
+        "en": "Home",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "menu",
+      "hash": "#/menu",
+      "title": {
+        "en": "Menu",
+        "ru": "Меню"
+      }
+    },
+    {
+      "id": "catch",
+      "hash": "#/catch",
+      "title": {
+        "en": "Catch of the day",
+        "ru": "Улов дня"
+      }
+    },
+    {
+      "id": "wine",
+      "hash": "#/wine",
+      "title": {
+        "en": "Wine",
+        "ru": "Вино"
+      }
+    },
+    {
+      "id": "events",
+      "hash": "#/events",
+      "title": {
+        "en": "Events",
+        "ru": "События"
+      }
+    },
+    {
+      "id": "story",
+      "hash": "#/story",
+      "title": {
+        "en": "Our story",
+        "ru": "История"
+      }
+    },
+    {
+      "id": "gallery",
+      "hash": "#/gallery",
+      "title": {
+        "en": "Gallery",
+        "ru": "Галерея"
+      }
+    },
+    {
+      "id": "reserve",
+      "hash": "#/reserve",
+      "title": {
+        "en": "Book a table",
+        "ru": "Бронь стола"
+      }
+    },
+    {
+      "id": "gift",
+      "hash": "#/gift",
+      "title": {
+        "en": "Gift cards",
+        "ru": "Сертификаты"
+      }
+    },
+    {
+      "id": "faq",
+      "hash": "#/faq",
+      "title": {
+        "en": "FAQ",
+        "ru": "Вопросы"
+      }
+    },
+    {
+      "id": "contacts",
+      "hash": "#/contacts",
+      "title": {
+        "en": "Contact",
+        "ru": "Контакты"
+      }
+    }
+  ],
+  "theme": {
+    "defaultMode": "light",
+    "supportsDarkModeToggle": false,
+    "palette": {
+      "canvas": "#F7F8FB",
+      "ink": "#0D1838",
+      "accent": "#1B3FA0"
+    }
+  },
+  "assets": [
+    "images/hero.webp",
+    "images/catch.webp",
+    "images/chef.webp",
+    "images/event.webp",
+    "images/nata.webp",
+    "images/octopus.webp",
+    "images/oysters.webp",
+    "images/sardines.webp",
+    "images/terrace.webp",
+    "images/wine.webp"
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "baddySpec": {
+    "autonomous": true,
+    "externalRequests": false,
+    "hashRouting": true,
+    "sandboxSafeStorage": true,
+    "languageSwitch": true
+  }
+}

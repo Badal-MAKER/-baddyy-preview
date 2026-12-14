@@ -21,6 +21,8 @@ Disallow: /sprint/
 Disallow: /urbankey/
 Disallow: /vela-nila/
 Disallow: /mono-volt/
+Disallow: /azulejo-mar/
+Disallow: /koji/
 Disallow: /vibe-cart/
 Disallow: /examples/
 

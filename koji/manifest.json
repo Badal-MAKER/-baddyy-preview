@@ -1,0 +1,141 @@
+{
+  "name": "KOJI — Ramen, Grill & Sake Bar",
+  "slug": "koji",
+  "version": "1.0.0",
+  "category": "horeca",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "defaultLanguage": "en",
+  "pages": [
+    {
+      "id": "home",
+      "hash": "#/home",
+      "title": {
+        "en": "Home",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "menu",
+      "hash": "#/menu",
+      "title": {
+        "en": "Menu",
+        "ru": "Меню"
+      }
+    },
+    {
+      "id": "ramen",
+      "hash": "#/ramen",
+      "title": {
+        "en": "Ramen builder",
+        "ru": "Собрать рамен"
+      }
+    },
+    {
+      "id": "sake",
+      "hash": "#/sake",
+      "title": {
+        "en": "Sake",
+        "ru": "Сакэ"
+      }
+    },
+    {
+      "id": "karaoke",
+      "hash": "#/karaoke",
+      "title": {
+        "en": "Karaoke",
+        "ru": "Караоке"
+      }
+    },
+    {
+      "id": "nights",
+      "hash": "#/nights",
+      "title": {
+        "en": "Nights",
+        "ru": "Ночи"
+      }
+    },
+    {
+      "id": "delivery",
+      "hash": "#/delivery",
+      "title": {
+        "en": "Delivery",
+        "ru": "Доставка"
+      }
+    },
+    {
+      "id": "loyalty",
+      "hash": "#/loyalty",
+      "title": {
+        "en": "Stamps",
+        "ru": "Штампы"
+      }
+    },
+    {
+      "id": "reserve",
+      "hash": "#/reserve",
+      "title": {
+        "en": "Counter seats",
+        "ru": "Места у стойки"
+      }
+    },
+    {
+      "id": "about",
+      "hash": "#/about",
+      "title": {
+        "en": "About",
+        "ru": "О нас"
+      }
+    },
+    {
+      "id": "gallery",
+      "hash": "#/gallery",
+      "title": {
+        "en": "Gallery",
+        "ru": "Галерея"
+      }
+    },
+    {
+      "id": "contacts",
+      "hash": "#/contacts",
+      "title": {
+        "en": "Contact",
+        "ru": "Контакты"
+      }
+    }
+  ],
+  "theme": {
+    "defaultMode": "dark",
+    "supportsDarkModeToggle": false,
+    "palette": {
+      "canvas": "#121014",
+      "ink": "#F2ECE1",
+      "accent": "#D7262E"
+    }
+  },
+  "assets": [
+    "images/hero.webp",
+    "images/chef.webp",
+    "images/entrance.webp",
+    "images/gyoza.webp",
+    "images/highball.webp",
+    "images/mochi.webp",
+    "images/ramen.webp",
+    "images/room.webp",
+    "images/sake.webp",
+    "images/yakitori.webp"
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "baddySpec": {
+    "autonomous": true,
+    "externalRequests": false,
+    "hashRouting": true,
+    "sandboxSafeStorage": true,
+    "languageSwitch": true
+  }
+}
