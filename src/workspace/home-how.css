@@ -127,6 +127,24 @@
   #root main > .bhw > ol.bhw-steps p { height:var(--bhw-desc); padding-top:8px; }
   .bhw-cta { grid-column:2; justify-self:end; align-self:start; margin-top:22px; padding:14px 28px; font-size:16px; }
 }
+/* Desktop: the card takes the hero's content box (min(90vw, 1120px), the same edges as the hero text and preview) and
+   everything inside scales with it from the 1240 px design (--bu = one design pixel), so it looks the same, only smaller. */
+@media (min-width:1024px) {
+  #root main:has(>section.bg-gradient-to-br) > section.bhw, #root main > section.bhw {
+    --bu:calc(min(90vw, 1120px) / 1240);
+    width:calc(100% - 2 * max(5vw, calc((100% - 1120px) / 2))); margin-inline:auto;
+    column-gap:calc(32 * var(--bu)); padding:calc(40 * var(--bu)) calc(59 * var(--bu)) calc(36 * var(--bu));
+    border-radius:calc(28 * var(--bu));
+  }
+  #root main > .bhw > h2 { font-size:calc(52 * var(--bu)); padding-right:min(calc(520 * var(--bu)),48%); }
+  .bhw-stats { font-size:max(13px, calc(15 * var(--bu))); }
+  .bhw-capw { margin-top:calc(26 * var(--bu)); }
+  .bhw-cap { max-width:calc(900 * var(--bu)); }
+  #root main > .bhw > ol.bhw-steps { margin-top:calc(22 * var(--bu)); gap:calc(10 * var(--bu)); }
+  .bhw-pill { padding:calc(10 * var(--bu)) calc(18 * var(--bu)); font-size:max(13px, calc(15 * var(--bu))); }
+  #root main > .bhw > ol.bhw-steps p { font-size:max(14px, calc(16 * var(--bu))); padding-top:calc(8 * var(--bu)); }
+  .bhw-cta { margin-top:calc(22 * var(--bu)); padding:calc(14 * var(--bu)) calc(28 * var(--bu)); font-size:max(14px, calc(16 * var(--bu))); }
+}
 @media (prefers-reduced-motion:reduce) {
   .bhw-gl, .bhw-cube, .bhw-cubeg, .bhw-spark { animation:none; }
   .bhw-stage, .bhw-pill, .bhw-badge, .bhw-hint, .bhw-done, .bhw-cta, .bhw-cta span, .bhw-handle, .bhw-steps p { transition:none; }

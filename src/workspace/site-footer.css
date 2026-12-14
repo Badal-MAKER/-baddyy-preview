@@ -117,9 +117,10 @@
 
 @media (min-width: 1024px) {
   .baddyy-footer {
-    --u: clamp(.8px, calc(100vw / 1288), 1.12px);
+    /* Content box = the home hero's (min(90vw, 1120px), same edges); the 1154 px mock-up content scales into it. */
+    --u: calc(min(90vw, 1120px) / 1154);
     --muted: #24313d;
-    padding: calc(40 * var(--u)) max(calc(67 * var(--u)), calc((100% - 1154 * var(--u)) / 2)) calc(18 * var(--u) + env(safe-area-inset-bottom));
+    padding: calc(40 * var(--u)) max(5vw, calc((100% - 1120px) / 2)) calc(18 * var(--u) + env(safe-area-inset-bottom));
     background:
       radial-gradient(42% 52% at 0% 0%, #ffffff 0%, #ffffff00 100%),
       radial-gradient(36% 56% at 100% 0%, #d8eaf6 0%, #d8eaf600 100%),
