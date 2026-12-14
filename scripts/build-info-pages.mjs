@@ -153,7 +153,7 @@ function render(lang, slug, page, all) {
 <meta name="theme-color" content="#f6fafd">
 <link rel="icon" href="${up}favicon.ico" sizes="any">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png?v=2">
 <style>${STYLE}${FOOTER_CSS}</style>
 <script type="application/ld+json">${json(ld)}</script>
 </head>
