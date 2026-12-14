@@ -1,13 +1,13 @@
-import {installValmont,installValmontCovers} from '../valmont/register.js?v=audit-1';
-import {installChroma,installChromaCovers} from '../chroma/register.js?v=audit-1';
-import {installSoiree,installSoireeCovers} from '../soiree/register.js?v=audit-1';
+import {installValmont,installValmontCovers} from '../valmont/register.js?v=light-1';
+import {installChroma,installChromaCovers} from '../chroma/register.js?v=light-1';
+import {installSoiree,installSoireeCovers} from '../soiree/register.js?v=light-1';
 // Additive registration only: the existing Baddy entry and store are preserved.
 import '../store-BrlRHSEv.js';
-import {installMedical,installMedicalCovers} from '../medical/register.js?v=audit-1';
-import {installPrismFlow,installPrismCovers} from '../prism/register.js?v=audit-1';
+import {installMedical,installMedicalCovers} from '../medical/register.js?v=light-1';
+import {installPrismFlow,installPrismCovers} from '../prism/register.js?v=light-1';
 import {installBotanical,installBotanicalCovers} from '../botanical/register-v2.js?v=audit-1';
-import {installForma,installFormaCovers} from '../forma/register-v2.js?v=audit-1';
-import {installNovaPulse,installNovaCovers} from '../nova/register.js?v=audit-1';
+import {installForma,installFormaCovers} from '../forma/register-v2.js?v=light-1';
+import {installNovaPulse,installNovaCovers} from '../nova/register.js?v=light-1';
 import {installLuxuryTemplates} from './register.js?v=4';
 import {installStaticShopPhotos} from '../static-shop-photo-install-v5.js?v=lang-1';
 import {prioritizeRecentTemplates} from '../catalogue-2026/recent-templates.js';

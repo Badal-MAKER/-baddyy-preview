@@ -1,6 +1,8 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
-import {b as registerResource} from '../photo-loader-CGKfTwtA.js';
+import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+// The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
+const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const id='nova-pulse-landing';
 const escJson=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 export function installNovaPulse(){
@@ -17,7 +19,7 @@ export function installNovaPulse(){
    const response=await fetch(new URL('assets/'+asset.file,base));if(!response.ok)throw Error('NOVA asset: '+response.status);
    const bytes=new Uint8Array(await response.arrayBuffer());let binary='';
    for(let start=0;start<bytes.length;start+=8192)binary+=String.fromCharCode(...bytes.subarray(start,start+8192));
-   return {path:'/assets/'+id+'/'+asset.file,mime:asset.mime,data:btoa(binary)};
+   return {path:'/assets/'+id+'/'+asset.file,mime:asset.mime,data:remember(btoa(binary),response.url)};
   }));
   const css=html.match(/<style>([\s\S]*?)<\/style>/i)[1];
   const source=html.match(/<script>([\s\S]*?)<\/script>/i)[1];

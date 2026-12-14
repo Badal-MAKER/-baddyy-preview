@@ -1,6 +1,8 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
-import {b as registerResource} from '../photo-loader-CGKfTwtA.js';
+import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+// The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
+const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const id='chroma-live';
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,7 +29,7 @@ export function installChroma(){
    const response=await fetch(new URL(file,base));if(!response.ok)throw Error('CHROMA asset '+file+': '+response.status);
    const bytes=new Uint8Array(await response.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
    const mime=/\.html$/.test(file)?'application/octet-stream':/\.json$/.test(file)?'application/json':/\.svg$/.test(file)?'image/svg+xml':/\.webp$/.test(file)?'image/webp':'image/jpeg';
-   return {file,path:'/assets/chroma-live/'+file,mime,data:btoa(binary)};
+   return {file,path:'/assets/chroma-live/'+file,mime,data:remember(btoa(binary),response.url)};
   }));
   })().then(result=>{assets=result;assetsReady=true;}).catch(error=>{packagePending=null;throw error;}));
   for(const field of fields)if(!SECTIONS.hero.fields.some(item=>item.key===field.key))SECTIONS.hero.fields.push({key:field.key,label:field.label,kind:field.kind,localized:field.kind==='text',variants:[id],max:10000});
@@ -71,7 +73,7 @@ export function installChroma(){
   return loadPackage;
  }
  registerResource(id,async()=>{const loadPackage=await preparePreview();await loadPackage();});
- const template={id,preparePreview,buildPreview(options={}){if(!previewBuild)throw Error('CHROMA preview not prepared');return previewBuild(options);},category:'events',name:{en:'CHROMA // LIVE',ru:'CHROMA // LIVE'},description:{en:'Five hash pages: schedule, personal track, speaker profiles, venue map, local checkout and scannable QR pass.',ru:'Пять hash-страниц: программа, личный трек, спикеры, карта, локальный checkout и считываемый QR-билет.'},exports:['html','php'],badge:{en:'5 hash pages · EN / RU',ru:'5 hash-страниц · EN / RU'},build(options={}){if(!buildLoaded||!packagePending||!assetsReady)throw Error('CHROMA resources are not loaded');return buildLoaded(options);}};
+ const template={id,preparePreview,buildPreview(options={}){if(!previewBuild)throw Error('CHROMA preview not prepared');return previewBuild(options);},category:'events',name:{en:'CHROMA // LIVE',ru:'CHROMA // LIVE'},description:{en:'Five hash pages: schedule, personal track, speaker profiles, venue map, local checkout and scannable QR pass.',ru:'Пять hash-страниц: программа, личный трек, спикеры, карта, локальный checkout и считываемый QR-билет.'},exports:['html','php'],badge:{en:'5 interactive views · EN / RU',ru:'5 интерактивных экранов · EN / RU'},build(options={}){if(!buildLoaded||!packagePending||!assetsReady)throw Error('CHROMA resources are not loaded');return buildLoaded(options);}};
  const first=templates.findIndex(item=>item.category==='events');templates.splice(first<0?templates.length:first,0,template);
 }
 function editorBridge(config){

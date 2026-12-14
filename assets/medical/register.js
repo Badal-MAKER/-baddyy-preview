@@ -1,6 +1,8 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
-import {b as registerResource} from '../photo-loader-CGKfTwtA.js';
+import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+// The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
+const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const ids=['solis-med','lumin-dental','medcore-tech'];
 const safe=v=>JSON.stringify(v).replace(/</g,'\\u003c');
 const get=(o,p)=>p.split('.').reduce((o,k)=>o?.[k],o);
@@ -11,7 +13,7 @@ export function installMedical(){
   registerResource(id,async()=>{
    const base=new URL('../../'+id+'/',import.meta.url),read=async p=>{const r=await fetch(new URL(p,base));if(!r.ok)throw Error(id+' '+p+' '+r.status);return r.text();};
    const [html,manifest,map]=await Promise.all([read('index.html'),read('manifest.json').then(JSON.parse),read('edit-map.json').then(JSON.parse)]);
-   const assets=await Promise.all(manifest.assets.filter(p=>/\.(webp|woff2)$/.test(p)).map(async p=>{const r=await fetch(new URL(p,base));if(!r.ok)throw Error(id+' asset '+p);const bytes=new Uint8Array(await r.arrayBuffer());let binary='';for(let n=0;n<bytes.length;n+=8192)binary+=String.fromCharCode(...bytes.subarray(n,n+8192));return {path:'/assets/'+id+'/'+p.split('/').pop(),file:p,mime:p.endsWith('woff2')?'font/woff2':'image/webp',data:btoa(binary)};}));
+   const assets=await Promise.all(manifest.assets.filter(p=>/\.(webp|woff2)$/.test(p)).map(async p=>{const r=await fetch(new URL(p,base));if(!r.ok)throw Error(id+' asset '+p);const bytes=new Uint8Array(await r.arrayBuffer());let binary='';for(let n=0;n<bytes.length;n+=8192)binary+=String.fromCharCode(...bytes.subarray(n,n+8192));return {path:'/assets/'+id+'/'+p.split('/').pop(),file:p,mime:p.endsWith('woff2')?'font/woff2':'image/webp',data:remember(btoa(binary),r.url)};}));
    const originalConfig=JSON.parse(html.match(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/)[1]);
    const css=html.match(/<style>([\s\S]*?)<\/style>/)[1],script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
    const fields=map.fields.map(f=>{const value=f.type==='image'?{src:'/assets/'+id+'/'+f.default.src.split('/').pop(),alt:f.default.alt}:f.default;return {...f,key:id.replaceAll('-','_')+'_'+f.id.replaceAll('-','_'),kind:f.type==='number'?'number':f.type==='image'?'image':'text',initial:value};});
@@ -37,7 +39,7 @@ export function installMedical(){
   });
   const brands={'solis-med':'SOLIS MED','lumin-dental':'LUMIN DENTAL','medcore-tech':'MEDCORE TECH'};
   const description={'solis-med':{en:'Preventive care: diagnostics, annual checkups, family packages, clinicians and local visit planner.',ru:'Превентивная медицина: диагностика, чекапы, семейные пакеты, врачи и демо-запись.'},'lumin-dental':{en:'Digital dental studio: materials, treatment estimator, illustrative instalments and local booking.',ru:'Цифровая стоматология: материалы, конструктор сметы, пример рассрочки и демо-запись.'},'medcore-tech':{en:'Medical equipment: configurations, engineering comparison, room planner and RFQ specification.',ru:'Медицинское оборудование: комплектации, инженерное сравнение, оснащение кабинета и спецификация.'}};
-  const info={id,category:'medical',name:{en:brands[id],ru:brands[id]},description:description[id],exports:['html','php'],badge:{en:(id==='solis-med'?'5':'4')+' interactive views · EN / RU',ru:(id==='solis-med'?'5':'4')+' интерактивных экранов · EN / RU'},build(options={}){if(!build)throw Error(id+' resources not loaded');return build(options);}};
+  const info={id,category:'medical',name:{en:brands[id],ru:brands[id]},description:description[id],exports:['html','php'],badge:{en:(id==='solis-med'?'5':'4')+' interactive views · EN / RU',ru:(id==='solis-med'?'5 интерактивных экранов':'4 интерактивных экрана')+' · EN / RU'},build(options={}){if(!build)throw Error(id+' resources not loaded');return build(options);}};
   const at=templates.findIndex(t=>t.category==='medical'&&!ids.includes(t.id));templates.splice(at<0?templates.length:at,0,info);
  }
 }

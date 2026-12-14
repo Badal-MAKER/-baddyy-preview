@@ -1,1 +1,1 @@
-export { SECTIONS as S, BOUND_VARIANTS as B, RENDERERS as R, buildTemplate as b, h as h, raw as r } from '../hooks-api-wbJh1KE7.js';
+export { SECTIONS as S, BOUND_VARIANTS as B, RENDERERS as R, buildTemplate as b, h as h, raw as r } from '../hooks-api-CifIgd5c.js';

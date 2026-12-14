@@ -1,6 +1,8 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
-import {b as registerResource} from '../photo-loader-CGKfTwtA.js';
+import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+// The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
+const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const id='prism-flow',json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 export function installPrismFlow(){
  if(templates.some(t=>t.id===id))return;let build;
@@ -8,7 +10,7 @@ export function installPrismFlow(){
   const base=new URL('../../prism-flow/',import.meta.url);
   const read=async file=>{const response=await fetch(new URL(file,base));if(!response.ok)throw Error('PRISM resource '+file+': '+response.status);return response.text();};
   const [html,manifest,meta]=await Promise.all([read('index.html'),read('manifest.json').then(JSON.parse),fetch(new URL('./metadata.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('PRISM metadata');return r.json();})]);
-  const assets=await Promise.all(meta.assets.map(async a=>{const response=await fetch(new URL('assets/'+a.file,base));if(!response.ok)throw Error('PRISM asset '+a.file);const bytes=new Uint8Array(await response.arrayBuffer());let value='';for(let n=0;n<bytes.length;n+=8192)value+=String.fromCharCode(...bytes.subarray(n,n+8192));return {path:'/assets/'+id+'/'+a.file,mime:a.mime,data:btoa(value)};}));
+  const assets=await Promise.all(meta.assets.map(async a=>{const response=await fetch(new URL('assets/'+a.file,base));if(!response.ok)throw Error('PRISM asset '+a.file);const bytes=new Uint8Array(await response.arrayBuffer());let value='';for(let n=0;n<bytes.length;n+=8192)value+=String.fromCharCode(...bytes.subarray(n,n+8192));return {path:'/assets/'+id+'/'+a.file,mime:a.mime,data:remember(btoa(value),response.url)};}));
   const css=[...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join('\n');
   const body=html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)[1].replace(/<script>[\s\S]*?<\/script>/gi,'');
   const original=html.match(/<script>([\s\S]*?)<\/script>/i)[1],fields=meta.fields,initial=Object.fromEntries(fields.map(f=>[f.key,f.initial]));

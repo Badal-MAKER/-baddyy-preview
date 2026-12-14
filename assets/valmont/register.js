@@ -1,9 +1,12 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
 import {l as leadClient} from '../lead-client-C2lMs7fM.js';
-import {b as registerResource} from '../photo-loader-CGKfTwtA.js';
+import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+// The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
+const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const id='valmont-palace';
-const description={"en": "VALMONT // PALACE — a luxury multi-page template for resort real estate, private chalets, villas, serviced residences, and boutique alpine hotels. Features a floating booking bar with Stay Longer complimentary-night calculation, filterable Suites, Apartments & Chalet catalog, property detail views, a 1,500 sq. m private chalet page, amenities sections (Dining, Bar, 800 sq. m Spa), an interactive inquiry drawer, and instant EN / RU localization.", "ru": "VALMONT // PALACE — премиальный многостраничный шаблон для курортной и загородной недвижимости, частных шале, вилл, апарт-отелей и резиденций. Включает плавающую панель бронирования с авторасчётом бонусных ночей (Stay Longer), фильтруемый каталог сьютов, апартаментов и шале, детальные карточки объектов, страницу резиденции 1 500 кв. м, разделы инфраструктуры (ресторан, бар, спа-комплекс 800 кв. м), выдвижную форму заявки и полную локализацию EN / RU"};
+const description={"en":"Alpine chalets and resort residences: booking bar with bonus nights, suites catalogue, spa, dining and an inquiry form.","ru":"Альпийские шале и курортные резиденции: бронирование с бонусными ночами, каталог сьютов, спа, ресторан и форма заявки."};
+const longDescription={"en": "VALMONT // PALACE — a luxury multi-page template for resort real estate, private chalets, villas, serviced residences, and boutique alpine hotels. Features a floating booking bar with Stay Longer complimentary-night calculation, filterable Suites, Apartments & Chalet catalog, property detail views, a 1,500 sq. m private chalet page, amenities sections (Dining, Bar, 800 sq. m Spa), an interactive inquiry drawer, and instant EN / RU localization.", "ru": "VALMONT // PALACE — премиальный многостраничный шаблон для курортной и загородной недвижимости, частных шале, вилл, апарт-отелей и резиденций. Включает плавающую панель бронирования с авторасчётом бонусных ночей (Stay Longer), фильтруемый каталог сьютов, апартаментов и шале, детальные карточки объектов, страницу резиденции 1 500 кв. м, разделы инфраструктуры (ресторан, бар, спа-комплекс 800 кв. м), выдвижную форму заявки и полную локализацию EN / RU"};
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function read(response){if(!response.ok)throw Error('VALMONT resource: '+response.status);return response.text();}
@@ -26,7 +29,7 @@ export function installValmont(){
    const response=await fetch(new URL(file,base));if(!response.ok)throw Error('VALMONT asset '+file+': '+response.status);
    const bytes=new Uint8Array(await response.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
    const mime=/\.html$/.test(file)?'application/octet-stream':/\.json$/.test(file)?'application/json':/\.svg$/.test(file)?'image/svg+xml':/\.webp$/.test(file)?'image/webp':'image/jpeg';
-   return {file,path:'/assets/valmont-palace/'+file,mime,data:btoa(binary)};
+   return {file,path:'/assets/valmont-palace/'+file,mime,data:remember(btoa(binary),response.url)};
   }));
   })().then(result=>{assets=result;assetsReady=true;}).catch(error=>{packagePending=null;throw error;}));
   for(const field of fields)if(!SECTIONS.hero.fields.some(item=>item.key===field.key))SECTIONS.hero.fields.push({key:field.key,label:field.label,kind:field.kind,localized:field.kind==='text',variants:[id],max:10000});
@@ -70,7 +73,7 @@ export function installValmont(){
   buildLoaded=(options={})=>{
    const p=manifest.palette;
    const site=buildTemplate(()=>({id,name:manifest.name,preset:'paper',noHeader:true,nav:[],forms:valmontForms(),
-    pages:[{slug:'',title:[manifest.name+' — Alpine Real Estate',manifest.name+' — альпийская недвижимость'],description:[description.en,description.ru],sections:[['hero',{variant:id,props:structuredClone(initial)}]]}],
+    pages:[{slug:'',title:[manifest.name+' — Alpine Real Estate',manifest.name+' — альпийская недвижимость'],description:[longDescription.en,longDescription.ru],sections:[['hero',{variant:id,props:structuredClone(initial)}]]}],
     themePatch:{colors:{background:p.alpineChalk,surface:p.limestoneMist,text:p.espressoBronze,muted:p.glacierSlate,primary:p.champagneGold,secondary:p.glacierSlate,accent:p.champagneGold}}}),{locales:manifest.languages,...options});
    site.layout.footer=null;if(!options.preview)site.assets.push(...assets.map(({file,...asset})=>({...asset})));return site;
   };
@@ -78,7 +81,7 @@ export function installValmont(){
   return loadPackage;
  }
  registerResource(id,async()=>{const loadPackage=await preparePreview();await loadPackage();});
- const template={id,preparePreview,buildPreview(options={}){if(!previewBuild)throw Error('VALMONT preview not prepared');return previewBuild(options);},category:'realestate',name:{en:'VALMONT // PALACE',ru:'VALMONT // PALACE'},description,exports:['html','php'],lead:{formId:'valmont-inquiry'},badge:{en:'7 hash views · EN / RU',ru:'7 hash-разделов · EN / RU'},build(options={}){if(!buildLoaded||!packagePending||!assetsReady)throw Error('VALMONT resources are not loaded');return buildLoaded(options);}};
+ const template={id,preparePreview,buildPreview(options={}){if(!previewBuild)throw Error('VALMONT preview not prepared');return previewBuild(options);},category:'realestate',name:{en:'VALMONT // PALACE',ru:'VALMONT // PALACE'},description,exports:['html','php'],lead:{formId:'valmont-inquiry'},badge:{en:'7 interactive views · EN / RU',ru:'7 интерактивных экранов · EN / RU'},build(options={}){if(!buildLoaded||!packagePending||!assetsReady)throw Error('VALMONT resources are not loaded');return buildLoaded(options);}};
  const first=templates.findIndex(item=>item.category==='realestate');templates.splice(first<0?templates.length:first,0,template);
 }
 function editorBridge(config){

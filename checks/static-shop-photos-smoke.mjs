@@ -26,7 +26,8 @@ await mkdir('output',{recursive:true});
 async function imageHealth(frame){
  await frame.locator('img').evaluateAll(images=>images.forEach(image=>{image.loading='eager';}));
  try{await frame.waitForFunction(()=>[...document.images].filter(image=>image.getAttribute('src')).every(image=>image.complete&&image.naturalWidth>0),null,{timeout:30000});}catch(error){console.error('Image health diagnostic',await frame.locator('img').evaluateAll(images=>images.filter(image=>image.getAttribute('src')&&!image.naturalWidth).map(image=>({src:image.getAttribute('src').slice(0,160),complete:image.complete,alt:image.alt}))));throw error;}
- return frame.locator('img').evaluateAll(images=>images.filter(image=>image.getAttribute('src')).map(image=>({embedded:image.currentSrc.startsWith('data:'),width:image.naturalWidth})));
+ return frame.locator('img').evaluateAll(images=>images.filter(image=>image.getAttribute('src')).map(image=>({// Resolved: inlined, or the photo's own file (the demo window links files instead of inlining them).
+ embedded:/^data:|\/assets\/photos\/[0-9a-f]+\.webp$/.test(image.currentSrc),width:image.naturalWidth})));
 }
 async function previewFrame(page){
  await page.locator('iframe').first().waitFor();
@@ -150,7 +151,7 @@ try{
    for(const label of ['Side','Heel','Top','3/4']){
     await frame.getByRole('button',{name:label,exact:true}).first().click();
     await frame.locator(hero).evaluate(image=>image.decode());
-    assert.ok((await frame.locator(hero).getAttribute('src')).startsWith('data:image/'));
+    assert.match(await frame.locator(hero).getAttribute('src'),/^data:image\/|\/assets\/photos\/[0-9a-f]+\.webp$/);
    }
    await frame.locator('a[href="#/shop"]').first().click();
   }else{

@@ -1,7 +1,9 @@
 // FORMA adapter: original template files are fetched verbatim and never rewritten on disk.
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
-import {b as registerResource} from '../photo-loader-CGKfTwtA.js';
+import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+// The demo references these files by URL instead of inlining their bytes again (catalogue/asset-sources).
+const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const id='forma-atelier',json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 async function text(response){if(!response.ok)throw Error('FORMA resource: '+response.status);return response.text();}
 export function installForma(){
@@ -16,7 +18,7 @@ export function installForma(){
   const assets=await Promise.all(metadata.assets.map(async asset=>{
    const response=await fetch(new URL('assets/'+asset.file,base));if(!response.ok)throw Error('FORMA asset: '+response.status);
    const bytes=new Uint8Array(await response.arrayBuffer());let value='';for(let start=0;start<bytes.length;start+=8192)value+=String.fromCharCode(...bytes.subarray(start,start+8192));
-   return {path:'/assets/'+id+'/'+asset.file,mime:asset.mime,data:btoa(value)};
+   return {path:'/assets/'+id+'/'+asset.file,mime:asset.mime,data:remember(btoa(value),response.url)};
   }));
   const css=[...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match=>match[1]).join('\n');
   const body=html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)[1].replace(/<script>[\s\S]*?<\/script>/gi,'').replaceAll('assets/icons.svg#','#forma-symbol-');

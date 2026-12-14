@@ -1,6 +1,8 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
-import {b as registerResource} from '../photo-loader-CGKfTwtA.js';
+import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+// The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
+const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 import {l as leadClient} from '../lead-client-C2lMs7fM.js';
 const id='soiree-atelier';
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
@@ -15,7 +17,7 @@ export function installSoiree(){
    const response=await fetch(new URL(file,base));if(!response.ok)throw Error('SOIRÉE photo: '+response.status);
    const bytes=new Uint8Array(await response.arrayBuffer());let binary='';
    for(let n=0;n<bytes.length;n+=8192)binary+=String.fromCharCode(...bytes.subarray(n,n+8192));
-   return {file,path:'/assets/'+id+'/'+file.split('/').pop(),mime:'image/jpeg',data:btoa(binary)};
+   return {file,path:'/assets/'+id+'/'+file.split('/').pop(),mime:'image/jpeg',data:remember(btoa(binary),response.url)};
   }));
   const css=html.match(/<style>([\s\S]*?)<\/style>/i)[1];
   const source=html.match(/<script>([\s\S]*?)<\/script>/i)[1];
