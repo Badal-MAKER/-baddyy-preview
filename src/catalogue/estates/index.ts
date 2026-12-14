@@ -13,6 +13,7 @@ const imports: Record<EstateId, () => Promise<Module>> = {
   'mono-volt': () => import('./mono-volt/runtime'),
   'azulejo-mar': () => import('./azulejo-mar/runtime'),
   koji: () => import('./koji/runtime'),
+  arcline: () => import('./arcline/runtime'),
 };
 const runtimes = new Map<EstateId, Module>();
 async function load(id: EstateId) {

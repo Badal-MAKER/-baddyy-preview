@@ -1,12 +1,13 @@
 // Catalogue facts of the single-file templates (real estate, the SOLSTICE // PULSE festival in Events and the
-// VELA // NILA shop in E-commerce, the MONO // VOLT studio in Agency / services, AZULEJO MAR and KOJI in HoReCa):
+// VELA // NILA shop in E-commerce, the MONO // VOLT studio in Agency / services, AZULEJO MAR and KOJI in HoReCa, the ARCLINE
+// wire and cable plant in B2B):
 // English first, Russian second in every pair.
 type Pair = readonly [string, string];
 type Field = readonly [name: string, type: 'text' | 'textarea' | 'email', label: Pair, required: boolean, maxLength: number];
 
 export interface EstateSpec {
   name: string;
-  category: 'realestate' | 'events' | 'ecommerce' | 'agency' | 'horeca';
+  category: 'realestate' | 'events' | 'ecommerce' | 'agency' | 'horeca' | 'b2b';
   summary: Pair;
   title: Pair;
   description: Pair;
@@ -176,6 +177,30 @@ export const ESTATES = {
         ['request', 'text', ['Request', 'Запрос'], false, 60], ['date', 'text', ['Date', 'Дата'], false, 60], ['time', 'text', ['Time', 'Время'], false, 40],
         ['guests', 'text', ['Guests', 'Гости'], false, 4], ['seats', 'text', ['Seats', 'Места'], false, 60], ['address', 'text', ['Address', 'Адрес'], false, 300],
         ['order', 'textarea', ['Order', 'Заказ'], false, 2000], ['total', 'text', ['Total', 'Сумма'], false, 40]],
+    },
+  },
+  arcline: {
+    name: 'ARCLINE',
+    category: 'b2b',
+    summary: ['A copper wire and cable manufacturer: a filterable catalogue with spec tables, a wire configurator, the live copper price, engineering calculators and a quote request.',
+      'Производитель медного провода и кабеля: каталог с фильтрами и таблицами спецификаций, конфигуратор провода, цена меди, инженерные калькуляторы и запрос котировки.'],
+    title: ['ARCLINE — Copper Wire & Cable Manufacturer', 'ARCLINE — медный провод и кабель от производителя'],
+    description: ['ARCLINE — copper wire and cable straight from the plant: a filterable catalogue, specifications, a configurator, the live copper price and a quote within 30 minutes.',
+      'ARCLINE — медный провод и кабель от производителя: каталог с фильтрами, спецификации, конфигуратор, цена меди и котировка за 30 минут.'],
+    address: 'Tver, Russia',
+    colors: { background: '#EEF0EE', surface: '#FFFFFF', text: '#16191D', primary: '#D0743C', accent: '#D0743C', secondary: '#8B939B', muted: '#5E646B' },
+    // Photos from the package, WebP with their names kept (cover = hero).
+    photos: { ext: 'webp', cover: 'hero' },
+    form: {
+      id: 'quote-request', submit: ['Send request', 'Отправить запрос'],
+      success: ['Request received — a manager will reply within 30 minutes.', 'Запрос принят — менеджер ответит в течение 30 минут.'],
+      // One contract for the quote request and the two newsletter forms (`request` says which).
+      fields: [['request', 'text', ['Request', 'Запрос'], false, 60], ['name', 'text', ['Name', 'Имя'], false, 100],
+        ['company', 'text', ['Company', 'Компания'], false, 160], ['email', 'email', ['Email', 'Email'], true, 160], ['phone', 'text', ['Phone', 'Телефон'], false, 40],
+        ['product', 'text', ['Product', 'Продукт'], false, 120], ['size', 'text', ['Size', 'Сечение'], false, 60], ['qty', 'text', ['Quantity, m', 'Количество, м'], false, 20],
+        ['urgency', 'text', ['Needed by', 'Когда нужно'], false, 40], ['items', 'textarea', ['Quote list', 'Список запроса'], false, 2000],
+        ['file', 'text', ['Attached file (name only)', 'Прикреплённый файл (только имя)'], false, 200], ['topics', 'text', ['Topics', 'Темы'], false, 300],
+        ['details', 'textarea', ['Comments', 'Комментарий'], false, 2000]],
     },
   },
 } satisfies Record<string, EstateSpec>;

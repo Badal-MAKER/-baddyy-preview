@@ -23,6 +23,7 @@ Disallow: /vela-nila/
 Disallow: /mono-volt/
 Disallow: /azulejo-mar/
 Disallow: /koji/
+Disallow: /arcline/
 Disallow: /vibe-cart/
 Disallow: /examples/
 

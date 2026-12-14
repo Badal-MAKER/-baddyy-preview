@@ -75,7 +75,7 @@ describe('статические страницы демо магазинов', 
     const published = readFileSync(join(root, 'public/botanical-alchemy/index.html'));
     expect(published.equals(canonical)).toBe(true);
   });
-  it.each(['urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse', 'vela-nila', 'mono-volt', 'azulejo-mar', 'koji'])('%s: демо EN/RU и фото совпадают с файлами шаблона', (id) => {
+  it.each(['urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse', 'vela-nila', 'mono-volt', 'azulejo-mar', 'koji', 'arcline'])('%s: демо EN/RU и фото совпадают с файлами шаблона', (id) => {
     const dir = join(root, 'src/catalogue/estates', id);
     expect(readFileSync(join(root, 'public', id, 'index.html')).equals(readFileSync(join(dir, 'site.en.html')))).toBe(true);
     // Русская страница лежит в ru/, фото — уровнем выше.
@@ -88,6 +88,7 @@ describe('статические страницы демо магазинов', 
       'vela-nila': ['hero-silk-skin', 'product-cream-jar', 'texture-blue-nila', 'story-morocco-mask'],
       'azulejo-mar': ['hero', 'catch', 'chef', 'event', 'nata', 'octopus', 'oysters', 'sardines', 'terrace', 'wine'],
       koji: ['hero', 'chef', 'entrance', 'gyoza', 'highball', 'mochi', 'ramen', 'room', 'sake', 'yakitori'],
+      arcline: ['hero', 'industrial', 'lab', 'pipeline', 'solar', 'spools', 'strands', 'team', 'utility', 'warehouse'],
       'mono-volt': ['showreel-vibrant', 'sky-leap', 'case-branding', 'agency-rooftop', 'studio-motion', 'interview-duo'],
     };
     expect(photos.map(([key]) => key)).toEqual(keys[id] ?? ['cover', 'listing1', 'listing2']);

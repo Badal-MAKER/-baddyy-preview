@@ -12,8 +12,9 @@ const cases = [
 describe('B2B project templates', () => {
   it('lists newer releases before FORGEFIELD', () => {
     const b2b = TEMPLATES.filter(template => template.category === 'b2b');
-    expect(b2b.slice(0, 2).map(template => template.id)).toEqual([
-      'b2b-nova-flow', 'b2b-forgeline',
+    // ARCLINE is the newest release and leads the niche.
+    expect(b2b.slice(0, 3).map(template => template.id)).toEqual([
+      'arcline', 'b2b-nova-flow', 'b2b-forgeline',
     ]);
   });
 

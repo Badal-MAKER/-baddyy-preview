@@ -1,0 +1,82 @@
+{
+  "template": "arcline",
+  "sections": [
+    {
+      "id": "home",
+      "label": "Home",
+      "route": "#/home"
+    },
+    {
+      "id": "products",
+      "label": "Catalogue",
+      "route": "#/products"
+    },
+    {
+      "id": "industries",
+      "label": "Industries",
+      "route": "#/industries"
+    },
+    {
+      "id": "custom",
+      "label": "Made to order",
+      "route": "#/custom"
+    },
+    {
+      "id": "copper",
+      "label": "Copper price",
+      "route": "#/copper"
+    },
+    {
+      "id": "tools",
+      "label": "Calculators",
+      "route": "#/tools"
+    },
+    {
+      "id": "quote",
+      "label": "Get a quote",
+      "route": "#/quote"
+    },
+    {
+      "id": "insights",
+      "label": "Insights",
+      "route": "#/insights"
+    },
+    {
+      "id": "news",
+      "label": "News",
+      "route": "#/news"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "route": "#/about"
+    },
+    {
+      "id": "careers",
+      "label": "Careers",
+      "route": "#/careers"
+    },
+    {
+      "id": "faq",
+      "label": "FAQ",
+      "route": "#/faq"
+    },
+    {
+      "id": "contacts",
+      "label": "Contact",
+      "route": "#/contacts"
+    }
+  ],
+  "editableImages": [
+    "images/hero.webp",
+    "images/industrial.webp",
+    "images/lab.webp",
+    "images/pipeline.webp",
+    "images/solar.webp",
+    "images/spools.webp",
+    "images/strands.webp",
+    "images/team.webp",
+    "images/utility.webp",
+    "images/warehouse.webp"
+  ]
+}

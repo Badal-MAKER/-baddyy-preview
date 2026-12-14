@@ -14,7 +14,9 @@ function renderTemplatePage(templateId: string, lang: 'en' | 'ru', slug: string)
 describe('B2B 2026: многостраничные флагманы', () => {
   it('новые B2B-шаблоны первыми в нише (novaFlow, forgeline)', () => {
     const b2b = TEMPLATES.filter((item) => item.category === 'b2b').map((item) => item.id);
-    expect(b2b.slice(0, 2)).toEqual([
+    // ARCLINE (newest) leads the niche; the 2026 flagships follow it.
+    expect(b2b.slice(0, 3)).toEqual([
+      'arcline',
       'b2b-nova-flow',
       'b2b-forgeline',
     ]);

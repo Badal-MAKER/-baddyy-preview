@@ -6,6 +6,8 @@ export const recentTemplateIds = [
   'aura-studio', 'mono-volt',
   // AZULEJO MAR opens the HoReCa niche; KOJI follows it.
   'azulejo-mar', 'koji',
+  // ARCLINE is the newest B2B template and leads its niche.
+  'arcline',
 ] as const;
 
 /** Keep releases newest first in their own category without changing inventory. */

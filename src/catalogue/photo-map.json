@@ -1,4 +1,7 @@
 {
+ "arcline": [
+  "src/catalogue/estates/arcline/photos.js"
+ ],
  "b2b-nova-flow": [],
  "b2b-forgeline": [],
  "vector-b2b": [],
