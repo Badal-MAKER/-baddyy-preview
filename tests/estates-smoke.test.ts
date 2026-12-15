@@ -8,8 +8,8 @@ import '../src/catalogue';
 import { ESTATE_IDS, ESTATES, type EstateSpec } from '../src/catalogue/estates/specs';
 
 const template = (id: string) => TEMPLATES.find((t) => t.id === id)!;
-const CATEGORY: Record<string, string> = { 'solstice-pulse': 'events', 'vela-nila': 'ecommerce', 'mono-volt': 'agency', 'azulejo-mar': 'horeca', koji: 'horeca', arcline: 'b2b' };
-const PHOTOS: Record<string, number> = { 'solstice-pulse': 6, 'vela-nila': 4, 'mono-volt': 6, 'azulejo-mar': 10, koji: 10, arcline: 10 };
+const CATEGORY: Record<string, string> = { 'solstice-pulse': 'events', 'vela-nila': 'ecommerce', 'mono-volt': 'agency', 'azulejo-mar': 'horeca', koji: 'horeca', arcline: 'b2b', 'aurelia-medical': 'medical' };
+const PHOTOS: Record<string, number> = { 'solstice-pulse': 6, 'vela-nila': 4, 'mono-volt': 6, 'azulejo-mar': 10, koji: 10, arcline: 10, 'aurelia-medical': 6 };
 
 describe.each(ESTATE_IDS.map((id) => [id] as const))('%s', (id) => {
   const spec: EstateSpec = ESTATES[id];

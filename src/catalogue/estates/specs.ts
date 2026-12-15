@@ -1,13 +1,13 @@
 // Catalogue facts of the single-file templates (real estate, the SOLSTICE // PULSE festival in Events and the
 // VELA // NILA shop in E-commerce, the MONO // VOLT studio in Agency / services, AZULEJO MAR and KOJI in HoReCa, the ARCLINE
-// wire and cable plant in B2B):
+// wire and cable plant in B2B, the AURELIA MEDICAL institute in Medical):
 // English first, Russian second in every pair.
 type Pair = readonly [string, string];
 type Field = readonly [name: string, type: 'text' | 'textarea' | 'email', label: Pair, required: boolean, maxLength: number];
 
 export interface EstateSpec {
   name: string;
-  category: 'realestate' | 'events' | 'ecommerce' | 'agency' | 'horeca' | 'b2b';
+  category: 'realestate' | 'events' | 'ecommerce' | 'agency' | 'horeca' | 'b2b' | 'medical';
   summary: Pair;
   title: Pair;
   description: Pair;
@@ -177,6 +177,28 @@ export const ESTATES = {
         ['request', 'text', ['Request', 'Запрос'], false, 60], ['date', 'text', ['Date', 'Дата'], false, 60], ['time', 'text', ['Time', 'Время'], false, 40],
         ['guests', 'text', ['Guests', 'Гости'], false, 4], ['seats', 'text', ['Seats', 'Места'], false, 60], ['address', 'text', ['Address', 'Адрес'], false, 300],
         ['order', 'textarea', ['Order', 'Заказ'], false, 2000], ['total', 'text', ['Total', 'Сумма'], false, 40]],
+    },
+  },
+  'aurelia-medical': {
+    name: 'AURELIA MEDICAL',
+    category: 'medical',
+    summary: ['An academic medical institute: a conditions A–Z finder, a specialist directory, a clinical trials explorer, an international patient desk and appointment booking.',
+      'Медицинский институт: поиск заболеваний от А до Я, каталог врачей, клинические испытания, служба международных пациентов и запись на приём.'],
+    title: ['Aurelia Medical Institute — Multidisciplinary Care', 'Аурелия Медикал — многопрофильный медицинский институт'],
+    description: ['An international academic medical centre: multidisciplinary diagnostics, a conditions A–Z library, a specialist directory, clinical trials and care for patients from abroad.',
+      'Международный академический медицинский центр: диагностика, справочник заболеваний от А до Я, каталог врачей, клинические испытания и приём иностранных пациентов.'],
+    address: 'Zurich, Switzerland',
+    colors: { background: '#FFFFFF', surface: '#F4F7FA', text: '#0B1B32', primary: '#0057B8', accent: '#0077E6', secondary: '#0A2240', muted: '#4A5A70' },
+    // Photos from the package, WebP with their names kept (cover = hero).
+    photos: { ext: 'webp', cover: 'hero' },
+    form: {
+      id: 'aurelia-medical-request', submit: ['Submit request', 'Отправить заявку'],
+      success: ['Thank you. An Aurelia clinical coordinator will contact you within 1 business day.', 'Спасибо. Клинический координатор свяжется с вами в течение 1 рабочего дня.'],
+      // One contract for the appointment, referral, giving and newsletter forms (`request` says which).
+      fields: [['request', 'text', ['Request type', 'Тип заявки'], true, 120], ['name', 'text', ['Full name', 'Имя и фамилия'], false, 120],
+        ['email', 'email', ['Email', 'Электронная почта'], true, 160], ['phone', 'text', ['Phone', 'Телефон'], false, 60],
+        ['company', 'text', ['Clinic / organisation', 'Клиника / организация'], false, 140], ['campus', 'text', ['Preferred campus', 'Кампус'], false, 80],
+        ['topics', 'text', ['Clinical area or fund', 'Направление или фонд'], false, 140], ['details', 'textarea', ['Clinical summary or notes', 'Комментарий или описание'], false, 1000]],
     },
   },
   arcline: {

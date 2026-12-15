@@ -6,6 +6,8 @@ export const recentTemplateIds = [
   'aura-studio', 'mono-volt',
   // AZULEJO MAR opens the HoReCa niche; KOJI follows it.
   'azulejo-mar', 'koji',
+  // AURELIA MEDICAL is the newest Medical template and leads its niche.
+  'aurelia-medical',
   // ARCLINE is the newest B2B template and leads its niche.
   'arcline',
 ] as const;

@@ -1,0 +1,89 @@
+{
+  "name": "Aurelia Medical — Precision Multidisciplinary Care",
+  "slug": "aurelia-medical",
+  "version": "1.0.0",
+  "category": "medical",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "defaultLanguage": "en",
+  "pages": [
+    {
+      "id": "home",
+      "hash": "#/home",
+      "title": {
+        "en": "Home",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "conditions",
+      "hash": "#/conditions",
+      "title": {
+        "en": "Conditions",
+        "ru": "Заболевания"
+      }
+    },
+    {
+      "id": "specialists",
+      "hash": "#/specialists",
+      "title": {
+        "en": "Specialists",
+        "ru": "Врачи"
+      }
+    },
+    {
+      "id": "research",
+      "hash": "#/research",
+      "title": {
+        "en": "Research",
+        "ru": "Наука"
+      }
+    },
+    {
+      "id": "locations",
+      "hash": "#/locations",
+      "title": {
+        "en": "Campuses",
+        "ru": "Кампусы"
+      }
+    },
+    {
+      "id": "appointment",
+      "hash": "#/appointment",
+      "title": {
+        "en": "Appointment",
+        "ru": "Запись"
+      }
+    }
+  ],
+  "theme": {
+    "defaultMode": "light",
+    "supportsDarkModeToggle": false,
+    "palette": {
+      "canvas": "#FFFFFF",
+      "ink": "#0B1B32",
+      "accent": "#0057B8"
+    }
+  },
+  "assets": [
+    "images/hero.webp",
+    "images/campus-zurich.webp",
+    "images/care-team.webp",
+    "images/diagnostics.webp",
+    "images/global-desk.webp",
+    "images/research-lab.webp"
+  ],
+  "previews": {
+    "en": "previews/home-en.webp",
+    "ru": "previews/home-ru.webp"
+  },
+  "baddySpec": {
+    "autonomous": true,
+    "externalRequests": false,
+    "hashRouting": true,
+    "sandboxSafeStorage": true,
+    "languageSwitch": true
+  }
+}

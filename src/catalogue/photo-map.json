@@ -305,6 +305,9 @@
  "catalogue-five-dessert-counter": [
   "src/catalogue/legacy/catalogue-2026/photos/horeca.js"
  ],
+ "aurelia-medical": [
+  "src/catalogue/estates/aurelia-medical/photos.js"
+ ],
  "clarity-clinic": [],
  "medical-iva": [
   "src/catalogue/legacy/medical/photos.js"

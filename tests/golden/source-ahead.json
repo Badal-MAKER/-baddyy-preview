@@ -586,6 +586,16 @@
      "sha256": "e7d757ec2c70146f59c52ed671f15aef65297af21bf4434343a97b212911a6db"
     }
    ]
+  },
+  {
+   "id": "aurelia-medical",
+   "siteEn": "f04ec130d8fde9965b2ce7b6117b118da8ac00d826f6dedd5dd878cdc3dc9012",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "61219fa4d61c7c76c3496cbbe2f5932156360d92c706b3f73994d1b0aaa8bb7b"
+    }
+   ]
   }
  ]
 }
