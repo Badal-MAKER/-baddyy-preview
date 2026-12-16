@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "texts": [
+    {
+      "k": "sel:h1",
+      "page": "home",
+      "en": "Aurelia Medical Institute",
+      "ru": "Медицинский институт AURELIA"
+    },
+    {
+      "k": "brand.name",
+      "page": "all",
+      "en": "AURELIA MEDICAL",
+      "ru": "AURELIA MEDICAL"
+    },
+    {
+      "k": "brand.tagline",
+      "page": "all",
+      "en": "Institute & Global Health Center",
+      "ru": "Institute & Global Health Center"
+    },
+    {
+      "k": "ui.nav.home",
+      "page": "all",
+      "en": "Care at Aurelia",
+      "ru": "Care at Aurelia"
+    },
+    {
+      "k": "ui.nav.conditions",
+      "page": "all",
+      "en": "Health Library",
+      "ru": "Health Library"
+    },
+    {
+      "k": "ui.nav.specialists",
+      "page": "all",
+      "en": "Specialists",
+      "ru": "Specialists"
+    },
+    {
+      "k": "ui.nav.research",
+      "page": "all",
+      "en": "Research & Trials",
+      "ru": "Research & Trials"
+    },
+    {
+      "k": "ui.nav.locations",
+      "page": "all",
+      "en": "Locations",
+      "ru": "Locations"
+    },
+    {
+      "k": "ui.nav.appointment",
+      "page": "all",
+      "en": "Request Appointment",
+      "ru": "Request Appointment"
+    },
+    {
+      "k": "ui.footer.cardDoctor",
+      "page": "all",
+      "en": "Find a doctor",
+      "ru": "Find a doctor"
+    },
+    {
+      "k": "ui.footer.cardCareers",
+      "page": "all",
+      "en": "Explore research & careers",
+      "ru": "Explore research & careers"
+    },
+    {
+      "k": "ui.footer.cardAppointment",
+      "page": "all",
+      "en": "Request an appointment",
+      "ru": "Request an appointment"
+    },
+    {
+      "k": "brand.mission",
+      "page": "all",
+      "en": "Integrating multidisciplinary clinical practice, precision genomics, and human-centered healing across three European campuses.",
+      "ru": "Integrating multidisciplinary clinical practice, precision genomics, and human-centered healing across three European campuses."
+    },
+    {
+      "k": "ui.footer.hotlineLabel",
+      "page": "all",
+      "en": "24/7 International Intake Desk",
+      "ru": "24/7 International Intake Desk"
+    },
+    {
+      "k": "brand.phone",
+      "page": "all",
+      "en": "+41 44 580 24 00",
+      "ru": "+41 44 580 24 00"
+    },
+    {
+      "k": "ui.footer.patientsTitle",
+      "page": "all",
+      "en": "For Patients",
+      "ru": "For Patients"
+    },
+    {
+      "k": "ui.footer.internationalLink",
+      "page": "all",
+      "en": "International Services",
+      "ru": "International Services"
+    },
+    {
+      "k": "ui.footer.professionalsTitle",
+      "page": "all",
+      "en": "Medical Professionals",
+      "ru": "Medical Professionals"
+    },
+    {
+      "k": "ui.footer.trialsLink",
+      "page": "all",
+      "en": "Clinical Trials",
+      "ru": "Clinical Trials"
+    },
+    {
+      "k": "ui.footer.publicationsLink",
+      "page": "all",
+      "en": "Medical Publications",
+      "ru": "Medical Publications"
+    },
+    {
+      "k": "ui.footer.referLink",
+      "page": "all",
+      "en": "Refer a Patient",
+      "ru": "Refer a Patient"
+    },
+    {
+      "k": "ui.footer.newsletterTitle",
+      "page": "all",
+      "en": "Clinical Updates",
+      "ru": "Clinical Updates"
+    },
+    {
+      "k": "ui.footer.newsletterDesc",
+      "page": "all",
+      "en": "Monthly breakthroughs from Aurelia Research & Education.",
+      "ru": "Monthly breakthroughs from Aurelia Research & Education."
+    },
+    {
+      "k": "ui.footer.subscribeBtn",
+      "page": "all",
+      "en": "Subscribe",
+      "ru": "Subscribe"
+    },
+    {
+      "k": "ui.footer.copyright",
+      "page": "all",
+      "en": "© 2026 Aurelia Medical Institute.",
+      "ru": "© 2026 Aurelia Medical Institute."
+    },
+    {
+      "k": "ui.footer.disclaimer",
+      "page": "all",
+      "en": "Demo template. All names, people, and figures are fictional.",
+      "ru": "Demo template. All names, people, and figures are fictional."
+    }
+  ],
+  "content": {},
+  "photos": [
+    "hero",
+    "campus-zurich",
+    "care-team",
+    "diagnostics",
+    "global-desk",
+    "research-lab"
+  ],
+  "colors": [
+    {
+      "var": "--primary",
+      "value": "#0057B8"
+    },
+    {
+      "var": "--accent",
+      "value": "#0077E6"
+    },
+    {
+      "var": "--bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "var": "--surface-alt",
+      "value": "#F4F7FA"
+    },
+    {
+      "var": "--ink",
+      "value": "#0B1B32"
+    },
+    {
+      "var": "--muted",
+      "value": "#4A5A70"
+    },
+    {
+      "var": "--dark-bg",
+      "value": "#0A2240"
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "en": "Home",
+      "ru": "Главная"
+    },
+    {
+      "id": "conditions",
+      "en": "Conditions",
+      "ru": "Заболевания"
+    },
+    {
+      "id": "specialists",
+      "en": "Specialists",
+      "ru": "Врачи"
+    },
+    {
+      "id": "research",
+      "en": "Research",
+      "ru": "Исследования"
+    },
+    {
+      "id": "locations",
+      "en": "Campuses",
+      "ru": "Кампусы"
+    },
+    {
+      "id": "appointment",
+      "en": "Appointment",
+      "ru": "Запись"
+    }
+  ]
+}

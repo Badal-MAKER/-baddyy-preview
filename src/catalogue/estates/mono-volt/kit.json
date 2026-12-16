@@ -1,0 +1,769 @@
+{
+  "version": 1,
+  "texts": [
+    {
+      "k": "nav.projects",
+      "page": "all",
+      "en": "Projects",
+      "ru": "Проекты"
+    },
+    {
+      "k": "nav.studio",
+      "page": "all",
+      "en": "Studio",
+      "ru": "Студия"
+    },
+    {
+      "k": "nav.services",
+      "page": "all",
+      "en": "Services",
+      "ru": "Услуги"
+    },
+    {
+      "k": "nav.journal",
+      "page": "all",
+      "en": "Journal",
+      "ru": "Журнал"
+    },
+    {
+      "k": "nav.brief",
+      "page": "all",
+      "en": "Brief",
+      "ru": "Бриф"
+    },
+    {
+      "k": "nav.contact",
+      "page": "all",
+      "en": "START A PROJECT",
+      "ru": "НАЧАТЬ ПРОЕКТ"
+    },
+    {
+      "k": "hero.subtitle",
+      "page": "home",
+      "en": "BRAND, MOTION & FLAGSHIP DIGITAL STUDIO",
+      "ru": "СТУДИЯ БРЕНДИНГА, МОУШНА И DIGITAL-ФЛАГМАНОВ"
+    },
+    {
+      "k": "hero.manifesto",
+      "page": "home",
+      "en": "HIGH-VOLTAGE IDENTITY SYSTEMS FOR BRANDS BUILT TO STAND ALONE",
+      "ru": "ВЫСОКОВОЛЬТНЫЕ БРЕНД-СИСТЕМЫ, КОТОРЫЕ НЕВОЗМОЖНО НЕ ЗАМЕТИТЬ"
+    },
+    {
+      "k": "hero.reelPlaying",
+      "page": "home",
+      "en": "SHOWREEL: LIVE",
+      "ru": "ШОУРИЛ: В ЭФИРЕ"
+    },
+    {
+      "k": "hero.watchReel",
+      "page": "home",
+      "en": "▶ WATCH SHOWREEL",
+      "ru": "▶ СМОТРЕТЬ ШОУРИЛ"
+    },
+    {
+      "k": "pulse.word",
+      "page": "all",
+      "en": "BUILT TO CUT THROUGH",
+      "ru": "СОЗДАНЫ ПРОБИВАТЬ ШУМ"
+    },
+    {
+      "k": "pulse.watchFilm",
+      "page": "all",
+      "en": "▶ PLAY STUDIO REEL",
+      "ru": "▶ ЗАПУСТИТЬ РИЛ СТУДИИ"
+    },
+    {
+      "k": "pulse.lead",
+      "page": "all",
+      "en": "We unite sharp commercial positioning, brutalist art direction, and kinetic web engineering to launch brands that command attention from day one.",
+      "ru": "Мы объединяем точное коммерческое позиционирование, смелый арт-дирекшн и кинетический веб, чтобы запускать бренды с первого дня."
+    },
+    {
+      "k": "pulse.m1",
+      "page": "all",
+      "en": "BRAND LAUNCHES",
+      "ru": "ЗАПУСКОВ БРЕНДОВ"
+    },
+    {
+      "k": "pulse.m2",
+      "page": "all",
+      "en": "GLOBAL MARKETS",
+      "ru": "РЫНКОВ МИРА"
+    },
+    {
+      "k": "pulse.m3",
+      "page": "all",
+      "en": "AVG. BRAND LIFT",
+      "ru": "СРЕДНИЙ РОСТ"
+    },
+    {
+      "k": "pulse.cta",
+      "page": "all",
+      "en": "// LAUNCH BRAND AUDIT",
+      "ru": "// ПРОЙТИ БРЕНД-АУДИТ"
+    },
+    {
+      "k": "editorial.headline",
+      "page": "all",
+      "en": "SHARP STRATEGY MEETS FEARLESS EXECUTION",
+      "ru": "ТОЧНАЯ СТРАТЕГИЯ И СМЕЛАЯ РЕАЛИЗАЦИЯ"
+    },
+    {
+      "k": "cap.heading",
+      "page": "all",
+      "en": "FOUR CORE DISCIPLINES",
+      "ru": "ЧЕТЫРЕ ДИСЦИПЛИНЫ"
+    },
+    {
+      "k": "cap.r1",
+      "page": "all",
+      "en": "01 // Brand Positioning",
+      "ru": "01 // Бренд-позиционирование"
+    },
+    {
+      "k": "cap.d1",
+      "page": "all",
+      "en": "Category tension mapping, verbal architecture, and sharp strategic narratives built for fast-growing teams.",
+      "ru": "Карта рыночных разрывов, вербальная архитектура и сильный нарратив для быстрорастущих команд."
+    },
+    {
+      "k": "cap.r2",
+      "page": "all",
+      "en": "02 // Visual Identity & Motion",
+      "ru": "02 // Айдентика и моушн"
+    },
+    {
+      "k": "cap.d2",
+      "page": "all",
+      "en": "Modular design systems, kinetic typography, packaging, and 3D/film direction engineered for modern screens.",
+      "ru": "Модульные дизайн-системы, кинетическая типографика, упаковка и 3D/видео-продакшн."
+    },
+    {
+      "k": "cap.r3",
+      "page": "all",
+      "en": "03 // Digital Flagships",
+      "ru": "03 // Digital-флагманы"
+    },
+    {
+      "k": "cap.d3",
+      "page": "all",
+      "en": "High-speed interactive websites, D2C commerce experiences, and conversion-focused product launches.",
+      "ru": "Быстрые интерактивные сайты, D2C-платформы и продуктовые запуски с высокой конверсией."
+    },
+    {
+      "k": "cap.r4",
+      "page": "all",
+      "en": "04 // Culture & Social Engines",
+      "ru": "04 // Культура и соцсети"
+    },
+    {
+      "k": "cap.d4",
+      "page": "all",
+      "en": "Creator-first launch campaigns, short-form video systems, and real-world activations.",
+      "ru": "Кампании с креаторами, системы короткого видео и живые офлайн-активации."
+    },
+    {
+      "k": "work.heading",
+      "page": "all",
+      "en": "FLAGSHIP WORK",
+      "ru": "ФЛАГМАНСКИЕ КЕЙСЫ"
+    },
+    {
+      "k": "work.p1.metric",
+      "page": "all",
+      "en": "+18K TIKTOK",
+      "ru": "+18K В TIKTOK"
+    },
+    {
+      "k": "work.p1.tag",
+      "page": "all",
+      "en": "// 01 — IDENTITY & LAUNCH",
+      "ru": "// 01 — АЙДЕНТИКА И ЗАПУСК"
+    },
+    {
+      "k": "work.p1.title",
+      "page": "all",
+      "en": "KINETIX AUDIO",
+      "ru": "KINETIX AUDIO"
+    },
+    {
+      "k": "work.p1.desc",
+      "page": "all",
+      "en": "Complete hardware rebrand, packaging system, and creator launch campaign turning sound gear into a street-culture staple.",
+      "ru": "Полный ребрендинг линейки аудиогаджетов, система упаковки и запуск с креаторами."
+    },
+    {
+      "k": "work.p2.metric",
+      "page": "all",
+      "en": "+3 PTS PREF",
+      "ru": "+3 П. ПРЕДПОЧТЕНИЯ"
+    },
+    {
+      "k": "work.p2.tag",
+      "page": "all",
+      "en": "// 02 — CAMPAIGN & FILM",
+      "ru": "// 02 — КАМПАНИЯ И ФИЛЬМ"
+    },
+    {
+      "k": "work.p2.title",
+      "page": "all",
+      "en": "NOIR VOLT PARIS",
+      "ru": "NOIR VOLT PARIS"
+    },
+    {
+      "k": "work.p2.desc",
+      "page": "all",
+      "en": "High-contrast capsule drop film and interactive flagship experience across Europe.",
+      "ru": "Контрастный кампейн капсульной коллекции и интерактивный флагман в Европе."
+    },
+    {
+      "k": "work.p3.metric",
+      "page": "all",
+      "en": "+240% REACH",
+      "ru": "+240% ОХВАТА"
+    },
+    {
+      "k": "work.p3.tag",
+      "page": "all",
+      "en": "// 03 — STRATEGY & OOH",
+      "ru": "// 03 — СТРАТЕГИЯ И НАРУЖКА"
+    },
+    {
+      "k": "work.p3.title",
+      "page": "all",
+      "en": "ATELIER VELO",
+      "ru": "ATELIER VELO"
+    },
+    {
+      "k": "work.p3.desc",
+      "page": "all",
+      "en": "Architectural rooftop installations and urban manifesto for electric mobility.",
+      "ru": "Архитектурные инсталляции на крышах и манифест городской электромобильности."
+    },
+    {
+      "k": "work.viewAll",
+      "page": "all",
+      "en": "// VIEW FULL ARCHIVE",
+      "ru": "// СМОТРЕТЬ ВСЕ КЕЙСЫ"
+    },
+    {
+      "k": "sprint.heading1",
+      "page": "all",
+      "en": "THE",
+      "ru": "НАШ"
+    },
+    {
+      "k": "sprint.heading2",
+      "page": "all",
+      "en": "4-WEEK",
+      "ru": "4-НЕДЕЛЬНЫЙ"
+    },
+    {
+      "k": "sprint.heading3",
+      "page": "all",
+      "en": "SPRINT",
+      "ru": "СПРИНТ"
+    },
+    {
+      "k": "sprint.s1.title",
+      "page": "all",
+      "en": "AUDIT & COMMERCIAL THESIS",
+      "ru": "АУДИТ И КОММЕРЧЕСКИЙ ТЕЗИС"
+    },
+    {
+      "k": "sprint.s1.desc",
+      "page": "all",
+      "en": "We map category clichés and lock onto a single measurable commercial wedge in week one.",
+      "ru": "Находим шаблоны категории и фиксируем измеримую точку роста уже на первой неделе."
+    },
+    {
+      "k": "sprint.s2.title",
+      "page": "all",
+      "en": "RADICAL ART DIRECTION",
+      "ru": "СМЕЛЫЙ АРТ-ДИРЕКШН"
+    },
+    {
+      "k": "sprint.s2.desc",
+      "page": "all",
+      "en": "We build a bold visual and verbal system designed to stand apart in crowded feeds.",
+      "ru": "Создаем визуальную и текстовую систему, которая мгновенно выделяется в ленте."
+    },
+    {
+      "k": "sprint.s3.title",
+      "page": "all",
+      "en": "FOUNDER-DIRECT PRODUCTION",
+      "ru": "ПРЯМАЯ РАБОТА С ОСНОВАТЕЛЯМИ"
+    },
+    {
+      "k": "sprint.s3.desc",
+      "page": "all",
+      "en": "Zero account-manager relays—you collaborate directly with senior directors and engineers.",
+      "ru": "Без лишних менеджеров-посредников — вы работаете напрямую с арт-директорами и разработчиками."
+    },
+    {
+      "k": "sprint.s4.title",
+      "page": "all",
+      "en": "INSTRUMENTED LAUNCH",
+      "ru": "ЗАПУСК С МЕТРИКАМИ"
+    },
+    {
+      "k": "sprint.s4.desc",
+      "page": "all",
+      "en": "Every rollout ships with live conversion tracking, social velocity metrics, and iteration loops.",
+      "ru": "Каждый релиз выходит со сквозной аналитикой конверсии и скоростью роста охватов."
+    },
+    {
+      "k": "talk.cta",
+      "page": "all",
+      "en": "▶ PLAY STUDIO TALK",
+      "ru": "▶ СМОТРЕТЬ РАЗГОВОР"
+    },
+    {
+      "k": "talk.heading",
+      "page": "all",
+      "en": "INSIDE OUR PARTNERSHIPS WITH FOUNDERS",
+      "ru": "КАК МЫ РАБОТАЕМ С ОСНОВАТЕЛЯМИ"
+    },
+    {
+      "k": "talk.sub",
+      "page": "all",
+      "en": "Hear how ambitious teams move from invisible product to unmistakable category voice in weeks, not quarters.",
+      "ru": "Узнайте, как амбициозные команды превращают незаметный продукт в узнаваемый голос категории за недели."
+    },
+    {
+      "k": "tracks.heading1",
+      "page": "all",
+      "en": "ENGAGEMENT TRACKS",
+      "ru": "ФОРМАТЫ РАБОТЫ"
+    },
+    {
+      "k": "tracks.forFounders",
+      "page": "all",
+      "en": "// FOR FOUNDERS",
+      "ru": "// ДЛЯ ОСНОВАТЕЛЕЙ"
+    },
+    {
+      "k": "tracks.t1.tag",
+      "page": "all",
+      "en": "// 01 / ZERO-TO-ONE",
+      "ru": "// 01 / С НУЛЯ"
+    },
+    {
+      "k": "tracks.t1.title",
+      "page": "all",
+      "en": "Launch a category-defining brand",
+      "ru": "Запустить бренд с нуля"
+    },
+    {
+      "k": "tracks.t2.tag",
+      "page": "all",
+      "en": "// 02 / REBOOT",
+      "ru": "// 02 / ПЕРЕЗАПУСК"
+    },
+    {
+      "k": "tracks.t2.title",
+      "page": "all",
+      "en": "Reinvent an established product",
+      "ru": "Перезагрузить зрелый продукт"
+    },
+    {
+      "k": "tracks.t3.tag",
+      "page": "all",
+      "en": "// 03 / VELOCITY",
+      "ru": "// 03 / СКОРОСТЬ"
+    },
+    {
+      "k": "tracks.t3.title",
+      "page": "all",
+      "en": "Build a social-first launch engine",
+      "ru": "Построить контент-машину"
+    },
+    {
+      "k": "tracks.t4.tag",
+      "page": "all",
+      "en": "// 04 / FLAGSHIP",
+      "ru": "// 04 / ФЛАГМАН"
+    },
+    {
+      "k": "tracks.t4.title",
+      "page": "all",
+      "en": "Ship a high-converting web flagship",
+      "ru": "Создать конверсионный флагман"
+    },
+    {
+      "k": "tracks.viewAll",
+      "page": "all",
+      "en": "// EXPLORE ALL SERVICES",
+      "ru": "// ВСЕ УСЛУГИ СТУДИИ"
+    },
+    {
+      "k": "awards.heading",
+      "page": "all",
+      "en": "CRAFT RECOGNIZED GLOBALLY",
+      "ru": "МИРОВОЕ ПРИЗНАНИЕ"
+    },
+    {
+      "k": "awards.cta",
+      "page": "all",
+      "en": "// VIEW AWARDED CASES",
+      "ru": "// НАГРАЖДЕННЫЕ КЕЙСЫ"
+    },
+    {
+      "k": "awards.a1.title",
+      "page": "all",
+      "en": "DIGITAL CRAFT GRAND PRIX",
+      "ru": "ГРАН-ПРИ DIGITAL CRAFT"
+    },
+    {
+      "k": "awards.a1.desc",
+      "page": "all",
+      "en": "Kinetix Audio — Interactive Brand System & Motion Direction.",
+      "ru": "Kinetix Audio — Интерактивная бренд-система и моушн."
+    },
+    {
+      "k": "awards.a2.title",
+      "page": "all",
+      "en": "EUROPEAN DESIGN GOLD",
+      "ru": "ЗОЛОТО EUROPEAN DESIGN"
+    },
+    {
+      "k": "awards.a2.desc",
+      "page": "all",
+      "en": "Noir Volt Paris — Integrated Launch Film & Digital Flagship.",
+      "ru": "Noir Volt Paris — интегрированная кампания и digital-флагман."
+    },
+    {
+      "k": "journal.heading",
+      "page": "view-journal",
+      "en": "STUDIO JOURNAL",
+      "ru": "ЖУРНАЛ СТУДИИ"
+    },
+    {
+      "k": "journal.all",
+      "page": "view-journal",
+      "en": "// ALL DISPATCHES",
+      "ru": "// ВСЕ ПУБЛИКАЦИИ"
+    },
+    {
+      "k": "journal.j1.tag",
+      "page": "view-journal",
+      "en": "// STUDIO — 7 DEC 2026",
+      "ru": "// СТУДИЯ — 7 ДЕК 2026"
+    },
+    {
+      "k": "journal.j1.title",
+      "page": "view-journal",
+      "en": "Mono // Volt expands kinetic production across Paris and Tokyo",
+      "ru": "Mono // Volt расширяет моушн-продакшн в Париже и Токио"
+    },
+    {
+      "k": "journal.j2.tag",
+      "page": "view-journal",
+      "en": "// ESSAY — 19 NOV 2026",
+      "ru": "// ЭССЕ — 19 НОЯ 2026"
+    },
+    {
+      "k": "journal.j2.title",
+      "page": "view-journal",
+      "en": "Why high-contrast clarity beats polite minimalism in 2026",
+      "ru": "Почему контрастная ясность побеждает стерильный минимализм в 2026"
+    },
+    {
+      "k": "journal.j3.tag",
+      "page": "view-journal",
+      "en": "// AWARDS — 4 NOV 2026",
+      "ru": "// НАГРАДЫ — 4 НОЯ 2026"
+    },
+    {
+      "k": "journal.j3.title",
+      "page": "view-journal",
+      "en": "Three international shortlists for Kinetix Audio & Atelier Velo",
+      "ru": "Три международных шорт-листа для Kinetix Audio и Atelier Velo"
+    },
+    {
+      "k": "brief.prefix",
+      "page": "view-brief",
+      "en": "READY TO",
+      "ru": "ГОТОВЫ К"
+    },
+    {
+      "k": "brief.heading",
+      "page": "view-brief",
+      "en": "IGNITE?",
+      "ru": "ЗАПУСКУ?"
+    },
+    {
+      "k": "brief.cta",
+      "page": "view-brief",
+      "en": "// BOOK DISCOVERY CALL",
+      "ru": "// НАЗНАЧИТЬ ЗВОНОК"
+    },
+    {
+      "k": "form.counter",
+      "page": "all",
+      "en": "STEP 1/5",
+      "ru": "ШАГ 1/5"
+    },
+    {
+      "k": "form.step1",
+      "page": "all",
+      "en": "What is your name?",
+      "ru": "Как вас зовут?"
+    },
+    {
+      "k": "projects.kicker",
+      "page": "view-projects",
+      "en": "// 01 ARCHIVE",
+      "ru": "// 01 АРХИВ"
+    },
+    {
+      "k": "projects.p1.tag",
+      "page": "view-projects",
+      "en": "// 01 — IDENTITY",
+      "ru": "// 01 — АЙДЕНТИКА"
+    },
+    {
+      "k": "projects.p2.tag",
+      "page": "view-projects",
+      "en": "// 02 — FILM",
+      "ru": "// 02 — ФИЛЬМ"
+    },
+    {
+      "k": "projects.p3.tag",
+      "page": "view-projects",
+      "en": "// 03 — OOH",
+      "ru": "// 03 — НАРУЖКА"
+    },
+    {
+      "k": "studio.kicker",
+      "page": "view-studio",
+      "en": "// 02 STUDIO",
+      "ru": "// 02 СТУДИЯ"
+    },
+    {
+      "k": "studio.title",
+      "page": "view-studio",
+      "en": "BUILT FOR HIGH-VELOCITY BRANDS",
+      "ru": "СОЗДАНЫ ДЛЯ БЫСТРЫХ БРЕНДОВ"
+    },
+    {
+      "k": "services.kicker",
+      "page": "view-services",
+      "en": "// 03 SERVICES",
+      "ru": "// 03 УСЛУГИ"
+    },
+    {
+      "k": "journal.kicker",
+      "page": "view-journal",
+      "en": "// 04 JOURNAL",
+      "ru": "// 04 ЖУРНАЛ"
+    },
+    {
+      "k": "brief.kicker",
+      "page": "view-brief",
+      "en": "// 05 BRAND AUDIT",
+      "ru": "// 05 БРЕНД-АУДИТ"
+    },
+    {
+      "k": "brief.pageTitle",
+      "page": "view-brief",
+      "en": "BRAND READINESS CHECK",
+      "ru": "ПРОВЕРКА ГОТОВНОСТИ БРЕНДА"
+    },
+    {
+      "k": "brief.prompt",
+      "page": "view-brief",
+      "en": "Select your current growth stage:",
+      "ru": "Выберите текущую стадию вашего проекта:"
+    },
+    {
+      "k": "brief.o1",
+      "page": "view-brief",
+      "en": "01 / SEED LAUNCH",
+      "ru": "01 / ЗАПУСК С НУЛЯ"
+    },
+    {
+      "k": "brief.o2",
+      "page": "view-brief",
+      "en": "02 / SCALE-UP REBRAND",
+      "ru": "02 / РЕБРЕНДИНГ ДЛЯ РОСТА"
+    },
+    {
+      "k": "brief.o3",
+      "page": "view-brief",
+      "en": "03 / GLOBAL FLAGSHIP",
+      "ru": "03 / ГЛОБАЛЬНЫЙ ФЛАГМАН"
+    },
+    {
+      "k": "contact.kicker",
+      "page": "view-contact",
+      "en": "// 06 CONTACT",
+      "ru": "// 06 КОНТАКТЫ"
+    },
+    {
+      "k": "contact.title",
+      "page": "view-contact",
+      "en": "LET'S BUILD YOUR FLAGSHIP",
+      "ru": "ДАВАЙТЕ СОЗДАДИМ ВАШ ФЛАГМАН"
+    },
+    {
+      "k": "contact.line",
+      "page": "view-contact",
+      "en": "hello@monovolt.studio — Paris / Tokyo",
+      "ru": "hello@monovolt.studio — Париж / Токио"
+    },
+    {
+      "k": "contact.backHome",
+      "page": "view-contact",
+      "en": "// BACK TO HOME",
+      "ru": "// НА ГЛАВНУЮ"
+    },
+    {
+      "k": "footer.tagline",
+      "page": "all",
+      "en": "Independent brand, motion, and digital flagship studio.",
+      "ru": "Независимая студия брендинга, моушна и digital-флагманов."
+    },
+    {
+      "k": "footer.nav",
+      "page": "all",
+      "en": "// NAVIGATION",
+      "ru": "// НАВИГАЦИЯ"
+    },
+    {
+      "k": "footer.studios",
+      "page": "all",
+      "en": "// STUDIOS",
+      "ru": "// СТУДИИ"
+    },
+    {
+      "k": "footer.paris",
+      "page": "all",
+      "en": "Paris — 18 Rue Oberkampf",
+      "ru": "Париж — 18 Rue Oberkampf"
+    },
+    {
+      "k": "footer.tokyo",
+      "page": "all",
+      "en": "Tokyo — Minato-ku",
+      "ru": "Токио — Минато"
+    },
+    {
+      "k": "footer.social",
+      "page": "all",
+      "en": "// SOCIAL",
+      "ru": "// СОЦСЕТИ"
+    },
+    {
+      "k": "footer.copyright",
+      "page": "all",
+      "en": "© 2026 MONO // VOLT STUDIO. ALL RIGHTS RESERVED.",
+      "ru": "© 2026 MONO // VOLT STUDIO. ВСЕ ПРАВА ЗАЩИЩЕНЫ."
+    },
+    {
+      "k": "footer.privacy",
+      "page": "all",
+      "en": "PRIVACY",
+      "ru": "КОНФИДЕНЦИАЛЬНОСТЬ"
+    },
+    {
+      "k": "dock.home",
+      "page": "all",
+      "en": "Home",
+      "ru": "Главная"
+    },
+    {
+      "k": "dock.projects",
+      "page": "all",
+      "en": "Work",
+      "ru": "Кейсы"
+    },
+    {
+      "k": "dock.services",
+      "page": "all",
+      "en": "Services",
+      "ru": "Услуги"
+    },
+    {
+      "k": "dock.brief",
+      "page": "all",
+      "en": "Audit",
+      "ru": "Аудит"
+    },
+    {
+      "k": "dock.contact",
+      "page": "all",
+      "en": "Contact",
+      "ru": "Контакты"
+    }
+  ],
+  "content": {},
+  "photos": [
+    "showreel-vibrant",
+    "sky-leap",
+    "case-branding",
+    "agency-rooftop",
+    "studio-motion",
+    "interview-duo"
+  ],
+  "colors": [
+    {
+      "var": "--accent-volt",
+      "value": "#FF331F"
+    },
+    {
+      "var": "--bg-canvas",
+      "value": "#F5F3EE"
+    },
+    {
+      "var": "--bg-surface",
+      "value": "#FFFFFF"
+    },
+    {
+      "var": "--ink-primary",
+      "value": "#0E0E0E"
+    },
+    {
+      "var": "--ink-muted",
+      "value": "#56534D"
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "en": "Home",
+      "ru": "Главная"
+    },
+    {
+      "id": "view-projects",
+      "en": "Projects",
+      "ru": "Проекты"
+    },
+    {
+      "id": "view-studio",
+      "en": "Studio",
+      "ru": "Студия"
+    },
+    {
+      "id": "view-services",
+      "en": "Services",
+      "ru": "Услуги"
+    },
+    {
+      "id": "view-journal",
+      "en": "Journal",
+      "ru": "Журнал"
+    },
+    {
+      "id": "view-brief",
+      "en": "Brief",
+      "ru": "Бриф"
+    },
+    {
+      "id": "view-contact",
+      "en": "Contact",
+      "ru": "Контакты"
+    }
+  ]
+}

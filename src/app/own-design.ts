@@ -5,14 +5,10 @@
  * Theme panel via src/catalogue/legacy/theme-bridge.ts and are excluded from this set.
  */
 export const PREVIEW_ONLY_TEMPLATES: ReadonlySet<string> = new Set([
-  'arcline',
-  'aurelia-medical',
   'forma-homes',
-  'mono-volt',
   'sola-quarter',
   'solstice-pulse',
   'urbankey',
-  'vela-nila',
   'aether-peak',
   'neo-labs',
   'vibe-cart',
