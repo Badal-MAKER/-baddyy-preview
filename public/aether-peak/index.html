@@ -103,6 +103,11 @@
   
 /* Phone header: keep every control inside 320–479px */
 @media(max-width:479px){header>div:first-child{gap:.5rem}header button[onclick="toggleDrawer('cart')"]{padding:.5rem .6rem;gap:.35rem}header button[onclick="toggleDrawer('cart')"]>span:not([id]){display:none}header .gap-1\.5>button.p-2\.5{padding:.5rem}}@media(max-width:374px){header>div:first-child{padding-left:.75rem;padding-right:.75rem}header a.shrink-0>div:first-child{display:none}header a.shrink-0 span.font-mono{display:none}header .gap-1\.5{gap:.125rem}}
+:root{--ap-obsidian:#0F172A;--ap-surface:#1E293B;--ap-ice:#F8FAFC;--ap-violet:#7C3AED;--ap-lime:#CCFF00;--ap-muted:#94A3B8}
+#aether-peak .bg-obsidian{background-color:var(--ap-obsidian)}#aether-peak .text-obsidian{color:var(--ap-obsidian)}#aether-peak .border-obsidian{border-color:var(--ap-obsidian)}
+#aether-peak .bg-violetpeak{background-color:var(--ap-violet)}#aether-peak .text-violetpeak{color:var(--ap-violet)}#aether-peak .border-violetpeak{border-color:var(--ap-violet)}
+#aether-peak .bg-limevolt{background-color:var(--ap-lime)}#aether-peak .text-limevolt{color:var(--ap-lime)}
+#aether-peak .bg-ice{background-color:var(--ap-ice)}#aether-peak .bg-slate-800{background-color:var(--ap-surface)}#aether-peak .text-slate-400{color:var(--ap-muted)}
 </style>
 </head>
 <body class="font-sans antialiased selection:bg-limevolt selection:text-obsidian">
@@ -1111,8 +1116,8 @@
         <div>
           <h4 class="font-mono text-xs font-bold text-white uppercase mb-3">Alpine Dispatch</h4>
           <p class="text-xs text-slate-400 mb-3">Get early access to limited Chamonix Lab drops & 15% off your first kit.</p>
-          <form onsubmit="event.preventDefault(); showToast('Welcome to Aether Peak! Code PEAK15 unlocked.');" class="flex gap-2">
-            <input type="email" required placeholder="athlete@domain.com" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-limevolt" />
+          <form id="aether-newsletter-form" onsubmit="event.preventDefault(); submitDispatch(this);" class="flex gap-2" data-lead-slot>
+            <input type="email" name="email" required placeholder="athlete@domain.com" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-limevolt" />
             <button type="submit" class="px-4 py-2 rounded-xl bg-limevolt text-obsidian font-display font-bold text-xs shrink-0">Join</button>
           </form>
         </div>
@@ -1970,6 +1975,21 @@
         document.getElementById('cart-discount-row').classList.add('hidden');
       }
       document.getElementById('cart-total').textContent = `$${finalTotal.toLocaleString()}.00`;
+    }
+
+    function submitDispatch(form) {
+      const input = form.querySelector('input[type="email"]');
+      const email = input ? input.value.trim() : '';
+      const btn = form.querySelector('button[type="submit"]');
+      const done = () => {
+        if (input) input.value = '';
+        showToast('Welcome to Aether Peak! Code PEAK15 unlocked.');
+      };
+      const sending = typeof window.siteLead === 'function' ? window.siteLead(form, { email }) : null;
+      if (!sending) { done(); return; }
+      if (btn) btn.disabled = true;
+      sending.then(done, () => showToast('Could not send request. Please try again.'))
+        .finally(() => { if (btn) btn.disabled = false; });
     }
 
     function checkoutOrder() {

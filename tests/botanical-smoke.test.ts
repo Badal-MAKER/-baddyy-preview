@@ -1,5 +1,5 @@
 // Смоук BOTANICAL ALCHEMY: build() собирает одностраничный сайт, рендер отдаёт разметку
-// статического файла (builder-toolbar + инлайн-скрипт + Tailwind CDN), экспорт HTML собирается.
+// статического файла (builder-toolbar + инлайн-скрипт + локально скомпилированный Tailwind без CDN), экспорт HTML собирается.
 import { describe, expect, it } from 'vitest';
 import { renderDocument } from '../src/core';
 import { exportSite } from '../src/export';
@@ -18,13 +18,17 @@ describe('botanical-alchemy', () => {
     expect(page?.description?.ru).toMatch(/[а-яё]/i);
   });
 
-  it('render: разметка статического файла вставляется без перерисовки', () => {
+  it('render: разметка статического файла вставляется без перерисовки и без внешних CDN', () => {
     const site = botanicalAlchemy.build({ locales: ['en', 'ru'] });
     const [page] = site.pages;
     const html = renderDocument(site, page!, { target: 'html', locale: 'en' });
     expect(html).toContain('id="builder-toolbar"');
-    expect(html).toContain('cdn.tailwindcss.com');
-    expect(html).toContain('tailwind.config');
+    expect(html).not.toContain('cdn.tailwindcss.com');
+    expect(html).not.toContain('fonts.googleapis.com');
+    expect(html).not.toContain('fonts.gstatic.com');
+    expect(html).not.toContain('tailwind.config');
+    expect(html).toContain('--color-alabaster:');
+    expect(html).toContain('--color-midnight:');
     expect(html).toContain('id="sensory-radar"');
     expect(html).toContain('id="flavor-graph"');
     expect(html).toContain('id="terroir-sphere"');

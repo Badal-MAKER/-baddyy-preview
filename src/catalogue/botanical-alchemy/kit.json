@@ -1,0 +1,1212 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "Template: BOTANICAL ALCHEMY v1.0 // Botanical Gastronomy",
+   "ru": "Template: BOTANICAL ALCHEMY v1.0 // Botanical Gastronomy"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(1)",
+   "page": "all",
+   "en": "01. Spatial Home",
+   "ru": "01. Spatial Home"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(2)",
+   "page": "all",
+   "en": "02. Molecular Catalog",
+   "ru": "02. Molecular Catalog"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(3)",
+   "page": "all",
+   "en": "03. Terroir 360° Sphere",
+   "ru": "03. Terroir 360° Sphere"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(4)",
+   "page": "all",
+   "en": "04. Alchemist Cart",
+   "ru": "04. Alchemist Cart"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(5)",
+   "page": "all",
+   "en": "05. Mobile Gesture View",
+   "ru": "05. Mobile Gesture View"
+  },
+  {
+   "k": "sel:#app-viewport > div:nth-of-type(1) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "TERROIR: 43.8° N // ETNA VOLCANIC — DROP 01 IS LIVE",
+   "ru": "TERROIR: 43.8° N // ETNA VOLCANIC — DROP 01 IS LIVE"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > a > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "BOTANICAL ALCHEMY",
+   "ru": "BOTANICAL ALCHEMY"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > a > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "SCULPTURAL TASTE // DROP 01",
+   "ru": "SCULPTURAL TASTE // DROP 01"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+   "page": "all",
+   "en": "SENSORY DROPS",
+   "ru": "SENSORY DROPS"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+   "page": "all",
+   "en": "FLAVOR MATRIX",
+   "ru": "FLAVOR MATRIX"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(3) > span",
+   "page": "all",
+   "en": "3D",
+   "ru": "3D"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(4)",
+   "page": "all",
+   "en": "ALCHEMIST CART",
+   "ru": "ALCHEMIST CART"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > div > button:nth-of-type(1) > span",
+   "page": "all",
+   "en": "Search terroir...",
+   "ru": "Search terroir..."
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > div > button:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Cart",
+   "ru": "Cart"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(1)",
+   "page": "all",
+   "en": "01. Spatial Home",
+   "ru": "01. Spatial Home"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(2)",
+   "page": "all",
+   "en": "02. Molecular Catalog",
+   "ru": "02. Molecular Catalog"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "03. Terroir 360° Sphere",
+   "ru": "03. Terroir 360° Sphere"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(3) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "3D",
+   "ru": "3D"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(4)",
+   "page": "all",
+   "en": "04. Alchemist Cart",
+   "ru": "04. Alchemist Cart"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(5)",
+   "page": "all",
+   "en": "05. Mobile Gesture View",
+   "ru": "05. Mobile Gesture View"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > h1 > span:nth-of-type(1)",
+   "page": "all",
+   "en": "BOTANICAL",
+   "ru": "BOTANICAL"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > h1 > span:nth-of-type(2)",
+   "page": "all",
+   "en": "ALCHEMY",
+   "ru": "ALCHEMY"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > h1 > span:nth-of-type(3)",
+   "page": "all",
+   "en": "SCULPTURAL TASTE",
+   "ru": "SCULPTURAL TASTE"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > p",
+   "page": "all",
+   "en": "Museum-grade botanical gastronomy. Six rare cultivars, one volcanic terroir, zero compromise — hyperreal ingredients engineered into sculptural flavor.",
+   "ru": "Museum-grade botanical gastronomy. Six rare cultivars, one volcanic terroir, zero compromise — hyperreal ingredients engineered into sculptural flavor."
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
+   "page": "all",
+   "en": "ENTER SENSORY ORBIT →",
+   "ru": "ENTER SENSORY ORBIT →"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+   "page": "all",
+   "en": "ACQUIRE // DISPATCH",
+   "ru": "ACQUIRE // DISPATCH"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "ELEVATION: 720M",
+   "ru": "ELEVATION: 720M"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "HAND-HARVESTED",
+   "ru": "HAND-HARVESTED"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(5)",
+   "page": "all",
+   "en": "DROP 01 // 500 UNITS",
+   "ru": "DROP 01 // 500 UNITS"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "SENSORY RADAR COMPASS",
+   "ru": "SENSORY RADAR COMPASS"
+  },
+  {
+   "k": "sel:#radar-compat-badge",
+   "page": "all",
+   "en": "94% MATCH",
+   "ru": "94% MATCH"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "ACID",
+   "ru": "ACID"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "FLORAL",
+   "ru": "FLORAL"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "SWEET",
+   "ru": "SWEET"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "TERROIR",
+   "ru": "TERROIR"
+  },
+  {
+   "k": "sel:#marquee-a > span:nth-of-type(1)",
+   "page": "all",
+   "en": "MICROGREENS — PEA SHOOTS",
+   "ru": "MICROGREENS — PEA SHOOTS"
+  },
+  {
+   "k": "sel:#marquee-a > span:nth-of-type(3)",
+   "page": "all",
+   "en": "SIGRID'S EATABLE FLOWERS",
+   "ru": "SIGRID'S EATABLE FLOWERS"
+  },
+  {
+   "k": "sel:#marquee-a > span:nth-of-type(5)",
+   "page": "all",
+   "en": "BRINE-AGED FETA",
+   "ru": "BRINE-AGED FETA"
+  },
+  {
+   "k": "sel:#marquee-a > span:nth-of-type(7)",
+   "page": "all",
+   "en": "BLACK GARLIC PEARLS",
+   "ru": "BLACK GARLIC PEARLS"
+  },
+  {
+   "k": "sel:#marquee-a > span:nth-of-type(9)",
+   "page": "all",
+   "en": "HEIRLOOM POLLEN",
+   "ru": "HEIRLOOM POLLEN"
+  },
+  {
+   "k": "sel:#marquee-a > span:nth-of-type(11)",
+   "page": "all",
+   "en": "BLUE LOTUS TEA",
+   "ru": "BLUE LOTUS TEA"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(3) > div > span:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "MICROGREENS — PEA SHOOTS",
+   "ru": "MICROGREENS — PEA SHOOTS"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(3) > div > span:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "SIGRID'S EATABLE FLOWERS",
+   "ru": "SIGRID'S EATABLE FLOWERS"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(3) > div > span:nth-of-type(2) > span:nth-of-type(5)",
+   "page": "all",
+   "en": "BRINE-AGED FETA",
+   "ru": "BRINE-AGED FETA"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(3) > div > span:nth-of-type(2) > span:nth-of-type(7)",
+   "page": "all",
+   "en": "BLACK GARLIC PEARLS",
+   "ru": "BLACK GARLIC PEARLS"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(3) > div > span:nth-of-type(2) > span:nth-of-type(9)",
+   "page": "all",
+   "en": "HEIRLOOM POLLEN",
+   "ru": "HEIRLOOM POLLEN"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(3) > div > span:nth-of-type(2) > span:nth-of-type(11)",
+   "page": "all",
+   "en": "BLUE LOTUS TEA",
+   "ru": "BLUE LOTUS TEA"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "MOLECULAR FLAVOR GRAPH",
+   "ru": "MOLECULAR FLAVOR GRAPH"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "v2.1",
+   "ru": "v2.1"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(1) > p:nth-of-type(1) > span",
+   "page": "all",
+   "en": "flavor matrix",
+   "ru": "flavor matrix"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "FLAVOR PAIRING",
+   "ru": "FLAVOR PAIRING"
+  },
+  {
+   "k": "sel:#pairing-pct",
+   "page": "all",
+   "en": "94% COMPATIBILITY",
+   "ru": "94% COMPATIBILITY"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(1) > p:nth-of-type(2)",
+   "page": "all",
+   "en": "TAP A NODE TO FILTER THE BOTANICAL CATALOG BY ITS MOLECULAR SIGNATURE.",
+   "ru": "TAP A NODE TO FILTER THE BOTANICAL CATALOG BY ITS MOLECULAR SIGNATURE."
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(2) > div:nth-of-type(1) > div > p",
+   "page": "all",
+   "en": "MOLECULAR FLAVOR MATRIX // THE BOTANICAL CATALOG",
+   "ru": "MOLECULAR FLAVOR MATRIX // THE BOTANICAL CATALOG"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(2) > div:nth-of-type(1) > div > h2 > span",
+   "page": "all",
+   "en": "Catalog",
+   "ru": "Catalog"
+  },
+  {
+   "k": "sel:#catalog-count",
+   "page": "all",
+   "en": "6 CULTIVARS // DROP 01",
+   "ru": "6 CULTIVARS // DROP 01"
+  },
+  {
+   "k": "sel:#filter-tags > button:nth-of-type(1)",
+   "page": "all",
+   "en": "ALL",
+   "ru": "ALL"
+  },
+  {
+   "k": "sel:#filter-tags > button:nth-of-type(2)",
+   "page": "all",
+   "en": "FORAGED",
+   "ru": "FORAGED"
+  },
+  {
+   "k": "sel:#filter-tags > button:nth-of-type(3)",
+   "page": "all",
+   "en": "SMALL-BATCH",
+   "ru": "SMALL-BATCH"
+  },
+  {
+   "k": "sel:#filter-tags > button:nth-of-type(4)",
+   "page": "all",
+   "en": "LIVE CULTURE",
+   "ru": "LIVE CULTURE"
+  },
+  {
+   "k": "sel:#filter-tags > button:nth-of-type(5)",
+   "page": "all",
+   "en": "RAW",
+   "ru": "RAW"
+  },
+  {
+   "k": "sel:#filter-tags > button:nth-of-type(6)",
+   "page": "all",
+   "en": "TERROIR",
+   "ru": "TERROIR"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "360° TERROIR ORBIT // DRAG TO ROTATE",
+   "ru": "360° TERROIR ORBIT // DRAG TO ROTATE"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span",
+   "page": "all",
+   "en": "0°C EXTRACTION",
+   "ru": "0°C EXTRACTION"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > span",
+   "page": "all",
+   "en": "ZERO",
+   "ru": "ZERO"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > h2 > span",
+   "page": "all",
+   "en": "ELIXIR",
+   "ru": "ELIXIR"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "// 360° TERROIR ORBIT",
+   "ru": "// 360° TERROIR ORBIT"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "DROP PRICE",
+   "ru": "DROP PRICE"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(4)",
+   "page": "all",
+   "en": "★ 4.9 (142 reviews)",
+   "ru": "★ 4.9 (142 reviews)"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > p:nth-of-type(2)",
+   "page": "all",
+   "en": "Sensory profile: volcanic blood orange pressed at dawn, macerated with heirloom fig and a whisper of rosemary. Bright acid spine, honeyed mid-palate, mineral finish.",
+   "ru": "Sensory profile: volcanic blood orange pressed at dawn, macerated with heirloom fig and a whisper of rosemary. Bright acid spine, honeyed mid-palate, mineral finish."
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(3) > p",
+   "page": "all",
+   "en": "VOLUME SELECTOR",
+   "ru": "VOLUME SELECTOR"
+  },
+  {
+   "k": "sel:#volume-pills > button:nth-of-type(1)",
+   "page": "all",
+   "en": "250 ML",
+   "ru": "250 ML"
+  },
+  {
+   "k": "sel:#volume-pills > button:nth-of-type(2)",
+   "page": "all",
+   "en": "500 ML",
+   "ru": "500 ML"
+  },
+  {
+   "k": "sel:#volume-pills > button:nth-of-type(3)",
+   "page": "all",
+   "en": "750 ML",
+   "ru": "750 ML"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(4) > p",
+   "page": "all",
+   "en": "SENSORY PROFILE // HEXAGON TELEMETRY",
+   "ru": "SENSORY PROFILE // HEXAGON TELEMETRY"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(5) > p",
+   "page": "all",
+   "en": "SENSORY PAIRINGS",
+   "ru": "SENSORY PAIRINGS"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(5) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "ARTISAN BURRATA",
+   "ru": "ARTISAN BURRATA"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(5) > div > span:nth-of-type(2)",
+   "page": "all",
+   "en": "CHARRED SOURDOUGH",
+   "ru": "CHARRED SOURDOUGH"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(5) > div > span:nth-of-type(3)",
+   "page": "all",
+   "en": "WILD GAME",
+   "ru": "WILD GAME"
+  },
+  {
+   "k": "sel:#pdp-cta",
+   "page": "all",
+   "en": "ACQUIRE // DISPATCH TO TABLE ($18.50)",
+   "ru": "ACQUIRE // DISPATCH TO TABLE ($18.50)"
+  },
+  {
+   "k": "sel:#page-cart > div > p",
+   "page": "all",
+   "en": "ALCHEMIST CART // LIVE ORDER STATE",
+   "ru": "ALCHEMIST CART // LIVE ORDER STATE"
+  },
+  {
+   "k": "sel:#page-cart > div > h2 > span",
+   "page": "all",
+   "en": "Alchemist Cart",
+   "ru": "Alchemist Cart"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(1) > div:nth-of-type(1) > div > div > p",
+   "page": "all",
+   "en": "FREE DISPATCH REACHED",
+   "ru": "FREE DISPATCH REACHED"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(1) > div:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "COURIER ASSIGNED",
+   "ru": "COURIER ASSIGNED"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(1) > div:nth-of-type(3) > p",
+   "page": "all",
+   "en": "SENSORY PAIRING ADD-ONS // TAP + TO ENHANCE",
+   "ru": "SENSORY PAIRING ADD-ONS // TAP + TO ENHANCE"
+  },
+  {
+   "k": "sel:#addon-row > button:nth-of-type(1) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "HEIRLOOM TOMATO",
+   "ru": "HEIRLOOM TOMATO"
+  },
+  {
+   "k": "sel:#addon-row > button:nth-of-type(2) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "WHITE TRUFFLE",
+   "ru": "WHITE TRUFFLE"
+  },
+  {
+   "k": "sel:#addon-row > button:nth-of-type(3) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "BLACK GARLIC",
+   "ru": "BLACK GARLIC"
+  },
+  {
+   "k": "sel:#addon-row > button:nth-of-type(4) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "INFUSED OIL",
+   "ru": "INFUSED OIL"
+  },
+  {
+   "k": "sel:#addon-row > button:nth-of-type(5) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "WILD SORREL",
+   "ru": "WILD SORREL"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(2) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "DISPATCH SUMMARY // EXPRESS CHECKOUT",
+   "ru": "DISPATCH SUMMARY // EXPRESS CHECKOUT"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "SUBTOTAL",
+   "ru": "SUBTOTAL"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "EXPRESS DISPATCH",
+   "ru": "EXPRESS DISPATCH"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "FREE",
+   "ru": "FREE"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "TERROIR SOURCING FEE",
+   "ru": "TERROIR SOURCING FEE"
+  },
+  {
+   "k": "sel:#sum-promo-row > span:nth-of-type(1)",
+   "page": "all",
+   "en": "SENSORY10 −10%",
+   "ru": "SENSORY10 −10%"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "TOTAL",
+   "ru": "TOTAL"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(2) > div:nth-of-type(2) > button",
+   "page": "all",
+   "en": "APPLY",
+   "ru": "APPLY"
+  },
+  {
+   "k": "sel:#pay-tabs > button:nth-of-type(1)",
+   "page": "all",
+   "en": "APPLE PAY",
+   "ru": "APPLE PAY"
+  },
+  {
+   "k": "sel:#pay-tabs > button:nth-of-type(2)",
+   "page": "all",
+   "en": "CARD",
+   "ru": "CARD"
+  },
+  {
+   "k": "sel:#pay-tabs > button:nth-of-type(3)",
+   "page": "all",
+   "en": "CRYPTO · WEB3",
+   "ru": "CRYPTO · WEB3"
+  },
+  {
+   "k": "sel:#checkout-cta",
+   "page": "all",
+   "en": "CONFIRM DISPATCH & PAY NOW ($124.50)",
+   "ru": "CONFIRM DISPATCH & PAY NOW ($124.50)"
+  },
+  {
+   "k": "sel:#page-cart > div > div > div:nth-of-type(2) > p:nth-of-type(2)",
+   "page": "all",
+   "en": "BY CONFIRMING YOU ACCEPT THE ALCHEMIST CHARTER. CARBON-NEGATIVE COLD-CHAIN COURIER. SENSORY10 APPLIES 10% OFF.",
+   "ru": "BY CONFIRMING YOU ACCEPT THE ALCHEMIST CHARTER. CARBON-NEGATIVE COLD-CHAIN COURIER. SENSORY10 APPLIES 10% OFF."
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(1) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "MOBILE GESTURE VIEW // THUMB-ZONE FIRST",
+   "ru": "MOBILE GESTURE VIEW // THUMB-ZONE FIRST"
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(1) > h2 > span",
+   "page": "all",
+   "en": "command",
+   "ru": "command"
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(1) > p:nth-of-type(2)",
+   "page": "all",
+   "en": "A floating glass dock holds Home, Flavor Matrix, the 360° Sphere and Cart. The center dispatch FAB answers a long-press with a haptic pulse — acquire without leaving the feed.",
+   "ru": "A floating glass dock holds Home, Flavor Matrix, the 360° Sphere and Cart. The center dispatch FAB answers a long-press with a haptic pulse — acquire without leaving the feed."
+  },
+  {
+   "k": "sel:#phone-frame > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "● LIVE",
+   "ru": "● LIVE"
+  },
+  {
+   "k": "sel:#phone-frame > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "DROP 01 // ETNA",
+   "ru": "DROP 01 // ETNA"
+  },
+  {
+   "k": "sel:#phone-frame > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2) > span",
+   "page": "all",
+   "en": "DROPS",
+   "ru": "DROPS"
+  },
+  {
+   "k": "sel:#gesture-cards > div:nth-of-type(1) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "BLOOD ORANGE ELIXIR",
+   "ru": "BLOOD ORANGE ELIXIR"
+  },
+  {
+   "k": "sel:#gesture-cards > div:nth-of-type(1) > p:nth-of-type(2)",
+   "page": "all",
+   "en": "ACID 82 · TERROIR 91",
+   "ru": "ACID 82 · TERROIR 91"
+  },
+  {
+   "k": "sel:#gesture-cards > div:nth-of-type(2) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "WILD CHANTERELLES",
+   "ru": "WILD CHANTERELLES"
+  },
+  {
+   "k": "sel:#gesture-cards > div:nth-of-type(2) > p:nth-of-type(2)",
+   "page": "all",
+   "en": "UMAMI 14 · FORAGED",
+   "ru": "UMAMI 14 · FORAGED"
+  },
+  {
+   "k": "sel:#gesture-cards > div:nth-of-type(3) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "INFUSED HONEY OIL",
+   "ru": "INFUSED HONEY OIL"
+  },
+  {
+   "k": "sel:#gesture-cards > div:nth-of-type(3) > p:nth-of-type(2)",
+   "page": "all",
+   "en": "SWEET 55 · RAW",
+   "ru": "SWEET 55 · RAW"
+  },
+  {
+   "k": "sel:#phone-frame > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "NEXT BATCH",
+   "ru": "NEXT BATCH"
+  },
+  {
+   "k": "sel:#gesture-dock > button:nth-of-type(1) > span",
+   "page": "all",
+   "en": "HOME",
+   "ru": "HOME"
+  },
+  {
+   "k": "sel:#gesture-dock > button:nth-of-type(2) > span",
+   "page": "all",
+   "en": "MATRIX",
+   "ru": "MATRIX"
+  },
+  {
+   "k": "sel:#dock-fab > span",
+   "page": "all",
+   "en": "BUY",
+   "ru": "BUY"
+  },
+  {
+   "k": "sel:#gesture-dock > button:nth-of-type(4) > span",
+   "page": "all",
+   "en": "ORBIT",
+   "ru": "ORBIT"
+  },
+  {
+   "k": "sel:#gesture-dock > button:nth-of-type(5) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "CART",
+   "ru": "CART"
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(2) > p",
+   "page": "all",
+   "en": "TIP: LONG-PRESS THE CENTER FAB FOR HAPTIC ACQUIRE",
+   "ru": "TIP: LONG-PRESS THE CENTER FAB FOR HAPTIC ACQUIRE"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "BOTANICAL ALCHEMY",
+   "ru": "BOTANICAL ALCHEMY"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "page": "all",
+   "en": "Sculptural taste, engineered botanically. Museum-grade gastronomy shipped cold-chain from volcanic terroir to your table in under 12 hours.",
+   "ru": "Sculptural taste, engineered botanically. Museum-grade gastronomy shipped cold-chain from volcanic terroir to your table in under 12 hours."
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+   "page": "all",
+   "en": "EST. 2026 // JAKARTA — DISPATCHED WORLDWIDE",
+   "ru": "EST. 2026 // JAKARTA — DISPATCHED WORLDWIDE"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(2) > p",
+   "page": "all",
+   "en": "EXPLORE",
+   "ru": "EXPLORE"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(1) > button",
+   "page": "all",
+   "en": "Spatial Home",
+   "ru": "Spatial Home"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(2) > button",
+   "page": "all",
+   "en": "Molecular Catalog",
+   "ru": "Molecular Catalog"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(3) > button",
+   "page": "all",
+   "en": "Terroir 360° Sphere",
+   "ru": "Terroir 360° Sphere"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(4) > button",
+   "page": "all",
+   "en": "Alchemist Cart",
+   "ru": "Alchemist Cart"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(3) > p",
+   "page": "all",
+   "en": "DROP 01 // LIVE",
+   "ru": "DROP 01 // LIVE"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(3) > ul > li:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Freshness",
+   "ru": "Freshness"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(3) > ul > li:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Next batch",
+   "ru": "Next batch"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(1) > div:nth-of-type(3) > ul > li:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Units left",
+   "ru": "Units left"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(2) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "© 2026 BOTANICAL ALCHEMY. ALL TERROIR RESERVED.",
+   "ru": "© 2026 BOTANICAL ALCHEMY. ALL TERROIR RESERVED."
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(2) > div > span:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "PRIVACY",
+   "ru": "PRIVACY"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(2) > div > span:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "TERMS",
+   "ru": "TERMS"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div:nth-of-type(2) > div > span:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "THE ALCHEMIST CHARTER",
+   "ru": "THE ALCHEMIST CHARTER"
+  },
+  {
+   "k": "sel:#checkout-overlay > div > p:nth-of-type(1)",
+   "page": "all",
+   "en": "DISPATCH CONFIRMED",
+   "ru": "DISPATCH CONFIRMED"
+  },
+  {
+   "k": "sel:#checkout-overlay > div > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "TRACK TERROIR",
+   "ru": "TRACK TERROIR"
+  },
+  {
+   "k": "sel:#checkout-overlay > div > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "LIVE ●",
+   "ru": "LIVE ●"
+  },
+  {
+   "k": "sel:#checkout-overlay > div > button",
+   "page": "all",
+   "en": "BACK TO THE ORBIT",
+   "ru": "BACK TO THE ORBIT"
+  },
+  {
+   "k": "sel:#search-modal > div > div:nth-of-type(1) > button",
+   "page": "all",
+   "en": "ESC",
+   "ru": "ESC"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(1) > span:nth-of-type(1)@2",
+   "page": "all",
+   "en": "BADDY BUILDER READY",
+   "ru": "BADDY BUILDER READY"
+  },
+  {
+   "k": "sel:#app-viewport > div:nth-of-type(1) > div > span:nth-of-type(2) > span:nth-of-type(1)@2",
+   "page": "all",
+   "en": "FRESHNESS:",
+   "ru": "FRESHNESS:"
+  },
+  {
+   "k": "sel:#app-viewport > div:nth-of-type(1) > div > span:nth-of-type(2) > span:nth-of-type(2)@2",
+   "page": "all",
+   "en": "NEXT BATCH:",
+   "ru": "NEXT BATCH:"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(3)@0",
+   "page": "all",
+   "en": "TERROIR 360° SPHERE",
+   "ru": "TERROIR 360° SPHERE"
+  },
+  {
+   "k": "sel:#page-home > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1)@2",
+   "page": "all",
+   "en": "DROP 01 — ETNA VOLCANIC TERROIR // 43.8° N",
+   "ru": "DROP 01 — ETNA VOLCANIC TERROIR // 43.8° N"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(1) > p:nth-of-type(1)@0",
+   "page": "all",
+   "en": "Mapping the",
+   "ru": "Mapping the"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(2) > div:nth-of-type(1) > div > h2@0",
+   "page": "all",
+   "en": "The Botanical",
+   "ru": "The Botanical"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)@0",
+   "page": "all",
+   "en": "ORGANIC BIO-MASS",
+   "ru": "ORGANIC BIO-MASS"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)@0",
+   "page": "all",
+   "en": "COLD-PRESSED",
+   "ru": "COLD-PRESSED"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)@0",
+   "page": "all",
+   "en": "HEAT EXPOSURE",
+   "ru": "HEAT EXPOSURE"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1)@2",
+   "page": "all",
+   "en": "DROP 01 // SMALL-BATCH BOTANICALS",
+   "ru": "DROP 01 // SMALL-BATCH BOTANICALS"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > h2@0",
+   "page": "all",
+   "en": "BLOOD ORANGE & FIG",
+   "ru": "BLOOD ORANGE & FIG"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > p:nth-of-type(3)@0",
+   "page": "all",
+   "en": "FRESHLY DISPATCHED FROM ORIGIN • NEXT BATCH IN",
+   "ru": "FRESHLY DISPATCHED FROM ORIGIN • NEXT BATCH IN"
+  },
+  {
+   "k": "sel:#page-cart > div > h2@0",
+   "page": "all",
+   "en": "Your",
+   "ru": "Your"
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(1) > h2@0",
+   "page": "all",
+   "en": "One-thumb",
+   "ru": "One-thumb"
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(1) > h2@2",
+   "page": "all",
+   "en": "of the entire kitchen",
+   "ru": "of the entire kitchen"
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(1) > ul > li:nth-of-type(1)@1",
+   "page": "all",
+   "en": "FLOATING GLASS DOCK — never leaves the thumb zone",
+   "ru": "FLOATING GLASS DOCK — never leaves the thumb zone"
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(1) > ul > li:nth-of-type(2)@1",
+   "page": "all",
+   "en": "HAPTIC DISPATCH FAB — long-press to acquire",
+   "ru": "HAPTIC DISPATCH FAB — long-press to acquire"
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(1) > ul > li:nth-of-type(3)@1",
+   "page": "all",
+   "en": "SWIPEABLE TASTE CARDS — flick through the matrix",
+   "ru": "SWIPEABLE TASTE CARDS — flick through the matrix"
+  },
+  {
+   "k": "sel:#page-mobile > div > div:nth-of-type(1) > ul > li:nth-of-type(4)@1",
+   "page": "all",
+   "en": "LIVE COUNTDOWN — next batch always on screen",
+   "ru": "LIVE COUNTDOWN — next batch always on screen"
+  },
+  {
+   "k": "sel:#phone-frame > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2)@0",
+   "page": "all",
+   "en": "SENSORY",
+   "ru": "SENSORY"
+  },
+  {
+   "k": "sel:#checkout-overlay > div > p:nth-of-type(2)@0",
+   "page": "all",
+   "en": "ORDER #BA-2026-0471 // COURIER ASSIGNED",
+   "ru": "ORDER #BA-2026-0471 // COURIER ASSIGNED"
+  },
+  {
+   "k": "sel:#checkout-overlay > div > p:nth-of-type(2)@2",
+   "page": "all",
+   "en": "COLD-CHAIN ETA: 11H 42M",
+   "ru": "COLD-CHAIN ETA: 11H 42M"
+  },
+  {
+   "k": "txt:VOLCANIC PRESS // DAWN HARVEST",
+   "page": "all",
+   "en": "VOLCANIC PRESS // DAWN HARVEST",
+   "ru": "VOLCANIC PRESS // DAWN HARVEST"
+  },
+  {
+   "k": "txt:HEIRLOOM FIG & BLOOD ORANGE ELIXIR",
+   "page": "all",
+   "en": "HEIRLOOM FIG & BLOOD ORANGE ELIXIR",
+   "ru": "HEIRLOOM FIG & BLOOD ORANGE ELIXIR"
+  },
+  {
+   "k": "txt:SMALL-BATCH · LIVE-CULTURE · TERROIR",
+   "page": "all",
+   "en": "SMALL-BATCH · LIVE-CULTURE · TERROIR",
+   "ru": "SMALL-BATCH · LIVE-CULTURE · TERROIR"
+  },
+  {
+   "k": "txt:DISPATCH TO BASKET",
+   "page": "all",
+   "en": "DISPATCH TO BASKET",
+   "ru": "DISPATCH TO BASKET"
+  },
+  {
+   "k": "txt:HERITAGE BETA CULTIVAR",
+   "page": "all",
+   "en": "HERITAGE BETA CULTIVAR",
+   "ru": "HERITAGE BETA CULTIVAR"
+  },
+  {
+   "k": "txt:PURPLE HERITAGE CARROTS",
+   "page": "all",
+   "en": "PURPLE HERITAGE CARROTS",
+   "ru": "PURPLE HERITAGE CARROTS"
+  },
+  {
+   "k": "txt:RAW · TERROIR",
+   "page": "all",
+   "en": "RAW · TERROIR",
+   "ru": "RAW · TERROIR"
+  },
+  {
+   "k": "txt:FOREST-FLOOR FORAGE // 720M",
+   "page": "all",
+   "en": "FOREST-FLOOR FORAGE // 720M",
+   "ru": "FOREST-FLOOR FORAGE // 720M"
+  },
+  {
+   "k": "txt:FORAGED · TERROIR",
+   "page": "all",
+   "en": "FORAGED · TERROIR",
+   "ru": "FORAGED · TERROIR"
+  },
+  {
+   "k": "txt:HAND-PULLED // BASIL INFUSION",
+   "page": "all",
+   "en": "HAND-PULLED // BASIL INFUSION",
+   "ru": "HAND-PULLED // BASIL INFUSION"
+  },
+  {
+   "k": "txt:ARTISAN BOTANICAL BURRATA",
+   "page": "all",
+   "en": "ARTISAN BOTANICAL BURRATA",
+   "ru": "ARTISAN BOTANICAL BURRATA"
+  },
+  {
+   "k": "txt:SMALL-BATCH · LIVE-CULTURE",
+   "page": "all",
+   "en": "SMALL-BATCH · LIVE-CULTURE",
+   "ru": "SMALL-BATCH · LIVE-CULTURE"
+  },
+  {
+   "k": "txt:ZERO-HEAT EXTRACTION",
+   "page": "all",
+   "en": "ZERO-HEAT EXTRACTION",
+   "ru": "ZERO-HEAT EXTRACTION"
+  },
+  {
+   "k": "txt:COLD-PRESSED INFUSED OIL",
+   "page": "all",
+   "en": "COLD-PRESSED INFUSED OIL",
+   "ru": "COLD-PRESSED INFUSED OIL"
+  },
+  {
+   "k": "txt:SMALL-BATCH · RAW",
+   "page": "all",
+   "en": "SMALL-BATCH · RAW",
+   "ru": "SMALL-BATCH · RAW"
+  },
+  {
+   "k": "txt:LIMESTONE ALLEY // 04:00 DIG",
+   "page": "all",
+   "en": "LIMESTONE ALLEY // 04:00 DIG",
+   "ru": "LIMESTONE ALLEY // 04:00 DIG"
+  },
+  {
+   "k": "txt:WHITE TRUFFLE CLUSTERS",
+   "page": "all",
+   "en": "WHITE TRUFFLE CLUSTERS",
+   "ru": "WHITE TRUFFLE CLUSTERS"
+  },
+  {
+   "k": "txt:BLOOD ORANGE & FIG ELIXIR — 500 ML",
+   "page": "all",
+   "en": "BLOOD ORANGE & FIG ELIXIR — 500 ML",
+   "ru": "BLOOD ORANGE & FIG ELIXIR — 500 ML"
+  },
+  {
+   "k": "txt:$18.50 / UNIT",
+   "page": "all",
+   "en": "$18.50 / UNIT",
+   "ru": "$18.50 / UNIT"
+  },
+  {
+   "k": "txt:BOTANICAL BURRATA & TOMATO KIT",
+   "page": "all",
+   "en": "BOTANICAL BURRATA & TOMATO KIT",
+   "ru": "BOTANICAL BURRATA & TOMATO KIT"
+  },
+  {
+   "k": "txt:$34.00 / UNIT",
+   "page": "all",
+   "en": "$34.00 / UNIT",
+   "ru": "$34.00 / UNIT"
+  },
+  {
+   "k": "txt:CHANTERELLE & TRUFFLE MEAL-KIT",
+   "page": "all",
+   "en": "CHANTERELLE & TRUFFLE MEAL-KIT",
+   "ru": "CHANTERELLE & TRUFFLE MEAL-KIT"
+  },
+  {
+   "k": "txt:$72.00 / UNIT",
+   "page": "all",
+   "en": "$72.00 / UNIT",
+   "ru": "$72.00 / UNIT"
+  }
+ ],
+ "content": {},
+ "photos": [],
+ "colors": [
+  {
+   "var": "--color-black",
+   "value": "#000000"
+  },
+  {
+   "var": "--color-white",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--color-alabaster",
+   "value": "#F7F5F0"
+  },
+  {
+   "var": "--color-midnight",
+   "value": "#1E0B36"
+  },
+  {
+   "var": "--color-turquoise",
+   "value": "#00F5D4"
+  },
+  {
+   "var": "--color-coral",
+   "value": "#FF2E4C"
+  },
+  {
+   "var": "--color-honey",
+   "value": "#FFB800"
+  },
+  {
+   "var": "--color-orchid",
+   "value": "#B48BE0"
+  },
+  {
+   "var": "--color-sage",
+   "value": "#7FB069"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "catalog",
+   "en": "Catalog",
+   "ru": "Catalog"
+  },
+  {
+   "id": "product",
+   "en": "Product",
+   "ru": "Product"
+  },
+  {
+   "id": "cart",
+   "en": "Cart",
+   "ru": "Cart"
+  },
+  {
+   "id": "mobile",
+   "en": "Mobile",
+   "ru": "Mobile"
+  }
+ ]
+}

@@ -101,10 +101,10 @@ export function kitThemeColorOverrides(hints: KitHints, theme?: Theme, defaultCo
 }
 
 /** Emits scoped font-family overrides when global Theme fonts differ from the template's default preset. */
-export function kitThemeFontCss(hints: KitHints, theme?: Theme, rootId?: string): string {
+export function kitThemeFontCss(hints: KitHints, theme?: Theme, rootId?: string, defaultFonts: { heading: FontId; body: FontId } = PAPER_FONTS): string {
   if (!theme?.fonts) return '';
-  const headingChanged = theme.fonts.heading !== PAPER_FONTS.heading;
-  const bodyChanged = theme.fonts.body !== PAPER_FONTS.body;
+  const headingChanged = theme.fonts.heading !== defaultFonts.heading;
+  const bodyChanged = theme.fonts.body !== defaultFonts.body;
   if (!headingChanged && !bodyChanged) return '';
   const headingStack = FONT_STACKS[theme.fonts.heading] ?? FONT_STACKS['system-serif'];
   const bodyStack = FONT_STACKS[theme.fonts.body] ?? FONT_STACKS['system-sans'];
@@ -139,7 +139,7 @@ export function kitRuntime(
   manifest: KitManifest,
   hints: KitHints,
   kit: KitState,
-  opts: { lang: string; edit?: string; asset: (path: string) => string; theme?: Theme; defaultColors?: ColorTokens; rootId?: string },
+  opts: { lang: string; edit?: string; asset: (path: string) => string; theme?: Theme; defaultColors?: ColorTokens; defaultFonts?: { heading: FontId; body: FontId }; rootId?: string },
 ) {
   const photos: Record<string, { url: string; focus?: { x: number; y: number } }> = {};
   for (const [name, p] of Object.entries(kit.photos ?? {})) if (p?.src && manifest.photos.includes(name)) photos[name] = { url: opts.asset(p.src), focus: p.focus };
@@ -161,11 +161,11 @@ export function kitRuntime(
   };
   const mergedColors = { ...kitThemeColorOverrides(hints, opts.theme, opts.defaultColors), ...(kit.colors ?? {}) };
   const vars = kitColors(manifest, hints, mergedColors);
-  const fontCss = kitThemeFontCss(hints, opts.theme, opts.rootId);
+  const fontCss = kitThemeFontCss(hints, opts.theme, opts.rootId, opts.defaultFonts);
   const hiddenList = runtime.hidden as string[];
   const hideRule = hiddenList.length
     ? hints.domBridge
-      ? `${hiddenList.map((p) => `[data-page="${p}"],a[href="#/${p}"],section#${p},#${p}[data-section],a[href="#${p}"]`).join(',')}{display:none!important}`
+      ? `${hiddenList.map((p) => `[data-page="${p}"],a[href="#/${p}"],section#${p},#${p}[data-section],#page-${p},a[href="#${p}"]`).join(',')}{display:none!important}`
       : `${hiddenList.map((p) => `[data-page="${p}"],a[href="#/${p}"]`).join(',')}{display:none!important}`
     : '';
   const css = [

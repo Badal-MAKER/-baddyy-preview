@@ -1,0 +1,1651 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "Template: AETHER PEAK 3L Alpine v2.4",
+   "ru": "Template: AETHER PEAK 3L Alpine v2.4"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(1)",
+   "page": "all",
+   "en": "01. Explore",
+   "ru": "01. Explore"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(2)",
+   "page": "all",
+   "en": "02. Shop All",
+   "ru": "02. Shop All"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(3)",
+   "page": "all",
+   "en": "03. Summit GTX Pro",
+   "ru": "03. Summit GTX Pro"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(4)",
+   "page": "all",
+   "en": "04. 3L Tech Lab",
+   "ru": "04. 3L Tech Lab"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(2) > button:nth-of-type(5)",
+   "page": "all",
+   "en": "05. Expeditions",
+   "ru": "05. Expeditions"
+  },
+  {
+   "k": "sel:#app-viewport > div > div > span:nth-of-type(1) > strong",
+   "page": "all",
+   "en": "PEAK15",
+   "ru": "PEAK15"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > a > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "AETHER PEAK",
+   "ru": "AETHER PEAK"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > a > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "ALPINE SYSTEMS // 3L",
+   "ru": "ALPINE SYSTEMS // 3L"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+   "page": "all",
+   "en": "Explore",
+   "ru": "Explore"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+   "page": "all",
+   "en": "Shop All",
+   "ru": "Shop All"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(3) > span",
+   "page": "all",
+   "en": "3D",
+   "ru": "3D"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(4)",
+   "page": "all",
+   "en": "3L Membrane Tech",
+   "ru": "3L Membrane Tech"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(5)",
+   "page": "all",
+   "en": "Journal & Care",
+   "ru": "Journal & Care"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > div > button:nth-of-type(1) > span",
+   "page": "all",
+   "en": "Search...",
+   "ru": "Search..."
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > div > button:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Bag",
+   "ru": "Bag"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(1)",
+   "page": "all",
+   "en": "01. Explore Home",
+   "ru": "01. Explore Home"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(2)",
+   "page": "all",
+   "en": "02. Shop All Outerwear",
+   "ru": "02. Shop All Outerwear"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "03. Summit GTX Pro Jacket",
+   "ru": "03. Summit GTX Pro Jacket"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(3) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "3D",
+   "ru": "3D"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(4)",
+   "page": "all",
+   "en": "04. 3L Membrane Tech Lab",
+   "ru": "04. 3L Membrane Tech Lab"
+  },
+  {
+   "k": "sel:#mobile-nav-panel > button:nth-of-type(5)",
+   "page": "all",
+   "en": "05. Expeditions & Gear Care",
+   "ru": "05. Expeditions & Gear Care"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "FW26 ALPINE TELEMETRY COLLECTION",
+   "ru": "FW26 ALPINE TELEMETRY COLLECTION"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > h1 > span",
+   "page": "all",
+   "en": "EXTREME",
+   "ru": "EXTREME"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > p",
+   "page": "all",
+   "en": "Ultralight 3-layer GORE-TEX® storm shells, PrimaLoft® Gold active insulation, and biometric moisture mapping tested above 4,000 meters in Chamonix.",
+   "ru": "Ultralight 3-layer GORE-TEX® storm shells, PrimaLoft® Gold active insulation, and biometric moisture mapping tested above 4,000 meters in Chamonix."
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1) > span",
+   "page": "all",
+   "en": "Configure Summit GTX Pro",
+   "ru": "Configure Summit GTX Pro"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+   "page": "all",
+   "en": "Explore Full Catalog",
+   "ru": "Explore Full Catalog"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div > span",
+   "page": "all",
+   "en": "28,000MM WATERPROOF",
+   "ru": "28,000MM WATERPROOF"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div > p:nth-of-type(1)",
+   "page": "all",
+   "en": "Summit GTX Pro 3L Shell",
+   "ru": "Summit GTX Pro 3L Shell"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div > p:nth-of-type(2)",
+   "page": "all",
+   "en": "Tested at Aiguille du Midi · 3,842m",
+   "ru": "Tested at Aiguille du Midi · 3,842m"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > button",
+   "page": "all",
+   "en": "Quick Add · $799",
+   "ru": "Quick Add · $799"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "INTERACTIVE 3D CUTAWAY",
+   "ru": "INTERACTIVE 3D CUTAWAY"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1) > h2",
+   "page": "all",
+   "en": "4-Layer Storm Architecture",
+   "ru": "4-Layer Storm Architecture"
+  },
+  {
+   "k": "sel:#btn-explode-on",
+   "page": "all",
+   "en": "Exploded 3D",
+   "ru": "Exploded 3D"
+  },
+  {
+   "k": "sel:#btn-explode-off",
+   "page": "all",
+   "en": "Sealed Shell",
+   "ru": "Sealed Shell"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button:nth-of-type(1) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "01 // DWR RIPSTOP SHELL",
+   "ru": "01 // DWR RIPSTOP SHELL"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button:nth-of-type(1) > p",
+   "page": "all",
+   "en": "80D Recycled Nylon · Windproof",
+   "ru": "80D Recycled Nylon · Windproof"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button:nth-of-type(2) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "02 // GORE-TEX® 3L",
+   "ru": "02 // GORE-TEX® 3L"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button:nth-of-type(2) > p",
+   "page": "all",
+   "en": "28,000mm Hydrostatic Head",
+   "ru": "28,000mm Hydrostatic Head"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button:nth-of-type(3) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "03 // PRIMALOFT® GOLD",
+   "ru": "03 // PRIMALOFT® GOLD"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button:nth-of-type(3) > p",
+   "page": "all",
+   "en": "Body-Mapped 100g Core Thermal",
+   "ru": "Body-Mapped 100g Core Thermal"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button:nth-of-type(4) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "04 // MERINO GRID LINING",
+   "ru": "04 // MERINO GRID LINING"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button:nth-of-type(4) > p",
+   "page": "all",
+   "en": "18.5 Micron Odor-Free Wicking",
+   "ru": "18.5 Micron Odor-Free Wicking"
+  },
+  {
+   "k": "sel:#layer-badge",
+   "page": "all",
+   "en": "LAYER 01 ACTIVE",
+   "ru": "LAYER 01 ACTIVE"
+  },
+  {
+   "k": "sel:#layer-title",
+   "page": "all",
+   "en": "80D PFC-Free DWR Ripstop Outer Shell",
+   "ru": "80D PFC-Free DWR Ripstop Outer Shell"
+  },
+  {
+   "k": "sel:#layer-desc",
+   "page": "all",
+   "en": "Beads sleet and wet snow immediately while resisting rock & ski-edge abrasion.",
+   "ru": "Beads sleet and wet snow immediately while resisting rock & ski-edge abrasion."
+  },
+  {
+   "k": "sel:#layer-telemetry-box > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "WATERPROOF",
+   "ru": "WATERPROOF"
+  },
+  {
+   "k": "sel:#layer-wp",
+   "page": "all",
+   "en": "28,000mm",
+   "ru": "28,000mm"
+  },
+  {
+   "k": "sel:#layer-telemetry-box > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "BREATHABILITY",
+   "ru": "BREATHABILITY"
+  },
+  {
+   "k": "sel:#layer-br",
+   "page": "all",
+   "en": "25,000g/m²",
+   "ru": "25,000g/m²"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1) > h2",
+   "page": "all",
+   "en": "Weather + Altitude Layering Simulator",
+   "ru": "Weather + Altitude Layering Simulator"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
+   "page": "all",
+   "en": "☀ Bluebird Sun",
+   "ru": "☀ Bluebird Sun"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+   "page": "all",
+   "en": "❄ Powder Storm",
+   "ru": "❄ Powder Storm"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
+   "page": "all",
+   "en": "💨 Ridge Blizzard",
+   "ru": "💨 Ridge Blizzard"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "AMBIENT TEMPERATURE",
+   "ru": "AMBIENT TEMPERATURE"
+  },
+  {
+   "k": "sel:#sim-temp-val",
+   "page": "all",
+   "en": "-12°C / 10°F",
+   "ru": "-12°C / 10°F"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "-25°C (Arctic)",
+   "ru": "-25°C (Arctic)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "-10°C (Alpine)",
+   "ru": "-10°C (Alpine)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "+10°C (Spring)",
+   "ru": "+10°C (Spring)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "SUMMIT ALTITUDE",
+   "ru": "SUMMIT ALTITUDE"
+  },
+  {
+   "k": "sel:#sim-alt-val",
+   "page": "all",
+   "en": "2,850 m",
+   "ru": "2,850 m"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "1,500m (Treeline)",
+   "ru": "1,500m (Treeline)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "3,000m (Glacier)",
+   "ru": "3,000m (Glacier)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "4,500m (High Peak)",
+   "ru": "4,500m (High Peak)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "RIDGE WIND SPEED",
+   "ru": "RIDGE WIND SPEED"
+  },
+  {
+   "k": "sel:#sim-wind-val",
+   "page": "all",
+   "en": "32 km/h",
+   "ru": "32 km/h"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "0 km/h (Calm)",
+   "ru": "0 km/h (Calm)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "45 km/h (Gale)",
+   "ru": "45 km/h (Gale)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "90 km/h (Storm)",
+   "ru": "90 km/h (Storm)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "FEELS LIKE",
+   "ru": "FEELS LIKE"
+  },
+  {
+   "k": "sel:#sim-feels-like",
+   "page": "all",
+   "en": "-21°C",
+   "ru": "-21°C"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "PROTECTION",
+   "ru": "PROTECTION"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "ACTIVE LAYERS",
+   "ru": "ACTIVE LAYERS"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "OPTIMAL SYSTEM LOADOUT",
+   "ru": "OPTIMAL SYSTEM LOADOUT"
+  },
+  {
+   "k": "sel:#sim-kit-savings",
+   "page": "all",
+   "en": "SAVE 15%",
+   "ru": "SAVE 15%"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > span",
+   "page": "all",
+   "en": "Bundle Kit Price (15% Applied)",
+   "ru": "Bundle Kit Price (15% Applied)"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > button > span",
+   "page": "all",
+   "en": "Add Recommended Kit to Bag",
+   "ru": "Add Recommended Kit to Bag"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(3) > div:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "FIELD-TESTED ESSENTIALS",
+   "ru": "FIELD-TESTED ESSENTIALS"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(3) > div:nth-of-type(1) > div > h2",
+   "page": "all",
+   "en": "Alpine Bestsellers",
+   "ru": "Alpine Bestsellers"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(3) > div:nth-of-type(1) > button > span",
+   "page": "all",
+   "en": "View All 8 Technical Pieces",
+   "ru": "View All 8 Technical Pieces"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(4) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "INTERACTIVE LOOKBOOK",
+   "ru": "INTERACTIVE LOOKBOOK"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(4) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "Click pins to inspect expedition loadout",
+   "ru": "Click pins to inspect expedition loadout"
+  },
+  {
+   "k": "sel:#lb-prod-spec",
+   "page": "all",
+   "en": "GORE-TEX® PRO 3L · 490G",
+   "ru": "GORE-TEX® PRO 3L · 490G"
+  },
+  {
+   "k": "sel:#lb-prod-title",
+   "page": "all",
+   "en": "Summit GTX Pro Jacket",
+   "ru": "Summit GTX Pro Jacket"
+  },
+  {
+   "k": "sel:#lb-prod-desc",
+   "page": "all",
+   "en": "Storm-sealed alpine shell engineered for high-exposure ridge traverses and sub-zero powder descents.",
+   "ru": "Storm-sealed alpine shell engineered for high-exposure ridge traverses and sub-zero powder descents."
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Unit Price",
+   "ru": "Unit Price"
+  },
+  {
+   "k": "sel:#lb-add-btn",
+   "page": "all",
+   "en": "Add to Bag",
+   "ru": "Add to Bag"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(1) > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "TECHNICAL OUTERWEAR & EQUIPMENT",
+   "ru": "TECHNICAL OUTERWEAR & EQUIPMENT"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(1) > div:nth-of-type(1) > h1",
+   "page": "all",
+   "en": "Shop All Alpine Systems",
+   "ru": "Shop All Alpine Systems"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(1) > div:nth-of-type(2) > button > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Compare Specs",
+   "ru": "Compare Specs"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)",
+   "page": "all",
+   "en": "All Gear (8)",
+   "ru": "All Gear (8)"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(2)",
+   "page": "all",
+   "en": "Shell Jackets",
+   "ru": "Shell Jackets"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(3)",
+   "page": "all",
+   "en": "Bib Pants",
+   "ru": "Bib Pants"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(4)",
+   "page": "all",
+   "en": "Mid & Base Layers",
+   "ru": "Mid & Base Layers"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(5)",
+   "page": "all",
+   "en": "Optics & Packs",
+   "ru": "Optics & Packs"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(1) > button:nth-of-type(1)",
+   "page": "all",
+   "en": "HOME",
+   "ru": "HOME"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(1) > button:nth-of-type(2)",
+   "page": "all",
+   "en": "SHELL JACKETS",
+   "ru": "SHELL JACKETS"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(1) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "SUMMIT GTX PRO 3L",
+   "ru": "SUMMIT GTX PRO 3L"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "GORE-TEX® PRO 3L",
+   "ru": "GORE-TEX® PRO 3L"
+  },
+  {
+   "k": "sel:#pdp-sku-badge",
+   "page": "all",
+   "en": "SKU: AP-GTX-01",
+   "ru": "SKU: AP-GTX-01"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(1) > summary > span:nth-of-type(1)",
+   "page": "all",
+   "en": "01. Membrane & Storm Construction",
+   "ru": "01. Membrane & Storm Construction"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(1) > div > p",
+   "page": "all",
+   "en": "Constructed with 3-layer 80-denier recycled nylon face fabric bonded to an ePE GORE-TEX® Pro membrane with micro-grid backer. Fully micro-seam taped (13mm) with YKK® AquaGuard® VISLON® two-way storm zippers.",
+   "ru": "Constructed with 3-layer 80-denier recycled nylon face fabric bonded to an ePE GORE-TEX® Pro membrane with micro-grid backer. Fully micro-seam taped (13mm) with YKK® AquaGuard® VISLON® two-way storm zippers."
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(1) > div > div > div:nth-of-type(1) > strong",
+   "page": "all",
+   "en": "28,000mm",
+   "ru": "28,000mm"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(1) > div > div > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "Water Column",
+   "ru": "Water Column"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(1) > div > div > div:nth-of-type(2) > strong",
+   "page": "all",
+   "en": "RET < 4.5",
+   "ru": "RET < 4.5"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(1) > div > div > div:nth-of-type(2) > span",
+   "page": "all",
+   "en": "Breathability",
+   "ru": "Breathability"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(1) > div > div > div:nth-of-type(3) > strong",
+   "page": "all",
+   "en": "490 grams",
+   "ru": "490 grams"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(1) > div > div > div:nth-of-type(3) > span",
+   "page": "all",
+   "en": "Size M Weight",
+   "ru": "Size M Weight"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(2) > summary > span:nth-of-type(1)",
+   "page": "all",
+   "en": "02. Verified Alpine Field Reviews (4.9 ★ · 349)",
+   "ru": "02. Verified Alpine Field Reviews (4.9 ★ · 349)"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(2) > div > div:nth-of-type(1) > div > strong",
+   "page": "all",
+   "en": "MARCUS V. · UIAGM MOUNTAIN GUIDE",
+   "ru": "MARCUS V. · UIAGM MOUNTAIN GUIDE"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(2) > div > div:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "CHAMONIX 3,842M",
+   "ru": "CHAMONIX 3,842M"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(2) > div > div:nth-of-type(1) > p",
+   "page": "all",
+   "en": "\"Zero moisture ingress after 6 hours of horizontal sleet on the Vallée Blanche. Helmet-compatible storm hood articulates cleanly without blocking peripheral vision.\"",
+   "ru": "\"Zero moisture ingress after 6 hours of horizontal sleet on the Vallée Blanche. Helmet-compatible storm hood articulates cleanly without blocking peripheral vision.\""
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(2) > div > div:nth-of-type(2) > div > strong",
+   "page": "all",
+   "en": "ELENA K. · FREERIDE ATHLETE",
+   "ru": "ELENA K. · FREERIDE ATHLETE"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(2) > div > div:nth-of-type(2) > div > span",
+   "page": "all",
+   "en": "NISEKO -18°C",
+   "ru": "NISEKO -18°C"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > details:nth-of-type(2) > div > div:nth-of-type(2) > p",
+   "page": "all",
+   "en": "\"Pit zips dump heat immediately on bootpacks, and the powder skirt snaps seamlessly into the Apex 3L Bibs.\"",
+   "ru": "\"Pit zips dump heat immediately on bootpacks, and the powder skirt snaps seamlessly into the Apex 3L Bibs.\""
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "FLAGSHIP SHELL SYSTEM",
+   "ru": "FLAGSHIP SHELL SYSTEM"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "★ 4.9 (349 Reviews)",
+   "ru": "★ 4.9 (349 Reviews)"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > h1",
+   "page": "all",
+   "en": "Summit GTX Pro Jacket",
+   "ru": "Summit GTX Pro Jacket"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "FREE EXPRESS SHIPPING",
+   "ru": "FREE EXPRESS SHIPPING"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "COLORWAY",
+   "ru": "COLORWAY"
+  },
+  {
+   "k": "sel:#pdp-color-name",
+   "page": "all",
+   "en": "VOLT LIME / ULTRA VIOLET",
+   "ru": "VOLT LIME / ULTRA VIOLET"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "Volt/Violet",
+   "ru": "Volt/Violet"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "Glacier",
+   "ru": "Glacier"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "Cobalt",
+   "ru": "Cobalt"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "SELECT SIZE",
+   "ru": "SELECT SIZE"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > button",
+   "page": "all",
+   "en": "Smart Fit Finder →",
+   "ru": "Smart Fit Finder →"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > button:nth-of-type(1)",
+   "page": "all",
+   "en": "XS",
+   "ru": "XS"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > button:nth-of-type(2)",
+   "page": "all",
+   "en": "S",
+   "ru": "S"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > button:nth-of-type(3)",
+   "page": "all",
+   "en": "M",
+   "ru": "M"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > button:nth-of-type(4)",
+   "page": "all",
+   "en": "L",
+   "ru": "L"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > button:nth-of-type(5)",
+   "page": "all",
+   "en": "XL",
+   "ru": "XL"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > button:nth-of-type(6)",
+   "page": "all",
+   "en": "XXL",
+   "ru": "XXL"
+  },
+  {
+   "k": "sel:#pdp-stock-alert > span:nth-of-type(2)",
+   "page": "all",
+   "en": "ONLY 3 LEFT IN SIZE M — READY FOR DISPATCH",
+   "ru": "ONLY 3 LEFT IN SIZE M — READY FOR DISPATCH"
+  },
+  {
+   "k": "sel:#fit-finder-drawer > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "BIOMETRIC FIT CALCULATOR",
+   "ru": "BIOMETRIC FIT CALCULATOR"
+  },
+  {
+   "k": "sel:#fit-result-size",
+   "page": "all",
+   "en": "M",
+   "ru": "M"
+  },
+  {
+   "k": "sel:#fit-finder-drawer > div:nth-of-type(3) > button",
+   "page": "all",
+   "en": "Select Size",
+   "ru": "Select Size"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(1)",
+   "page": "all",
+   "en": "Add to Bag — $799",
+   "ru": "Add to Bag — $799"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "DYNAMIC BUNDLE BUILDER",
+   "ru": "DYNAMIC BUNDLE BUILDER"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div > h3",
+   "page": "all",
+   "en": "Complete the Alpine Kit",
+   "ru": "Complete the Alpine Kit"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "SAVE 15%",
+   "ru": "SAVE 15%"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > label:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "Summit GTX Pro Jacket (Selected)",
+   "ru": "Summit GTX Pro Jacket (Selected)"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > label:nth-of-type(2) > div > span",
+   "page": "all",
+   "en": "Apex 3L Storm Bib Pants",
+   "ru": "Apex 3L Storm Bib Pants"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > label:nth-of-type(3) > div > span",
+   "page": "all",
+   "en": "AeroMerino 260 Base Top",
+   "ru": "AeroMerino 260 Base Top"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > span",
+   "page": "all",
+   "en": "Bundle Total (15% Off)",
+   "ru": "Bundle Total (15% Off)"
+  },
+  {
+   "k": "sel:#page-product > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > button",
+   "page": "all",
+   "en": "Add Bundle to Bag",
+   "ru": "Add Bundle to Bag"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "CHAMONIX MATERIALS LABORATORY",
+   "ru": "CHAMONIX MATERIALS LABORATORY"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(1) > h1",
+   "page": "all",
+   "en": "3L ePE Storm Membrane & Thermal Telemetry",
+   "ru": "3L ePE Storm Membrane & Thermal Telemetry"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(1) > p",
+   "page": "all",
+   "en": "Every Aether Peak garment undergoes hydrostatic pressure column testing, wind-tunnel thermal manikin mapping, and PFC-free DWR durability cycles before certification.",
+   "ru": "Every Aether Peak garment undergoes hydrostatic pressure column testing, wind-tunnel thermal manikin mapping, and PFC-free DWR durability cycles before certification."
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "INTERACTIVE LAB BENCHMARK",
+   "ru": "INTERACTIVE LAB BENCHMARK"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(1) > h2",
+   "page": "all",
+   "en": "Hydrostatic Column & Breathability Tester",
+   "ru": "Hydrostatic Column & Breathability Tester"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(1) > p",
+   "page": "all",
+   "en": "Increase storm intensity to compare Aether Peak 3L GORE-TEX® Pro against standard 2-layer resort ski shells.",
+   "ru": "Increase storm intensity to compare Aether Peak 3L GORE-TEX® Pro against standard 2-layer resort ski shells."
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "SIMULATED STORM PRESSURE",
+   "ru": "SIMULATED STORM PRESSURE"
+  },
+  {
+   "k": "sel:#lab-pressure-val",
+   "page": "all",
+   "en": "24,000 mm / H₂O",
+   "ru": "24,000 mm / H₂O"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "AETHER PEAK 3L PRO",
+   "ru": "AETHER PEAK 3L PRO"
+  },
+  {
+   "k": "sel:#lab-ap-status",
+   "page": "all",
+   "en": "100% DRY SEALED",
+   "ru": "100% DRY SEALED"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "Limit: 28,000mm",
+   "ru": "Limit: 28,000mm"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "STANDARD 2L SHELL",
+   "ru": "STANDARD 2L SHELL"
+  },
+  {
+   "k": "sel:#lab-std-status",
+   "page": "all",
+   "en": "MEMBRANE BREACH",
+   "ru": "MEMBRANE BREACH"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "all",
+   "en": "Limit: 10,000mm",
+   "ru": "Limit: 10,000mm"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(2) > h3",
+   "page": "all",
+   "en": "PERFORMANCE TELEMETRY COMPARISON",
+   "ru": "PERFORMANCE TELEMETRY COMPARISON"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Waterproof Column (28,000mm)",
+   "ru": "Waterproof Column (28,000mm)"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Moisture Vapor Transfer (25,000g/m²)",
+   "ru": "Moisture Vapor Transfer (25,000g/m²)"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "PFC-Free Recycled Face Textile",
+   "ru": "PFC-Free Recycled Face Textile"
+  },
+  {
+   "k": "sel:#page-tech > div > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "all",
+   "en": "100% Bluesign®",
+   "ru": "100% Bluesign®"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "FIELD REPORTS & GARMENT LONGEVITY",
+   "ru": "FIELD REPORTS & GARMENT LONGEVITY"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(1) > h1",
+   "page": "all",
+   "en": "Alpine Expeditions & DWR Care",
+   "ru": "Alpine Expeditions & DWR Care"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span",
+   "page": "all",
+   "en": "CHAMONIX, FRANCE · 3,842M",
+   "ru": "CHAMONIX, FRANCE · 3,842M"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > h2",
+   "page": "all",
+   "en": "First Descent: Cosmiques Couloir",
+   "ru": "First Descent: Cosmiques Couloir"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p",
+   "page": "all",
+   "en": "Testing ultralight 3-layer hardshell mobility in 55-degree exposed ice chutes.",
+   "ru": "Testing ultralight 3-layer hardshell mobility in 55-degree exposed ice chutes."
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(2) > button",
+   "page": "all",
+   "en": "Shop Expedition Kit →",
+   "ru": "Shop Expedition Kit →"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span",
+   "page": "all",
+   "en": "NISEKO, JAPAN · -18°C",
+   "ru": "NISEKO, JAPAN · -18°C"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > h2",
+   "page": "all",
+   "en": "Deep Powder & High Humidity",
+   "ru": "Deep Powder & High Humidity"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > p",
+   "page": "all",
+   "en": "How PrimaLoft® Gold active insulation regulates core temperature during deep Hokkaido storm cycles.",
+   "ru": "How PrimaLoft® Gold active insulation regulates core temperature during deep Hokkaido storm cycles."
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(2) > button",
+   "page": "all",
+   "en": "Explore Insulated Layers →",
+   "ru": "Explore Insulated Layers →"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > div > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "GARMENT CARE PROTOCOL",
+   "ru": "GARMENT CARE PROTOCOL"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > div > div:nth-of-type(1) > h2",
+   "page": "all",
+   "en": "3L Membrane Wash & DWR Reactivation",
+   "ru": "3L Membrane Wash & DWR Reactivation"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > div > div:nth-of-type(1) > p",
+   "page": "all",
+   "en": "Complete these 4 steps every 15 ski days to maintain 28K waterproofing:",
+   "ru": "Complete these 4 steps every 15 ski days to maintain 28K waterproofing:"
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > div > div:nth-of-type(1) > div > label:nth-of-type(1) > span",
+   "page": "all",
+   "en": "Close all YKK® AquaGuard® zippers and release drawcords.",
+   "ru": "Close all YKK® AquaGuard® zippers and release drawcords."
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > div > div:nth-of-type(1) > div > label:nth-of-type(2) > span",
+   "page": "all",
+   "en": "Machine wash warm (40°C) with technical membrane wash (no fabric softener).",
+   "ru": "Machine wash warm (40°C) with technical membrane wash (no fabric softener)."
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > div > div:nth-of-type(1) > div > label:nth-of-type(3) > span",
+   "page": "all",
+   "en": "Tumble dry medium for 20 mins to thermally reactivate PFC-free DWR beading.",
+   "ru": "Tumble dry medium for 20 mins to thermally reactivate PFC-free DWR beading."
+  },
+  {
+   "k": "sel:#page-journal > div > div:nth-of-type(2) > div > div:nth-of-type(2)",
+   "page": "all",
+   "en": "LIFETIME ALPINE SEAM WARRANTY INCLUDED",
+   "ru": "LIFETIME ALPINE SEAM WARRANTY INCLUDED"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(1) > div > span:nth-of-type(2)",
+   "page": "all",
+   "en": "AETHER PEAK",
+   "ru": "AETHER PEAK"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(1) > p",
+   "page": "all",
+   "en": "Technical 3-layer alpine outerwear engineered in Chamonix for extreme altitude, freeride expeditions, and sub-zero storm conditions.",
+   "ru": "Technical 3-layer alpine outerwear engineered in Chamonix for extreme altitude, freeride expeditions, and sub-zero storm conditions."
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(2) > h4",
+   "page": "all",
+   "en": "Shop Systems",
+   "ru": "Shop Systems"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(2) > ul > li:nth-of-type(1) > button",
+   "page": "all",
+   "en": "3L Storm Shell Jackets",
+   "ru": "3L Storm Shell Jackets"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(2) > ul > li:nth-of-type(2) > button",
+   "page": "all",
+   "en": "Alpine Bib Pants",
+   "ru": "Alpine Bib Pants"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(2) > ul > li:nth-of-type(3) > button",
+   "page": "all",
+   "en": "PrimaLoft® & Merino Layers",
+   "ru": "PrimaLoft® & Merino Layers"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(2) > ul > li:nth-of-type(4) > button",
+   "page": "all",
+   "en": "Carbon Optics & Packs",
+   "ru": "Carbon Optics & Packs"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(3) > h4",
+   "page": "all",
+   "en": "Engineering & Field",
+   "ru": "Engineering & Field"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(3) > ul > li:nth-of-type(1) > button",
+   "page": "all",
+   "en": "3L ePE Membrane Tech",
+   "ru": "3L ePE Membrane Tech"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(3) > ul > li:nth-of-type(2) > button",
+   "page": "all",
+   "en": "Chamonix & Niseko Reports",
+   "ru": "Chamonix & Niseko Reports"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(3) > ul > li:nth-of-type(3) > button",
+   "page": "all",
+   "en": "DWR Care & Re-Proofing",
+   "ru": "DWR Care & Re-Proofing"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(4) > h4",
+   "page": "all",
+   "en": "Alpine Dispatch",
+   "ru": "Alpine Dispatch"
+  },
+  {
+   "k": "sel:#app-viewport > footer > div > div:nth-of-type(4) > p",
+   "page": "all",
+   "en": "Get early access to limited Chamonix Lab drops & 15% off your first kit.",
+   "ru": "Get early access to limited Chamonix Lab drops & 15% off your first kit."
+  },
+  {
+   "k": "sel:#aether-newsletter-form > button",
+   "page": "all",
+   "en": "Join",
+   "ru": "Join"
+  },
+  {
+   "k": "sel:#cart-drawer > div:nth-of-type(1) > div > h2",
+   "page": "all",
+   "en": "Your Alpine Bag",
+   "ru": "Your Alpine Bag"
+  },
+  {
+   "k": "sel:#cart-drawer > div:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "EXPRESS DISPATCH FROM CHAMONIX",
+   "ru": "EXPRESS DISPATCH FROM CHAMONIX"
+  },
+  {
+   "k": "sel:#shipping-status-text",
+   "page": "all",
+   "en": "✓ FREE EXPRESS ALPINE COURIER UNLOCKED",
+   "ru": "✓ FREE EXPRESS ALPINE COURIER UNLOCKED"
+  },
+  {
+   "k": "sel:#cart-drawer > div:nth-of-type(4) > form > button",
+   "page": "all",
+   "en": "Apply",
+   "ru": "Apply"
+  },
+  {
+   "k": "sel:#cart-drawer > div:nth-of-type(4) > div > div:nth-of-type(1) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Subtotal",
+   "ru": "Subtotal"
+  },
+  {
+   "k": "sel:#cart-discount-row > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Promo Discount (15%)",
+   "ru": "Promo Discount (15%)"
+  },
+  {
+   "k": "sel:#cart-drawer > div:nth-of-type(4) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "Total",
+   "ru": "Total"
+  },
+  {
+   "k": "sel:#cart-drawer > div:nth-of-type(4) > button",
+   "page": "all",
+   "en": "Instant Alpine Checkout →",
+   "ru": "Instant Alpine Checkout →"
+  },
+  {
+   "k": "sel:#wishlist-drawer > div:nth-of-type(1) > div > h2",
+   "page": "all",
+   "en": "Saved Gear",
+   "ru": "Saved Gear"
+  },
+  {
+   "k": "sel:#wishlist-drawer > div:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "YOUR EXPEDITION WISHLIST",
+   "ru": "YOUR EXPEDITION WISHLIST"
+  },
+  {
+   "k": "sel:#qv-spec",
+   "page": "all",
+   "en": "28K GORE-TEX®",
+   "ru": "28K GORE-TEX®"
+  },
+  {
+   "k": "sel:#qv-title",
+   "page": "all",
+   "en": "Product Name",
+   "ru": "Product Name"
+  },
+  {
+   "k": "sel:#qv-desc",
+   "page": "all",
+   "en": "Description",
+   "ru": "Description"
+  },
+  {
+   "k": "sel:#qv-add-btn",
+   "page": "all",
+   "en": "Add to Bag",
+   "ru": "Add to Bag"
+  },
+  {
+   "k": "sel:#quickview-modal > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)",
+   "page": "all",
+   "en": "Open Full 3D Configurator",
+   "ru": "Open Full 3D Configurator"
+  },
+  {
+   "k": "sel:#compare-modal > div:nth-of-type(1) > div > span",
+   "page": "all",
+   "en": "SIDE-BY-SIDE TELEMETRY",
+   "ru": "SIDE-BY-SIDE TELEMETRY"
+  },
+  {
+   "k": "sel:#compare-modal > div:nth-of-type(1) > div > h3",
+   "page": "all",
+   "en": "Technical Spec Comparison Matrix",
+   "ru": "Technical Spec Comparison Matrix"
+  },
+  {
+   "k": "sel:#search-modal > div:nth-of-type(1) > button",
+   "page": "all",
+   "en": "ESC",
+   "ru": "ESC"
+  },
+  {
+   "k": "sel:#toast-message",
+   "page": "all",
+   "en": "Added to Alpine Bag",
+   "ru": "Added to Alpine Bag"
+  },
+  {
+   "k": "sel:#builder-toolbar > div > div:nth-of-type(1) > span:nth-of-type(1)@2",
+   "page": "all",
+   "en": "BADDY BUILDER READY",
+   "ru": "BADDY BUILDER READY"
+  },
+  {
+   "k": "sel:#app-viewport > div > div > span:nth-of-type(1)@0",
+   "page": "all",
+   "en": "FREE EXPRESS ALPINE COURIER ON ORDERS OVER $300 — USE CODE",
+   "ru": "FREE EXPRESS ALPINE COURIER ON ORDERS OVER $300 — USE CODE"
+  },
+  {
+   "k": "sel:#app-viewport > div > div > span:nth-of-type(1)@2",
+   "page": "all",
+   "en": "FOR 15% OFF",
+   "ru": "FOR 15% OFF"
+  },
+  {
+   "k": "sel:#app-viewport > div > div > span:nth-of-type(2)@2",
+   "page": "all",
+   "en": "CHAMONIX BASECAMP: -14°C / POWDER ALERT",
+   "ru": "CHAMONIX BASECAMP: -14°C / POWDER ALERT"
+  },
+  {
+   "k": "sel:#app-viewport > header > div:nth-of-type(1) > nav > button:nth-of-type(3)@0",
+   "page": "all",
+   "en": "Summit GTX Pro",
+   "ru": "Summit GTX Pro"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > h1@0",
+   "page": "all",
+   "en": "ENGINEERED FOR",
+   "ru": "ENGINEERED FOR"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(1) > div > div > div:nth-of-type(1) > h1@2",
+   "page": "all",
+   "en": "ALTITUDE.",
+   "ru": "ALTITUDE."
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1) > span@2",
+   "page": "all",
+   "en": "BIOMETRIC TELEMETRY ENGINE",
+   "ru": "BIOMETRIC TELEMETRY ENGINE"
+  },
+  {
+   "k": "sel:#page-home > section:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span@0",
+   "page": "all",
+   "en": "PINNED GEAR //",
+   "ru": "PINNED GEAR //"
+  },
+  {
+   "k": "sel:#page-catalog > div > div:nth-of-type(2) > div:nth-of-type(2) > div > span@0",
+   "page": "all",
+   "en": "Max:",
+   "ru": "Max:"
+  },
+  {
+   "k": "sel:#fit-finder-drawer > div:nth-of-type(2) > div:nth-of-type(1) > label@0",
+   "page": "all",
+   "en": "HEIGHT (CM):",
+   "ru": "HEIGHT (CM):"
+  },
+  {
+   "k": "sel:#fit-finder-drawer > div:nth-of-type(2) > div:nth-of-type(2) > label@0",
+   "page": "all",
+   "en": "WEIGHT (KG):",
+   "ru": "WEIGHT (KG):"
+  },
+  {
+   "k": "sel:#fit-finder-drawer > div:nth-of-type(3) > span@0",
+   "page": "all",
+   "en": "Recommended Alpine Fit:",
+   "ru": "Recommended Alpine Fit:"
+  },
+  {
+   "k": "txt:4-Layer",
+   "page": "all",
+   "en": "4-Layer",
+   "ru": "4-Layer"
+  },
+  {
+   "k": "txt:Extreme 4,000m Blizzard Expedition Kit",
+   "page": "all",
+   "en": "Extreme 4,000m Blizzard Expedition Kit",
+   "ru": "Extreme 4,000m Blizzard Expedition Kit"
+  },
+  {
+   "k": "txt:Glacier Expedition Parka",
+   "page": "all",
+   "en": "Glacier Expedition Parka",
+   "ru": "Glacier Expedition Parka"
+  },
+  {
+   "k": "txt:28K 3L + 850-FILL DOWN",
+   "page": "all",
+   "en": "28K 3L + 850-FILL DOWN",
+   "ru": "28K 3L + 850-FILL DOWN"
+  },
+  {
+   "k": "txt:28K GORE-TEX® · CORDURA® CUFFS",
+   "page": "all",
+   "en": "28K GORE-TEX® · CORDURA® CUFFS",
+   "ru": "28K GORE-TEX® · CORDURA® CUFFS"
+  },
+  {
+   "k": "txt:Ridge PrimaLoft® Jacket",
+   "page": "all",
+   "en": "Ridge PrimaLoft® Jacket",
+   "ru": "Ridge PrimaLoft® Jacket"
+  },
+  {
+   "k": "txt:PRIMALOFT® GOLD 100G · 340G",
+   "page": "all",
+   "en": "PRIMALOFT® GOLD 100G · 340G",
+   "ru": "PRIMALOFT® GOLD 100G · 340G"
+  },
+  {
+   "k": "txt:FLAGSHIP 3L",
+   "page": "all",
+   "en": "FLAGSHIP 3L",
+   "ru": "FLAGSHIP 3L"
+  },
+  {
+   "k": "txt:Quick View",
+   "page": "all",
+   "en": "Quick View",
+   "ru": "Quick View"
+  },
+  {
+   "k": "txt:28K GORE-TEX® PRO · 490G",
+   "page": "all",
+   "en": "28K GORE-TEX® PRO · 490G",
+   "ru": "28K GORE-TEX® PRO · 490G"
+  },
+  {
+   "k": "txt:Only 3 left in M",
+   "page": "all",
+   "en": "Only 3 left in M",
+   "ru": "Only 3 left in M"
+  },
+  {
+   "k": "txt:+ Add to Bag",
+   "page": "all",
+   "en": "+ Add to Bag",
+   "ru": "+ Add to Bag"
+  },
+  {
+   "k": "txt:BESTSELLER",
+   "page": "all",
+   "en": "BESTSELLER",
+   "ru": "BESTSELLER"
+  },
+  {
+   "k": "txt:In Stock · Free Express",
+   "page": "all",
+   "en": "In Stock · Free Express",
+   "ru": "In Stock · Free Express"
+  },
+  {
+   "k": "txt:SUB-ZERO CORE",
+   "page": "all",
+   "en": "SUB-ZERO CORE",
+   "ru": "SUB-ZERO CORE"
+  },
+  {
+   "k": "txt:Only 2 left in L",
+   "page": "all",
+   "en": "Only 2 left in L",
+   "ru": "Only 2 left in L"
+  },
+  {
+   "k": "txt:18.5 MICRON",
+   "page": "all",
+   "en": "18.5 MICRON",
+   "ru": "18.5 MICRON"
+  },
+  {
+   "k": "txt:MERINO GRID · ODOR-FREE",
+   "page": "all",
+   "en": "MERINO GRID · ODOR-FREE",
+   "ru": "MERINO GRID · ODOR-FREE"
+  },
+  {
+   "k": "txt:Restocked",
+   "page": "all",
+   "en": "Restocked",
+   "ru": "Restocked"
+  },
+  {
+   "k": "txt:Compare",
+   "page": "all",
+   "en": "Compare",
+   "ru": "Compare"
+  },
+  {
+   "k": "txt:ZEISS® OPTICS",
+   "page": "all",
+   "en": "ZEISS® OPTICS",
+   "ru": "ZEISS® OPTICS"
+  },
+  {
+   "k": "txt:MAGNETIC LENS · 100% UV",
+   "page": "all",
+   "en": "MAGNETIC LENS · 100% UV",
+   "ru": "MAGNETIC LENS · 100% UV"
+  },
+  {
+   "k": "txt:Includes Spare Lens",
+   "page": "all",
+   "en": "Includes Spare Lens",
+   "ru": "Includes Spare Lens"
+  },
+  {
+   "k": "txt:Carbon Toric Alpine Goggles",
+   "page": "all",
+   "en": "Carbon Toric Alpine Goggles",
+   "ru": "Carbon Toric Alpine Goggles"
+  },
+  {
+   "k": "txt:4,500M RATED",
+   "page": "all",
+   "en": "4,500M RATED",
+   "ru": "4,500M RATED"
+  },
+  {
+   "k": "txt:Limited Lab Drop",
+   "page": "all",
+   "en": "Limited Lab Drop",
+   "ru": "Limited Lab Drop"
+  },
+  {
+   "k": "txt:DYNEEMA®",
+   "page": "all",
+   "en": "DYNEEMA®",
+   "ru": "DYNEEMA®"
+  },
+  {
+   "k": "txt:28L · A-FRAME SKI CARRY",
+   "page": "all",
+   "en": "28L · A-FRAME SKI CARRY",
+   "ru": "28L · A-FRAME SKI CARRY"
+  },
+  {
+   "k": "txt:In Stock",
+   "page": "all",
+   "en": "In Stock",
+   "ru": "In Stock"
+  },
+  {
+   "k": "txt:Altitude Avy Pack 28L",
+   "page": "all",
+   "en": "Altitude Avy Pack 28L",
+   "ru": "Altitude Avy Pack 28L"
+  },
+  {
+   "k": "txt:GORE-TEX® + GOATSKIN",
+   "page": "all",
+   "en": "GORE-TEX® + GOATSKIN",
+   "ru": "GORE-TEX® + GOATSKIN"
+  },
+  {
+   "k": "txt:-25°C RATED · TOUCH LINER",
+   "page": "all",
+   "en": "-25°C RATED · TOUCH LINER",
+   "ru": "-25°C RATED · TOUCH LINER"
+  },
+  {
+   "k": "txt:Only 4 left",
+   "page": "all",
+   "en": "Only 4 left",
+   "ru": "Only 4 left"
+  },
+  {
+   "k": "txt:Storm 3-in-1 Gauntlet Gloves",
+   "page": "all",
+   "en": "Storm 3-in-1 Gauntlet Gloves",
+   "ru": "Storm 3-in-1 Gauntlet Gloves"
+  },
+  {
+   "k": "txt:Volt/Violet · Size M",
+   "page": "all",
+   "en": "Volt/Violet · Size M",
+   "ru": "Volt/Violet · Size M"
+  },
+  {
+   "k": "txt:Zeiss® Sonar · One Size",
+   "page": "all",
+   "en": "Zeiss® Sonar · One Size",
+   "ru": "Zeiss® Sonar · One Size"
+  },
+  {
+   "k": "txt:Move to Bag",
+   "page": "all",
+   "en": "Move to Bag",
+   "ru": "Move to Bag"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "storm",
+  "lookbook",
+  "ridge",
+  "gear",
+  "camp",
+  "detail"
+ ],
+ "colors": [
+  {
+   "var": "--ap-obsidian",
+   "value": "#0F172A"
+  },
+  {
+   "var": "--ap-surface",
+   "value": "#1E293B"
+  },
+  {
+   "var": "--ap-ice",
+   "value": "#F8FAFC"
+  },
+  {
+   "var": "--ap-violet",
+   "value": "#7C3AED"
+  },
+  {
+   "var": "--ap-lime",
+   "value": "#CCFF00"
+  },
+  {
+   "var": "--ap-muted",
+   "value": "#94A3B8"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "catalog",
+   "en": "Catalog",
+   "ru": "Catalog"
+  },
+  {
+   "id": "product",
+   "en": "Product",
+   "ru": "Product"
+  },
+  {
+   "id": "tech",
+   "en": "Tech",
+   "ru": "Tech"
+  },
+  {
+   "id": "journal",
+   "en": "Journal",
+   "ru": "Journal"
+  }
+ ]
+}
