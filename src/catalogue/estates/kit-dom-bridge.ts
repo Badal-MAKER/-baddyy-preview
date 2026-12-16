@@ -84,11 +84,31 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
         }
       }
 
-      // 2. Apply selector-based text overrides (sel:<css-selector>, or sel:<css-selector>@<n> = the n-th child text node
-      //    of an element that mixes text and markup) for templates without data-i18n
+      // 2. Apply selector-based overrides:
+      //    - sel:<css> or sel:<css>@<n> (textContent or n-th child text node)
+      //    - ph:<css> (input/textarea placeholder attribute)
+      //    - aria:<css> (aria-label attribute)
       var keys = Object.keys(texts);
       for (var k = 0; k < keys.length; k++) {
         var tk = keys[k];
+        if (tk.indexOf('ph:') === 0) {
+          var valPh = pickText(texts[tk], lang);
+          if (valPh === null) continue;
+          try {
+            var phTarget = root.querySelector(tk.slice(3));
+            if (phTarget && phTarget.getAttribute('placeholder') !== valPh) phTarget.setAttribute('placeholder', valPh);
+          } catch (e) {}
+          continue;
+        }
+        if (tk.indexOf('aria:') === 0) {
+          var valAria = pickText(texts[tk], lang);
+          if (valAria === null) continue;
+          try {
+            var ariaTarget = root.querySelector(tk.slice(5));
+            if (ariaTarget && ariaTarget.getAttribute('aria-label') !== valAria) ariaTarget.setAttribute('aria-label', valAria);
+          } catch (e) {}
+          continue;
+        }
         if (tk.indexOf('sel:') !== 0) continue;
         var valSel = pickText(texts[tk], lang);
         if (valSel === null) continue;

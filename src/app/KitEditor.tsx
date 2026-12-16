@@ -86,12 +86,21 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
   const options = useMemo(() => codeOptions(manifest.content), [manifest]);
   const id = section.variant;
 
-  // A text or photo picked on the canvas opens its tab (the field is then scrolled into view by the Inspector).
+  // A text or photo picked on the canvas opens its tab and scrolls the matching field into view.
   useEffect(() => {
+    const scrollToField = (path: string) => {
+      requestAnimationFrame(() => {
+        const el = document.querySelector(`[data-wb-path="${CSS.escape(path)}"]`);
+        if (!el) return;
+        const details = el.closest('details');
+        if (details && !details.open) details.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    };
     const open = (path: string | undefined) => {
       if (!path) return;
-      if (path.startsWith('kit.t.') || path.startsWith('kit.brand.')) { setTab('texts'); setQuery(''); setPage(''); }
-      if (path.startsWith('kit.photos.')) setTab('photos');
+      if (path.startsWith('kit.t.') || path.startsWith('kit.brand.')) { setTab('texts'); setQuery(''); setPage(''); scrollToField(path); }
+      if (path.startsWith('kit.photos.')) { setTab('photos'); scrollToField(path); }
     };
     const f = peekFocus(); if (f?.panel === 'inspector') open(f.path);
     const onFocus = (e: Event) => { const d = (e as CustomEvent<{ panel: string; path?: string }>).detail; if (d?.panel === 'inspector') open(d.path); };
