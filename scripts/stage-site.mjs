@@ -33,8 +33,15 @@ export function stageSite({ root, main, out, clean = true }) {
   // before the checks call template.build() directly.
   writeFileSync(join(out, 'assets/index-BIh05mbW.js'), `export * from './${core}';\nimport { ensurePhotos } from './${core}';\nawait ensurePhotos();\n`);
   writeFileSync(join(out, 'assets/Editor-DXPfCzpz.js'), `import { archiveForTest as Gr, updateForTest as Jr } from './${core}';\n`);
+  // Stable unhashed shims for main's checks/*-check.mjs so hash rotation never breaks CI.
+  mkdirSync(join(out, 'assets/compat'), { recursive: true });
+  const distAssets = readdirSync(join(dist, 'assets'));
+  const buildChunk = distAssets.find((file) => /^build-[\w-]+\.js$/.test(file));
+  if (buildChunk) writeFileSync(join(out, 'assets/compat/build.js'), `export * from '../${buildChunk}';\n`);
+  const hooksChunk = distAssets.find((file) => /^hooks-api-[\w-]+\.js$/.test(file));
+  if (hooksChunk) writeFileSync(join(out, 'assets/compat/hooks-api.js'), `export * from '../${hooksChunk}';\n`);
   for (const name of ['workspace-export', 'project-archive', 'project-state']) {
-    const chunk = readdirSync(join(dist, 'assets')).find((file) => new RegExp(`^${name}-[\\w-]+\\.js$`).test(file));
+    const chunk = distAssets.find((file) => new RegExp(`^${name}-[\\w-]+\\.js$`).test(file));
     if (!chunk) throw new Error(`dist/assets/${name}-*.js not found`);
     writeFileSync(join(out, 'assets/catalogue-2026', name + '.js'), `export * from '../${chunk}';\n`);
   }
@@ -48,7 +55,9 @@ export function stageSite({ root, main, out, clean = true }) {
     // Only this request pattern differs (release-smoke aborts it to test the startup fallback).
     // After a publish main's checks already name an earlier hashed entry; point that at this build's entry too.
     let code = bytes.toString('utf8').replaceAll('**/assets/catalogue-2026/start.js*', `**/assets/${entry}`)
-      .replace(/\*\*\/assets\/index-[\w-]+\.js/g, `**/assets/${entry}`);
+      .replace(/\*\*\/assets\/index-[\w-]+\.js/g, `**/assets/${entry}`)
+      .replace(/\.\.\/assets\/build-[\w-]+\.js/g, '../assets/compat/build.js')
+      .replace(/\.\.\/assets\/hooks-api-[\w-]+\.js/g, '../assets/compat/hooks-api.js');
     // Adapt the published fixtures to the current release while preserving the legacy fingerprint.
     code = code.replaceAll(/All (?:26[4-9]|27[0-9]|28[0-9]) templates/g, `All ${CATALOGUE_COUNT} templates`)
       .replaceAll(/1–6 of (?:26[4-9]|27[0-9]|28[0-9])/g, `1–6 of ${CATALOGUE_COUNT}`)
