@@ -143,6 +143,17 @@ describe.each(sprint2aIds.map((id) => [id] as const))('Sprint 2A Kit estate: %s'
     for (const p of manifest.photos) expect(hints.photos?.[p], p).toBeTruthy();
   });
 
+  it('unedited export is zero-diff (no __KIT / DOM bridge), while editable preview includes them', () => {
+    const site = build(id);
+    const uneditedHtml = renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' });
+    expect(uneditedHtml).not.toContain('window.__KIT=');
+    expect(uneditedHtml).not.toContain('obs.disconnect()');
+
+    const preview = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'en', editable: true });
+    expect(preview).toContain('window.__KIT=');
+    expect(preview).toContain('obs.disconnect()');
+  });
+
   it('edits round-trip into preview, HTML and PHP export with guarded DOM bridge', () => {
     const site = build(id);
     const sec = site.pages[0]!.sections[0]!;

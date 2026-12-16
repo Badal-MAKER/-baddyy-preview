@@ -38,9 +38,10 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
   const defaultColors = ESTATES[id as EstateId]?.colors;
   return function renderEstateSection(section: Section, ctx: RenderCtx): VNode {
     const { style, body } = ctx.locale === 'ru' ? parts.ru : parts.en;
+    const state = kit ? kitState(section.props) : null;
     // Kit templates: the owner's edits (texts, content, photos, colours, hidden pages) + global Theme overrides.
-    const edits = kit
-      ? kitRuntime(kit.manifest, kit.hints, kitState(section.props), {
+    const edits = kit && state
+      ? kitRuntime(kit.manifest, kit.hints, state, {
           lang: ctx.locale === 'ru' ? 'ru' : 'en',
           edit: ctx.editable ? section.id : undefined,
           asset: (p) => ctx.asset(p),
@@ -49,6 +50,16 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
           rootId: id,
         })
       : null;
+    const hasDomEdits = Boolean(
+      state &&
+        (Object.keys(state.t ?? {}).length ||
+          Object.keys(state.d ?? {}).length ||
+          Object.keys(state.photos ?? {}).length ||
+          Object.keys(state.colors ?? {}).length ||
+          (state.hidden ?? []).some((p) => p !== 'home') ||
+          edits?.css),
+    );
+    const emitKitScripts = Boolean(edits && (!kit?.hints.domBridge || ctx.editable || hasDomEdits));
     const oneLanguage = kit && ctx.site.meta.locales.filter((l) => l === 'en' || l === 'ru').length < 2 ? '[data-lang-to]{display:none!important}' : '';
     const photos = previewPhotos(id, photoKeys, ctx, photoExt);
     const lead = ctx.lead(formId);
@@ -60,10 +71,10 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
       photos.script ? el('script', {}, [trusted(photos.script)]) : null,
       style ? el('style', {}, [trusted(photos.resolve(style))]) : null,
       extraCss ? el('style', {}, [trusted(extraCss)]) : null,
-      edits ? el('script', {}, [trusted(edits.script)]) : null,
+      emitKitScripts && edits ? el('script', {}, [trusted(edits.script)]) : null,
       el('script', {}, [trusted(leadClient)]),
       trusted(photos.resolve(markup)),
-      edits && kit?.hints.domBridge ? el('script', {}, [trusted(KIT_DOM_BRIDGE)]) : null,
+      emitKitScripts && kit?.hints.domBridge ? el('script', {}, [trusted(KIT_DOM_BRIDGE)]) : null,
     ]) as VNode;
   };
 }
