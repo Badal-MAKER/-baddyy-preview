@@ -4,10 +4,7 @@
  * Legacy store templates (field-standard, forgefield, object-mobile, prism-beauty) now support the
  * Theme panel via src/catalogue/legacy/theme-bridge.ts and are excluded from this set.
  */
-export const OWN_DESIGN: ReadonlySet<string> = new Set([
-  'pop-arcade-studio',
-  'orbit-pulse-explorer',
-  'vortex-labs',
+export const PREVIEW_ONLY_TEMPLATES: ReadonlySet<string> = new Set([
   'arcline',
   'aurelia-medical',
   'forma-homes',
@@ -20,4 +17,12 @@ export const OWN_DESIGN: ReadonlySet<string> = new Set([
   'neo-labs',
   'vibe-cart',
   'botanical-alchemy',
+  'archive-objects',
+]);
+
+export const OWN_DESIGN: ReadonlySet<string> = new Set([
+  'pop-arcade-studio',
+  'orbit-pulse-explorer',
+  'vortex-labs',
+  ...PREVIEW_ONLY_TEMPLATES,
 ]);
