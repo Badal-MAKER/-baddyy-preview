@@ -4,6 +4,7 @@ import { runFieldStandard } from './browser.js';
 import { fieldCSS } from './styles.js';
 import { fieldPhotos } from './photos.js';
 import { ru } from './ru.js';
+import { withLegacyThemeStyle } from '../theme-bridge.js';
 
 export const fieldScript='(() => {const run=('+runFieldStandard.toString()+');if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();})();';
 const id='field-standard';
@@ -51,7 +52,7 @@ export function registerFieldStandard(core) {
   if(catalogue.some(entry=>entry.id===id))return;
   const original=renderers.hero;
   const render=makeFieldRenderer(h,raw,fieldCSS,lead.withClient(fieldScript));
-  renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):original(section,ctx);
+  renderers.hero=(section,ctx)=>section.variant===id?withLegacyThemeStyle(render(section,ctx),h,raw,id,ctx?.site?.theme):original(section,ctx);
   sections.hero.variants.push(id);
   sections.hero.fields.push(
     {key:'fieldItem',label:{en:'Linked collection record slug',ru:'Slug связанной записи'},kind:'text',variants:[id]},
