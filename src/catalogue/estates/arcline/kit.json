@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "texts": [
+    {
+      "k": "sel:#hero-kicker",
+      "page": "home",
+      "en": "Our own manufacturing",
+      "ru": "Собственное производство"
+    },
+    {
+      "k": "sel:#hero-title",
+      "page": "home",
+      "en": "Lead times nobody else can match",
+      "ru": "Сроки поставки, которых нет у других"
+    },
+    {
+      "k": "sel:#hero-text",
+      "page": "home",
+      "en": "We draw, insulate and ship the copper ourselves. Send a request and get an answer within 30 minutes.",
+      "ru": "Катаем, изолируем и отгружаем медь сами. Ответим на запрос за 30 минут."
+    },
+    {
+      "k": "sel:header a[href=\"#/products\"]",
+      "page": "all",
+      "en": "Catalogue",
+      "ru": "В каталог"
+    },
+    {
+      "k": "sel:header a[href=\"#/industries\"]",
+      "page": "all",
+      "en": "Industries",
+      "ru": "Отрасли"
+    },
+    {
+      "k": "sel:header a[href=\"#/custom\"]",
+      "page": "all",
+      "en": "Made to order",
+      "ru": "Конфигуратор"
+    },
+    {
+      "k": "sel:header a[href=\"#/copper\"]",
+      "page": "all",
+      "en": "Copper price",
+      "ru": "Следить за ценой меди"
+    },
+    {
+      "k": "sel:header a[href=\"#/tools\"]",
+      "page": "all",
+      "en": "Calculators",
+      "ru": "Калькуляторы"
+    },
+    {
+      "k": "sel:header a[href=\"#/insights\"]",
+      "page": "all",
+      "en": "Insights",
+      "ru": "Статьи"
+    },
+    {
+      "k": "sel:header a[href=\"#/about\"]",
+      "page": "all",
+      "en": "About",
+      "ru": "О компании"
+    },
+    {
+      "k": "sel:header a[href=\"#/careers\"]",
+      "page": "all",
+      "en": "Careers",
+      "ru": "Открытые вакансии"
+    },
+    {
+      "k": "sel:header a[href=\"#/quote\"]",
+      "page": "all",
+      "en": "Get a quote",
+      "ru": "Задать вопрос инженеру"
+    },
+    {
+      "k": "sel:header a[href=\"#/news\"]",
+      "page": "all",
+      "en": "News",
+      "ru": "Все новости"
+    },
+    {
+      "k": "sel:header a[href=\"#/faq\"]",
+      "page": "all",
+      "en": "FAQ",
+      "ru": "Вопросы"
+    },
+    {
+      "k": "sel:header a[href=\"#/contacts\"]",
+      "page": "all",
+      "en": "Contact",
+      "ru": "Позвонить"
+    },
+    {
+      "k": "sel:header a[href=\"#/home\"]",
+      "page": "all",
+      "en": "Back to home",
+      "ru": "На главную"
+    },
+    {
+      "k": "sel:#reset",
+      "page": "home",
+      "en": "Reset filters",
+      "ru": "Сбросить фильтры"
+    },
+    {
+      "k": "sel:#c-len-out",
+      "page": "home",
+      "en": "300 m",
+      "ru": "300 м"
+    },
+    {
+      "k": "sel:#c-share",
+      "page": "home",
+      "en": "Copy configuration",
+      "ru": "Скопировать конфигурацию"
+    },
+    {
+      "k": "sel:#cu-refresh",
+      "page": "home",
+      "en": "Refresh",
+      "ru": "Обновить"
+    },
+    {
+      "k": "sel:#drop-name",
+      "page": "home",
+      "en": "PDF, XLSX, DWG up to 10 MB",
+      "ru": "PDF, XLSX, DWG до 10 МБ"
+    },
+    {
+      "k": "sel:#to-jobs",
+      "page": "home",
+      "en": "See open positions",
+      "ru": "Смотреть вакансии"
+    },
+    {
+      "k": "sel:#share",
+      "page": "home",
+      "en": "Share",
+      "ru": "Поделиться"
+    }
+  ],
+  "content": {},
+  "photos": [
+    "hero",
+    "industrial",
+    "lab",
+    "pipeline",
+    "solar",
+    "spools",
+    "strands",
+    "team",
+    "utility",
+    "warehouse"
+  ],
+  "colors": [
+    {
+      "var": "--graphite",
+      "value": "#16191D"
+    },
+    {
+      "var": "--copper",
+      "value": "#D0743C"
+    },
+    {
+      "var": "--fog",
+      "value": "#EEF0EE"
+    },
+    {
+      "var": "--steel",
+      "value": "#8B939B"
+    },
+    {
+      "var": "--paper",
+      "value": "#FFFFFF"
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "en": "Home",
+      "ru": "Главная"
+    },
+    {
+      "id": "products",
+      "en": "Catalogue",
+      "ru": "Каталог"
+    },
+    {
+      "id": "industries",
+      "en": "Industries",
+      "ru": "Отрасли"
+    },
+    {
+      "id": "custom",
+      "en": "Made to order",
+      "ru": "Под заказ"
+    },
+    {
+      "id": "copper",
+      "en": "Copper price",
+      "ru": "Цена меди"
+    },
+    {
+      "id": "tools",
+      "en": "Calculators",
+      "ru": "Калькуляторы"
+    },
+    {
+      "id": "quote",
+      "en": "Get a quote",
+      "ru": "Котировка"
+    },
+    {
+      "id": "insights",
+      "en": "Insights",
+      "ru": "Аналитика"
+    },
+    {
+      "id": "news",
+      "en": "News",
+      "ru": "Новости"
+    },
+    {
+      "id": "about",
+      "en": "About",
+      "ru": "О заводе"
+    },
+    {
+      "id": "careers",
+      "en": "Careers",
+      "ru": "Карьера"
+    },
+    {
+      "id": "faq",
+      "en": "FAQ",
+      "ru": "Вопросы"
+    },
+    {
+      "id": "contacts",
+      "en": "Contacts",
+      "ru": "Контакты"
+    }
+  ]
+}

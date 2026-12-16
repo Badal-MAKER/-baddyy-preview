@@ -4,7 +4,7 @@
  * function keeps working. Changes are stored as overrides in the section's `props.kit` (see catalogue/estates/kit.ts).
  */
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { findSection, updateSection, type Section } from '../core';
+import { findSection, THEME_PRESETS, updateSection, type ColorTokens, type Section } from '../core';
 import { isL, isObj, kitColors, kitOver, kitBrand, kitProgress, kitRename, kitState, type KitHints, type KitManifest, type KitState, type LText } from '../catalogue/estates/kit';
 import { FOCUS_EVENT, PEEK_EVENT, peekFocus } from './focus';
 import { ImageField } from './Inspector';
@@ -110,7 +110,15 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
   };
 
   const progress = kitProgress(manifest, state);
-  const tabs: [Tab, string][] = [['texts', T('Тексты', 'Texts')], ['data', T('Меню и цены', 'Menu & prices')], ['photos', T('Фото', 'Photos')], ['colors', T('Цвета', 'Colours')], ['pages', T('Страницы', 'Pages')]];
+  const hasData = Object.keys(manifest.content).length > 0;
+  const hasPages = manifest.pages.some((p) => p.id !== 'home');
+  const tabs: [Tab, string][] = [
+    ['texts', T('Тексты', 'Texts')],
+    ...(hasData ? ([['data', T('Меню и цены', 'Menu & prices')]] as [Tab, string][]) : []),
+    ['photos', T('Фото', 'Photos')],
+    ['colors', T('Цвета', 'Colours')],
+    ...(hasPages ? ([['pages', T('Страницы', 'Pages')]] as [Tab, string][]) : []),
+  ];
 
   // ---------------- texts ----------------
   const textValue = (k: string, def: string) => { const o = state.t?.[k]; return (o && (o[loc] ?? (typeof o === 'string' ? o : undefined))) ?? def; };
@@ -151,7 +159,7 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
     if (typeof value === 'boolean') return <label className="mb-3 flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={value} onChange={(e) => onChange(e.target.checked)} />{label}</label>;
     if (typeof value === 'number') return <Field label={label}>{(fid) => <Input id={fid} key={value} type="number" defaultValue={value} step="any" onBlur={(e) => { const x = Number(e.target.value); if (e.target.value !== '' && Number.isFinite(x) && x !== value) onChange(x); }} />}</Field>;
     if (typeof value === 'string' && value.startsWith('@img:')) {
-      return <Field label={label} hint={T('Само фото меняется во вкладке «Фото».', 'The photo itself is changed in the Photos tab.')}>{(fid) => <Select id={fid} value={value.slice(5).replace(/\.webp$/, '')} onChange={(e) => onChange(`@img:${e.target.value}.webp`)}>{manifest.photos.map((p) => <option key={p} value={p}>{p}</option>)}</Select>}</Field>;
+      return <Field label={label} hint={T('Само фото меняется во вкладке «Фото».', 'The photo itself is changed in the Photos tab.')}>{(fid) => <Select id={fid} value={value.slice(5).replace(/\.(?:webp|jpg)$/, '')} onChange={(e) => onChange(`@img:${e.target.value}.${hints.photoExt ?? 'webp'}`)}>{manifest.photos.map((p) => <option key={p} value={p}>{p}</option>)}</Select>}</Field>;
     }
     if (typeof value === 'string' && options.get(n) && /^[a-z][a-z0-9-]*$/.test(value)) {
       return <Field label={label}>{(fid) => <Select id={fid} value={value} onChange={(e) => onChange(e.target.value)}>{[...options.get(n)!].map((c) => <option key={c} value={c}>{P(hints.codes[c], c)}</option>)}</Select>}</Field>;
@@ -177,7 +185,7 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
           </fieldset>
         );
       }
-      const fixed = hints.fixed.some((p) => matches(p, n));
+      const fixed = !pro || hints.fixed.some((p) => matches(p, n));
       const objects = value.some((x) => isObj(x) && !isL(x));
       return (
         <div className={cls(depth > 0 && 'mb-3 rounded-lg border border-slate-800 p-2')}>
@@ -230,23 +238,27 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
 
       {tab === 'texts' ? (
         <div className="px-4 py-3">
-          <div className="mb-3 rounded-lg bg-slate-900/60 p-2 ring-1 ring-slate-800">
-            {(['name', 'kanji'] as const).filter((f) => f === 'name' || (manifest.content.brand as Record<string, unknown> | undefined)?.kanji).map((f) => {
-              const v = kitBrand(manifest, state, f);
-              return (
-                <Field key={f} label={f === 'name' ? T('Название заведения', 'Venue name') : T('Знак (иероглиф)', 'Sign (character)')} path={`kit.brand.${f}`}
-                  hint={f === 'name' ? T('Меняется сразу везде: заголовок, шапка, подвал, чеки и письма.', 'Changes everywhere at once: heading, header, footer, receipts and messages.') : undefined}>
-                  {(fid) => <Input id={fid} key={v} defaultValue={v} maxLength={f === 'name' ? 40 : 4} onBlur={(e) => { const x = e.target.value.trim(); if (x && x !== v) save((k) => kitRename(manifest, hints, k, x, f)); }} onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }} />}
-                </Field>
-              );
-            })}
-          </div>
+          {isObj(manifest.content.brand) ? (
+            <div className="mb-3 rounded-lg bg-slate-900/60 p-2 ring-1 ring-slate-800">
+              {(['name', 'kanji'] as const).filter((f) => f === 'name' || (manifest.content.brand as Record<string, unknown> | undefined)?.kanji).map((f) => {
+                const v = kitBrand(manifest, state, f);
+                return (
+                  <Field key={f} label={f === 'name' ? T('Название заведения', 'Venue name') : T('Знак (иероглиф)', 'Sign (character)')} path={`kit.brand.${f}`}
+                    hint={f === 'name' ? T('Меняется сразу везде: заголовок, шапка, подвал, чеки и письма.', 'Changes everywhere at once: heading, header, footer, receipts and messages.') : undefined}>
+                    {(fid) => <Input id={fid} key={v} defaultValue={v} maxLength={f === 'name' ? 40 : 4} onBlur={(e) => { const x = e.target.value.trim(); if (x && x !== v) save((k) => kitRename(manifest, hints, k, x, f)); }} onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }} />}
+                  </Field>
+                );
+              })}
+            </div>
+          ) : null}
           <div className="mb-3 flex gap-2">
             <Input type="search" placeholder={T('Найти текст…', 'Find text…')} value={query} onChange={(e) => setQuery(e.target.value)} aria-label={T('Найти текст', 'Find text')} />
-            <Select value={page} onChange={(e) => setPage(e.target.value)} aria-label={T('Страница', 'Page')} className="max-w-[45%]">
-              <option value="">{T('Все страницы', 'All pages')}</option>
-              {pageIds.map((p) => <option key={p} value={p}>{P(hints.pages[p], p)}</option>)}
-            </Select>
+            {pageIds.length > 1 ? (
+              <Select value={page} onChange={(e) => setPage(e.target.value)} aria-label={T('Страница', 'Page')} className="max-w-[45%]">
+                <option value="">{T('Все страницы', 'All pages')}</option>
+                {pageIds.map((p) => <option key={p} value={p}>{P(hints.pages[p], p)}</option>)}
+              </Select>
+            ) : null}
           </div>
           {texts.length === 0 ? <p className="text-xs text-slate-400">{T('Ничего не найдено.', 'Nothing found.')}</p> : null}
           {[...byPage].map(([p, list]) => (
@@ -277,9 +289,13 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
         </div>
       ) : null}
 
-      {tab === 'data' ? (
+      {tab === 'data' && hasData ? (
         <div className="px-4 py-3">
-          <p className="mb-3 text-[11px] text-slate-400">{T('Позиции можно добавлять, удалять и переставлять. Цены, фильтры, корзина и счёт пересчитываются сами.', 'Items can be added, removed and reordered. Prices, filters, cart and bill update by themselves.')}</p>
+          <p className="mb-3 text-[11px] text-slate-400">
+            {pro
+              ? T('Позиции можно добавлять, удалять и переставлять. Цены, фильтры, корзина и счёт пересчитываются сами.', 'Items can be added, removed and reordered. Prices, filters, cart and bill update by themselves.')
+              : T('Редактируйте названия, цены и контакты. Добавление, удаление и перестановка позиций доступны в режиме «Гибкая настройка».', 'Edit names, prices and contacts. Adding, removing and reordering items is available in Flexible editing.')}
+          </p>
           {Object.keys(manifest.content).map((key) => (
             <details key={key} className="mb-2 rounded-lg ring-1 ring-slate-800">
               <summary className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-sm font-semibold text-slate-200">
@@ -297,7 +313,8 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
           <p className="mb-3 text-[11px] text-slate-400">{T('Каждое фото заменяется везде, где шаблон его показывает. Кадр подстраивается под блок.', 'Each photo is replaced everywhere the template shows it. The crop fits the block.')}</p>
           {manifest.photos.map((name) => {
             const own = state.photos?.[name];
-            const value = own ? { src: own.src, focus: own.focus, alt: {} } : { src: `/assets/img/${id}-${name}.webp`, alt: {} };
+            const ext = hints.photoExt ?? 'webp';
+            const value = own ? { src: own.src, focus: own.focus, alt: {} } : { src: `/assets/img/${id}-${name}.${ext}`, alt: {} };
             return (
               <ImageField key={name} label={P(hints.photos?.[name], name)} value={value} site={site} locale={locale} lang={lang} pro={pro} path={`kit.photos.${name}`}
                 reset={own ? T('Вернуть фото шаблона', 'Back to the template photo') : undefined}
@@ -315,26 +332,82 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
 
       {tab === 'colors' ? (
         <div className="px-4 py-3">
-          <p className="mb-3 text-[11px] text-slate-400">{T('Текст остаётся читаемым: если сочетание слишком бледное, цвет текста подправляется сам.', 'Text stays readable: if a pair is too pale, the text colour is adjusted by itself.')}</p>
-          {hints.colors.map((c) => {
-            const v = colorOf(c.var);
-            const adjusted = chosen[c.var] && effective[c.var] && effective[c.var] !== chosen[c.var]!.toUpperCase();
-            return (
-              <Field key={c.var} label={P(c.label)} hint={adjusted ? T('Подправлен для читаемости.', 'Adjusted for readability.') : undefined}>
-                {(fid) => (
-                  <div className="flex items-center gap-2">
-                    <input id={fid} type="color" className="h-9 w-14 rounded border border-slate-700 bg-slate-900" value={v} onChange={(e) => { const x = e.target.value.toUpperCase(); save((s) => ({ ...s, colors: { ...(s.colors ?? {}), [c.var]: x } })); }} />
-                    <span className="font-mono text-xs text-slate-400">{v}</span>
-                    {chosen[c.var] ? <Button size="sm" variant="ghost" onClick={() => save((s) => { const colors = { ...(s.colors ?? {}) }; delete colors[c.var]; return { ...s, colors }; })}>↺</Button> : null}
-                  </div>
-                )}
-              </Field>
-            );
-          })}
+          <p className="mb-3 text-[11px] text-slate-400">{T('Текст остаётся читаемым: если сочетание слишком бледное, цвет текста подправляется сам. Шрифты меняются во вкладке «Тема».', 'Text stays readable: if a pair is too pale, the text colour is adjusted automatically. Fonts can be changed in the Theme tab.')}</p>
+          {hints.themeMap ? (
+            <div className="mb-4">
+              <p className="mb-2 text-xs font-semibold text-slate-300">{T('Готовые палитры в 1 клик', 'One-click colour palettes')}</p>
+              <div className="grid grid-cols-2 gap-2">
+                {THEME_PRESETS.slice(0, 8).map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => {
+                      const nextColors: Record<string, string> = {};
+                      for (const [token, cssVar] of Object.entries(hints.themeMap!) as [keyof ColorTokens, string | undefined][]) {
+                        if (cssVar && preset.theme.colors[token]) nextColors[cssVar] = preset.theme.colors[token].toUpperCase();
+                      }
+                      save((s) => ({ ...s, colors: { ...(s.colors ?? {}), ...nextColors } }));
+                    }}
+                    className="rounded-xl p-2 text-left ring-1 ring-slate-800 transition hover:ring-indigo-400"
+                    style={{ background: preset.theme.colors.background }}
+                  >
+                    <span className="flex gap-1">
+                      {(['primary', 'secondary', 'accent', 'surface'] as const).map((c) => (
+                        <span key={c} className="h-4 w-4 rounded-full ring-1 ring-black/10" style={{ background: preset.theme.colors[c] }} />
+                      ))}
+                    </span>
+                    <span className="mt-1 block text-xs font-semibold" style={{ color: preset.theme.colors.text }}>{preset.label}</span>
+                  </button>
+                ))}
+              </div>
+              {Object.keys(chosen).length > 0 ? (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="mt-2.5 w-full"
+                  onClick={() => {
+                    save((s) => {
+                      const next = { ...s };
+                      delete next.colors;
+                      return next;
+                    });
+                    toast(T('Цвета сброшены к оригиналу шаблона. Вернуть — ↶.', 'Colours reset to template default. Undo with ↶.'));
+                  }}
+                >
+                  {T('Сбросить цвета шаблона', 'Reset template colours')}
+                </Button>
+              ) : null}
+            </div>
+          ) : null}
+
+          {pro ? (
+            <>
+              <p className="mb-2 text-xs font-semibold text-slate-300">{T('Точная настройка каждого цвета (Про)', 'Individual colour tokens (Pro)')}</p>
+              {hints.colors.map((c) => {
+                const v = colorOf(c.var);
+                const adjusted = chosen[c.var] && effective[c.var] && effective[c.var] !== chosen[c.var]!.toUpperCase();
+                return (
+                  <Field key={c.var} label={P(c.label)} hint={adjusted ? T('Подправлен для читаемости.', 'Adjusted for readability.') : undefined}>
+                    {(fid) => (
+                      <div className="flex items-center gap-2">
+                        <input id={fid} type="color" className="h-9 w-12 shrink-0 rounded border border-slate-700 bg-slate-900" value={v} onChange={(e) => { const x = e.target.value.toUpperCase(); save((s) => ({ ...s, colors: { ...(s.colors ?? {}), [c.var]: x } })); }} />
+                        <Input aria-label={`${c.var} hex`} value={v} onChange={(e) => { const x = e.target.value.trim().toUpperCase(); if (/^#[0-9A-F]{6}$/.test(x)) save((s) => ({ ...s, colors: { ...(s.colors ?? {}), [c.var]: x } })); }} />
+                        {chosen[c.var] ? <Button size="sm" variant="ghost" aria-label={T('Сбросить цвет', 'Reset colour')} onClick={() => save((s) => { const colors = { ...(s.colors ?? {}) }; delete colors[c.var]; return { ...s, colors }; })}>↺</Button> : null}
+                      </div>
+                    )}
+                  </Field>
+                );
+              })}
+            </>
+          ) : (
+            <p className="rounded-lg bg-slate-900/60 p-2.5 text-[11px] text-slate-400 ring-1 ring-slate-800">
+              {T('Точные hex-пикеры каждого цвета доступны в режиме «Гибкая настройка» вверху. Уже выбранные цвета при переключении режима сохраняются.', 'Exact hex pickers for each colour are available in Flexible editing at the top. Switching modes keeps all your colour choices.')}
+            </p>
+          )}
         </div>
       ) : null}
 
-      {tab === 'pages' ? (
+      {tab === 'pages' && hasPages ? (
         <div className="px-4 py-3">
           <p className="mb-3 text-[11px] text-slate-400">{T('Скрытая страница пропадает из меню и с кнопок, а её адрес ведёт на главную. Вернуть можно в любой момент.', 'A hidden page leaves the menu and the buttons, and its address leads home. You can bring it back any time.')}</p>
           {manifest.pages.filter((p) => p.id !== 'home').map((p) => {

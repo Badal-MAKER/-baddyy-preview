@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "texts": [
+    {
+      "k": "navHome",
+      "page": "all",
+      "en": "Home",
+      "ru": "Главная"
+    },
+    {
+      "k": "navStory",
+      "page": "all",
+      "en": "Our story",
+      "ru": "История"
+    },
+    {
+      "k": "navShop",
+      "page": "all",
+      "en": "Shop",
+      "ru": "Каталог"
+    },
+    {
+      "k": "navCart",
+      "page": "all",
+      "en": "Cart",
+      "ru": "Корзина"
+    },
+    {
+      "k": "heroEyebrow",
+      "page": "home",
+      "en": "MOROCCAN BLUE NILA RITUAL",
+      "ru": "МАРОККАНСКИЙ РИТУАЛ BLUE NILA"
+    },
+    {
+      "k": "heroTitle",
+      "page": "home",
+      "en": "You are luminous as you are.",
+      "ru": "Ты сияешь уже сейчас."
+    },
+    {
+      "k": "heroSub",
+      "page": "home",
+      "en": "Body care built around honest minimalism — pure botanical textures you'll actually keep using.",
+      "ru": "Честный минимализм в уходе за телом — чистые ботанические текстуры, которыми хочется пользоваться каждый день."
+    },
+    {
+      "k": "shopNow",
+      "page": "view-shop",
+      "en": "Shop now",
+      "ru": "В каталог"
+    },
+    {
+      "k": "scrollDown",
+      "page": "all",
+      "en": "Scroll down",
+      "ru": "Листайте вниз"
+    },
+    {
+      "k": "asideQuote",
+      "page": "all",
+      "en": "Some days are quick. Some aren't.",
+      "ru": "Одни дни быстрые. Другие — нет."
+    },
+    {
+      "k": "asideDesc",
+      "page": "all",
+      "en": "Formulas stripped of visual noise. Hover any piece to reveal its whipped Blue Nila texture.",
+      "ru": "Формулы без визуального шума. Наведите на карточку, чтобы увидеть взбитую текстуру Blue Nila."
+    },
+    {
+      "k": "exploreAll",
+      "page": "all",
+      "en": "Explore all 4 essentials →",
+      "ru": "Все 4 средства →"
+    },
+    {
+      "k": "nilaTag",
+      "page": "all",
+      "en": "CHEFCHAOUEN • PURE BOTANICAL",
+      "ru": "ШЕФШАУЭН • ЧИСТАЯ БОТАНИКА"
+    },
+    {
+      "k": "nilaHeading",
+      "page": "all",
+      "en": "A blue Moroccan beauty secret, refined for quiet mornings.",
+      "ru": "Голубой секрет марокканской красоты для тихого утра."
+    },
+    {
+      "k": "nilaBody",
+      "page": "all",
+      "en": "Harvested mineral indigo meets cold-pressed botanicals to calm, brighten, and hydrate without synthetic heaviness.",
+      "ru": "Минеральный индиго и масла холодного отжима успокаивают, выравнивают тон и увлажняют без тяжёлых силиконов."
+    },
+    {
+      "k": "learnMore",
+      "page": "all",
+      "en": "Learn more",
+      "ru": "Подробнее"
+    },
+    {
+      "k": "communityTitle",
+      "page": "all",
+      "en": "Quiet moments with Vela Nila",
+      "ru": "Тихие моменты с Vela Nila"
+    },
+    {
+      "k": "readStory",
+      "page": "all",
+      "en": "Read our story →",
+      "ru": "Читать историю →"
+    },
+    {
+      "k": "seeMore",
+      "page": "all",
+      "en": "See more",
+      "ru": "Смотреть всё"
+    },
+    {
+      "k": "shopEyebrow",
+      "page": "view-shop",
+      "en": "COLLECTION 01",
+      "ru": "КОЛЛЕКЦИЯ 01"
+    },
+    {
+      "k": "shopTitle",
+      "page": "view-shop",
+      "en": "Built for everyday use",
+      "ru": "Создано на каждый день"
+    },
+    {
+      "k": "shopHint",
+      "page": "view-shop",
+      "en": "Hover any card to reveal the macro texture.",
+      "ru": "Наведите на карточку для просмотра макро-текстуры."
+    },
+    {
+      "k": "storyTag",
+      "page": "view-story",
+      "en": "HONEST MINIMALISM",
+      "ru": "ЧЕСТНЫЙ МИНИМАЛИЗМ"
+    },
+    {
+      "k": "storyTitle",
+      "page": "view-story",
+      "en": "Less noise. More sky.",
+      "ru": "Меньше шума. Больше неба."
+    },
+    {
+      "k": "rootedLeft",
+      "page": "all",
+      "en": "Rooted in",
+      "ru": "Корнями из"
+    },
+    {
+      "k": "rootedRight",
+      "page": "all",
+      "en": "Morocco",
+      "ru": "Марокко"
+    },
+    {
+      "k": "splitSub",
+      "page": "all",
+      "en": "Inspired by Chefchaouen's cobalt walls and the calm minutes right after sunset.",
+      "ru": "Вдохновлено кобальтовыми стенами Шефшауэна и первыми минутами после заката."
+    },
+    {
+      "k": "orbitalQuote",
+      "page": "all",
+      "en": "Some rotate depending on weather or time.",
+      "ru": "Ритуалы меняются вслед за погодой и временем дня."
+    },
+    {
+      "k": "scenarioLabel",
+      "page": "all",
+      "en": "RITUAL SCENARIOS",
+      "ru": "СЦЕНАРИИ УХОДА"
+    },
+    {
+      "k": "faqTitle",
+      "page": "all",
+      "en": "Frequently asked questions",
+      "ru": "Частые вопросы"
+    },
+    {
+      "k": "legShipping",
+      "page": "all",
+      "en": "Shipping & returns",
+      "ru": "Доставка и возврат"
+    },
+    {
+      "k": "legPrivacy",
+      "page": "all",
+      "en": "Privacy policy",
+      "ru": "Политика конфиденциальности"
+    },
+    {
+      "k": "legTerms",
+      "page": "all",
+      "en": "Terms & conditions",
+      "ru": "Условия использования"
+    },
+    {
+      "k": "errSub",
+      "page": "all",
+      "en": "We couldn't find this page, but we found something better.",
+      "ru": "Эту страницу мы не нашли, но нашли кое-что лучше."
+    },
+    {
+      "k": "shopProducts",
+      "page": "view-shop",
+      "en": "Shop our products",
+      "ru": "Перейти в каталог"
+    },
+    {
+      "k": "footerTag",
+      "page": "all",
+      "en": "Quiet botanical skincare rooted in Morocco.",
+      "ru": "Спокойный ботанический уход родом из Марокко."
+    },
+    {
+      "k": "footerProd",
+      "page": "all",
+      "en": "Products",
+      "ru": "Продукты"
+    },
+    {
+      "k": "footerPages",
+      "page": "all",
+      "en": "Pages",
+      "ru": "Страницы"
+    },
+    {
+      "k": "footerContact",
+      "page": "all",
+      "en": "Contact",
+      "ru": "Контакты"
+    },
+    {
+      "k": "cartTitle",
+      "page": "all",
+      "en": "Your Cart",
+      "ru": "Корзина"
+    },
+    {
+      "k": "estTotal",
+      "page": "all",
+      "en": "Estimated total",
+      "ru": "Итого"
+    },
+    {
+      "k": "emailLabel",
+      "page": "all",
+      "en": "Email for order confirmation",
+      "ru": "Email для подтверждения заказа"
+    },
+    {
+      "k": "proceedWord",
+      "page": "all",
+      "en": "Proceed",
+      "ru": "Перейти"
+    },
+    {
+      "k": "toCheckout",
+      "page": "all",
+      "en": "to checkout",
+      "ru": "к оформлению"
+    }
+  ],
+  "content": {},
+  "photos": [
+    "hero-silk-skin",
+    "product-cream-jar",
+    "texture-blue-nila",
+    "story-morocco-mask"
+  ],
+  "colors": [
+    {
+      "var": "--persian",
+      "value": "#243DBE"
+    },
+    {
+      "var": "--cornflower",
+      "value": "#668AFF"
+    },
+    {
+      "var": "--lavender",
+      "value": "#BFC9FF"
+    },
+    {
+      "var": "--white",
+      "value": "#FFFFFF"
+    },
+    {
+      "var": "--grey",
+      "value": "#F2F2F2"
+    },
+    {
+      "var": "--black",
+      "value": "#000000"
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "en": "Home",
+      "ru": "Главная"
+    },
+    {
+      "id": "view-shop",
+      "en": "Shop",
+      "ru": "Каталог"
+    },
+    {
+      "id": "view-story",
+      "en": "Story",
+      "ru": "История"
+    },
+    {
+      "id": "view-legal",
+      "en": "Legal",
+      "ru": "Правовая информация"
+    }
+  ]
+}
