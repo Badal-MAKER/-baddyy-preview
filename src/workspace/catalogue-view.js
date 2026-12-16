@@ -11,6 +11,7 @@ import { ESTATES } from '../catalogue/estates/specs';
 import { pages as fieldPages } from '../catalogue/legacy/field-standard/catalogue.js';
 import { forgefieldPages } from '../catalogue/legacy/forgefield/template.js';
 import { WorkspaceMode, applyWorkspaceMode } from './workspace-mode.js';
+import { PREVIEW_ONLY_TEMPLATES } from '../app/own-design';
 import { morphOpen, morphSettle, morphHome } from './morph.js';
 import { previewMetadata as cataloguePreviews } from './preview-metadata.js';
 import { previewMetadata as agencyPreviews } from '../catalogue/legacy/agency/preview-metadata.js';
@@ -435,6 +436,9 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         const metadata = previewMetadata[template.id];
         const description = template.description[lang];
         const cover = storeCover(template.id, lang);
+        const isPreviewOnly = PREVIEW_ONLY_TEMPLATES.has(template.id);
+        const exportFormats = (Array.isArray(template.exports) && template.exports.length ? template.exports : ['html', 'php', 'next'])
+          .map(fmt => fmt === 'next' ? 'Next.js' : fmt.toUpperCase());
         return hs('li', {className:'baddyy-template-card', children:[
           metadata && h('img', {
             ...(cover || {src:thumbnail(template.id, lang),width:640,height:320}),
@@ -445,14 +449,27 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
             template.badge && h('p', {className:'baddyy-card-count', children:template.badge[lang]}),
             h('h3', {children:name}),
             route.catalogue && h('p', {className:'baddyy-card-desc', title:description, children:description}),
+            route.catalogue && hs('div', {
+              className:'baddyy-card-meta',
+              'aria-label':t('Доступный экспорт: ', 'Available export formats: ') + exportFormats.join(', '),
+              children:[
+                isPreviewOnly && h('span', {
+                  className:'baddyy-preview-badge',
+                  children:t('Интерактивное демо · только просмотр', 'Interactive demo · preview only')
+                }),
+                ...exportFormats.map(label => h('span', {className:'baddyy-export-badge', children:label}, label))
+              ]
+            }),
             route.catalogue && metadata && h('p', {className:'baddyy-card-count', children:t(
               new Intl.NumberFormat('ru').format(metadata.pages) + ' ' + ({one:'страница',few:'страницы',many:'страниц'}[new Intl.PluralRules('ru').select(metadata.pages)] || 'страниц'),
               metadata.pages + (metadata.pages === 1 ? ' page' : ' pages'))}),
             hs('div', {className:'baddyy-card-actions', children:[
               action(route.catalogue ? t('Смотреть демо', 'View demo') : t('Демо →', 'Demo →'), event => route.openDemo(template, event.currentTarget), {id:'demo-' + template.id,
                 className:'baddyy-demo-button', 'aria-label':t('Смотреть демо: ', 'View demo: ') + name}),
-              route.catalogue && action(t('В редактор', 'Use template'), () => useTemplate(template),
-                {'aria-label':t('Использовать шаблон: ', 'Use template: ') + name})
+              route.catalogue && action(
+                isPreviewOnly ? t('Открыть проект', 'Open project') : t('В редактор', 'Use template'),
+                () => useTemplate(template),
+                {'aria-label':(isPreviewOnly ? t('Открыть проект (только просмотр): ', 'Open project (preview only): ') : t('Использовать шаблон: ', 'Use template: ')) + name})
             ]})
           ]})
         ]}, template.id);

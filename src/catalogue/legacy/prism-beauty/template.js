@@ -3,6 +3,7 @@ import {css} from './styles.js';
 import {makeRenderer} from './render.js';
 import {runPrism} from './browser.js';
 import {photos} from './photos.js';
+import { withLegacyThemeStyle } from '../theme-bridge.js';
 
 export const script='(()=>{const run=('+runPrism.toString()+');if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();})();';
 const photoPath=key=>'/assets/img/prism-'+key+'.webp';
@@ -47,7 +48,7 @@ export function registerPrism(core){
   if(catalogue.some(entry=>entry.id===id))return;
   const original=renderers.hero;
   const render=makeRenderer(h,raw,css,script);
-  renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):original(section,ctx);
+  renderers.hero=(section,ctx)=>section.variant===id?withLegacyThemeStyle(render(section,ctx),h,raw,id,ctx?.site?.theme):original(section,ctx);
   sections.hero.variants.push(id);
   sections.hero.fields.push(
     {key:'prismCTA',label:{en:'Main button label',ru:'Текст главной кнопки'},kind:'text',variants:[id],localized:true},

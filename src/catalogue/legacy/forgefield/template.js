@@ -2,6 +2,7 @@ import { createForgefieldRenderer } from './render.js';
 import { runForgefield } from './browser.js';
 import { css } from './styles.js';
 import { photo } from './photo.js';
+import { withLegacyThemeStyle } from '../theme-bridge.js';
 
 export const forgefieldScript = '(() => {const run = ('+runForgefield.toString()+');if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();})();';
 export const forgefieldPages = [
@@ -65,7 +66,7 @@ export function registerForgefield(core) {
   renderers.hero=(section,context)=>{
     if(section.variant!==id) return original(section,context);
     if(seen!==photo){seen=photo;render=createForgefieldRenderer(h,raw,css,lead.withClient(forgefieldScript),photo);}
-    return render(section,context);
+    return withLegacyThemeStyle(render(section,context),h,raw,id,context?.site?.theme);
   };
   sections.hero.variants.push(id);
   const first=catalogue.findIndex(item=>item.category==='b2b');

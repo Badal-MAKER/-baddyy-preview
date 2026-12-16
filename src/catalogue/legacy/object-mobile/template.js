@@ -4,6 +4,7 @@ import { runObjectMobile } from './browser.js';
 import { objectCSS, objectTheme } from './styles.js';
 import { objectPhotos } from './photos.js';
 import { ru } from './ru.js';
+import { withLegacyThemeStyle } from '../theme-bridge.js';
 
 export const objectScript='(() => {const run=('+runObjectMobile.toString()+');if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();})();';
 const id='object-mobile';
@@ -51,7 +52,7 @@ export function registerObjectMobile(core) {
   if(catalogue.some(entry=>entry.id===id))return;
   const original=renderers.hero;
   const render=makeObjectRenderer(h,raw,objectCSS+objectTheme,lead.withClient(objectScript));
-  renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):original(section,ctx);
+  renderers.hero=(section,ctx)=>section.variant===id?withLegacyThemeStyle(render(section,ctx),h,raw,id,ctx?.site?.theme):original(section,ctx);
   sections.hero.variants.push(id);
   sections.hero.fields.push(
     {key:'fieldItem',label:{en:'Linked collection record slug',ru:'Slug связанной записи'},kind:'text',variants:[id]},

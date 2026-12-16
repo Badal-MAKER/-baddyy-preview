@@ -1,4 +1,5 @@
 import { aD as setNativePreferences } from './core-api';
+import { PREVIEW_ONLY_TEMPLATES } from '../app/own-design';
 
 const orbit = 'orbit-pulse-explorer';
 const interactive = /^(?:pop-arcade|vortex|flagship-|commerce-|agency-|property-|medical-|currents-|vesper-|phase-|lime-|b2b-aether)/;
@@ -58,6 +59,10 @@ export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose,
           h('p',{children:template.name[lang]??template.name.ru??template.id})]}),
         h('button',{type:'button',className:'baddyy-workspace-close','aria-label':t('Закрыть','Close'),disabled:busy,onClick:onClose,children:'×'})
       ]}),
+      PREVIEW_ONLY_TEMPLATES.has(template.id) && h('p',{role:'note',className:'baddyy-workspace-preview-note',children:t(
+        'Этот шаблон пока доступен в режиме интерактивного демо (просмотр и экспорт). Визуальное редактирование текстов, фото и цветов для него скоро появится — для полной настройки сейчас выберите любой шаблон без метки «только просмотр».',
+        'This template is currently an interactive preview showcase (view & export only). Visual editing for texts, photos and colours is coming soon — for full visual editing right now, pick any template without the “preview only” label.'
+      )}),
       hs('div',{className:'baddyy-workspace-mode-grid',children:[card(false),card(true)]}),
       h('p',{className:'baddyy-workspace-note',children:t('Режим можно сменить в любой момент переключателем «Простой старт / Гибкая настройка» в верхней панели редактора. Проект при этом не меняется.','You can switch at any time with the Simple start / Flexible editing switch at the top of the editor. Your project stays the same.')})
     ]});
