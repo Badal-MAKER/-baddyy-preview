@@ -147,6 +147,15 @@ export function setPath<T>(obj: T, path: string, value: unknown): T {
 /** Set a localised text prop (inline canvas editing). Non-object targets are replaced by an LText. */
 export function setText(site: Site, sectionId: string, path: string, locale: string, value: string): Site {
   return mapSection(site, sectionId, (s) => {
+    // Kit text keys are flat strings that may contain dots («nav.projects», «sel:.hero h1»): never split them into a path.
+    if (path.startsWith('kit.t.') && path.length > 6) {
+      const key = path.slice(6);
+      const kit = isObj(s.props.kit) ? (s.props.kit as Record<string, unknown>) : {};
+      const t = isObj(kit.t) ? (kit.t as Record<string, unknown>) : {};
+      const cur = t[key];
+      const lt: LText = isObj(cur) ? { ...(cur as LText), [locale]: value } : { [locale]: value };
+      return { ...s, props: { ...s.props, kit: { ...kit, t: { ...t, [key]: lt } } } };
+    }
     const cur = getPath(s.props, path);
     const lt: LText = isObj(cur) ? { ...(cur as LText), [locale]: value } : { [locale]: value };
     return { ...s, props: setPath(s.props, path, lt) };
