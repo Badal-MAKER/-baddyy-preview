@@ -62,6 +62,7 @@ export function installLuxuryTemplates(){
       if(!buildLoaded)throw Error('Template resources have not loaded: '+id);
       return buildLoaded(options);
     }};
-    TEMPLATES.push(info);
+    const first=TEMPLATES.findIndex(t=>t.category==='realestate');
+    TEMPLATES.splice(first<0?TEMPLATES.length:first,0,info);
   }
 }

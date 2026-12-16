@@ -1,6 +1,7 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
 import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+import {onCatalogueChange} from '../luxury/dom-observer.js';
 // The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
 const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const id='prism-flow',json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
@@ -38,9 +39,9 @@ export function installPrismFlow(){
 function bridge(config){
  const root=document.getElementById('prism-flow');if(!root)return;
  function apply(){const lang=root.lang==='ru'?'ru':'en';for(const field of config.fields)for(const el of root.querySelectorAll('[data-baddy-edit="'+field.id+'"]')){if(config.editable){el.dataset.wbField=config.section+'|'+field.key;el.dataset.wbSection=config.section;}const edit=config.edits[field.key];if(!edit)continue;if(field.kind==='image'){if(edit.src&&el.getAttribute('src')!==edit.src)el.setAttribute('src',edit.src);const alt=typeof edit.alt==='string'?edit.alt:edit.alt?.[lang];if(alt&&el.alt!==alt)el.alt=alt;}else{const value=typeof edit==='string'?edit:edit[lang]??edit.en;if(typeof value==='string'&&el.textContent!==value)el.textContent=value;}}}
- new MutationObserver(apply).observe(root,{subtree:true,childList:true,characterData:true});new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['lang']});apply();
+ let queued=false,busy=false;const run=()=>{queued=false;if(busy)return;busy=true;try{apply();}finally{busy=false;}};new MutationObserver(()=>{if(!busy&&!queued){queued=true;queueMicrotask(run);}}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['lang']});run();
 }
 export function installPrismCovers(){
  const update=()=>{const lang=document.documentElement.lang==='ru'?'ru':'en';for(const card of document.querySelectorAll('.baddyy-template-card')){if(card.querySelector('h3')?.textContent?.trim()!=='PRISM FLOW')continue;let img=card.querySelector(':scope > img');if(!img){img=document.createElement('img');card.prepend(img);}const src='./prism-flow/previews/card-'+lang+'.webp?v=c1';if(img.getAttribute('src')!==src)img.setAttribute('src',src);img.removeAttribute('srcset');img.dataset.prismHomepage=lang;img.width=1440;img.height=900;img.loading='lazy';img.decoding='async';img.alt=(lang==='ru'?'Главная страница: ':'Demo homepage: ')+'PRISM FLOW';img.style.objectFit='cover';}};
- new MutationObserver(update).observe(document.body,{subtree:true,childList:true});new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();
+ onCatalogueChange(update);
 }

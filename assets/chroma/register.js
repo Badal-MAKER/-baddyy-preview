@@ -1,6 +1,7 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
 import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+import {onCatalogueChange} from '../luxury/dom-observer.js';
 // The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
 const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const id='chroma-live';
@@ -83,13 +84,14 @@ function editorBridge(config){
   const href=link.getAttribute('href');if(href?.startsWith('#/')){event.preventDefault();event.stopImmediatePropagation();location.hash=href;}
  },true);
  function responsive(){for(const image of root.querySelectorAll('img')){const item=config.responsive.find(item=>item.src===image.getAttribute('src'));if(!item)continue;image.decoding='async';if(image.getAttribute('data-baddy-image')!=='main-stage')image.loading='lazy';if(item.widths[0]!==item.widths[1]){image.srcset=item.mobile+' '+item.widths[1]+'w, '+item.desktop+' '+item.widths[0]+'w';image.sizes=item.widths[0]>480?'(max-width: 640px) 100vw, 70vw':'(max-width: 640px) 50vw, 320px';}}}
- new MutationObserver(responsive).observe(root,{childList:true,subtree:true});responsive();
- if(!config.editable)return;
  function apply(){
+  if(!config.editable)return;
   for(const entry of config.mapped)for(const node of root.querySelectorAll(entry.selector)){if(node.dataset.wbSection!==config.section)node.dataset.wbSection=config.section;}
   for(const field of config.fields)for(const node of root.querySelectorAll(field.selector)){if(node.dataset.wbField!==config.section+'|'+field.key)node.dataset.wbField=config.section+'|'+field.key;}
  }
- new MutationObserver(apply).observe(root,{childList:true,subtree:true});apply();
+ let queued=false,busy=false;
+ const run=()=>{queued=false;if(busy)return;busy=true;try{responsive();apply();}finally{busy=false;}};
+ new MutationObserver(()=>{if(!busy&&!queued){queued=true;queueMicrotask(run);}}).observe(root,{childList:true,subtree:true});run();
 }
 export function installChromaCovers(){
  function update(){const lang=document.documentElement.lang.startsWith('ru')?'ru':'en';for(const card of document.querySelectorAll('.baddyy-template-card')){
@@ -98,5 +100,5 @@ export function installChromaCovers(){
   const src='./chroma-live/previews/card-'+lang+'.webp?v=c1';if(image.getAttribute('src')!==src)image.setAttribute('src',src);
   image.removeAttribute('srcset');image.width=1440;image.height=900;image.loading='lazy';image.decoding='async';image.alt=(lang==='ru'?'Главная страница: ':'Homepage: ')+'CHROMA // LIVE';
  }}
- new MutationObserver(update).observe(document.body,{childList:true,subtree:true});new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();
+ onCatalogueChange(update);
 }
