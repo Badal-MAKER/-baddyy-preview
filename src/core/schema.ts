@@ -196,13 +196,46 @@ export const AdminPreset = z.enum(['landing', 'catalog', 'blog']);
 export type AdminPreset = z.infer<typeof AdminPreset>;
 export const LEAD_STATUSES = ['new', 'in_progress', 'paid', 'shipped', 'done', 'cancelled'] as const;
 
+/** Reject non-HTTPS, credentials, localhost/.local/.internal, or literal private/loopback/link-local/multicast IPs. */
+export function isPublicWebhookUrl(raw: string): boolean {
+  let u: URL;
+  try { u = new URL(raw); } catch { return false; }
+  if (u.protocol !== 'https:' || u.username || u.password) return false;
+  const host = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (!host || host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) return false;
+  const bare = host.startsWith('[') && host.endsWith(']') ? host.slice(1, -1) : host;
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(bare);
+  if (v4) {
+    const o = v4.slice(1).map(Number);
+    if (o.some((n) => n > 255)) return false;
+    const [a, b, c] = o as [number, number, number, number];
+    if (a === 0 || a === 10 || a === 127 || a >= 224) return false;
+    if (a === 100 && b >= 64 && b <= 127) return false;
+    if (a === 169 && b === 254) return false;
+    if (a === 172 && b >= 16 && b <= 31) return false;
+    if (a === 192 && (b === 168 || (b === 0 && (c === 0 || c === 2)))) return false;
+    if (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) return false;
+    if (a === 203 && b === 0 && c === 113) return false;
+    return true;
+  }
+  if (bare.includes(':')) {
+    const lower = bare.split('%')[0]!;
+    if (lower === '::' || lower === '::1') return false;
+    if (/^(?:fc|fd|fe[89ab]|fec|fed|fee|fef|ff)/i.test(lower)) return false;
+    if (/^::ffff:/i.test(lower)) return false;
+    if (/^(?:0*:){0,6}0*:(?:0|1)$/i.test(lower)) return false;
+    if (/^64:ff9b:/i.test(lower) || /^2001:db8:/i.test(lower) || /^100::/i.test(lower)) return false;
+  }
+  return true;
+}
+
 export const Integrations = z.object({
   /** Google Analytics 4 measurement id (G-XXXXXXX). Empty = no analytics script at all. */
   gaId: z.string().regex(/^(G-[A-Z0-9]{4,})?$/).default(''),
   /** Google Tag Manager container id (GTM-XXXXXX). */
   gtmId: z.string().regex(/^(GTM-[A-Z0-9]{4,})?$/).default(''),
   /** Leads webhook (POST JSON). Telegram bot token/chat id are entered only in /admin, never exported. */
-  webhookUrl: z.string().regex(/^(https:\/\/\S+)?$/).default(''),
+  webhookUrl: z.string().regex(/^(https:\/\/\S+)?$/).refine((v) => !v || isPublicWebhookUrl(v), { message: 'Webhook URL must target a public HTTPS host' }).default(''),
 });
 export type Integrations = z.infer<typeof Integrations>;
 export type AdminSection = z.infer<typeof AdminSection>;

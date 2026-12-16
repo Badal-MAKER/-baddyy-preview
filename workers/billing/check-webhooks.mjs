@@ -12,20 +12,23 @@ test('signature verification, duplicate, cancellation and out-of-order delivery'
     prepare:sql => ({bind:(...args) => () => db.prepare(sql).run(...args)}),
     batch:async writes => { db.exec('BEGIN'); try { writes.forEach(write => write()); db.exec('COMMIT'); } catch(e) { db.exec('ROLLBACK'); throw e; } },
   }};
-  async function deliver(id, date, cancel, secret='test') {
+  async function deliver(id, date, cancel, secret='test', offsetSec=0) {
     const body = JSON.stringify({event_id:id,event_type:'subscription.updated',occurred_at:date,data:{
       id:'sub',customer_id:'ctm',status:'active',items:[{price:{id:'pri'}}],scheduled_change:cancel ? {action:'cancel'} : null,
       current_billing_period:{ends_at:'2027-02-01T00:00:00Z'},
     }});
-    const ts = Math.floor(Date.now()/1000);
+    const ts = Math.floor(Date.now()/1000) + offsetSec;
     const sig = createHmac('sha256',secret).update(ts + ':' + body).digest('hex');
     return (await worker.fetch(new Request('https://local/webhooks/paddle',{method:'POST',body,headers:{'Paddle-Signature':'ts='+ts+';h1='+sig}}), env)).status;
   }
   assert.equal(await deliver('bad','2027-01-02',true,'wrong'),401);
+  assert.equal(await deliver('stale','2027-01-02',true,'test',-305),401);
+  assert.equal(await deliver('future','2027-01-02',true,'test',305),401);
+  assert.equal(await deliver('within-window','2027-01-01',true,'test',-290),204);
   assert.equal(await deliver('b','2027-01-02',true),204);
   assert.equal(await deliver('b','2027-01-02',true),204);
   assert.equal(await deliver('a','2027-01-01',false),204);
-  assert.equal(db.prepare('select count(*) as n from billing_events').get().n,2);
+  assert.equal(db.prepare('select count(*) as n from billing_events').get().n,3);
   const row=db.prepare('select * from provider_subscriptions').get();
   assert.equal(row.event_id,'b');
   assert.equal(row.cancel_at_period_end,1);

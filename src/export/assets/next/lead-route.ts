@@ -23,7 +23,9 @@ export async function POST(req: NextRequest) {
   if (!cookie || cookie.length !== header.length || !timingSafeEqual(Buffer.from(cookie), Buffer.from(header))) return fail(403, 'csrf');
   const origin = req.headers.get('origin');
   if (origin && new URL(origin).host !== req.headers.get('host')) return fail(403, 'origin');
-  const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0]?.trim() || 'local';
+  const ip = process.env.WB_TRUST_PROXY === '1'
+    ? (req.headers.get('x-real-ip')?.trim() || (req.headers.get('x-forwarded-for') ?? '').split(',').map((v) => v.trim()).filter(Boolean).at(-1) || 'local')
+    : 'local';
 
   const fd = await req.formData();
   const get = (k: string) => { const v = fd.get(k); return typeof v === 'string' ? v.trim() : ''; };
