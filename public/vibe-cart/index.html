@@ -1720,7 +1720,7 @@ html { overflow-x: clip; }
         <span class="badge badge-new" style="margin-bottom:10px;" data-baddy-text data-i18n="news_badge">EARLY ACCESS</span>
         <h2 data-baddy-text data-i18n="news_title">Join the Hyper-Drop List</h2>
         <p style="color:var(--muted);margin-top:8px;" data-baddy-text data-i18n="news_sub">Get 24-hour early access to numbered restocks and AR studio releases.</p>
-        <form id="newsletter-form" novalidate style="margin-top:18px;">
+        <form id="newsletter-form" novalidate style="margin-top:18px;" data-lead-slot>
           <label for="newsletter-email" class="field-label" data-i18n="email_label">Email address</label>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <input type="email" id="newsletter-email" class="input-field" style="flex:1;min-width:200px;" placeholder="you@domain.com" required>
@@ -3282,7 +3282,7 @@ html { overflow-x: clip; }
               }).join('')}
             </div>
           </div>
-          <form id="checkout-form" class="glass-card panel-box" novalidate data-baddy-widget="checkout-form">
+          <form id="checkout-form" class="glass-card panel-box" novalidate data-baddy-widget="checkout-form" data-lead-slot>
             <h2 class="co-h">${ru ? 'Доставка' : 'Shipping details'}</h2>
             <div class="form-grid two">
               <div>
@@ -3394,31 +3394,42 @@ html { overflow-x: clip; }
       }
       if (!ok) return;
 
-      const orderId = `VC-2027-${Math.floor(1000 + Math.random() * 9000)}`;
-      const earned = Math.round(total * 2);
-      state.loyaltyPoints += earned;
-      state.orders.unshift({
-        id: orderId,
-        date: '2026-12-12',
-        total,
-        statusIndex: 1,
-        items: state.cart.map((c) => `${PRODUCTS.find((x) => x.id === c.id)?.name || c.id} (${c.size})`)
-      });
-      state.cart = [];
-      safeSet('vc_cart', state.cart);
-      renderCart();
+      const form = $('#checkout-form');
+      const itemsText = state.cart.map((c) => `${PRODUCTS.find((x) => x.id === c.id)?.name || c.id} (${c.size}) ×${c.qty || 1}`).join(', ');
+      const done = () => {
+        const orderId = `VC-2027-${Math.floor(1000 + Math.random() * 9000)}`;
+        const earned = Math.round(total * 2);
+        state.loyaltyPoints += earned;
+        state.orders.unshift({
+          id: orderId,
+          date: '2026-12-12',
+          total,
+          statusIndex: 1,
+          items: state.cart.map((c) => `${PRODUCTS.find((x) => x.id === c.id)?.name || c.id} (${c.size})`)
+        });
+        state.cart = [];
+        safeSet('vc_cart', state.cart);
+        renderCart();
 
-      box.innerHTML = `
-        <div class="glass-card panel-box" style="text-align:center;max-width:620px;margin:0 auto;">
-          <span class="badge badge-hot" style="margin-bottom:12px;">ORDER CONFIRMED</span>
-          <h2 style="margin-bottom:10px;">${state.lang === 'ru' ? 'Спасибо за заказ!' : 'Drop Secured!'}</h2>
-          <p style="color:var(--muted);">${state.lang === 'ru' ? 'Номер заказа' : 'Order Number'}: <strong>${orderId}</strong> • +${earned} ${state.lang === 'ru' ? 'бонусных баллов' : 'Loyalty Points earned'}</p>
-          <div style="display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap;">
-            <a href="#/account" class="btn btn-primary">${state.lang === 'ru' ? 'Отследить в профиле' : 'Track in Account'}</a>
-            <a href="#/shop" class="btn btn-secondary">${t('nav_shop')}</a>
+        box.innerHTML = `
+          <div class="glass-card panel-box" style="text-align:center;max-width:620px;margin:0 auto;">
+            <span class="badge badge-hot" style="margin-bottom:12px;">ORDER CONFIRMED</span>
+            <h2 style="margin-bottom:10px;">${state.lang === 'ru' ? 'Спасибо за заказ!' : 'Drop Secured!'}</h2>
+            <p style="color:var(--muted);">${state.lang === 'ru' ? 'Номер заказа' : 'Order Number'}: <strong>${orderId}</strong> • +${earned} ${state.lang === 'ru' ? 'бонусных баллов' : 'Loyalty Points earned'}</p>
+            <div style="display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap;">
+              <a href="#/account" class="btn btn-primary">${state.lang === 'ru' ? 'Отследить в профиле' : 'Track in Account'}</a>
+              <a href="#/shop" class="btn btn-secondary">${t('nav_shop')}</a>
+            </div>
           </div>
-        </div>
-      `;
+        `;
+      };
+      const fields = { type: 'order', name, email, address: addr, payment: state.payTab, items: itemsText, total: `$${total}` };
+      const sending = typeof window.siteLead === 'function' ? window.siteLead(form, fields) : null;
+      if (!sending) { done(); return; }
+      const btn = box.querySelector('button[type="submit"][form="checkout-form"]');
+      if (btn) btn.disabled = true;
+      sending.then(done, () => showToast(state.lang === 'ru' ? 'Не удалось отправить заказ. Попробуйте ещё раз.' : 'Could not send order. Please try again.'))
+        .finally(() => { if (btn) btn.disabled = false; });
     };
   }
 
@@ -3695,14 +3706,23 @@ html { overflow-x: clip; }
     // Newsletter validation
     $('#newsletter-form').onsubmit = (e) => {
       e.preventDefault();
+      const form = $('#newsletter-form');
       const email = $('#newsletter-email').value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         $('#newsletter-err').textContent = state.lang === 'ru' ? 'Введите корректный email' : 'Please enter a valid email address.';
         return;
       }
       $('#newsletter-err').textContent = '';
-      $('#newsletter-email').value = '';
-      showToast(state.lang === 'ru' ? 'Вы подписаны на Hyper-Drop!' : 'Subscribed to Hyper-Drop early access!');
+      const done = () => {
+        $('#newsletter-email').value = '';
+        showToast(state.lang === 'ru' ? 'Вы подписаны на Hyper-Drop!' : 'Subscribed to Hyper-Drop early access!');
+      };
+      const sending = typeof window.siteLead === 'function' ? window.siteLead(form, { type: 'newsletter', email }) : null;
+      if (!sending) { done(); return; }
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      sending.then(done, () => { $('#newsletter-err').textContent = state.lang === 'ru' ? 'Не удалось отправить. Попробуйте ещё раз.' : 'Could not send. Please try again.'; })
+        .finally(() => { if (btn) btn.disabled = false; });
     };
 
     // AR Triggers

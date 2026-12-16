@@ -2167,7 +2167,7 @@ ARCHI&shy;TECTURAL TECH
         </div>
 
         <div id="checkoutContainer" class="two-col-layout">
-          <form class="form-card" id="checkoutForm" data-baddy-widget="checkout-form">
+          <form class="form-card" id="checkoutForm" data-baddy-widget="checkout-form" data-lead-slot>
             <h2 style="font-family:var(--font-display);font-size:1.3rem;" data-i18n="ship_heading">01 // SPATIAL DESTINATION</h2>
             <div class="field-grid two">
               <input type="text" class="input-field" id="chkName" required placeholder="Full Name / Architect Studio" value="Alexei Vance">
@@ -3683,7 +3683,33 @@ ARCHI&shy;TECTURAL TECH
         if (form) {
           form.addEventListener('submit', e => {
             e.preventDefault();
-            completeOrder(selectedMethod);
+            const done = () => completeOrder(selectedMethod);
+            const items = state.cart.map(c => {
+              const p = PRODUCTS.find(x => x.id === c.productId);
+              return `${p ? p.name : c.productId} (${c.variant}) ×${c.qty}`;
+            }).join(', ');
+            const subtotal = state.cart.reduce((s, c) => {
+              const p = PRODUCTS.find(x => x.id === c.productId);
+              return s + (p ? p.price : 0) * c.qty;
+            }, 0);
+            const fields = {
+              name: (document.getElementById('chkName')?.value || '').trim(),
+              email: (document.getElementById('chkEmail')?.value || '').trim(),
+              address: [
+                (document.getElementById('chkAddress')?.value || '').trim(),
+                (document.getElementById('chkCity')?.value || '').trim(),
+                (document.getElementById('chkZip')?.value || '').trim(),
+              ].filter(Boolean).join(', '),
+              payment: selectedMethod,
+              items,
+              total: '$' + subtotal.toLocaleString(),
+            };
+            const sending = typeof window.siteLead === 'function' ? window.siteLead(form, fields) : null;
+            if (!sending) { done(); return; }
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn) btn.disabled = true;
+            sending.then(done, () => showToast(state.lang === 'ru' ? 'Не удалось отправить заказ. Попробуйте ещё раз.' : 'Could not send order. Please try again.'))
+              .finally(() => { if (btn) btn.disabled = false; });
           });
         }
       }

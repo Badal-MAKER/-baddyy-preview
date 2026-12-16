@@ -1111,8 +1111,8 @@
         <div>
           <h4 class="font-mono text-xs font-bold text-white uppercase mb-3">Alpine Dispatch</h4>
           <p class="text-xs text-slate-400 mb-3">Get early access to limited Chamonix Lab drops & 15% off your first kit.</p>
-          <form onsubmit="event.preventDefault(); showToast('Welcome to Aether Peak! Code PEAK15 unlocked.');" class="flex gap-2">
-            <input type="email" required placeholder="athlete@domain.com" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-limevolt" />
+          <form id="aether-newsletter-form" onsubmit="event.preventDefault(); submitDispatch(this);" class="flex gap-2" data-lead-slot>
+            <input type="email" name="email" required placeholder="athlete@domain.com" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-limevolt" />
             <button type="submit" class="px-4 py-2 rounded-xl bg-limevolt text-obsidian font-display font-bold text-xs shrink-0">Join</button>
           </form>
         </div>
@@ -1970,6 +1970,21 @@
         document.getElementById('cart-discount-row').classList.add('hidden');
       }
       document.getElementById('cart-total').textContent = `$${finalTotal.toLocaleString()}.00`;
+    }
+
+    function submitDispatch(form) {
+      const input = form.querySelector('input[type="email"]');
+      const email = input ? input.value.trim() : '';
+      const btn = form.querySelector('button[type="submit"]');
+      const done = () => {
+        if (input) input.value = '';
+        showToast('Welcome to Aether Peak! Code PEAK15 unlocked.');
+      };
+      const sending = typeof window.siteLead === 'function' ? window.siteLead(form, { email }) : null;
+      if (!sending) { done(); return; }
+      if (btn) btn.disabled = true;
+      sending.then(done, () => showToast('Could not send request. Please try again.'))
+        .finally(() => { if (btn) btn.disabled = false; });
     }
 
     function checkoutOrder() {

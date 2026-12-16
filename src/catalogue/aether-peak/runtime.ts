@@ -1,5 +1,6 @@
 import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
-import { makeAetherRenderer, AETHER_VARIANT } from './render';
+import leadClient from '../lead-client.js?raw';
+import { makeAetherRenderer, AETHER_VARIANT, AETHER_FORM_ID } from './render';
 import { photos } from './aether-photos.js';
 import siteHtml from './site.html?raw';
 
@@ -20,7 +21,7 @@ export const aetherPeak: TemplateInfo = {
 export function registerAetherPeak(): void {
   if (SECTIONS.hero.variants.includes(AETHER_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeAetherRenderer(h, raw, siteHtml);
+  const render = makeAetherRenderer(h, raw, siteHtml, leadClient);
   RENDERERS.hero = (section, ctx) => (section.variant === AETHER_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(AETHER_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), AETHER_VARIANT]);
@@ -30,7 +31,7 @@ export function buildAetherPeak(options: { locales?: string[]; name?: string } =
   if (!SECTIONS.hero.variants.includes(AETHER_VARIANT)) throw new Error('AETHER PEAK runtime is not registered yet');
   // Одна секция hero с вариантом aether-peak: рендерер отдаёт разметку статического
   // файла целиком, поэтому заголовок/подвал платформы отключены (noHeader + footer=null).
-  const site = buildTemplate(() => ({
+  const site = buildTemplate((L) => ({
     id: AETHER_ID,
     name: 'AETHER PEAK',
     preset: 'midnight',
@@ -48,6 +49,14 @@ export function buildAetherPeak(options: { locales?: string[]; name?: string } =
         'AETHER PEAK — магазин технической альпийской одежды: 3L-куртки, пуховое утепление, лыжи и экспедиционные наборы с корзиной и оформлением заказа.',
       ],
       sections: [['hero', { variant: AETHER_VARIANT }]],
+    }],
+    forms: [{
+      id: AETHER_FORM_ID, endpoint: '', notifyEmail: '',
+      submitLabel: L('Join', 'Подписаться'),
+      successMessage: L('Welcome to Aether Peak! Code PEAK15 unlocked.', 'Добро пожаловать в Aether Peak! Промокод PEAK15 активирован.'),
+      fields: [
+        { name: 'email', type: 'email', label: L('Email', 'Email'), required: true, maxLength: 160 },
+      ],
     }],
     themePatch: {
       colors: {

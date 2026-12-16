@@ -1,5 +1,6 @@
 import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
-import { makeNeoLabsRenderer, NEO_LABS_VARIANT } from './render';
+import leadClient from '../lead-client.js?raw';
+import { makeNeoLabsRenderer, NEO_LABS_VARIANT, NEO_LABS_FORM_ID } from './render';
 import { photos } from './photos.js';
 import siteHtml from './site.html?raw';
 
@@ -18,7 +19,7 @@ export const neoLabs: TemplateInfo = {
 export function registerNeoLabs(): void {
   if (SECTIONS.hero.variants.includes(NEO_LABS_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeNeoLabsRenderer(h, raw, siteHtml, Object.keys(photos));
+  const render = makeNeoLabsRenderer(h, raw, siteHtml, Object.keys(photos), leadClient);
   RENDERERS.hero = (section, ctx) => (section.variant === NEO_LABS_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(NEO_LABS_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), NEO_LABS_VARIANT]);
@@ -28,7 +29,7 @@ export function buildNeoLabs(options: { locales?: string[]; name?: string } = {}
   if (!SECTIONS.hero.variants.includes(NEO_LABS_VARIANT)) throw new Error('NEO / LABS runtime is not registered yet');
   // Одна секция hero с вариантом neo-labs: рендерер отдаёт разметку статического файла целиком,
   // поэтому заголовок/подвал платформы отключены (noHeader + footer=null) — как у AETHER PEAK.
-  const site = buildTemplate(() => ({
+  const site = buildTemplate((L) => ({
     id: 'neo-labs',
     name: 'NEO / LABS',
     preset: 'midnight',
@@ -40,6 +41,19 @@ export function buildNeoLabs(options: { locales?: string[]; name?: string } = {}
       title: ["NEO / LABS — Architectural Tech, Transparent Chassis", "NEO / LABS — архитектурная техника в прозрачных корпусах"],
       description: ["NEO / LABS — store for transparent-chassis home robotics, modular audio and smart appliances with spec matrix, cart and checkout.", "NEO / LABS — магазин домашней робототехники, модульного аудио и умной техники в прозрачных корпусах: матрица характеристик, корзина и оформление заказа."],
       sections: [['hero', { variant: NEO_LABS_VARIANT }]],
+    }],
+    forms: [{
+      id: NEO_LABS_FORM_ID, endpoint: '', notifyEmail: '',
+      submitLabel: L('Authorize & Dispatch Order', 'Подтвердить и отправить заказ'),
+      successMessage: L('Order dispatched', 'Заказ оформлен'),
+      fields: [
+        { name: 'name', type: 'text', label: L('Name', 'Имя'), required: true, maxLength: 160 },
+        { name: 'email', type: 'email', label: L('Email', 'Email'), required: true, maxLength: 160 },
+        { name: 'address', type: 'text', label: L('Address', 'Адрес'), required: false, maxLength: 300 },
+        { name: 'payment', type: 'text', label: L('Payment method', 'Способ оплаты'), required: false, maxLength: 60 },
+        { name: 'items', type: 'textarea', label: L('Items', 'Товары'), required: false, maxLength: 1000 },
+        { name: 'total', type: 'text', label: L('Total', 'Итого'), required: false, maxLength: 40 },
+      ],
     }],
     themePatch: {
       colors: {"background": "#F4F3EF", "surface": "#FFFFFF", "text": "#0B0B0B", "primary": "#FF3B1F", "accent": "#D4FF3A", "secondary": "#FFFFFF", "muted": "#5C5C5C"},

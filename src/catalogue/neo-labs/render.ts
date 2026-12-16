@@ -1,9 +1,11 @@
 import type { VNode } from '../../core/render/vnode';
+import { escapeHtml, toHtml } from '../../core/render/vnode';
 import type { Section } from '../../core/schema';
 import type { RenderCtx } from '../../core/render/context';
 import { previewPhotos } from '../preview-photos';
 
 export const NEO_LABS_VARIANT = 'neo-labs';
+export const NEO_LABS_FORM_ID = 'neo-order';
 
 // Фото лежат рядом со страницей (images/<key>.webp) в public/neo-labs/; в редакторе и экспорте
 // они подменяются на /assets/img/neo-labs-<key>.webp, байты кладутся в site.assets (runtime.ts).
@@ -16,7 +18,7 @@ export function localiseNeoLabsPhotos(html: string): string {
  * (те же байты, что в public/neo-labs/index.html) и вставляется без изменений — стили со
  * встроенными шрифтами и всё тело документа со скриптом. Внешних запросов нет.
  */
-export function makeNeoLabsRenderer(h: unknown, raw: unknown, siteHtml: string, photoKeys: readonly string[] = []) {
+export function makeNeoLabsRenderer(h: unknown, raw: unknown, siteHtml: string, photoKeys: readonly string[] = [], leadClient = '') {
   const html = localiseNeoLabsPhotos(siteHtml);
   const style = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
   const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
@@ -29,10 +31,16 @@ export function makeNeoLabsRenderer(h: unknown, raw: unknown, siteHtml: string, 
   return function renderNeoLabsSection(_section: Section, ctx: RenderCtx): VNode {
     // Превью редактора: фото как data URI (см. preview-photos.ts); в экспорте разметка не меняется.
     const photos = previewPhotos('neo-labs', photoKeys, ctx);
+    const lead = ctx.lead(NEO_LABS_FORM_ID);
+    const localized = body.replace(LANG_INIT, ctx.locale === 'ru' ? "'ru'" : "'en'");
+    const markup = lead
+      ? localized.replaceAll(' data-lead-slot>', Object.entries(lead.attrs).map(([k, v]) => ` ${k}="${escapeHtml(v)}"`).join('') + '>' + toHtml(lead.hidden))
+      : localized.replaceAll(' data-lead-slot>', '>');
     return el('div', { id: 'neo-labs' }, [
       photos.script ? el('script', {}, [trusted(photos.script)]) : null,
       style ? el('style', {}, [trusted(photos.resolve(style))]) : null,
-      trusted(photos.resolve(body.replace(LANG_INIT, ctx.locale === 'ru' ? "'ru'" : "'en'"))),
+      leadClient ? el('script', {}, [trusted(leadClient)]) : null,
+      trusted(photos.resolve(markup)),
     ]) as VNode;
   };
 }
