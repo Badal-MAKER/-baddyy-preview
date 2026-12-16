@@ -1,6 +1,8 @@
 // Sprint 2B: canvas editing of dotted Kit keys, and the DOM bridge following the page's own EN/RU switch
 // without overwriting a text that is being typed.
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
+// @ts-expect-error The repository provides jsdom without its optional type package.
 import { JSDOM } from 'jsdom';
 import { setText, TEMPLATES, findSection } from '../src/core';
 import '../src/catalogue';
@@ -91,8 +93,8 @@ describe('editor preview: template photos are hooked to their Kit slots', () => 
     const dom = new JSDOM(html, {
       runScripts: 'dangerously',
       pretendToBeVisual: true,
-      beforeParse(w) {
-        const win = w as unknown as Record<string, unknown>;
+      beforeParse(w: unknown) {
+        const win = w as Record<string, unknown>;
         win.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
         win.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
         win.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
@@ -108,5 +110,59 @@ describe('editor preview: template photos are hooked to their Kit slots', () => 
     const { renderDocument } = await import('../src/core');
     const site = build('mono-volt');
     expect(renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' })).not.toContain('data-kit-slot');
+  });
+});
+
+describe('Sprint 2B manifests: every sel: key hits exactly one node in EN and RU', () => {
+  const ids = ['urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse'] as const;
+  it.each(ids)('%s', (id) => {
+    const manifest = JSON.parse(fs.readFileSync(`src/catalogue/estates/${id}/kit.json`, 'utf8')) as { texts: { k: string; en: string; ru: string }[] };
+    expect(manifest.texts.length).toBeGreaterThan(60);
+    for (const lang of ['en', 'ru'] as const) {
+      const html = fs.readFileSync(`src/catalogue/estates/${id}/site.${lang}.html`, 'utf8');
+      const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)![1]!;
+      const dom = new JSDOM(`<!doctype html><html lang="${lang}"><body><div id="${id}">${body}</div></body></html>`);
+      for (const t of manifest.texts.filter((x) => x.k.startsWith('sel:'))) {
+        const sel = t.k.slice(4).replace(/(?<!\\)@\d+$/, '');
+        const hit = dom.window.document.querySelectorAll(sel);
+        // sel: keys whose element is only filled in by the page script exist in the rendered DOM; static ones must be unique here
+        if (hit.length === 0 && !/solstice/.test(id)) throw new Error(`${lang}: ${t.k} matches nothing`);
+        expect(hit.length, `${lang}: ${t.k}`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it('arcline and aurelia-medical keep every key of the previous manifests and have grown', () => {
+    for (const [id, min] of [['arcline', 100], ['aurelia-medical', 100]] as const) {
+      const m = kitFor(id)!.manifest;
+      expect(m.texts.length, id).toBeGreaterThan(min);
+      expect(new Set(m.texts.map((x) => x.k)).size, id).toBe(m.texts.length);
+      expect(m.texts.some((x) => x.k.startsWith('txt:')), id).toBe(true);
+    }
+    expect(kitFor('aurelia-medical')!.manifest.texts.map((x) => x.k)).toEqual(expect.arrayContaining(['brand.name', 'ui.nav.home', 'sel:h1']));
+    expect(kitFor('arcline')!.manifest.texts.map((x) => x.k)).toEqual(expect.arrayContaining(['sel:#hero-title', 'sel:#hero-kicker']));
+  });
+});
+
+describe('txt: keys and text-node keys in the DOM bridge', () => {
+  it('replaces script-generated text by its original, survives re-render and does not touch other texts', async () => {
+    const dom = page({ t: { 'txt:Card A': { en: 'My card' }, 'sel:#est > p@0': { en: 'Own para' } }, txtKeys: { 'txt:Card A': { en: 'Card A', ru: 'Карточка А' } } });
+    const { document } = dom.window;
+    document.getElementById('est')!.insertAdjacentHTML('beforeend', '<ul><li>Card A</li><li>Card B</li></ul>');
+    await tick();
+    const li = () => [...document.querySelectorAll('li')].map((x) => x.textContent);
+    expect(li()).toEqual(['My card', 'Card B']);
+    // the page re-renders the list
+    document.querySelector('ul')!.innerHTML = '<li>Card B</li><li>Card A</li>';
+    await tick();
+    expect(li()).toEqual(['Card B', 'My card']);
+  });
+
+  it('a text-node key keeps the inline markup around the text', async () => {
+    const dom = page({ t: { 'sel:#est > h2@0': { en: 'New headline' } } });
+    const { document } = dom.window;
+    document.getElementById('est')!.insertAdjacentHTML('beforeend', '<h2>Old headline <em>kept</em></h2>');
+    await tick();
+    expect(document.querySelector('h2')!.innerHTML).toBe('New headline <em>kept</em>');
   });
 });

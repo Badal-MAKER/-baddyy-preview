@@ -1,0 +1,773 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "sel:#sola-quarter > header > div > nav > a:nth-of-type(1)",
+   "page": "all",
+   "en": "Residences",
+   "ru": "Резиденции"
+  },
+  {
+   "k": "sel:#sola-quarter > header > div > nav > a:nth-of-type(2)",
+   "page": "all",
+   "en": "Floor plans",
+   "ru": "Планировки"
+  },
+  {
+   "k": "sel:#sola-quarter > header > div > nav > a:nth-of-type(3)",
+   "page": "all",
+   "en": "Neighborhood",
+   "ru": "Район"
+  },
+  {
+   "k": "sel:#sola-quarter > header > div > nav > a:nth-of-type(4)",
+   "page": "all",
+   "en": "Contact",
+   "ru": "Контакт"
+  },
+  {
+   "k": "sel:#sola-quarter > header > div > div > button:nth-of-type(1)",
+   "page": "all",
+   "en": "RU",
+   "ru": "EN"
+  },
+  {
+   "k": "sel:#sola-quarter > header > div > div > a",
+   "page": "all",
+   "en": "Book a visit",
+   "ru": "Записаться"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > h1",
+   "page": "home",
+   "en": "More room to breathe. More life.",
+   "ru": "Больше воздуха. Больше жизни."
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > p",
+   "page": "home",
+   "en": "SOLA is a new city address where thoughtful architecture, a green courtyard, and private space come together.",
+   "ru": "SOLA — новый городской адрес, где архитектура, зелёный двор и личное пространство работают вместе."
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(1)",
+   "page": "home",
+   "en": "Explore floor plans ↓",
+   "ru": "Выбрать планировку ↓"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(1) > a:nth-of-type(2)",
+   "page": "home",
+   "en": "Get the brochure",
+   "ru": "Получить презентацию"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > b",
+   "page": "home",
+   "en": "Q4 2027",
+   "ru": "Q4 2027"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > small",
+   "page": "home",
+   "en": "completion",
+   "ru": "ввод в эксплуатацию"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > b",
+   "page": "home",
+   "en": "from $89k",
+   "ru": "от $89k"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > small",
+   "page": "home",
+   "en": "starting price",
+   "ru": "стартовая цена"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(3) > small",
+   "page": "home",
+   "en": "of homes reserved",
+   "ru": "квартир уже выбрано"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > div > div",
+   "page": "home",
+   "en": "SOLA · Seminyak",
+   "ru": "SOLA · Seminyak"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > p",
+   "page": "home",
+   "en": "An oceanside neighborhood with its own garden, pool, and everyday essentials within walking distance.",
+   "ru": "Квартал у океана с собственным садом, бассейном и всем необходимым в шаговой доступности."
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div > b",
+   "page": "home",
+   "en": "A green courtyard",
+   "ru": "Зелёный двор"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div > small",
+   "page": "home",
+   "en": "A garden patio in every building",
+   "ru": "сад-патио для каждого корпуса"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > strong",
+   "page": "home",
+   "en": "1.2 ha",
+   "ru": "1,2 га"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div > b",
+   "page": "home",
+   "en": "Everything close by",
+   "ru": "Всё рядом"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div > small",
+   "page": "home",
+   "en": "Beach, schools, cafés, and transit",
+   "ru": "пляж, школы, кафе и транспорт"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > strong",
+   "page": "home",
+   "en": "10 min",
+   "ru": "10 мин"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div > b",
+   "page": "home",
+   "en": "Your own rhythm",
+   "ru": "Свой ритм"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div > small",
+   "page": "home",
+   "en": "Layouts from studios to family homes",
+   "ru": "планировки от студии до семейных"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(2) > div:nth-of-type(1) > div > div",
+   "page": "home",
+   "en": "Choose your way to live",
+   "ru": "Выберите свой формат"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(2) > div:nth-of-type(1) > div > h2",
+   "page": "home",
+   "en": "Three ways to make it yours.",
+   "ru": "Три способа жить."
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(2) > div:nth-of-type(1) > a",
+   "page": "home",
+   "en": "View all residences →",
+   "ru": "Все квартиры →"
+  },
+  {
+   "k": "sel:#residences > div > div:nth-of-type(1)",
+   "page": "residences",
+   "en": "Residence collection · 3 layouts",
+   "ru": "Каталог резиденций · 3 формата"
+  },
+  {
+   "k": "sel:#residences > div > p",
+   "page": "residences",
+   "en": "Compare layouts by size and price. Each card opens a floor plan and key details.",
+   "ru": "Сравните форматы по площади и цене. Каждая карточка открывает планировку и ключевые параметры."
+  },
+  {
+   "k": "sel:#plans > div > div:nth-of-type(1)",
+   "page": "plans",
+   "en": "Floor plans & pricing",
+   "ru": "Планировки и цены"
+  },
+  {
+   "k": "sel:#plans > div > div:nth-of-type(2) > aside > div:nth-of-type(1)",
+   "page": "plans",
+   "en": "Payment calculator",
+   "ru": "Калькулятор платежа"
+  },
+  {
+   "k": "sel:#plans > div > div:nth-of-type(2) > aside > h3",
+   "page": "plans",
+   "en": "A payment you can plan for.",
+   "ru": "Платёж, который понятен."
+  },
+  {
+   "k": "sel:#plans > div > div:nth-of-type(2) > aside > p",
+   "page": "plans",
+   "en": "Adjust your down payment to update the estimate instantly.",
+   "ru": "Измените первый взнос — оценка обновится сразу."
+  },
+  {
+   "k": "sel:#plans > div > div:nth-of-type(2) > aside > div:nth-of-type(3)",
+   "page": "plans",
+   "en": "estimated monthly payment · 36-month instalment plan",
+   "ru": "ориентировочный платёж в месяц · рассрочка на 36 месяцев"
+  },
+  {
+   "k": "sel:#plans > div > div:nth-of-type(2) > aside > div:nth-of-type(4) > span",
+   "page": "plans",
+   "en": "Down payment",
+   "ru": "Первый взнос"
+  },
+  {
+   "k": "sel:#plans > div > div:nth-of-type(2) > aside > a",
+   "page": "plans",
+   "en": "Discuss your options →",
+   "ru": "Обсудить условия →"
+  },
+  {
+   "k": "sel:#plans > div > div:nth-of-type(2) > aside > small",
+   "page": "plans",
+   "en": "This is not a financial offer.",
+   "ru": "Не является финансовой офертой."
+  },
+  {
+   "k": "sel:#uEyebrow",
+   "page": "unit",
+   "en": "Building A · residence 08",
+   "ru": "Корпус A · резиденция 08"
+  },
+  {
+   "k": "sel:#uHead",
+   "page": "unit",
+   "en": "Windows to the morning light.",
+   "ru": "Окна на утренний свет."
+  },
+  {
+   "k": "sel:#uSpecs > span:nth-of-type(1)",
+   "page": "unit",
+   "en": "2 bedrooms",
+   "ru": "2 спальни"
+  },
+  {
+   "k": "sel:#uSpecs > span:nth-of-type(2)",
+   "page": "unit",
+   "en": "78 m²",
+   "ru": "78 м²"
+  },
+  {
+   "k": "sel:#uSpecs > span:nth-of-type(3)",
+   "page": "unit",
+   "en": "12 m² balcony",
+   "ru": "Балкон 12 м²"
+  },
+  {
+   "k": "sel:#uSpecs > span:nth-of-type(4)",
+   "page": "unit",
+   "en": "Completion Q4 2027",
+   "ru": "Сдача Q4 2027"
+  },
+  {
+   "k": "sel:#uAbout",
+   "page": "unit",
+   "en": "Cross-ventilation, dedicated storage, and a balcony facing the garden. Designed for everyday comfort—not just a beautiful rendering.",
+   "ru": "Сквозное проветривание, отдельная зона хранения и балкон в сторону сада. Планировка создана для ежедневного комфорта, а не только красивого рендера."
+  },
+  {
+   "k": "sel:#unit > div > div:nth-of-type(2) > div > div:nth-of-type(3) > h2",
+   "page": "unit",
+   "en": "Project timeline",
+   "ru": "Путь проекта"
+  },
+  {
+   "k": "sel:#unit > div > div:nth-of-type(2) > div > div:nth-of-type(3) > div > div:nth-of-type(1) > h3",
+   "page": "unit",
+   "en": "Sales launch",
+   "ru": "Старт продаж"
+  },
+  {
+   "k": "sel:#unit > div > div:nth-of-type(2) > div > div:nth-of-type(3) > div > div:nth-of-type(1) > p",
+   "page": "unit",
+   "en": "Choose a building and secure your terms",
+   "ru": "Выбор корпуса и фиксация условий"
+  },
+  {
+   "k": "sel:#unit > div > div:nth-of-type(2) > div > div:nth-of-type(3) > div > div:nth-of-type(2) > h3",
+   "page": "unit",
+   "en": "Construction",
+   "ru": "Строительство"
+  },
+  {
+   "k": "sel:#unit > div > div:nth-of-type(2) > div > div:nth-of-type(3) > div > div:nth-of-type(2) > p",
+   "page": "unit",
+   "en": "Monthly photo updates for buyers",
+   "ru": "Ежемесячные фотоотчёты для покупателей"
+  },
+  {
+   "k": "sel:#unit > div > div:nth-of-type(2) > div > div:nth-of-type(3) > div > div:nth-of-type(3) > h3",
+   "page": "unit",
+   "en": "Key handover",
+   "ru": "Передача ключей"
+  },
+  {
+   "k": "sel:#unit > div > div:nth-of-type(2) > div > div:nth-of-type(3) > div > div:nth-of-type(3) > p",
+   "page": "unit",
+   "en": "Final finish inspection and home handover",
+   "ru": "Проверка отделки и приёмка квартиры"
+  },
+  {
+   "k": "sel:#unitForm > div:nth-of-type(1)",
+   "page": "unit",
+   "en": "Get the floor plan",
+   "ru": "Получить планировку"
+  },
+  {
+   "k": "sel:#unitForm > h2",
+   "page": "unit",
+   "en": "Request details",
+   "ru": "Запросить детали"
+  },
+  {
+   "k": "sel:#unitForm > button",
+   "page": "unit",
+   "en": "Get floor plans and pricing",
+   "ru": "Получить план и цены"
+  },
+  {
+   "k": "sel:#unitForm > small",
+   "page": "unit",
+   "en": "We’ll reply within one business day",
+   "ru": "Ответим в течение рабочего дня"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(1) > div > div:nth-of-type(1)",
+   "page": "neighborhood",
+   "en": "Life around SOLA",
+   "ru": "Жизнь вокруг SOLA"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(1) > div > p",
+   "page": "neighborhood",
+   "en": "Coffee, school, sport, and sunset by the water are all within walking distance. Here, city life makes room for nature—and everyday life feels easier.",
+   "ru": "В пешей доступности — утренний кофе, школа, спорт и закат у воды. Здесь город не мешает природе, а повседневное становится лёгким."
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "neighborhood",
+   "en": "Beach · 10 min",
+   "ru": "Пляж · 10 мин"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "neighborhood",
+   "en": "Café · 4 min",
+   "ru": "Кафе · 4 мин"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "neighborhood",
+   "en": "Transit · 3 min",
+   "ru": "Транспорт · 3 мин"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+   "page": "neighborhood",
+   "en": "School · 8 min",
+   "ru": "Школа · 8 мин"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(2) > div:nth-of-type(1) > b",
+   "page": "neighborhood",
+   "en": "Make the morning yours",
+   "ru": "Утро — своё"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(2) > div:nth-of-type(1) > p",
+   "page": "neighborhood",
+   "en": "Leafy walking routes before the first call of the day.",
+   "ru": "Зелёные маршруты для прогулки до первого звонка."
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(2) > div:nth-of-type(2) > b",
+   "page": "neighborhood",
+   "en": "Make the day count",
+   "ru": "День — продуктивный"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(2) > div:nth-of-type(2) > p",
+   "page": "neighborhood",
+   "en": "A coworking space and quiet areas close to home.",
+   "ru": "Коворкинг и тихие зоны рядом с домом."
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(2) > div:nth-of-type(3) > b",
+   "page": "neighborhood",
+   "en": "End the day together",
+   "ru": "Вечер — общий"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(2) > div:nth-of-type(3) > p",
+   "page": "neighborhood",
+   "en": "A courtyard, pool, and tables for gathering with neighbors.",
+   "ru": "Двор, бассейн и столы для соседских встреч."
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(1)",
+   "page": "contact",
+   "en": "Open house · every Saturday",
+   "ru": "Открытый день · каждую субботу"
+  },
+  {
+   "k": "sel:#contact > div > div > div > h2",
+   "page": "contact",
+   "en": "Come experience the place.",
+   "ru": "Приходите почувствовать место."
+  },
+  {
+   "k": "sel:#contact > div > div > div > p",
+   "page": "contact",
+   "en": "Book a project tour. A sales manager will share current availability, floor plans, and purchase terms.",
+   "ru": "Запишитесь на презентацию проекта. Менеджер отправит актуальную информацию о наличии, планировках и условиях покупки."
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(2) > div:nth-of-type(1) > small",
+   "page": "contact",
+   "en": "Saturday",
+   "ru": "суббота"
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > b",
+   "page": "contact",
+   "en": "45 minutes",
+   "ru": "45 минут"
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > small",
+   "page": "contact",
+   "en": "project tour",
+   "ru": "экскурсия по проекту"
+  },
+  {
+   "k": "sel:#leadForm > div:nth-of-type(1)",
+   "page": "contact",
+   "en": "Book a presentation",
+   "ru": "Запись на презентацию"
+  },
+  {
+   "k": "sel:#formListing > span",
+   "page": "contact",
+   "en": "Residence:",
+   "ru": "Резиденция:"
+  },
+  {
+   "k": "sel:#leadForm > button",
+   "page": "contact",
+   "en": "Choose a time →",
+   "ru": "Выбрать время →"
+  },
+  {
+   "k": "sel:#leadForm > small",
+   "page": "contact",
+   "en": "We’ll reply within one business day",
+   "ru": "Ответим в течение рабочего дня"
+  },
+  {
+   "k": "sel:#sola-quarter > footer > div > div > p",
+   "page": "all",
+   "en": "A new neighborhood. A new way of life.",
+   "ru": "Новый квартал. Новая сторона жизни."
+  },
+  {
+   "k": "sel:#sola-quarter > footer > div > nav > a:nth-of-type(1)",
+   "page": "all",
+   "en": "Residences",
+   "ru": "Резиденции"
+  },
+  {
+   "k": "sel:#sola-quarter > footer > div > nav > a:nth-of-type(2)",
+   "page": "all",
+   "en": "Floor plans",
+   "ru": "Планировки"
+  },
+  {
+   "k": "sel:#sola-quarter > footer > div > nav > a:nth-of-type(3)",
+   "page": "all",
+   "en": "Neighborhood",
+   "ru": "Район"
+  },
+  {
+   "k": "sel:#sola-quarter > footer > div > nav > a:nth-of-type(4)",
+   "page": "all",
+   "en": "Contact",
+   "ru": "Контакт"
+  },
+  {
+   "k": "sel:#sola-quarter > footer > div > nav > a:nth-of-type(5)",
+   "page": "all",
+   "en": "Purchase terms",
+   "ru": "Условия покупки"
+  },
+  {
+   "k": "sel:#sola-quarter > footer > div > small",
+   "page": "all",
+   "en": "© 2026 SOLA. All rights reserved.",
+   "ru": "© 2026 SOLA. Все права защищены."
+  },
+  {
+   "k": "sel:#sola-quarter > div > strong",
+   "page": "all",
+   "en": "Homes from $89,000",
+   "ru": "Квартиры от $89,000"
+  },
+  {
+   "k": "sel:#sola-quarter > div > a",
+   "page": "all",
+   "en": "Get the brochure",
+   "ru": "Получить презентацию"
+  },
+  {
+   "k": "sel:#sola-quarter > header > div > a@1",
+   "page": "all",
+   "en": "SOLA",
+   "ru": "SOLA"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > span@1",
+   "page": "home",
+   "en": "A new neighborhood · now selling",
+   "ru": "Новый квартал · старт продаж"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > div > h2@0",
+   "page": "home",
+   "en": "The rhythm of the city.",
+   "ru": "Ритм города."
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > div > h2@2",
+   "page": "home",
+   "en": "Your own side of life.",
+   "ru": "Своя сторона жизни."
+  },
+  {
+   "k": "sel:#residences > div > h1@0",
+   "page": "residences",
+   "en": "Find your",
+   "ru": "Выберите свой"
+  },
+  {
+   "k": "sel:#residences > div > h1@2",
+   "page": "residences",
+   "en": "new address.",
+   "ru": "новый адрес."
+  },
+  {
+   "k": "sel:#plans > div > h1@0",
+   "page": "plans",
+   "en": "Find the layout",
+   "ru": "Найдите формат,"
+  },
+  {
+   "k": "sel:#plans > div > h1@2",
+   "page": "plans",
+   "en": "that feels right.",
+   "ru": "который ваш."
+  },
+  {
+   "k": "sel:#unitForm > label:nth-of-type(1)@0",
+   "page": "unit",
+   "en": "Name",
+   "ru": "Имя"
+  },
+  {
+   "k": "sel:#unitForm > label:nth-of-type(2)@0",
+   "page": "unit",
+   "en": "Phone or email",
+   "ru": "Телефон или email"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(1) > div > h1@0",
+   "page": "neighborhood",
+   "en": "A neighborhood that",
+   "ru": "Район, который"
+  },
+  {
+   "k": "sel:#neighborhood > div > div:nth-of-type(1) > div > h1@2",
+   "page": "neighborhood",
+   "en": "never switches off.",
+   "ru": "не выключается."
+  },
+  {
+   "k": "sel:#leadForm > label:nth-of-type(1)@0",
+   "page": "contact",
+   "en": "What’s your name?",
+   "ru": "Как вас зовут?"
+  },
+  {
+   "k": "sel:#leadForm > label:nth-of-type(2)@0",
+   "page": "contact",
+   "en": "How can we reach you?",
+   "ru": "Как связаться?"
+  },
+  {
+   "k": "sel:#sola-quarter > footer > div > div > a@1",
+   "page": "all",
+   "en": "SOLA",
+   "ru": "SOLA"
+  },
+  {
+   "k": "txt:Choose a floor",
+   "page": "all",
+   "en": "Choose a floor",
+   "ru": "Выбор этажа"
+  },
+  {
+   "k": "txt:2 bedrooms · 78 m²",
+   "page": "all",
+   "en": "2 bedrooms · 78 m²",
+   "ru": "2 спальни · 78 м²"
+  },
+  {
+   "k": "txt:Garden Residence",
+   "page": "all",
+   "en": "Garden Residence",
+   "ru": "Садовая резиденция"
+  },
+  {
+   "k": "txt:Building A · completion Q4 2027",
+   "page": "all",
+   "en": "Building A · completion Q4 2027",
+   "ru": "Корпус A · сдача Q4 2027"
+  },
+  {
+   "k": "txt:Floor plan ↗",
+   "page": "all",
+   "en": "Floor plan ↗",
+   "ru": "Планировка ↗"
+  },
+  {
+   "k": "txt:Available",
+   "page": "all",
+   "en": "Available",
+   "ru": "В наличии"
+  },
+  {
+   "k": "txt:1 bedroom · 54 m²",
+   "page": "all",
+   "en": "1 bedroom · 54 m²",
+   "ru": "1 спальня · 54 м²"
+  },
+  {
+   "k": "txt:Panorama",
+   "page": "all",
+   "en": "Panorama",
+   "ru": "Панорама"
+  },
+  {
+   "k": "txt:2 remaining",
+   "page": "all",
+   "en": "2 remaining",
+   "ru": "Осталось 2"
+  },
+  {
+   "k": "txt:3 bedrooms · 112 m²",
+   "page": "all",
+   "en": "3 bedrooms · 112 m²",
+   "ru": "3 спальни · 112 м²"
+  },
+  {
+   "k": "txt:Family terrace",
+   "page": "all",
+   "en": "Family terrace",
+   "ru": "Семейная терраса"
+  },
+  {
+   "k": "txt:2 bedrooms · 78 m² · Choose a floor",
+   "page": "all",
+   "en": "2 bedrooms · 78 m² · Choose a floor",
+   "ru": "2 спальни · 78 м² · Выбор этажа"
+  },
+  {
+   "k": "txt:1 bedroom · 54 m² · Available",
+   "page": "all",
+   "en": "1 bedroom · 54 m² · Available",
+   "ru": "1 спальня · 54 м² · В наличии"
+  },
+  {
+   "k": "txt:3 bedrooms · 112 m² · 2 remaining",
+   "page": "all",
+   "en": "3 bedrooms · 112 m² · 2 remaining",
+   "ru": "3 спальни · 112 м² · Осталось 2"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "cover",
+  "listing1",
+  "listing2"
+ ],
+ "colors": [
+  {
+   "var": "--ink",
+   "value": "#183447"
+  },
+  {
+   "var": "--paper",
+   "value": "#F5F8FC"
+  },
+  {
+   "var": "--white",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--coral",
+   "value": "#FF684D"
+  },
+  {
+   "var": "--sky",
+   "value": "#77D8EC"
+  },
+  {
+   "var": "--lime",
+   "value": "#D5F46A"
+  },
+  {
+   "var": "--muted",
+   "value": "#667A87"
+  },
+  {
+   "var": "--soft",
+   "value": "#E7F1F3"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "residences",
+   "en": "Residences",
+   "ru": "Residences"
+  },
+  {
+   "id": "plans",
+   "en": "Plans",
+   "ru": "Plans"
+  },
+  {
+   "id": "unit",
+   "en": "Unit",
+   "ru": "Unit"
+  },
+  {
+   "id": "neighborhood",
+   "en": "Neighborhood",
+   "ru": "Neighborhood"
+  },
+  {
+   "id": "contact",
+   "en": "Contact",
+   "ru": "Contact"
+  }
+ ]
+}

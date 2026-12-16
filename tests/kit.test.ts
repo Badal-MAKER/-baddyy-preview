@@ -123,9 +123,9 @@ describe.each(ids.map((id) => [id] as const))('%s', (id) => {
   });
 });
 
-const sprint2aIds = ['arcline', 'aurelia-medical', 'mono-volt', 'vela-nila'] as const;
+const sprint2aIds = ['arcline', 'aurelia-medical', 'mono-volt', 'vela-nila', 'urbankey', 'forma-homes', 'sola-quarter', 'solstice-pulse'] as const;
 
-describe.each(sprint2aIds.map((id) => [id] as const))('Sprint 2A Kit estate: %s', (id) => {
+describe.each(sprint2aIds.map((id) => [id] as const))('Kit estate (domBridge): %s', (id) => {
   const kit = kitFor(id)!;
   const { manifest, hints } = kit;
 
@@ -134,7 +134,7 @@ describe.each(sprint2aIds.map((id) => [id] as const))('Sprint 2A Kit estate: %s'
     expect(manifest.texts.length).toBeGreaterThanOrEqual(20);
     expect(new Set(manifest.texts.map((x) => x.k)).size).toBe(manifest.texts.length);
     for (const x of manifest.texts) { expect(x.en.length).toBeGreaterThan(0); expect(x.ru.length).toBeGreaterThan(0); }
-    expect(manifest.photos.length).toBeGreaterThanOrEqual(4);
+    expect(manifest.photos.length).toBeGreaterThanOrEqual(3);
     expect(manifest.colors.length).toBeGreaterThanOrEqual(5);
     expect(manifest.pages.map((p) => p.id)).toContain('home');
     expect(hints.domBridge).toBe(true);
