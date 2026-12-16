@@ -1,0 +1,679 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "sel:#forma-homes > header > div > a > small",
+   "page": "all",
+   "en": "PROPERTY · ARCHITECTURE",
+   "ru": "PROPERTY · ARCHITECTURE"
+  },
+  {
+   "k": "sel:#forma-homes > header > div > nav > a:nth-of-type(1)",
+   "page": "all",
+   "en": "Residences",
+   "ru": "Резиденции"
+  },
+  {
+   "k": "sel:#forma-homes > header > div > nav > a:nth-of-type(2)",
+   "page": "all",
+   "en": "Our approach",
+   "ru": "Подход"
+  },
+  {
+   "k": "sel:#forma-homes > header > div > nav > a:nth-of-type(3)",
+   "page": "all",
+   "en": "Journal",
+   "ru": "Журнал"
+  },
+  {
+   "k": "sel:#forma-homes > header > div > nav > a:nth-of-type(4)",
+   "page": "all",
+   "en": "Contact",
+   "ru": "Контакт"
+  },
+  {
+   "k": "sel:#forma-homes > header > div > div > button:nth-of-type(1)",
+   "page": "all",
+   "en": "RU",
+   "ru": "EN"
+  },
+  {
+   "k": "sel:#forma-homes > header > div > div > a",
+   "page": "all",
+   "en": "Private viewing",
+   "ru": "Частный просмотр"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(1)",
+   "page": "home",
+   "en": "A collection of homes · Bali and beyond",
+   "ru": "Коллекция домов · Бали и beyond"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > p",
+   "page": "home",
+   "en": "Homes with clear architectural vision and a strong sense of place. No noise—only what deserves your attention.",
+   "ru": "Дома с ясной архитектурой и характером места. Никакого шума — только то, что действительно достойно внимания."
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(2) > a:nth-of-type(1)",
+   "page": "home",
+   "en": "Explore the collection ↗",
+   "ru": "Смотреть коллекцию ↗"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(2) > a:nth-of-type(2)",
+   "page": "home",
+   "en": "The FORMA manifesto",
+   "ru": "Манифест FORMA"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > span:nth-of-type(1)",
+   "page": "home",
+   "en": "Curated collection No. 04",
+   "ru": "Кураторская коллекция № 04"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > div:nth-of-type(1) > div > div",
+   "page": "home",
+   "en": "Less, but more considered",
+   "ru": "Меньше, но точнее"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > div:nth-of-type(1) > div > h2",
+   "page": "home",
+   "en": "Not square footage. A way of life.",
+   "ru": "Не квадратные метры. Отношение к жизни."
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > div:nth-of-type(1) > p",
+   "page": "home",
+   "en": "We select architecture that listens to the landscape, the light, and the people. Every address tells its own story—it is never just another listing in an endless catalogue.",
+   "ru": "Мы отбираем архитектуру, которая умеет слушать ландшафт, свет и людей. Каждый адрес — отдельная история, а не позиция в бесконечном каталоге."
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > div:nth-of-type(2)",
+   "page": "home",
+   "en": "FORMA",
+   "ru": "FORMA"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section > div:nth-of-type(1) > div > div",
+   "page": "home",
+   "en": "In the collection",
+   "ru": "Сейчас в коллекции"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section > div:nth-of-type(1) > div > h2",
+   "page": "home",
+   "en": "Quiet expression",
+   "ru": "Тихая выразительность"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > section > div:nth-of-type(1) > a",
+   "page": "home",
+   "en": "Explore all residences ↗",
+   "ru": "Все резиденции ↗"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > figure > blockquote",
+   "page": "home",
+   "en": "“A home does not begin with its façade. It begins with the way morning light enters.”",
+   "ru": "«Дом начинается не с фасада. Он начинается с того, как в него входит утренний свет.»"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(2) > figure > cite",
+   "page": "home",
+   "en": "FORMA field notes · Ubud",
+   "ru": "Полевые заметки FORMA · Убуд"
+  },
+  {
+   "k": "sel:#homes > div > div:nth-of-type(1)",
+   "page": "homes",
+   "en": "Collection · 03 homes",
+   "ru": "Коллекция · 03 дома"
+  },
+  {
+   "k": "sel:#homes > div > p",
+   "page": "homes",
+   "en": "Each home is chosen for its respect for the landscape, its use of natural light, and its considered materials.",
+   "ru": "Каждый дом отобран за уважение к ландшафту, работу с естественным светом и продуманные материалы."
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(1)",
+   "page": "homes",
+   "en": "All",
+   "ru": "Все"
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(2)",
+   "page": "homes",
+   "en": "Villas",
+   "ru": "Виллы"
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(3)",
+   "page": "homes",
+   "en": "Residences",
+   "ru": "Резиденции"
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(4)",
+   "page": "homes",
+   "en": "Ubud",
+   "ru": "Убуд"
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(5)",
+   "page": "homes",
+   "en": "Canggu",
+   "ru": "Чангу"
+  },
+  {
+   "k": "sel:#dEyebrow",
+   "page": "home-detail",
+   "en": "Ubud · collection No. 04",
+   "ru": "Убуд · коллекция № 04"
+  },
+  {
+   "k": "sel:#dHead",
+   "page": "home-detail",
+   "en": "Stillness, shaped in stone.",
+   "ru": "Тишина, заключённая в камень."
+  },
+  {
+   "k": "sel:#dLead",
+   "page": "home-detail",
+   "en": "The home reveals itself slowly, from a cool entry courtyard to a terrace where the garden becomes an extension of the living room. Warm limestone, teak, and shade are in perfect balance.",
+   "ru": "Дом раскрывается постепенно: от прохладного входного двора — к террасе, где сад становится продолжением гостиной. Тёплый известняк, тик и тень работают здесь на равных."
+  },
+  {
+   "k": "sel:#dFacts > span:nth-of-type(1)",
+   "page": "home-detail",
+   "en": "3 bedrooms",
+   "ru": "3 спальни"
+  },
+  {
+   "k": "sel:#dFacts > span:nth-of-type(2)",
+   "page": "home-detail",
+   "en": "286 m²",
+   "ru": "286 м²"
+  },
+  {
+   "k": "sel:#dFacts > span:nth-of-type(3)",
+   "page": "home-detail",
+   "en": "Architect: Studio K",
+   "ru": "Архитектор: Studio K"
+  },
+  {
+   "k": "sel:#dFacts > span:nth-of-type(4)",
+   "page": "home-detail",
+   "en": "Completed in 2025",
+   "ru": "Введён в 2025"
+  },
+  {
+   "k": "sel:#home-detail > div > div:nth-of-type(2) > article > div:nth-of-type(3) > div",
+   "page": "home-detail",
+   "en": "Materials and details",
+   "ru": "Материалы и решения"
+  },
+  {
+   "k": "sel:#home-detail > div > div:nth-of-type(2) > article > div:nth-of-type(3) > h2",
+   "page": "home-detail",
+   "en": "Understated simplicity",
+   "ru": "Тактичная простота"
+  },
+  {
+   "k": "sel:#home-detail > div > div:nth-of-type(2) > article > div:nth-of-type(3) > p",
+   "page": "home-detail",
+   "en": "Natural ventilation, local stone, reclaimed timber, and deep eaves for the tropical sun. Here, form serves comfort—not spectacle.",
+   "ru": "Естественная вентиляция, местный камень, восстановленная древесина, глубокие карнизы для тропического солнца. Здесь форма служит не эффекту, а комфорту."
+  },
+  {
+   "k": "sel:#home-detail > div > div:nth-of-type(2) > article > div:nth-of-type(4)",
+   "page": "home-detail",
+   "en": "TEXTURE",
+   "ru": "ТАКТИЛЬНОСТЬ"
+  },
+  {
+   "k": "sel:#home-detail > div > div:nth-of-type(2) > aside > div",
+   "page": "home-detail",
+   "en": "A private offering",
+   "ru": "Приватное предложение"
+  },
+  {
+   "k": "sel:#home-detail > div > div:nth-of-type(2) > aside > strong",
+   "page": "home-detail",
+   "en": "Price on request",
+   "ru": "По запросу"
+  },
+  {
+   "k": "sel:#home-detail > div > div:nth-of-type(2) > aside > p:nth-of-type(1)",
+   "page": "home-detail",
+   "en": "Pricing and material details are available after a conversation with our curator.",
+   "ru": "Стоимость и материалы доступны после разговора с консультантом."
+  },
+  {
+   "k": "sel:#home-detail > div > div:nth-of-type(2) > aside > a",
+   "page": "home-detail",
+   "en": "Arrange a visit ↗",
+   "ru": "Назначить визит ↗"
+  },
+  {
+   "k": "sel:#home-detail > div > div:nth-of-type(2) > aside > p:nth-of-type(2)",
+   "page": "home-detail",
+   "en": "A personal reply within 24 hours",
+   "ru": "Персональный ответ в течение 24 часов"
+  },
+  {
+   "k": "sel:#story > div > div:nth-of-type(1) > div > div:nth-of-type(1)",
+   "page": "story",
+   "en": "Manifesto",
+   "ru": "Манифест"
+  },
+  {
+   "k": "sel:#story > div > div:nth-of-type(1) > div > h2",
+   "page": "story",
+   "en": "Architecture does not compete with a place. It enters into conversation with it.",
+   "ru": "Архитектура не спорит с местом. Она вступает с ним в разговор."
+  },
+  {
+   "k": "sel:#story > div > div:nth-of-type(1) > div > p",
+   "page": "story",
+   "en": "FORMA is a small curation practice. We meet the architects, visit each site at different times of day, and listen closely to the people who already live nearby. We include only homes we are willing to stand behind personally.",
+   "ru": "FORMA — небольшая кураторская практика. Мы встречаемся с архитекторами, изучаем участок в разное время суток и внимательно слушаем тех, кто уже живёт рядом. В каталог попадает только то, за что мы готовы ручаться лично."
+  },
+  {
+   "k": "sel:#story > div > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "story",
+   "en": "03 residences",
+   "ru": "03 резиденции"
+  },
+  {
+   "k": "sel:#story > div > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "story",
+   "en": "3 partner studios",
+   "ru": "03 студии-партнёра"
+  },
+  {
+   "k": "sel:#story > div > div:nth-of-type(1) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "story",
+   "en": "1 honest conversation",
+   "ru": "1 честный разговор"
+  },
+  {
+   "k": "sel:#story > div > div:nth-of-type(1) > div > a",
+   "page": "story",
+   "en": "Meet the curator",
+   "ru": "Познакомиться с куратором"
+  },
+  {
+   "k": "sel:#story > div > div:nth-of-type(2) > blockquote",
+   "page": "story",
+   "en": "“Choose a home not for how it looks in a photograph, but for how it feels to breathe there.”",
+   "ru": "«Выбирайте дом не по тому, как он выглядит на фотографии, а по тому, как вам в нём дышится.»"
+  },
+  {
+   "k": "sel:#story > div > div:nth-of-type(2) > cite",
+   "page": "story",
+   "en": "Our principle · FORMA",
+   "ru": "Принцип отбора · FORMA"
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(1)",
+   "page": "journal",
+   "en": "Field journal",
+   "ru": "Полевой журнал"
+  },
+  {
+   "k": "sel:#journal > div > h1",
+   "page": "journal",
+   "en": "Notes on place.",
+   "ru": "Заметки о месте."
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(2) > article:nth-of-type(1) > div",
+   "page": "journal",
+   "en": "Architecture · 6 min read",
+   "ru": "Архитектура · 6 мин"
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(2) > article:nth-of-type(1) > h3",
+   "page": "journal",
+   "en": "How a home learns from the tropical climate",
+   "ru": "Как дом учится у тропического климата"
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(2) > article:nth-of-type(1) > p",
+   "page": "journal",
+   "en": "Deep shade, wind, and water—the architect’s quiet toolkit.",
+   "ru": "Глубокая тень, ветер и вода — три тихих инструмента архитектора."
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(2) > article:nth-of-type(2) > div",
+   "page": "journal",
+   "en": "Materials · 4 min read",
+   "ru": "Материалы · 4 мин"
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(2) > article:nth-of-type(2) > h3",
+   "page": "journal",
+   "en": "Stone that stands the test of time",
+   "ru": "Камень, который не боится времени"
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(2) > article:nth-of-type(2) > p",
+   "page": "journal",
+   "en": "On local materials that grow more beautiful with age.",
+   "ru": "О локальных материалах, которые с годами становятся красивее."
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(2) > article:nth-of-type(3) > div",
+   "page": "journal",
+   "en": "Living · 8 min read",
+   "ru": "Жизнь · 8 мин"
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(2) > article:nth-of-type(3) > h3",
+   "page": "journal",
+   "en": "A day in a home without a schedule",
+   "ru": "Один день в доме без расписания"
+  },
+  {
+   "k": "sel:#journal > div > div:nth-of-type(2) > article:nth-of-type(3) > p",
+   "page": "journal",
+   "en": "A day that begins with coffee and ends in the garden.",
+   "ru": "Маршрут, который начинается с кофе и заканчивается в саду."
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(1)",
+   "page": "contact",
+   "en": "A personal conversation",
+   "ru": "Личная встреча"
+  },
+  {
+   "k": "sel:#contact > div > div > div > h2",
+   "page": "contact",
+   "en": "A considered decision takes time and conversation.",
+   "ru": "У хорошего решения есть время на разговор."
+  },
+  {
+   "k": "sel:#contact > div > div > div > p",
+   "page": "contact",
+   "en": "Tell us what kind of architecture speaks to you. Our curator will return with a few thoughtful options—not a mailing list of a hundred homes.",
+   "ru": "Расскажите, какая архитектура вам близка. Куратор вернётся с несколькими точными вариантами — не с рассылкой на сотню адресов."
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "contact",
+   "en": "Private",
+   "ru": "Приватно"
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "contact",
+   "en": "No obligation",
+   "ru": "Без обязательств"
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "contact",
+   "en": "Reply within 24 hours",
+   "ru": "Ответ за 24 часа"
+  },
+  {
+   "k": "sel:#formListing > span",
+   "page": "contact",
+   "en": "Residence:",
+   "ru": "Резиденция:"
+  },
+  {
+   "k": "sel:#contactForm > button",
+   "page": "contact",
+   "en": "Start a conversation ↗",
+   "ru": "Начать разговор ↗"
+  },
+  {
+   "k": "sel:#contactForm > small",
+   "page": "contact",
+   "en": "A personal reply within 24 hours",
+   "ru": "Персональный ответ в течение 24 часов"
+  },
+  {
+   "k": "sel:#forma-homes > footer > div > div > a > small",
+   "page": "all",
+   "en": "PROPERTY · ARCHITECTURE",
+   "ru": "PROPERTY · ARCHITECTURE"
+  },
+  {
+   "k": "sel:#forma-homes > footer > div > div > p",
+   "page": "all",
+   "en": "Homes with a sense of place.",
+   "ru": "Дома с чувством места."
+  },
+  {
+   "k": "sel:#forma-homes > footer > div > nav > a:nth-of-type(1)",
+   "page": "all",
+   "en": "Collection",
+   "ru": "Коллекция"
+  },
+  {
+   "k": "sel:#forma-homes > footer > div > nav > a:nth-of-type(2)",
+   "page": "all",
+   "en": "Manifesto",
+   "ru": "Манифест"
+  },
+  {
+   "k": "sel:#forma-homes > footer > div > nav > a:nth-of-type(3)",
+   "page": "all",
+   "en": "Journal",
+   "ru": "Журнал"
+  },
+  {
+   "k": "sel:#forma-homes > footer > div > nav > a:nth-of-type(4)",
+   "page": "all",
+   "en": "Contact",
+   "ru": "Контакт"
+  },
+  {
+   "k": "sel:#forma-homes > div > span",
+   "page": "all",
+   "en": "A home is more than an address.",
+   "ru": "Дом — это больше, чем адрес."
+  },
+  {
+   "k": "sel:#forma-homes > div > a",
+   "page": "all",
+   "en": "Request a private viewing ↗",
+   "ru": "Частный просмотр ↗"
+  },
+  {
+   "k": "sel:#forma-homes > header > div > a@0",
+   "page": "all",
+   "en": "FORMA",
+   "ru": "FORMA"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > h1@0",
+   "page": "home",
+   "en": "Space",
+   "ru": "Пространство"
+  },
+  {
+   "k": "sel:#home > div > div:nth-of-type(1) > div > div > h1@2",
+   "page": "home",
+   "en": "to live in.",
+   "ru": "для жизни."
+  },
+  {
+   "k": "sel:#homes > div > h1@0",
+   "page": "homes",
+   "en": "Architecture",
+   "ru": "Архитектура"
+  },
+  {
+   "k": "sel:#homes > div > h1@2",
+   "page": "homes",
+   "en": "with a sense of place.",
+   "ru": "с чувством места."
+  },
+  {
+   "k": "sel:#contactForm > label:nth-of-type(1)@0",
+   "page": "contact",
+   "en": "Your name",
+   "ru": "Ваше имя"
+  },
+  {
+   "k": "sel:#contactForm > label:nth-of-type(2)@0",
+   "page": "contact",
+   "en": "Contact",
+   "ru": "Контакт"
+  },
+  {
+   "k": "sel:#forma-homes > footer > div > div > a@0",
+   "page": "all",
+   "en": "FORMA",
+   "ru": "FORMA"
+  },
+  {
+   "k": "txt:N° 04",
+   "page": "all",
+   "en": "N° 04",
+   "ru": "N° 04"
+  },
+  {
+   "k": "txt:Ubud · Villa",
+   "page": "all",
+   "en": "Ubud · Villa",
+   "ru": "Убуд · Вилла"
+  },
+  {
+   "k": "txt:Stillness in stone",
+   "page": "all",
+   "en": "Stillness in stone",
+   "ru": "Тишина в камне"
+  },
+  {
+   "k": "txt:286 m² · Natural materials · Private garden",
+   "page": "all",
+   "en": "286 m² · Natural materials · Private garden",
+   "ru": "286 м² · Натуральные материалы · Частный сад"
+  },
+  {
+   "k": "txt:Explore ↗",
+   "page": "all",
+   "en": "Explore ↗",
+   "ru": "Исследовать ↗"
+  },
+  {
+   "k": "txt:N° 07",
+   "page": "all",
+   "en": "N° 07",
+   "ru": "N° 07"
+  },
+  {
+   "k": "txt:Canggu · Residence",
+   "page": "all",
+   "en": "Canggu · Residence",
+   "ru": "Чангу · Резиденция"
+  },
+  {
+   "k": "txt:A home between garden and sky",
+   "page": "all",
+   "en": "A home between garden and sky",
+   "ru": "Дом между садом и небом"
+  },
+  {
+   "k": "txt:214 m² · Natural materials · Private garden",
+   "page": "all",
+   "en": "214 m² · Natural materials · Private garden",
+   "ru": "214 м² · Натуральные материалы · Частный сад"
+  },
+  {
+   "k": "txt:N° 09",
+   "page": "all",
+   "en": "N° 09",
+   "ru": "N° 09"
+  },
+  {
+   "k": "txt:Light within the courtyard",
+   "page": "all",
+   "en": "Light within the courtyard",
+   "ru": "Свет внутри двора"
+  },
+  {
+   "k": "txt:198 m² · Natural materials · Private garden",
+   "page": "all",
+   "en": "198 m² · Natural materials · Private garden",
+   "ru": "198 м² · Натуральные материалы · Частный сад"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "cover",
+  "listing1",
+  "listing2"
+ ],
+ "colors": [
+  {
+   "var": "--ink",
+   "value": "#292923"
+  },
+  {
+   "var": "--paper",
+   "value": "#F4EFE7"
+  },
+  {
+   "var": "--white",
+   "value": "#FFFDFA"
+  },
+  {
+   "var": "--terra",
+   "value": "#C75A38"
+  },
+  {
+   "var": "--sage",
+   "value": "#6E7C65"
+  },
+  {
+   "var": "--muted",
+   "value": "#77756D"
+  },
+  {
+   "var": "--soft",
+   "value": "#E8E1D6"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "homes",
+   "en": "Homes",
+   "ru": "Homes"
+  },
+  {
+   "id": "home-detail",
+   "en": "Home detail",
+   "ru": "Home detail"
+  },
+  {
+   "id": "story",
+   "en": "Story",
+   "ru": "Story"
+  },
+  {
+   "id": "journal",
+   "en": "Journal",
+   "ru": "Journal"
+  },
+  {
+   "id": "contact",
+   "en": "Contact",
+   "ru": "Contact"
+  }
+ ]
+}

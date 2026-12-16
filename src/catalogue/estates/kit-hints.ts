@@ -167,4 +167,89 @@ export const KIT_HINTS: Record<string, KitHints> = {
     themeMap: { primary: '--persian', accent: '--cornflower', secondary: '--lavender', background: '--white', surface: '--grey', text: '--black' },
     fixed: [], locked: [], refs: {}, codes: {},
   },
+  urbankey: {
+    domBridge: true,
+    photos: {
+      cover: ['Cover', 'Обложка'], listing1: ['Listing 1', 'Объект 1'], listing2: ['Listing 2', 'Объект 2'],
+    },
+    pages: {
+      all: ALL, home: ['Home', 'Главная'], listings: ['Listings', 'Каталог'], detail: ['Property page', 'Карточка объекта'], story: ['Our story', 'О нас'], favorites: ['Saved', 'Избранное'], contact: ['Contact', 'Контакты'],
+    },
+    groups: {},
+    colors: [
+      { var: '--blue', label: ['Main colour', 'Основной цвет'], on: '--paper', ratio: 3 },
+      { var: '--lime', label: ['Accent', 'Акцент'] },
+      { var: '--paper', label: ['Page background', 'Фон страницы'] },
+      { var: '--white', label: ['Cards & surface', 'Карточки и поверхности'] },
+      { var: '--soft', label: ['Soft background', 'Мягкий фон блоков'] },
+      { var: '--ink', label: ['Text', 'Текст'], on: '--paper', ratio: 4.5 },
+      { var: '--gray', label: ['Secondary text', 'Второстепенный текст'], on: '--paper', ratio: 4.5 },
+    ],
+    themeMap: { primary: '--blue', accent: '--lime', secondary: '--soft', background: '--paper', surface: '--white', text: '--ink', muted: '--gray' },
+    fixed: [], locked: [], refs: {}, codes: {},
+  },
+  'forma-homes': {
+    domBridge: true,
+    photos: {
+      cover: ['Cover', 'Обложка'], listing1: ['Listing 1', 'Объект 1'], listing2: ['Listing 2', 'Объект 2'],
+    },
+    pages: {
+      all: ALL, home: ['Home', 'Главная'], homes: ['Residences', 'Резиденции'], 'home-detail': ['Residence page', 'Страница резиденции'], story: ['Our story', 'О нас'], journal: ['Field journal', 'Журнал'], contact: ['Contact', 'Контакты'],
+    },
+    groups: {},
+    colors: [
+      { var: '--terra', label: ['Main colour', 'Основной цвет'], on: '--paper', ratio: 3 },
+      { var: '--sage', label: ['Accent', 'Акцент'] },
+      { var: '--paper', label: ['Page background', 'Фон страницы'] },
+      { var: '--white', label: ['Cards & surface', 'Карточки и поверхности'] },
+      { var: '--soft', label: ['Soft background', 'Мягкий фон блоков'] },
+      { var: '--ink', label: ['Text', 'Текст'], on: '--paper', ratio: 4.5 },
+      { var: '--muted', label: ['Secondary text', 'Второстепенный текст'], on: '--paper', ratio: 4.5 },
+    ],
+    themeMap: { primary: '--terra', accent: '--sage', secondary: '--soft', background: '--paper', surface: '--white', text: '--ink', muted: '--muted' },
+    fixed: [], locked: [], refs: {}, codes: {},
+  },
+  'sola-quarter': {
+    domBridge: true,
+    photos: {
+      cover: ['Cover', 'Обложка'], listing1: ['Listing 1', 'Объект 1'], listing2: ['Listing 2', 'Объект 2'],
+    },
+    pages: {
+      all: ALL, home: ['Home', 'Главная'], residences: ['Residences', 'Квартиры'], plans: ['Floor plans', 'Планировки'], unit: ['Unit page', 'Страница квартиры'], neighborhood: ['Neighborhood', 'Район'], contact: ['Contact', 'Контакты'],
+    },
+    groups: {},
+    colors: [
+      { var: '--coral', label: ['Main colour', 'Основной цвет'], on: '--paper', ratio: 3 },
+      { var: '--sky', label: ['Accent, sky', 'Акцент, небо'] },
+      { var: '--lime', label: ['Accent, lime', 'Акцент, лайм'] },
+      { var: '--paper', label: ['Page background', 'Фон страницы'] },
+      { var: '--white', label: ['Cards & surface', 'Карточки и поверхности'] },
+      { var: '--soft', label: ['Soft background', 'Мягкий фон блоков'] },
+      { var: '--ink', label: ['Text', 'Текст'], on: '--paper', ratio: 4.5 },
+      { var: '--muted', label: ['Secondary text', 'Второстепенный текст'], on: '--paper', ratio: 4.5 },
+    ],
+    themeMap: { primary: '--coral', accent: '--lime', secondary: '--soft', background: '--paper', surface: '--white', text: '--ink', muted: '--muted' },
+    fixed: [], locked: [], refs: {}, codes: {},
+  },
+  'solstice-pulse': {
+    domBridge: true,
+    photos: {
+      cover: ['Cover', 'Обложка'], dome: ['Main stage', 'Главная сцена'], 'artist-1': ['Artist 1', 'Артист 1'], 'artist-2': ['Artist 2', 'Артист 2'], 'artist-3': ['Artist 3', 'Артист 3'], 'artist-4': ['Artist 4', 'Артист 4'],
+    },
+    pages: {
+      all: ALL, home: ['Home', 'Главная'], lineup: ['Lineup', 'Лайн-ап'], schedule: ['Schedule', 'Программа'], map: ['Map', 'Карта'], passes: ['Passes', 'Билеты'],
+    },
+    groups: {},
+    colors: [
+      { var: '--accent-tangerine', label: ['Main colour', 'Основной цвет'], on: '--bg-canvas', ratio: 3 },
+      { var: '--accent-lilac', label: ['Accent, lilac', 'Акцент, сирень'] },
+      { var: '--accent-mint', label: ['Accent, mint', 'Акцент, мята'] },
+      { var: '--bg-canvas', label: ['Page background', 'Фон страницы'] },
+      { var: '--bg-surface-solid', label: ['Cards & surface', 'Карточки и поверхности'] },
+      { var: '--text-ink', label: ['Text', 'Текст'], on: '--bg-canvas', ratio: 4.5 },
+      { var: '--text-muted', label: ['Secondary text', 'Второстепенный текст'], on: '--bg-canvas', ratio: 4.5 },
+    ],
+    themeMap: { primary: '--accent-tangerine', accent: '--accent-mint', secondary: '--accent-lilac', background: '--bg-canvas', surface: '--bg-surface-solid', text: '--text-ink', muted: '--text-muted' },
+    fixed: [], locked: [], refs: {}, codes: {},
+  },
 };

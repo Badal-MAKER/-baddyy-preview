@@ -1,0 +1,655 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "sel:#urbankey > header > div > nav > a:nth-of-type(1)",
+   "page": "all",
+   "en": "Homes",
+   "ru": "Квартиры"
+  },
+  {
+   "k": "sel:#urbankey > header > div > nav > a:nth-of-type(2)",
+   "page": "all",
+   "en": "Neighborhoods",
+   "ru": "Районы"
+  },
+  {
+   "k": "sel:#urbankey > header > div > nav > a:nth-of-type(3)",
+   "page": "all",
+   "en": "About",
+   "ru": "О сервисе"
+  },
+  {
+   "k": "sel:#urbankey > header > div > div > button:nth-of-type(1)",
+   "page": "all",
+   "en": "RU",
+   "ru": "EN"
+  },
+  {
+   "k": "sel:#urbankey > header > div > div > a:nth-of-type(2)",
+   "page": "all",
+   "en": "Find a home",
+   "ru": "Подобрать жильё"
+  },
+  {
+   "k": "sel:#home > div:nth-of-type(1) > div > div > div > div:nth-of-type(1)",
+   "page": "home",
+   "en": "A city within reach",
+   "ru": "Город становится ближе"
+  },
+  {
+   "k": "sel:#home > div:nth-of-type(1) > div > div > div > h1",
+   "page": "home",
+   "en": "More than a home. Your place.",
+   "ru": "Найдите не квартиру. Своё место."
+  },
+  {
+   "k": "sel:#home > div:nth-of-type(1) > div > div > div > p",
+   "page": "home",
+   "en": "A thoughtful selection of homes and an honest look at each neighborhood, so you can fall in love with an address before you visit.",
+   "ru": "Точная подборка жилья и честный взгляд на районы — чтобы влюбиться в адрес ещё до просмотра."
+  },
+  {
+   "k": "sel:#search > button",
+   "page": "home",
+   "en": "Find a home →",
+   "ru": "Найти дом →"
+  },
+  {
+   "k": "sel:#home > div:nth-of-type(1) > div > div > div > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "home",
+   "en": "New homes every day",
+   "ru": "Новые объекты каждый день"
+  },
+  {
+   "k": "sel:#home > div:nth-of-type(1) > div > div > div > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "home",
+   "en": "Every listing verified",
+   "ru": "Проверенные объявления"
+  },
+  {
+   "k": "sel:#home > div:nth-of-type(1) > div > div > div > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "home",
+   "en": "No buyer commission",
+   "ru": "Без комиссии покупателю"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(1) > div > div",
+   "page": "home",
+   "en": "The city, up close",
+   "ru": "Город в деталях"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(1) > div > h2",
+   "page": "home",
+   "en": "Find your rhythm",
+   "ru": "Выберите свой ритм"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(1) > a",
+   "page": "home",
+   "en": "All neighborhoods →",
+   "ru": "Все районы →"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(2) > a:nth-of-type(1) > span > b",
+   "page": "home",
+   "en": "Seminyak",
+   "ru": "Семиньяк"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(2) > a:nth-of-type(1) > small",
+   "page": "home",
+   "en": "Cafés, design, and life by the ocean",
+   "ru": "Кофейни, дизайн и жизнь у океана"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(2) > a:nth-of-type(2) > span > b",
+   "page": "home",
+   "en": "Canggu",
+   "ru": "Чангу"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(2) > a:nth-of-type(2) > small",
+   "page": "home",
+   "en": "Leafy streets and fresh spaces",
+   "ru": "Зелёные улицы и новые пространства"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(2) > a:nth-of-type(3) > span > b",
+   "page": "home",
+   "en": "Ubud",
+   "ru": "Убуд"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(2) > a:nth-of-type(3) > small",
+   "page": "home",
+   "en": "Quiet, greenery, and open air",
+   "ru": "Тишина, зелень и воздух"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(2) > a:nth-of-type(4) > span > b",
+   "page": "home",
+   "en": "Sanur",
+   "ru": "Санур"
+  },
+  {
+   "k": "sel:#districts > div:nth-of-type(2) > a:nth-of-type(4) > small",
+   "page": "home",
+   "en": "A quieter coast to call home",
+   "ru": "Спокойный берег для жизни"
+  },
+  {
+   "k": "sel:#home > div:nth-of-type(2) > section:nth-of-type(2) > div:nth-of-type(1) > div > div",
+   "page": "home",
+   "en": "Handpicked for you",
+   "ru": "Выбрали для вас"
+  },
+  {
+   "k": "sel:#home > div:nth-of-type(2) > section:nth-of-type(2) > div:nth-of-type(1) > div > h2",
+   "page": "home",
+   "en": "Homes with character",
+   "ru": "Дома с характером"
+  },
+  {
+   "k": "sel:#home > div:nth-of-type(2) > section:nth-of-type(2) > div:nth-of-type(1) > a",
+   "page": "home",
+   "en": "View all homes →",
+   "ru": "Вся подборка →"
+  },
+  {
+   "k": "sel:#listings > div > div:nth-of-type(1)",
+   "page": "listings",
+   "en": "Collection · selected homes",
+   "ru": "Каталог · избранные объекты"
+  },
+  {
+   "k": "sel:#listings > div > h1",
+   "page": "listings",
+   "en": "Find an address that feels like yours.",
+   "ru": "Найдите адрес, который ваш."
+  },
+  {
+   "k": "sel:#listings > div > p:nth-of-type(1)",
+   "page": "listings",
+   "en": "Filter by the way you want to live, not just by the number of bedrooms.",
+   "ru": "Фильтруйте по ритму жизни, а не только по числу комнат."
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(1)",
+   "page": "listings",
+   "en": "All homes",
+   "ru": "Все объекты"
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(2)",
+   "page": "listings",
+   "en": "Homes",
+   "ru": "Квартиры"
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(3)",
+   "page": "listings",
+   "en": "Houses",
+   "ru": "Дома"
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(4)",
+   "page": "listings",
+   "en": "Condo",
+   "ru": "Апартаменты"
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(5)",
+   "page": "listings",
+   "en": "Seminyak",
+   "ru": "Семиньяк"
+  },
+  {
+   "k": "sel:#filters > button:nth-of-type(6)",
+   "page": "listings",
+   "en": "Canggu",
+   "ru": "Чангу"
+  },
+  {
+   "k": "sel:#noresults",
+   "page": "listings",
+   "en": "No homes match—try another area or show all homes.",
+   "ru": "Ничего не нашли — попробуйте другой район или сбросьте фильтр."
+  },
+  {
+   "k": "sel:#dNote",
+   "page": "detail",
+   "en": "Canggu · quiet street",
+   "ru": "Чангу · тихая улица"
+  },
+  {
+   "k": "sel:#dHead",
+   "page": "detail",
+   "en": "Light, space, and slow mornings",
+   "ru": "Свет, простор и утро без спешки"
+  },
+  {
+   "k": "sel:#dFacts > span:nth-of-type(1)",
+   "page": "detail",
+   "en": "3 bedrooms",
+   "ru": "3 спальни"
+  },
+  {
+   "k": "sel:#dFacts > span:nth-of-type(2)",
+   "page": "detail",
+   "en": "184 m²",
+   "ru": "184 м²"
+  },
+  {
+   "k": "sel:#dFacts > span:nth-of-type(3)",
+   "page": "detail",
+   "en": "Pool",
+   "ru": "Бассейн"
+  },
+  {
+   "k": "sel:#dFacts > span:nth-of-type(4)",
+   "page": "detail",
+   "en": "Move-in ready",
+   "ru": "Готов к въезду"
+  },
+  {
+   "k": "sel:#dAbout",
+   "page": "detail",
+   "en": "A thoughtfully designed villa for everyday living and easy getaways, with a quiet courtyard, open kitchen, and a terrace made for lingering until sunset.",
+   "ru": "Продуманная вилла для жизни и отдыха: тихий двор, открытая кухня и терраса, где легко задержаться до заката."
+  },
+  {
+   "k": "sel:#detail > div > div:nth-of-type(2) > div > section > h2",
+   "page": "detail",
+   "en": "Features",
+   "ru": "Что внутри"
+  },
+  {
+   "k": "sel:#dInside > span:nth-of-type(1)",
+   "page": "detail",
+   "en": "Private pool",
+   "ru": "Приватный бассейн"
+  },
+  {
+   "k": "sel:#dInside > span:nth-of-type(2)",
+   "page": "detail",
+   "en": "Parking",
+   "ru": "Парковка"
+  },
+  {
+   "k": "sel:#dInside > span:nth-of-type(3)",
+   "page": "detail",
+   "en": "Garden view",
+   "ru": "Вид на сад"
+  },
+  {
+   "k": "sel:#dInside > span:nth-of-type(4)",
+   "page": "detail",
+   "en": "Furnished",
+   "ru": "Меблирована"
+  },
+  {
+   "k": "sel:#dPin",
+   "page": "detail",
+   "en": "Canggu · 8 min to the beach",
+   "ru": "Чангу · 8 мин до пляжа"
+  },
+  {
+   "k": "sel:#dRef",
+   "page": "detail",
+   "en": "Listing UK—018",
+   "ru": "Объект UK—018"
+  },
+  {
+   "k": "sel:#dPrice",
+   "page": "detail",
+   "en": "IDR 4.8 billion",
+   "ru": "Rp 4,8 млрд"
+  },
+  {
+   "k": "sel:#detail > div > div:nth-of-type(2) > aside > p:nth-of-type(1)",
+   "page": "detail",
+   "en": "Verified by the UrbanKey team",
+   "ru": "Проверен командой UrbanKey"
+  },
+  {
+   "k": "sel:#detail > div > div:nth-of-type(2) > aside > a",
+   "page": "detail",
+   "en": "Book a viewing",
+   "ru": "Записаться на просмотр"
+  },
+  {
+   "k": "sel:#detail > div > div:nth-of-type(2) > aside > p:nth-of-type(2)",
+   "page": "detail",
+   "en": "We’ll reply within one business day",
+   "ru": "Ответим в течение рабочего дня"
+  },
+  {
+   "k": "sel:#story > div > div > div > div:nth-of-type(1)",
+   "page": "story",
+   "en": "More than square footage",
+   "ru": "Не просто квадратные метры"
+  },
+  {
+   "k": "sel:#story > div > div > div > h2",
+   "page": "story",
+   "en": "Your neighborhood is part of your home.",
+   "ru": "Район — тоже часть вашего дома."
+  },
+  {
+   "k": "sel:#story > div > div > div > p",
+   "page": "story",
+   "en": "UrbanKey pairs carefully selected homes with a clear picture of life around them: where to get coffee, how to get around, and what the pace feels like. We share useful details—not just a polished picture—to help you decide.",
+   "ru": "UrbanKey соединяет тщательно отобранные объекты с понятным контекстом вокруг: где выпить кофе, как добраться и какой здесь темп жизни. Показываем не «идеальную картинку», а полезные детали для решения."
+  },
+  {
+   "k": "sel:#story > div > div > div > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "story",
+   "en": "Clear, honest details",
+   "ru": "Честная информация"
+  },
+  {
+   "k": "sel:#story > div > div > div > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "story",
+   "en": "Local neighborhood guides",
+   "ru": "Локальные гиды"
+  },
+  {
+   "k": "sel:#story > div > div > div > div:nth-of-type(2) > span:nth-of-type(3)",
+   "page": "story",
+   "en": "Guidance, never pressure",
+   "ru": "Подбор без давления"
+  },
+  {
+   "k": "sel:#story > div > div > div > a",
+   "page": "story",
+   "en": "Explore neighborhoods →",
+   "ru": "Исследовать районы →"
+  },
+  {
+   "k": "sel:#favorites > div > div:nth-of-type(1)",
+   "page": "favorites",
+   "en": "Your shortlist",
+   "ru": "Ваш список"
+  },
+  {
+   "k": "sel:#favorites > div > h1",
+   "page": "favorites",
+   "en": "Saved homes",
+   "ru": "Избранные дома"
+  },
+  {
+   "k": "sel:#favnote",
+   "page": "favorites",
+   "en": "Tap the heart on a listing to save it during this visit.",
+   "ru": "Нажмите сердечко на карточке, чтобы сохранить объект на время этой сессии."
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(1)",
+   "page": "contact",
+   "en": "A thoughtful search",
+   "ru": "Подбор без суеты"
+  },
+  {
+   "k": "sel:#contact > div > div > div > h2",
+   "page": "contact",
+   "en": "Tell us what feels like home to you.",
+   "ru": "Расскажите, каким вы видите своё место."
+  },
+  {
+   "k": "sel:#contact > div > div > div > p",
+   "page": "contact",
+   "en": "A consultant will learn what you’re looking for and suggest a few options.",
+   "ru": "Консультант свяжется с вами, чтобы уточнить запрос и подобрать варианты."
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "contact",
+   "en": "No pushy calls",
+   "ru": "Без навязчивых звонков"
+  },
+  {
+   "k": "sel:#contact > div > div > div > div:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "contact",
+   "en": "A reply within one day",
+   "ru": "Ответ в течение дня"
+  },
+  {
+   "k": "sel:#formListing > span",
+   "page": "contact",
+   "en": "Property:",
+   "ru": "Объект:"
+  },
+  {
+   "k": "sel:#contactForm > button",
+   "page": "contact",
+   "en": "Send request →",
+   "ru": "Отправить запрос →"
+  },
+  {
+   "k": "sel:#urbankey > footer > div > div:nth-of-type(1) > p",
+   "page": "all",
+   "en": "Your next address is closer than you think.",
+   "ru": "Ваш следующий адрес — ближе, чем кажется."
+  },
+  {
+   "k": "sel:#urbankey > footer > div > div:nth-of-type(2) > a:nth-of-type(1)",
+   "page": "all",
+   "en": "Listings",
+   "ru": "Каталог"
+  },
+  {
+   "k": "sel:#urbankey > footer > div > div:nth-of-type(2) > a:nth-of-type(2)",
+   "page": "all",
+   "en": "Neighborhoods",
+   "ru": "Районы"
+  },
+  {
+   "k": "sel:#urbankey > footer > div > div:nth-of-type(2) > a:nth-of-type(3)",
+   "page": "all",
+   "en": "About us",
+   "ru": "О нас"
+  },
+  {
+   "k": "sel:#urbankey > footer > div > div:nth-of-type(2) > a:nth-of-type(4)",
+   "page": "all",
+   "en": "Contact",
+   "ru": "Контакты"
+  },
+  {
+   "k": "sel:#urbankey > div > span",
+   "page": "all",
+   "en": "Found an address you love?",
+   "ru": "Нашли интересный адрес?"
+  },
+  {
+   "k": "sel:#urbankey > div > a",
+   "page": "all",
+   "en": "Request a viewing",
+   "ru": "Запросить просмотр"
+  },
+  {
+   "k": "sel:#urbankey > header > div > a@1",
+   "page": "all",
+   "en": "urbankey",
+   "ru": "urbankey"
+  },
+  {
+   "k": "sel:#contactForm > label:nth-of-type(1)@0",
+   "page": "contact",
+   "en": "Your name",
+   "ru": "Ваше имя"
+  },
+  {
+   "k": "sel:#contactForm > label:nth-of-type(2)@0",
+   "page": "contact",
+   "en": "Email or messaging app",
+   "ru": "Email или мессенджер"
+  },
+  {
+   "k": "sel:#urbankey > footer > div > div:nth-of-type(1) > a@1",
+   "page": "all",
+   "en": "urbankey",
+   "ru": "urbankey"
+  },
+  {
+   "k": "txt:A quiet neighborhood",
+   "page": "all",
+   "en": "A quiet neighborhood",
+   "ru": "Тихий район"
+  },
+  {
+   "k": "txt:A home on a leafy lane",
+   "page": "all",
+   "en": "A home on a leafy lane",
+   "ru": "Дом у зелёного переулка"
+  },
+  {
+   "k": "txt:Verified by UrbanKey",
+   "page": "all",
+   "en": "Verified by UrbanKey",
+   "ru": "Проверено UrbanKey"
+  },
+  {
+   "k": "txt:View details →",
+   "page": "all",
+   "en": "View details →",
+   "ru": "Подробнее →"
+  },
+  {
+   "k": "txt:New",
+   "page": "all",
+   "en": "New",
+   "ru": "Новое"
+  },
+  {
+   "k": "txt:IDR 2.1 billion",
+   "page": "all",
+   "en": "IDR 2.1 billion",
+   "ru": "Rp 2,1 млрд"
+  },
+  {
+   "k": "txt:A bright apartment with a terrace",
+   "page": "all",
+   "en": "A bright apartment with a terrace",
+   "ru": "Светлая квартира с террасой"
+  },
+  {
+   "k": "txt:2 bedrooms",
+   "page": "all",
+   "en": "2 bedrooms",
+   "ru": "2 спальни"
+  },
+  {
+   "k": "txt:96 m²",
+   "page": "all",
+   "en": "96 m²",
+   "ru": "96 м²"
+  },
+  {
+   "k": "txt:Editor’s pick",
+   "page": "all",
+   "en": "Editor’s pick",
+   "ru": "Выбор редакции"
+  },
+  {
+   "k": "txt:IDR 6.2 billion",
+   "page": "all",
+   "en": "IDR 6.2 billion",
+   "ru": "Rp 6,2 млрд"
+  },
+  {
+   "k": "txt:A garden villa",
+   "page": "all",
+   "en": "A garden villa",
+   "ru": "Вилла в саду"
+  },
+  {
+   "k": "txt:4 bedrooms",
+   "page": "all",
+   "en": "4 bedrooms",
+   "ru": "4 спальни"
+  },
+  {
+   "k": "txt:242 m²",
+   "page": "all",
+   "en": "242 m²",
+   "ru": "242 м²"
+  },
+  {
+   "k": "txt:Nothing saved yet—tap the heart on a home you like.",
+   "page": "all",
+   "en": "Nothing saved yet—tap the heart on a home you like.",
+   "ru": "Пока пусто — сохраните понравившийся объект сердечком."
+  }
+ ],
+ "content": {},
+ "photos": [
+  "cover",
+  "listing1",
+  "listing2"
+ ],
+ "colors": [
+  {
+   "var": "--ink",
+   "value": "#172525"
+  },
+  {
+   "var": "--paper",
+   "value": "#F5F8F6"
+  },
+  {
+   "var": "--white",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--blue",
+   "value": "#345CFF"
+  },
+  {
+   "var": "--lime",
+   "value": "#D8F77A"
+  },
+  {
+   "var": "--gray",
+   "value": "#667472"
+  },
+  {
+   "var": "--soft",
+   "value": "#EAF0ED"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "listings",
+   "en": "Listings",
+   "ru": "Listings"
+  },
+  {
+   "id": "detail",
+   "en": "Detail",
+   "ru": "Detail"
+  },
+  {
+   "id": "story",
+   "en": "Story",
+   "ru": "Story"
+  },
+  {
+   "id": "favorites",
+   "en": "Favorites",
+   "ru": "Favorites"
+  },
+  {
+   "id": "contact",
+   "en": "Contact",
+   "ru": "Contact"
+  }
+ ]
+}

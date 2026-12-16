@@ -1,0 +1,695 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "skip",
+   "page": "all",
+   "en": "Skip to content",
+   "ru": "Перейти к содержанию"
+  },
+  {
+   "k": "nav.lineup",
+   "page": "all",
+   "en": "Lineup",
+   "ru": "Лайн-ап"
+  },
+  {
+   "k": "nav.schedule",
+   "page": "all",
+   "en": "Schedule",
+   "ru": "Программа"
+  },
+  {
+   "k": "nav.map",
+   "page": "all",
+   "en": "Map",
+   "ru": "Карта"
+  },
+  {
+   "k": "nav.passes",
+   "page": "all",
+   "en": "Passes",
+   "ru": "Билеты"
+  },
+  {
+   "k": "nav.cta",
+   "page": "all",
+   "en": "Get Wristband",
+   "ru": "Получить браслет"
+  },
+  {
+   "k": "hero.stamp",
+   "page": "home",
+   "en": "21 — 24 JUNE 2026 • LISBON, PORTUGAL •",
+   "ru": "21 — 24 ИЮНЯ 2026 • ЛИССАБОН, ПОРТУГАЛИЯ •"
+  },
+  {
+   "k": "hero.sub",
+   "page": "home",
+   "en": "A multi-sensory pilgrimage of sound, light, and kinetic art.",
+   "ru": "Мультисенсорное паломничество звука, света и кинетического искусства."
+  },
+  {
+   "k": "hero.more",
+   "page": "home",
+   "en": "MORE",
+   "ru": "ЕЩЁ"
+  },
+  {
+   "k": "player.now",
+   "page": "home",
+   "en": "NOW PLAYING",
+   "ru": "СЕЙЧАС ИГРАЕТ"
+  },
+  {
+   "k": "player.src",
+   "page": "home",
+   "en": "LIVE FROM THE SOLAR STAGE",
+   "ru": "С СОЛНЕЧНОЙ СЦЕНЫ"
+  },
+  {
+   "k": "player.live",
+   "page": "home",
+   "en": "LIVE",
+   "ru": "В ЭФИРЕ"
+  },
+  {
+   "k": "holo.foot",
+   "page": "home",
+   "en": "PASS #0482 // ACCESS ALL STAGES",
+   "ru": "ПРОПУСК #0482 // ВСЕ СЦЕНЫ"
+  },
+  {
+   "k": "det.title",
+   "page": "home",
+   "en": "Overlap Schedule Detector",
+   "ru": "Детектор пересечений"
+  },
+  {
+   "k": "det.optimize",
+   "page": "home",
+   "en": "Optimize Route",
+   "ru": "Оптимизировать маршрут"
+  },
+  {
+   "k": "map.occupied",
+   "page": "home",
+   "en": "OCCUPIED",
+   "ru": "ЗАПОЛНЕНО"
+  },
+  {
+   "k": "grounds.title",
+   "page": "home",
+   "en": "Interactive Grounds Map",
+   "ru": "Интерактивная карта площадки"
+  },
+  {
+   "k": "grounds.text",
+   "page": "home",
+   "en": "Four stages and a food village, with crowd levels for every zone.",
+   "ru": "Четыре сцены и фуд-деревня — с заполненностью каждой зоны."
+  },
+  {
+   "k": "grounds.cta",
+   "page": "home",
+   "en": "Explore 3D grounds map",
+   "ru": "Открыть 3D-карту"
+  },
+  {
+   "k": "stats",
+   "page": "home",
+   "en": "9 artists • 4 stages • 4 days",
+   "ru": "9 артистов • 4 сцены • 4 дня"
+  },
+  {
+   "k": "mq.sound",
+   "page": "home",
+   "en": "Sound",
+   "ru": "Звук"
+  },
+  {
+   "k": "mq.light",
+   "page": "home",
+   "en": "Light",
+   "ru": "Свет"
+  },
+  {
+   "k": "mq.art",
+   "page": "home",
+   "en": "Kinetic Art",
+   "ru": "Кинетическое искусство"
+  },
+  {
+   "k": "mq.lisbon",
+   "page": "home",
+   "en": "Lisbon",
+   "ru": "Лиссабон"
+  },
+  {
+   "k": "lineup.eyebrow",
+   "page": "lineup",
+   "en": "9 artists · 4 stages",
+   "ru": "9 артистов · 4 сцены"
+  },
+  {
+   "k": "lineup.title",
+   "page": "lineup",
+   "en": "The Lineup",
+   "ru": "Лайн-ап"
+  },
+  {
+   "k": "lineup.lead",
+   "page": "lineup",
+   "en": "Preview every set with a synthesized snippet, then build your own route with + My Lineup.",
+   "ru": "Слушайте синтезированное превью каждого сета и собирайте свой маршрут кнопкой + Мой лайн-ап."
+  },
+  {
+   "k": "schedule.eyebrow",
+   "page": "schedule",
+   "en": "Saturday · 21 June",
+   "ru": "Суббота · 21 июня"
+  },
+  {
+   "k": "schedule.title",
+   "page": "schedule",
+   "en": "Schedule & Overlaps",
+   "ru": "Программа и пересечения"
+  },
+  {
+   "k": "schedule.lead",
+   "page": "schedule",
+   "en": "Tap any set to add it to My Lineup. The detector flags clashes across stages instantly.",
+   "ru": "Нажмите на сет, чтобы добавить его в свой лайн-ап. Детектор мгновенно отметит накладки между сценами."
+  },
+  {
+   "k": "schedule.ok",
+   "page": "schedule",
+   "en": "Your route is clash-free. Enjoy every drop.",
+   "ru": "Ваш маршрут без накладок. Ловите каждый дроп."
+  },
+  {
+   "k": "legend.sel",
+   "page": "schedule",
+   "en": "In My Lineup",
+   "ru": "В моём лайн-апе"
+  },
+  {
+   "k": "legend.avail",
+   "page": "schedule",
+   "en": "Available",
+   "ru": "Доступно"
+  },
+  {
+   "k": "legend.scroll",
+   "page": "schedule",
+   "en": "Swipe the timeline sideways",
+   "ru": "Листайте таймлайн вбок"
+  },
+  {
+   "k": "map.eyebrow",
+   "page": "map",
+   "en": "Parque Tejo · Lisbon",
+   "ru": "Парк Тежу · Лиссабон"
+  },
+  {
+   "k": "map.title",
+   "page": "map",
+   "en": "Explore the Grounds",
+   "ru": "Исследуйте площадку"
+  },
+  {
+   "k": "map.day",
+   "page": "map",
+   "en": "Daylight",
+   "ru": "День"
+  },
+  {
+   "k": "map.golden",
+   "page": "map",
+   "en": "Golden Hour",
+   "ru": "Золотой час"
+  },
+  {
+   "k": "passes.eyebrow",
+   "page": "passes",
+   "en": "Cashless RFID · Tap to enter, tap to pay",
+   "ru": "Безналичный RFID · Вход и оплата касанием"
+  },
+  {
+   "k": "passes.title",
+   "page": "passes",
+   "en": "Design Your Wristband",
+   "ru": "Создайте свой браслет"
+  },
+  {
+   "k": "passes.color",
+   "page": "passes",
+   "en": "Wristband colour",
+   "ru": "Цвет браслета"
+  },
+  {
+   "k": "passes.type",
+   "page": "passes",
+   "en": "Pass type",
+   "ru": "Тип билета"
+  },
+  {
+   "k": "passes.engrave",
+   "page": "passes",
+   "en": "RFID chip engraving",
+   "ru": "Гравировка на RFID-чипе"
+  },
+  {
+   "k": "passes.locked",
+   "page": "passes",
+   "en": "Your pass is issued after payment",
+   "ru": "Пропуск выдаётся после оплаты"
+  },
+  {
+   "k": "passes.attendees",
+   "page": "passes",
+   "en": "Attendees",
+   "ru": "Участники"
+  },
+  {
+   "k": "passes.qty",
+   "page": "passes",
+   "en": "Quantity",
+   "ru": "Количество"
+  },
+  {
+   "k": "passes.total",
+   "page": "passes",
+   "en": "Order total",
+   "ru": "Сумма заказа"
+  },
+  {
+   "k": "passes.email",
+   "page": "passes",
+   "en": "Email for payment details",
+   "ru": "Email для счёта и билетов"
+  },
+  {
+   "k": "passes.activate",
+   "page": "passes",
+   "en": "Request passes",
+   "ru": "Заказать билеты"
+  },
+  {
+   "k": "foot.title",
+   "page": "all",
+   "en": "Hear the stages first.",
+   "ru": "Узнавайте о сценах первыми."
+  },
+  {
+   "k": "foot.text",
+   "page": "all",
+   "en": "Set times, secret sunrise sets and stage drops — straight to your inbox.",
+   "ru": "Тайминги, секретные сеты на рассвете и анонсы сцен — прямо на почту."
+  },
+  {
+   "k": "foot.email",
+   "page": "all",
+   "en": "Email address",
+   "ru": "Электронная почта"
+  },
+  {
+   "k": "foot.btn",
+   "page": "all",
+   "en": "Notify me",
+   "ru": "Подписаться"
+  },
+  {
+   "k": "foot.city",
+   "page": "all",
+   "en": "Lisbon · 2026",
+   "ru": "Лиссабон · 2026"
+  },
+  {
+   "k": "foot.rights",
+   "page": "all",
+   "en": "All rights reserved.",
+   "ru": "Все права защищены."
+  },
+  {
+   "k": "nav.home",
+   "page": "all",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "k": "sel:#home-title > span:nth-of-type(1) > span",
+   "page": "home",
+   "en": "O",
+   "ru": "O"
+  },
+  {
+   "k": "sel:#app > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div > a:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "home",
+   "en": "MIRA SOLENNE",
+   "ru": "MIRA SOLENNE"
+  },
+  {
+   "k": "sel:#app > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div > a:nth-of-type(2) > span:nth-of-type(2)",
+   "page": "home",
+   "en": "ELLIS VARNE",
+   "ru": "ELLIS VARNE"
+  },
+  {
+   "k": "sel:#app > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div > a:nth-of-type(3) > span:nth-of-type(2)",
+   "page": "home",
+   "en": "KAVI RAYAN",
+   "ru": "KAVI RAYAN"
+  },
+  {
+   "k": "sel:#app > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div > a:nth-of-type(4) > span:nth-of-type(2)",
+   "page": "home",
+   "en": "AMARA LUX",
+   "ru": "AMARA LUX"
+  },
+  {
+   "k": "sel:#app > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(2)",
+   "page": "home",
+   "en": "KAVI RAYAN",
+   "ru": "KAVI RAYAN"
+  },
+  {
+   "k": "sel:#listeners",
+   "page": "home",
+   "en": "12.4K",
+   "ru": "12.4K"
+  },
+  {
+   "k": "sel:#holo > div:nth-of-type(2) > small",
+   "page": "home",
+   "en": "2026 · RFID",
+   "ru": "2026 · RFID"
+  },
+  {
+   "k": "sel:#app > section:nth-of-type(1) > div:nth-of-type(3) > div > span:nth-of-type(5)",
+   "page": "home",
+   "en": "Solstice",
+   "ru": "Solstice"
+  },
+  {
+   "k": "sel:#app > section:nth-of-type(1) > div:nth-of-type(3) > div > span:nth-of-type(6)",
+   "page": "home",
+   "en": "Pulse",
+   "ru": "Pulse"
+  },
+  {
+   "k": "sel:#app > section:nth-of-type(1) > div:nth-of-type(3) > div > span:nth-of-type(11)",
+   "page": "home",
+   "en": "Solstice",
+   "ru": "Solstice"
+  },
+  {
+   "k": "sel:#app > section:nth-of-type(1) > div:nth-of-type(3) > div > span:nth-of-type(12)",
+   "page": "home",
+   "en": "Pulse",
+   "ru": "Pulse"
+  },
+  {
+   "k": "sel:#solstice-pulse > header > div > a > span@0",
+   "page": "all",
+   "en": "SOLSTICE",
+   "ru": "SOLSTICE"
+  },
+  {
+   "k": "sel:#solstice-pulse > header > div > a > span@2",
+   "page": "all",
+   "en": "PULSE",
+   "ru": "PULSE"
+  },
+  {
+   "k": "sel:#holo > div:nth-of-type(2)@0",
+   "page": "home",
+   "en": "Solstice Pulse",
+   "ru": "Solstice Pulse"
+  },
+  {
+   "k": "sel:#solstice-pulse > footer > div > p@0",
+   "page": "all",
+   "en": "© 2026 Solstice Pulse.",
+   "ru": "© 2026 Solstice Pulse."
+  },
+  {
+   "k": "txt:Kavi Rayan",
+   "page": "all",
+   "en": "Kavi Rayan",
+   "ru": "Kavi Rayan"
+  },
+  {
+   "k": "txt:Mira Solenne",
+   "page": "all",
+   "en": "Mira Solenne",
+   "ru": "Mira Solenne"
+  },
+  {
+   "k": "txt:Amara Lux",
+   "page": "all",
+   "en": "Amara Lux",
+   "ru": "Amara Lux"
+  },
+  {
+   "k": "txt:All Stages",
+   "page": "all",
+   "en": "All Stages",
+   "ru": "Все сцены"
+  },
+  {
+   "k": "txt:Conflict detected: 15-min overlap",
+   "page": "all",
+   "en": "Conflict detected: 15-min overlap",
+   "ru": "Конфликт: накладка 15 мин"
+  },
+  {
+   "k": "txt:CONFLICT",
+   "page": "all",
+   "en": "CONFLICT",
+   "ru": "КОНФЛИКТ"
+  },
+  {
+   "k": "txt:Kinetic Choir",
+   "page": "all",
+   "en": "Kinetic Choir",
+   "ru": "Kinetic Choir"
+  },
+  {
+   "k": "txt:Ambient / Choral",
+   "page": "all",
+   "en": "Ambient / Choral",
+   "ru": "Ambient / Choral"
+  },
+  {
+   "k": "txt:Northline (Live)",
+   "page": "all",
+   "en": "Northline (Live)",
+   "ru": "Northline (Live)"
+  },
+  {
+   "k": "txt:Breaks / Live",
+   "page": "all",
+   "en": "Breaks / Live",
+   "ru": "Breaks / Live"
+  },
+  {
+   "k": "txt:House / Funk",
+   "page": "all",
+   "en": "House / Funk",
+   "ru": "House / Funk"
+  },
+  {
+   "k": "txt:House / Disco",
+   "page": "all",
+   "en": "House / Disco",
+   "ru": "House / Disco"
+  },
+  {
+   "k": "txt:Coral Static",
+   "page": "all",
+   "en": "Coral Static",
+   "ru": "Coral Static"
+  },
+  {
+   "k": "txt:Chicago House",
+   "page": "all",
+   "en": "Chicago House",
+   "ru": "Chicago House"
+  },
+  {
+   "k": "txt:Jonah Teal",
+   "page": "all",
+   "en": "Jonah Teal",
+   "ru": "Jonah Teal"
+  },
+  {
+   "k": "txt:UK Garage / Pop",
+   "page": "all",
+   "en": "UK Garage / Pop",
+   "ru": "UK Garage / Pop"
+  },
+  {
+   "k": "txt:Ellis Varne",
+   "page": "all",
+   "en": "Ellis Varne",
+   "ru": "Ellis Varne"
+  },
+  {
+   "k": "txt:Folktronica",
+   "page": "all",
+   "en": "Folktronica",
+   "ru": "Folktronica"
+  },
+  {
+   "k": "txt:Experimental",
+   "page": "all",
+   "en": "Experimental",
+   "ru": "Experimental"
+  },
+  {
+   "k": "txt:Twin Meridian",
+   "page": "all",
+   "en": "Twin Meridian",
+   "ru": "Twin Meridian"
+  },
+  {
+   "k": "txt:Techno / Breaks",
+   "page": "all",
+   "en": "Techno / Breaks",
+   "ru": "Techno / Breaks"
+  },
+  {
+   "k": "txt:Preview track: KAVI RAYAN",
+   "page": "all",
+   "en": "Preview track: KAVI RAYAN",
+   "ru": "Превью трека: KAVI RAYAN"
+  },
+  {
+   "k": "txt:Solar Stage",
+   "page": "all",
+   "en": "Solar Stage",
+   "ru": "Солнечная сцена"
+  },
+  {
+   "k": "txt:84% FULL",
+   "page": "all",
+   "en": "84% FULL",
+   "ru": "84% ЗАПОЛНЕНО"
+  },
+  {
+   "k": "txt:Now playing",
+   "page": "all",
+   "en": "Now playing",
+   "ru": "Сейчас играет"
+  },
+  {
+   "k": "txt:On this stage tonight",
+   "page": "all",
+   "en": "On this stage tonight",
+   "ru": "На этой сцене сегодня"
+  },
+  {
+   "k": "txt:€129 · 4-day entry",
+   "page": "all",
+   "en": "€129 · 4-day entry",
+   "ru": "€129 · Вход на 4 дня"
+  },
+  {
+   "k": "txt:€249 · Lounge + deck",
+   "page": "all",
+   "en": "€249 · Lounge + deck",
+   "ru": "€249 · Лаунж + терраса"
+  },
+  {
+   "k": "txt:€449 · All areas",
+   "page": "all",
+   "en": "€449 · All areas",
+   "ru": "€449 · Все зоны"
+  },
+  {
+   "k": "txt:GA PASS / 1X ACCESS",
+   "page": "all",
+   "en": "GA PASS / 1X ACCESS",
+   "ru": "GA / ДОСТУП 1X"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "cover",
+  "dome",
+  "artist-1",
+  "artist-2",
+  "artist-3",
+  "artist-4"
+ ],
+ "colors": [
+  {
+   "var": "--bg-canvas",
+   "value": "#FAF8F3"
+  },
+  {
+   "var": "--bg-surface-solid",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--text-ink",
+   "value": "#19142A"
+  },
+  {
+   "var": "--text-muted",
+   "value": "#5E5872"
+  },
+  {
+   "var": "--accent-tangerine",
+   "value": "#FF5E3A"
+  },
+  {
+   "var": "--accent-lilac",
+   "value": "#8A4FFF"
+  },
+  {
+   "var": "--accent-mint",
+   "value": "#00E5B0"
+  },
+  {
+   "var": "--map-grass",
+   "value": "#7FE0B9"
+  },
+  {
+   "var": "--map-grass-dark",
+   "value": "#3FB98B"
+  },
+  {
+   "var": "--map-path",
+   "value": "#F4EBD8"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "lineup",
+   "en": "Lineup",
+   "ru": "Лайн-ап"
+  },
+  {
+   "id": "schedule",
+   "en": "Schedule",
+   "ru": "Программа"
+  },
+  {
+   "id": "map",
+   "en": "Map",
+   "ru": "Карта"
+  },
+  {
+   "id": "passes",
+   "en": "Passes",
+   "ru": "Билеты"
+  }
+ ]
+}

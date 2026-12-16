@@ -1,245 +1,845 @@
 {
-  "version": 1,
-  "texts": [
-    {
-      "k": "sel:#hero-kicker",
-      "page": "home",
-      "en": "Our own manufacturing",
-      "ru": "Собственное производство"
-    },
-    {
-      "k": "sel:#hero-title",
-      "page": "home",
-      "en": "Lead times nobody else can match",
-      "ru": "Сроки поставки, которых нет у других"
-    },
-    {
-      "k": "sel:#hero-text",
-      "page": "home",
-      "en": "We draw, insulate and ship the copper ourselves. Send a request and get an answer within 30 minutes.",
-      "ru": "Катаем, изолируем и отгружаем медь сами. Ответим на запрос за 30 минут."
-    },
-    {
-      "k": "sel:header a[href=\"#/products\"]",
-      "page": "all",
-      "en": "Catalogue",
-      "ru": "В каталог"
-    },
-    {
-      "k": "sel:header a[href=\"#/industries\"]",
-      "page": "all",
-      "en": "Industries",
-      "ru": "Отрасли"
-    },
-    {
-      "k": "sel:header a[href=\"#/custom\"]",
-      "page": "all",
-      "en": "Made to order",
-      "ru": "Конфигуратор"
-    },
-    {
-      "k": "sel:header a[href=\"#/copper\"]",
-      "page": "all",
-      "en": "Copper price",
-      "ru": "Следить за ценой меди"
-    },
-    {
-      "k": "sel:header a[href=\"#/tools\"]",
-      "page": "all",
-      "en": "Calculators",
-      "ru": "Калькуляторы"
-    },
-    {
-      "k": "sel:header a[href=\"#/insights\"]",
-      "page": "all",
-      "en": "Insights",
-      "ru": "Статьи"
-    },
-    {
-      "k": "sel:header a[href=\"#/about\"]",
-      "page": "all",
-      "en": "About",
-      "ru": "О компании"
-    },
-    {
-      "k": "sel:header a[href=\"#/careers\"]",
-      "page": "all",
-      "en": "Careers",
-      "ru": "Открытые вакансии"
-    },
-    {
-      "k": "sel:header a[href=\"#/quote\"]",
-      "page": "all",
-      "en": "Get a quote",
-      "ru": "Задать вопрос инженеру"
-    },
-    {
-      "k": "sel:header a[href=\"#/news\"]",
-      "page": "all",
-      "en": "News",
-      "ru": "Все новости"
-    },
-    {
-      "k": "sel:header a[href=\"#/faq\"]",
-      "page": "all",
-      "en": "FAQ",
-      "ru": "Вопросы"
-    },
-    {
-      "k": "sel:header a[href=\"#/contacts\"]",
-      "page": "all",
-      "en": "Contact",
-      "ru": "Позвонить"
-    },
-    {
-      "k": "sel:header a[href=\"#/home\"]",
-      "page": "all",
-      "en": "Back to home",
-      "ru": "На главную"
-    },
-    {
-      "k": "sel:#reset",
-      "page": "home",
-      "en": "Reset filters",
-      "ru": "Сбросить фильтры"
-    },
-    {
-      "k": "sel:#c-len-out",
-      "page": "home",
-      "en": "300 m",
-      "ru": "300 м"
-    },
-    {
-      "k": "sel:#c-share",
-      "page": "home",
-      "en": "Copy configuration",
-      "ru": "Скопировать конфигурацию"
-    },
-    {
-      "k": "sel:#cu-refresh",
-      "page": "home",
-      "en": "Refresh",
-      "ru": "Обновить"
-    },
-    {
-      "k": "sel:#drop-name",
-      "page": "home",
-      "en": "PDF, XLSX, DWG up to 10 MB",
-      "ru": "PDF, XLSX, DWG до 10 МБ"
-    },
-    {
-      "k": "sel:#to-jobs",
-      "page": "home",
-      "en": "See open positions",
-      "ru": "Смотреть вакансии"
-    },
-    {
-      "k": "sel:#share",
-      "page": "home",
-      "en": "Share",
-      "ru": "Поделиться"
-    }
-  ],
-  "content": {},
-  "photos": [
-    "hero",
-    "industrial",
-    "lab",
-    "pipeline",
-    "solar",
-    "spools",
-    "strands",
-    "team",
-    "utility",
-    "warehouse"
-  ],
-  "colors": [
-    {
-      "var": "--graphite",
-      "value": "#16191D"
-    },
-    {
-      "var": "--copper",
-      "value": "#D0743C"
-    },
-    {
-      "var": "--fog",
-      "value": "#EEF0EE"
-    },
-    {
-      "var": "--steel",
-      "value": "#8B939B"
-    },
-    {
-      "var": "--paper",
-      "value": "#FFFFFF"
-    }
-  ],
-  "pages": [
-    {
-      "id": "home",
-      "en": "Home",
-      "ru": "Главная"
-    },
-    {
-      "id": "products",
-      "en": "Catalogue",
-      "ru": "Каталог"
-    },
-    {
-      "id": "industries",
-      "en": "Industries",
-      "ru": "Отрасли"
-    },
-    {
-      "id": "custom",
-      "en": "Made to order",
-      "ru": "Под заказ"
-    },
-    {
-      "id": "copper",
-      "en": "Copper price",
-      "ru": "Цена меди"
-    },
-    {
-      "id": "tools",
-      "en": "Calculators",
-      "ru": "Калькуляторы"
-    },
-    {
-      "id": "quote",
-      "en": "Get a quote",
-      "ru": "Котировка"
-    },
-    {
-      "id": "insights",
-      "en": "Insights",
-      "ru": "Аналитика"
-    },
-    {
-      "id": "news",
-      "en": "News",
-      "ru": "Новости"
-    },
-    {
-      "id": "about",
-      "en": "About",
-      "ru": "О заводе"
-    },
-    {
-      "id": "careers",
-      "en": "Careers",
-      "ru": "Карьера"
-    },
-    {
-      "id": "faq",
-      "en": "FAQ",
-      "ru": "Вопросы"
-    },
-    {
-      "id": "contacts",
-      "en": "Contacts",
-      "ru": "Контакты"
-    }
-  ]
+ "version": 1,
+ "texts": [
+  {
+   "k": "sel:#hero-kicker",
+   "page": "home",
+   "en": "Our own manufacturing",
+   "ru": "Собственное производство"
+  },
+  {
+   "k": "sel:#hero-title",
+   "page": "home",
+   "en": "Lead times nobody else can match",
+   "ru": "Сроки поставки, которых нет у других"
+  },
+  {
+   "k": "sel:#hero-text",
+   "page": "home",
+   "en": "We draw, insulate and ship the copper ourselves. Send a request and get an answer within 30 minutes.",
+   "ru": "Катаем, изолируем и отгружаем медь сами. Ответим на запрос за 30 минут."
+  },
+  {
+   "k": "sel:header a[href=\"#/products\"]",
+   "page": "all",
+   "en": "Catalogue",
+   "ru": "В каталог"
+  },
+  {
+   "k": "sel:header a[href=\"#/industries\"]",
+   "page": "all",
+   "en": "Industries",
+   "ru": "Отрасли"
+  },
+  {
+   "k": "sel:header a[href=\"#/custom\"]",
+   "page": "all",
+   "en": "Made to order",
+   "ru": "Конфигуратор"
+  },
+  {
+   "k": "sel:header a[href=\"#/copper\"]",
+   "page": "all",
+   "en": "Copper price",
+   "ru": "Следить за ценой меди"
+  },
+  {
+   "k": "sel:header a[href=\"#/tools\"]",
+   "page": "all",
+   "en": "Calculators",
+   "ru": "Калькуляторы"
+  },
+  {
+   "k": "sel:header a[href=\"#/insights\"]",
+   "page": "all",
+   "en": "Insights",
+   "ru": "Статьи"
+  },
+  {
+   "k": "sel:header a[href=\"#/about\"]",
+   "page": "all",
+   "en": "About",
+   "ru": "О компании"
+  },
+  {
+   "k": "sel:header a[href=\"#/careers\"]",
+   "page": "all",
+   "en": "Careers",
+   "ru": "Открытые вакансии"
+  },
+  {
+   "k": "sel:header a[href=\"#/quote\"]",
+   "page": "all",
+   "en": "Get a quote",
+   "ru": "Задать вопрос инженеру"
+  },
+  {
+   "k": "sel:header a[href=\"#/news\"]",
+   "page": "all",
+   "en": "News",
+   "ru": "Все новости"
+  },
+  {
+   "k": "sel:header a[href=\"#/faq\"]",
+   "page": "all",
+   "en": "FAQ",
+   "ru": "Вопросы"
+  },
+  {
+   "k": "sel:header a[href=\"#/contacts\"]",
+   "page": "all",
+   "en": "Contact",
+   "ru": "Позвонить"
+  },
+  {
+   "k": "sel:header a[href=\"#/home\"]",
+   "page": "all",
+   "en": "Back to home",
+   "ru": "На главную"
+  },
+  {
+   "k": "sel:#reset",
+   "page": "home",
+   "en": "Reset filters",
+   "ru": "Сбросить фильтры"
+  },
+  {
+   "k": "sel:#c-len-out",
+   "page": "home",
+   "en": "300 m",
+   "ru": "300 м"
+  },
+  {
+   "k": "sel:#c-share",
+   "page": "home",
+   "en": "Copy configuration",
+   "ru": "Скопировать конфигурацию"
+  },
+  {
+   "k": "sel:#cu-refresh",
+   "page": "home",
+   "en": "Refresh",
+   "ru": "Обновить"
+  },
+  {
+   "k": "sel:#drop-name",
+   "page": "home",
+   "en": "PDF, XLSX, DWG up to 10 MB",
+   "ru": "PDF, XLSX, DWG до 10 МБ"
+  },
+  {
+   "k": "sel:#to-jobs",
+   "page": "home",
+   "en": "See open positions",
+   "ru": "Смотреть вакансии"
+  },
+  {
+   "k": "sel:#share",
+   "page": "home",
+   "en": "Share",
+   "ru": "Поделиться"
+  },
+  {
+   "k": "txt:Skip to content",
+   "page": "all",
+   "en": "Skip to content",
+   "ru": "К содержимому"
+  },
+  {
+   "k": "txt:ARCLINE",
+   "page": "all",
+   "en": "ARCLINE",
+   "ru": "ARCLINE"
+  },
+  {
+   "k": "txt:Wire & cable",
+   "page": "all",
+   "en": "Wire & cable",
+   "ru": "Провод и кабель"
+  },
+  {
+   "k": "txt:Find wire",
+   "page": "all",
+   "en": "Find wire",
+   "ru": "Найти провод"
+  },
+  {
+   "k": "txt:A quote in 30 min",
+   "page": "all",
+   "en": "A quote in 30 min",
+   "ru": "Котировка за 30 мин"
+  },
+  {
+   "k": "txt:Full catalogue",
+   "page": "all",
+   "en": "Full catalogue",
+   "ru": "Весь каталог"
+  },
+  {
+   "k": "txt:A quote in 30 minutes",
+   "page": "all",
+   "en": "A quote in 30 minutes",
+   "ru": "Котировка за 30 минут"
+  },
+  {
+   "k": "txt:Shipped within 24 hours",
+   "page": "all",
+   "en": "Shipped within 24 hours",
+   "ru": "Отгрузка за 24 часа"
+  },
+  {
+   "k": "txt:12 insulation colours",
+   "page": "all",
+   "en": "12 insulation colours",
+   "ru": "12 цветов изоляции"
+  },
+  {
+   "k": "txt:Made in Russia",
+   "page": "all",
+   "en": "Made in Russia",
+   "ru": "Производство в России"
+  },
+  {
+   "k": "txt:Custom marking",
+   "page": "all",
+   "en": "Custom marking",
+   "ru": "Своя маркировка"
+  },
+  {
+   "k": "txt:Two warehouses",
+   "page": "all",
+   "en": "Two warehouses",
+   "ru": "Два склада"
+  },
+  {
+   "k": "txt:Wire by industry",
+   "page": "all",
+   "en": "Wire by industry",
+   "ru": "Провод по отраслям"
+  },
+  {
+   "k": "txt:The right wire for every build",
+   "page": "all",
+   "en": "The right wire for every build",
+   "ru": "Для каждой стройки — свой провод"
+  },
+  {
+   "k": "txt:All industries",
+   "page": "all",
+   "en": "All industries",
+   "ru": "Все отрасли"
+  },
+  {
+   "k": "txt:Industrial",
+   "page": "all",
+   "en": "Industrial",
+   "ru": "Промышленность"
+  },
+  {
+   "k": "txt:Plants, warehouses, data centres and commercial projects.",
+   "page": "all",
+   "en": "Plants, warehouses, data centres and commercial projects.",
+   "ru": "Заводы, склады, ЦОДы и коммерческие объекты."
+  },
+  {
+   "k": "txt:Utilities",
+   "page": "all",
+   "en": "Utilities",
+   "ru": "Энергосети"
+  },
+  {
+   "k": "txt:Distribution networks, service entrances and substations.",
+   "page": "all",
+   "en": "Distribution networks, service entrances and substations.",
+   "ru": "Распределительные сети, вводы и подстанции."
+  },
+  {
+   "k": "txt:Solar",
+   "page": "all",
+   "en": "Solar",
+   "ru": "Солнечная энергетика"
+  },
+  {
+   "k": "txt:Ground-mounted and rooftop solar plants of any size.",
+   "page": "all",
+   "en": "Ground-mounted and rooftop solar plants of any size.",
+   "ru": "Наземные и крышные СЭС любого масштаба."
+  },
+  {
+   "k": "txt:Pipelines & networks",
+   "page": "all",
+   "en": "Pipelines & networks",
+   "ru": "Трубопроводы и сети"
+  },
+  {
+   "k": "txt:Gas, water, cathodic protection and tracing.",
+   "page": "all",
+   "en": "Gas, water, cathodic protection and tracing.",
+   "ru": "Газ, вода, катодная защита и трассировка."
+  },
+  {
+   "k": "txt:Take a look inside",
+   "page": "all",
+   "en": "Take a look inside",
+   "ru": "Загляните внутрь"
+  },
+  {
+   "k": "txt:Every strand in its place",
+   "page": "all",
+   "en": "Every strand in its place",
+   "ru": "Каждая жила на своём месте"
+  },
+  {
+   "k": "txt:Pick a size and tap the cable: the layers come apart to show how it’s built.",
+   "page": "all",
+   "en": "Pick a size and tap the cable: the layers come apart to show how it’s built.",
+   "ru": "Выберите сечение и нажмите на кабель: слои разойдутся и покажут конструкцию."
+  },
+  {
+   "k": "txt:AWG",
+   "page": "all",
+   "en": "AWG",
+   "ru": "AWG"
+  },
+  {
+   "k": "txt:mm²",
+   "page": "all",
+   "en": "mm²",
+   "ru": "мм²"
+  },
+  {
+   "k": "txt:strands",
+   "page": "all",
+   "en": "strands",
+   "ru": "жил"
+  },
+  {
+   "k": "txt:ampacity, A",
+   "page": "all",
+   "en": "ampacity, A",
+   "ru": "ток, А"
+  },
+  {
+   "k": "txt:We never hold up a project",
+   "page": "all",
+   "en": "We never hold up a project",
+   "ru": "Не задерживаем проект"
+  },
+  {
+   "k": "txt:The numbers clients choose us for",
+   "page": "all",
+   "en": "The numbers clients choose us for",
+   "ru": "Цифры, за которые нас выбирают"
+  },
+  {
+   "k": "txt:quotes sent the same day",
+   "page": "all",
+   "en": "quotes sent the same day",
+   "ru": "котировок в тот же день"
+  },
+  {
+   "k": "txt:shipments right on time",
+   "page": "all",
+   "en": "shipments right on time",
+   "ru": "отгрузок точно в срок"
+  },
+  {
+   "k": "txt:orders without a single error",
+   "page": "all",
+   "en": "orders without a single error",
+   "ru": "заказов без ошибок"
+  },
+  {
+   "k": "txt:Reviews",
+   "page": "all",
+   "en": "Reviews",
+   "ru": "Отзывы"
+  },
+  {
+   "k": "txt:Built on trust",
+   "page": "all",
+   "en": "Built on trust",
+   "ru": "Держится на доверии"
+  },
+  {
+   "k": "txt:«Our supplier pulled out a week before the line was due to start. ARCLINE put together 14 items and shipped them in two days. Installation never stopped.»",
+   "page": "all",
+   "en": "«Our supplier pulled out a week before the line was due to start. ARCLINE put together 14 items and shipped them in two days. Installation never stopped.»",
+   "ru": "«Сорвался поставщик за неделю до запуска линии. ARCLINE собрали 14 позиций и отгрузили за два дня. Монтаж не встал.»"
+  },
+  {
+   "k": "txt:Igor Vetrov",
+   "page": "all",
+   "en": "Igor Vetrov",
+   "ru": "Игорь Ветров"
+  },
+  {
+   "k": "txt:Head of Procurement, StroyEnergoMontazh",
+   "page": "all",
+   "en": "Head of Procurement, StroyEnergoMontazh",
+   "ru": "Руководитель снабжения, СтройЭнергоМонтаж"
+  },
+  {
+   "k": "txt:ARCLINE replied",
+   "page": "all",
+   "en": "ARCLINE replied",
+   "ru": "Ответ ARCLINE"
+  },
+  {
+   "k": "txt:«I get the quote before I’ve finished my coffee. And the price holds for 24 hours, so there’s time to get it approved.»",
+   "page": "all",
+   "en": "«I get the quote before I’ve finished my coffee. And the price holds for 24 hours, so there’s time to get it approved.»",
+   "ru": "«Котировку получаю быстрее, чем успеваю допить кофе. И цена держится сутки, можно спокойно согласовать.»"
+  },
+  {
+   "k": "txt:Marina Olkhova",
+   "page": "all",
+   "en": "Marina Olkhova",
+   "ru": "Марина Ольхова"
+  },
+  {
+   "k": "txt:Buyer, ElektroDom stores",
+   "page": "all",
+   "en": "Buyer, ElektroDom stores",
+   "ru": "Закупщик, Сеть «ЭлектроДом»"
+  },
+  {
+   "k": "txt:«They made wire with our legend and a stripe for every circuit. The installers stopped mixing up the runs.»",
+   "page": "all",
+   "en": "«They made wire with our legend and a stripe for every circuit. The installers stopped mixing up the runs.»",
+   "ru": "«Сделали провод с нашей надписью и полосой под каждую линию. Монтажники перестали путать трассы.»"
+  },
+  {
+   "k": "txt:Artyom Sokolov",
+   "page": "all",
+   "en": "Artyom Sokolov",
+   "ru": "Артём Соколов"
+  },
+  {
+   "k": "txt:Chief Engineer, SolntsePark",
+   "page": "all",
+   "en": "Chief Engineer, SolntsePark",
+   "ru": "Главный инженер, СолнцеПарк"
+  },
+  {
+   "k": "txt:«Not a single mix-up in three years. For a utility that matters more than any discount.»",
+   "page": "all",
+   "en": "«Not a single mix-up in three years. For a utility that matters more than any discount.»",
+   "ru": "«Ни одной пересортицы за три года. Для коммунальщиков это важнее любой скидки.»"
+  },
+  {
+   "k": "txt:Oleg Nesterov",
+   "page": "all",
+   "en": "Oleg Nesterov",
+   "ru": "Олег Нестеров"
+  },
+  {
+   "k": "txt:Head of Procurement & Logistics, GorElektroSet",
+   "page": "all",
+   "en": "Head of Procurement & Logistics, GorElektroSet",
+   "ru": "Начальник отдела МТО, ГорЭлектроСеть"
+  },
+  {
+   "k": "txt:Copper price · updated hourly",
+   "page": "all",
+   "en": "Copper price · updated hourly",
+   "ru": "Цена меди · обновляется каждый час"
+  },
+  {
+   "k": "txt:Updated 12:41",
+   "page": "all",
+   "en": "Updated 12:41",
+   "ru": "Обновлено 12:41"
+  },
+  {
+   "k": "txt:Worth knowing",
+   "page": "all",
+   "en": "Worth knowing",
+   "ru": "Полезно знать"
+  },
+  {
+   "k": "txt:All insights",
+   "page": "all",
+   "en": "All insights",
+   "ru": "Все статьи"
+  },
+  {
+   "k": "txt:Procurement",
+   "page": "all",
+   "en": "Procurement",
+   "ru": "Снабжение"
+  },
+  {
+   "k": "txt:Why wire lead times grow and how to shorten them",
+   "page": "all",
+   "en": "Why wire lead times grow and how to shorten them",
+   "ru": "Почему сроки поставки провода растут и как их сократить"
+  },
+  {
+   "k": "txt:2 December 2026 · 6 min",
+   "page": "all",
+   "en": "2 December 2026 · 6 min",
+   "ru": "2 декабря 2026 г. · 6 мин"
+  },
+  {
+   "k": "txt:Read →",
+   "page": "all",
+   "en": "Read →",
+   "ru": "Читать →"
+  },
+  {
+   "k": "txt:Wire",
+   "page": "all",
+   "en": "Wire",
+   "ru": "Провод"
+  },
+  {
+   "k": "txt:THHN or XHHW-2: which one for your project",
+   "page": "all",
+   "en": "THHN or XHHW-2: which one for your project",
+   "ru": "THHN или XHHW-2: что выбрать для объекта"
+  },
+  {
+   "k": "txt:20 November 2026 · 5 min",
+   "page": "all",
+   "en": "20 November 2026 · 5 min",
+   "ru": "20 ноября 2026 г. · 5 мин"
+  },
+  {
+   "k": "txt:Explained",
+   "page": "all",
+   "en": "Explained",
+   "ru": "Простыми словами"
+  },
+  {
+   "k": "txt:What AWG is and how to convert it to mm²",
+   "page": "all",
+   "en": "What AWG is and how to convert it to mm²",
+   "ru": "Что такое AWG и как перевести в мм²"
+  },
+  {
+   "k": "txt:8 November 2026 · 4 min",
+   "page": "all",
+   "en": "8 November 2026 · 4 min",
+   "ru": "8 ноября 2026 г. · 4 мин"
+  },
+  {
+   "k": "txt:People are our edge",
+   "page": "all",
+   "en": "People are our edge",
+   "ru": "Люди — наше преимущество"
+  },
+  {
+   "k": "txt:A team that picks up the phone",
+   "page": "all",
+   "en": "A team that picks up the phone",
+   "ru": "Команда, которая берёт трубку"
+  },
+  {
+   "k": "txt:Every client works with a dedicated manager who knows your sites and standards.",
+   "page": "all",
+   "en": "Every client works with a dedicated manager who knows your sites and standards.",
+   "ru": "Каждый клиент работает со своим менеджером. Он знает ваши объекты и стандарты."
+  },
+  {
+   "k": "txt:Work at ARCLINE",
+   "page": "all",
+   "en": "Work at ARCLINE",
+   "ru": "Работа в ARCLINE"
+  },
+  {
+   "k": "txt:What’s new",
+   "page": "all",
+   "en": "What’s new",
+   "ru": "Что у нас нового"
+  },
+  {
+   "k": "txt:Team",
+   "page": "all",
+   "en": "Team",
+   "ru": "Команда"
+  },
+  {
+   "k": "txt:Employee of the month: Anna Kravtsova",
+   "page": "all",
+   "en": "Employee of the month: Anna Kravtsova",
+   "ru": "Сотрудник месяца: Анна Кравцова"
+  },
+  {
+   "k": "txt:The shift supervisor who cut line changeover time by 18 minutes.",
+   "page": "all",
+   "en": "The shift supervisor who cut line changeover time by 18 minutes.",
+   "ru": "Мастер смены, которая сократила переналадку линии на 18 минут."
+  },
+  {
+   "k": "txt:5 December 2026",
+   "page": "all",
+   "en": "5 December 2026",
+   "ru": "5 декабря 2026 г."
+  },
+  {
+   "k": "txt:Community",
+   "page": "all",
+   "en": "Community",
+   "ru": "Город"
+  },
+  {
+   "k": "txt:1,200 gifts collected for children’s homes",
+   "page": "all",
+   "en": "1,200 gifts collected for children’s homes",
+   "ru": "Собрали 1 200 подарков для детских домов"
+  },
+  {
+   "k": "txt:Our traditional winter drive, with the whole team taking part.",
+   "page": "all",
+   "en": "Our traditional winter drive, with the whole team taking part.",
+   "ru": "Традиционная зимняя акция всей командой."
+  },
+  {
+   "k": "txt:28 November 2026",
+   "page": "all",
+   "en": "28 November 2026",
+   "ru": "28 ноября 2026 г."
+  },
+  {
+   "k": "txt:Production",
+   "page": "all",
+   "en": "Production",
+   "ru": "Производство"
+  },
+  {
+   "k": "txt:Our second PV wire line is up and running",
+   "page": "all",
+   "en": "Our second PV wire line is up and running",
+   "ru": "Запустили вторую линию PV-провода"
+  },
+  {
+   "k": "txt:Solar wire capacity has doubled.",
+   "page": "all",
+   "en": "Solar wire capacity has doubled.",
+   "ru": "Мощность по солнечному проводу выросла вдвое."
+  },
+  {
+   "k": "txt:2 November 2026",
+   "page": "all",
+   "en": "2 November 2026",
+   "ru": "2 ноября 2026 г."
+  },
+  {
+   "k": "txt:Same-day quotes",
+   "page": "all",
+   "en": "Same-day quotes",
+   "ru": "Котировка в тот же день"
+  },
+  {
+   "k": "txt:An answer within 30 minutes",
+   "page": "all",
+   "en": "An answer within 30 minutes",
+   "ru": "Ответим за 30 минут"
+  },
+  {
+   "k": "txt:Send your item list or a specification. A manager will send the price, availability and shipping date.",
+   "page": "all",
+   "en": "Send your item list or a specification. A manager will send the price, availability and shipping date.",
+   "ru": "Отправьте список позиций или спецификацию. Менеджер пришлёт цену, наличие и срок отгрузки."
+  },
+  {
+   "k": "txt:Request a quote",
+   "page": "all",
+   "en": "Request a quote",
+   "ru": "Запросить котировку"
+  },
+  {
+   "k": "txt:Copper that never holds up the build",
+   "page": "all",
+   "en": "Copper that never holds up the build",
+   "ru": "Медь, которая не задерживает стройку"
+  },
+  {
+   "k": "txt:Tver",
+   "page": "all",
+   "en": "Tver",
+   "ru": "Тверь"
+  },
+  {
+   "k": "txt:Plant & head office",
+   "page": "all",
+   "en": "Plant & head office",
+   "ru": "Завод и головной офис"
+  },
+  {
+   "k": "txt:14 Liteynaya St.",
+   "page": "all",
+   "en": "14 Liteynaya St.",
+   "ru": "ул. Литейная, 14"
+  },
+  {
+   "k": "txt:Rostov-on-Don",
+   "page": "all",
+   "en": "Rostov-on-Don",
+   "ru": "Ростов-на-Дону"
+  },
+  {
+   "k": "txt:South warehouse",
+   "page": "all",
+   "en": "South warehouse",
+   "ru": "Склад «Юг»"
+  },
+  {
+   "k": "txt:7 Zapadnaya Industrial Zone",
+   "page": "all",
+   "en": "7 Zapadnaya Industrial Zone",
+   "ru": "Промзона Западная, 7"
+  },
+  {
+   "k": "txt:The copper price and new products, once a week",
+   "page": "all",
+   "en": "The copper price and new products, once a week",
+   "ru": "Цена меди и новинки раз в неделю"
+  },
+  {
+   "k": "txt:Subscribe",
+   "page": "all",
+   "en": "Subscribe",
+   "ru": "Подписаться"
+  },
+  {
+   "k": "txt:Sections",
+   "page": "all",
+   "en": "Sections",
+   "ru": "Разделы"
+  },
+  {
+   "k": "txt:Home",
+   "page": "all",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "k": "txt:Quote list",
+   "page": "all",
+   "en": "Quote list",
+   "ru": "Список запроса"
+  },
+  {
+   "k": "txt:Your list is empty",
+   "page": "all",
+   "en": "Your list is empty",
+   "ru": "Список пуст"
+  },
+  {
+   "k": "txt:Add items from the catalogue or the configurator, then send a single request.",
+   "page": "all",
+   "en": "Add items from the catalogue or the configurator, then send a single request.",
+   "ru": "Добавляйте позиции из каталога или конфигуратора, затем отправьте один запрос."
+  },
+  {
+   "k": "txt:Updated 12:43",
+   "page": "all",
+   "en": "Updated 12:43",
+   "ru": "Обновлено 12:43"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "hero",
+  "industrial",
+  "lab",
+  "pipeline",
+  "solar",
+  "spools",
+  "strands",
+  "team",
+  "utility",
+  "warehouse"
+ ],
+ "colors": [
+  {
+   "var": "--graphite",
+   "value": "#16191D"
+  },
+  {
+   "var": "--copper",
+   "value": "#D0743C"
+  },
+  {
+   "var": "--fog",
+   "value": "#EEF0EE"
+  },
+  {
+   "var": "--steel",
+   "value": "#8B939B"
+  },
+  {
+   "var": "--paper",
+   "value": "#FFFFFF"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "products",
+   "en": "Catalogue",
+   "ru": "Каталог"
+  },
+  {
+   "id": "industries",
+   "en": "Industries",
+   "ru": "Отрасли"
+  },
+  {
+   "id": "custom",
+   "en": "Made to order",
+   "ru": "Под заказ"
+  },
+  {
+   "id": "copper",
+   "en": "Copper price",
+   "ru": "Цена меди"
+  },
+  {
+   "id": "tools",
+   "en": "Calculators",
+   "ru": "Калькуляторы"
+  },
+  {
+   "id": "quote",
+   "en": "Get a quote",
+   "ru": "Котировка"
+  },
+  {
+   "id": "insights",
+   "en": "Insights",
+   "ru": "Аналитика"
+  },
+  {
+   "id": "news",
+   "en": "News",
+   "ru": "Новости"
+  },
+  {
+   "id": "about",
+   "en": "About",
+   "ru": "О заводе"
+  },
+  {
+   "id": "careers",
+   "en": "Careers",
+   "ru": "Карьера"
+  },
+  {
+   "id": "faq",
+   "en": "FAQ",
+   "ru": "Вопросы"
+  },
+  {
+   "id": "contacts",
+   "en": "Contacts",
+   "ru": "Контакты"
+  }
+ ]
 }
