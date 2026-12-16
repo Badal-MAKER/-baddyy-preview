@@ -81,4 +81,29 @@ describe('QA → Auto-Fix → re-check on a project with known SEO defects', () 
     const cycle2 = runQaCycle(cycle.site, 'html');
     expect(JSON.stringify({ ...cycle2.site, meta: { ...cycle2.site.meta, updatedAt: '' } })).toBe(JSON.stringify({ ...cycle.site, meta: { ...cycle.site.meta, updatedAt: '' } }));
   });
+
+  it('images and grid Auto-Fix do not truncate user text, drop list items or overwrite colours', () => {
+    const s = templateById('agency')!.build({ locales: ['en', 'ru'] });
+    const hero = s.pages[0]!.sections.find((sec) => sec.type === 'hero')!;
+    const longHeading = 'A deliberately very long custom headline written by the client that exceeds the beginner guardrail max length by a wide margin';
+    hero.props.heading = { en: longHeading, ru: longHeading };
+    const services = s.pages[0]!.sections.find((sec) => Array.isArray(sec.props.items))!;
+    const origItems = services.props.items as unknown[];
+    const extraItems = [...origItems, ...origItems, ...origItems];
+    services.props.items = extraItems;
+    services.style.columns = 6;
+    s.theme.colors.primary = '#E8E8E8';
+
+    const res = autoFix(s, [
+      { severity: 'warning', category: 'cwv', rule: 'img-dimensions', file: 'index.html', message: { ru: 'Нет размеров фото', en: 'missing width/height' }, fix: 'images' },
+      { severity: 'warning', category: 'responsive', rule: 'grid-columns', file: 'index.html', message: { ru: 'Слишком много колонок', en: 'too many columns' }, fix: 'grid' },
+    ]);
+
+    const fixedHero = res.site.pages[0]!.sections.find((sec) => sec.id === hero.id)!;
+    const fixedServices = res.site.pages[0]!.sections.find((sec) => sec.id === services.id)!;
+    expect((fixedHero.props.heading as { en: string }).en).toBe(longHeading);
+    expect((fixedServices.props.items as unknown[]).length).toBe(extraItems.length);
+    expect(res.site.theme.colors.primary).toBe('#E8E8E8');
+    expect(fixedServices.style.columns).toBeLessThanOrEqual(4);
+  });
 });

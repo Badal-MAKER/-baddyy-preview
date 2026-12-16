@@ -3,7 +3,7 @@
  * and re-audit start from a corrected source of truth.
  */
 import {
-  applyGuardrails, asImg, asL, detailPages, fixThemeContrast, isObj, smartTruncate, t, touch, uniqueSlug,
+  applyGuardrails, asImg, asL, detailPages, fixThemeContrast, isObj, SECTIONS, smartTruncate, t, touch, uniqueSlug,
   type LText, type Page, type Section, type Site,
 } from '../core';
 import type { Issue } from './rules';
@@ -217,14 +217,23 @@ export function fixAssets(site: Site, missing: string[]): Site {
   return visitSections(site, (s) => ({ ...s, props: mapDeep(s.props, (v) => (isObj(v) && typeof v.src === 'string' && set.has(v.src) ? { ...v, src: '/assets/img/wb-abstract-1.svg', width: 1600, height: 1000 } : v)) as Record<string, unknown> }));
 }
 
+export function fixGrid(site: Site): Site {
+  return visitSections(site, (s) => {
+    const [min, max] = SECTIONS[s.type].columns;
+    if (s.style.columns >= min && s.style.columns <= max) return s;
+    return { ...s, style: { ...s.style, columns: Math.min(Math.max(s.style.columns, min), max) } };
+  });
+}
+
 const FIXERS: Record<string, (site: Site, issues: Issue[]) => Site> = {
   title: (s) => fixTitles(s),
   description: (s) => fixDescriptions(s),
   headings: (s) => fixHeadings(s),
   lcp: (s) => fixLcp(s),
   alt: (s) => fixAlt(s),
-  images: (s) => applyGuardrails(s, 'beginner').site,
-  grid: (s) => applyGuardrails(s, 'beginner').site,
+  // Safe policy adds missing image width/height without truncating user text, dropping list items or altering colours.
+  images: (s) => applyGuardrails(s, 'beginner', { policy: 'safe' }).site,
+  grid: (s) => fixGrid(s),
   contrast: (s) => ({ ...s, theme: fixThemeContrast(s.theme) }), // reported as 'contrast' in applied — UI tells the user colours changed
   links: (s) => fixLinks(s),
   ids: (s) => fixIds(s),

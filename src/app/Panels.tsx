@@ -69,6 +69,28 @@ export function ThemePanel() {
             </button>
           ))}
         </div>
+        {templateById(site.meta.templateId) ? (
+          <div className="mt-3">
+            <Button
+              size="sm"
+              variant="secondary"
+              className="w-full"
+              onClick={() => {
+                const tpl = templateById(site.meta.templateId);
+                if (!tpl) return;
+                try {
+                  const baseTheme = tpl.build({ locales: site.meta.locales }).theme;
+                  update(setTheme(site, baseTheme));
+                  toast(T('Тема сброшена к оригиналу шаблона. Вернуть — ↶.', 'Theme reset to template default. Undo with ↶.'));
+                } catch {
+                  toast(T('Не удалось сбросить тему шаблона.', 'Could not reset template theme.'));
+                }
+              }}
+            >
+              {T('Сбросить тему к оригиналу', 'Reset to template default')}
+            </Button>
+          </div>
+        ) : null}
       </Section>
       <Section title={T('Оттенок фона', 'Background shade')}>
         <p className="mb-2 text-[11px] text-slate-400">{T('Одно нажатие — фон страницы и светлых блоков. Текст остаётся читаемым.', 'One tap sets the page and light-block background. Text stays readable.')}</p>
