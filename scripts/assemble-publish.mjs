@@ -10,7 +10,7 @@
  * With --key the build must carry that licence public key (VITE_LICENSE_PUBLIC_KEY), and it must not be the
  * development key from src/billing/license.ts. Run `npm run build` (with VITE_LICENSE_PUBLIC_KEY set) first.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { webcrypto as crypto } from 'node:crypto';
 import { stageSite } from './stage-site.mjs';
@@ -41,8 +41,31 @@ const cnameBefore = existsSync(cnameFile) ? readFileSync(cnameFile, 'utf8').trim
 if (cnameBefore !== CNAME_DOMAIN) throw new Error(`main's CNAME must contain ${CNAME_DOMAIN} (found ${cnameBefore ?? 'no CNAME file'}); refusing to publish`);
 
 const { core, entry } = stageSite({ root, main, out: main, clean: false });
+// Prune stale top-level hashed JS/CSS chunks left behind by earlier builds while preserving
+// the current build's assets and all compat/importmap contract entrypoints.
+const keepAssets = new Set([
+  ...readdirSync(join(root, 'dist/assets')),
+  'index-BIh05mbW.js',
+  'Editor-DXPfCzpz.js',
+  'library-BmaWqP7l.js',
+  'catalogue-variants-C3NDyviM.js',
+  'photo-loader-CGKfTwtA.js',
+  'store-BrlRHSEv.js',
+]);
+const isHashedChunk = (name) => {
+  const m = /-([A-Za-z0-9_-]{8})\.(?:js|css)$/.exec(name);
+  return Boolean(m && /[A-Z0-9]/.test(m[1]));
+};
+const mainAssets = join(main, 'assets');
+let pruned = 0;
+for (const item of readdirSync(mainAssets, { withFileTypes: true })) {
+  if (item.isFile() && isHashedChunk(item.name) && !keepAssets.has(item.name)) {
+    rmSync(join(mainAssets, item.name), { force: true });
+    pruned++;
+  }
+}
 const cnameAfter = existsSync(cnameFile) ? readFileSync(cnameFile, 'utf8').trim() : null;
 if (cnameAfter !== CNAME_DOMAIN) throw new Error(`CNAME was lost or changed while assembling (now ${cnameAfter ?? 'missing'}); refusing to publish`);
 // .nojekyll keeps GitHub Pages from skipping files that start with an underscore.
 if (!existsSync(join(main, '.nojekyll'))) writeFileSync(join(main, '.nojekyll'), '');
-console.log(`Assembled source build over ${main} (entry ${entry}, core ${core})${key ? ', owner licence key verified' : ''}`);
+console.log(`Assembled source build over ${main} (entry ${entry}, core ${core}, pruned ${pruned} stale assets)${key ? ', owner licence key verified' : ''}`);

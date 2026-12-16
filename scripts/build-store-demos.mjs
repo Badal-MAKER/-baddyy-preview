@@ -49,9 +49,11 @@ const paths = (store, locale, slug) => {
   return { prefix, assets: (locale === 'ru' ? '../' : '') + prefix, dir: join(out, store, locale === 'ru' ? 'ru' : '', slug) };
 };
 
+const cssBase = 'html,body{margin:0}\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}\n';
+
 async function sprint() {
   await rm(join(out, 'sprint'), { recursive: true, force: true });
-  await write(join(out, 'sprint/site.css'), 'html,body{margin:0}\n' + sprintCSS);
+  await write(join(out, 'sprint/site.css'), cssBase + sprintCSS);
   await write(join(out, 'sprint/site.js'), sprintScript);
   await write(join(out, 'sprint/sprint-art.webp'), Buffer.from(sprintArt, 'base64'));
   for (const locale of ['en', 'ru']) {
@@ -71,7 +73,7 @@ async function sprint() {
 
 async function forgefield() {
   await rm(join(out, 'forgefield'), { recursive: true, force: true });
-  await write(join(out, 'forgefield/site.css'), 'html,body{margin:0}\n' + forgefieldCSS);
+  await write(join(out, 'forgefield/site.css'), cssBase + forgefieldCSS);
   await write(join(out, 'forgefield/site.js'), forgefieldScript);
   await write(join(out, 'forgefield/cell.webp'), Buffer.from(forgefieldPhoto.split(',')[1], 'base64'));
   for (const locale of ['en', 'ru']) {
@@ -90,7 +92,7 @@ async function forgefield() {
 async function shop({ store, name, draft, script, css, photos, makeRenderer, noindex }) {
   await rm(join(out, store), { recursive: true, force: true });
   await Promise.all(Object.entries(photos).map(([key, value]) => write(join(out, store, 'media', key + '.webp'), Buffer.from(value, 'base64'))));
-  await write(join(out, store, 'site.css'), 'html,body{margin:0}\n' + css);
+  await write(join(out, store, 'site.css'), cssBase + css);
   await write(join(out, store, 'site.js'), script);
   const render = makeRenderer(h, raw, '', '');
   for (const locale of ['en', 'ru']) {
@@ -122,7 +124,7 @@ async function prism() {
     return raw('<' + tag + attributes + '>' + (['img', 'input'].includes(tag) ? '' : markup + '</' + tag + '>'));
   };
   const site = { ...prismDraft((en, ru) => ({ en, ru })), id: 'prism-public-demo' };
-  await write(join(out, store, 'site.css'), 'html,body{margin:0}\n' + prismCSS);
+  await write(join(out, store, 'site.css'), cssBase + prismCSS);
   await write(join(out, store, 'site.js'), prismScript);
   const render = makePrismRenderer(ph, raw, '', '');
   const privatePages = new Set(['search', 'wishlist', 'bag', 'checkout', 'confirmation', 'tracking']);

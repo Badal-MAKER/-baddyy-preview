@@ -19,10 +19,23 @@
     }
   }
   update(document.documentElement);
+  const pending=new Set();
+  let queued=false,busy=false;
+  const flush=()=>{
+    queued=false;
+    if(busy)return;
+    busy=true;
+    try{
+      for(const el of pending)if(el.isConnected)update(el);
+      pending.clear();
+    }finally{busy=false;}
+  };
   new MutationObserver(records=>{
+    if(busy)return;
     for(const r of records){
-      if(r.type==='characterData')update(r.target.parentElement);
-      else for(const n of r.addedNodes)update(n.nodeType===3?n.parentElement:n);
+      if(r.type==='characterData'){if(r.target.parentElement)pending.add(r.target.parentElement);}
+      else for(const n of r.addedNodes){const el=n.nodeType===3?n.parentElement:n;if(el&&el.nodeType===1)pending.add(el);}
     }
+    if(pending.size&&!queued){queued=true;requestAnimationFrame(flush);}
   }).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 })();

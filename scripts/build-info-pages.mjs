@@ -106,7 +106,7 @@ function footer(lang, up) {
 <script>${FOOTER_JS}</script>`;
 }
 
-function render(lang, slug, page, all) {
+function render(lang, slug, page, _all) {
   const ru = lang === 'ru';
   const t = (r, e) => ru ? r : e;
   const up = ru ? '../../' : '../';
@@ -196,8 +196,8 @@ for (const lang of LANGS) {
   }
 }
 for (const slug of ['', ...ORDER]) {
-  urls.push(`<url><loc>${url('en', slug)}</loc><lastmod>${UPDATED.iso}</lastmod>${slug ? `<xhtml:link rel="alternate" hreflang="en" href="${url('en', slug)}"/><xhtml:link rel="alternate" hreflang="ru" href="${url('ru', slug)}"/>` : ''}</url>`);
-  if (slug) urls.push(`<url><loc>${url('ru', slug)}</loc><lastmod>${UPDATED.iso}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${url('en', slug)}"/><xhtml:link rel="alternate" hreflang="ru" href="${url('ru', slug)}"/></url>`);
+  urls.push(`<url><loc>${url('en', slug)}</loc><lastmod>${UPDATED.iso}</lastmod>${slug ? `<xhtml:link rel="alternate" hreflang="en" href="${url('en', slug)}"/><xhtml:link rel="alternate" hreflang="ru" href="${url('ru', slug)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${url('en', slug)}"/>` : ''}</url>`);
+  if (slug) urls.push(`<url><loc>${url('ru', slug)}</loc><lastmod>${UPDATED.iso}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${url('en', slug)}"/><xhtml:link rel="alternate" hreflang="ru" href="${url('ru', slug)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${url('en', slug)}"/></url>`);
 }
 writeFileSync(join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 console.log(`Info pages: ${ORDER.length * LANGS.length} (public/<slug>/, public/ru/<slug>/), sitemap: ${urls.length} URLs`);
