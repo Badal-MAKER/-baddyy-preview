@@ -28,7 +28,7 @@ export function previewPhotos(id: string, keys: readonly string[], ctx: RenderCt
     ? `(function(){var m=${serializedMap.replace(/</g, '\\u003c')};` +
       // Re-resolve every virtual src: language and product rerenders reuse image elements.
       // Export-safe map keys prevent observer loops without a stale per-element guard.
-      'function f(e){var s=e.getAttribute("src");if(!s||!m[s]||s===m[s])return;e.setAttribute("src",m[s])}' +
+      'function f(e){var s=e.getAttribute("src");if(!s||!m[s]||s===m[s])return;e.setAttribute("data-kit-src",s);e.setAttribute("src",m[s])}' +
       'function w(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")f(n);if(n.querySelectorAll)n.querySelectorAll("img[src]").forEach(f)}' +
       'new MutationObserver(function(r){r.forEach(function(x){if(x.type==="attributes")f(x.target);else x.addedNodes.forEach(w)})})' +
       '.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});})();'

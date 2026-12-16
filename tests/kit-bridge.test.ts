@@ -82,3 +82,31 @@ describe('KIT_DOM_BRIDGE', () => {
     expect(n).toBeLessThan(3);
   });
 });
+
+describe('editor preview: template photos are hooked to their Kit slots', () => {
+  it.each([['mono-volt', 10], ['arcline', 10], ['vela-nila', 5]] as const)('%s', async (id, min) => {
+    const { renderDocument } = await import('../src/core');
+    const site = build(id);
+    const html = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'en', editable: true });
+    const dom = new JSDOM(html, {
+      runScripts: 'dangerously',
+      pretendToBeVisual: true,
+      beforeParse(w) {
+        const win = w as unknown as Record<string, unknown>;
+        win.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+        win.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+        win.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+        win.scrollTo = () => {};
+      },
+    });
+    await new Promise((r) => setTimeout(r, 400));
+    const stamped = [...dom.window.document.querySelectorAll('img[data-wb-field]')].filter((i) => /\|kit\.photos\./.test(i.getAttribute('data-wb-field')!));
+    expect(stamped.length).toBeGreaterThanOrEqual(min);
+  }, 60000);
+
+  it('unedited HTML export stays free of slot tags', async () => {
+    const { renderDocument } = await import('../src/core');
+    const site = build('mono-volt');
+    expect(renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' })).not.toContain('data-kit-slot');
+  });
+});

@@ -103,23 +103,29 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
       var photos = KIT.photos || {};
       var slots = Array.isArray(KIT.slots) ? KIT.slots : [];
       var imgs = root.querySelectorAll('img');
+      var detect = function (src) {
+        if (!src) return '';
+        for (var s = 0; s < slots.length; s++) {
+          var cand = slots[s];
+          if (
+            src.indexOf('/' + KIT.rootId + '-' + cand + '.') !== -1 ||
+            src.indexOf('images/' + cand + '.') !== -1 ||
+            src.indexOf('/' + cand + '.') !== -1
+          ) return cand;
+        }
+        return '';
+      };
       for (var m = 0; m < imgs.length; m++) {
         var img = imgs[m];
-        var slot = img.dataset.kitSlot || '';
-        if (!slot) {
-          var src = img.getAttribute('src') || '';
-          for (var s = 0; s < slots.length; s++) {
-            var cand = slots[s];
-            if (
-              src.indexOf('/' + KIT.rootId + '-' + cand + '.') !== -1 ||
-              src.indexOf('images/' + cand + '.') !== -1 ||
-              src.indexOf('/' + cand + '.') !== -1
-            ) {
-              slot = cand;
-              img.dataset.kitSlot = slot;
-              break;
-            }
-          }
+        // In the editor the preview rewrites template photo paths to data URIs and keeps the original path in data-kit-src;
+        // the server also tags the photos of the static markup with data-kit-slot.
+        var orig = img.getAttribute('data-kit-src') || '';
+        var slot = '';
+        if (orig) slot = detect(orig);
+        else if (img.getAttribute('data-kit-slot')) slot = img.getAttribute('data-kit-slot');
+        else {
+          slot = detect(img.getAttribute('src') || '');
+          if (slot) img.setAttribute('data-kit-slot', slot);
         }
         if (!slot) continue;
         if (edit && img.dataset.wbField !== edit + '|kit.photos.' + slot) {

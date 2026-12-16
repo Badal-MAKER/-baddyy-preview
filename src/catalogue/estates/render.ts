@@ -36,6 +36,7 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
   const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
   const trusted = raw as (s: string) => VNode;
   const defaultColors = ESTATES[id as EstateId]?.colors;
+  const slotImg = new RegExp(`(<img\\b[^>]*?)\\ssrc="/assets/img/${id.replace(/[-/]/g, '\\$&')}-([\\w-]+)\\.${photoExt}"`, 'g');
   return function renderEstateSection(section: Section, ctx: RenderCtx): VNode {
     const { style, body } = ctx.locale === 'ru' ? parts.ru : parts.en;
     const state = kit ? kitState(section.props) : null;
@@ -66,6 +67,11 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
     const markup = lead
       ? body.replaceAll(' data-lead-slot>', Object.entries(lead.attrs).map(([k, v]) => ` ${k}="${escapeHtml(v)}"`).join('') + '>' + toHtml(lead.hidden))
       : body.replaceAll(' data-lead-slot>', '>');
+    // domBridge templates: in the editor the photo paths are already data URIs when the bridge runs, so each <img> that
+    // shows a template photo is tagged with its slot (only when the bridge is emitted: unedited exports stay byte-identical).
+    const tagged = emitKitScripts && kit?.hints.domBridge
+      ? markup.replace(slotImg, (all, pre: string, key: string) => (photoKeys.includes(key) ? `${pre} data-kit-slot="${key}" src="/assets/img/${id}-${key}.${photoExt}"` : all))
+      : markup;
     const extraCss = [edits?.css, oneLanguage].filter(Boolean).join('\n');
     return el('div', { id, 'data-wb-section': ctx.editable ? section.id : undefined }, [
       photos.script ? el('script', {}, [trusted(photos.script)]) : null,
@@ -73,7 +79,7 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
       extraCss ? el('style', {}, [trusted(extraCss)]) : null,
       emitKitScripts && edits ? el('script', {}, [trusted(edits.script)]) : null,
       el('script', {}, [trusted(leadClient)]),
-      trusted(photos.resolve(markup)),
+      trusted(photos.resolve(tagged)),
       emitKitScripts && kit?.hints.domBridge ? el('script', {}, [trusted(KIT_DOM_BRIDGE)]) : null,
     ]) as VNode;
   };
