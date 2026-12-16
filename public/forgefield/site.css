@@ -1,4 +1,5 @@
 html,body{margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .forgefield{--ff-blue:#112fb6;--ff-dark:#121b28;--ff-panel:#1b2737;--ff-line:#52627a;--ff-accent:#ff7324;--ff-text:#f5f7ff;background:var(--ff-blue);color:var(--ff-text);font:400 16px/1.55 system-ui,sans-serif;min-height:100vh;isolation:isolate}
 .forgefield *{box-sizing:border-box}.forgefield [hidden]{display:none!important}.forgefield :focus-visible{outline:3px solid #ffd093;outline-offset:3px}

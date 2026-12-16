@@ -26,6 +26,20 @@ Disallow: /koji/
 Disallow: /arcline/
 Disallow: /aurelia-medical/
 Disallow: /vibe-cart/
+Disallow: /chroma-live/
+Disallow: /lumin-dental/
+Disallow: /medcore-tech/
+Disallow: /prism-flow/
+Disallow: /soiree-atelier/
+Disallow: /solis-med/
+Disallow: /valmont-palace/
 Disallow: /examples/
+Disallow: /output/
+Disallow: /checks/
+Disallow: /docs/
+Disallow: /offline/
+Disallow: /editor.html
+Disallow: /catalogue-297.html
+Disallow: /example-pace.html
 
 Sitemap: https://baddysitebuilder.com/sitemap.xml

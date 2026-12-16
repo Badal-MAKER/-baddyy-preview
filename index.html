@@ -57,9 +57,24 @@
           }
         }
         // The loading screen goes once the app has rendered: the app has its own h1.
-        const dropStartup = () => { if (root.hasChildNodes()) document.getElementById('baddyy-startup')?.remove(); };
-        new MutationObserver(dropStartup).observe(root, { childList: true });
-        new MutationObserver(mountLogo).observe(root, { childList: true, subtree: true, characterData: true });
+        let logoQueued = false, logoBusy = false;
+        const scheduleLogo = () => {
+          if (logoBusy || logoQueued) return;
+          logoQueued = true;
+          requestAnimationFrame(() => {
+            logoQueued = false;
+            logoBusy = true;
+            try { mountLogo(); } finally { logoBusy = false; }
+          });
+        };
+        const dropStartup = (_, obs) => {
+          if (!root.hasChildNodes()) return;
+          document.getElementById('baddyy-startup')?.remove();
+          obs?.disconnect();
+        };
+        const startupObs = new MutationObserver(dropStartup);
+        startupObs.observe(root, { childList: true });
+        new MutationObserver(scheduleLogo).observe(root, { childList: true, subtree: true });
         mountLogo();
       })();
     </script>
