@@ -1,10 +1,23 @@
-import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
+import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type ColorTokens, type TemplateInfo } from '../../core';
 import leadClient from '../lead-client.js?raw';
+import { registerKit, type KitManifest } from '../estates/kit';
+import { KIT_HINTS } from '../estates/kit-hints';
 import { makeAetherRenderer, AETHER_VARIANT, AETHER_FORM_ID } from './render';
 import { photos } from './aether-photos.js';
+import kit from './kit.json';
 import siteHtml from './site.html?raw';
 
 export const AETHER_ID = 'aether-peak';
+
+const AETHER_COLORS: ColorTokens = {
+  background: '#0F172A',
+  surface: '#1E293B',
+  text: '#F8FAFC',
+  primary: '#7C3AED',
+  accent: '#CCFF00',
+  secondary: '#1E293B',
+  muted: '#94A3B8',
+};
 
 export const aetherPeak: TemplateInfo = {
   id: AETHER_ID,
@@ -21,7 +34,10 @@ export const aetherPeak: TemplateInfo = {
 export function registerAetherPeak(): void {
   if (SECTIONS.hero.variants.includes(AETHER_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeAetherRenderer(h, raw, siteHtml, leadClient);
+  const hints = KIT_HINTS[AETHER_ID];
+  const manifest = kit as KitManifest;
+  if (hints) registerKit(AETHER_ID, manifest, hints);
+  const render = makeAetherRenderer(h, raw, siteHtml, leadClient, Object.keys(photos), hints ? { manifest, hints, defaultColors: AETHER_COLORS } : undefined);
   RENDERERS.hero = (section, ctx) => (section.variant === AETHER_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(AETHER_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), AETHER_VARIANT]);
@@ -59,15 +75,7 @@ export function buildAetherPeak(options: { locales?: string[]; name?: string } =
       ],
     }],
     themePatch: {
-      colors: {
-        background: '#0F172A',
-        surface: '#1E293B',
-        text: '#F8FAFC',
-        primary: '#7C3AED',
-        accent: '#CCFF00',
-        secondary: '#1E293B',
-        muted: '#94A3B8',
-      },
+      colors: { ...AETHER_COLORS },
     },
   }), options);
   site.layout.footer = null;

@@ -1,8 +1,21 @@
-import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
+import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type ColorTokens, type TemplateInfo } from '../../core';
+import { registerKit, type KitManifest } from '../estates/kit';
+import { KIT_HINTS } from '../estates/kit-hints';
 import { makeBotanicalRenderer, BOTANICAL_VARIANT } from './render';
+import kit from './kit.json';
 import siteHtml from './site.html?raw';
 
 export const BOTANICAL_ID = 'botanical-alchemy';
+
+const BOTANICAL_COLORS: ColorTokens = {
+  background: '#F7F5F0',
+  surface: '#E4ECE6',
+  text: '#1E0B36',
+  primary: '#00F5D4',
+  accent: '#FF2E4C',
+  secondary: '#FFB800',
+  muted: '#6B5A85',
+};
 
 export const botanicalAlchemy: TemplateInfo = {
   id: BOTANICAL_ID,
@@ -19,7 +32,10 @@ export const botanicalAlchemy: TemplateInfo = {
 export function registerBotanicalAlchemy(): void {
   if (SECTIONS.hero.variants.includes(BOTANICAL_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeBotanicalRenderer(h, raw, siteHtml);
+  const hints = KIT_HINTS[BOTANICAL_ID];
+  const manifest = kit as KitManifest;
+  if (hints) registerKit(BOTANICAL_ID, manifest, hints);
+  const render = makeBotanicalRenderer(h, raw, siteHtml, hints ? { manifest, hints, defaultColors: BOTANICAL_COLORS } : undefined);
   RENDERERS.hero = (section, ctx) => (section.variant === BOTANICAL_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(BOTANICAL_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), BOTANICAL_VARIANT]);
@@ -49,15 +65,7 @@ export function buildBotanicalAlchemy(options: { locales?: string[]; name?: stri
       sections: [['hero', { variant: BOTANICAL_VARIANT }]],
     }],
     themePatch: {
-      colors: {
-        background: '#F7F5F0',
-        surface: '#E4ECE6',
-        text: '#1E0B36',
-        primary: '#00F5D4',
-        accent: '#FF2E4C',
-        secondary: '#FFB800',
-        muted: '#6B5A85',
-      },
+      colors: { ...BOTANICAL_COLORS },
     },
   }), options);
   site.layout.footer = null;

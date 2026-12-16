@@ -1,8 +1,21 @@
-import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
+import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type ColorTokens, type TemplateInfo } from '../../core';
 import leadClient from '../lead-client.js?raw';
+import { registerKit, type KitManifest } from '../estates/kit';
+import { KIT_HINTS } from '../estates/kit-hints';
 import { makeArchiveObjectsRenderer, ARCHIVE_OBJECTS_VARIANT, ARCHIVE_OBJECTS_FORM_ID } from './render';
 import { photos } from './photos.js';
+import kit from './kit.json';
 import siteHtml from './site.html?raw';
+
+const ARCHIVE_COLORS: ColorTokens = {
+  background: '#E8EBED',
+  surface: '#FFFFFF',
+  text: '#1C1E20',
+  primary: '#2A2C2E',
+  accent: '#C9741C',
+  secondary: '#FFFFFF',
+  muted: '#63686E',
+};
 
 export const archiveObjects: TemplateInfo = {
   id: 'archive-objects',
@@ -19,7 +32,10 @@ export const archiveObjects: TemplateInfo = {
 export function registerArchiveObjects(): void {
   if (SECTIONS.hero.variants.includes(ARCHIVE_OBJECTS_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeArchiveObjectsRenderer(h, raw, siteHtml, Object.keys(photos), leadClient);
+  const hints = KIT_HINTS['archive-objects'];
+  const manifest = kit as KitManifest;
+  if (hints) registerKit('archive-objects', manifest, hints);
+  const render = makeArchiveObjectsRenderer(h, raw, siteHtml, Object.keys(photos), leadClient, hints ? { manifest, hints, defaultColors: ARCHIVE_COLORS } : undefined);
   RENDERERS.hero = (section, ctx) => (section.variant === ARCHIVE_OBJECTS_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(ARCHIVE_OBJECTS_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), ARCHIVE_OBJECTS_VARIANT]);
@@ -57,7 +73,7 @@ export function buildArchiveObjects(options: { locales?: string[]; name?: string
       ],
     }],
     themePatch: {
-      colors: {"background": "#E8EBED", "surface": "#FFFFFF", "text": "#1C1E20", "primary": "#2A2C2E", "accent": "#C9741C", "secondary": "#FFFFFF", "muted": "#63686E"},
+      colors: { ...ARCHIVE_COLORS },
     },
   }), options);
   site.layout.footer = null;

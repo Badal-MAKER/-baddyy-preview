@@ -1,8 +1,21 @@
-import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
+import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type ColorTokens, type TemplateInfo } from '../../core';
 import leadClient from '../lead-client.js?raw';
+import { registerKit, type KitManifest } from '../estates/kit';
+import { KIT_HINTS } from '../estates/kit-hints';
 import { makeNeoLabsRenderer, NEO_LABS_VARIANT, NEO_LABS_FORM_ID } from './render';
 import { photos } from './photos.js';
+import kit from './kit.json';
 import siteHtml from './site.html?raw';
+
+const NEO_COLORS: ColorTokens = {
+  background: '#F4F3EF',
+  surface: '#FFFFFF',
+  text: '#0B0B0B',
+  primary: '#FF3B1F',
+  accent: '#D4FF3A',
+  secondary: '#FFFFFF',
+  muted: '#5C5C5C',
+};
 
 export const neoLabs: TemplateInfo = {
   id: 'neo-labs',
@@ -19,7 +32,10 @@ export const neoLabs: TemplateInfo = {
 export function registerNeoLabs(): void {
   if (SECTIONS.hero.variants.includes(NEO_LABS_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeNeoLabsRenderer(h, raw, siteHtml, Object.keys(photos), leadClient);
+  const hints = KIT_HINTS['neo-labs'];
+  const manifest = kit as KitManifest;
+  if (hints) registerKit('neo-labs', manifest, hints);
+  const render = makeNeoLabsRenderer(h, raw, siteHtml, Object.keys(photos), leadClient, hints ? { manifest, hints, defaultColors: NEO_COLORS } : undefined);
   RENDERERS.hero = (section, ctx) => (section.variant === NEO_LABS_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(NEO_LABS_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), NEO_LABS_VARIANT]);
@@ -56,7 +72,7 @@ export function buildNeoLabs(options: { locales?: string[]; name?: string } = {}
       ],
     }],
     themePatch: {
-      colors: {"background": "#F4F3EF", "surface": "#FFFFFF", "text": "#0B0B0B", "primary": "#FF3B1F", "accent": "#D4FF3A", "secondary": "#FFFFFF", "muted": "#5C5C5C"},
+      colors: { ...NEO_COLORS },
     },
   }), options);
   site.layout.footer = null;

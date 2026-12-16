@@ -166,3 +166,19 @@ describe('txt: keys and text-node keys in the DOM bridge', () => {
     expect(document.querySelector('h2')!.innerHTML).toBe('New headline <em>kept</em>');
   });
 });
+
+describe('Sprint 2C shop manifests: every sel: key hits exactly one node', () => {
+  const shopIds = ['aether-peak', 'archive-objects', 'botanical-alchemy', 'neo-labs', 'vibe-cart'] as const;
+  it.each(shopIds)('%s', (id) => {
+    const manifest = JSON.parse(fs.readFileSync(`src/catalogue/${id}/kit.json`, 'utf8')) as { texts: { k: string; en: string; ru: string }[] };
+    expect(manifest.texts.length).toBeGreaterThanOrEqual(50);
+    const html = fs.readFileSync(`src/catalogue/${id}/site.html`, 'utf8');
+    const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)![1]!;
+    const dom = new JSDOM(`<!doctype html><html lang="en"><body><div id="${id}">${body}</div></body></html>`);
+    for (const t of manifest.texts.filter((x) => x.k.startsWith('sel:'))) {
+      const sel = t.k.slice(4).replace(/(?<!\\)@\d+$/, '');
+      const hit = dom.window.document.querySelectorAll(sel);
+      expect(hit.length, `${id}: ${t.k}`).toBe(1);
+    }
+  });
+});

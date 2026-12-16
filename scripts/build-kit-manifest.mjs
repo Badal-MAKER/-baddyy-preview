@@ -21,12 +21,24 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [id, ...flags] = process.argv.slice(2);
 if (!id) { console.error('usage: build-kit-manifest.mjs <estate-id> [--write]'); process.exit(2); }
 const write = flags.includes('--write');
-const dir = path.join(root, 'src/catalogue/estates', id);
+const estatesDir = path.join(root, 'src/catalogue/estates', id);
+const isEstate = fs.existsSync(estatesDir);
+const dir = isEstate ? estatesDir : path.join(root, 'src/catalogue', id);
 const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SELECT', 'OPTION', 'TEXTAREA', 'TEMPLATE', 'SVG', 'PATH', 'TITLE']);
 const esc = (s) => s.replace(/[^\w-]/g, (c) => `\\${c}`);
 const hasLetter = (s) => /\p{L}/u.test(s);
 
-const read = (lang) => fs.readFileSync(path.join(dir, `site.${lang}.html`), 'utf8');
+const read = (lang) => {
+  const splitPath = path.join(dir, `site.${lang}.html`);
+  if (fs.existsSync(splitPath)) return fs.readFileSync(splitPath, 'utf8');
+  let html = fs.readFileSync(path.join(dir, 'site.html'), 'utf8');
+  const target = lang === 'ru' ? "'ru'" : "'en'";
+  html = html
+    .replace("safeGetStorage(STORAGE_LANG_KEY, 'en')", target)
+    .replace("safeGet('vc_lang', 'en')", target)
+    .replace("store.get('ao_lang_v1','en')", target);
+  return html;
+};
 function wrap(html, lang) {
   const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
   const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
@@ -183,7 +195,10 @@ for (const t of [...texts.values()].filter((x) => !x.k.startsWith('txt:'))) {
 // ---------- JS-generated texts: visit every route, pair EN/RU by DOM position, key = txt:<EN text> ----------
 const staticSet = { en: new Set([...rawLeaves.en.values()].map((v) => v.text)), ru: new Set([...rawLeaves.ru.values()].map((v) => v.text)) };
 const prevManifest = flags.includes('--merge') && fs.existsSync(path.join(dir, 'kit.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'kit.json'), 'utf8')) : null;
-const routes = [...new Set([...stat.en.document.querySelectorAll('[data-page]')].map((e) => e.getAttribute('data-page')), ...(prevManifest?.pages ?? []).map((p) => p.id))];
+const navRoutes = [...run.en.document.querySelectorAll('a[href^="#/"]')]
+  .map((a) => a.getAttribute('href').slice(2).split('/')[0])
+  .filter((r) => r && /^[a-z0-9-]+$/i.test(r));
+const routes = [...new Set([...stat.en.document.querySelectorAll('[data-page]')].map((e) => e.getAttribute('data-page')), ...navRoutes, ...(prevManifest?.pages ?? []).map((p) => p.id))];
 const dynBySel = { en: new Map(), ru: new Map() };
 // texts that already have a key (data-i18n / sel:, also from the previous manifest when merging) are not keyed again
 const prevTexts = flags.includes('--merge') && fs.existsSync(path.join(dir, 'kit.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'kit.json'), 'utf8')).texts.filter((x) => !x.k.startsWith('txt:')) : [];
@@ -219,9 +234,15 @@ dyn.ru = [...dynBySel.ru.values()];
 const mixedTexts = { en: [...rawMixed.en].filter(([k]) => !mixedKeyed.has(k)).map(([, v]) => v.text), ru: [...rawMixed.ru].filter(([k]) => !mixedKeyed.has(k)).map(([, v]) => v.text) };
 
 // ---------- photos, colours, pages ----------
-const photosJs = fs.readFileSync(path.join(dir, 'photos.js'), 'utf8');
+const photoPath = ['photos.js', 'aether-photos.js'].map((f) => path.join(dir, f)).find((p) => fs.existsSync(p));
+const photosJs = photoPath ? fs.readFileSync(photoPath, 'utf8') : '';
 const photoKeys = [...photosJs.matchAll(/^\s*"([\w-]+)"\s*:/gm)].map((m) => m[1]);
-const pagesIds = [...new Set([...stat.en.document.querySelectorAll('[data-page]')].map((e) => e.getAttribute('data-page')))];
+const pageAttrs = [...stat.en.document.querySelectorAll('[data-page]')].map((e) => e.getAttribute('data-page'));
+const viewIds = [...stat.en.document.querySelectorAll('[id^="page-"]')].map((e) => e.id.replace(/^page-/, ''));
+const hashRoutes = [...run.en.document.querySelectorAll('a[href^="#/"]')]
+  .map((a) => a.getAttribute('href').slice(2).split('/')[0])
+  .filter((r) => r && /^[a-z0-9-]+$/i.test(r));
+const pagesIds = [...new Set([...pageAttrs, ...viewIds, ...hashRoutes])];
 const label = (lang, p) => {
   const a = run[lang].document.querySelector(`a[href="#/${p}"]`);
   const t = a?.textContent.replace(/\s+/g, ' ').trim();
@@ -230,6 +251,7 @@ const label = (lang, p) => {
 const colors = [];
 const seenVar = new Set();
 for (const m of stat.en.styles.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\b/g)) {
+  if (m[1].startsWith('--tw-')) continue;
   let v = m[2].toUpperCase();
   if (v.length === 4) v = `#${v[1]}${v[1]}${v[2]}${v[2]}${v[3]}${v[3]}`;
   if (v.length !== 7 || seenVar.has(m[1])) continue;
@@ -262,6 +284,6 @@ if (write) {
   fs.writeFileSync(path.join(dir, 'kit.json'), JSON.stringify(manifest, null, 1) + '\n');
   fs.mkdirSync('/tmp/kit-reports', { recursive: true });
   fs.writeFileSync(`/tmp/kit-reports/${id}.json`, JSON.stringify({ jsGenerated: dyn, mixedMarkup: mixedTexts, dropped, dropExamples }, null, 1) + '\n');
-  console.log(`\nwritten: src/catalogue/estates/${id}/kit.json`);
+  console.log(`\nwritten: ${path.relative(root, path.join(dir, 'kit.json'))}`);
 }
 process.exit(0);

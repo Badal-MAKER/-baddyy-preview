@@ -1,0 +1,1056 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "ticker_prefix",
+   "page": "all",
+   "en": "LIMITED DROP 2027 • ENDS IN",
+   "ru": "ЛИМИТИРОВАННЫЙ ДРОП 2027 • ДО КОНЦА"
+  },
+  {
+   "k": "ticker_promo",
+   "page": "all",
+   "en": "FREE SHIPPING $150+ • CODE: VIBE15",
+   "ru": "БЕСПЛАТНАЯ ДОСТАВКА ОТ $150 • ПРОМОКОД: VIBE15"
+  },
+  {
+   "k": "ticker_edition",
+   "page": "all",
+   "en": "DROP 01 // 500 PAIRS WORLDWIDE",
+   "ru": "DROP 01 // 500 ПАР ПО ВСЕМУ МИРУ"
+  },
+  {
+   "k": "nav_shop",
+   "page": "all",
+   "en": "Shop",
+   "ru": "Магазин"
+  },
+  {
+   "k": "nav_catalog",
+   "page": "all",
+   "en": "Catalog",
+   "ru": "Каталог"
+  },
+  {
+   "k": "nav_lookbook",
+   "page": "all",
+   "en": "Lookbook",
+   "ru": "Лукбук"
+  },
+  {
+   "k": "nav_journal",
+   "page": "all",
+   "en": "Journal",
+   "ru": "Журнал"
+  },
+  {
+   "k": "nav_ar",
+   "page": "all",
+   "en": "AR Studio",
+   "ru": "AR-студия"
+  },
+  {
+   "k": "sign_up",
+   "page": "all",
+   "en": "Sign Up",
+   "ru": "Войти"
+  },
+  {
+   "k": "search_placeholder",
+   "page": "all",
+   "en": "Search sneakers, hoodies, shades, tech...",
+   "ru": "Поиск кроссовок, худи, очков, гаджетов..."
+  },
+  {
+   "k": "search_btn",
+   "page": "all",
+   "en": "Search",
+   "ru": "Найти"
+  },
+  {
+   "k": "hero_eyebrow",
+   "page": "all",
+   "en": "VIBE CART // DROP 01",
+   "ru": "VIBE CART // DROP 01"
+  },
+  {
+   "k": "hero_title",
+   "page": "all",
+   "en": "HYPER-DROP // COLLEC­TIVE 2027",
+   "ru": "HYPER-DROP // COLLEC­TIVE 2027"
+  },
+  {
+   "k": "hero_sub",
+   "page": "all",
+   "en": "Iridescent technical footwear, cyber-utility layers, and spatial audio gear engineered for the 2027 streetscape.",
+   "ru": "Переливающиеся технологичные кроссовки, кибер-стритвир и аудио-гаджеты нового поколения."
+  },
+  {
+   "k": "hero_cta_primary",
+   "page": "all",
+   "en": "Shop the drop",
+   "ru": "Смотреть дроп"
+  },
+  {
+   "k": "cd_hrs",
+   "page": "all",
+   "en": "hrs",
+   "ru": "ч"
+  },
+  {
+   "k": "cd_min",
+   "page": "all",
+   "en": "min",
+   "ru": "мин"
+  },
+  {
+   "k": "cd_sec",
+   "page": "all",
+   "en": "sec",
+   "ru": "сек"
+  },
+  {
+   "k": "badge_live_ar",
+   "page": "all",
+   "en": "LIVE AR TRY-ON",
+   "ru": "AR ПРИМЕРКА"
+  },
+  {
+   "k": "badge_limited",
+   "page": "all",
+   "en": "LIMITED 1/500",
+   "ru": "ЛИМИТ 1/500"
+  },
+  {
+   "k": "new_drop",
+   "page": "all",
+   "en": "New drop",
+   "ru": "Новинка"
+  },
+  {
+   "k": "drag_360_hint",
+   "page": "all",
+   "en": "Drag or tap angles to rotate",
+   "ru": "Потяните или выберите ракурс"
+  },
+  {
+   "k": "angle_side",
+   "page": "all",
+   "en": "Side",
+   "ru": "Сбоку"
+  },
+  {
+   "k": "angle_heel",
+   "page": "all",
+   "en": "Heel",
+   "ru": "Пятка"
+  },
+  {
+   "k": "angle_top",
+   "page": "all",
+   "en": "Top",
+   "ru": "Сверху"
+  },
+  {
+   "k": "trending_row",
+   "page": "all",
+   "en": "Trending products",
+   "ru": "В тренде"
+  },
+  {
+   "k": "view_all_link",
+   "page": "all",
+   "en": "View all",
+   "ru": "Смотреть все"
+  },
+  {
+   "k": "trending_heading",
+   "page": "all",
+   "en": "Shop the full drop",
+   "ru": "Весь дроп"
+  },
+  {
+   "k": "shop_full_catalog",
+   "page": "all",
+   "en": "Full Catalog",
+   "ru": "Открыть каталог"
+  },
+  {
+   "k": "ar_teaser_title",
+   "page": "all",
+   "en": "Test the silhouette in your own space",
+   "ru": "Примерьте силуэт в своём интерьере"
+  },
+  {
+   "k": "ar_teaser_desc",
+   "page": "all",
+   "en": "Place any Hyper-Drop sneaker or tech piece directly into a live room scene. Drag, scale, and inspect proportions before checkout.",
+   "ru": "Разместите любую модель кроссовок или гаджет в пространстве комнаты, измените масштаб и оцените детали до покупки."
+  },
+  {
+   "k": "ar_launch_btn",
+   "page": "all",
+   "en": "Launch AR Studio",
+   "ru": "Открыть AR-студию"
+  },
+  {
+   "k": "reviews_heading",
+   "page": "all",
+   "en": "Verified Collective Reviews",
+   "ru": "Отзывы участников Collective"
+  },
+  {
+   "k": "quiz_badge",
+   "page": "all",
+   "en": "3-STEP STYLE QUIZ",
+   "ru": "КВИЗ • 3 ШАГА"
+  },
+  {
+   "k": "quiz_title",
+   "page": "all",
+   "en": "Unlock 15% Off Drop 01",
+   "ru": "Скидка 15% на Drop 01"
+  },
+  {
+   "k": "quiz_sub",
+   "page": "all",
+   "en": "Answer three quick questions to reveal your instant promo code VIBE15.",
+   "ru": "Ответьте на три вопроса и получите мгновенный промокод VIBE15."
+  },
+  {
+   "k": "news_badge",
+   "page": "all",
+   "en": "EARLY ACCESS",
+   "ru": "РАННИЙ ДОСТУП"
+  },
+  {
+   "k": "news_title",
+   "page": "all",
+   "en": "Join the Hyper-Drop List",
+   "ru": "Подписка на Hyper-Drop"
+  },
+  {
+   "k": "news_sub",
+   "page": "all",
+   "en": "Get 24-hour early access to numbered restocks and AR studio releases.",
+   "ru": "Получайте доступ к закрытым релизам и номерным парам на 24 часа раньше остальных."
+  },
+  {
+   "k": "email_label",
+   "page": "all",
+   "en": "Email address",
+   "ru": "Электронная почта"
+  },
+  {
+   "k": "news_btn",
+   "page": "all",
+   "en": "Subscribe",
+   "ru": "Подписаться"
+  },
+  {
+   "k": "nav_home",
+   "page": "all",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "k": "shop_heading",
+   "page": "all",
+   "en": "Shop All Drops",
+   "ru": "Каталог дропа"
+  },
+  {
+   "k": "filters_title",
+   "page": "all",
+   "en": "Filters",
+   "ru": "Фильтры"
+  },
+  {
+   "k": "reset_filters",
+   "page": "all",
+   "en": "Reset",
+   "ru": "Сбросить"
+  },
+  {
+   "k": "filter_category",
+   "page": "all",
+   "en": "Category",
+   "ru": "Категория"
+  },
+  {
+   "k": "filter_max_price",
+   "page": "all",
+   "en": "Max Price:",
+   "ru": "Макс. цена:"
+  },
+  {
+   "k": "filter_size",
+   "page": "all",
+   "en": "Size",
+   "ru": "Размер"
+  },
+  {
+   "k": "filter_colour",
+   "page": "all",
+   "en": "Colour",
+   "ru": "Цвет"
+  },
+  {
+   "k": "filter_in_stock",
+   "page": "all",
+   "en": "In stock only",
+   "ru": "Только в наличии"
+  },
+  {
+   "k": "sort_label",
+   "page": "all",
+   "en": "Sort:",
+   "ru": "Сортировка:"
+  },
+  {
+   "k": "sort_featured",
+   "page": "all",
+   "en": "Featured",
+   "ru": "Популярные"
+  },
+  {
+   "k": "sort_price_asc",
+   "page": "all",
+   "en": "Price: Low to High",
+   "ru": "Сначала дешевле"
+  },
+  {
+   "k": "sort_price_desc",
+   "page": "all",
+   "en": "Price: High to Low",
+   "ru": "Сначала дороже"
+  },
+  {
+   "k": "sort_rating",
+   "page": "all",
+   "en": "Top Rated",
+   "ru": "По рейтингу"
+  },
+  {
+   "k": "load_more",
+   "page": "all",
+   "en": "Load More",
+   "ru": "Показать ещё"
+  },
+  {
+   "k": "qr_ar_title",
+   "page": "all",
+   "en": "Scan for Mobile AR",
+   "ru": "Сканируйте для AR"
+  },
+  {
+   "k": "qr_ar_sub",
+   "page": "all",
+   "en": "Or launch our instant browser AR studio above.",
+   "ru": "Или откройте браузерную AR-студию кнопкой выше."
+  },
+  {
+   "k": "select_colour",
+   "page": "all",
+   "en": "Colour",
+   "ru": "Цвет"
+  },
+  {
+   "k": "select_size",
+   "page": "all",
+   "en": "Size",
+   "ru": "Размер"
+  },
+  {
+   "k": "size_finder_link",
+   "page": "all",
+   "en": "3-Step Size Finder",
+   "ru": "Подбор размера (3 шага)"
+  },
+  {
+   "k": "add_to_bag",
+   "page": "all",
+   "en": "Add to bag",
+   "ru": "В корзину"
+  },
+  {
+   "k": "one_click",
+   "page": "all",
+   "en": "One-click checkout",
+   "ru": "Купить в один клик"
+  },
+  {
+   "k": "live_stock",
+   "page": "all",
+   "en": "Live stock status",
+   "ru": "Наличие онлайн"
+  },
+  {
+   "k": "acc_specs",
+   "page": "all",
+   "en": "Specs & Materials",
+   "ru": "Характеристики и материалы"
+  },
+  {
+   "k": "acc_specs_body",
+   "page": "all",
+   "en": "Breathable iridescent ripstop mesh upper, dual-density nitrogen-infused midsole, translucent TPU heel stabilizer, and high-abrasion neon outsole.",
+   "ru": "Дышащий переливающийся рипстоп, двухслойная подошва с азотной амортизацией, полупрозрачный фиксатор пятки из TPU и износостойкий неон-протектор."
+  },
+  {
+   "k": "acc_size",
+   "page": "all",
+   "en": "Size & Fit Guide",
+   "ru": "Размерная сетка"
+  },
+  {
+   "k": "acc_size_body",
+   "page": "all",
+   "en": "True to US unisex sizing. Wide feet should go up half a size. Apparel features a relaxed boxy streetwear drape.",
+   "ru": "Размер в размер по шкале US. Для широкой стопы рекомендуем брать на полразмера больше. Одежда имеет свободный бокси-крой."
+  },
+  {
+   "k": "acc_shipping",
+   "page": "all",
+   "en": "Shipping & Returns",
+   "ru": "Доставка и возврат"
+  },
+  {
+   "k": "acc_shipping_body",
+   "page": "all",
+   "en": "Free express shipping on orders over $150. Dispatched within 24 hours with 30-day unworn returns.",
+   "ru": "Бесплатная экспресс-доставка при заказе от $150. Отправка за 24 часа, возврат неношеных вещей в течение 30 дней."
+  },
+  {
+   "k": "customer_lookbook",
+   "page": "all",
+   "en": "Customer lookbook",
+   "ru": "Образы покупателей"
+  },
+  {
+   "k": "fbt_title",
+   "page": "all",
+   "en": "Frequently Bought Together",
+   "ru": "С этим часто покупают"
+  },
+  {
+   "k": "fbt_add_all",
+   "page": "all",
+   "en": "Add Bundle to Cart",
+   "ru": "Добавить комплект"
+  },
+  {
+   "k": "related_title",
+   "page": "all",
+   "en": "Complete the Look",
+   "ru": "Дополните образ"
+  },
+  {
+   "k": "add_to_cart",
+   "page": "all",
+   "en": "Add to Cart",
+   "ru": "В корзину"
+  },
+  {
+   "k": "lookbook_title",
+   "page": "all",
+   "en": "The Lookbook & Editorial Drop",
+   "ru": "Лукбук и эдиториал"
+  },
+  {
+   "k": "lookbook_intro",
+   "page": "all",
+   "en": "Shot across rooftop concrete and neon-lit studios. Tap any hotspot pin on the editorial frames to shop the exact piece.",
+   "ru": "Съёмка в бетонных лофтах и неоновых студиях. Нажмите на точку на фото, чтобы сразу перейти к товару."
+  },
+  {
+   "k": "story_title",
+   "page": "all",
+   "en": "Typographic story to products",
+   "ru": "От истории к товару"
+  },
+  {
+   "k": "story_sub",
+   "page": "all",
+   "en": "Every frame links to the exact piece: tap a look, see the fabric story, add it to your bag in one move.",
+   "ru": "Каждый кадр ведёт к конкретной вещи: выберите образ, узнайте о материалах и добавьте в корзину одним касанием."
+  },
+  {
+   "k": "kinetic_title",
+   "page": "all",
+   "en": "Neon Motion Study 01",
+   "ru": "Неоновое движение 01"
+  },
+  {
+   "k": "kinetic_sub",
+   "page": "all",
+   "en": "Kinetic light-reactive fabrics engineered to shift hue under urban LED streetlights.",
+   "ru": "Светореактивные ткани, меняющие оттенок под уличным LED-освещением."
+  },
+  {
+   "k": "pause_reel",
+   "page": "all",
+   "en": "Pause Reel",
+   "ru": "Пауза"
+  },
+  {
+   "k": "journal_title",
+   "page": "all",
+   "en": "Collective Journal",
+   "ru": "Журнал Collective"
+  },
+  {
+   "k": "journal_sub",
+   "page": "all",
+   "en": "Design notes, material experiments, and spatial commerce dispatches from our 2027 lab.",
+   "ru": "Заметки о дизайне, экспериментах с материалами и пространственном ритейле 2027 года."
+  },
+  {
+   "k": "checkout_title",
+   "page": "all",
+   "en": "Smart cart & instant checkout",
+   "ru": "Умная корзина и быстрая оплата"
+  },
+  {
+   "k": "account_title",
+   "page": "all",
+   "en": "Collective Member Hub",
+   "ru": "Личный кабинет Collective"
+  },
+  {
+   "k": "footer_tagline",
+   "page": "all",
+   "en": "Hyper-Drop Collective 2027. Independent spatial streetwear & tech studio.",
+   "ru": "Hyper-Drop Collective 2027. Независимая студия уличной моды и технологий."
+  },
+  {
+   "k": "footer_explore",
+   "page": "all",
+   "en": "Explore",
+   "ru": "Разделы"
+  },
+  {
+   "k": "nav_account",
+   "page": "all",
+   "en": "Account",
+   "ru": "Профиль"
+  },
+  {
+   "k": "footer_perks",
+   "page": "all",
+   "en": "Member Perks",
+   "ru": "Бонусы клуба"
+  },
+  {
+   "k": "footer_perks_desc",
+   "page": "all",
+   "en": "Use codes VIBE15 (15% off), NEON10 ($10 off), or FREESHIP at checkout.",
+   "ru": "Промокоды: VIBE15 (скидка 15%), NEON10 (-$10) и FREESHIP."
+  },
+  {
+   "k": "cart_title",
+   "page": "all",
+   "en": "Your Cart",
+   "ru": "Корзина"
+  },
+  {
+   "k": "promo_placeholder",
+   "page": "all",
+   "en": "Promo code",
+   "ru": "Промокод"
+  },
+  {
+   "k": "apply_btn",
+   "page": "all",
+   "en": "Apply",
+   "ru": "Применить"
+  },
+  {
+   "k": "proceed_checkout",
+   "page": "all",
+   "en": "Proceed to Checkout",
+   "ru": "Перейти к оплате"
+  },
+  {
+   "k": "ar_modal_title",
+   "page": "all",
+   "en": "AR Spatial Try-On Studio",
+   "ru": "AR-студия примерки"
+  },
+  {
+   "k": "ar_modal_hint",
+   "page": "all",
+   "en": "Drag the item to position it in the room and adjust scale below.",
+   "ru": "Перетаскивайте модель по комнате и настраивайте масштаб."
+  },
+  {
+   "k": "ar_scale",
+   "page": "all",
+   "en": "Scale",
+   "ru": "Масштаб"
+  },
+  {
+   "k": "ar_flip",
+   "page": "all",
+   "en": "Flip",
+   "ru": "Отразить"
+  },
+  {
+   "k": "ar_snap",
+   "page": "all",
+   "en": "Save Snapshot",
+   "ru": "Сохранить кадр"
+  },
+  {
+   "k": "nav_cart",
+   "page": "all",
+   "en": "Cart",
+   "ru": "Корзина"
+  },
+  {
+   "k": "sel:#vibe-cart > header > div:nth-of-type(1) > a > span:nth-of-type(1)",
+   "page": "all",
+   "en": "VIBE",
+   "ru": "VIBE"
+  },
+  {
+   "k": "sel:#vibe-cart > header > div:nth-of-type(1) > a > span:nth-of-type(2)",
+   "page": "all",
+   "en": "CART",
+   "ru": "CART"
+  },
+  {
+   "k": "sel:#vibe-cart > header > div:nth-of-type(1) > div > div > button:nth-of-type(1)",
+   "page": "all",
+   "en": "EN",
+   "ru": "EN"
+  },
+  {
+   "k": "sel:#vibe-cart > header > div:nth-of-type(1) > div > div > button:nth-of-type(2)",
+   "page": "all",
+   "en": "RU",
+   "ru": "RU"
+  },
+  {
+   "k": "sel:#vibe-cart > main:nth-of-type(1) > section:nth-of-type(4) > div > div:nth-of-type(1) > span",
+   "page": "all",
+   "en": "AR STUDIO // SPATIAL",
+   "ru": "AR STUDIO // SPATIAL"
+  },
+  {
+   "k": "sel:#shop-count-label",
+   "page": "all",
+   "en": "16 items",
+   "ru": "16 items"
+  },
+  {
+   "k": "sel:#pdp-breadcrumb-name",
+   "page": "all",
+   "en": "VIBE BOOST MAX NEON",
+   "ru": "VIBE BOOST MAX NEON"
+  },
+  {
+   "k": "sel:#pdp-title",
+   "page": "all",
+   "en": "VIBE BOOST MAX NEON",
+   "ru": "VIBE BOOST MAX NEON"
+  },
+  {
+   "k": "sel:#pdp-stock-alert",
+   "page": "all",
+   "en": "Only 3 left",
+   "ru": "Only 3 left"
+  },
+  {
+   "k": "sel:#sticky-atc-name",
+   "page": "all",
+   "en": "VIBE BOOST MAX NEON",
+   "ru": "VIBE BOOST MAX NEON"
+  },
+  {
+   "k": "sel:#kinetic-clip > div:nth-of-type(2) > span",
+   "page": "all",
+   "en": "COLLECTIVE 2027 // MOTION REEL",
+   "ru": "COLLECTIVE 2027 // MOTION REEL"
+  },
+  {
+   "k": "sel:#info-modal-title",
+   "page": "all",
+   "en": "Details",
+   "ru": "Details"
+  },
+  {
+   "k": "sel:#vibe-cart > footer > div > div:nth-of-type(1) > div@0",
+   "page": "all",
+   "en": "VIBE",
+   "ru": "VIBE"
+  },
+  {
+   "k": "sel:#vibe-cart > footer > div > div:nth-of-type(1) > div@2",
+   "page": "all",
+   "en": "CART",
+   "ru": "CART"
+  },
+  {
+   "k": "txt:HOT",
+   "page": "all",
+   "en": "HOT",
+   "ru": "ХИТ"
+  },
+  {
+   "k": "txt:Iridescent air-sole runner with translucent TPU cage.",
+   "page": "all",
+   "en": "Iridescent air-sole runner with translucent TPU cage.",
+   "ru": "Переливающиеся кроссовки с воздушной подошвой и TPU-каркасом."
+  },
+  {
+   "k": "txt:SALE",
+   "page": "all",
+   "en": "SALE",
+   "ru": "СКИДКА"
+  },
+  {
+   "k": "txt:NEON AURORA CREWNECK",
+   "page": "all",
+   "en": "NEON AURORA CREWNECK",
+   "ru": "NEON AURORA CREWNECK"
+  },
+  {
+   "k": "txt:Heavyweight 480gsm tie-dye solar fleece sweatshirt.",
+   "page": "all",
+   "en": "Heavyweight 480gsm tie-dye solar fleece sweatshirt.",
+   "ru": "Тяжёлый свитшот 480 г/м² в технике неонового тай-дай."
+  },
+  {
+   "k": "txt:CYBER VISOR SHADES",
+   "page": "all",
+   "en": "CYBER VISOR SHADES",
+   "ru": "CYBER VISOR SHADES"
+  },
+  {
+   "k": "txt:Wraparound gradient flame-lens shield sunglasses.",
+   "page": "all",
+   "en": "Wraparound gradient flame-lens shield sunglasses.",
+   "ru": "Обтекаемые очки-маска с градиентными оранжево-фиолетовыми линзами."
+  },
+  {
+   "k": "txt:Category video",
+   "page": "all",
+   "en": "Category video",
+   "ru": "Видео коллекции"
+  },
+  {
+   "k": "txt:Drop 01 motion reel",
+   "page": "all",
+   "en": "Drop 01 motion reel",
+   "ru": "Ролик Drop 01"
+  },
+  {
+   "k": "txt:Dynamic categories",
+   "page": "all",
+   "en": "Dynamic categories",
+   "ru": "Все категории"
+  },
+  {
+   "k": "txt:Sneakers, apparel, tech",
+   "page": "all",
+   "en": "Sneakers, apparel, tech",
+   "ru": "Кроссовки, одежда, гаджеты"
+  },
+  {
+   "k": "txt:NEW",
+   "page": "all",
+   "en": "NEW",
+   "ru": "НОВИНКА"
+  },
+  {
+   "k": "txt:AERO PULSE RUNNER",
+   "page": "all",
+   "en": "AERO PULSE RUNNER",
+   "ru": "AERO PULSE RUNNER"
+  },
+  {
+   "k": "txt:Mint-cyan kinetic trainer with sculpted purple heel.",
+   "page": "all",
+   "en": "Mint-cyan kinetic trainer with sculpted purple heel.",
+   "ru": "Мятно-лазурные кроссовки со скульптурной фиолетовой пяткой."
+  },
+  {
+   "k": "txt:LIMITED DROP",
+   "page": "all",
+   "en": "LIMITED DROP",
+   "ru": "ЛИМИТ"
+  },
+  {
+   "k": "txt:TERRA TRAIL V2",
+   "page": "all",
+   "en": "TERRA TRAIL V2",
+   "ru": "TERRA TRAIL V2"
+  },
+  {
+   "k": "txt:Chunky all-terrain sneaker with neon orange lug sole.",
+   "page": "all",
+   "en": "Chunky all-terrain sneaker with neon orange lug sole.",
+   "ru": "Массивные трейл-кроссовки с ярко-оранжевым протектором."
+  },
+  {
+   "k": "txt:PRISM CLOUD LOW",
+   "page": "all",
+   "en": "PRISM CLOUD LOW",
+   "ru": "PRISM CLOUD LOW"
+  },
+  {
+   "k": "txt:Minimalist pearl-white court silhouette with prism heel.",
+   "page": "all",
+   "en": "Minimalist pearl-white court silhouette with prism heel.",
+   "ru": "Минималистичные белые кеды с призматической пяткой."
+  },
+  {
+   "k": "txt:HYPER GRAPHIC TEE",
+   "page": "all",
+   "en": "HYPER GRAPHIC TEE",
+   "ru": "HYPER GRAPHIC TEE"
+  },
+  {
+   "k": "txt:Boxy 280gsm jet-black tee with reflective chest print.",
+   "page": "all",
+   "en": "Boxy 280gsm jet-black tee with reflective chest print.",
+   "ru": "Плотная чёрная футболка оверсайз со светоотражающим принтом."
+  },
+  {
+   "k": "txt:TECH CARGO TRACKPANTS",
+   "page": "all",
+   "en": "TECH CARGO TRACKPANTS",
+   "ru": "TECH CARGO TRACKPANTS"
+  },
+  {
+   "k": "txt:Water-repellent nylon trackpants with neon piping.",
+   "page": "all",
+   "en": "Water-repellent nylon trackpants with neon piping.",
+   "ru": "Влагостойкие нейлоновые брюки с неоновым кантом."
+  },
+  {
+   "k": "txt:INDIGO DROP DENIM JACKET",
+   "page": "all",
+   "en": "INDIGO DROP DENIM JACKET",
+   "ru": "INDIGO DROP DENIM JACKET"
+  },
+  {
+   "k": "txt:14oz washed indigo trucker jacket with distressed seams.",
+   "page": "all",
+   "en": "14oz washed indigo trucker jacket with distressed seams.",
+   "ru": "Джинсовая куртка 14 унций с винтажной варкой и потёртостями."
+  },
+  {
+   "k": "txt:\"The iridescent sole catches every streetlight. Easily my favorite 2027 pickup.\"",
+   "page": "all",
+   "en": "\"The iridescent sole catches every streetlight. Easily my favorite 2027 pickup.\"",
+   "ru": "\"Подошва ловит свет каждого фонаря. Лучшая покупка года.\""
+  },
+  {
+   "k": "txt:Kai M. • Tokyo",
+   "page": "all",
+   "en": "Kai M. • Tokyo",
+   "ru": "Kai M. • Tokyo"
+  },
+  {
+   "k": "txt:\"480gsm Aurora crewneck feels indestructible and the gradient is unreal.\"",
+   "page": "all",
+   "en": "\"480gsm Aurora crewneck feels indestructible and the gradient is unreal.\"",
+   "ru": "\"Свитшот Aurora невероятно плотный, а градиент вживую ещё ярче.\""
+  },
+  {
+   "k": "txt:Elena V. • Berlin",
+   "page": "all",
+   "en": "Elena V. • Berlin",
+   "ru": "Elena V. • Berlin"
+  },
+  {
+   "k": "txt:\"AR studio nailed the sizing and color check before I ordered.\"",
+   "page": "all",
+   "en": "\"AR studio nailed the sizing and color check before I ordered.\"",
+   "ru": "\"AR-студия помогла точно оценить размер и оттенок до заказа.\""
+  },
+  {
+   "k": "txt:Marcus T. • London",
+   "page": "all",
+   "en": "Marcus T. • London",
+   "ru": "Marcus T. • London"
+  },
+  {
+   "k": "txt:\"Pulse ANC headphones block out the subway completely and look sculptural.\"",
+   "page": "all",
+   "en": "\"Pulse ANC headphones block out the subway completely and look sculptural.\"",
+   "ru": "\"Наушники Pulse полностью отсекают шум метро и выглядят футуристично.\""
+  },
+  {
+   "k": "txt:Sora K. • Seoul",
+   "page": "all",
+   "en": "Sora K. • Seoul",
+   "ru": "Sora K. • Seoul"
+  },
+  {
+   "k": "txt:1. Pick your core 2027 silhouette:",
+   "page": "all",
+   "en": "1. Pick your core 2027 silhouette:",
+   "ru": "1. Выберите основной силуэт 2027:"
+  },
+  {
+   "k": "txt:Neon Runners",
+   "page": "all",
+   "en": "Neon Runners",
+   "ru": "Неоновые кроссовки"
+  },
+  {
+   "k": "txt:Boxy Fleece",
+   "page": "all",
+   "en": "Boxy Fleece",
+   "ru": "Оверсайз флис"
+  },
+  {
+   "k": "txt:Cyber Tech",
+   "page": "all",
+   "en": "Cyber Tech",
+   "ru": "Кибер-гаджеты"
+  },
+  {
+   "k": "txt:Add $31 more for Free Express Shipping",
+   "page": "all",
+   "en": "Add $31 more for Free Express Shipping",
+   "ru": "До бесплатной доставки осталось $31"
+  },
+  {
+   "k": "txt:US 9 • $119",
+   "page": "all",
+   "en": "US 9 • $119",
+   "ru": "US 9 • $119"
+  },
+  {
+   "k": "txt:Subtotal",
+   "page": "all",
+   "en": "Subtotal",
+   "ru": "Подытог"
+  },
+  {
+   "k": "txt:Shipping",
+   "page": "all",
+   "en": "Shipping",
+   "ru": "Доставка"
+  },
+  {
+   "k": "txt:Total",
+   "page": "all",
+   "en": "Total",
+   "ru": "Итого"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "acc-chrome-sling",
+  "acc-cyber-shades",
+  "acc-holo-cap",
+  "acc-neon-beanie",
+  "apparel-aurora-crewneck",
+  "apparel-cyber-hoodie",
+  "apparel-denim-jacket",
+  "apparel-hyper-tee",
+  "apparel-tech-cargo",
+  "ar-room-studio",
+  "journal-1",
+  "journal-2",
+  "journal-3",
+  "lookbook-1",
+  "lookbook-2",
+  "lookbook-3",
+  "lookbook-4",
+  "lookbook-5",
+  "sneaker-aero-pulse",
+  "sneaker-neon-back",
+  "sneaker-neon-front",
+  "sneaker-neon-side",
+  "sneaker-neon-top",
+  "sneaker-prism-cloud",
+  "sneaker-terra-trail",
+  "tech-anc-headphones",
+  "tech-charging-pad",
+  "tech-smartwatch"
+ ],
+ "colors": [
+  {
+   "var": "--bg",
+   "value": "#FBFBFF"
+  },
+  {
+   "var": "--surface",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--ink",
+   "value": "#0F1016"
+  },
+  {
+   "var": "--muted",
+   "value": "#525566"
+  },
+  {
+   "var": "--pink",
+   "value": "#FF2A6D"
+  },
+  {
+   "var": "--cyan",
+   "value": "#00F0FF"
+  },
+  {
+   "var": "--yellow",
+   "value": "#FFC700"
+  },
+  {
+   "var": "--purple",
+   "value": "#7000FF"
+  },
+  {
+   "var": "--lime",
+   "value": "#39FF14"
+  },
+  {
+   "var": "--cta",
+   "value": "#FF5A1F"
+  },
+  {
+   "var": "--cta-hover",
+   "value": "#E6480E"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "shop",
+   "en": "Shop",
+   "ru": "Магазин"
+  },
+  {
+   "id": "lookbook",
+   "en": "Lookbook",
+   "ru": "Лукбук"
+  },
+  {
+   "id": "journal",
+   "en": "Journal",
+   "ru": "Журнал"
+  },
+  {
+   "id": "account",
+   "en": "Account",
+   "ru": "Account"
+  },
+  {
+   "id": "product",
+   "en": "Product",
+   "ru": "Product"
+  }
+ ]
+}

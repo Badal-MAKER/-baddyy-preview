@@ -225,3 +225,100 @@ describe('Kit global Theme sync (all 6 Kit templates)', () => {
     });
   }
 });
+
+const sprint2cShopIds = ['aether-peak', 'archive-objects', 'botanical-alchemy', 'neo-labs', 'vibe-cart'] as const;
+
+describe.each(sprint2cShopIds.map((id) => [id] as const))('Kit shop (domBridge): %s', (id) => {
+  const kit = kitFor(id)!;
+  const { manifest, hints } = kit;
+
+  it('manifest & hints: valid texts, photos, colors, pages, themeMap and domBridge', () => {
+    expect(manifest.version).toBe(1);
+    expect(manifest.texts.length).toBeGreaterThanOrEqual(50);
+    expect(new Set(manifest.texts.map((x) => x.k)).size).toBe(manifest.texts.length);
+    for (const x of manifest.texts) { expect(x.en.length).toBeGreaterThan(0); expect(x.ru.length).toBeGreaterThan(0); }
+    expect(manifest.colors.length).toBeGreaterThanOrEqual(5);
+    expect(manifest.pages.map((p) => p.id)).toContain('home');
+    expect(hints.domBridge).toBe(true);
+    expect(hints.themeMap?.primary).toBeTruthy();
+    for (const c of hints.colors) expect(manifest.colors.some((m) => m.var === c.var)).toBe(true);
+    for (const p of manifest.photos) expect(hints.photos?.[p], p).toBeTruthy();
+  });
+
+  it('unedited export is zero-diff (no __KIT / DOM bridge), while editable preview includes them', () => {
+    const site = build(id);
+    const uneditedHtml = renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' });
+    expect(uneditedHtml).not.toContain('window.__KIT=');
+    expect(uneditedHtml).not.toContain('obs.disconnect()');
+    expect(uneditedHtml).not.toContain('data-kit-slot');
+
+    const preview = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'en', editable: true });
+    expect(preview).toContain('window.__KIT=');
+    expect(preview).toContain('obs.disconnect()');
+  });
+
+  it('edits round-trip into preview, HTML and PHP export with guarded DOM bridge', () => {
+    const site = build(id);
+    const sec = site.pages[0]!.sections[0]!;
+    const text = manifest.texts[0]!;
+    const photoSlot = manifest.photos[0];
+    const hidden = manifest.pages.find((p) => p.id !== 'home')!.id;
+    const colorVar = hints.colors[0]!.var;
+
+    const state: KitState = {
+      t: { [text.k]: { en: 'Custom Shop EN', ru: 'Свой магазин RU' } },
+      ...(photoSlot ? { photos: { [photoSlot]: { src: '/assets/uploads/custom.webp', focus: { x: 25, y: 75 } } } } : {}),
+      colors: { [colorVar]: '#1E3A8A' },
+      hidden: [hidden, 'home'],
+    };
+    sec.props = { ...sec.props, kit: state };
+
+    const preview = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'ru', editable: true });
+    const rt = runtimeOf(preview);
+    expect(rt.edit).toBe(sec.id);
+    expect(rt.rootId).toBe(id);
+    expect((rt.t as Record<string, unknown>)[text.k]).toEqual({ en: 'Custom Shop EN', ru: 'Свой магазин RU' });
+    if (photoSlot) {
+      expect((rt.photos as Record<string, { focus?: { x: number; y: number } }>)[photoSlot]?.focus).toEqual({ x: 25, y: 75 });
+    }
+    expect(rt.hidden).toEqual([hidden]);
+    expect(preview).toContain('obs.disconnect()');
+    expect(preview).toContain(`${colorVar}:#1E3A8A`);
+
+    const phpFiles = exportSite(site, 'php', { badge: false, admin: false }).files;
+    const indexPhp = String(phpFiles.get('index.php'));
+    expect(indexPhp).toContain('Custom Shop EN');
+    expect(indexPhp).toContain(`${colorVar}:#1E3A8A`);
+    if (id !== 'botanical-alchemy') {
+      expect(indexPhp).toContain('data-lead=');
+      expect(indexPhp).toContain('data-lead-action="/api/form.php"');
+      expect(indexPhp).toContain('window.siteLead');
+    }
+  });
+
+  it('switching Pro -> Beginner (safe policy) never resets or truncates Kit edits', () => {
+    const site = build(id);
+    const sec = site.pages[0]!.sections[0]!;
+    const longText = 'A'.repeat(240);
+    const kitEdit: KitState = {
+      t: { [manifest.texts[0]!.k]: { en: longText, ru: longText } },
+      colors: { [hints.colors[0]!.var]: '#123456' },
+      ...(manifest.photos[0] ? { photos: { [manifest.photos[0]]: { src: '/assets/uploads/keep.webp', focus: { x: 40, y: 60 } } } } : {}),
+    };
+    sec.props = { ...sec.props, kit: kitEdit };
+    const after = applyGuardrails(site, 'beginner', { policy: 'safe' }).site;
+    expect(after.pages[0]!.sections[0]!.props.kit).toEqual(kitEdit);
+  });
+
+  it('global Theme sync: zero-diff on default Theme, syncs colors and fonts when Theme changes', () => {
+    const base = build(id);
+    const themed = setTheme(base, {
+      colors: { ...base.theme.colors, primary: '#0F766E' },
+      fonts: { heading: 'humanist', body: 'humanist' },
+    });
+    const html = renderDocument(themed, themed.pages[0]!, { target: 'html', locale: 'en' });
+    const primaryVar = hints.themeMap!.primary!;
+    expect(html).toContain(`${primaryVar}:`);
+    expect(html).toContain('Seravek');
+  });
+});

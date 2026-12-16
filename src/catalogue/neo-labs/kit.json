@@ -1,0 +1,1366 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "nav_home",
+   "page": "all",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "k": "nav_catalog",
+   "page": "all",
+   "en": "Catalog",
+   "ru": "Каталог"
+  },
+  {
+   "k": "nav_product",
+   "page": "all",
+   "en": "Spatial OLED",
+   "ru": "OLED-дисплей"
+  },
+  {
+   "k": "nav_dashboard",
+   "page": "all",
+   "en": "Dashboard",
+   "ru": "Кабинет"
+  },
+  {
+   "k": "log_in",
+   "page": "all",
+   "en": "Log in",
+   "ru": "Войти"
+  },
+  {
+   "k": "sign_up",
+   "page": "all",
+   "en": "Sign Up",
+   "ru": "Регистрация"
+  },
+  {
+   "k": "cart_btn",
+   "page": "all",
+   "en": "CART",
+   "ru": "КОРЗИНА"
+  },
+  {
+   "k": "hero_badge",
+   "page": "all",
+   "en": "DROP 01 // TRANSPARENT CHASSIS ARCHITECTURE",
+   "ru": "РЕЛИЗ 01 // АРХИТЕКТУРА ПРОЗРАЧНЫХ КОРПУСОВ"
+  },
+  {
+   "k": "hero_title",
+   "page": "all",
+   "en": "NEO / LABS // ARCHI­TECTURAL TECH // DROP 01",
+   "ru": "NEO / LABS // АРХИТЕКТУРНАЯ ТЕХНИКА // DROP 01"
+  },
+  {
+   "k": "hero_search",
+   "page": "all",
+   "en": "Explore the spec matrix",
+   "ru": "Открыть матрицу характеристик"
+  },
+  {
+   "k": "hero_subtitle",
+   "page": "all",
+   "en": "Precision domestic robotics, modular acoustics, and transparent polycarbonate appliances engineered with exposed titanium internals.",
+   "ru": "Прецизионная домашняя робототехника, модульная акустика и техника в корпусах из оптического поликарбоната с открытыми титановыми узлами."
+  },
+  {
+   "k": "hero_cta_primary",
+   "page": "all",
+   "en": "EXPLORE SPEC MATRIX",
+   "ru": "ОТКРЫТЬ МАТРИЦУ МОДЕЛЕЙ"
+  },
+  {
+   "k": "hero_cta_secondary",
+   "page": "all",
+   "en": "INSPECT NEO-01 CORE",
+   "ru": "ИЗУЧИТЬ NEO-01 CORE"
+  },
+  {
+   "k": "kinetic_label",
+   "page": "all",
+   "en": "Extraction pressure",
+   "ru": "Давление экстракции"
+  },
+  {
+   "k": "tag_boiler",
+   "page": "all",
+   "en": "Dual quartz thermoblock",
+   "ru": "Двойной кварцевый термоблок"
+  },
+  {
+   "k": "tag_chassis",
+   "page": "all",
+   "en": "Optical polycarbonate shell",
+   "ru": "Корпус из оптического поликарбоната"
+  },
+  {
+   "k": "orb_label",
+   "page": "all",
+   "en": "Interactive view",
+   "ru": "Интерактивный обзор"
+  },
+  {
+   "k": "angle_front",
+   "page": "all",
+   "en": "01 // FRONT 3/4",
+   "ru": "01 // РАКУРС 3/4"
+  },
+  {
+   "k": "angle_side",
+   "page": "all",
+   "en": "02 // PROFILE",
+   "ru": "02 // ПРОФИЛЬ"
+  },
+  {
+   "k": "angle_back",
+   "page": "all",
+   "en": "03 // REAR MANIFOLD",
+   "ru": "03 // ЗАДНИЙ КОЛЛЕКТОР"
+  },
+  {
+   "k": "angle_top",
+   "page": "all",
+   "en": "04 // TOP ARRAY",
+   "ru": "04 // ВЕРХНЯЯ ПАНЕЛЬ"
+  },
+  {
+   "k": "trending_kicker",
+   "page": "all",
+   "en": "ALLOCATION LIVE // BATCH 01",
+   "ru": "АКТУАЛЬНАЯ КВОТА // ПАРТИЯ 01"
+  },
+  {
+   "k": "trending_title",
+   "page": "all",
+   "en": "TRENDING ARCHITECTURAL DROPS",
+   "ru": "КЛЮЧЕВЫЕ МОДУЛИ РЕЛИЗА"
+  },
+  {
+   "k": "view_all_btn",
+   "page": "all",
+   "en": "VIEW ALL 14 MODULES →",
+   "ru": "ВСЕ 14 МОДУЛЕЙ →"
+  },
+  {
+   "k": "metric_1",
+   "page": "all",
+   "en": "DROP 01 ARCHITECTURAL UNITS",
+   "ru": "АРХИТЕКТУРНЫХ МОДУЛЕЙ В СЕРИИ"
+  },
+  {
+   "k": "metric_2",
+   "page": "all",
+   "en": "OPTICAL CHASSIS CLARITY",
+   "ru": "ОПТИЧЕСКАЯ ПРОЗРАЧНОСТЬ"
+  },
+  {
+   "k": "metric_3",
+   "page": "all",
+   "en": "ACOUSTIC NOISE FLOOR",
+   "ru": "ПОРОГ АКУСТИЧЕСКОГО ШУМА"
+  },
+  {
+   "k": "metric_4",
+   "page": "all",
+   "en": "MODULAR HARDWARE WARRANTY",
+   "ru": "МОДУЛЬНАЯ ГАРАНТИЯ"
+  },
+  {
+   "k": "inspector_kicker",
+   "page": "all",
+   "en": "INTERNAL TELEMETRY // X-RAY",
+   "ru": "ВНУТРЕННЯЯ ТЕЛЕМЕТРИЯ // РЕНТГЕН"
+  },
+  {
+   "k": "inspector_title",
+   "page": "all",
+   "en": "EXPOSED COMPONENT ARCHITECTURE",
+   "ru": "ОТКРЫТАЯ КОМПОНЕНТНАЯ АРХИТЕКТУРА"
+  },
+  {
+   "k": "part_1_name",
+   "page": "all",
+   "en": "Anti-Static Optical Polycarbonate",
+   "ru": "Антистатический оптический поликарбонат"
+  },
+  {
+   "k": "part_2_name",
+   "page": "all",
+   "en": "CNC Grade-5 Matte Titanium Heat Sinks",
+   "ru": "Фрезерованные радиаторы из титана Grade-5"
+  },
+  {
+   "k": "part_3_name",
+   "page": "all",
+   "en": "Matter-over-Thread & Ultra-Wideband Mesh",
+   "ru": "Протокол Matter-over-Thread и UWB-сеть"
+  },
+  {
+   "k": "lifestyle_badge",
+   "page": "all",
+   "en": "SPATIAL INTEGRATION // ENVIRONMENT 01",
+   "ru": "ПРОСТРАНСТВЕННАЯ ИНТЕГРАЦИЯ // СРЕДА 01"
+  },
+  {
+   "k": "lifestyle_title",
+   "page": "all",
+   "en": "DESIGNED TO DISSOLVE INTO ARCHITECTURAL SPACE",
+   "ru": "СОЗДАНО ДЛЯ РАСТВОРЕНИЯ В АРХИТЕКТУРЕ ИНТЕРЬЕРА"
+  },
+  {
+   "k": "lifestyle_desc",
+   "page": "all",
+   "en": "Every NEO / LABS unit harmonizes with travertine, brushed aluminum, and raw concrete—turning utility hardware into kinetic sculpture.",
+   "ru": "Каждое устройство NEO / LABS органично сочетается с травертином, шлифованным алюминием и бетоном, превращая бытовые приборы в кинетическую скульптуру."
+  },
+  {
+   "k": "lifestyle_cta",
+   "page": "all",
+   "en": "EXPERIENCE HORIZON OLED",
+   "ru": "ИЗУЧИТЬ HORIZON OLED"
+  },
+  {
+   "k": "catalog_kicker",
+   "page": "all",
+   "en": "COMPLETE INVENTORY // 14 UNITS",
+   "ru": "ПОЛНЫЙ РЕЕСТР // 14 УСТРОЙСТВ"
+  },
+  {
+   "k": "catalog_title",
+   "page": "all",
+   "en": "CATALOG // INTERACTIVE SPEC MATRIX",
+   "ru": "КАТАЛОГ // ИНТЕРАКТИВНАЯ МАТРИЦА"
+  },
+  {
+   "k": "cat_all",
+   "page": "all",
+   "en": "ALL SYSTEMS",
+   "ru": "ВСЕ СИСТЕМЫ"
+  },
+  {
+   "k": "cat_robotics",
+   "page": "all",
+   "en": "ROBOTICS",
+   "ru": "РОБОТОТЕХНИКА"
+  },
+  {
+   "k": "cat_audio",
+   "page": "all",
+   "en": "MODULAR AUDIO",
+   "ru": "МОДУЛЬНОЕ АУДИО"
+  },
+  {
+   "k": "cat_displays",
+   "page": "all",
+   "en": "SMART DISPLAYS",
+   "ru": "УМНЫЕ ДИСПЛЕИ"
+  },
+  {
+   "k": "cat_appliances",
+   "page": "all",
+   "en": "APPLIANCES",
+   "ru": "ТЕХНИКА ДЛЯ ДОМА"
+  },
+  {
+   "k": "filter_price",
+   "page": "all",
+   "en": "MAX PRICE",
+   "ru": "МАКС. ЦЕНА"
+  },
+  {
+   "k": "filter_noise",
+   "page": "all",
+   "en": "ACOUSTIC CEILING",
+   "ru": "УРОВЕНЬ ШУМА"
+  },
+  {
+   "k": "filter_conn",
+   "page": "all",
+   "en": "PROTOCOL / CONNECTIVITY",
+   "ru": "ПРОТОКОЛ СВЯЗИ"
+  },
+  {
+   "k": "filter_sort",
+   "page": "all",
+   "en": "SORT MATRIX",
+   "ru": "СОРТИРОВКА"
+  },
+  {
+   "k": "view_assembled",
+   "page": "all",
+   "en": "ASSEMBLED CHASSIS",
+   "ru": "СОБРАННЫЙ КОРПУС"
+  },
+  {
+   "k": "view_exploded",
+   "page": "all",
+   "en": "EXPLODED LAYER VIEW",
+   "ru": "ПОСЛОЙНАЯ СХЕМА (EXPLODED)"
+  },
+  {
+   "k": "ar_btn",
+   "page": "all",
+   "en": "AR SPATIAL QR",
+   "ru": "AR-ПРОЕКЦИЯ QR"
+  },
+  {
+   "k": "select_config",
+   "page": "all",
+   "en": "SELECT CONFIGURATION / DIMENSION",
+   "ru": "ВЫБЕРИТЕ КОНФИГУРАЦИЮ / ДИАГОНАЛЬ"
+  },
+  {
+   "k": "acquire_cta",
+   "page": "all",
+   "en": "ACQUIRE // ADD TO SYSTEM",
+   "ru": "ДОБАВИТЬ В СИСТЕМУ"
+  },
+  {
+   "k": "acc_specs",
+   "page": "all",
+   "en": "01 // ARCHITECTURAL SPECIFICATIONS",
+   "ru": "01 // АРХИТЕКТУРНЫЕ ХАРАКТЕРИСТИКИ"
+  },
+  {
+   "k": "acc_delivery",
+   "page": "all",
+   "en": "02 // WHITE-GLOVE SPATIAL DELIVERY",
+   "ru": "02 // БЕРЕЖНАЯ ДОСТАВКА И ИНСТАЛЛЯЦИЯ"
+  },
+  {
+   "k": "acc_delivery_body",
+   "page": "all",
+   "en": "Complimentary insured architectural courier delivery on orders over $2,500. Includes unpacking, room placement, calibration, and eco-crate retrieval.",
+   "ru": "Бесплатная застрахованная доставка курьерской службой при заказе от $2,500. Включает распаковку, установку по уровню и калибровку."
+  },
+  {
+   "k": "acc_warranty",
+   "page": "all",
+   "en": "03 // 5-YEAR MODULAR HARDWARE WARRANTY",
+   "ru": "03 // 5 ЛЕТ МОДУЛЬНОЙ ГАРАНТИИ"
+  },
+  {
+   "k": "acc_warranty_body",
+   "page": "all",
+   "en": "Every subsystem is serialized and modular. Hot-swappable power boards and sensor arrays ship within 24 hours anywhere in our service network.",
+   "ru": "Каждый узел имеет серийный номер и модульную конструкцию. Сменные силовые платы и сенсорные блоки доставляются в течение 24 часов."
+  },
+  {
+   "k": "related_title",
+   "page": "all",
+   "en": "COMPATIBLE ECOSYSTEM MODULES",
+   "ru": "СОВМЕСТИМЫЕ МОДУЛИ ЭКОСИСТЕМЫ"
+  },
+  {
+   "k": "checkout_kicker",
+   "page": "all",
+   "en": "ENCRYPTED DISPATCH // DROP 01",
+   "ru": "ШИФРОВАННЫЙ ЗАКАЗ // DROP 01"
+  },
+  {
+   "k": "checkout_title",
+   "page": "all",
+   "en": "SYSTEM ACQUISITION // CHECKOUT",
+   "ru": "ОФОРМЛЕНИЕ СИСТЕМЫ"
+  },
+  {
+   "k": "ship_heading",
+   "page": "all",
+   "en": "01 // SPATIAL DESTINATION",
+   "ru": "01 // АДРЕС ИНСТАЛЛЯЦИИ"
+  },
+  {
+   "k": "pay_heading",
+   "page": "all",
+   "en": "02 // SETTLEMENT METHOD",
+   "ru": "02 // СПОСОБ ОПЛАТЫ"
+  },
+  {
+   "k": "place_order_btn",
+   "page": "all",
+   "en": "AUTHORIZE & DISPATCH ORDER",
+   "ru": "ПОДТВЕРДИТЬ И ОТПРАВИТЬ ЗАКАЗ"
+  },
+  {
+   "k": "order_manifest",
+   "page": "all",
+   "en": "ORDER MANIFEST",
+   "ru": "СПЕЦИФИКАЦИЯ ЗАКАЗА"
+  },
+  {
+   "k": "subtotal_lbl",
+   "page": "all",
+   "en": "SUBTOTAL",
+   "ru": "ПОДЫТОГ"
+  },
+  {
+   "k": "shipping_lbl",
+   "page": "all",
+   "en": "WHITE-GLOVE COURIER",
+   "ru": "КУРЬЕРСКАЯ ДОСТАВКА"
+  },
+  {
+   "k": "total_lbl",
+   "page": "all",
+   "en": "TOTAL",
+   "ru": "ИТОГО"
+  },
+  {
+   "k": "dash_kicker",
+   "page": "all",
+   "en": "NODE OPERATOR // ONLINE",
+   "ru": "ОПЕРАТОР УЗЛА // В СЕТИ"
+  },
+  {
+   "k": "dash_title",
+   "page": "all",
+   "en": "SYSTEM DASHBOARD // TELEMETRY",
+   "ru": "ПАНЕЛЬ УПРАВЛЕНИЯ // ТЕЛЕМЕТРИЯ"
+  },
+  {
+   "k": "ping_btn",
+   "page": "all",
+   "en": "PING HARDWARE NODES",
+   "ru": "ОПРОСИТЬ УЗЛЫ"
+  },
+  {
+   "k": "owned_devices_title",
+   "page": "all",
+   "en": "ACTIVE REGISTERED HARDWARE",
+   "ru": "АКТИВНЫЕ ЗАРЕГИСТРИРОВАННЫЕ УСТРОЙСТВА"
+  },
+  {
+   "k": "orders_history_title",
+   "page": "all",
+   "en": "DISPATCH & ACQUISITION LOG",
+   "ru": "ЖУРНАЛ ЗАКАЗОВ И ЛОГИСТИКИ"
+  },
+  {
+   "k": "smart_cart_title",
+   "page": "all",
+   "en": "Smart Cart",
+   "ru": "Умная корзина"
+  },
+  {
+   "k": "ship_label",
+   "page": "all",
+   "en": "Progressive Free Delivery",
+   "ru": "Бесплатная доставка по порогу"
+  },
+  {
+   "k": "apply_btn",
+   "page": "all",
+   "en": "APPLY",
+   "ru": "ПРИМЕНИТЬ"
+  },
+  {
+   "k": "est_total",
+   "page": "all",
+   "en": "ESTIMATED TOTAL",
+   "ru": "ПРЕДВАРИТЕЛЬНЫЙ ИТОГ"
+  },
+  {
+   "k": "checkout_cta",
+   "page": "all",
+   "en": "PROCEED TO CHECKOUT",
+   "ru": "ПЕРЕЙТИ К ОФОРМЛЕНИЮ"
+  },
+  {
+   "k": "ar_modal_title",
+   "page": "all",
+   "en": "PROJECT IN YOUR SPACE",
+   "ru": "ПРОЕКЦИЯ В ВАШЕМ ИНТЕРЬЕРЕ"
+  },
+  {
+   "k": "ar_modal_desc",
+   "page": "all",
+   "en": "Scan with iOS or Android camera to anchor a 1:1 scale transparent 3D model onto your floor or tabletop.",
+   "ru": "Наведите камеру смартфона, чтобы разместить прозрачную 3D-модель в масштабе 1:1 в вашей комнате."
+  },
+  {
+   "k": "ar_sim_btn",
+   "page": "all",
+   "en": "SIMULATE AR CALIBRATION",
+   "ru": "ЗАПУСТИТЬ AR-КАЛИБРОВКУ"
+  },
+  {
+   "k": "close_btn",
+   "page": "all",
+   "en": "CLOSE",
+   "ru": "ЗАКРЫТЬ"
+  },
+  {
+   "k": "m_home",
+   "page": "all",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "k": "m_catalog",
+   "page": "all",
+   "en": "Catalog",
+   "ru": "Каталог"
+  },
+  {
+   "k": "m_product",
+   "page": "all",
+   "en": "Product",
+   "ru": "Обзор"
+  },
+  {
+   "k": "m_cart",
+   "page": "all",
+   "en": "Cart",
+   "ru": "Корзина"
+  },
+  {
+   "k": "m_dash",
+   "page": "all",
+   "en": "Dashboard",
+   "ru": "Пульт"
+  },
+  {
+   "k": "footer_copy",
+   "page": "all",
+   "en": "ARCHITECTURAL HARDWARE & SPATIAL SYSTEMS. ALL UNITS SERIALIZED.",
+   "ru": "АРХИТЕКТУРНАЯ ТЕХНИКА И ПРОСТРАНСТВЕННЫЕ СИСТЕМЫ. ВСЕ УСТРОЙСТВА СЕРИАЛИЗОВАНЫ."
+  },
+  {
+   "k": "sel:#neo-labs > header > div > a > span:nth-of-type(1)",
+   "page": "all",
+   "en": "N/L",
+   "ru": "N/L"
+  },
+  {
+   "k": "sel:#neo-labs > header > div > a > span:nth-of-type(2)",
+   "page": "all",
+   "en": "NEO / LABS",
+   "ru": "NEO / LABS"
+  },
+  {
+   "k": "sel:#neo-labs > header > div > div > div > button:nth-of-type(1)",
+   "page": "all",
+   "en": "EN",
+   "ru": "EN"
+  },
+  {
+   "k": "sel:#neo-labs > header > div > div > div > button:nth-of-type(2)",
+   "page": "all",
+   "en": "RU",
+   "ru": "RU"
+  },
+  {
+   "k": "sel:#barReadout",
+   "page": "all",
+   "en": "9.0 BAR",
+   "ru": "9.0 BAR"
+  },
+  {
+   "k": "sel:#tempReadout",
+   "page": "all",
+   "en": "93.5°C // PID LOCKED",
+   "ru": "93.5°C // PID LOCKED"
+  },
+  {
+   "k": "sel:#metricsStrip > div:nth-of-type(1) > div:nth-of-type(1)",
+   "page": "all",
+   "en": "14 MODULES",
+   "ru": "14 MODULES"
+  },
+  {
+   "k": "sel:#metricsStrip > div:nth-of-type(3) > div:nth-of-type(1)",
+   "page": "all",
+   "en": "18 dBA",
+   "ru": "18 dBA"
+  },
+  {
+   "k": "sel:#metricsStrip > div:nth-of-type(4) > div:nth-of-type(1)",
+   "page": "all",
+   "en": "5 YRS",
+   "ru": "5 YRS"
+  },
+  {
+   "k": "sel:#inspectorCode",
+   "page": "all",
+   "en": "SPEC // MAT-PC-09",
+   "ru": "SPEC // MAT-PC-09"
+  },
+  {
+   "k": "sel:#hotspotTag",
+   "page": "all",
+   "en": "LAYER 01 // PANEL",
+   "ru": "LAYER 01 // PANEL"
+  },
+  {
+   "k": "sel:#detailSpecPower",
+   "page": "all",
+   "en": "145W",
+   "ru": "145W"
+  },
+  {
+   "k": "sel:#detailSpecNoise",
+   "page": "all",
+   "en": "0 dBA",
+   "ru": "0 dBA"
+  },
+  {
+   "k": "sel:#detailSpecConn",
+   "page": "all",
+   "en": "Wi-Fi 7 / UWB",
+   "ru": "Wi-Fi 7 / UWB"
+  },
+  {
+   "k": "sel:#paymentMethodGroup > button:nth-of-type(2)",
+   "page": "all",
+   "en": "TITANIUM CARD •••• 4092",
+   "ru": "TITANIUM CARD •••• 4092"
+  },
+  {
+   "k": "sel:#paymentMethodGroup > button:nth-of-type(3)",
+   "page": "all",
+   "en": "USDC / ETH WALLET",
+   "ru": "USDC / ETH WALLET"
+  },
+  {
+   "k": "sel:#chkShipping",
+   "page": "all",
+   "en": "FREE",
+   "ru": "FREE"
+  },
+  {
+   "k": "sel:#arModal > div > span",
+   "page": "all",
+   "en": "SPATIAL AR // LIDAR PREVIEW",
+   "ru": "SPATIAL AR // LIDAR PREVIEW"
+  },
+  {
+   "k": "sel:#neo-labs > footer > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+   "page": "all",
+   "en": "N/L",
+   "ru": "N/L"
+  },
+  {
+   "k": "sel:#neo-labs > footer > div > div:nth-of-type(1) > div > span:nth-of-type(2)",
+   "page": "all",
+   "en": "NEO / LABS // DROP 01",
+   "ru": "NEO / LABS // DROP 01"
+  },
+  {
+   "k": "txt:Appliances",
+   "page": "all",
+   "en": "Appliances",
+   "ru": "Техника для дома"
+  },
+  {
+   "k": "txt:NL-ESP-01 // ★ 4.9",
+   "page": "all",
+   "en": "NL-ESP-01 // ★ 4.9",
+   "ru": "NL-ESP-01 // ★ 4.9"
+  },
+  {
+   "k": "txt:NEO-01 Espresso Core",
+   "page": "all",
+   "en": "NEO-01 Espresso Core",
+   "ru": "Кофемашина NEO-01 Espresso Core"
+  },
+  {
+   "k": "txt:Transparent optical polycarbonate espresso machine with analog pressure gauge and CNC titanium grouphead.",
+   "page": "all",
+   "en": "Transparent optical polycarbonate espresso machine with analog pressure gauge and CNC titanium grouphead.",
+   "ru": "Эспрессо-машина в прозрачном оптическом поликарбонате с аналоговым манометром и фрезерованной титановой группой."
+  },
+  {
+   "k": "txt:1450W",
+   "page": "all",
+   "en": "1450W",
+   "ru": "1450W"
+  },
+  {
+   "k": "txt:42 dBA",
+   "page": "all",
+   "en": "42 dBA",
+   "ru": "42 dBA"
+  },
+  {
+   "k": "txt:Thread / Wi-Fi 7",
+   "page": "all",
+   "en": "Thread / Wi-Fi 7",
+   "ru": "Thread / Wi-Fi 7"
+  },
+  {
+   "k": "txt:INSPECT",
+   "page": "all",
+   "en": "INSPECT",
+   "ru": "ОБЗОР"
+  },
+  {
+   "k": "txt:+ SYSTEM",
+   "page": "all",
+   "en": "+ SYSTEM",
+   "ru": "+ В СИСТЕМУ"
+  },
+  {
+   "k": "txt:Smart Displays",
+   "page": "all",
+   "en": "Smart Displays",
+   "ru": "Умные дисплеи"
+  },
+  {
+   "k": "txt:NL-DSP-09 // ★ 5.0",
+   "page": "all",
+   "en": "NL-DSP-09 // ★ 5.0",
+   "ru": "NL-DSP-09 // ★ 5.0"
+  },
+  {
+   "k": "txt:Robotics",
+   "page": "all",
+   "en": "Robotics",
+   "ru": "Робототехника"
+  },
+  {
+   "k": "txt:NL-ROB-02 // ★ 4.8",
+   "page": "all",
+   "en": "NL-ROB-02 // ★ 4.8",
+   "ru": "NL-ROB-02 // ★ 4.8"
+  },
+  {
+   "k": "txt:AeroBot V2 Autonomous Sweeper",
+   "page": "all",
+   "en": "AeroBot V2 Autonomous Sweeper",
+   "ru": "Робот-пылесос AeroBot V2"
+  },
+  {
+   "k": "txt:Low-profile autonomous floor sweeper with solid-state LiDAR dome and exposed cyclone turbine.",
+   "page": "all",
+   "en": "Low-profile autonomous floor sweeper with solid-state LiDAR dome and exposed cyclone turbine.",
+   "ru": "Низкопрофильный робот-пылесос с твердотельным лидаром и открытой циклонной турбиной."
+  },
+  {
+   "k": "txt:65W",
+   "page": "all",
+   "en": "65W",
+   "ru": "65W"
+  },
+  {
+   "k": "txt:24 dBA",
+   "page": "all",
+   "en": "24 dBA",
+   "ru": "24 dBA"
+  },
+  {
+   "k": "txt:Thread / UWB",
+   "page": "all",
+   "en": "Thread / UWB",
+   "ru": "Thread / UWB"
+  },
+  {
+   "k": "txt:Modular Audio",
+   "page": "all",
+   "en": "Modular Audio",
+   "ru": "Модульное аудио"
+  },
+  {
+   "k": "txt:NL-AUD-05 // ★ 4.9",
+   "page": "all",
+   "en": "NL-AUD-05 // ★ 4.9",
+   "ru": "NL-AUD-05 // ★ 4.9"
+  },
+  {
+   "k": "txt:SonicCore Modular Monitor",
+   "page": "all",
+   "en": "SonicCore Modular Monitor",
+   "ru": "Модульный монитор SonicCore"
+  },
+  {
+   "k": "txt:Acoustic-damped transparent enclosure housing a beryllium tweeter and long-throw carbon woofer.",
+   "page": "all",
+   "en": "Acoustic-damped transparent enclosure housing a beryllium tweeter and long-throw carbon woofer.",
+   "ru": "Прозрачный демпфированный корпус с бериллиевым твитером и длинноходным карбоновым вуфером."
+  },
+  {
+   "k": "txt:180W",
+   "page": "all",
+   "en": "180W",
+   "ru": "180W"
+  },
+  {
+   "k": "txt:Balanced XLR / Wi-Fi 7",
+   "page": "all",
+   "en": "Balanced XLR / Wi-Fi 7",
+   "ru": "Balanced XLR / Wi-Fi 7"
+  },
+  {
+   "k": "txt:NL-ROB-03 // ★ 5.0",
+   "page": "all",
+   "en": "NL-ROB-03 // ★ 5.0",
+   "ru": "NL-ROB-03 // ★ 5.0"
+  },
+  {
+   "k": "txt:KineArm Desktop Manipulator",
+   "page": "all",
+   "en": "KineArm Desktop Manipulator",
+   "ru": "Робо-манипулятор KineArm Desktop"
+  },
+  {
+   "k": "txt:6-axis articulated studio robotic arm with harmonic drive actuators in transparent housings.",
+   "page": "all",
+   "en": "6-axis articulated studio robotic arm with harmonic drive actuators in transparent housings.",
+   "ru": "Шестиосевой студийный робот-манипулятор с волновыми приводами в прозрачных корпусах."
+  },
+  {
+   "k": "txt:120W",
+   "page": "all",
+   "en": "120W",
+   "ru": "120W"
+  },
+  {
+   "k": "txt:22 dBA",
+   "page": "all",
+   "en": "22 dBA",
+   "ru": "22 dBA"
+  },
+  {
+   "k": "txt:Wi-Fi 7 / USB-C",
+   "page": "all",
+   "en": "Wi-Fi 7 / USB-C",
+   "ru": "Wi-Fi 7 / USB-C"
+  },
+  {
+   "k": "txt:NL-APP-12 // ★ 4.9",
+   "page": "all",
+   "en": "NL-APP-12 // ★ 4.9",
+   "ru": "NL-APP-12 // ★ 4.9"
+  },
+  {
+   "k": "txt:CryoVault Monolith Refrigerator",
+   "page": "all",
+   "en": "CryoVault Monolith Refrigerator",
+   "ru": "Холодильник CryoVault Monolith"
+  },
+  {
+   "k": "txt:Electrochromic smart-tint glass refrigerator with matte titanium doors and exposed inverter compressor.",
+   "page": "all",
+   "en": "Electrochromic smart-tint glass refrigerator with matte titanium doors and exposed inverter compressor.",
+   "ru": "Холодильник с электрохромным тонируемым стеклом, матовыми титановыми дверцами и открытым инверторным компрессором."
+  },
+  {
+   "k": "txt:210W",
+   "page": "all",
+   "en": "210W",
+   "ru": "210W"
+  },
+  {
+   "k": "txt:29 dBA",
+   "page": "all",
+   "en": "29 dBA",
+   "ru": "29 dBA"
+  },
+  {
+   "k": "txt:NL-ROB-04 // ★ 4.7",
+   "page": "all",
+   "en": "NL-ROB-04 // ★ 4.7",
+   "ru": "NL-ROB-04 // ★ 4.7"
+  },
+  {
+   "k": "txt:GlassGlide Window Crawler",
+   "page": "all",
+   "en": "GlassGlide Window Crawler",
+   "ru": "Робот-мойщик окон GlassGlide"
+  },
+  {
+   "k": "txt:Ultrasonic dual-mist glass cleaning robot with transparent vacuum impeller core.",
+   "page": "all",
+   "en": "Ultrasonic dual-mist glass cleaning robot with transparent vacuum impeller core.",
+   "ru": "Ультразвуковой робот для мойки окон с двойным распылением и прозрачным вакуумным импеллером."
+  },
+  {
+   "k": "txt:80W",
+   "page": "all",
+   "en": "80W",
+   "ru": "80W"
+  },
+  {
+   "k": "txt:38 dBA",
+   "page": "all",
+   "en": "38 dBA",
+   "ru": "38 dBA"
+  },
+  {
+   "k": "txt:Thread / BLE",
+   "page": "all",
+   "en": "Thread / BLE",
+   "ru": "Thread / BLE"
+  },
+  {
+   "k": "txt:NL-AUD-06 // ★ 5.0",
+   "page": "all",
+   "en": "NL-AUD-06 // ★ 5.0",
+   "ru": "NL-AUD-06 // ★ 5.0"
+  },
+  {
+   "k": "txt:AetherStack Hi-Fi Amplifier",
+   "page": "all",
+   "en": "AetherStack Hi-Fi Amplifier",
+   "ru": "Усилитель AetherStack Hi-Fi"
+  },
+  {
+   "k": "txt:Modular stacked reference amplifier with illuminated gold-trace PCBs and CNC heatsink fins.",
+   "page": "all",
+   "en": "Modular stacked reference amplifier with illuminated gold-trace PCBs and CNC heatsink fins.",
+   "ru": "Модульный эталонный усилитель-стек с подсвеченными платами с золотыми дорожками и фрезерованными радиаторами."
+  },
+  {
+   "k": "txt:320W",
+   "page": "all",
+   "en": "320W",
+   "ru": "320W"
+  },
+  {
+   "k": "txt:Balanced XLR / Optical",
+   "page": "all",
+   "en": "Balanced XLR / Optical",
+   "ru": "Balanced XLR / Optical"
+  },
+  {
+   "k": "txt:NL-AUD-07 // ★ 4.9",
+   "page": "all",
+   "en": "NL-AUD-07 // ★ 4.9",
+   "ru": "NL-AUD-07 // ★ 4.9"
+  },
+  {
+   "k": "txt:LucidPhones Open-Back Planar",
+   "page": "all",
+   "en": "LucidPhones Open-Back Planar",
+   "ru": "Наушники LucidPhones Planar"
+  },
+  {
+   "k": "txt:Open-back planar magnetic reference headphones with visible neodymium magnet arrays.",
+   "page": "all",
+   "en": "Open-back planar magnetic reference headphones with visible neodymium magnet arrays.",
+   "ru": "Эталонные открытые планарно-магнитные наушники с видимыми массивами неодимовых магнитов."
+  },
+  {
+   "k": "txt:15W",
+   "page": "all",
+   "en": "15W",
+   "ru": "15W"
+  },
+  {
+   "k": "txt:Balanced XLR / UWB",
+   "page": "all",
+   "en": "Balanced XLR / UWB",
+   "ru": "Balanced XLR / UWB"
+  },
+  {
+   "k": "txt:NL-AUD-08 // ★ 4.9",
+   "page": "all",
+   "en": "NL-AUD-08 // ★ 4.9",
+   "ru": "NL-AUD-08 // ★ 4.9"
+  },
+  {
+   "k": "txt:VortexDeck Direct-Drive Turntable",
+   "page": "all",
+   "en": "VortexDeck Direct-Drive Turntable",
+   "ru": "Проигрыватель винила VortexDeck"
+  },
+  {
+   "k": "txt:Quartz-locked direct-drive turntable with frosted acrylic platter and carbon tonearm.",
+   "page": "all",
+   "en": "Quartz-locked direct-drive turntable with frosted acrylic platter and carbon tonearm.",
+   "ru": "Проигрыватель с прямым приводом и кварцевой стабилизацией, матовым акриловым диском и карбоновым тонармом."
+  },
+  {
+   "k": "txt:35W",
+   "page": "all",
+   "en": "35W",
+   "ru": "35W"
+  },
+  {
+   "k": "txt:14 dBA",
+   "page": "all",
+   "en": "14 dBA",
+   "ru": "14 dBA"
+  },
+  {
+   "k": "txt:NL-DSP-10 // ★ 4.8",
+   "page": "all",
+   "en": "NL-DSP-10 // ★ 4.8",
+   "ru": "NL-DSP-10 // ★ 4.8"
+  },
+  {
+   "k": "txt:Prism27 Studio Reference Display",
+   "page": "all",
+   "en": "Prism27 Studio Reference Display",
+   "ru": "Студийный монитор Prism27 5K"
+  },
+  {
+   "k": "txt:27-inch 5K 120Hz reference monitor with counterbalanced transparent spine and milled titanium stand.",
+   "page": "all",
+   "en": "27-inch 5K 120Hz reference monitor with counterbalanced transparent spine and milled titanium stand.",
+   "ru": "Эталонный 27-дюймовый монитор 5K 120 Гц с уравновешенной прозрачной стойкой и фрезерованной титановой подставкой."
+  },
+  {
+   "k": "txt:95W",
+   "page": "all",
+   "en": "95W",
+   "ru": "95W"
+  },
+  {
+   "k": "txt:Thunderbolt / Wi-Fi 7",
+   "page": "all",
+   "en": "Thunderbolt / Wi-Fi 7",
+   "ru": "Thunderbolt / Wi-Fi 7"
+  },
+  {
+   "k": "txt:NL-DSP-11 // ★ 4.8",
+   "page": "all",
+   "en": "NL-DSP-11 // ★ 4.8",
+   "ru": "NL-DSP-11 // ★ 4.8"
+  },
+  {
+   "k": "txt:CanvasFrame E-Ink Architectural Art",
+   "page": "all",
+   "en": "CanvasFrame E-Ink Architectural Art",
+   "ru": "Арт-панель CanvasFrame E-Ink"
+  },
+  {
+   "k": "txt:Zero-glare color reflective e-paper architectural canvas in a floating clear perimeter frame.",
+   "page": "all",
+   "en": "Zero-glare color reflective e-paper architectural canvas in a floating clear perimeter frame.",
+   "ru": "Цветной безбликовый холст на электронной бумаге в «парящей» прозрачной раме."
+  },
+  {
+   "k": "txt:12W",
+   "page": "all",
+   "en": "12W",
+   "ru": "12W"
+  },
+  {
+   "k": "txt:NL-APP-13 // ★ 4.9",
+   "page": "all",
+   "en": "NL-APP-13 // ★ 4.9",
+   "ru": "NL-APP-13 // ★ 4.9"
+  },
+  {
+   "k": "txt:HydroPulse Precision Kettle",
+   "page": "all",
+   "en": "HydroPulse Precision Kettle",
+   "ru": "Чайник HydroPulse Precision"
+  },
+  {
+   "k": "txt:Borosilicate glass and titanium gooseneck kettle with 0.5°C PID degree control and clear base.",
+   "page": "all",
+   "en": "Borosilicate glass and titanium gooseneck kettle with 0.5°C PID degree control and clear base.",
+   "ru": "Чайник с носиком «гусиная шея» из боросиликатного стекла и титана, PID-контроль температуры с точностью 0,5 °C и прозрачная база."
+  },
+  {
+   "k": "txt:1200W",
+   "page": "all",
+   "en": "1200W",
+   "ru": "1200W"
+  },
+  {
+   "k": "txt:25 dBA",
+   "page": "all",
+   "en": "25 dBA",
+   "ru": "25 dBA"
+  },
+  {
+   "k": "txt:NL-APP-14 // ★ 4.7",
+   "page": "all",
+   "en": "NL-APP-14 // ★ 4.7",
+   "ru": "NL-APP-14 // ★ 4.7"
+  },
+  {
+   "k": "txt:ThermoSlot Quartz Toaster",
+   "page": "all",
+   "en": "ThermoSlot Quartz Toaster",
+   "ru": "Тостер ThermoSlot Quartz"
+  },
+  {
+   "k": "txt:Motorized-lift quartz toaster with borosilicate viewing chambers and titanium chassis.",
+   "page": "all",
+   "en": "Motorized-lift quartz toaster with borosilicate viewing chambers and titanium chassis.",
+   "ru": "Кварцевый тостер с моторизованным подъёмом, смотровыми камерами из боросиликатного стекла и титановым корпусом."
+  },
+  {
+   "k": "txt:1100W",
+   "page": "all",
+   "en": "1100W",
+   "ru": "1100W"
+  },
+  {
+   "k": "txt:SKU // NL-DSP-09",
+   "page": "all",
+   "en": "SKU // NL-DSP-09",
+   "ru": "SKU // NL-DSP-09"
+  },
+  {
+   "k": "txt:IN STOCK // 9 UNITS",
+   "page": "all",
+   "en": "IN STOCK // 9 UNITS",
+   "ru": "В НАЛИЧИИ // 9 ШТ."
+  },
+  {
+   "k": "txt:55\" Spatial Curve",
+   "page": "all",
+   "en": "55\" Spatial Curve",
+   "ru": "55\", изогнутый"
+  },
+  {
+   "k": "txt:65\" Studio Reference (+$900)",
+   "page": "all",
+   "en": "65\" Studio Reference (+$900)",
+   "ru": "65\", студийный эталон (+$900)"
+  },
+  {
+   "k": "txt:77\" Architectural Wall (+$2,100)",
+   "page": "all",
+   "en": "77\" Architectural Wall (+$2,100)",
+   "ru": "77\", архитектурная стена (+$2,100)"
+  },
+  {
+   "k": "txt:SN-ESP-00419",
+   "page": "all",
+   "en": "SN-ESP-00419",
+   "ru": "SN-ESP-00419"
+  },
+  {
+   "k": "txt:● ONLINE",
+   "page": "all",
+   "en": "● ONLINE",
+   "ru": "● В СЕТИ"
+  },
+  {
+   "k": "txt:DRAW",
+   "page": "all",
+   "en": "DRAW",
+   "ru": "ПОТРЕБЛЕНИЕ"
+  },
+  {
+   "k": "txt:42W",
+   "page": "all",
+   "en": "42W",
+   "ru": "42W"
+  },
+  {
+   "k": "txt:CORE TEMP",
+   "page": "all",
+   "en": "CORE TEMP",
+   "ru": "ТЕМП. ЯДРА"
+  },
+  {
+   "k": "txt:93.5°C",
+   "page": "all",
+   "en": "93.5°C",
+   "ru": "93.5°C"
+  },
+  {
+   "k": "txt:FIRMWARE",
+   "page": "all",
+   "en": "FIRMWARE",
+   "ru": "ПРОШИВКА"
+  },
+  {
+   "k": "txt:v1.4.2-OTA",
+   "page": "all",
+   "en": "v1.4.2-OTA",
+   "ru": "v1.4.2-OTA"
+  },
+  {
+   "k": "txt:SN-ROB-01182",
+   "page": "all",
+   "en": "SN-ROB-01182",
+   "ru": "SN-ROB-01182"
+  },
+  {
+   "k": "txt:14W",
+   "page": "all",
+   "en": "14W",
+   "ru": "14W"
+  },
+  {
+   "k": "txt:31.2°C",
+   "page": "all",
+   "en": "31.2°C",
+   "ru": "31.2°C"
+  },
+  {
+   "k": "txt:SN-AUD-00904",
+   "page": "all",
+   "en": "SN-AUD-00904",
+   "ru": "SN-AUD-00904"
+  },
+  {
+   "k": "txt:28W",
+   "page": "all",
+   "en": "28W",
+   "ru": "28W"
+  },
+  {
+   "k": "txt:36.8°C",
+   "page": "all",
+   "en": "36.8°C",
+   "ru": "36.8°C"
+  },
+  {
+   "k": "txt:SN-DSP-00211",
+   "page": "all",
+   "en": "SN-DSP-00211",
+   "ru": "SN-DSP-00211"
+  },
+  {
+   "k": "txt:HorizonOLED Spatial Display",
+   "page": "all",
+   "en": "HorizonOLED Spatial Display",
+   "ru": "HorizonOLED Spatial Display"
+  },
+  {
+   "k": "txt:118W",
+   "page": "all",
+   "en": "118W",
+   "ru": "118W"
+  },
+  {
+   "k": "txt:39.4°C",
+   "page": "all",
+   "en": "39.4°C",
+   "ru": "39.4°C"
+  },
+  {
+   "k": "txt:ORDER // NL-88412",
+   "page": "all",
+   "en": "ORDER // NL-88412",
+   "ru": "ЗАКАЗ // NL-88412"
+  },
+  {
+   "k": "txt:DELIVERED // CALIBRATED",
+   "page": "all",
+   "en": "DELIVERED // CALIBRATED",
+   "ru": "ДОСТАВЛЕНО // ОТКАЛИБРОВАНО"
+  },
+  {
+   "k": "txt:NEO-01 Espresso Core (x1), HydroPulse Kettle (x1)",
+   "page": "all",
+   "en": "NEO-01 Espresso Core (x1), HydroPulse Kettle (x1)",
+   "ru": "NEO-01 Espresso Core (x1), HydroPulse Kettle (x1)"
+  },
+  {
+   "k": "txt:Add $650 for free white-glove delivery",
+   "page": "all",
+   "en": "Add $650 for free white-glove delivery",
+   "ru": "Ещё $650 до бесплатной доставки с установкой"
+  },
+  {
+   "k": "txt:Single Boiler 110V",
+   "page": "all",
+   "en": "Single Boiler 110V",
+   "ru": "Один бойлер, 110 В"
+  },
+  {
+   "k": "txt:REMOVE",
+   "page": "all",
+   "en": "REMOVE",
+   "ru": "УДАЛИТЬ"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "audio-stack",
+  "curved-oled",
+  "electric-kettle",
+  "espresso-back",
+  "espresso-front",
+  "espresso-side",
+  "espresso-top",
+  "headphones",
+  "lifestyle-interior",
+  "modular-speaker",
+  "oled-exploded",
+  "robot-vacuum",
+  "robotic-arm",
+  "smart-art-frame",
+  "smart-fridge",
+  "smart-toaster",
+  "studio-monitor",
+  "turntable",
+  "window-robot"
+ ],
+ "colors": [
+  {
+   "var": "--bg-alabaster",
+   "value": "#F6F4EE"
+  },
+  {
+   "var": "--bg-card",
+   "value": "#EFECE4"
+  },
+  {
+   "var": "--titanium-light",
+   "value": "#E5E2DA"
+  },
+  {
+   "var": "--titanium-mid",
+   "value": "#8E8C84"
+  },
+  {
+   "var": "--titanium-dark",
+   "value": "#141413"
+  },
+  {
+   "var": "--ink-primary",
+   "value": "#141413"
+  },
+  {
+   "var": "--ink-secondary",
+   "value": "#52504A"
+  },
+  {
+   "var": "--accent-chartreuse",
+   "value": "#D4FF00"
+  },
+  {
+   "var": "--accent-vermilion",
+   "value": "#FF3B1D"
+  },
+  {
+   "var": "--accent-vermilion-hover",
+   "value": "#E02C10"
+  },
+  {
+   "var": "--accent-ultramarine",
+   "value": "#1A00FF"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "catalog",
+   "en": "Catalog",
+   "ru": "Каталог"
+  },
+  {
+   "id": "product",
+   "en": "Product",
+   "ru": "Product"
+  },
+  {
+   "id": "dashboard",
+   "en": "Dashboard",
+   "ru": "Кабинет"
+  },
+  {
+   "id": "checkout",
+   "en": "PROCEED TO CHECKOUT",
+   "ru": "ПЕРЕЙТИ К ОФОРМЛЕНИЮ"
+  }
+ ]
+}

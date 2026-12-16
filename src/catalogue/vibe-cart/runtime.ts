@@ -1,8 +1,21 @@
-import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type TemplateInfo } from '../../core';
+import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type ColorTokens, type TemplateInfo } from '../../core';
 import leadClient from '../lead-client.js?raw';
+import { registerKit, type KitManifest } from '../estates/kit';
+import { KIT_HINTS } from '../estates/kit-hints';
 import { makeVibeCartRenderer, VIBE_CART_VARIANT, VIBE_CART_FORM_ID } from './render';
 import { photos } from './photos.js';
+import kit from './kit.json';
 import siteHtml from './site.html?raw';
+
+const VIBE_COLORS: ColorTokens = {
+  background: '#FFFFFF',
+  surface: '#F6F4FF',
+  text: '#0B0B12',
+  primary: '#FF5A1F',
+  accent: '#7C3AED',
+  secondary: '#F6F4FF',
+  muted: '#5B5B6B',
+};
 
 export const vibeCart: TemplateInfo = {
   id: 'vibe-cart',
@@ -19,7 +32,10 @@ export const vibeCart: TemplateInfo = {
 export function registerVibeCart(): void {
   if (SECTIONS.hero.variants.includes(VIBE_CART_VARIANT)) return;
   const previous = RENDERERS.hero;
-  const render = makeVibeCartRenderer(h, raw, siteHtml, Object.keys(photos), leadClient);
+  const hints = KIT_HINTS['vibe-cart'];
+  const manifest = kit as KitManifest;
+  if (hints) registerKit('vibe-cart', manifest, hints);
+  const render = makeVibeCartRenderer(h, raw, siteHtml, Object.keys(photos), leadClient, hints ? { manifest, hints, defaultColors: VIBE_COLORS } : undefined);
   RENDERERS.hero = (section, ctx) => (section.variant === VIBE_CART_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(VIBE_CART_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), VIBE_CART_VARIANT]);
@@ -57,7 +73,7 @@ export function buildVibeCart(options: { locales?: string[]; name?: string } = {
       ],
     }],
     themePatch: {
-      colors: {"background": "#FFFFFF", "surface": "#F6F4FF", "text": "#0B0B12", "primary": "#FF5A1F", "accent": "#7C3AED", "secondary": "#F6F4FF", "muted": "#5B5B6B"},
+      colors: { ...VIBE_COLORS },
     },
   }), options);
   site.layout.footer = null;

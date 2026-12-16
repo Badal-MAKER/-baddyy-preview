@@ -1,0 +1,516 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "txt:Archive Objects",
+   "page": "all",
+   "en": "Archive Objects",
+   "ru": "Archive Objects"
+  },
+  {
+   "k": "txt:Collections",
+   "page": "all",
+   "en": "Collections",
+   "ru": "Коллекции"
+  },
+  {
+   "k": "txt:Shop all",
+   "page": "all",
+   "en": "Shop all",
+   "ru": "Каталог"
+  },
+  {
+   "k": "txt:Journal",
+   "page": "all",
+   "en": "Journal",
+   "ru": "Журнал"
+  },
+  {
+   "k": "txt:About",
+   "page": "all",
+   "en": "About",
+   "ru": "О студии"
+  },
+  {
+   "k": "txt:Cart (0)",
+   "page": "all",
+   "en": "Cart (0)",
+   "ru": "Корзина (0)"
+  },
+  {
+   "k": "txt:Cart: 0",
+   "page": "all",
+   "en": "Cart: 0",
+   "ru": "Корзина: 0"
+  },
+  {
+   "k": "txt:Home",
+   "page": "all",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "k": "txt:Special editions",
+   "page": "all",
+   "en": "Special editions",
+   "ru": "Особые серии"
+  },
+  {
+   "k": "txt:Assemblage No. 05",
+   "page": "all",
+   "en": "Assemblage No. 05",
+   "ru": "Ассамбляж № 05"
+  },
+  {
+   "k": "txt:Limited edition readymade series",
+   "page": "all",
+   "en": "Limited edition readymade series",
+   "ru": "Лимитированная серия реди-мейдов"
+  },
+  {
+   "k": "txt:A gravity-defying vertical assembly of everyday designer objects, curated as a singular sculptural edition. Hand-assembled from authentic utilitarian and decor items, limited to 50 numbered sets.",
+   "page": "all",
+   "en": "A gravity-defying vertical assembly of everyday designer objects, curated as a singular sculptural edition. Hand-assembled from authentic utilitarian and decor items, limited to 50 numbered sets.",
+   "ru": "Вертикальная композиция из повседневных дизайнерских предметов, которая словно бросает вызов гравитации, — единая скульптурная серия. Собирается вручную из настоящих бытовых и декоративных вещей, тираж — 50 пронумерованных экземпляров."
+  },
+  {
+   "k": "txt:Add full set to cart",
+   "page": "all",
+   "en": "Add full set to cart",
+   "ru": "Добавить весь сет в корзину"
+  },
+  {
+   "k": "txt:01. Object index",
+   "page": "all",
+   "en": "01. Object index",
+   "ru": "01. Опись предметов"
+  },
+  {
+   "k": "txt:Acetate sunglasses",
+   "page": "all",
+   "en": "Acetate sunglasses",
+   "ru": "Солнцезащитные очки из ацетата"
+  },
+  {
+   "k": "txt:Brushed brass tray",
+   "page": "all",
+   "en": "Brushed brass tray",
+   "ru": "Поднос из матовой латуни"
+  },
+  {
+   "k": "txt:Sculptural wave candle",
+   "page": "all",
+   "en": "Sculptural wave candle",
+   "ru": "Скульптурная свеча «Волна»"
+  },
+  {
+   "k": "txt:Amber resin block",
+   "page": "all",
+   "en": "Amber resin block",
+   "ru": "Янтарный блок из смолы"
+  },
+  {
+   "k": "txt:Cobalt ceramic vase",
+   "page": "all",
+   "en": "Cobalt ceramic vase",
+   "ru": "Кобальтовая керамическая ваза"
+  },
+  {
+   "k": "txt:02. Specifications",
+   "page": "all",
+   "en": "02. Specifications",
+   "ru": "02. Характеристики"
+  },
+  {
+   "k": "txt:Height",
+   "page": "all",
+   "en": "Height",
+   "ru": "Высота"
+  },
+  {
+   "k": "txt:78 cm",
+   "page": "all",
+   "en": "78 cm",
+   "ru": "78 см"
+  },
+  {
+   "k": "txt:Base",
+   "page": "all",
+   "en": "Base",
+   "ru": "Основание"
+  },
+  {
+   "k": "txt:Slate plinth, 30 × 20 cm",
+   "page": "all",
+   "en": "Slate plinth, 30 × 20 cm",
+   "ru": "Сланцевый постамент, 30 × 20 см"
+  },
+  {
+   "k": "txt:Components",
+   "page": "all",
+   "en": "Components",
+   "ru": "Предметов"
+  },
+  {
+   "k": "txt:Assembly",
+   "page": "all",
+   "en": "Assembly",
+   "ru": "Сборка"
+  },
+  {
+   "k": "txt:By hand, pinned",
+   "page": "all",
+   "en": "By hand, pinned",
+   "ru": "Вручную, на штифтах"
+  },
+  {
+   "k": "txt:03. Certificate & provenance",
+   "page": "all",
+   "en": "03. Certificate & provenance",
+   "ru": "03. Сертификат и происхождение"
+  },
+  {
+   "k": "txt:Each set is numbered 1–50, signed and shipped with a certificate of authenticity and an object index listing every component and its origin.",
+   "page": "all",
+   "en": "Each set is numbered 1–50, signed and shipped with a certificate of authenticity and an object index listing every component and its origin.",
+   "ru": "Каждый сет пронумерован от 1 до 50, подписан и поставляется с сертификатом подлинности и описью, где указан каждый предмет и его происхождение."
+  },
+  {
+   "k": "txt:Studio",
+   "page": "all",
+   "en": "Studio",
+   "ru": "Студия"
+  },
+  {
+   "k": "txt:In interior",
+   "page": "all",
+   "en": "In interior",
+   "ru": "В интерьере"
+  },
+  {
+   "k": "txt:Minimal cart",
+   "page": "all",
+   "en": "Minimal cart",
+   "ru": "Мини-корзина"
+  },
+  {
+   "k": "txt:Your cart is empty. Tap a hotspot to explore the objects.",
+   "page": "all",
+   "en": "Your cart is empty. Tap a hotspot to explore the objects.",
+   "ru": "Корзина пуста. Нажмите на точку на фото, чтобы рассмотреть предметы."
+  },
+  {
+   "k": "txt:01. Acetate sunglasses",
+   "page": "all",
+   "en": "01. Acetate sunglasses",
+   "ru": "01. Солнцезащитные очки из ацетата"
+  },
+  {
+   "k": "txt:Quick view",
+   "page": "all",
+   "en": "Quick view",
+   "ru": "Быстрый просмотр"
+  },
+  {
+   "k": "txt:02. Brushed brass tray",
+   "page": "all",
+   "en": "02. Brushed brass tray",
+   "ru": "02. Поднос из матовой латуни"
+  },
+  {
+   "k": "txt:03. Sculptural wave candle",
+   "page": "all",
+   "en": "03. Sculptural wave candle",
+   "ru": "03. Скульптурная свеча «Волна»"
+  },
+  {
+   "k": "txt:04. Amber resin block",
+   "page": "all",
+   "en": "04. Amber resin block",
+   "ru": "04. Янтарный блок из смолы"
+  },
+  {
+   "k": "txt:05. Cobalt ceramic vase",
+   "page": "all",
+   "en": "05. Cobalt ceramic vase",
+   "ru": "05. Кобальтовая керамическая ваза"
+  },
+  {
+   "k": "txt:01 / Overview",
+   "page": "all",
+   "en": "01 / Overview",
+   "ru": "01 / Обзор"
+  },
+  {
+   "k": "txt:02 / Specifications",
+   "page": "all",
+   "en": "02 / Specifications",
+   "ru": "02 / Характеристики"
+  },
+  {
+   "k": "txt:03 / Object index",
+   "page": "all",
+   "en": "03 / Object index",
+   "ru": "03 / Опись предметов"
+  },
+  {
+   "k": "txt:04 / Provenance",
+   "page": "all",
+   "en": "04 / Provenance",
+   "ru": "04 / Происхождение"
+  },
+  {
+   "k": "txt:Edition 02 of 03",
+   "page": "all",
+   "en": "Edition 02 of 03",
+   "ru": "Серия 02 из 03"
+  },
+  {
+   "k": "txt:Full edition details →",
+   "page": "all",
+   "en": "Full edition details →",
+   "ru": "Подробнее о серии →"
+  },
+  {
+   "k": "txt:Shop the objects",
+   "page": "all",
+   "en": "Shop the objects",
+   "ru": "Предметы по отдельности"
+  },
+  {
+   "k": "txt:View all",
+   "page": "all",
+   "en": "View all",
+   "ru": "Смотреть все"
+  },
+  {
+   "k": "txt:01 / Cobalt ceramic vase",
+   "page": "all",
+   "en": "01 / Cobalt ceramic vase",
+   "ru": "01 / Кобальтовая керамическая ваза"
+  },
+  {
+   "k": "txt:02 / Amber acrylic bookend",
+   "page": "all",
+   "en": "02 / Amber acrylic bookend",
+   "ru": "02 / Янтарный акриловый держатель для книг"
+  },
+  {
+   "k": "txt:03 / Brushed brass tray",
+   "page": "all",
+   "en": "03 / Brushed brass tray",
+   "ru": "03 / Поднос из матовой латуни"
+  },
+  {
+   "k": "txt:04 / Sculptural wave candle",
+   "page": "all",
+   "en": "04 / Sculptural wave candle",
+   "ru": "04 / Скульптурная свеча «Волна»"
+  },
+  {
+   "k": "txt:Read the journal",
+   "page": "all",
+   "en": "Read the journal",
+   "ru": "Читать журнал"
+  },
+  {
+   "k": "txt:Essay · 8 min read",
+   "page": "all",
+   "en": "Essay · 8 min read",
+   "ru": "Эссе · 8 минут"
+  },
+  {
+   "k": "txt:Issue 01 — The readymade interior",
+   "page": "all",
+   "en": "Issue 01 — The readymade interior",
+   "ru": "Выпуск 01 — Интерьер из реди-мейдов"
+  },
+  {
+   "k": "txt:Photo essay · 5 min read",
+   "page": "all",
+   "en": "Photo essay · 5 min read",
+   "ru": "Фотоэссе · 5 минут"
+  },
+  {
+   "k": "txt:Issue 02 — Light at rest",
+   "page": "all",
+   "en": "Issue 02 — Light at rest",
+   "ru": "Выпуск 02 — Свет в покое"
+  },
+  {
+   "k": "txt:Limited-edition readymade assemblages and the everyday design objects they are built from. Assembled by hand, numbered and shipped worldwide.",
+   "page": "all",
+   "en": "Limited-edition readymade assemblages and the everyday design objects they are built from. Assembled by hand, numbered and shipped worldwide.",
+   "ru": "Лимитированные ассамбляжи из реди-мейдов и повседневные дизайнерские предметы, из которых они собраны. Ручная сборка, нумерованный тираж, доставка по всему миру."
+  },
+  {
+   "k": "txt:Email",
+   "page": "all",
+   "en": "Email",
+   "ru": "Email"
+  },
+  {
+   "k": "txt:Subscribe",
+   "page": "all",
+   "en": "Subscribe",
+   "ru": "Подписаться"
+  },
+  {
+   "k": "txt:All objects",
+   "page": "all",
+   "en": "All objects",
+   "ru": "Все предметы"
+  },
+  {
+   "k": "txt:Assemblages",
+   "page": "all",
+   "en": "Assemblages",
+   "ru": "Ассамбляжи"
+  },
+  {
+   "k": "txt:Ceramics",
+   "page": "all",
+   "en": "Ceramics",
+   "ru": "Керамика"
+  },
+  {
+   "k": "txt:Objects",
+   "page": "all",
+   "en": "Objects",
+   "ru": "Предметы"
+  },
+  {
+   "k": "txt:Desk",
+   "page": "all",
+   "en": "Desk",
+   "ru": "Для стола"
+  },
+  {
+   "k": "txt:Service",
+   "page": "all",
+   "en": "Service",
+   "ru": "Сервис"
+  },
+  {
+   "k": "txt:Free standard shipping",
+   "page": "all",
+   "en": "Free standard shipping",
+   "ru": "Бесплатная стандартная доставка"
+  },
+  {
+   "k": "txt:Free express over $1,000",
+   "page": "all",
+   "en": "Free express over $1,000",
+   "ru": "Бесплатный экспресс от $1 000"
+  },
+  {
+   "k": "txt:30-day returns",
+   "page": "all",
+   "en": "30-day returns",
+   "ru": "Возврат в течение 30 дней"
+  },
+  {
+   "k": "txt:Certificate with every edition",
+   "page": "all",
+   "en": "Certificate with every edition",
+   "ru": "Сертификат к каждому тиражу"
+  },
+  {
+   "k": "txt:© 2026 Archive Objects",
+   "page": "all",
+   "en": "© 2026 Archive Objects",
+   "ru": "© 2026 Archive Objects"
+  },
+  {
+   "k": "txt:Jakarta · Shipping worldwide",
+   "page": "all",
+   "en": "Jakarta · Shipping worldwide",
+   "ru": "Джакарта · Доставка по всему миру"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "asm04",
+  "asm05",
+  "asm08",
+  "cover",
+  "int-asm05",
+  "int-lamp",
+  "j-bench",
+  "j-issue01",
+  "j-issue02",
+  "p01",
+  "p02",
+  "p03",
+  "p04",
+  "p05",
+  "p06",
+  "p07",
+  "p08",
+  "p09",
+  "p10",
+  "p11",
+  "p12",
+  "p13",
+  "p14",
+  "p15"
+ ],
+ "colors": [
+  {
+   "var": "--bg",
+   "value": "#E8EBED"
+  },
+  {
+   "var": "--ink",
+   "value": "#1C1E20"
+  },
+  {
+   "var": "--mute",
+   "value": "#63686E"
+  },
+  {
+   "var": "--card",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--soft",
+   "value": "#F2F4F5"
+  },
+  {
+   "var": "--dark",
+   "value": "#2A2C2E"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "collections",
+   "en": "Collections",
+   "ru": "Коллекции"
+  },
+  {
+   "id": "shop",
+   "en": "Shop all",
+   "ru": "Каталог"
+  },
+  {
+   "id": "journal",
+   "en": "Journal",
+   "ru": "Журнал"
+  },
+  {
+   "id": "about",
+   "en": "About",
+   "ru": "О студии"
+  },
+  {
+   "id": "p",
+   "en": "P",
+   "ru": "P"
+  }
+ ]
+}
