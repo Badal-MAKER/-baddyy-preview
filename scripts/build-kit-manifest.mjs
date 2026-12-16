@@ -79,13 +79,18 @@ function leaves(document) {
   }
   return out;
 }
+/** Elements that mix text and inline markup (`Find your <em>new</em> address.`): each own text node is one key `sel:<css>@<node index>`. */
 function mixed(document) {
   const rootEl = document.getElementById(id);
   const out = [];
   for (const el of rootEl.querySelectorAll('*')) {
     if (inSkipped(el) || el.children.length === 0) continue;
-    const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
-    if (own && hasLetter(own) && ![...el.querySelectorAll('*')].some((c) => SKIP.has(c.tagName.toUpperCase()))) out.push(own);
+    if ([...el.querySelectorAll('*')].some((c) => SKIP.has(c.tagName.toUpperCase()))) continue;
+    [...el.childNodes].forEach((n, idx) => {
+      if (n.nodeType !== 3) return;
+      const text = n.textContent.replace(/\s+/g, ' ').trim();
+      if (text.length >= 2 && hasLetter(text)) out.push({ el, idx, text });
+    });
   }
   return out;
 }
@@ -140,11 +145,36 @@ for (const [sel, en] of rawLeaves.en) {
   texts.set(`sel:${sel}`, { k: `sel:${sel}`, page: en.page, en: en.text, ru: ru.text });
 }
 
+// ---------- mixed-markup texts: one key per own text node (panel only: the canvas edits whole elements) ----------
+const rawMixed = {};
+for (const lang of ['en', 'ru']) {
+  const rootEl = stat[lang].document.getElementById(id);
+  const m = new Map();
+  for (const { el, idx, text } of mixed(stat[lang].document)) m.set(`${selectorOf(el, rootEl)}@${idx}`, { text, page: pageOf(el) });
+  rawMixed[lang] = m;
+}
+const mixedKeyed = new Set();
+for (const [key, en] of rawMixed.en) {
+  const ru = rawMixed.ru.get(key);
+  if (!ru) continue;
+  const at = key.lastIndexOf('@');
+  const sel = key.slice(0, at), idx = Number(key.slice(at + 1));
+  let ok = true;
+  for (const [lang, v] of [['en', en], ['ru', ru]]) {
+    const hit = run[lang].document.querySelectorAll(sel);
+    const node = hit.length === 1 ? hit[0].childNodes[idx] : null;
+    if (!node || node.nodeType !== 3 || node.textContent.replace(/\s+/g, ' ').trim() !== v.text) { ok = false; break; }
+  }
+  if (!ok) { dropped.changedByScript++; continue; }
+  texts.set(`sel:${key}`, { k: `sel:${key}`, page: en.page, en: en.text, ru: ru.text });
+  mixedKeyed.add(key);
+}
+
 // ---------- verification: every key hits exactly one node in both languages ----------
 for (const t of [...texts.values()].filter((x) => !x.k.startsWith('txt:'))) {
   for (const lang of ['en', 'ru']) {
     const d = run[lang].document.getElementById(id);
-    const n = t.k.startsWith('sel:') ? d.querySelectorAll(t.k.slice(4)).length : d.querySelectorAll(`[data-i18n="${t.k.replace(/"/g, '\\"')}"]`).length;
+    const n = t.k.startsWith('sel:') ? d.querySelectorAll(t.k.slice(4).replace(/@\d+$/, '')).length : d.querySelectorAll(`[data-i18n="${t.k.replace(/"/g, '\\"')}"]`).length;
     // data-i18n keys may legitimately be repeated (same key = same text everywhere); selectors must be unique.
     if (t.k.startsWith('sel:') ? n !== 1 : n < 1) report.errors.push(`${lang}: ${t.k} matches ${n} nodes`);
   }
@@ -163,7 +193,7 @@ async function sweep(lang) {
   const visit = () => {
     const rootEl = run[lang].document.getElementById(id);
     for (const { el, text } of leaves(run[lang].document)) {
-      if (el.hasAttribute('data-i18n') || el.closest('[data-lang-to],[data-lang]') || staticSet[lang].has(text) || taken[lang].has(text) || text.length > 240) continue;
+      if (el.hasAttribute('data-i18n') || el.closest('[data-lang-to],[data-lang]') || staticSet[lang].has(text) || taken[lang].has(text) || text.length < 3 || text.length > 240) continue;
       const sel = selectorOf(el, rootEl);
       if (!dynBySel[lang].has(sel)) dynBySel[lang].set(sel, text);
     }
@@ -186,7 +216,7 @@ for (const [sel, en] of dynBySel.en) {
 }
 for (const t of txtKeyed.values()) if (!texts.has(t.k)) texts.set(t.k, t);
 dyn.ru = [...dynBySel.ru.values()];
-const mixedTexts = { en: [...new Set(mixed(stat.en.document))], ru: [...new Set(mixed(stat.ru.document))] };
+const mixedTexts = { en: [...rawMixed.en].filter(([k]) => !mixedKeyed.has(k)).map(([, v]) => v.text), ru: [...rawMixed.ru].filter(([k]) => !mixedKeyed.has(k)).map(([, v]) => v.text) };
 
 // ---------- photos, colours, pages ----------
 const photosJs = fs.readFileSync(path.join(dir, 'photos.js'), 'utf8');
@@ -195,7 +225,7 @@ const pagesIds = [...new Set([...stat.en.document.querySelectorAll('[data-page]'
 const label = (lang, p) => {
   const a = run[lang].document.querySelector(`a[href="#/${p}"]`);
   const t = a?.textContent.replace(/\s+/g, ' ').trim();
-  return t && t.length < 40 ? t : p;
+  return t && t.length < 40 ? t : p.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
 };
 const colors = [];
 const seenVar = new Set();
@@ -207,7 +237,6 @@ for (const m of stat.en.styles.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\b/
 }
 
 // --merge: keep every key an owner may already have edited (stable keys), add only what is new.
-const prevPath = path.join(dir, 'kit.json');
 const prev = prevManifest;
 const merged = prev ? [...prev.texts, ...[...texts.values()].filter((t) => !prev.texts.some((x) => x.k === t.k))] : [...texts.values()];
 const manifest = {

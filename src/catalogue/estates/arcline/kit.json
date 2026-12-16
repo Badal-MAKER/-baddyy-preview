@@ -732,6 +732,12 @@
    "page": "all",
    "en": "Add items from the catalogue or the configurator, then send a single request.",
    "ru": "Добавляйте позиции из каталога или конфигуратора, затем отправьте один запрос."
+  },
+  {
+   "k": "txt:Updated 12:43",
+   "page": "all",
+   "en": "Updated 12:43",
+   "ru": "Обновлено 12:43"
   }
  ],
  "content": {},

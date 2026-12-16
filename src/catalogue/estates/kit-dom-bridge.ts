@@ -32,6 +32,14 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
     return typeof entry[lang] === 'string' ? entry[lang] : null;
   }
 
+  function parseSel(key) {
+    var at = key.lastIndexOf('@');
+    if (at > 4 && /^[0-9]+$/.test(key.slice(at + 1)) && key.charCodeAt(at - 1) !== 92) {
+      return { sel: key.slice(4, at), node: Number(key.slice(at + 1)) };
+    }
+    return { sel: key.slice(4), node: -1 };
+  }
+
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
 
   /* The page can switch EN/RU by itself (document.documentElement.lang); follow it, fall back to the rendered language. */
@@ -76,18 +84,28 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
         }
       }
 
-      // 2. Apply selector-based text overrides (sel:<css-selector>) for templates without data-i18n
+      // 2. Apply selector-based text overrides (sel:<css-selector>, or sel:<css-selector>@<n> = the n-th child text node
+      //    of an element that mixes text and markup) for templates without data-i18n
       var keys = Object.keys(texts);
       for (var k = 0; k < keys.length; k++) {
         var tk = keys[k];
         if (tk.indexOf('sel:') !== 0) continue;
-        var sel = tk.slice(4);
         var valSel = pickText(texts[tk], lang);
         if (valSel === null) continue;
+        var parsed = parseSel(tk);
         try {
-          var target = root.querySelector(sel);
+          var target = root.querySelector(parsed.sel);
           if (!target) continue;
           target.setAttribute('data-kit-bound', '1');
+          if (parsed.node >= 0) {
+            var tnode = target.childNodes[parsed.node];
+            if (!tnode || tnode.nodeType !== 3) continue;
+            var raw = tnode.nodeValue;
+            var lead = raw.match(/^\s*/)[0];
+            var trail = raw.match(/\s*$/)[0];
+            if (norm(raw) !== norm(valSel)) tnode.nodeValue = lead + valSel + trail;
+            continue;
+          }
           if (edit && target.dataset.wbField !== edit + '|kit.t.' + tk) {
             target.dataset.wbField = edit + '|kit.t.' + tk;
           }
@@ -103,8 +121,10 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
         for (var sk = 0; sk < KIT.selKeys.length; sk++) {
           var fullKey = KIT.selKeys[sk];
           if (typeof fullKey !== 'string' || fullKey.indexOf('sel:') !== 0) continue;
+          var ps = parseSel(fullKey);
+          if (ps.node >= 0) continue;
           try {
-            var node = root.querySelector(fullKey.slice(4));
+            var node = root.querySelector(ps.sel);
             if (node && node.dataset.wbField !== edit + '|kit.t.' + fullKey) {
               node.dataset.wbField = edit + '|kit.t.' + fullKey;
             }
