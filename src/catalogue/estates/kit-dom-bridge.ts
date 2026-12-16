@@ -13,15 +13,26 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
   var rafId = 0;
   var obs = null;
   var htmlObs = null;
+  var txtKeys = KIT.txtKeys && Object.keys(KIT.txtKeys).length ? KIT.txtKeys : null;
+  var origMap = { en: {}, ru: {} };
+  var hasOwnTxt = false;
+  if (txtKeys) {
+    Object.keys(txtKeys).forEach(function (k) {
+      var o = txtKeys[k] || {};
+      if (typeof o.en === 'string') origMap.en[norm(o.en)] = k;
+      if (typeof o.ru === 'string') origMap.ru[norm(o.ru)] = k;
+      if (KIT.t && KIT.t[k]) hasOwnTxt = true;
+    });
+  }
 
+  /* The owner's text for one language only: an edit made in EN must not leak into the RU page (and vice versa). */
   function pickText(entry, lang) {
     if (!entry) return null;
     if (typeof entry === 'string') return entry;
-    if (typeof entry[lang] === 'string') return entry[lang];
-    if (typeof entry.en === 'string') return entry.en;
-    if (typeof entry.ru === 'string') return entry.ru;
-    return null;
+    return typeof entry[lang] === 'string' ? entry[lang] : null;
   }
+
+  function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
 
   /* The page can switch EN/RU by itself (document.documentElement.lang); follow it, fall back to the rendered language. */
   function currentLang() {
@@ -54,6 +65,7 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
         var el = i18nNodes[i];
         var key = el.getAttribute('data-i18n');
         if (!key) continue;
+        el.setAttribute('data-kit-bound', '1');
         if (edit && el.dataset.wbField !== edit + '|kit.t.' + key) {
           el.dataset.wbField = edit + '|kit.t.' + key;
         }
@@ -75,6 +87,7 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
         try {
           var target = root.querySelector(sel);
           if (!target) continue;
+          target.setAttribute('data-kit-bound', '1');
           if (edit && target.dataset.wbField !== edit + '|kit.t.' + tk) {
             target.dataset.wbField = edit + '|kit.t.' + tk;
           }
@@ -96,6 +109,43 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
               node.dataset.wbField = edit + '|kit.t.' + fullKey;
             }
           } catch (e) {}
+        }
+      }
+
+      // 2b. Texts the page script generates (cards, lists, subpages): matched by their original text (txt:<EN text>),
+      // remembered on the element (data-kit-txt) and re-applied after every re-render of the page.
+      if (txtKeys && (edit || hasOwnTxt)) {
+        var leaves = root.querySelectorAll('*');
+        for (var n = 0; n < leaves.length; n++) {
+          var lf = leaves[n];
+          if (lf.children.length || lf.hasAttribute('data-kit-bound') || lf.hasAttribute('data-i18n')) continue;
+          if (lf.closest('[data-lang-to],[data-lang]')) continue;
+          var tn = lf.tagName;
+          if (tn === 'SCRIPT' || tn === 'STYLE' || tn === 'OPTION' || tn === 'TEXTAREA' || tn === 'SELECT') continue;
+          var cur = norm(lf.textContent);
+          if (!cur) continue;
+          var mk = lf.getAttribute('data-kit-txt') || '';
+          var ov = null;
+          if (mk) {
+            var o0 = txtKeys[mk];
+            ov = pickText(texts[mk], lang);
+            // the page reused this element for another text: forget the old binding
+            if (!o0 || (cur !== norm(o0[lang]) && cur !== (ov === null ? '' : norm(ov)))) {
+              lf.removeAttribute('data-kit-txt');
+              if (lf.dataset.wbField) lf.removeAttribute('data-wb-field');
+              mk = '';
+              ov = null;
+            }
+          }
+          if (!mk) {
+            mk = origMap[lang][cur] || '';
+            if (!mk) continue;
+            lf.setAttribute('data-kit-txt', mk);
+            ov = pickText(texts[mk], lang);
+          }
+          if (edit && lf.dataset.wbField !== edit + '|kit.t.' + mk) lf.dataset.wbField = edit + '|kit.t.' + mk;
+          if (typing(lf)) continue;
+          if (ov !== null && cur !== norm(ov)) lf.textContent = ov;
         }
       }
 

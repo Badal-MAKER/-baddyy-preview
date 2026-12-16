@@ -1,232 +1,808 @@
 {
-  "version": 1,
-  "texts": [
-    {
-      "k": "sel:h1",
-      "page": "home",
-      "en": "Aurelia Medical Institute",
-      "ru": "Медицинский институт AURELIA"
-    },
-    {
-      "k": "brand.name",
-      "page": "all",
-      "en": "AURELIA MEDICAL",
-      "ru": "AURELIA MEDICAL"
-    },
-    {
-      "k": "brand.tagline",
-      "page": "all",
-      "en": "Institute & Global Health Center",
-      "ru": "Institute & Global Health Center"
-    },
-    {
-      "k": "ui.nav.home",
-      "page": "all",
-      "en": "Care at Aurelia",
-      "ru": "Care at Aurelia"
-    },
-    {
-      "k": "ui.nav.conditions",
-      "page": "all",
-      "en": "Health Library",
-      "ru": "Health Library"
-    },
-    {
-      "k": "ui.nav.specialists",
-      "page": "all",
-      "en": "Specialists",
-      "ru": "Specialists"
-    },
-    {
-      "k": "ui.nav.research",
-      "page": "all",
-      "en": "Research & Trials",
-      "ru": "Research & Trials"
-    },
-    {
-      "k": "ui.nav.locations",
-      "page": "all",
-      "en": "Locations",
-      "ru": "Locations"
-    },
-    {
-      "k": "ui.nav.appointment",
-      "page": "all",
-      "en": "Request Appointment",
-      "ru": "Request Appointment"
-    },
-    {
-      "k": "ui.footer.cardDoctor",
-      "page": "all",
-      "en": "Find a doctor",
-      "ru": "Find a doctor"
-    },
-    {
-      "k": "ui.footer.cardCareers",
-      "page": "all",
-      "en": "Explore research & careers",
-      "ru": "Explore research & careers"
-    },
-    {
-      "k": "ui.footer.cardAppointment",
-      "page": "all",
-      "en": "Request an appointment",
-      "ru": "Request an appointment"
-    },
-    {
-      "k": "brand.mission",
-      "page": "all",
-      "en": "Integrating multidisciplinary clinical practice, precision genomics, and human-centered healing across three European campuses.",
-      "ru": "Integrating multidisciplinary clinical practice, precision genomics, and human-centered healing across three European campuses."
-    },
-    {
-      "k": "ui.footer.hotlineLabel",
-      "page": "all",
-      "en": "24/7 International Intake Desk",
-      "ru": "24/7 International Intake Desk"
-    },
-    {
-      "k": "brand.phone",
-      "page": "all",
-      "en": "+41 44 580 24 00",
-      "ru": "+41 44 580 24 00"
-    },
-    {
-      "k": "ui.footer.patientsTitle",
-      "page": "all",
-      "en": "For Patients",
-      "ru": "For Patients"
-    },
-    {
-      "k": "ui.footer.internationalLink",
-      "page": "all",
-      "en": "International Services",
-      "ru": "International Services"
-    },
-    {
-      "k": "ui.footer.professionalsTitle",
-      "page": "all",
-      "en": "Medical Professionals",
-      "ru": "Medical Professionals"
-    },
-    {
-      "k": "ui.footer.trialsLink",
-      "page": "all",
-      "en": "Clinical Trials",
-      "ru": "Clinical Trials"
-    },
-    {
-      "k": "ui.footer.publicationsLink",
-      "page": "all",
-      "en": "Medical Publications",
-      "ru": "Medical Publications"
-    },
-    {
-      "k": "ui.footer.referLink",
-      "page": "all",
-      "en": "Refer a Patient",
-      "ru": "Refer a Patient"
-    },
-    {
-      "k": "ui.footer.newsletterTitle",
-      "page": "all",
-      "en": "Clinical Updates",
-      "ru": "Clinical Updates"
-    },
-    {
-      "k": "ui.footer.newsletterDesc",
-      "page": "all",
-      "en": "Monthly breakthroughs from Aurelia Research & Education.",
-      "ru": "Monthly breakthroughs from Aurelia Research & Education."
-    },
-    {
-      "k": "ui.footer.subscribeBtn",
-      "page": "all",
-      "en": "Subscribe",
-      "ru": "Subscribe"
-    },
-    {
-      "k": "ui.footer.copyright",
-      "page": "all",
-      "en": "© 2026 Aurelia Medical Institute.",
-      "ru": "© 2026 Aurelia Medical Institute."
-    },
-    {
-      "k": "ui.footer.disclaimer",
-      "page": "all",
-      "en": "Demo template. All names, people, and figures are fictional.",
-      "ru": "Demo template. All names, people, and figures are fictional."
-    }
-  ],
-  "content": {},
-  "photos": [
-    "hero",
-    "campus-zurich",
-    "care-team",
-    "diagnostics",
-    "global-desk",
-    "research-lab"
-  ],
-  "colors": [
-    {
-      "var": "--primary",
-      "value": "#0057B8"
-    },
-    {
-      "var": "--accent",
-      "value": "#0077E6"
-    },
-    {
-      "var": "--bg",
-      "value": "#FFFFFF"
-    },
-    {
-      "var": "--surface-alt",
-      "value": "#F4F7FA"
-    },
-    {
-      "var": "--ink",
-      "value": "#0B1B32"
-    },
-    {
-      "var": "--muted",
-      "value": "#4A5A70"
-    },
-    {
-      "var": "--dark-bg",
-      "value": "#0A2240"
-    }
-  ],
-  "pages": [
-    {
-      "id": "home",
-      "en": "Home",
-      "ru": "Главная"
-    },
-    {
-      "id": "conditions",
-      "en": "Conditions",
-      "ru": "Заболевания"
-    },
-    {
-      "id": "specialists",
-      "en": "Specialists",
-      "ru": "Врачи"
-    },
-    {
-      "id": "research",
-      "en": "Research",
-      "ru": "Исследования"
-    },
-    {
-      "id": "locations",
-      "en": "Campuses",
-      "ru": "Кампусы"
-    },
-    {
-      "id": "appointment",
-      "en": "Appointment",
-      "ru": "Запись"
-    }
-  ]
+ "version": 1,
+ "texts": [
+  {
+   "k": "sel:h1",
+   "page": "home",
+   "en": "Aurelia Medical Institute",
+   "ru": "Медицинский институт AURELIA"
+  },
+  {
+   "k": "brand.name",
+   "page": "all",
+   "en": "AURELIA MEDICAL",
+   "ru": "AURELIA MEDICAL"
+  },
+  {
+   "k": "brand.tagline",
+   "page": "all",
+   "en": "Institute & Global Health Center",
+   "ru": "Institute & Global Health Center"
+  },
+  {
+   "k": "ui.nav.home",
+   "page": "all",
+   "en": "Care at Aurelia",
+   "ru": "Care at Aurelia"
+  },
+  {
+   "k": "ui.nav.conditions",
+   "page": "all",
+   "en": "Health Library",
+   "ru": "Health Library"
+  },
+  {
+   "k": "ui.nav.specialists",
+   "page": "all",
+   "en": "Specialists",
+   "ru": "Specialists"
+  },
+  {
+   "k": "ui.nav.research",
+   "page": "all",
+   "en": "Research & Trials",
+   "ru": "Research & Trials"
+  },
+  {
+   "k": "ui.nav.locations",
+   "page": "all",
+   "en": "Locations",
+   "ru": "Locations"
+  },
+  {
+   "k": "ui.nav.appointment",
+   "page": "all",
+   "en": "Request Appointment",
+   "ru": "Request Appointment"
+  },
+  {
+   "k": "ui.footer.cardDoctor",
+   "page": "all",
+   "en": "Find a doctor",
+   "ru": "Find a doctor"
+  },
+  {
+   "k": "ui.footer.cardCareers",
+   "page": "all",
+   "en": "Explore research & careers",
+   "ru": "Explore research & careers"
+  },
+  {
+   "k": "ui.footer.cardAppointment",
+   "page": "all",
+   "en": "Request an appointment",
+   "ru": "Request an appointment"
+  },
+  {
+   "k": "brand.mission",
+   "page": "all",
+   "en": "Integrating multidisciplinary clinical practice, precision genomics, and human-centered healing across three European campuses.",
+   "ru": "Integrating multidisciplinary clinical practice, precision genomics, and human-centered healing across three European campuses."
+  },
+  {
+   "k": "ui.footer.hotlineLabel",
+   "page": "all",
+   "en": "24/7 International Intake Desk",
+   "ru": "24/7 International Intake Desk"
+  },
+  {
+   "k": "brand.phone",
+   "page": "all",
+   "en": "+41 44 580 24 00",
+   "ru": "+41 44 580 24 00"
+  },
+  {
+   "k": "ui.footer.patientsTitle",
+   "page": "all",
+   "en": "For Patients",
+   "ru": "For Patients"
+  },
+  {
+   "k": "ui.footer.internationalLink",
+   "page": "all",
+   "en": "International Services",
+   "ru": "International Services"
+  },
+  {
+   "k": "ui.footer.professionalsTitle",
+   "page": "all",
+   "en": "Medical Professionals",
+   "ru": "Medical Professionals"
+  },
+  {
+   "k": "ui.footer.trialsLink",
+   "page": "all",
+   "en": "Clinical Trials",
+   "ru": "Clinical Trials"
+  },
+  {
+   "k": "ui.footer.publicationsLink",
+   "page": "all",
+   "en": "Medical Publications",
+   "ru": "Medical Publications"
+  },
+  {
+   "k": "ui.footer.referLink",
+   "page": "all",
+   "en": "Refer a Patient",
+   "ru": "Refer a Patient"
+  },
+  {
+   "k": "ui.footer.newsletterTitle",
+   "page": "all",
+   "en": "Clinical Updates",
+   "ru": "Clinical Updates"
+  },
+  {
+   "k": "ui.footer.newsletterDesc",
+   "page": "all",
+   "en": "Monthly breakthroughs from Aurelia Research & Education.",
+   "ru": "Monthly breakthroughs from Aurelia Research & Education."
+  },
+  {
+   "k": "ui.footer.subscribeBtn",
+   "page": "all",
+   "en": "Subscribe",
+   "ru": "Subscribe"
+  },
+  {
+   "k": "ui.footer.copyright",
+   "page": "all",
+   "en": "© 2026 Aurelia Medical Institute.",
+   "ru": "© 2026 Aurelia Medical Institute."
+  },
+  {
+   "k": "ui.footer.disclaimer",
+   "page": "all",
+   "en": "Demo template. All names, people, and figures are fictional.",
+   "ru": "Demo template. All names, people, and figures are fictional."
+  },
+  {
+   "k": "ui.skipToContent",
+   "page": "all",
+   "en": "Skip to main content",
+   "ru": "Перейти к основному содержанию"
+  },
+  {
+   "k": "txt:World-Leading Multidisciplinary Medicine",
+   "page": "all",
+   "en": "World-Leading Multidisciplinary Medicine",
+   "ru": "Междисциплинарная медицина мирового уровня"
+  },
+  {
+   "k": "txt:Transforming complex care with clarity and compassion.",
+   "page": "all",
+   "en": "Transforming complex care with clarity and compassion.",
+   "ru": "Точная диагностика и лечение сложных заболеваний."
+  },
+  {
+   "k": "txt:A unified board of specialists reviews your complete clinical picture in one place, turning precision diagnostics into a tailored recovery plan.",
+   "page": "all",
+   "en": "A unified board of specialists reviews your complete clinical picture in one place, turning precision diagnostics into a tailored recovery plan.",
+   "ru": "Консилиум профильных экспертов изучает вашу полную клиническую картину в одном месте, превращая высокоточную диагностику в персональный план восстановления."
+  },
+  {
+   "k": "txt:Explore clinical innovation",
+   "page": "all",
+   "en": "Explore clinical innovation",
+   "ru": "Наука и инновации"
+  },
+  {
+   "k": "txt:Diseases & Conditions A–Z",
+   "page": "all",
+   "en": "Diseases & Conditions A–Z",
+   "ru": "Заболевания от А до Я"
+  },
+  {
+   "k": "txt:Care Teams",
+   "page": "all",
+   "en": "Care Teams",
+   "ru": "Консилиум"
+  },
+  {
+   "k": "txt:Find a Specialist",
+   "page": "all",
+   "en": "Find a Specialist",
+   "ru": "Найти специалиста"
+  },
+  {
+   "k": "txt:Campuses & International Desk",
+   "page": "all",
+   "en": "Campuses & International Desk",
+   "ru": "Кампусы и консьерж"
+  },
+  {
+   "k": "txt:Discovery",
+   "page": "all",
+   "en": "Discovery",
+   "ru": "Исследования"
+  },
+  {
+   "k": "txt:Find diseases & conditions",
+   "page": "all",
+   "en": "Find diseases & conditions",
+   "ru": "Поиск заболеваний и протоколов"
+  },
+  {
+   "k": "txt:Search our physician-authored library by keyword or browse by first letter to review symptoms, diagnostics, and treatment protocols.",
+   "page": "all",
+   "en": "Search our physician-authored library by keyword or browse by first letter to review symptoms, diagnostics, and treatment protocols.",
+   "ru": "Введите ключевое слово или выберите букву, чтобы изучить симптомы, стандарты диагностики и современные методы лечения."
+  },
+  {
+   "k": "txt:Browse by first letter",
+   "page": "all",
+   "en": "Browse by first letter",
+   "ru": "Поиск по первой букве"
+  },
+  {
+   "k": "txt:All",
+   "page": "all",
+   "en": "All",
+   "ru": "Все"
+  },
+  {
+   "k": "txt:A",
+   "page": "all",
+   "en": "A",
+   "ru": "А"
+  },
+  {
+   "k": "txt:B",
+   "page": "all",
+   "en": "B",
+   "ru": "В"
+  },
+  {
+   "k": "txt:C",
+   "page": "all",
+   "en": "C",
+   "ru": "Г"
+  },
+  {
+   "k": "txt:G",
+   "page": "all",
+   "en": "G",
+   "ru": "К"
+  },
+  {
+   "k": "txt:H",
+   "page": "all",
+   "en": "H",
+   "ru": "Н"
+  },
+  {
+   "k": "txt:I",
+   "page": "all",
+   "en": "I",
+   "ru": "О"
+  },
+  {
+   "k": "txt:M",
+   "page": "all",
+   "en": "M",
+   "ru": "П"
+  },
+  {
+   "k": "txt:N",
+   "page": "all",
+   "en": "N",
+   "ru": "Р"
+  },
+  {
+   "k": "txt:O",
+   "page": "all",
+   "en": "O",
+   "ru": "С"
+  },
+  {
+   "k": "txt:R",
+   "page": "all",
+   "en": "R",
+   "ru": "Т"
+  },
+  {
+   "k": "txt:S",
+   "page": "all",
+   "en": "S",
+   "ru": "Ф"
+  },
+  {
+   "k": "txt:T",
+   "page": "all",
+   "en": "T",
+   "ru": "Э"
+  },
+  {
+   "k": "txt:Cardiovascular",
+   "page": "all",
+   "en": "Cardiovascular",
+   "ru": "Кардиология и хирургия"
+  },
+  {
+   "k": "txt:Atrial Fibrillation & Complex Arrhythmias",
+   "page": "all",
+   "en": "Atrial Fibrillation & Complex Arrhythmias",
+   "ru": "Аритмии и фибрилляция предсердий"
+  },
+  {
+   "k": "txt:High-density 3D electro-anatomical mapping and pulsed-field catheter ablation.",
+   "page": "all",
+   "en": "High-density 3D electro-anatomical mapping and pulsed-field catheter ablation.",
+   "ru": "3D-электроанатомическое картирование высокой плотности и импульсная катетерная аблация."
+  },
+  {
+   "k": "txt:Neurosciences",
+   "page": "all",
+   "en": "Neurosciences",
+   "ru": "Нейронауки"
+  },
+  {
+   "k": "txt:Brain Aneurysm & Cerebrovascular Care",
+   "page": "all",
+   "en": "Brain Aneurysm & Cerebrovascular Care",
+   "ru": "Аневризма сосудов мозга и нейрохирургия"
+  },
+  {
+   "k": "txt:Endovascular flow diversion and microsurgical clipping guided by intraoperative MRI.",
+   "page": "all",
+   "en": "Endovascular flow diversion and microsurgical clipping guided by intraoperative MRI.",
+   "ru": "Эндоваскулярное перенаправление кровотока и микрохирургия под контролем МРТ."
+  },
+  {
+   "k": "txt:Complex Mitral & Aortic Valve Repair",
+   "page": "all",
+   "en": "Complex Mitral & Aortic Valve Repair",
+   "ru": "Клапанная хирургия и роботизированная пластика"
+  },
+  {
+   "k": "txt:Robotic valve reconstruction and transcatheter valve replacement for rapid recovery.",
+   "page": "all",
+   "en": "Robotic valve reconstruction and transcatheter valve replacement for rapid recovery.",
+   "ru": "Сохранение собственного митрального клапана и транскатетерная имплантация TAVI."
+  },
+  {
+   "k": "txt:Precision Oncology",
+   "page": "all",
+   "en": "Precision Oncology",
+   "ru": "Точная онкология"
+  },
+  {
+   "k": "txt:Genomic Profiling & Targeted Oncology",
+   "page": "all",
+   "en": "Genomic Profiling & Targeted Oncology",
+   "ru": "Геномное профилирование и таргетная онкология"
+  },
+  {
+   "k": "txt:Whole-exome tumor sequencing paired with personalized molecular tumor boards.",
+   "page": "all",
+   "en": "Whole-exome tumor sequencing paired with personalized molecular tumor boards.",
+   "ru": "Полноэкзомное секвенирование опухоли и молекулярный онкоконсилиум."
+  },
+  {
+   "k": "txt:Genomics & Rare",
+   "page": "all",
+   "en": "Genomics & Rare",
+   "ru": "Геномика и редкие болезни"
+  },
+  {
+   "k": "txt:Hereditary & Undiagnosed Rare Conditions",
+   "page": "all",
+   "en": "Hereditary & Undiagnosed Rare Conditions",
+   "ru": "Наследственные и редкие недиагностированные состояния"
+  },
+  {
+   "k": "txt:Comprehensive genomic odyssey resolution for complex multi-system symptoms.",
+   "page": "all",
+   "en": "Comprehensive genomic odyssey resolution for complex multi-system symptoms.",
+   "ru": "Интенсивный диагностический спринт с полногеномным секвенированием."
+  },
+  {
+   "k": "txt:Immunology",
+   "page": "all",
+   "en": "Immunology",
+   "ru": "Иммунология"
+  },
+  {
+   "k": "txt:Refractory Autoimmune & Immune Modulation",
+   "page": "all",
+   "en": "Refractory Autoimmune & Immune Modulation",
+   "ru": "Рефрактерные аутоиммунные заболевания"
+  },
+  {
+   "k": "txt:Precision biologics and cellular reset protocols for severe autoimmune disease.",
+   "page": "all",
+   "en": "Precision biologics and cellular reset protocols for severe autoimmune disease.",
+   "ru": "Таргетные биопрепараты и клеточная перезагрузка иммунного ответа."
+  },
+  {
+   "k": "txt:Neuro-Oncology & Awake Brain Surgery",
+   "page": "all",
+   "en": "Neuro-Oncology & Awake Brain Surgery",
+   "ru": "Нейроонкология и хирургия с пробуждением"
+  },
+  {
+   "k": "txt:Functional tractography mapping and fluorescence-guided tumor resection.",
+   "page": "all",
+   "en": "Functional tractography mapping and fluorescence-guided tumor resection.",
+   "ru": "Функциональная трактография и флуоресцентная резекция с защитой речи."
+  },
+  {
+   "k": "txt:Regenerative Orthopedics",
+   "page": "all",
+   "en": "Regenerative Orthopedics",
+   "ru": "Регенеративная ортопедия"
+  },
+  {
+   "k": "txt:Regenerative Joint & Spine Reconstruction",
+   "page": "all",
+   "en": "Regenerative Joint & Spine Reconstruction",
+   "ru": "Регенеративная ортопедия и хирургия позвоночника"
+  },
+  {
+   "k": "txt:Robotic joint preservation, biologic cartilage repair, and motion-sparing spine surgery.",
+   "page": "all",
+   "en": "Robotic joint preservation, biologic cartilage repair, and motion-sparing spine surgery.",
+   "ru": "Роботизированное сохранение суставов, биоматрицы хряща и эндоскопия позвоночника."
+  },
+  {
+   "k": "txt:Healing Starts Here",
+   "page": "all",
+   "en": "Healing Starts Here",
+   "ru": "Путь к выздоровлению"
+  },
+  {
+   "k": "txt:The right answers, the first time.",
+   "page": "all",
+   "en": "The right answers, the first time.",
+   "ru": "Точный диагноз с первого обращения."
+  },
+  {
+   "k": "txt:Effective treatment begins with an unambiguous diagnosis. At Aurelia Medical, subspecialists across surgery, imaging, pathology, and genetics collaborate on your case before a single intervention is recommended.",
+   "page": "all",
+   "en": "Effective treatment begins with an unambiguous diagnosis. At Aurelia Medical, subspecialists across surgery, imaging, pathology, and genetics collaborate on your case before a single intervention is recommended.",
+   "ru": "Успех лечения зависит от безошибочной диагностики. В «Аурелия Медикал» хирурги, радиологи, патологи и генетики совместно разбирают случай ещё до назначения первой процедуры."
+  },
+  {
+   "k": "txt:First-visit diagnostic clarity",
+   "page": "all",
+   "en": "First-visit diagnostic clarity",
+   "ru": "Точность первичной диагностики"
+  },
+  {
+   "k": "txt:Active clinical studies",
+   "page": "all",
+   "en": "Active clinical studies",
+   "ru": "Активных клинических программ"
+  },
+  {
+   "k": "txt:Countries served annually",
+   "page": "all",
+   "en": "Countries served annually",
+   "ru": "Страны пациентов ежегодно"
+  },
+  {
+   "k": "txt:Meet our specialists",
+   "page": "all",
+   "en": "Meet our specialists",
+   "ru": "Познакомиться с врачами"
+  },
+  {
+   "k": "txt:How international care works",
+   "page": "all",
+   "en": "How international care works",
+   "ru": "Как проходит лечение из-за рубежа"
+  },
+  {
+   "k": "txt:Featured Care Areas",
+   "page": "all",
+   "en": "Featured Care Areas",
+   "ru": "Ключевые направления"
+  },
+  {
+   "k": "txt:We solve the most complex medical challenges.",
+   "page": "all",
+   "en": "We solve the most complex medical challenges.",
+   "ru": "Решаем самые сложные клинические задачи."
+  },
+  {
+   "k": "txt:Every care area combines minimally invasive robotics, AI-assisted imaging with full physician oversight, and dedicated recovery coaching.",
+   "page": "all",
+   "en": "Every care area combines minimally invasive robotics, AI-assisted imaging with full physician oversight, and dedicated recovery coaching.",
+   "ru": "Каждое отделение объединяет роботизированную хирургию, ИИ-аналитику снимков под полным контролем врачей и персональную реабилитацию."
+  },
+  {
+   "k": "txt:Open full Health Library",
+   "page": "all",
+   "en": "Open full Health Library",
+   "ru": "Вся библиотека здоровья"
+  },
+  {
+   "k": "txt:All care areas",
+   "page": "all",
+   "en": "All care areas",
+   "ru": "Все направления"
+  },
+  {
+   "k": "txt:View clinical protocol →",
+   "page": "all",
+   "en": "View clinical protocol →",
+   "ru": "Открыть протокол →"
+  },
+  {
+   "k": "txt:Global Patients",
+   "page": "all",
+   "en": "Global Patients",
+   "ru": "Международным пациентам"
+  },
+  {
+   "k": "txt:World-class care without borders.",
+   "page": "all",
+   "en": "World-class care without borders.",
+   "ru": "Медицина мирового уровня без границ."
+  },
+  {
+   "k": "txt:Our International Patient Concierge coordinates medical records translation, rapid visa invitations, private transfers, and remote pre-arrival video boards in 18 languages.",
+   "page": "all",
+   "en": "Our International Patient Concierge coordinates medical records translation, rapid visa invitations, private transfers, and remote pre-arrival video boards in 18 languages.",
+   "ru": "Служба международного сопровождения организует перевод выписок, визовую поддержку, трансфер и предварительный онлайн-консилиум на 18 языках."
+  },
+  {
+   "k": "txt:Consolidated 3-day diagnostic itinerary tailored before you fly",
+   "page": "all",
+   "en": "Consolidated 3-day diagnostic itinerary tailored before you fly",
+   "ru": "Сжатый 3-дневный диагностический маршрут готов ещё до вашего вылета"
+  },
+  {
+   "k": "txt:Dedicated bilingual medical coordinator and 24/7 clinical liaison",
+   "page": "all",
+   "en": "Dedicated bilingual medical coordinator and 24/7 clinical liaison",
+   "ru": "Персональный медицинский координатор и связь с клиникой 24/7"
+  },
+  {
+   "k": "txt:Transparent bundled cost estimates and direct international insurer billing",
+   "page": "all",
+   "en": "Transparent bundled cost estimates and direct international insurer billing",
+   "ru": "Прозрачная предварительная смета и работа с международными страховками"
+  },
+  {
+   "k": "txt:Seamless digital handoff back to your home physician after discharge",
+   "page": "all",
+   "en": "Seamless digital handoff back to your home physician after discharge",
+   "ru": "Подробная передача рекомендаций вашему лечащему врачу после выписки"
+  },
+  {
+   "k": "txt:Plan an international visit",
+   "page": "all",
+   "en": "Plan an international visit",
+   "ru": "Спланировать визит"
+  },
+  {
+   "k": "txt:Request remote second opinion",
+   "page": "all",
+   "en": "Request remote second opinion",
+   "ru": "Запросить второе мнение"
+  },
+  {
+   "k": "txt:Flagship Campuses",
+   "page": "all",
+   "en": "Flagship Campuses",
+   "ru": "Флагманские кампусы"
+  },
+  {
+   "k": "txt:Designed for calm, precision healing.",
+   "page": "all",
+   "en": "Designed for calm, precision healing.",
+   "ru": "Архитектура, созданная для спокойного восстановления."
+  },
+  {
+   "k": "txt:Each Aurelia campus pairs daylight-rich healing architecture with next-generation surgical suites and biomedical laboratories.",
+   "page": "all",
+   "en": "Each Aurelia campus pairs daylight-rich healing architecture with next-generation surgical suites and biomedical laboratories.",
+   "ru": "Каждый кампус сочетает естественный свет, тихие сады, высокотехнологичные операционные и биомедицинские лаборатории."
+  },
+  {
+   "k": "txt:Explore all campuses",
+   "page": "all",
+   "en": "Explore all campuses",
+   "ru": "Все кампусы и маршруты"
+  },
+  {
+   "k": "txt:Zurich, Switzerland",
+   "page": "all",
+   "en": "Zurich, Switzerland",
+   "ru": "Цюрих, Швейцария"
+  },
+  {
+   "k": "txt:Zurich Alpine Flagship",
+   "page": "all",
+   "en": "Zurich Alpine Flagship",
+   "ru": "Альпийский флагман в Цюрихе"
+  },
+  {
+   "k": "txt:Cardiovascular Surgery, Neurosciences, 7T Imaging, Executive Diagnostics",
+   "page": "all",
+   "en": "Cardiovascular Surgery, Neurosciences, 7T Imaging, Executive Diagnostics",
+   "ru": "Кардиохирургия, нейронауки, МРТ 7 Тесла, превентивная диагностика"
+  },
+  {
+   "k": "txt:420 inpatient suites",
+   "page": "all",
+   "en": "420 inpatient suites",
+   "ru": "420 палат стационара"
+  },
+  {
+   "k": "txt:Book at this campus →",
+   "page": "all",
+   "en": "Book at this campus →",
+   "ru": "Записаться в этот кампус →"
+  },
+  {
+   "k": "txt:Geneva, Switzerland",
+   "page": "all",
+   "en": "Geneva, Switzerland",
+   "ru": "Женева, Швейцария"
+  },
+  {
+   "k": "txt:Geneva Lakefront Center",
+   "page": "all",
+   "en": "Geneva Lakefront Center",
+   "ru": "Женевский озёрный центр"
+  },
+  {
+   "k": "txt:Precision Oncology, Clinical Genomics, International Concierge, Orthopedics",
+   "page": "all",
+   "en": "Precision Oncology, Clinical Genomics, International Concierge, Orthopedics",
+   "ru": "Точная онкология, клиническая геномика, международный консьерж, ортопедия"
+  },
+  {
+   "k": "txt:280 inpatient suites",
+   "page": "all",
+   "en": "280 inpatient suites",
+   "ru": "280 палат стационара"
+  },
+  {
+   "k": "txt:Vienna, Austria",
+   "page": "all",
+   "en": "Vienna, Austria",
+   "ru": "Вена, Австрия"
+  },
+  {
+   "k": "txt:Vienna Translational Hospital",
+   "page": "all",
+   "en": "Vienna Translational Hospital",
+   "ru": "Венский исследовательский госпиталь"
+  },
+  {
+   "k": "txt:Immunology, Clinical Trials Unit, Rare Diseases, Regenerative Medicine",
+   "page": "all",
+   "en": "Immunology, Clinical Trials Unit, Rare Diseases, Regenerative Medicine",
+   "ru": "Иммунология, блок клинических испытаний, редкие болезни, регенеративная медицина"
+  },
+  {
+   "k": "txt:310 inpatient suites",
+   "page": "all",
+   "en": "310 inpatient suites",
+   "ru": "310 палат стационара"
+  },
+  {
+   "k": "txt:From Research to Reality, Faster",
+   "page": "all",
+   "en": "From Research to Reality, Faster",
+   "ru": "От лаборатории к пациенту быстрее"
+  },
+  {
+   "k": "txt:Turning laboratory breakthroughs into bedside care.",
+   "page": "all",
+   "en": "Turning laboratory breakthroughs into bedside care.",
+   "ru": "Превращаем научные открытия в реальное лечение."
+  },
+  {
+   "k": "txt:Patients at Aurelia Medical often gain early access to targeted immunotherapies, genomic diagnostics, and regenerative protocols years before widespread adoption.",
+   "page": "all",
+   "en": "Patients at Aurelia Medical often gain early access to targeted immunotherapies, genomic diagnostics, and regenerative protocols years before widespread adoption.",
+   "ru": "Пациенты «Аурелия Медикал» одними из первых получают доступ к таргетной иммунотерапии, геномной диагностике и регенеративным протоколам."
+  },
+  {
+   "k": "txt:Browse active clinical trials",
+   "page": "all",
+   "en": "Browse active clinical trials",
+   "ru": "Смотреть клинические испытания"
+  },
+  {
+   "k": "txt:Philanthropy & Discovery",
+   "page": "all",
+   "en": "Philanthropy & Discovery",
+   "ru": "Благотворительность и наука"
+  },
+  {
+   "k": "txt:Your gift powers medical breakthroughs.",
+   "page": "all",
+   "en": "Your gift powers medical breakthroughs.",
+   "ru": "Ваш вклад ускоряет медицинские открытия."
+  },
+  {
+   "k": "txt:Donor partnerships accelerate clinical trials, fund rare-disease genomic sequencing, and expand charitable care for patients across the globe.",
+   "page": "all",
+   "en": "Donor partnerships accelerate clinical trials, fund rare-disease genomic sequencing, and expand charitable care for patients across the globe.",
+   "ru": "Партнёрская поддержка финансирует клинические испытания, секвенирование редких заболеваний и программы благотворительной помощи пациентам по всему миру."
+  },
+  {
+   "k": "txt:Advance Research",
+   "page": "all",
+   "en": "Advance Research",
+   "ru": "Поддержать исследования"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "hero",
+  "campus-zurich",
+  "care-team",
+  "diagnostics",
+  "global-desk",
+  "research-lab"
+ ],
+ "colors": [
+  {
+   "var": "--primary",
+   "value": "#0057B8"
+  },
+  {
+   "var": "--accent",
+   "value": "#0077E6"
+  },
+  {
+   "var": "--bg",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--surface-alt",
+   "value": "#F4F7FA"
+  },
+  {
+   "var": "--ink",
+   "value": "#0B1B32"
+  },
+  {
+   "var": "--muted",
+   "value": "#4A5A70"
+  },
+  {
+   "var": "--dark-bg",
+   "value": "#0A2240"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "conditions",
+   "en": "Conditions",
+   "ru": "Заболевания"
+  },
+  {
+   "id": "specialists",
+   "en": "Specialists",
+   "ru": "Врачи"
+  },
+  {
+   "id": "research",
+   "en": "Research",
+   "ru": "Исследования"
+  },
+  {
+   "id": "locations",
+   "en": "Campuses",
+   "ru": "Кампусы"
+  },
+  {
+   "id": "appointment",
+   "en": "Appointment",
+   "ru": "Запись"
+  }
+ ]
 }
