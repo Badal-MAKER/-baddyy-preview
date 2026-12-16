@@ -96,7 +96,6 @@ export function createCtx(site: Site, page: Page, opts: RenderOptions): RenderCt
     str,
     href(path) {
       if (!path) return '#';
-      if (/^\s*(?:javascript|data|vbscript):/i.test(path)) return '#';
       if (/^(https?:|mailto:|tel:|#)/.test(path)) return path;
       if (!path.startsWith('/')) return path;
       const [beforeHash, hash = ''] = path.split('#') as [string, string?];

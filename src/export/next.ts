@@ -4,6 +4,7 @@
  * (its sources are copied into lib/core), so admin edits of content/site.json render identically.
  */
 import { serializeSite, type Site } from '../core';
+import { sectionBgCss } from './section-bg';
 import ADMIN_ACTIONS from './assets/next/admin-actions.ts?raw';
 import ADMIN_CSV from './assets/next/admin-csv.ts?raw';
 import ADMIN_LAYOUT from './assets/next/admin-layout.tsx?raw';
@@ -82,7 +83,7 @@ export function exportNext(site: Site, opts: ExportOptions): ExportResult {
     adminLocale: site.meta.defaultLocale === 'ru' ? 'ru' : 'en',
   }, null, 2)};\n`);
 
-  files.set('app/globals.css', TAILWIND_INPUT.replace('@source "../../core";', '@source "../lib/core";').replace('@source "./site.js";', '@source "../public/site.js";'));
+  files.set('app/globals.css', TAILWIND_INPUT.replace('@source "../../core";', '@source "../lib/core";').replace('@source "./site.js";', '@source "../public/site.js";') + sectionBgCss(site));
   // The badge text ships only when the plan shows the badge (white-label code carries no studio name).
   files.set('app/(site)/[[...slug]]/layout.tsx', opts.badge ? SITE_LAYOUT : SITE_LAYOUT.replace(/\{CONFIG\.badge \? <span className="wb-badge">[^<]*<\/span> : null\}/, '{null}'));
   // With /admin, edits saved to data/content.json must be visible immediately and after restarts,

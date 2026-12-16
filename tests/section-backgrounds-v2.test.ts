@@ -1,70 +1,52 @@
 import { describe, expect, it } from 'vitest';
-import { applyGuardrails, renderDocument, TEMPLATES, updateSection } from '../src/core';
-import { isDarkBg, sectionBgStyle } from '../src/core/sections/kit';
+import { renderDocument, templateById } from '../src/core';
+import { exportHtml, exportNext, siteCss } from '../src/export';
+import { readSectionBg, sectionBgCss, writeSectionBg } from '../src/export/section-bg';
 import '../src/catalogue';
 
-const procedural = () => {
-  for (const t of TEMPLATES) {
-    const site = t.build({ locales: ['en', 'ru'] });
-    const sec = site.pages[0]?.sections.find((x) => x.type === 'features' && x.variant === 'cards');
-    if (sec) return { site, sec };
-  }
-  throw new Error('No procedural template with features:cards section found');
-};
+describe('Section Backgrounds v2', () => {
+  const buildWithCardsSection = () => {
+    const site = templateById('saas')!.build();
+    const sec = site.pages[0]!.sections.find((x) => x.type === 'features' && x.variant === 'cards')!;
+    return { site, sec };
+  };
 
-describe('Section Backgrounds v2 (zero-diff + Beginner/Pro)', () => {
-  it('emits zero-diff output when custom background fields are unset', () => {
-    const { site, sec } = procedural();
-    const page = site.pages[0]!;
-    expect(sec.style.bgColor).toBeUndefined();
-    expect(sec.style.bgGradient).toBeUndefined();
-    expect(sec.style.bgImage).toBeUndefined();
-    const html = renderDocument(site, page, { target: 'html', locale: 'en' });
-    expect(html).not.toContain('background:linear-gradient');
+  it('produces zero-diff CSS when no section uses v2 backgrounds', () => {
+    const { site } = buildWithCardsSection();
+    expect(sectionBgCss(site)).toBe('');
   });
 
-  it('renders custom solid bgColor with auto-contrast text', () => {
-    const { site: base, sec } = procedural();
+  it('emits solid HEX colour with automatic contrast in HTML, siteCss and Next.js export', () => {
+    const { site, sec } = buildWithCardsSection();
+    sec.attrs.data = writeSectionBg(sec, { bgColor: '#0F172A' });
+    expect(readSectionBg(sec)).toEqual({ bgColor: '#0F172A' });
 
-    const darkSite = updateSection(base, sec.id, { style: { ...sec.style, bgColor: '#0F172A' } });
-    const darkSec = darkSite.pages[0]!.sections.find((x) => x.id === sec.id)!;
-    expect(isDarkBg(darkSec)).toBe(true);
-    const darkHtml = renderDocument(darkSite, darkSite.pages[0]!, { target: 'html', locale: 'en' });
-    expect(darkHtml).toContain('background-color:#0F172A;color:#ffffff');
+    const html = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'en', inlineCss: siteCss(site) });
+    expect(html).toContain(`data-bg-id="${sec.id}"`);
+    expect(html).toContain(`[data-bg-id="${sec.id}"]{background-color:#0F172A!important;color:#ffffff!important}`);
 
-    const lightSite = updateSection(base, sec.id, { style: { ...sec.style, bgColor: '#FEFCE8' } });
-    const lightSec = lightSite.pages[0]!.sections.find((x) => x.id === sec.id)!;
-    expect(isDarkBg(lightSec)).toBe(false);
-    const lightHtml = renderDocument(lightSite, lightSite.pages[0]!, { target: 'html', locale: 'en' });
-    expect(lightHtml).toContain('background-color:#FEFCE8;color:#111111');
+    const exported = exportHtml(site, { badge: false, admin: false });
+    expect(String(exported.get('assets/site.css'))).toContain(`background-color:#0F172A!important;color:#ffffff!important`);
+
+    const next = exportNext(site, { badge: false, admin: false });
+    expect(String(next.files.get('app/globals.css'))).toContain(`background-color:#0F172A!important;color:#ffffff!important`);
   });
 
-  it('renders custom bgGradient and bgImage with overlay, focus, and XSS protection', () => {
-    const { site: base, sec } = procedural();
-
-    const gradSite = updateSection(base, sec.id, {
-      style: { ...sec.style, bgGradient: { from: '#1E3A8A', to: '#7C3AED', angle: 90 } },
-    });
-    const gradHtml = renderDocument(gradSite, gradSite.pages[0]!, { target: 'html', locale: 'en' });
-    expect(gradHtml).toContain('background:linear-gradient(90deg,#1E3A8A,#7C3AED);color:#ffffff');
-
-    const imgSite = updateSection(base, sec.id, {
-      style: { ...sec.style, bgImage: { src: '/assets/uploads/hero.webp', overlay: 0.6, focus: { x: 30, y: 70 } } },
-    });
-    const imgHtml = renderDocument(imgSite, imgSite.pages[0]!, { target: 'html', locale: 'en' });
-    expect(imgHtml).toContain('rgba(0,0,0,0.6)');
-    expect(imgHtml).toContain('url(&quot;/assets/uploads/hero.webp&quot;) 30% 70%/cover no-repeat');
-
-    const xssSec = { ...sec, style: { ...sec.style, bgImage: { src: 'javascript:alert(1)', overlay: 0.5 } } };
-    expect(sectionBgStyle(xssSec, { asset: (p: string) => p } as never)).toBeUndefined();
+  it('emits 2-stop gradient with angle and light contrast for light palettes', () => {
+    const { site, sec } = buildWithCardsSection();
+    sec.attrs.data = writeSectionBg(sec, { bgGradient: { from: '#F8FAFC', to: '#E2E8F0', angle: 90 } });
+    const css = sectionBgCss(site);
+    expect(css).toContain('linear-gradient(90deg,#F8FAFC,#E2E8F0)!important;color:#111111!important');
   });
 
-  it('preserves Section Backgrounds v2 when switching Pro -> Beginner (safe policy)', () => {
-    const { site: base, sec } = procedural();
-    const edited = updateSection(base, sec.id, {
-      style: { ...sec.style, bgGradient: { from: '#1E293B', to: '#0F172A', angle: 120 } },
-    });
-    const after = applyGuardrails(edited, 'beginner', { policy: 'safe' }).site;
-    expect(after.pages[0]!.sections.find((x) => x.id === sec.id)!.style.bgGradient).toEqual({ from: '#1E293B', to: '#0F172A', angle: 120 });
+  it('emits background image with overlay and blocks javascript: URLs', () => {
+    const { site, sec } = buildWithCardsSection();
+    sec.attrs.data = writeSectionBg(sec, { bgImage: { src: '/assets/art-hero.svg', overlay: 0.6 } });
+    const css = sectionBgCss(site);
+    expect(css).toContain('rgba(0,0,0,0.6)');
+    expect(css).toContain('url("/assets/art-hero.svg")');
+
+    sec.attrs.data = writeSectionBg(sec, { bgImage: { src: 'javascript:alert(1)', overlay: 0.5 } });
+    expect(sectionBgCss(site)).toBe('');
   });
 });

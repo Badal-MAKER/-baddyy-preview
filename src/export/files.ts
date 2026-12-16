@@ -3,6 +3,7 @@ import {
   artSvg, detailPages, isBuiltinArt, pageFile, pagePath, themeCss, type DetailPage, type Page, type RenderTarget, type Site,
 } from '../core';
 import { TAILWIND_CSS } from './generated/tailwind-css';
+import { sectionBgCss } from './section-bg';
 import SITE_JS from './assets/site.js?raw';
 import TAILWIND_INPUT from './assets/tailwind.input.css.txt?raw';
 import THIRD_PARTY_NOTICES from '../../THIRD_PARTY_NOTICES.txt?raw';
@@ -38,8 +39,8 @@ export function randomHex(bytes: number): string {
   return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
 }
 
-export function siteCss(site: Site): string {
-  return `${themeCss(site.theme)}${TAILWIND_CSS}\n`;
+export function siteCss(site: Site, assetUrl?: (path: string) => string): string {
+  return `${themeCss(site.theme)}${TAILWIND_CSS}\n${sectionBgCss(site, assetUrl)}`;
 }
 
 export { SITE_JS, TAILWIND_INPUT, TAILWIND_CSS, THIRD_PARTY_NOTICES };
