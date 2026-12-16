@@ -223,15 +223,20 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
       return <Field label={label} path={path}>{(id) => <Select id={id} value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)}>{site.forms.map((f) => <option key={f.id}>{f.id}</option>)}</Select>}</Field>;
     case 'link': {
       const l = isObj(value) ? value : { label: {}, href: '' };
+      const hrefVal = typeof l.href === 'string' ? l.href : '';
+      const unsafeHref = /^\s*(?:javascript|data|vbscript):/i.test(hrefVal);
       const pages = site.pages.map((p) => (p.slug ? `/${p.slug}` : '/'));
+      const anchors = site.pages.flatMap((p) => p.sections.map((sec) => sec.attrs.id).filter(Boolean).map((aid) => `#${aid}`));
+      const suggestions = [...new Set([...pages, ...anchors])];
       return (
         <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path} data-wb-label={label}>
           <legend className="px-1 text-xs font-semibold text-slate-300">🔘 {label}</legend>
           <Field label={lang === 'ru' ? 'Текст на кнопке' : 'Button text'} count={{ n: lt(l.label, locale).length, max: 40 }}>{(id) => <Input id={id} value={lt(l.label, locale)} placeholder={lang === 'ru' ? 'Например: Записаться' : 'e.g. Book now'} onChange={(e) => onChange({ ...l, label: { ...(isObj(l.label) ? l.label : {}), [locale]: e.target.value } })} />}</Field>
           <Field label={lang === 'ru' ? 'Куда ведёт' : 'Destination'}>{(id) => (
             <>
-              <Input id={id} list={`${id}-pages`} value={typeof l.href === 'string' ? l.href : ''} onChange={(e) => onChange({ ...l, href: e.target.value })} placeholder="/contact, #section, https://…" />
-              <datalist id={`${id}-pages`}>{pages.map((p) => <option key={p} value={p} />)}</datalist>
+              <Input id={id} list={`${id}-pages`} value={hrefVal} onChange={(e) => onChange({ ...l, href: e.target.value })} placeholder="/contact, #section, https://…, mailto:, tel:" />
+              <datalist id={`${id}-pages`}>{suggestions.map((p) => <option key={p} value={p} />)}</datalist>
+              {unsafeHref ? <p className="mt-1 text-[11px] text-rose-300" role="alert">{lang === 'ru' ? 'Небезопасная ссылка (javascript:/data:) будет заменена на #.' : 'Unsafe link scheme (javascript:/data:) will be replaced with #.'}</p> : null}
             </>
           )}</Field>
           {pro ? <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={l.external === true} onChange={(e) => onChange({ ...l, external: e.target.checked })} />{lang === 'ru' ? 'Открывать в новой вкладке' : 'Open in a new tab'}</label> : null}

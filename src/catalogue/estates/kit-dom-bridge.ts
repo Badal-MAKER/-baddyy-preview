@@ -210,6 +210,35 @@ export const KIT_DOM_BRIDGE = String.raw`/* Universal guarded DOM bridge for Kit
           }
         }
       }
+
+      // 4. Apply safe link href overrides (KIT.links: "sel:<css>" or "href:<original>")
+      var links = KIT.links;
+      if (links && typeof links === 'object') {
+        var lkeys = Object.keys(links);
+        for (var li = 0; li < lkeys.length; li++) {
+          var lk = lkeys[li];
+          var nextHref = links[lk];
+          if (typeof nextHref !== 'string' || !nextHref || /^\s*(?:javascript|data|vbscript):/i.test(nextHref)) continue;
+          if (lk.indexOf('href:') === 0) {
+            var origHref = lk.slice(5);
+            var anchors = root.querySelectorAll('a[href]');
+            for (var ai = 0; ai < anchors.length; ai++) {
+              var a = anchors[ai];
+              var baseHref = a.getAttribute('data-kit-href') || a.getAttribute('href') || '';
+              if (baseHref === origHref) {
+                if (!a.getAttribute('data-kit-href')) a.setAttribute('data-kit-href', baseHref);
+                if (a.getAttribute('href') !== nextHref) a.setAttribute('href', nextHref);
+              }
+            }
+          } else {
+            var lsel = lk.indexOf('sel:') === 0 ? lk.slice(4) : lk;
+            try {
+              var la = root.querySelector(lsel);
+              if (la && la.getAttribute('href') !== nextHref) la.setAttribute('href', nextHref);
+            } catch (e) {}
+          }
+        }
+      }
     } finally {
       busy = false;
       if (obs && root) {
