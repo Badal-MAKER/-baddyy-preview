@@ -18,7 +18,7 @@ export function App() {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center bg-[#0B0B1A] text-white" role="status">
         <img src="./icon.svg" alt="" width={96} height={96} className="h-24 w-24 rounded-3xl shadow-2xl" />
-        <p className="mt-6 text-2xl font-semibold tracking-tight">webstudio Baddyy</p>
+        <p className="mt-6 text-2xl font-semibold tracking-tight">Baddy site builder</p>
         <p className="mt-2 text-sm text-slate-400">{error || '…'}</p>
       </div>
     );

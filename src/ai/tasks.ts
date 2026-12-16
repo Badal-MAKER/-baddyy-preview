@@ -10,7 +10,7 @@ import type { AiClient, ChatMessage } from './client';
 import { extractJson } from './json';
 import { ensurePhotos } from '../catalogue/photo-loader';
 
-const SYSTEM = 'You are the built-in assistant of "webstudio Baddyy", a professional website studio. You write like a senior copywriter and SEO specialist: concrete, factual, no clichés, no exaggerated claims, no emojis. Always answer with a single valid JSON value and nothing else.';
+const SYSTEM = 'You are the built-in assistant of "Baddy site builder", a professional website studio. You write like a senior copywriter and SEO specialist: concrete, factual, no clichés, no exaggerated claims, no emojis. Always answer with a single valid JSON value and nothing else.';
 
 async function askJson(ai: AiClient, prompt: string, signal?: AbortSignal): Promise<unknown> {
   const messages: ChatMessage[] = [{ role: 'system', content: SYSTEM }, { role: 'user', content: prompt }];

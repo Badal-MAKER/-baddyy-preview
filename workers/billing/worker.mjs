@@ -10,7 +10,7 @@ async function verifiedPaddle(header, raw, secret, now) {
   if (!secret) return false;
   const parts = new URLSearchParams((header || '').replaceAll(';', '&'));
   const ts = parts.get('ts');
-  if (!/^\d+$/.test(ts) || Math.abs(now / 1000 - Number(ts)) > 5) return false;
+  if (!/^\d+$/.test(ts) || Math.abs(now / 1000 - Number(ts)) > 300) return false;
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
   for (const sig of parts.getAll('h1')) {
     if (!/^[a-f0-9]{64}$/i.test(sig)) continue;

@@ -19,6 +19,6 @@ for (const [dir, want] of Object.entries(expect)) {
     if (!ok) failed = true;
     console.log(`${ok ? '✓' : '✗'} ${dir}: ${sdk} ${has ? 'present' : 'absent'} (expected ${should ? 'present' : 'absent'})`);
   }
-  if (!js.includes('webstudio Baddyy')) { console.error(`✗ ${dir}: product name missing`); failed = true; }
+  if (!js.includes('Baddy site builder')) { console.error(`✗ ${dir}: product name missing`); failed = true; }
 }
 process.exit(failed ? 1 : 0);

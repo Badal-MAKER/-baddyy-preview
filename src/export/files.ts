@@ -13,7 +13,7 @@ export type FileMap = Map<string, FileContent>;
 export type ExportTarget = 'html' | 'php' | 'next';
 
 export interface ExportOptions {
-  /** Show the "Built with Baddyy" badge (free plan). Decided by entitlements, never by the exporter. */
+  /** Show the "Built with Baddy site builder" badge (free plan). Decided by entitlements, never by the exporter. */
   badge: boolean;
   /** Include /admin (php / next). Decided by entitlements + site.admin.enabled. */
   admin: boolean;
@@ -28,9 +28,9 @@ export interface ExportOptions {
 /** Free-plan badge: plain text (no outbound link to a domain the site owner does not control). */
 /** /admin header brand: the client's (Studio) or the studio default; white-label never falls back to the studio name. */
 export const adminBrandOf = (site: { meta: { name: string } }, opts: ExportOptions): string =>
-  opts.adminBrand || (opts.whiteLabel ? site.meta.name : 'webstudio Baddyy');
+  opts.adminBrand || (opts.whiteLabel ? site.meta.name : 'Baddy site builder');
 
-export const BADGE_HTML = '<span class="wb-badge">Built with Baddyy</span>';
+export const BADGE_HTML = '<span class="wb-badge">Built with Baddy site builder</span>';
 
 export function randomHex(bytes: number): string {
   const b = new Uint8Array(bytes);

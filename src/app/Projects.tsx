@@ -30,7 +30,7 @@ export function Projects() {
     <div className="min-h-dvh bg-slate-950 text-slate-100">
       <header className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur sm:gap-3 sm:px-8" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}>
         <img src="./icon.svg" alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
-        <p className="baddyy-site-name whitespace-nowrap text-base font-bold sm:text-lg">webstudio Baddyy</p>
+        <p className="baddyy-site-name whitespace-nowrap text-base font-bold sm:text-lg">Baddy site builder</p>
         <span className="flex-1" />
         <span className="hidden sm:inline-flex"><Badge tone={ent.active ? 'green' : 'slate'}>{PLANS.find((p) => p.id === ent.plan)?.name[lang]}</Badge></span>
         <Button size="sm" variant="secondary" onClick={() => openPaywall()}>{T('Тарифы', 'Plans')}</Button>

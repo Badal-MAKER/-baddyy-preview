@@ -18,7 +18,7 @@ export async function sendNotices(env, now) {
       if (!s.recipient.includes('@')) continue;
       const date=new Date(s.paid_until).toISOString().slice(0,10);
       const key=['renewal',s.provider,s.subscription_id,s.paid_until,days].join('/');
-      await sendEmail(env,s.recipient,'Your Baddyy annual renewal','Your annual plan renews on '+date+'. Open your account to manage renewal: '+env.ACCOUNT_ORIGIN+'/account',key);
+      await sendEmail(env,s.recipient,'Your Baddy site builder annual renewal','Your annual plan renews on '+date+'. Open your account to manage renewal: '+env.ACCOUNT_ORIGIN+'/account',key);
       await env.DB.prepare('INSERT INTO renewal_notices VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING').bind(s.provider,s.subscription_id,s.paid_until,days,now).run();
     }
   }
@@ -30,7 +30,7 @@ export async function sendNotices(env, now) {
   ]);
   const pending=await env.DB.prepare('SELECT * FROM withdrawals WHERE receipt_sent IS NULL ORDER BY requested_at LIMIT 50').all();
   for(const w of pending.results) {
-    await sendEmail(env,w.email,'Baddyy withdrawal confirmation','We received your withdrawal for transaction '+w.transaction_id+' on '+new Date(w.requested_at).toISOString()+'. Reference: '+w.id+'.','withdrawal/'+w.id);
+    await sendEmail(env,w.email,'Baddy site builder withdrawal confirmation','We received your withdrawal for transaction '+w.transaction_id+' on '+new Date(w.requested_at).toISOString()+'. Reference: '+w.id+'.','withdrawal/'+w.id);
     await env.DB.prepare('UPDATE withdrawals SET receipt_sent=? WHERE id=?').bind(now,w.id).run();
   }
 }

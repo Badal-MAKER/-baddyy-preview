@@ -61,7 +61,7 @@ export const FEATURE_LABELS: Record<Feature, { ru: string; en: string }> = {
   'admin.whiteLabel': { ru: 'White-label админки для клиентов', en: 'White-label admin for clients' },
   'qa.audit': { ru: 'QA-аудит по правилам Google (полный отчёт)', en: 'Google-rules QA audit (full report)' },
   'qa.autofix': { ru: 'Auto-Fix с перепроверкой: title, описания, alt, структура заголовков, битые ссылки, контраст, изображения; что требует вашего решения (домен, контакты) — остаётся в отчёте', en: 'Auto-Fix with re-check: titles, descriptions, alt texts, heading structure, broken links, contrast, images; what needs your decision (domain, contacts) stays in the report' },
-  'branding.remove': { ru: 'Без пометки «Built with Baddyy»', en: 'No "Built with Baddyy" badge' },
+  'branding.remove': { ru: 'Без пометки «Built with Baddy site builder»', en: 'No "Built with Baddy site builder" badge' },
   'publish.wizard': { ru: 'Мастер публикации и домена', en: 'Publishing & domain wizard' },
   'export.zip': { ru: 'Упаковка в ZIP', en: 'ZIP packaging' },
 };

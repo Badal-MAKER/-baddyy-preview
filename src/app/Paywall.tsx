@@ -93,7 +93,7 @@ function OpenPaywall() {
   ];
 
   return (
-    <Modal title={lang === 'ru' ? 'Тарифы webstudio Baddyy' : 'webstudio Baddyy plans'} onClose={closePaywall} wide>
+    <Modal title={lang === 'ru' ? 'Тарифы Baddy site builder' : 'Baddy site builder plans'} onClose={closePaywall} wide>
       {feature ? <p className="mb-4 rounded-lg bg-indigo-500/10 px-4 py-3 text-sm text-indigo-100">{lang === 'ru' ? 'Чтобы открыть' : 'To unlock'}: <strong>{FEATURE_LABELS[feature][lang]}</strong></p> : null}
       <p className="mb-4 text-sm text-slate-300" data-testid="plan-status">{lang === 'ru' ? 'Текущий тариф' : 'Current plan'}: <Badge tone={ent.active ? 'green' : 'slate'}>{PLANS.find((p) => p.id === ent.plan)?.name[lang]}</Badge> <span className="ml-1">{planStatus(ent, lang)}</span></p>
       {mode === 'sandbox' ? <p className="mb-4 rounded-lg bg-amber-500/10 px-4 py-2 text-xs text-amber-200">{R('Тестовая сборка: цены с пометкой (test), покупки только имитируются.', 'Test build: prices marked (test), purchases are only simulated.')}</p> : null}

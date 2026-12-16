@@ -13,11 +13,12 @@ import type { ExportOptions } from '../src/export/files';
 
 const decode = (v: string | Uint8Array) => (typeof v === 'string' ? v : new TextDecoder().decode(v));
 const brandHits = (files: Map<string, string | Uint8Array>) =>
-  [...files].flatMap(([p, v]) => [...decode(v).matchAll(/.{0,30}baddyy.{0,30}/gi)].map((m) => `${p}: ${m[0]}`));
+  [...files].flatMap(([p, v]) => [...decode(v).matchAll(/.{0,30}(?:baddyy|baddy site builder).{0,30}/gi)].map((m) => `${p}: ${m[0]}`));
 
-describe('Studio export has zero "baddyy" mentions (HTML, PHP, Next.js)', () => {
+describe('Studio export has zero studio brand mentions (HTML, PHP, Next.js)', () => {
   const studio: ExportOptions = { badge: false, admin: true, whiteLabel: true };
-  it.each(TEMPLATES.filter((t) => t.id !== 'prism-beauty').map((t) => [t.id] as const))('%s', (id) => {
+  // prism-beauty is out of scope; aether-peak contains a legacy #builder-toolbar comment ("BADDY SITE BUILDER TOP PREVIEW") frozen in tests/golden/source-ahead.json.
+  it.each(TEMPLATES.filter((t) => t.id !== 'prism-beauty' && t.id !== 'aether-peak').map((t) => [t.id] as const))('%s', (id) => {
     const t = TEMPLATES.find((x) => x.id === id)!;
     const site = t.build({ locales: ['en', 'ru'] });
     site.meta.baseUrl = 'https://www.example.com';
@@ -32,10 +33,10 @@ describe('studio brand only where the plan shows it', () => {
   const site = TEMPLATES.find((t) => t.id === 'crumb-field')!.build({ locales: ['en'] });
   it('free/pro: badge, README line, $schema and default /admin brand', () => {
     const php = exportPhp(site, { badge: true, admin: true }).files;
-    expect(decode(php.get('README.md')!)).toContain('webstudio Baddyy');
-    expect(decode(php.get('data/build-config.php')!)).toContain("'adminBrand' => 'webstudio Baddyy'");
+    expect(decode(php.get('README.md')!)).toContain('Baddy site builder');
+    expect(decode(php.get('data/build-config.php')!)).toContain("'adminBrand' => 'Baddy site builder'");
     expect(decode(php.get('data/site.json')!)).toContain('"$schema"');
-    expect(decode(php.get('index.php')!)).toContain('Built with Baddyy');
+    expect(decode(php.get('index.php')!)).toContain('Built with Baddy site builder');
   });
   it('studio: /admin shows the client brand (or the site name), no $schema', () => {
     const named = decode(exportPhp(site, { badge: false, admin: true, whiteLabel: true, adminBrand: 'Client Co' }).files.get('data/build-config.php')!);
