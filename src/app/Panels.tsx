@@ -219,7 +219,7 @@ export function DataPanel() {
             </Select>
           )}</Field>
           <Gate feature="admin.whiteLabel">
-            <Field label={T('Название в админке (white-label)', 'Admin name (white-label)')} hint={T('Показывается клиенту в /admin вместо «webstudio Baddyy».', 'Shown to your client in /admin instead of “webstudio Baddyy”.')}>{(id) => <Input id={id} maxLength={60} value={site.admin.brand} placeholder="Acme CMS" onChange={(e) => update({ ...site, admin: { ...site.admin, brand: e.target.value } })} />}</Field>
+            <Field label={T('Название в админке (white-label)', 'Admin name (white-label)')} hint={T('Показывается клиенту в /admin вместо «Baddy site builder».', 'Shown to your client in /admin instead of “Baddy site builder”.')}>{(id) => <Input id={id} maxLength={60} value={site.admin.brand} placeholder="Acme CMS" onChange={(e) => update({ ...site, admin: { ...site.admin, brand: e.target.value } })} />}</Field>
           </Gate>
           <Field label={T('Хранить бэкапов', 'Backups to keep')}>{(id) => <Input id={id} type="number" min={1} max={200} value={site.admin.backupsKeep} onChange={(e) => update({ ...site, admin: { ...site.admin, backupsKeep: Math.max(1, Math.min(200, Number(e.target.value) || 20)) } })} />}</Field>
           <AdminSchemaButton />
@@ -622,8 +622,8 @@ export function ExportPanel() {
             </div>
           ); })}
         </div>
-        {!ent.can('branding.remove') ? <p className="mt-3 text-[11px] text-slate-500">{T('Бесплатный тариф добавляет пометку «Built with Baddyy». Pro и выше — без пометки.', 'The free plan adds a "Built with Baddyy" badge. Pro and above remove it.')}</p> : null}
-        {site.admin.enabled && !ent.can('admin') ? <p className="mt-1 text-[11px] text-amber-300">{T('/admin включится в экспорт после перехода на Studio.', '/admin is included once you are on Studio.')}</p> : null}
+        {!ent.can('branding.remove') ? <p className="mt-3 text-[11px] text-slate-500">{T('Бесплатный тариф добавляет пометку «Built with Baddy site builder». Pro и выше — без пометки.', 'The free plan adds a "Built with Baddy site builder" badge. Pro and above remove it.')}</p> : null}
+        {site.admin.enabled && !ent.can('admin') ? <p className="mt-1 text-[11px] text-amber-300">{T('/admin включится в экспорт после перехода на Pro.', '/admin is included once you are on Pro.')}</p> : null}
       </Section>
       {lastQa ? <Section title="QA"><p className="text-sm">{lastQa.ready ? <Badge tone="green">✓ 0 {T('ошибок', 'errors')}</Badge> : <Badge tone="amber">{lastQa.errors} {T('ошибок — откройте «Проверка»', 'errors — open QA')}</Badge>}</p></Section> : null}
       {secrets.length ? (

@@ -78,12 +78,13 @@ const EDITOR_JS = `
     showEbar(f);
   }
   var hl = [];
+  function escAttr(v){ var s = String(v); return typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(s) : s.replace(/["\\\\]/g, '\\\\$&'); }
   function highlight(field){
     hl.forEach(function(e){ e.classList.remove('wb-hl'); }); hl = [];
     if (!field) return;
     var list = document.querySelectorAll('[data-wb-field]');
     for (var i = 0; i < list.length; i++) { var k = list[i].getAttribute('data-wb-field'); if (k === field || k.indexOf(field + '.') === 0) hl.push(list[i]); }
-    if (!hl.length) { var sec = document.querySelector('[data-wb-section="' + field.split('|')[0] + '"]'); if (sec) hl.push(sec); }
+    if (!hl.length) { var sec = document.querySelector('[data-wb-section="' + escAttr(field.split('|')[0]) + '"]'); if (sec) hl.push(sec); }
     hl.forEach(function(e){ e.classList.add('wb-hl'); });
     if (hl[0]) { var r = hl[0].getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) hl[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   }
@@ -126,18 +127,19 @@ const EDITOR_JS = `
   });
   var t; window.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(function(){ send({ type: 'scroll', y: scrollY }); }, 80); });
   window.addEventListener('message', function(e){
+    if (e.source !== parent) return;
     var d = e.data || {}; if (!d.wb) return;
     if (d.type === 'scroll') window.scrollTo(0, d.y);
     if (d.type === 'cfg') { cfg = d.cfg || cfg; if (cfg.nobar) { dropBar(); dropEbar(); } }
     if (d.type === 'select') {
       if (sel) sel.classList.remove('wb-selected');
-      sel = d.id ? document.querySelector('[data-wb-section="' + d.id + '"]') : null;
+      sel = d.id ? document.querySelector('[data-wb-section="' + escAttr(d.id) + '"]') : null;
       if (sel) { sel.classList.add('wb-selected'); if (d.reveal) sel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       showBar(d.bar);
     }
     if (d.type === 'hl') highlight(d.field);
     if (d.type === 'flash') {
-      var secs = d.all ? document.querySelectorAll('[data-wb-section]') : (d.ids || []).map(function(id){ return document.querySelector('[data-wb-section="' + id + '"]'); });
+      var secs = d.all ? document.querySelectorAll('[data-wb-section]') : (d.ids || []).map(function(id){ return document.querySelector('[data-wb-section="' + escAttr(id) + '"]'); });
       Array.prototype.forEach.call(secs, function(x){ if (!x) return; x.classList.remove('wb-flash'); void x.offsetWidth; x.classList.add('wb-flash'); setTimeout(function(){ x.classList.remove('wb-flash'); }, 1300); });
       if (!d.all && secs[0]) { var r = secs[0].getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) secs[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     }

@@ -6,7 +6,7 @@ const encoder = new TextEncoder();
 function hex(bytes) { return Array.from(bytes,b => b.toString(16).padStart(2,'0')).join(''); }
 const token = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const digest = async value => hex(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(value))));
-const page = (html, status=200, headers={}) => new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baddyy account</title><main>'+html+'</main></html>',{
+const page = (html, status=200, headers={}) => new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baddy site builder account</title><main>'+html+'</main></html>',{
   status,headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; form-action 'self' https://*.paddle.com; frame-ancestors 'none'; base-uri 'none'",...headers},
 });
 const redirect = (location,headers={}) => new Response(null,{status:303,headers:{Location:location,'Cache-Control':'no-store',...headers}});
@@ -43,7 +43,7 @@ export async function account(request,env) {
       WHERE email_links.requested_at <= excluded.requested_at - 60000`)
       .bind(email,hash,now+600000,now,offer?.plan ?? null,offer?.billing ?? null,channel).run();
     if (result.meta.changes) {
-      try { await sendEmail(env,email,'Sign in to Baddyy','Confirm your sign-in within 10 minutes: '+url.origin+'/account/confirm?token='+code); }
+      try { await sendEmail(env,email,'Sign in to Baddy site builder','Confirm your sign-in within 10 minutes: '+url.origin+'/account/confirm?token='+code); }
       catch { await env.DB.prepare('DELETE FROM email_links WHERE token_hash=?').bind(hash).run(); return page('Email delivery unavailable. Try again later.',503); }
     }
     return page('Check your email for a sign-in link.');
@@ -67,7 +67,7 @@ export async function account(request,env) {
   }
   const cookie = /(?:^|;\s*)__Host-baddyy=([a-f0-9]{64})(?:;|$)/.exec(request.headers.get('Cookie') || '')?.[1];
   const user = cookie && await env.DB.prepare('SELECT a.id,a.email FROM sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=? AND s.expires>?').bind(await digest(cookie),now).first();
-  if (!user) return page('<h1>Sign in to Baddyy</h1>'+['apple','google'].filter(n=>env[n.toUpperCase()+'_CLIENT_ID']).map(n=>'<p><a href="/account/oauth/'+n+esc(intent)+'">Sign in with '+(n==='apple'?'Apple':'Google')+'</a></p>').join('')+'<form method="post" action="/account/email">'+hidden+'<label>Email <input type="email" name="email" required></label><button>Email me a sign-in link</button></form>');
+  if (!user) return page('<h1>Sign in to Baddy site builder</h1>'+['apple','google'].filter(n=>env[n.toUpperCase()+'_CLIENT_ID']).map(n=>'<p><a href="/account/oauth/'+n+esc(intent)+'">Sign in with '+(n==='apple'?'Apple':'Google')+'</a></p>').join('')+'<form method="post" action="/account/email">'+hidden+'<label>Email <input type="email" name="email" required></label><button>Email me a sign-in link</button></form>');
   if (offer?.founder) {
     const lapse = await env.DB.prepare(`SELECT 1 AS lost FROM founder_lapses JOIN subscription_owners USING(provider,subscription_id)
       WHERE account_id=? LIMIT 1`).bind(user.id).first();
@@ -76,7 +76,7 @@ export async function account(request,env) {
   if (url.pathname === '/account/sync' && post) {
     const code=token();
     await env.DB.prepare('INSERT INTO sync_codes VALUES(?,?,?)').bind(await digest(code),user.id,now+300000).run();
-    return page('<h1>Connect your editor</h1><p>Enter this one-time code in Baddyy within five minutes.</p><code>'+code+'</code>');
+    return page('<h1>Connect your editor</h1><p>Enter this one-time code in Baddy site builder within five minutes.</p><code>'+code+'</code>');
   }
   if (url.pathname === '/account/withdraw') {
     const receipts = await env.DB.prepare(`SELECT DISTINCT t.transaction_id,t.paid_at FROM paid_transactions t
@@ -120,5 +120,5 @@ export async function account(request,env) {
   const subs = await listSubscriptions(env,user.id);
   const management = subs.map(s => '<section><h2>'+esc(s.product_id)+'</h2><p>'+esc(s.status)+' · '+esc(s.paid_until ? new Date(s.paid_until).toISOString().slice(0,10) : '')+'</p>'+
     (s.cancel_at_period_end ? '<p>Auto-renewal is off.</p>' : s.provider==='paddle' && s.status==='active' ? '<form method="post" action="/account/cancel"><input type="hidden" name="subscription" value="'+esc(s.subscription_id)+'"><button>Turn off renewal</button></form>' : '')+'</section>').join('');
-  return page('<h1>Baddyy account</h1><p>'+esc(user.email)+'</p>'+management+buy+'<form method="post" action="/account/sync"><button>Connect editor</button></form><p><a href="/account/withdraw">Withdraw from contract</a></p><p><a href="/account/delete">Delete account</a></p>');
+  return page('<h1>Baddy site builder account</h1><p>'+esc(user.email)+'</p>'+management+buy+'<form method="post" action="/account/sync"><button>Connect editor</button></form><p><a href="/account/withdraw">Withdraw from contract</a></p><p><a href="/account/delete">Delete account</a></p>');
 }

@@ -78,7 +78,7 @@ export async function createPlatform(): Promise<Platform> {
       const { value: canShare } = await Share.canShare();
       if (canShare) {
         try {
-          await Share.share({ title: name, text: 'webstudio Baddyy export', files: [written.uri], dialogTitle: 'webstudio Baddyy' });
+          await Share.share({ title: name, text: 'Baddy site builder export', files: [written.uri], dialogTitle: 'Baddy site builder' });
           return { how: 'share', path: written.uri };
         } catch (e) {
           if (/cancel/i.test(String((e as Error)?.message))) return { how: 'cancelled' };

@@ -6,14 +6,29 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
+import { timingSafeEqual } from 'node:crypto';
 import { applyCatalogue, backup, getSite, log, restoreBackup, saveSite, sha256, updateJson, writeJson } from '@/lib/content';
 import { currentUser, endSession, hashPassword, rateLimit, saveUsers, startSession, users, verifyPassword, type Role, type User } from '@/lib/auth';
 import { forwardLead, integrations, LEAD_STATUSES, type Lead } from '@/lib/leads';
 import { CONFIG } from '@/lib/config';
-import type { Site } from '@/lib/core/schema';
+import { isPublicWebhookUrl, type Site } from '@/lib/core/schema';
 
 const s = (fd: FormData, k: string) => { const v = fd.get(k); return typeof v === 'string' ? v.trim() : ''; };
-const ip = async () => ((await headers()).get('x-forwarded-for') ?? 'local').split(',')[0]!.trim();
+const sameHash = (a: string, b: string) => {
+  const ba = Buffer.from(a);
+  const bb = Buffer.from(b);
+  return ba.length === bb.length && timingSafeEqual(ba, bb);
+};
+// Only trust proxy forwarding headers when explicitly behind a reverse proxy (WB_TRUST_PROXY=1);
+// use the rightmost (proxy-appended) XFF entry so clients cannot bypass rate limits by spoofing the left side.
+const ip = async () => {
+  if (process.env.WB_TRUST_PROXY !== '1') return 'local';
+  const h = await headers();
+  const real = h.get('x-real-ip')?.trim();
+  if (real) return real;
+  const xff = (h.get('x-forwarded-for') ?? '').split(',').map((v) => v.trim()).filter(Boolean);
+  return xff.at(-1) ?? 'local';
+};
 
 async function need(role: Role = 'editor'): Promise<User> {
   const u = await currentUser();
@@ -38,7 +53,7 @@ async function commit(site: Site, user: User, action: string, detail = '') {
 export async function setup(fd: FormData) {
   if ((await users()).length) redirect('/admin?p=login');
   if (!rateLimit(`setup:${await ip()}`, 10, 900_000)) redirect('/admin?p=setup&e=rate');
-  if (sha256(s(fd, 'token')) !== CONFIG.setupTokenHash) redirect('/admin?p=setup&e=token');
+  if (!sameHash(sha256(s(fd, 'token')), CONFIG.setupTokenHash)) redirect('/admin?p=setup&e=token');
   if (!/^[a-z0-9._-]{3,40}$/i.test(s(fd, 'login')) || s(fd, 'password').length < 12) redirect('/admin?p=setup&e=input');
   await saveUsers([{ login: s(fd, 'login'), role: 'admin', hash: hashPassword(s(fd, 'password')), created: new Date().toISOString() }]);
   await log(s(fd, 'login'), 'setup', 'admin account created');
@@ -165,7 +180,7 @@ export async function saveIntegrations(fd: FormData) {
   const next = {
     gaId: /^(G-[A-Z0-9]{4,})?$/.test(ga) ? ga : cur.gaId,
     gtmId: /^(GTM-[A-Z0-9]{4,})?$/.test(gtm) ? gtm : cur.gtmId,
-    webhookUrl: !hook || /^https:\/\/\S+$/.test(hook) ? hook : cur.webhookUrl,
+    webhookUrl: !hook || (/^https:\/\/\S+$/.test(hook) && isPublicWebhookUrl(hook)) ? hook : cur.webhookUrl,
     telegramToken: tok === '••••••' ? cur.telegramToken : !tok || /^\d+:[\w-]{20,}$/.test(tok) ? tok : cur.telegramToken,
     telegramChat: /^(-?\d{1,20}|@\w{4,})?$/.test(chat) ? chat : cur.telegramChat,
   };

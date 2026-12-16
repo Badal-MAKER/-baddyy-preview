@@ -6,7 +6,7 @@ interface Storage { get(key: string): Promise<string | null>; set(key: string, v
 
 export class AccountProvider implements BillingProvider {
   id = 'account' as const;
-  label = 'Baddyy account';
+  label = 'Baddy site builder account';
   manageUrl: string;
   constructor(private origin: string, private storage: Storage, private tokenKey = 'account-reader') {
     this.manageUrl = new URL('/account', origin).href;

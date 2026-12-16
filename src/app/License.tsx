@@ -9,7 +9,7 @@ import { billing, openLicense, openPaywall, saveLicenseKey, toast, useApp } from
 import { PRODUCT_SITE } from './product';
 
 const REASONS: Record<Exclude<LicenseResult, { ok: true }>['reason'], { ru: string; en: string }> = {
-  format: { ru: 'Это не похоже на ключ webstudio Baddyy (он начинается с WSB1.).', en: 'This does not look like a webstudio Baddyy key (it starts with WSB1.).' },
+  format: { ru: 'Это не похоже на ключ Baddy site builder (он начинается с WSB1.).', en: 'This does not look like a Baddy site builder key (it starts with WSB1.).' },
   signature: { ru: 'Подпись ключа не прошла проверку — ключ изменён или выпущен не нами.', en: 'The key signature is invalid — the key was altered or not issued by us.' },
   product: { ru: 'Ключ выпущен для другого продукта.', en: 'The key belongs to another product.' },
   expired: { ru: 'Срок действия ключа истёк. Продлите лицензию на сайте.', en: 'The key has expired. Renew your licence on the website.' },

@@ -188,7 +188,7 @@ if ($user && $method === 'POST') {
         $next = [
           'gaId' => preg_match('/^(G-[A-Z0-9]{4,})?$/', $ga) ? $ga : $cur['gaId'],
           'gtmId' => preg_match('/^(GTM-[A-Z0-9]{4,})?$/', $gtm) ? $gtm : $cur['gtmId'],
-          'webhookUrl' => ($hook === '' || preg_match('~^https://\S+$~', $hook)) ? $hook : $cur['webhookUrl'],
+          'webhookUrl' => ($hook === '' || (preg_match('~^https://\S+$~', $hook) && wb_is_safe_webhook_url($hook))) ? $hook : $cur['webhookUrl'],
           'telegramToken' => $tok === '••••••' ? $cur['telegramToken'] : (($tok === '' || preg_match('/^\d+:[\w-]{20,}$/', $tok)) ? $tok : $cur['telegramToken']),
           'telegramChat' => preg_match('/^-?\d{1,20}$|^@\w{4,}$|^$/', $chat) ? $chat : $cur['telegramChat'],
         ];

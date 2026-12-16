@@ -164,7 +164,7 @@ export function exportPhp(site: Site, opts: ExportOptions): ExportResult {
     files.set('admin/index.php', ADMIN_PHP);
   }
   files.set('.htaccess', htaccessPhp(site));
-  files.set('README.md', `# ${site.meta.name} — PHP export\n\n${opts.whiteLabel ? '' : 'Exported by **webstudio Baddyy**. '}Requirements: PHP 8.1+ (pdo_sqlite recommended; without it data is stored in data/store.json), Apache with mod_rewrite (nginx: see the editor's publish wizard).\n\n1. Upload all files to the web root.\n2. Make \`data/\` writable by PHP (\`chmod 750 data\`).\n${opts.admin ? '3. Open https://your-domain/admin/ and enter the one-time setup token shown in the editor after export, then create the administrator.\n' : ''}\nForms are protected by a CSRF token, a honeypot field, a time trap and a rate limit (10 requests/hour/IP). Leads are stored in the database${opts.admin ? ' and listed in /admin' : ''}.\n`);
+  files.set('README.md', `# ${site.meta.name} — PHP export\n\n${opts.whiteLabel ? '' : 'Exported by **Baddy site builder**. '}Requirements: PHP 8.1+ (pdo_sqlite recommended; without it data is stored in data/store.json), Apache with mod_rewrite (nginx: see the editor's publish wizard).\n\n1. Upload all files to the web root.\n2. Make \`data/\` writable by PHP (\`chmod 750 data\`).\n${opts.admin ? '3. Open https://your-domain/admin/ and enter the one-time setup token shown in the editor after export, then create the administrator.\n' : ''}\nForms are protected by a CSRF token, a honeypot field, a time trap and a rate limit (10 requests/hour/IP). Leads are stored in the database${opts.admin ? ' and listed in /admin' : ''}.\n`);
   return {
     files,
     secrets: opts.admin ? [{ label: '/admin setup token', value: setupToken }] : [],

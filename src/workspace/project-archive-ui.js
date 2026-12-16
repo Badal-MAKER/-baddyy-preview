@@ -4,7 +4,7 @@ import { ProjectArchiveError, readProjectArchive } from './project-archive.js';
 const messages = {
   ru: {
     button: 'Импорт проекта', working: 'Читаем файл…',
-    invalid: 'Не удалось прочитать ZIP. Проверьте, что это целый архив Baddyy.',
+    invalid: 'Не удалось прочитать ZIP. Проверьте, что это целый архив Baddy site builder.',
     missing: 'В архиве нет редактируемого site.json.',
     ambiguous: 'В архиве несколько файлов проекта. Импортируйте нужный site.json отдельно.',
     size: 'ZIP должен быть не больше 64 МБ, а site.json — не больше 8 МБ.',
@@ -12,7 +12,7 @@ const messages = {
   },
   en: {
     button: 'Import project', working: 'Reading file…',
-    invalid: 'Could not read the ZIP. Check that it is a complete Baddyy archive.',
+    invalid: 'Could not read the ZIP. Check that it is a complete Baddy site builder archive.',
     missing: 'No editable site.json was found in the archive.',
     ambiguous: 'The ZIP contains several project files. Import the intended site.json separately.',
     size: 'The ZIP must be at most 64 MB and site.json at most 8 MB.',

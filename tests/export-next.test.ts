@@ -71,7 +71,7 @@ describe.runIf(RUN)('Next.js export (real build)', () => {
   }, 900_000);
 
   it('serves pages, SEO routes, lead API and admin', async () => {
-    server = spawn('npx', ['next', 'start', '-p', String(port), '-H', '127.0.0.1'], { cwd: dir, stdio: 'ignore', detached: true, env: { ...process.env, NODE_ENV: 'production', WB_INSECURE_COOKIES: '1' } });
+    server = spawn('npx', ['next', 'start', '-p', String(port), '-H', '127.0.0.1'], { cwd: dir, stdio: 'ignore', detached: true, env: { ...process.env, NODE_ENV: 'production', WB_INSECURE_COOKIES: '1', WB_TRUST_PROXY: '1' } });
     for (let i = 0; i < 100; i++) { try { await fetch(base + '/'); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
     const home = await (await fetch(base + '/')).text();
     expect(home).toContain('<h1');

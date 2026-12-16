@@ -2,7 +2,7 @@
 export type UiLang = 'ru' | 'en';
 
 const D = {
-  appName: { ru: 'webstudio Baddyy', en: 'webstudio Baddyy' },
+  appName: { ru: 'Baddy site builder', en: 'Baddy site builder' },
   tagline: { ru: 'Сайты уровня Senior — офлайн', en: 'Senior-grade websites, offline' },
   projects: { ru: 'Проекты', en: 'Projects' },
   newProject: { ru: 'Новый проект', en: 'New project' },

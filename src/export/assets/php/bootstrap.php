@@ -459,23 +459,95 @@ function wb_analytics_body(): string {
   return preg_match('/^GTM-[A-Z0-9]{4,}$/', $id) ? '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' . $id . '" height="0" width="0" style="display:none;visibility:hidden" title="GTM"></iframe></noscript>' : '';
 }
 
+/** True only when $ip is a public routable IPv4 or IPv6 address (blocks private, loopback, link-local, CGNAT, multicast, reserved). */
+function wb_is_public_ip(string $ip): bool {
+  $ip = trim($ip, " \t\n\r\0\x0B[]");
+  if (($pos = strpos($ip, '%')) !== false) $ip = substr($ip, 0, $pos);
+  if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) return false;
+  $bin = @inet_pton($ip);
+  if ($bin === false) return false;
+  if (strlen($bin) === 4) {
+    $a = ord($bin[0]); $b = ord($bin[1]); $c = ord($bin[2]);
+    if ($a === 0 || $a === 10 || $a === 127 || $a >= 224) return false;
+    if ($a === 100 && $b >= 64 && $b <= 127) return false; // CGNAT 100.64.0.0/10
+    if ($a === 169 && $b === 254) return false; // link-local / metadata
+    if ($a === 172 && $b >= 16 && $b <= 31) return false;
+    if ($a === 192 && ($b === 168 || ($b === 0 && ($c === 0 || $c === 2)))) return false;
+    if ($a === 198 && ($b === 18 || $b === 19 || ($b === 51 && $c === 100))) return false;
+    if ($a === 203 && $b === 0 && $c === 113) return false;
+    return true;
+  }
+  if (strlen($bin) === 16) {
+    // IPv4-mapped IPv6 ::ffff:0:0/96
+    if (substr($bin, 0, 12) === "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff") {
+      $v4 = @inet_ntop(substr($bin, 12, 4));
+      return $v4 !== false && wb_is_public_ip($v4);
+    }
+    $b0 = ord($bin[0]); $b1 = ord($bin[1]);
+    if ($bin === str_repeat("\x00", 16) || $bin === str_repeat("\x00", 15) . "\x01") return false; // :: and ::1
+    if (($b0 & 0xfe) === 0xfc) return false; // fc00::/7 ULA
+    if ($b0 === 0xfe && ($b1 & 0xc0) === 0x80) return false; // fe80::/10 link-local
+    if ($b0 === 0xfe && ($b1 & 0xc0) === 0xc0) return false; // fec0::/10 site-local
+    if ($b0 === 0xff) return false; // ff00::/8 multicast
+    if ($b0 === 0x01 && $b1 === 0x00 && substr($bin, 2, 6) === "\x00\x00\x00\x00\x00\x00") return false; // 100::/64
+    if ($b0 === 0x20 && $b1 === 0x01 && ord($bin[2]) === 0x0d && ord($bin[3]) === 0xb8) return false; // 2001:db8::/32
+    if (substr($bin, 0, 12) === "\x00\x64\xff\x9b\x00\x00\x00\x00\x00\x00\x00\x00") return false; // 64:ff9b::/96 NAT64
+    return true;
+  }
+  return false;
+}
+
+/** Verifies a webhook URL is HTTPS, non-local, and resolves exclusively to public IP addresses. */
+function wb_is_safe_webhook_url(string $url): bool {
+  $p = parse_url($url);
+  if (!is_array($p) || ($p['scheme'] ?? '') !== 'https' || empty($p['host']) || isset($p['user']) || isset($p['pass'])) return false;
+  $host = rtrim(strtolower((string)$p['host']), '.');
+  if ($host === '' || $host === 'localhost' || str_ends_with($host, '.localhost') || str_ends_with($host, '.local') || str_ends_with($host, '.internal')) return false;
+  $bare = trim($host, '[]');
+  if (filter_var($bare, FILTER_VALIDATE_IP) !== false) return wb_is_public_ip($bare);
+  $ips = [];
+  if (function_exists('dns_get_record')) {
+    $a = @dns_get_record($bare, DNS_A);
+    if (is_array($a)) foreach ($a as $rec) if (!empty($rec['ip'])) $ips[] = $rec['ip'];
+    $aaaa = @dns_get_record($bare, DNS_AAAA);
+    if (is_array($aaaa)) foreach ($aaaa as $rec) if (!empty($rec['ipv6'])) $ips[] = $rec['ipv6'];
+  }
+  if (!$ips) {
+    $v4 = @gethostbynamel($bare);
+    if (is_array($v4)) $ips = $v4;
+  }
+  if (!$ips) return false;
+  foreach ($ips as $ip) if (!wb_is_public_ip($ip)) return false;
+  return true;
+}
+
 /** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel. */
 function wb_forward_lead(string $form, array $data): array {
   $i = wb_integrations();
   $res = ['telegram' => 'off', 'webhook' => 'off'];
   $data = array_filter($data, fn($k) => !str_starts_with((string)$k, '_'), ARRAY_FILTER_USE_KEY);
   $text = '📩 ' . wb_config('name') . ' — ' . $form . "\n" . implode("\n", array_map(fn($k, $v) => $k . ': ' . $v, array_keys($data), $data));
-  $post = function (string $url, string $body, string $type) {
-    $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: $type\r\n", 'content' => $body, 'timeout' => 5, 'ignore_errors' => true]]);
+  $post = function (string $url, string $body, string $type): bool {
+    $ctx = stream_context_create(['http' => [
+      'method' => 'POST',
+      'header' => "Content-Type: $type\r\n",
+      'content' => $body,
+      'timeout' => 5,
+      'follow_location' => 0,
+      'max_redirects' => 0,
+      'ignore_errors' => true,
+    ]]);
+    $http_response_header = [];
     $r = @file_get_contents($url, false, $ctx);
-    return $r !== false;
+    if ($r === false || empty($http_response_header[0])) return false;
+    return (bool)preg_match('#^HTTP/\S+\s+2\d\d\b#', $http_response_header[0]);
   };
   if ($i['telegramToken'] !== '' || $i['telegramChat'] !== '') $res['telegram'] = 'failed';
   if ($i['telegramToken'] !== '' && $i['telegramChat'] !== '' && preg_match('/^\d+:[\w-]{20,}$/', $i['telegramToken'])) {
     $res['telegram'] = $post('https://api.telegram.org/bot' . $i['telegramToken'] . '/sendMessage', http_build_query(['chat_id' => $i['telegramChat'], 'text' => mb_substr($text, 0, 4000)]), 'application/x-www-form-urlencoded') ? 'ok' : 'failed';
   }
   if ($i['webhookUrl'] !== '') $res['webhook'] = 'failed';
-  if (preg_match('~^https://~', $i['webhookUrl'])) {
+  if (preg_match('~^https://\S+$~', $i['webhookUrl']) && wb_is_safe_webhook_url($i['webhookUrl'])) {
     $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json') ? 'ok' : 'failed';
   }
   return $res;
