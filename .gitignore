@@ -1,0 +1,4 @@
+# CI/smoke debug artifacts and temporary build outputs
+output/
+/baddyy-html-example.zip
+node_modules/

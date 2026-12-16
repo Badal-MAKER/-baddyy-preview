@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const results=[];
 const fs=require('node:fs');
+fs.mkdirSync('output',{recursive:true});
 const root=process.env.LUXURY_ROOT||'.';
 const {installLuxuryTemplates}=await import('../assets/luxury/register.js');
 const library=await import('../assets/library-BmaWqP7l.js');

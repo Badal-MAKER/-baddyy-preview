@@ -6,6 +6,9 @@ on:
       - .github/workflows/baddyy-server-export-check.yml
       - checks/server-export-smoke.mjs
       - assets/Editor-DXPfCzpz.js
+      - assets/index-*.js
+      - assets/core-*.js
+      - assets/build-*.js
       - assets/export-passport.js
       - assets/php-export/**
       - assets/sprint/**
