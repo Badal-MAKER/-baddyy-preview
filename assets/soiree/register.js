@@ -1,6 +1,7 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
 import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+import {onCatalogueChange} from '../luxury/dom-observer.js';
 // The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
 const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 import {l as leadClient} from '../lead-client-C2lMs7fM.js';
@@ -81,7 +82,7 @@ function editorBridge(config){
   const selector=f.file?'img[data-soiree-file$="'+f.file.split('/').pop()+'"]':f.id==='heroTitle'?'[data-baddy-edit="hero-title"]':'[data-i18n="'+f.id+'"]';
   for(const el of root.querySelectorAll(selector)){el.dataset.wbField=config.section+'|'+f.key;el.dataset.wbSection=config.section;}
  }};
- new MutationObserver(apply).observe(root,{childList:true,subtree:true});apply();
+ let queued=false,busy=false;const run=()=>{queued=false;if(busy)return;busy=true;try{apply();}finally{busy=false;}};new MutationObserver(()=>{if(!busy&&!queued){queued=true;queueMicrotask(run);}}).observe(root,{childList:true,subtree:true});run();
 }
 export function installSoireeCovers(){
  const update=()=>{const lang=document.documentElement.lang.startsWith('ru')?'ru':'en';for(const card of document.querySelectorAll('.baddyy-template-card')){
@@ -90,7 +91,7 @@ export function installSoireeCovers(){
   const src='./soiree-atelier/previews/card-'+lang+'.webp?v=c1';if(image.getAttribute('src')!==src)image.setAttribute('src',src);
   image.removeAttribute('srcset');image.width=1440;image.height=900;image.loading='lazy';image.decoding='async';image.alt=(lang==='ru'?'Главная страница: ':'Homepage: ')+'SOIRÉE // ATELIER';
  }};
- new MutationObserver(update).observe(document.body,{childList:true,subtree:true});new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();
+ onCatalogueChange(update);
 }
 
 function soireeForms(){

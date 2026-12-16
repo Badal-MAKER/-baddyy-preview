@@ -61,4 +61,6 @@ export const objectTheme=`
  .object-mobile .fs-home-copy h1{font-size:clamp(2.7rem,12vw,5rem)}
  .object-mobile .om-hero-caption{flex-direction:column;font-size:.85rem}
 }
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 `;

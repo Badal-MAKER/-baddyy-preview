@@ -2,6 +2,7 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
 import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+import {onCatalogueChange} from '../luxury/dom-observer.js';
 // The demo references these files by URL instead of inlining their bytes again (catalogue/asset-sources).
 const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const id='forma-atelier',json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
@@ -76,8 +77,9 @@ function formaBridge(config){
   const labels=lang==='ru'?{language:'Переключить язык',cart:'Открыть корзину',menu:'Открыть меню'}:{language:'Switch language',cart:'Open shopping bag',menu:'Open menu'};
   for(const [action,label]of Object.entries(labels)){const element=root.querySelector('[data-action="'+action+'"]');if(element&&element.getAttribute('aria-label')!==label)element.setAttribute('aria-label',label);}
  };
- new MutationObserver(apply).observe(root,{subtree:true,childList:true,characterData:true});
- new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['lang']});queueMicrotask(apply);
+ let queued=false,busy=false;
+ const run=()=>{queued=false;if(busy)return;busy=true;try{apply();}finally{busy=false;}};
+ new MutationObserver(()=>{if(!busy&&!queued){queued=true;queueMicrotask(run);}}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['lang']});queueMicrotask(run);
 }
 export function installFormaCovers(){
  const update=()=>{
@@ -89,5 +91,5 @@ export function installFormaCovers(){
    image.dataset.formaHomepage=lang;image.width=1440;image.height=900;image.loading='lazy';image.decoding='async';image.alt=(lang==='ru'?'Главная страница: ':'Demo homepage: ')+'FORMA';image.style.objectFit='contain';image.style.background='#1B1E18';
   }
  };
- new MutationObserver(update).observe(document.body,{subtree:true,childList:true});new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();
+ onCatalogueChange(update);
 }

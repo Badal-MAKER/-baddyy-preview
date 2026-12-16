@@ -1,6 +1,7 @@
 import {S as SECTIONS,B as BOUND,R as RENDERERS,b as buildTemplate,h,r as raw} from '../catalogue-variants-C3NDyviM.js';
 import {T as templates} from '../library-BmaWqP7l.js';
 import {b as registerResource,s as rememberSource} from '../photo-loader-CGKfTwtA.js';
+import {onCatalogueChange} from '../luxury/dom-observer.js';
 // The demo references these files by URL instead of inlining their bytes again (core/render/asset-sources).
 const remember=(data,url)=>{if(typeof rememberSource==='function')rememberSource(data,url);return data;};
 const id='nova-pulse-landing';
@@ -63,9 +64,12 @@ function previewBridge(config){
    else{const value=typeof edit==='string'?edit:edit[lang]??edit.en;if(typeof value==='string'&&element.textContent!==value)element.textContent=value;}
   }}
  };
- new MutationObserver(apply).observe(root,{childList:true,subtree:true,characterData:true});
- new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- queueMicrotask(apply);
+ let queued=false,busy=false;
+ const run=()=>{queued=false;if(busy)return;busy=true;try{apply();}finally{busy=false;}};
+ const schedule=()=>{if(!busy&&!queued){queued=true;queueMicrotask(run);}};
+ new MutationObserver(schedule).observe(root,{childList:true,subtree:true,characterData:true});
+ new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ queueMicrotask(run);
 }
 export function installNovaCovers(){
  const update=()=>{
@@ -78,6 +82,5 @@ export function installNovaCovers(){
    image.dataset.novaHomepage=lang;image.width=720;image.height=360;image.loading='lazy';image.decoding='async';image.alt=(lang==='ru'?'Главная страница: ':'Demo homepage: ')+'NOVA PULSE';
   }
  };
- new MutationObserver(update).observe(document.body,{childList:true,subtree:true});
- new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();
+ onCatalogueChange(update);
 }

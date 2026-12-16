@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
-import * as core from '../assets/build-B4GlgMdh.js';
+import * as core from '../assets/build-DHDGr8E3.js';
 const root=new URL('../valmont-palace/',import.meta.url),html=await fs.readFile(new URL('index.html',root),'utf8');
 const data=JSON.parse(await fs.readFile(new URL('../assets/valmont/preview-data.json',import.meta.url),'utf8'));
 assert.equal(data.html,html);assert.equal(data.manifest.category,'realestate');assert.equal(data.manifest.slug,'valmont-palace');
@@ -24,5 +24,5 @@ if(!process.env.VALMONT_PREVIEW_ONLY){
  site.pages[0].sections[0].props.valmont_heroTitle={en:'Edited palace',ru:'Изменённая резиденция'};assert.match(render(site,'en',false),/Edited palace/);
  site.pages[0].sections[0].props.valmont_hero_image={src:'/assets/valmont-palace/images/spa-pool.jpg',alt:{en:'Edited image',ru:'Изменённое фото'}};assert.match(render(site,'ru',false),/alt="Изменённое фото"/);
 }
-const loader=await import('../assets/photo-loader-CON8QkIw.js'),calls=[];loader.d('valmont-palace',async()=>calls.push('valmont-palace'));loader.d('unrelated',async()=>calls.push('unrelated'));await loader.e('valmont-palace');assert.deepEqual(calls,['valmont-palace']);
+const loader=await import('../assets/hooks-api-De9cpMza.js'),calls=[];loader.registerTemplateResource('valmont-palace',async()=>calls.push('valmont-palace'));loader.registerTemplateResource('unrelated',async()=>calls.push('unrelated'));await loader.ensurePhotos('valmont-palace');assert.deepEqual(calls,['valmont-palace']);
 console.log('VALMONT: seven routes, native category/schema, edit-map, '+data.fields.length+' editor fields, metadata-only preview, isolated loader, local assets, forms and EN/RU verified.');

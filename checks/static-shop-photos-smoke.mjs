@@ -169,7 +169,7 @@ try{
   const editor=await imageHealth(frame);
   assert.ok(editor.every(image=>image.embedded&&image.width>0),'Editor photos must load');
   const site=await page.evaluate(async id=>{
-   const {g:getState}=await import('/assets/store-BrlRHSEv.js');
+   const {g:getState}=await import('/assets/compat/store-BrlRHSEv.js');
    const prefix='/assets/img/'+id+'-';
    const assets=getState().site.assets.filter(asset=>asset.path.startsWith(prefix));
    return {assets:await Promise.all(assets.map(async asset=>{

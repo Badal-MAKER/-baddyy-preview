@@ -10,8 +10,7 @@ import {installForma,installFormaCovers} from '../forma/register-v2.js?v=light-1
 import {installNovaPulse,installNovaCovers} from '../nova/register.js?v=light-1';
 import {installLuxuryTemplates} from './register.js?v=4';
 import {installStaticShopPhotos} from '../static-shop-photo-install-v5.js?v=lang-1';
-import {prioritizeRecentTemplates} from '../catalogue-2026/recent-templates.js';
-import {T as templates} from '../library-BmaWqP7l.js';
+import {onCatalogueChange} from './dom-observer.js';
 installSoiree();
 installChroma();
 installValmont();
@@ -22,7 +21,6 @@ installLuxuryTemplates();
 installNovaPulse();
 installNovaCovers();
 installStaticShopPhotos();
-prioritizeRecentTemplates(templates);
 installForma();
 installFormaCovers();
 installBotanical();
@@ -48,6 +46,4 @@ const mountCovers=()=>{
   img.sizes='(max-width: 599px) 90vw, (max-width: 999px) 45vw, 360px';
  }
 };
-new MutationObserver(mountCovers).observe(document.body,{childList:true,subtree:true});
-new MutationObserver(mountCovers).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-mountCovers();
+onCatalogueChange(mountCovers);

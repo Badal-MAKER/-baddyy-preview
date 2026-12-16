@@ -55,4 +55,6 @@ export const sprintCSS = `
  .sprint-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sprint .sprint-mobile-basket{display:block;position:sticky;bottom:max(8px,env(safe-area-inset-bottom));width:100%;margin-top:12px;z-index:1}
 }
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 `;
