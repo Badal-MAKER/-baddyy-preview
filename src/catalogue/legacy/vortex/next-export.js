@@ -4,6 +4,7 @@ import { ru } from './dict.js';
 import { studioCSS } from './styles.js';
 import { studioScript } from './template.js';
 import { withLeadClient } from '../../lead-script';
+import { legacyThemeBridgeCss } from '../theme-bridge.js';
 
 export function addVortexToNext(files,site) {
   const variants = ['vortex-labs'];
@@ -18,6 +19,7 @@ export function addVortexToNext(files,site) {
   files.set('lib/core/sections/vortex.mjs',"import { h, raw } from '../render/vnode';\n"+renderer.toString()+
     "\nexport const renderVortex = renderer(h, raw, "+JSON.stringify(markup)+", '', '', "+JSON.stringify(ru)+");\n");
   files.set('lib/core/sections/vortex.d.mts',"import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function renderVortex(section: Section, context: RenderCtx): VNode;\n");
-  files.set('app/globals.css',files.get('app/globals.css')+'\n'+studioCSS);
+  const themeOverride = legacyThemeBridgeCss('vortex-labs', site.theme);
+  files.set('app/globals.css',files.get('app/globals.css')+'\n'+studioCSS+(themeOverride?'\n'+themeOverride:''));
   files.set('public/site.js',files.get('public/site.js')+'\n;'+withLeadClient(studioScript)+'\n');
 }

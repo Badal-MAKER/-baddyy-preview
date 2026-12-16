@@ -9,4 +9,5 @@ it('names only templates that exist in the catalogue', () => {
   expect([...PREVIEW_ONLY_TEMPLATES].filter((id) => !ids.has(id))).toEqual([]);
   expect([...PREVIEW_ONLY_TEMPLATES].filter((id) => !OWN_DESIGN.has(id))).toEqual([]);
   expect(PREVIEW_ONLY_TEMPLATES.size).toBe(0);
+  expect(OWN_DESIGN.size).toBe(0);
 });

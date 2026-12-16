@@ -3,6 +3,7 @@ import { renderer } from './render.js';
 import { markupEn } from './defaults.js';
 import { studioCSS } from './styles.js';
 import { studioScript } from './template.js';
+import { legacyThemeBridgeCss } from '../theme-bridge.js';
 
 export function addOrbitToNext(files,site) {
   const variants = ['orbit-pulse-explorer'];
@@ -17,6 +18,7 @@ export function addOrbitToNext(files,site) {
   files.set('lib/core/sections/orbit-pulse.mjs',"import { h, raw } from '../render/vnode';\n"+renderer.toString()+
     "\nexport const renderOrbit = renderer(h, raw, "+JSON.stringify(markup)+", '', '', "+JSON.stringify(markupEn)+");\n");
   files.set('lib/core/sections/orbit-pulse.d.mts',"import type { Section } from '../schema';\nimport type { RenderCtx } from '../render/context';\nimport type { VNode } from '../render/vnode';\nexport function renderOrbit(section: Section, context: RenderCtx): VNode;\n");
-  files.set('app/globals.css',files.get('app/globals.css')+'\n'+studioCSS);
+  const themeOverride = legacyThemeBridgeCss('orbit-pulse-explorer', site.theme);
+  files.set('app/globals.css',files.get('app/globals.css')+'\n'+studioCSS+(themeOverride?'\n'+themeOverride:''));
   files.set('public/site.js',files.get('public/site.js')+'\n;'+studioScript+'\n');
 }

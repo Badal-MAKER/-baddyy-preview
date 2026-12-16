@@ -14,6 +14,15 @@ const FONT_STACKS = {
 };
 
 const PAPER_FONTS = { heading: 'system-serif', body: 'system-sans' };
+const PAPER_COLORS = {
+  primary: '#1c1a17',
+  secondary: '#7a3324',
+  accent: '#9a4422',
+  background: '#faf7f0',
+  surface: '#f0eadf',
+  text: '#1c1a17',
+  muted: '#5a5348',
+};
 
 export const LEGACY_STORE_DEFAULTS = {
   'field-standard': {
@@ -62,6 +71,18 @@ export const LEGACY_STORE_DEFAULTS = {
       secondary: '#e2c5fd',
       accent: '#02cfcd',
     },
+    fonts: PAPER_FONTS,
+  },
+  'pop-arcade-studio': {
+    colors: PAPER_COLORS,
+    fonts: PAPER_FONTS,
+  },
+  'orbit-pulse-explorer': {
+    colors: PAPER_COLORS,
+    fonts: PAPER_FONTS,
+  },
+  'vortex-labs': {
+    colors: PAPER_COLORS,
     fonts: PAPER_FONTS,
   },
 };
@@ -138,7 +159,10 @@ export function legacyThemeBridgeCss(id, theme) {
 
   const onPrimary = onColor(c.primary);
   const onSecondary = onColor(c.secondary);
+  const onAccent = onColor(c.accent);
   const onSurface = onColor(c.surface);
+  const onBg = onColor(c.background);
+  const onText = onColor(c.text);
   const rules = [];
 
   if (colorsChanged) {
@@ -189,18 +213,67 @@ export function legacyThemeBridgeCss(id, theme) {
         `.prism-beauty .pb-hero-copy p,.prism-beauty .pb-title p,.prism-beauty .pb-card-copy small{color:${c.muted}}`,
         `.prism-beauty .pb-tag{color:${onSecondary}}`,
       );
+    } else if (id === 'pop-arcade-studio') {
+      const darkConsole = shade(c.text, luminance(c.text) < 0.2 ? 0.08 : -0.75);
+      rules.push(
+        `.pop-arcade{--pop-yellow:${c.primary};--pop-cyan:${c.accent};--pop-pink:${c.secondary};--pop-ink:${c.text};--pop-paper:${c.background};background:radial-gradient(color-mix(in srgb,${c.background} 20%,transparent) 1px,transparent 2px) 0 0/15px 15px,${c.text};color:${c.text}}`,
+        `.pop-arcade .bar,.pop-arcade .panel,.pop-arcade .hud,.pop-arcade .release,.pop-arcade .bubble,.pop-arcade dialog{background:${c.surface};color:${onSurface}}`,
+        `.pop-arcade button,.pop-arcade a.jump,.pop-arcade .strip,.pop-arcade .mast,.pop-arcade .halftone{background:${c.primary};color:${onPrimary}}`,
+        `.pop-arcade button[aria-pressed=true],.pop-arcade .cyan,.pop-arcade .comic button{background:${c.accent};color:${onAccent}}`,
+        `.pop-arcade .comic button:nth-child(even){background:${c.primary};color:${onPrimary}}`,
+        `.pop-arcade .pink{background:${c.secondary};color:${onSecondary}}`,
+        `.pop-arcade .deck,.pop-arcade .stage{background:${c.text};color:${onText}}`,
+        `.pop-arcade .console,.pop-arcade .screen{background:${darkConsole};color:${onColor(darkConsole)}}`,
+        `.pop-arcade .deck input,.pop-arcade .deck textarea{background:${c.background};color:${onBg}}`,
+      );
+    } else if (id === 'orbit-pulse-explorer') {
+      const line = `color-mix(in srgb,${c.text} 22%,${c.surface})`;
+      const ctrlBg = shade(c.surface, luminance(c.surface) < 0.35 ? 0.08 : -0.06);
+      rules.push(
+        `.orbit-pulse{--bg-deep:${c.background};--surface:${c.surface};--emerald:${c.primary};--cobalt:${c.secondary};--amber:${c.accent};--text-main:${c.text};--muted:${c.muted};--line:${line};background:${c.background};color:${c.text}}`,
+        `.orbit-pulse .viewport{background:radial-gradient(ellipse at 52% 45%,${c.surface} 0,${c.background} 76%)}`,
+        `.orbit-pulse .controls,.orbit-pulse .control,.orbit-pulse .node{background:${ctrlBg};color:${onColor(ctrlBg)};border-color:${line}}`,
+        `.orbit-pulse .beacon{background:${c.primary};color:${onPrimary}}`,
+        `.orbit-pulse .head h1 span{color:${c.secondary}}`,
+        `.orbit-pulse .selected{background:${c.surface};border-color:${c.accent};color:${onSurface}}`,
+        `.orbit-pulse .selected strong{color:${c.accent}}`,
+        `.orbit-pulse .rail,.orbit-pulse .dialog{background:${c.surface};color:${onSurface}}`,
+      );
+    } else if (id === 'vortex-labs') {
+      const line = `color-mix(in srgb,${c.text} 22%,${c.surface})`;
+      const btnBg = shade(c.surface, luminance(c.surface) < 0.35 ? 0.08 : -0.06);
+      rules.push(
+        `.vortex-store{--bg:${c.background};--panel:${c.surface};--ink:${c.text};--muted:${c.muted};--accent:${c.primary};--light:${c.accent};background:${c.background};color:${c.text}}`,
+        `.vortex-store header,.vortex-store .config,.vortex-store .tabs,.vortex-store .tile,.vortex-store .panel,.vortex-store dialog{background:${c.surface};color:${onSurface};border-color:${line}}`,
+        `.vortex-store button{background:${btnBg};color:${onColor(btnBg)};border-color:${line}}`,
+        `.vortex-store .cta{background:${c.primary};color:${onPrimary};border-color:transparent}`,
+        `.vortex-store input,.vortex-store select,.vortex-store textarea{background:${c.background};color:${onBg};border-color:${line}}`,
+      );
     }
   }
 
   if (fontsChanged) {
     const bodyFont = FONT_STACKS[bodyId] ?? FONT_STACKS['system-sans'];
     const headingFont = FONT_STACKS[headingId] ?? FONT_STACKS['system-serif'];
-    const scope = `.${id}`;
+    const scope =
+      id === 'pop-arcade-studio'
+        ? '.pop-arcade'
+        : id === 'orbit-pulse-explorer'
+          ? '.orbit-pulse'
+          : id === 'vortex-labs'
+            ? '.vortex-store'
+            : `.${id}`;
     const brandSel =
-      id === 'forgefield' ? `${scope} .ff-brand` : id === 'prism-beauty' ? `${scope} .pb-logo` : `${scope} .fs-logo`;
+      id === 'forgefield'
+        ? `${scope} .ff-brand`
+        : id === 'prism-beauty'
+          ? `${scope} .pb-logo`
+          : id === 'pop-arcade-studio' || id === 'orbit-pulse-explorer' || id === 'vortex-labs'
+            ? `${scope} .brand`
+            : `${scope} .fs-logo`;
     rules.push(
       `${scope}{font-family:${bodyFont}}`,
-      `${scope} h1,${scope} h2,${brandSel}{font-family:${headingFont}}`,
+      `${scope} h1,${scope} h2,${scope} h3,${brandSel}{font-family:${headingFont}}`,
     );
   }
 

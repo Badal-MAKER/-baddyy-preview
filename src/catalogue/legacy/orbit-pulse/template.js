@@ -3,6 +3,7 @@ import {markup} from './markup.js';
 import {renderer} from './render.js';
 import {studioCSS} from './styles.js';
 import {runOrbitPulse} from './browser.js';
+import {withLegacyThemeStyle} from '../theme-bridge.js';
 
 export const studioScript='('+runOrbitPulse.toString()+')();';
 const id='orbit-pulse-explorer',name='ORBIT PULSE EXPLORER';
@@ -22,7 +23,7 @@ export function registerOrbitPulse(core){
  const {b5:catalogue,bx:templates,S:sections,bn:renderers,bX:h,cd:raw,bL:build,bJ:validate}=core;
  if(catalogue.some(t=>t.id===id))return;
  const render=renderer(h,raw,markup,studioCSS,studioScript,markupEn),base=renderers.hero;
- renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):base(section,ctx);
+ renderers.hero=(section,ctx)=>section.variant===id?withLegacyThemeStyle(render(section,ctx),h,raw,id,ctx?.site?.theme):base(section,ctx);
  sections.hero.variants.push(id);sections.hero.fields.push(...fields);
  const template={id,category:'media',secondaryCategory:'agency',badge:{ru:'Интерактивный глобус',en:'Interactive globe'},
   name:{ru:name,en:name},description:{ru:'Витрина локаций и проектных узлов с поиском, фильтрами и аудиосигналами.',en:'Interactive globe with searchable locations, filters and audio signals.'},

@@ -4,6 +4,7 @@ import {markup} from './markup.js';
 import {renderer} from './render.js';
 import {studioCSS} from './styles.js';
 import {runPopArcade} from './browser.js';
+import {withLegacyThemeStyle} from '../theme-bridge.js';
 
 export const studioScript='('+runPopArcade.toString()+')();';
 export function registerPopArcade(core){
@@ -11,7 +12,7 @@ export function registerPopArcade(core){
  const id='pop-arcade-studio',name='POP-ARCADE STUDIO';
  if(catalogue.some(t=>t.id===id))return;
  const render=renderer(h,raw,markup,studioCSS,lead.withClient(studioScript),markupEn),base=renderers.hero;
- renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):base(section,ctx);
+ renderers.hero=(section,ctx)=>section.variant===id?withLegacyThemeStyle(render(section,ctx),h,raw,id,ctx?.site?.theme):base(section,ctx);
  sections.hero.variants.push(id);sections.hero.fields.push(...fields);
  const template={id,category:'agency',lead:{formId:'brief'},name:{ru:name,en:name},description:{ru:'Комикс-витрина студии с мини-игрой, кейсами и брифом.',en:'Interactive comic studio with a mini-game, projects and a project brief.'},
   build(settings){

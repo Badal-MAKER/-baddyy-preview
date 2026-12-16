@@ -4,10 +4,18 @@ import '../src/catalogue';
 import { legacyThemeBridgeCss, type LegacyStoreId } from '../src/catalogue/legacy/theme-bridge';
 import { exportSite } from '../src/export';
 
-const LEGACY_STORES: LegacyStoreId[] = ['field-standard', 'forgefield', 'object-mobile', 'prism-beauty'];
+const LEGACY_TEMPLATES: [LegacyStoreId, string][] = [
+  ['field-standard', '.field-standard'],
+  ['forgefield', '.forgefield'],
+  ['object-mobile', '.object-mobile'],
+  ['prism-beauty', '.prism-beauty'],
+  ['pop-arcade-studio', '.pop-arcade'],
+  ['orbit-pulse-explorer', '.orbit-pulse'],
+  ['vortex-labs', '.vortex-store'],
+];
 
-describe('legacy store CSS theme bridge', () => {
-  for (const id of LEGACY_STORES) {
+describe('legacy CSS theme bridge', () => {
+  for (const [id, scope] of LEGACY_TEMPLATES) {
     it(`${id}: emits zero-diff CSS when theme is untouched`, () => {
       const site = templateById(id)!.build({ locales: ['en', 'ru'] });
       expect(legacyThemeBridgeCss(id, site.theme)).toBe('');
@@ -29,7 +37,7 @@ describe('legacy store CSS theme bridge', () => {
       });
 
       const css = legacyThemeBridgeCss(id, themed.theme);
-      expect(css).toContain(`.${id}`);
+      expect(css).toContain(scope);
       expect(css).toContain('#b4442a');
       expect(css).toContain('#faf7f0');
       expect(css).toContain('Avenir');
