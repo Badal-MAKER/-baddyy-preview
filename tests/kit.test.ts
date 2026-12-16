@@ -1,10 +1,11 @@
 // Слой правок шаблона (kit v1, пилот AZULEJO MAR + KOJI): правки клиента хранятся поверх шаблона в props.kit,
 // код страницы не меняется — меню, бронь, корзина и заявки продолжают работать, а обновление шаблона не стирает правки.
 import { describe, expect, it } from 'vitest';
-import { renderDocument, TEMPLATES } from '../src/core';
+import { applyGuardrails, renderDocument, setTheme, TEMPLATES } from '../src/core';
 import { exportSite } from '../src/export';
 import '../src/catalogue';
-import { kitBrand, kitColors, kitFor, kitOver, kitProgress, kitRename, kitRuntime, type KitState } from '../src/catalogue/estates/kit';
+import { kitBrand, kitColors, kitFor, kitOver, kitProgress, kitRename, kitRuntime, kitThemeColorOverrides, kitThemeFontCss, type KitState } from '../src/catalogue/estates/kit';
+import { ESTATES } from '../src/catalogue/estates/specs';
 import { contrast } from '../src/core/tokens';
 
 const ids = ['azulejo-mar', 'koji'] as const;
@@ -120,4 +121,96 @@ describe.each(ids.map((id) => [id] as const))('%s', (id) => {
     const data = JSON.parse(r.script.replace(/^window\.__KIT=/, '').replace(/;$/, '')) as { photos: Record<string, unknown> };
     expect(Object.keys(data.photos)).toEqual(['hero']);
   });
+});
+
+const sprint2aIds = ['arcline', 'aurelia-medical', 'mono-volt', 'vela-nila'] as const;
+
+describe.each(sprint2aIds.map((id) => [id] as const))('Sprint 2A Kit estate: %s', (id) => {
+  const kit = kitFor(id)!;
+  const { manifest, hints } = kit;
+
+  it('manifest & hints: valid texts, photos, colors, pages, themeMap and domBridge', () => {
+    expect(manifest.version).toBe(1);
+    expect(manifest.texts.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(manifest.texts.map((x) => x.k)).size).toBe(manifest.texts.length);
+    for (const x of manifest.texts) { expect(x.en.length).toBeGreaterThan(0); expect(x.ru.length).toBeGreaterThan(0); }
+    expect(manifest.photos.length).toBeGreaterThanOrEqual(4);
+    expect(manifest.colors.length).toBeGreaterThanOrEqual(5);
+    expect(manifest.pages.map((p) => p.id)).toContain('home');
+    expect(hints.domBridge).toBe(true);
+    expect(hints.themeMap?.primary).toBeTruthy();
+    for (const c of hints.colors) expect(manifest.colors.some((m) => m.var === c.var)).toBe(true);
+    for (const p of manifest.photos) expect(hints.photos?.[p], p).toBeTruthy();
+  });
+
+  it('edits round-trip into preview, HTML and PHP export with guarded DOM bridge', () => {
+    const site = build(id);
+    const sec = site.pages[0]!.sections[0]!;
+    const text = manifest.texts[0]!;
+    const photoSlot = manifest.photos[0]!;
+    const hidden = manifest.pages.find((p) => p.id !== 'home')!.id;
+    const colorVar = hints.colors[0]!.var;
+
+    const state: KitState = {
+      t: { [text.k]: { en: 'Custom EN title', ru: 'Свой заголовок RU' } },
+      photos: { [photoSlot]: { src: '/assets/uploads/custom.webp', focus: { x: 25, y: 75 } } },
+      colors: { [colorVar]: '#1E3A8A' },
+      hidden: [hidden, 'home'],
+    };
+    sec.props = { ...sec.props, kit: state };
+
+    const preview = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'ru', editable: true });
+    const rt = runtimeOf(preview);
+    expect(rt.edit).toBe(sec.id);
+    expect(rt.rootId).toBe(id);
+    expect((rt.t as Record<string, unknown>)[text.k]).toEqual({ en: 'Custom EN title', ru: 'Свой заголовок RU' });
+    expect((rt.photos as Record<string, { focus?: { x: number; y: number } }>)[photoSlot]?.focus).toEqual({ x: 25, y: 75 });
+    expect(rt.hidden).toEqual([hidden]);
+    expect(preview).toContain('obs.disconnect()');
+    expect(preview).toContain(`${colorVar}:#1E3A8A`);
+
+    const phpFiles = exportSite(site, 'php', { badge: false, admin: false }).files;
+    const indexPhp = String(phpFiles.get('index.php'));
+    expect(indexPhp).toContain('Custom EN title');
+    expect(indexPhp).toContain(`${colorVar}:#1E3A8A`);
+  });
+
+  it('switching Pro -> Beginner (safe policy) never resets or truncates Kit edits', () => {
+    const site = build(id);
+    const sec = site.pages[0]!.sections[0]!;
+    const longText = 'A'.repeat(240);
+    const kitEdit: KitState = {
+      t: { [manifest.texts[0]!.k]: { en: longText, ru: longText } },
+      colors: { [hints.colors[0]!.var]: '#123456' },
+      photos: { [manifest.photos[0]!]: { src: '/assets/uploads/keep.webp', focus: { x: 40, y: 60 } } },
+    };
+    sec.props = { ...sec.props, kit: kitEdit };
+    const after = applyGuardrails(site, 'beginner', { policy: 'safe' }).site;
+    expect(after.pages[0]!.sections[0]!.props.kit).toEqual(kitEdit);
+  });
+});
+
+describe('Kit global Theme sync (all 6 Kit templates)', () => {
+  const allKitIds = [...ids, ...sprint2aIds] as const;
+
+  for (const id of allKitIds) {
+    it(`${id}: zero-diff on default Theme, syncs colors and fonts when Theme changes`, () => {
+      const kit = kitFor(id)!;
+      const base = build(id);
+      const defaultColors = ESTATES[id].colors;
+
+      expect(kitThemeColorOverrides(kit.hints, base.theme, defaultColors)).toEqual({});
+      expect(kitThemeFontCss(kit.hints, base.theme, id)).toBe('');
+
+      const themed = setTheme(base, {
+        colors: { ...base.theme.colors, primary: '#0F766E' },
+        fonts: { heading: 'geometric', body: 'humanist' },
+      });
+      const html = renderDocument(themed, themed.pages[0]!, { target: 'html', locale: 'en' });
+      const primaryVar = kit.hints.themeMap!.primary!;
+      expect(html).toContain(`${primaryVar}:`);
+      expect(html).toContain('Avenir');
+      expect(html).toContain('Seravek');
+    });
+  }
 });
