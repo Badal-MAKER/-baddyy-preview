@@ -449,11 +449,11 @@
   },
   {
    "id": "aether-peak",
-   "siteEn": "7df08b3fbe7dc13ac80dcf5c24298172b934e8e5486be3243c4c8cf02dd7c742",
+   "siteEn": "a44504b84fb3d64609a84f0b94f7118b00493ca0b5032d4ddb661db43cf1b63e",
    "html": [
     {
      "path": "/",
-     "sha256": "cdcc14876c897d0d8802614be8cd5b4711478311eacbe7fd8cc1cff1ec79cb39"
+     "sha256": "ede630d0f5ff6ae7648d7659fc52e30daf3458a04e985e1ff657b430c80a8fde"
     }
    ]
   },
@@ -463,37 +463,37 @@
    "html": [
     {
      "path": "/",
-     "sha256": "b1c89dee0abb43baaaf28eab57427413edb5ffcef8508392a68b9accb05b147a"
+     "sha256": "794a67f4d2b59ec4b02d32c43a415cb0af4549cc2df62a2f7194fb976bece40c"
     }
    ]
   },
   {
    "id": "vibe-cart",
-   "siteEn": "a30b1ea8ffd78d80f039a26bdbc38b69d1ea28eefbfcd8be2e2b42aa8ff8872d",
+   "siteEn": "effb7b8b0dd4164a2551c1c3e9bd159dc035517cb3ce908f719e756a3be9799a",
    "html": [
     {
      "path": "/",
-     "sha256": "6e457b1e74e8128843ddfea70f75deb5baca35ec1d99bd41f15478375b42d635"
+     "sha256": "e0ae8a34f3da2ffcea4e7bda45d2ef857615584a418096cf9a4aa1fc55ebab27"
     }
    ]
   },
   {
    "id": "neo-labs",
-   "siteEn": "4eea841fb9b6dcf91a6442c83f897a158c9c4fe048ed9174b57cdb922022c43c",
+   "siteEn": "0c5c4cff2058586cfa26f033e601110c3650b06b93272e1cafd884385ff49aec",
    "html": [
     {
      "path": "/",
-     "sha256": "c0e4cf0a07546927bbc6e8750fc8810d558f6829bf12abdce2ce781e406dce5e"
+     "sha256": "468369be081401887072d5d46f5ae2ea82b1b5ee83a45569264dd270b6c9da52"
     }
    ]
   },
   {
    "id": "archive-objects",
-   "siteEn": "85b1fa3e7477f391d49747adfe5b9a404f22701d9b09ed427e222e676a0d433e",
+   "siteEn": "4d75a13d5efa57f9a4d289c5ab6640aca0e681dd6a564a5c7f475f863a10273f",
    "html": [
     {
      "path": "/",
-     "sha256": "6f684f7af4a9520bd09f08a792259458eff4861c9fcf2a2a93404ab38d856a64"
+     "sha256": "d8e60097193de65350ced5d1e082099a2982b7a187a62eca7af0b52ae2a066b4"
     }
    ]
   },
