@@ -3,6 +3,7 @@ import {renderer} from './render.js';
 import {studioCSS} from './styles.js';
 import {runVortex} from './browser.js';
 import {ru} from './dict.js';
+import {withLegacyThemeStyle} from '../theme-bridge.js';
 
 export const studioScript='('+runVortex.toString()+')();';
 export function registerVortex(core){
@@ -11,7 +12,7 @@ export function registerVortex(core){
   if(catalogue.some(t=>t.id===id))return;
   const render=renderer(h,raw,markup,studioCSS,lead.withClient(studioScript),ru);
   const base=renderers.hero;
-  renderers.hero=(section,ctx)=>section.variant===id?render(section,ctx):base(section,ctx);
+  renderers.hero=(section,ctx)=>section.variant===id?withLegacyThemeStyle(render(section,ctx),h,raw,id,ctx?.site?.theme):base(section,ctx);
   sections.hero.variants.push(id);
   const name='VORTEX LABS';
   const template={id,category:'ecommerce',lead:{formId:'support-request'},name:{ru:name,en:name},description:{ru:'Витрина стайлеров с конфигуратором отделки и обдува, корзиной и поддержкой.',en:'Hair styling store with a finish and airflow configurator, checkout and support.'},
