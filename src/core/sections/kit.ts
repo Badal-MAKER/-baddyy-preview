@@ -71,7 +71,45 @@ export const GRID: Record<number, string> = {
   6: 'grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6',
 };
 
-export const isDarkBg = (s: Section) => s.style.background === 'primary' || s.style.background === 'secondary' || s.style.background === 'dark';
+const isDarkHex = (hex: string): boolean => {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! < 0.32;
+};
+
+export const hasCustomBg = (s: Section): boolean => Boolean(s.style.bgImage?.src || s.style.bgGradient || s.style.bgColor);
+
+export const isDarkBg = (s: Section): boolean => {
+  if (s.style.bgImage?.src) return true;
+  if (s.style.bgGradient) return isDarkHex(s.style.bgGradient.from) || isDarkHex(s.style.bgGradient.to);
+  if (s.style.bgColor) return isDarkHex(s.style.bgColor);
+  return s.style.background === 'primary' || s.style.background === 'secondary' || s.style.background === 'dark';
+};
+
+export function sectionBgStyle(s: Section, ctx: RenderCtx): string | undefined {
+  if (!hasCustomBg(s)) return undefined;
+  const fg = isDarkBg(s) ? '#ffffff' : '#111111';
+  if (s.style.bgImage?.src) {
+    const resolved = ctx.asset(s.style.bgImage.src);
+    if (/^\s*javascript:/i.test(resolved)) return undefined;
+    const safeUrl = resolved.replace(/["\\\r\n)]/g, encodeURIComponent);
+    const ov = Math.max(0, Math.min(0.85, s.style.bgImage.overlay ?? 0.45));
+    const fx = s.style.bgImage.focus ? `${s.style.bgImage.focus.x}% ${s.style.bgImage.focus.y}%` : 'center';
+    return `background:linear-gradient(rgba(0,0,0,${ov}),rgba(0,0,0,${ov})),url("${safeUrl}") ${fx}/cover no-repeat;color:${fg}`;
+  }
+  if (s.style.bgGradient) {
+    const { from, to, angle = 135 } = s.style.bgGradient;
+    return `background:linear-gradient(${angle}deg,${from},${to});color:${fg}`;
+  }
+  if (s.style.bgColor) {
+    return `background-color:${s.style.bgColor};color:${fg}`;
+  }
+  return undefined;
+}
+
 export const mutedCls = (s: Section) => (isDarkBg(s) ? 'opacity-90' : 'text-muted');
 export const cardCls = (s: Section) =>
   isDarkBg(s)
@@ -86,11 +124,13 @@ export const CONTAINER = 'mx-auto w-full max-w-(--wb-container) px-5 sm:px-8';
 
 export function shell(s: Section, ctx: RenderCtx, children: VNode, opts: { tag?: string; className?: string; label?: AttrValue } = {}): VElement {
   const data = Object.fromEntries(Object.entries(s.attrs.data ?? {}).map(([k, v]) => [`data-${k}`, v]));
+  const bgStyle = sectionBgStyle(s, ctx);
   return h(
     opts.tag ?? 'section',
     {
       id: s.attrs.id || undefined,
       class: cx('wb-section', BG[s.style.background], PY[s.style.paddingY], opts.className, s.attrs.className),
+      style: bgStyle,
       'aria-label': opts.label,
       'data-wb-section': ctx.editable ? s.id : undefined,
       ...data,

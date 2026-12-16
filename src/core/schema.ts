@@ -75,8 +75,26 @@ const ResponsiveSectionStyle = z.object({
   hidden: z.boolean().optional(),
 });
 
+export const SectionBgGradient = z.object({
+  from: z.string().regex(HEX),
+  to: z.string().regex(HEX),
+  angle: z.number().int().min(0).max(360).default(135),
+});
+export type SectionBgGradient = z.infer<typeof SectionBgGradient>;
+
+export const SectionBgImage = z.object({
+  src: z.string().min(1),
+  overlay: z.number().min(0).max(0.85).default(0.45),
+  focus: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional(),
+});
+export type SectionBgImage = z.infer<typeof SectionBgImage>;
+
 export const SectionStyle = z.object({
   background: BgToken.default('background'),
+  /** Section backgrounds v2 (zero-diff when omitted): custom solid colour, gradient or image with overlay. */
+  bgColor: z.string().regex(HEX).optional(),
+  bgGradient: SectionBgGradient.optional(),
+  bgImage: SectionBgImage.optional(),
   paddingY: Space.default('lg'),
   columns: z.number().int().min(1).max(6).default(3),
   align: z.enum(['left', 'center']).default('left'),
