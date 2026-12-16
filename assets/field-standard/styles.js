@@ -40,4 +40,6 @@ export const fieldCSS=`
  .fs-filter-drawer[open] summary::after{content:' · Close'}.fs-filters{grid-template-columns:1fr;padding:10px 14px}
 }
 @media(max-width:390px){.fs-tools{gap:6px}.field-standard .fs-logo{font-size:.88rem}.fs-header{gap:6px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 `;

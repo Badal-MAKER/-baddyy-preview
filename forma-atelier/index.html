@@ -478,7 +478,7 @@ function initScene(){
  render(0);if(!reduced)raf=requestAnimationFrame(frame);
  return function(){disposed=true;cancelAnimationFrame(raf);ro.disconnect();stage.removeEventListener('pointerdown',pointerDown);stage.removeEventListener('pointermove',pointerMove);stage.removeEventListener('pointerup',pointerUp);stage.removeEventListener('keydown',keys);sceneApi=null;window.__SCENE_READY__=false}
 }
-translateShell();renderCart();if(!location.hash)history.replaceState(null,'','#/home');render(true);
+translateShell();renderCart();if(!location.hash){try{history.replaceState(null,'','#/home')}catch{}}render(true);
 })();
 </script>
 </body>

@@ -103,6 +103,7 @@
   
 /* Phone header: keep every control inside 320–479px */
 @media(max-width:479px){header>div:first-child{gap:.5rem}header button[onclick="toggleDrawer('cart')"]{padding:.5rem .6rem;gap:.35rem}header button[onclick="toggleDrawer('cart')"]>span:not([id]){display:none}header .gap-1\.5>button.p-2\.5{padding:.5rem}}@media(max-width:374px){header>div:first-child{padding-left:.75rem;padding-right:.75rem}header a.shrink-0>div:first-child{display:none}header a.shrink-0 span.font-mono{display:none}header .gap-1\.5{gap:.125rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body class="font-sans antialiased selection:bg-limevolt selection:text-obsidian">
@@ -723,16 +724,16 @@
 
             <!-- Thumbnail Gallery Switcher -->
             <div class="grid grid-cols-4 gap-3">
-              <button onclick="setPdpImage('images/lookbook.webp', this)" class="pdp-thumb rounded-2xl overflow-hidden border-2 border-violetpeak aspect-[4/3]">
+              <button aria-label="View action photo" onclick="setPdpImage('images/lookbook.webp', this)" class="pdp-thumb rounded-2xl overflow-hidden border-2 border-violetpeak aspect-[4/3]">
                 <img src="images/lookbook.webp" alt="Action view" class="w-full h-full object-cover" />
               </button>
-              <button onclick="setPdpImage('images/ridge.webp', this)" class="pdp-thumb rounded-2xl overflow-hidden border-2 border-transparent hover:border-slate-300 aspect-[4/3]">
+              <button aria-label="View ridge photo" onclick="setPdpImage('images/ridge.webp', this)" class="pdp-thumb rounded-2xl overflow-hidden border-2 border-transparent hover:border-slate-300 aspect-[4/3]">
                 <img src="images/ridge.webp" alt="Ridge view" class="w-full h-full object-cover" />
               </button>
-              <button onclick="setPdpImage('images/storm.webp', this)" class="pdp-thumb rounded-2xl overflow-hidden border-2 border-transparent hover:border-slate-300 aspect-[4/3]">
+              <button aria-label="View storm photo" onclick="setPdpImage('images/storm.webp', this)" class="pdp-thumb rounded-2xl overflow-hidden border-2 border-transparent hover:border-slate-300 aspect-[4/3]">
                 <img src="images/storm.webp" alt="Storm view" class="w-full h-full object-cover" />
               </button>
-              <button onclick="setPdpImage('images/detail.webp', this)" class="pdp-thumb rounded-2xl overflow-hidden border-2 border-transparent hover:border-slate-300 aspect-[4/3]">
+              <button aria-label="View detail photo" onclick="setPdpImage('images/detail.webp', this)" class="pdp-thumb rounded-2xl overflow-hidden border-2 border-transparent hover:border-slate-300 aspect-[4/3]">
                 <img src="images/detail.webp" alt="Detail view" class="w-full h-full object-cover" />
               </button>
             </div>
@@ -839,7 +840,7 @@
                 <div id="fit-finder-drawer" class="hidden mt-3 p-4 rounded-2xl bg-slate-900 text-white space-y-3">
                   <div class="flex items-center justify-between">
                     <span class="font-mono text-xs text-limevolt font-bold">BIOMETRIC FIT CALCULATOR</span>
-                    <button onclick="toggleFitFinder()" class="text-slate-400 hover:text-white text-xs font-mono">✕</button>
+                    <button aria-label="Close fit calculator" onclick="toggleFitFinder()" class="text-slate-400 hover:text-white text-xs font-mono">✕</button>
                   </div>
                   <div class="grid grid-cols-2 gap-3 text-xs">
                     <div>
@@ -1131,7 +1132,7 @@
         <h2 class="font-display font-bold text-xl text-obsidian">Your Alpine Bag</h2>
         <span class="font-mono text-[11px] text-slate-500">EXPRESS DISPATCH FROM CHAMONIX</span>
       </div>
-      <button onclick="closeAllDrawers()" class="p-2 rounded-xl hover:bg-slate-100 font-mono text-sm">✕</button>
+      <button aria-label="Close drawer" onclick="closeAllDrawers()" class="p-2 rounded-xl hover:bg-slate-100 font-mono text-sm">✕</button>
     </div>
 
     <!-- Free Shipping Progress Bar ($300 Threshold) -->
@@ -1187,7 +1188,7 @@
         <h2 class="font-display font-bold text-xl text-obsidian">Saved Gear</h2>
         <span class="font-mono text-[11px] text-slate-500">YOUR EXPEDITION WISHLIST</span>
       </div>
-      <button onclick="closeAllDrawers()" class="p-2 rounded-xl hover:bg-slate-100 font-mono text-sm">✕</button>
+      <button aria-label="Close drawer" onclick="closeAllDrawers()" class="p-2 rounded-xl hover:bg-slate-100 font-mono text-sm">✕</button>
     </div>
     <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
       <!-- Rendered dynamically -->
@@ -1208,7 +1209,7 @@
           <div>
             <div class="flex items-center justify-between">
               <span id="qv-spec" class="font-mono text-[11px] font-bold text-violetpeak uppercase">28K GORE-TEX®</span>
-              <button onclick="closeModals()" class="p-1.5 rounded-lg hover:bg-slate-100 font-mono text-xs">✕</button>
+              <button aria-label="Close modal" onclick="closeModals()" class="p-1.5 rounded-lg hover:bg-slate-100 font-mono text-xs">✕</button>
             </div>
             <h3 id="qv-title" class="font-display font-bold text-2xl text-obsidian mt-1">Product Name</h3>
             <p id="qv-price" class="font-mono font-bold text-xl text-obsidian mt-1">$0</p>
@@ -1229,7 +1230,7 @@
           <span class="font-mono text-xs font-bold text-violetpeak">SIDE-BY-SIDE TELEMETRY</span>
           <h3 class="font-display font-bold text-2xl text-obsidian">Technical Spec Comparison Matrix</h3>
         </div>
-        <button onclick="closeModals()" class="p-2 rounded-xl hover:bg-slate-100 font-mono text-sm">✕</button>
+        <button aria-label="Close comparison modal" onclick="closeModals()" class="p-2 rounded-xl hover:bg-slate-100 font-mono text-sm">✕</button>
       </div>
       <div id="compare-table-container" class="overflow-x-auto">
         <!-- Rendered dynamically -->

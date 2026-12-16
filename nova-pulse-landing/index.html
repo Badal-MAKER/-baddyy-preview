@@ -1171,6 +1171,14 @@
       #nova-pulse-landing .np-bento-wide { grid-column: span 1; }
       #nova-pulse-landing .np-hero { padding: 26px 0 32px; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      #nova-pulse-landing *, #nova-pulse-landing *::before, #nova-pulse-landing *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1614,7 +1622,7 @@
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
             <h3 style="margin:0;font-size:1.3rem;" data-i18n="cart_title">Launch Bag</h3>
-            <button type="button" class="np-btn np-btn-ghost np-btn-sm" id="np-close-cart">✕</button>
+            <button type="button" class="np-btn np-btn-ghost np-btn-sm" id="np-close-cart" aria-label="Close">✕</button>
           </div>
           <div id="np-cart-items" style="display:grid;gap:12px;"></div>
         </div>
@@ -1644,7 +1652,7 @@
               <div class="np-case-tag" id="np-modal-cat"></div>
               <h3 id="np-modal-title" style="margin:0;font-size:1.45rem;"></h3>
             </div>
-            <button type="button" class="np-btn np-btn-ghost np-btn-sm" id="np-close-modal">✕</button>
+            <button type="button" class="np-btn np-btn-ghost np-btn-sm" id="np-close-modal" aria-label="Close">✕</button>
           </div>
           <p id="np-modal-desc" style="color:var(--np-muted);margin:12px 0 18px;"></p>
           <div id="np-modal-metrics" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
