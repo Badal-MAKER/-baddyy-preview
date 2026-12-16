@@ -15,7 +15,8 @@
  * The page script applies them at start (see the template build), so the template code never changes and a new
  * template version keeps the owner's edits: keys are stable, and an entry the owner never touched follows the template.
  */
-import { contrast, ensureContrast } from '../../core/tokens';
+import { contrast, ensureContrast, FONT_STACKS } from '../../core/tokens';
+import type { ColorTokens, FontId, Theme } from '../../core/schema';
 
 export type LText = Record<string, string>;
 export interface KitText { k: string; page: string; en: string; ru: string }
@@ -54,6 +55,14 @@ export interface KitHints {
   title?: [string, string];
   /** Readable names of the photo slots. */
   photos?: Record<string, Pair>;
+  /** Maps global Theme color tokens (primary, background, surface, text, muted, accent, secondary) to this template's CSS variables. */
+  themeMap?: Partial<Record<keyof ColorTokens, string>>;
+  /** Optional CSS custom properties for heading/body font stacks. */
+  fontVars?: { heading?: string; body?: string };
+  /** Use the universal RAF-guarded kit-dom-bridge.js instead of a built-in page __KIT handler. */
+  domBridge?: boolean;
+  /** Photo file extension used by the template ('webp' by default, 'jpg' for JPEG packages). */
+  photoExt?: 'webp' | 'jpg';
 }
 
 export const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -73,6 +82,44 @@ export function kitState(props: Record<string, unknown>): KitState {
   return isObj(props.kit) ? (props.kit as KitState) : {};
 }
 
+const PAPER_FONTS: { heading: FontId; body: FontId } = { heading: 'system-serif', body: 'system-sans' };
+const HEX_RE = /^#[0-9a-f]{6}$/i;
+
+/** Maps changed global Theme colors onto the template's CSS variables (zero-diff when untouched). */
+export function kitThemeColorOverrides(hints: KitHints, theme?: Theme, defaultColors?: ColorTokens): Record<string, string> {
+  if (!hints.themeMap || !theme?.colors || !defaultColors) return {};
+  const out: Record<string, string> = {};
+  for (const [token, cssVar] of Object.entries(hints.themeMap) as [keyof ColorTokens, string | undefined][]) {
+    if (!cssVar) continue;
+    const cur = theme.colors[token];
+    const def = defaultColors[token];
+    if (typeof cur === 'string' && typeof def === 'string' && HEX_RE.test(cur) && cur.toUpperCase() !== def.toUpperCase()) {
+      out[cssVar] = cur.toUpperCase();
+    }
+  }
+  return out;
+}
+
+/** Emits scoped font-family overrides when global Theme fonts differ from the template's default preset. */
+export function kitThemeFontCss(hints: KitHints, theme?: Theme, rootId?: string): string {
+  if (!theme?.fonts) return '';
+  const headingChanged = theme.fonts.heading !== PAPER_FONTS.heading;
+  const bodyChanged = theme.fonts.body !== PAPER_FONTS.body;
+  if (!headingChanged && !bodyChanged) return '';
+  const headingStack = FONT_STACKS[theme.fonts.heading] ?? FONT_STACKS['system-serif'];
+  const bodyStack = FONT_STACKS[theme.fonts.body] ?? FONT_STACKS['system-sans'];
+  const varParts: string[] = [];
+  if (hints.fontVars?.heading && headingChanged) varParts.push(`${hints.fontVars.heading}:${headingStack}`);
+  if (hints.fontVars?.body && bodyChanged) varParts.push(`${hints.fontVars.body}:${bodyStack}`);
+  const rules: string[] = [];
+  if (varParts.length) rules.push(`:root{${varParts.join(';')}}`);
+  if (rootId) {
+    if (bodyChanged) rules.push(`#${rootId},#${rootId} body{font-family:${bodyStack}}`);
+    if (headingChanged) rules.push(`#${rootId} h1,#${rootId} h2,#${rootId} h3{font-family:${headingStack}}`);
+  }
+  return rules.join('\n');
+}
+
 /** Colour variables after the owner's choices, with text colours kept readable on their background. */
 export function kitColors(manifest: KitManifest, hints: KitHints, chosen: Record<string, string> = {}): Record<string, string> {
   const value = (v: string) => chosen[v] ?? manifest.colors.find((c) => c.var === v)?.value ?? '#000000';
@@ -88,14 +135,39 @@ export function kitColors(manifest: KitManifest, hints: KitHints, chosen: Record
 }
 
 /** The overrides the page script reads (window.__KIT), with photo sources resolved for the target. */
-export function kitRuntime(manifest: KitManifest, hints: KitHints, kit: KitState, opts: { lang: string; edit?: string; asset: (path: string) => string }) {
+export function kitRuntime(
+  manifest: KitManifest,
+  hints: KitHints,
+  kit: KitState,
+  opts: { lang: string; edit?: string; asset: (path: string) => string; theme?: Theme; defaultColors?: ColorTokens; rootId?: string },
+) {
   const photos: Record<string, { url: string; focus?: { x: number; y: number } }> = {};
   for (const [name, p] of Object.entries(kit.photos ?? {})) if (p?.src && manifest.photos.includes(name)) photos[name] = { url: opts.asset(p.src), focus: p.focus };
-  const runtime = { lang: opts.lang, edit: opts.edit, t: kit.t ?? {}, d: kit.d ?? {}, photos, hidden: (kit.hidden ?? []).filter((p) => p !== 'home'), slots: manifest.photos };
-  const vars = kitColors(manifest, hints, kit.colors);
+  const selKeys = hints.domBridge ? manifest.texts.filter((x) => x.k.startsWith('sel:')).map((x) => x.k) : undefined;
+  const runtime: Record<string, unknown> = {
+    lang: opts.lang,
+    edit: opts.edit,
+    t: kit.t ?? {},
+    d: kit.d ?? {},
+    photos,
+    hidden: (kit.hidden ?? []).filter((p) => p !== 'home'),
+    slots: manifest.photos,
+    ...(hints.domBridge && opts.rootId ? { rootId: opts.rootId } : {}),
+    ...(selKeys?.length ? { selKeys } : {}),
+  };
+  const mergedColors = { ...kitThemeColorOverrides(hints, opts.theme, opts.defaultColors), ...(kit.colors ?? {}) };
+  const vars = kitColors(manifest, hints, mergedColors);
+  const fontCss = kitThemeFontCss(hints, opts.theme, opts.rootId);
+  const hiddenList = runtime.hidden as string[];
+  const hideRule = hiddenList.length
+    ? hints.domBridge
+      ? `${hiddenList.map((p) => `[data-page="${p}"],a[href="#/${p}"],section#${p},#${p}[data-section],a[href="#${p}"]`).join(',')}{display:none!important}`
+      : `${hiddenList.map((p) => `[data-page="${p}"],a[href="#/${p}"]`).join(',')}{display:none!important}`
+    : '';
   const css = [
     Object.keys(vars).length ? `:root{${Object.entries(vars).map(([k, v]) => `${k}:${v}`).join(';')}}` : '',
-    runtime.hidden.length ? `${runtime.hidden.map((p) => `[data-page="${p}"],a[href="#/${p}"]`).join(',')}{display:none!important}` : '',
+    fontCss,
+    hideRule,
   ].filter(Boolean).join('\n');
   // `<` is escaped so a text such as "</script>" cannot close the script element.
   const script = `window.__KIT=${JSON.stringify(runtime).replace(/</g, '\\u003c').replace(/[\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16)}`)};`;

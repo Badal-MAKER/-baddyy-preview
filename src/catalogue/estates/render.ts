@@ -4,6 +4,8 @@ import type { RenderCtx } from '../../core/render/context';
 import { escapeHtml, toHtml } from '../../core/render/vnode';
 import { previewPhotos } from '../preview-photos';
 import { kitRuntime, kitState, type KitHints, type KitManifest } from './kit';
+import { KIT_DOM_BRIDGE } from './kit-dom-bridge';
+import { ESTATES, type EstateId } from './specs';
 
 /**
  * Real-estate templates made as single files (UrbanKey, FORMA PROPERTY, SOLA): the hero section renders the whole
@@ -33,10 +35,20 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
   const parts = { en: split(pages.en), ru: split(pages.ru) };
   const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
   const trusted = raw as (s: string) => VNode;
+  const defaultColors = ESTATES[id as EstateId]?.colors;
   return function renderEstateSection(section: Section, ctx: RenderCtx): VNode {
     const { style, body } = ctx.locale === 'ru' ? parts.ru : parts.en;
-    // Kit templates: the owner's edits (texts, content, photos, colours, hidden pages) are passed to the page script.
-    const edits = kit ? kitRuntime(kit.manifest, kit.hints, kitState(section.props), { lang: ctx.locale === 'ru' ? 'ru' : 'en', edit: ctx.editable ? section.id : undefined, asset: (p) => ctx.asset(p) }) : null;
+    // Kit templates: the owner's edits (texts, content, photos, colours, hidden pages) + global Theme overrides.
+    const edits = kit
+      ? kitRuntime(kit.manifest, kit.hints, kitState(section.props), {
+          lang: ctx.locale === 'ru' ? 'ru' : 'en',
+          edit: ctx.editable ? section.id : undefined,
+          asset: (p) => ctx.asset(p),
+          theme: ctx.site.theme,
+          defaultColors,
+          rootId: id,
+        })
+      : null;
     const oneLanguage = kit && ctx.site.meta.locales.filter((l) => l === 'en' || l === 'ru').length < 2 ? '[data-lang-to]{display:none!important}' : '';
     const photos = previewPhotos(id, photoKeys, ctx, photoExt);
     const lead = ctx.lead(formId);
@@ -51,6 +63,7 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
       edits ? el('script', {}, [trusted(edits.script)]) : null,
       el('script', {}, [trusted(leadClient)]),
       trusted(photos.resolve(markup)),
+      edits && kit?.hints.domBridge ? el('script', {}, [trusted(KIT_DOM_BRIDGE)]) : null,
     ]) as VNode;
   };
 }
