@@ -32,7 +32,18 @@ function isDarkHex(hex: string): boolean {
     const c = v / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r! + 0.7152 * g! + 0.722 * 0 + 0.0722 * b! < 0.32;
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! < 0.32;
+}
+
+function decodeBase64Utf8(b64: string): string {
+  try {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  } catch {
+    return '';
+  }
 }
 
 /** Zero-diff theme override CSS: returns '' when the site's theme matches the template defaults. */
@@ -64,6 +75,8 @@ export function makeMainPortRenderer(
   const trusted = raw as (s: string) => VNode;
   const spec = MAIN_PORT_SPECS[id];
   const prefix = ASSET_PREFIX(id);
+  const svgSpriteAsset = assets.find((a) => a.file === 'icons.svg' && a.mime === 'image/svg+xml');
+  const inlineSvgSprite = svgSpriteAsset ? decodeBase64Utf8(svgSpriteAsset.data).replace(/<\?xml[\s\S]*?\?>/gi, '').trim() : '';
 
   return function renderMainPortSection(section: Section, ctx: RenderCtx): VNode {
     const isPreview = ctx.target === 'preview';
@@ -71,6 +84,11 @@ export function makeMainPortRenderer(
     const resolve = (input: string): string => {
       if (!isPreview) return input;
       let out = input;
+      if (inlineSvgSprite) {
+        // Browsers block <use href="data:image/svg+xml;base64,...#id"/>; rewrite to in-document fragment refs.
+        out = out.replaceAll(`href="${prefix}icons.svg#`, 'href="#').replaceAll(`href='${prefix}icons.svg#`, "href='#")
+          .replaceAll(`xlink:href="${prefix}icons.svg#`, 'xlink:href="#').replaceAll(`xlink:href='${prefix}icons.svg#`, "xlink:href='#");
+      }
       for (const a of assets) {
         const virtualPath = `${prefix}${a.file}`;
         if (out.includes(virtualPath)) out = out.replaceAll(virtualPath, ctx.asset(virtualPath));
@@ -90,6 +108,7 @@ export function makeMainPortRenderer(
       el('script', {}, [trusted(guardScript)]),
       styles ? el('style', {}, [trusted(resolve(styles))]) : null,
       themeCss ? el('style', {}, [trusted(themeCss)]) : null,
+      isPreview && inlineSvgSprite ? el('div', { style: 'display:none', 'aria-hidden': 'true' }, [trusted(inlineSvgSprite)]) : null,
       trusted(resolve(body)),
     ]) as VNode;
   };

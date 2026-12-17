@@ -18,12 +18,51 @@ export { exportPhp, sha256 } from './php';
 export { exportNext, NEXT_VERSIONS } from './next';
 export { zipFiles, unzipToMap } from './zip';
 
+const UNSAFE_HREF_RE = /^\s*(?:javascript|vbscript|data):/i;
+
+function sanitizeValue(v: unknown): { value: unknown; changed: boolean } {
+  if (Array.isArray(v)) {
+    let changed = false;
+    const out = v.map((item) => {
+      const r = sanitizeValue(item);
+      if (r.changed) changed = true;
+      return r.value;
+    });
+    return { value: changed ? out : v, changed };
+  }
+  if (v && typeof v === 'object') {
+    const obj = v as Record<string, unknown>;
+    let changed = false;
+    const out: Record<string, unknown> = {};
+    for (const [k, val] of Object.entries(obj)) {
+      if (k === 'href' && typeof val === 'string' && UNSAFE_HREF_RE.test(val)) {
+        out[k] = '#';
+        changed = true;
+      } else {
+        const r = sanitizeValue(val);
+        out[k] = r.value;
+        if (r.changed) changed = true;
+      }
+    }
+    return { value: changed ? out : v, changed };
+  }
+  return { value: v, changed: false };
+}
+
+function sanitizeSiteHrefs(site: Site): Site {
+  const nav = sanitizeValue(site.navigation);
+  const pages = sanitizeValue(site.pages);
+  if (!nav.changed && !pages.changed) return site;
+  return { ...site, navigation: nav.value as Site['navigation'], pages: pages.value as Site['pages'] };
+}
+
 export function exportSite(site: Site, target: ExportTarget, opts: ExportOptions): ExportResult {
   // Withdrawn catalogue material never leaves the app, whichever caller asks (UI, CLI, tests).
   const withdrawn = findWithdrawn(site);
   if (withdrawn.length) throw new WithdrawnMaterialError(withdrawn);
   assertPhotosLoaded(site);
-  const { portableTransfer: _transfer, ...publicSite } = site as Site & { portableTransfer?: unknown };
+  const { portableTransfer: _transfer, ...rawPublicSite } = site as Site & { portableTransfer?: unknown };
+  const publicSite = sanitizeSiteHrefs(rawPublicSite);
   switch (target) {
     case 'html': return { files: exportHtml(publicSite, opts), secrets: [], notes: [] };
     case 'php': return exportPhp(publicSite, opts);

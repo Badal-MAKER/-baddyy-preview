@@ -140,7 +140,7 @@ const security = [
 const config: NextConfig = {
   // The exported project is self-contained: never infer a parent folder as the workspace root.
   turbopack: { root: process.cwd() },
-  outputFileTracingRoot: process.cwd(),
+  outputFileTracingRoot: process.cwd(),${files.has('app/(site)/[[...slug]]/route.ts') ? "\n  outputFileTracingIncludes: { '/[[...slug]]': ['./content/pages/**/*'] }," : ''}
   poweredByHeader: false,
   reactStrictMode: true,
   trailingSlash: false,
