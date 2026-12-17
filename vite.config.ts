@@ -44,7 +44,19 @@ export default defineConfig(({ mode }) => ({
       },
       preserveEntrySignatures: 'exports-only',
       // Keep the public workspace core entry distinct from Rollup's shared engine chunk.
-      output: { chunkFileNames: chunk => chunk.name === 'core' ? 'assets/engine-[hash].js' : 'assets/[name]-[hash].js' },
+      output: {
+        chunkFileNames: chunk => chunk.name === 'core' ? 'assets/engine-[hash].js' : 'assets/[name]-[hash].js',
+        manualChunks(id) {
+          if (id.includes('/node_modules/react/') || id.includes('/node_modules/react-dom/') || id.includes('/node_modules/scheduler/')) return 'vendor-react';
+          if (id.includes('/node_modules/zod/')) return 'vendor-zod';
+          if (id.includes('/node_modules/fflate/')) return 'vendor-zip';
+          const mpAssets = id.match(/\/src\/catalogue\/main-port\/([^/]+)\/assets\.ts$/);
+          if (mpAssets) return `mp-assets-${mpAssets[1]}`;
+          if (/\/src\/catalogue\/(?:drop|industrial|market|studio|booking|edition|collection)\//.test(id) && !/photos|fonts|runtime/.test(id)) return 'catalogue-series';
+          if (id.includes('/src/catalogue/legacy/') && !/photos|fonts|runtime|next-export/.test(id)) return 'catalogue-legacy';
+          return undefined;
+        },
+      },
     },
   },
 }));
