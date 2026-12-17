@@ -165,8 +165,6 @@ export const vectorTemplate: TemplateInfo = {
     en: 'A template for B2B and SaaS: a live product interface, ROI calculator, pricing and a demo request form.',
     ru: 'Шаблон для B2B и SaaS: живой интерфейс продукта, ROI-калькулятор, тарифы и форма заявки на демо.',
   },
-  // The Next.js export copies the stock section renderers only, so it is not offered for this template.
-  exports: ['html', 'php'],
   build(settings) {
     registerVector();
     const locale = settings?.locales?.[0] === 'ru' ? 'ru' : 'en';

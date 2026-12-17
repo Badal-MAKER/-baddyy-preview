@@ -20,7 +20,6 @@ export const archiveObjects: TemplateInfo = {
     en: "Gallery-style design objects store: interactive assemblage with hotspots, shop with quick view, product page with bundle builder, shoppable journal and checkout.",
     ru: "Галерейный магазин дизайнерских предметов: интерактивный ассамбляж с точками на фото, каталог с быстрым просмотром, карточка с конструктором набора, журнал с покупками и оформление заказа.",
   },
-  exports: ['html', 'php'],
   build(options) {
     if (!runtime) throw new Error('ARCHIVE OBJECTS resources have not loaded');
     return runtime.buildArchiveObjects(options);

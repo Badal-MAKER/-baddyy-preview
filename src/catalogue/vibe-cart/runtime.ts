@@ -25,7 +25,6 @@ export const vibeCart: TemplateInfo = {
     en: "Neon-pastel sneaker & streetwear drop store: storefront, shop with filters, product page with 360° view, lookbook, journal, checkout and account.",
     ru: "Магазин кроссовок и уличной одежды в неоново-пастельной эстетике: витрина, каталог с фильтрами, карточка с обзором 360°, лукбук, журнал, оформление заказа и личный кабинет.",
   },
-  exports: ['html', 'php'],
   build: buildVibeCart,
 };
 
