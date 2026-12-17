@@ -42,7 +42,7 @@ describe('Universal Next.js export (all 16 remaining templates)', () => {
 
     if (id === 'vector-b2b') {
       expect(allPagesHtml).toContain('data-wb-csrf="fetch"');
-    } else if (id !== 'botanical-alchemy') {
+    } else if (id !== 'botanical-alchemy' && site.forms.length > 0) {
       expect(allPagesHtml).toContain('data-lead-action="/api/lead"');
       expect(allPagesHtml).toContain('data-lead-csrf="fetch"');
     }

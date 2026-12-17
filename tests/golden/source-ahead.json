@@ -596,6 +596,116 @@
      "sha256": "61219fa4d61c7c76c3496cbbe2f5932156360d92c706b3f73994d1b0aaa8bb7b"
     }
    ]
+  },
+  {
+   "id": "aura-skyline",
+   "siteEn": "b3edc40f51f2ec5864d46fabe6c12759b202c195cb774450fb624f70e7db2687",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "36f8d73485301bddd8f0a399c380e06c1c214353f367f9d1ffd28330fa0c56ac"
+    }
+   ]
+  },
+  {
+   "id": "chroma-live",
+   "siteEn": "809438d6ae5a77ad37c527fdd4aab7d3b32f8d23ad63d619065887ad1f33be50",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "d559edae4721406e10addd8d4d658bc5e47d8b433948956afb49034f3884f43b"
+    }
+   ]
+  },
+  {
+   "id": "forma-atelier",
+   "siteEn": "069ceca958730b2ff61dae1efd957a34891b126d5e6e9c09ee186024af2c438e",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "efffa0c6ff55b95cd67180155af966007294127b494241fc31b2828df2102798"
+    }
+   ]
+  },
+  {
+   "id": "lumin-dental",
+   "siteEn": "b6406a0c5b1bd686b00b9ab3d3fb27e92951ef47533d2cb4bee8ebf8424ae573",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "0f8b8b2d6b5c8a3fb2881b13cc8baba0b24700f4cff816180680333c6d2121d8"
+    }
+   ]
+  },
+  {
+   "id": "medcore-tech",
+   "siteEn": "6f0091bc06497ad9d2f1749832b300151f2d3b7f572fcefdf4ff85fe2923c684",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "ada300c8a5a2230bd07f84975ea024f7f3b2ab13bbf2c4ad9a8c0476b8353609"
+    }
+   ]
+  },
+  {
+   "id": "nova-pulse-landing",
+   "siteEn": "da5dfabd1143cd8f917f88eb2b91a2d71c87475d24a0be90a598680d8ac2ba1d",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "ba6b39b1d1280835329dce6de83c5b2fd78218ec897db8fcddbc315f5123bafa"
+    }
+   ]
+  },
+  {
+   "id": "prism-flow",
+   "siteEn": "5dfcb04ff013f8752654ac1fccc2e02f0ed37aec622752c94db92b853550b33c",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "8bdf9e54d35d53299f75c435e1633c9288f6bfec71dde2e1bddc167cedf68a13"
+    }
+   ]
+  },
+  {
+   "id": "soiree-atelier",
+   "siteEn": "e12e19cc7a73ea6f04196454b5d469e964c30e7297159a52505a6c3d6b51161f",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "540e0f73ea03304c5451a2a247e5d5d4c189cf0f97a8bc0612900be9bef7023f"
+    }
+   ]
+  },
+  {
+   "id": "solaris-riviera",
+   "siteEn": "38a4177bfe6c98e9fbf986252421edd1eefa76b9464f72ca2525f5e20d1816fe",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "3b50fae76309f8ee0e928b252c821eea81e611e9b45fcdecdc986ff9283ec8c8"
+    }
+   ]
+  },
+  {
+   "id": "solis-med",
+   "siteEn": "af3306a584f383d672eb3a8299d7a7154c43c3b6df6dd2112bb3c38d9e80f32d",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "28c15fd938ec0d68d3bb486a3effdbd6716a056c9a6c845bf86909fa1074415d"
+    }
+   ]
+  },
+  {
+   "id": "valmont-palace",
+   "siteEn": "2138f40dcd62c00cde7d4838972c3243020b6bbcacd25cdd1129b73104c7b2ad",
+   "html": [
+    {
+     "path": "/",
+     "sha256": "68f9b78c82226c2f755b6b3ad55acd08201257396239e462d55fc4b86771c6ce"
+    }
+   ]
   }
  ]
 }
