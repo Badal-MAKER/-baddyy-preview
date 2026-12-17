@@ -12,9 +12,11 @@ import {
   type FileMap,
 } from '../export/files';
 import { ESTATE_IDS } from './estates/specs';
+import { MAIN_PORT_IDS } from './main-port/specs';
 
 export const UNIVERSAL_NEXT_IDS = new Set<string>([
   ...ESTATE_IDS,
+  ...MAIN_PORT_IDS,
   'aether-peak',
   'archive-objects',
   'botanical-alchemy',

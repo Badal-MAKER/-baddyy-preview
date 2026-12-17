@@ -1,0 +1,20 @@
+import { BOUND_VARIANTS, h, raw, RENDERERS, SECTIONS } from '../../../core';
+import { buildMainPortSite, makeMainPortRenderer } from '../render';
+import { ASSETS } from './assets';
+import siteHtml from './site.html?raw';
+
+const ID = 'aura-skyline' as const;
+
+export function register(): void {
+  if (SECTIONS.hero.variants.includes(ID)) return;
+  const previous = RENDERERS.hero;
+  const render = makeMainPortRenderer(ID, h, raw, siteHtml, ASSETS);
+  RENDERERS.hero = (section, ctx) => (section.variant === ID ? render(section, ctx) : previous(section, ctx));
+  SECTIONS.hero.variants.push(ID);
+  BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), ID]);
+}
+
+export function build(options?: { locales?: string[]; name?: string }) {
+  if (!SECTIONS.hero.variants.includes(ID)) throw new Error(`${ID} runtime is not registered yet`);
+  return buildMainPortSite(ID, options, ASSETS);
+}
