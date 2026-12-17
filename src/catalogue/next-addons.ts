@@ -14,6 +14,7 @@ import { addForgefieldToNext } from './legacy/forgefield/next-export.js';
 import { addFieldStandardToNext } from './legacy/field-standard/next-export.js';
 import { addObjectMobileToNext } from './legacy/object-mobile/next-export.js';
 import { addPrismToNext } from './legacy/prism-beauty/next-export.js';
+import { addUniversalTemplatesToNext } from './universal-next';
 import { registerNextAddons } from '../export/next';
 
 registerNextAddons([
@@ -31,4 +32,5 @@ registerNextAddons([
   addFieldStandardToNext,
   addObjectMobileToNext,
   addPrismToNext,
+  addUniversalTemplatesToNext,
 ]);

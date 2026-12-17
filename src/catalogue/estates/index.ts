@@ -32,7 +32,6 @@ export const estateTemplates: TemplateInfo[] = ESTATE_IDS.map((id) => ({
   name: { en: ESTATES[id].name, ru: ESTATES[id].name },
   description: { en: ESTATES[id].summary[0], ru: ESTATES[id].summary[1] },
   lead: { formId: ESTATES[id].form.id },
-  exports: ['html', 'php'],
   build(options) {
     const runtime = runtimes.get(id);
     if (!runtime) throw new Error(`${ESTATES[id].name} resources have not loaded`);

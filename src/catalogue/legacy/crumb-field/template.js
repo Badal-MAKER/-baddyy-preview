@@ -174,8 +174,8 @@ export function registerCrumb(core) {
   }
   const entry={
     id,category:'horeca',name:{en:'CRUMB & FIELD',ru:'CRUMB & FIELD'},
-    // Lead contract v1: the bag sends an order; no Next.js renderer for this pack (PHP/HTML only).
-    lead:{formId:lead.orderFormId},exports:['html','php'],
+    // Lead contract v1: the bag sends an order; Next.js export uses universal-next.ts.
+    lead:{formId:lead.orderFormId},
     description:{en:'Bakery café with local menus, a lunch pair builder and guest checkout.',ru:'Пекарня с локальными меню, сборщиком обеда и гостевым оформлением.'},
     build(settings){
       const locale=settings?.locales?.[0]==='ru'?'ru':'en';

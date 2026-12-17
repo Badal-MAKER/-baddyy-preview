@@ -20,7 +20,6 @@ export const aetherPeak: TemplateInfo = {
     en: 'Technical alpine & ski outerwear: storefront, catalogue, product page, tech lab and checkout — a complete single-file shop.',
     ru: 'Техническая альпийская и лыжная экипировка: витрина, каталог, карточка товара, тех-лаборатория и оформление заказа — магазин в одном файле.',
   },
-  exports: ['html', 'php'],
   build(options) {
     if (!runtime) throw new Error('AETHER PEAK resources have not loaded');
     return runtime.buildAetherPeak(options);

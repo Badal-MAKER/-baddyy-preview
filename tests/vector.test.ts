@@ -43,12 +43,16 @@ describe('Vector — SaaS / B2B', () => {
     expect(fixed).toEqual([]);
   });
 
-  it('exports static and PHP sites with a server-validated form', () => {
+  it('exports static, PHP and Next.js sites with a server-validated form', () => {
     const site = build();
-    expect(TEMPLATES.find((t) => t.id === 'vector-b2b')!.exports).toEqual(['html', 'php']);
+    expect(TEMPLATES.find((t) => t.id === 'vector-b2b')!.exports).toBeUndefined();
     const php = exportSite(site, 'php', { badge: false, admin: true }).files;
     const page = [...php].find(([path]) => path.endsWith('index.php'))![1] as string;
     expect(page).toContain('wb_csrf_token');
     expect(page).toContain('demo-request');
+    const next = exportSite(site, 'next', { badge: false, admin: true }).files;
+    expect(next.has('app/(site)/[[...slug]]/route.ts')).toBe(true);
+    expect(String(next.get('content/pages/index.html'))).toContain('demo-request');
+    expect(String(next.get('content/pages/index.html'))).toContain('data-wb-csrf="fetch"');
   });
 });
