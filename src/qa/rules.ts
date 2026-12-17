@@ -268,10 +268,19 @@ export function securityRules(pages: PageDoc[], target: FileMap, kind: 'html' | 
       if (!inputs.some((i) => i.attrs.name === '_ts')) out.push({ rule: 'form-timetrap', category: 'security', severity: 'error', file: p.file, message: L('Form without time trap', 'Форма без защиты по времени') });
       if (kind === 'html' && (f.attrs.action ?? '#') === '#' && !f.attrs['data-wb-mailto']) out.push({ rule: 'form-destination', category: 'links', severity: 'error', file: p.file, message: L('Form has no destination (set an endpoint or the organisation e-mail)', 'У формы нет адресата (укажите endpoint или e-mail организации)'), fix: 'input:form-endpoint' });
     }
-    for (const el of [...byTag(p.body, 'script'), ...byTag(p.head, 'script'), ...byTag(p.head, 'link')]) {
+    const cdnHost = /https?:\/\/(?:cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com|cdn\.jsdelivr\.net)\b/i;
+    for (const el of [...byTag(p.body, 'script'), ...byTag(p.head, 'script'), ...byTag(p.head, 'link'), ...byTag(p.body, 'img')]) {
       const ref = el.attrs.src ?? el.attrs.href ?? '';
-      if (/^https?:\/\/(?:cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com|cdn\.jsdelivr\.net)\b/i.test(ref)) {
+      if (/^https?:\/\//i.test(ref) && cdnHost.test(ref)) {
         out.push({ rule: 'offline-cdn', category: 'security', severity: 'error', file: p.file, message: L(`External CDN or font link breaks offline export: ${ref}`, `Внешний CDN или шрифт ломает автономный экспорт: ${ref}`) });
+      }
+    }
+    for (const st of [...byTag(p.head, 'style'), ...byTag(p.body, 'style')]) {
+      const css = st.text;
+      for (const m of css.matchAll(/@import\s+(?:url\(\s*)?["']?(https?:\/\/[^"')\s]+)/gi)) {
+        if (cdnHost.test(m[1]!)) {
+          out.push({ rule: 'offline-cdn', category: 'security', severity: 'error', file: p.file, message: L(`External CSS @import breaks offline export: ${m[1]}`, `Внешний CSS @import ломает автономный экспорт: ${m[1]}`) });
+        }
       }
     }
   }

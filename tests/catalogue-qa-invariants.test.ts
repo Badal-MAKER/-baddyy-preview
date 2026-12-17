@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { TEMPLATES, templateById, templateExports } from '../src/core';
+import { renderDocument, TEMPLATES, templateById, templateExports } from '../src/core';
 import { OWN_DESIGN, PREVIEW_ONLY_TEMPLATES } from '../src/app/own-design';
-import { exportHtml, exportNext, exportPhp } from '../src/export';
+import { exportHtml, exportNext, exportPhp, exportSite } from '../src/export';
 import { writeSectionBg } from '../src/export/section-bg';
 import { audit, auditFiles, runQaCycle } from '../src/qa';
 import '../src/catalogue';
@@ -30,17 +30,43 @@ describe('Sprint 4 — Catalogue QA invariants & architecture guards', () => {
     expect(priboyTpl).toContain("import('./fonts.js')");
   });
 
-  it('offline-cdn QA rule flags external CDN scripts and Google Fonts links', () => {
+  it('offline-cdn QA rule flags external CDN scripts, Google Fonts, style @import, and img[src]', () => {
     const site = templateById('saas')!.build();
     site.meta.baseUrl = 'https://www.example.com';
     const files = exportHtml(site, { badge: false, admin: false });
-    const home = String(files.get('index.html')).replace(
-      '</head>',
-      '<script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter"></head>',
-    );
+    const home = String(files.get('index.html'))
+      .replace(
+        '</head>',
+        '<script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter"><style>@import url("https://fonts.googleapis.com/css2?family=Mono");</style></head>',
+      )
+      .replace('</body>', '<img src="https://cdn.jsdelivr.net/npm/x.png" alt="x"></body>');
     files.set('index.html', home);
     const issues = auditFiles(site, files).issues.filter((i) => i.rule === 'offline-cdn');
-    expect(issues.length).toBe(2);
+    expect(issues.length).toBe(4);
+  });
+
+  it('exportSite sanitizes javascript:/vbscript:/data: hrefs while audit() still detects them', () => {
+    const site = templateById('saas')!.build();
+    site.navigation.push({ label: { en: 'Bad', ru: 'Плохая' }, href: 'javascript:alert(1)' });
+    expect(audit(site).issues.some((i) => i.rule === 'link-javascript')).toBe(true);
+    const exported = String(exportSite(site, 'html', { badge: false, admin: false }).files.get('index.html'));
+    expect(exported).not.toContain('javascript:alert(1)');
+  });
+
+  it('emits outputFileTracingIncludes in next.config.ts only for universal-next templates', () => {
+    const saasCfg = String(exportNext(templateById('saas')!.build(), { badge: false, admin: false }).files.get('next.config.ts'));
+    expect(saasCfg).not.toContain('outputFileTracingIncludes');
+    const auraCfg = String(exportNext(templateById('aura-skyline')!.build(), { badge: false, admin: false }).files.get('next.config.ts'));
+    expect(auraCfg).toContain("outputFileTracingIncludes: { '/[[...slug]]': ['./content/pages/**/*'] }");
+  });
+
+  it('inlines icons.svg sprite for forma-atelier in preview mode only', () => {
+    const site = templateById('forma-atelier')!.build();
+    const preview = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'en' });
+    expect(preview).toContain('href="#bag"');
+    expect(preview).not.toContain('icons.svg#bag');
+    const exported = renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' });
+    expect(exported).toContain('/assets/mp/forma-atelier/icons.svg#bag');
   });
 });
 

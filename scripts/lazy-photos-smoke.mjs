@@ -73,24 +73,33 @@ try {
   await home.close();
 
   // Выборка: по одному шаблону на нишу и шаблон без фото (демо через интерфейс; на webkit — и шаг 2).
-  const sample = only ?? await (async () => {
+  // В production-сборке часть шаблонов может быть скрыта флагом (например, archive-objects без VITE_ARCHIVE_OBJECTS),
+  // поэтому проверяем только фактически присутствующие в api.b5 шаблоны и убеждаемся, что все они есть в photo-map.json.
+  const { prodIds, sampleIds } = await (async () => {
     const page = await browser.newPage();
     await page.goto(url);
-    const ids = await page.evaluate(async (core) => {
+    const res = await page.evaluate(async (core) => {
       const api = await import('/assets/' + core);
+      const all = api.b5.map((t) => t.id);
       const seen = new Set(); const pick = [];
       for (const t of api.b5) if (!seen.has(t.category)) { seen.add(t.category); pick.push(t.id); }
-      return pick;
+      return { prodIds: all, sampleIds: pick };
     }, core);
     await page.close();
-    return [...new Set([...ids, Object.keys(templates).find((id) => !templates[id].length)])];
+    return res;
   })();
+  assert.ok(prodIds.length > 0, 'production build must expose templates in api.b5');
+  const prodSet = new Set(prodIds);
+  const unmapped = prodIds.filter((id) => !(id in templates));
+  assert.deepEqual(unmapped, [], 'every shipped template must be listed in photo-map.json');
+  const noPhotoId = prodIds.find((id) => !templates[id].length);
+  const sample = only ?? [...new Set([...sampleIds, ...(noPhotoId ? [noPhotoId] : [])])];
   // 2. Все шаблоны: чистая страница, только ядро (assets/core-*.js), фото одного шаблона по карте, сборка без заполнителей.
   //    Отдельная страница на шаблон: ранее загруженные модули не скрывают ошибку карты.
   const probe = await browser.newContext();
   const failures = [];
   // Карта фото от движка не зависит: chromium проходит все шаблоны, webkit — выборку (полный проход > 40 мин в CI).
-  const sweep = only ?? (process.argv[2] === 'webkit' ? sample : Object.keys(templates));
+  const sweep = only ?? (process.argv[2] === 'webkit' ? sample : Object.keys(templates).filter((id) => prodSet.has(id)));
   for (const id of sweep) {
     step('probe ' + id);
     const page = await probe.newPage();
