@@ -442,7 +442,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
         return hs('li', {className:'baddyy-template-card', children:[
           metadata && h('img', {
             ...(cover || {src:thumbnail(template.id, lang),width:640,height:320}),
-            alt:cover ? t('Главная страница демо: ', 'Demo homepage: ') + name : '',
+            alt:t(cover ? 'Главная страница демо: ' : 'Главная страница: ', cover ? 'Demo homepage: ' : 'Homepage: ') + name,
             decoding:'async', loading:'lazy',
           }),
           hs('div', {className:'baddyy-card-body', children:[
