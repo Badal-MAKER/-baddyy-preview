@@ -25,13 +25,13 @@ export function previewPhotos(id: string, keys: readonly string[], ctx: RenderCt
     JSON.stringify(path).replace(/\//g, '\\u002f') + ':' + JSON.stringify(url),
   ).join(',') + '}';
   const script = Object.keys(map).length
-    ? `(function(){var m=${serializedMap.replace(/</g, '\\u003c')};` +
-      // Re-resolve every virtual src: language and product rerenders reuse image elements.
-      // Export-safe map keys prevent observer loops without a stale per-element guard.
-      'function f(e){var s=e.getAttribute("src");if(!s||!m[s]||s===m[s])return;e.setAttribute("data-kit-src",s);e.setAttribute("src",m[s])}' +
+    ? `(function(){var m=${serializedMap.replace(/</g, '\\u003c')},r={};for(var k in m)r[m[k]]=k;` +
+      // Re-resolve every virtual src AND tag pre-resolved data URIs (JS-rendered cards, e.g. vela-nila 27/27) with data-kit-src.
+      'function f(e){var s=e.getAttribute("src");if(!s)return;if(m[s]){e.setAttribute("data-kit-src",s);if(s!==m[s])e.setAttribute("src",m[s]);return;}if(r[s]&&!e.getAttribute("data-kit-src"))e.setAttribute("data-kit-src",r[s]);}' +
       'function w(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")f(n);if(n.querySelectorAll)n.querySelectorAll("img[src]").forEach(f)}' +
-      'new MutationObserver(function(r){r.forEach(function(x){if(x.type==="attributes")f(x.target);else x.addedNodes.forEach(w)})})' +
-      '.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});})();'
+      'new MutationObserver(function(recs){recs.forEach(function(x){if(x.type==="attributes")f(x.target);else x.addedNodes.forEach(w)})})' +
+      '.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});' +
+      'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){w(document.documentElement)},{once:true});else w(document.documentElement);})();'
     : '';
   // The editor canvas is a sandbox without allow-forms: submit buttons are replayed as submit events.
   // Hash links change the page; a template text inside a link card (kit templates) is edited instead of followed.

@@ -182,3 +182,57 @@ describe('Sprint 2C shop manifests: every sel: key hits exactly one node', () =>
     }
   });
 });
+
+describe('Sprint 3A Kit polish: placeholder, aria-label, safe links, and vela-nila photos', () => {
+  it('applies ph:<css>, aria:<css>, and safe KIT.links while blocking javascript: URLs', async () => {
+    const dom = page({
+      t: {
+        'ph:#est input': { en: 'Your email', ru: 'Ваш email' },
+        'aria:#est button': { en: 'Submit form', ru: 'Отправить форму' },
+      },
+      links: {
+        'sel:#est a.cta': 'https://example.com/shop',
+        'href:#old': '/contact',
+        'sel:#est a.evil': 'javascript:alert(1)',
+      },
+    });
+    const { document } = dom.window;
+    document.getElementById('est')!.insertAdjacentHTML(
+      'beforeend',
+      '<input placeholder="old"><button aria-label="old-btn">Go</button><a class="cta" href="#cta">CTA</a><a class="ref" href="#old">Ref</a><a class="evil" href="#safe">Safe</a>',
+    );
+    await tick();
+    expect(document.querySelector('#est input')!.getAttribute('placeholder')).toBe('Your email');
+    expect(document.querySelector('#est button')!.getAttribute('aria-label')).toBe('Submit form');
+    expect(document.querySelector('#est a.cta')!.getAttribute('href')).toBe('https://example.com/shop');
+    expect(document.querySelector('#est a.ref')!.getAttribute('href')).toBe('/contact');
+    expect(document.querySelector('#est a.evil')!.getAttribute('href')).toBe('#safe');
+
+    document.documentElement.lang = 'ru';
+    await tick();
+    expect(document.querySelector('#est input')!.getAttribute('placeholder')).toBe('Ваш email');
+    expect(document.querySelector('#est button')!.getAttribute('aria-label')).toBe('Отправить форму');
+  });
+
+  it('vela-nila hooks every rendered template image (including JS-rendered cards) in editable preview', async () => {
+    const { renderDocument } = await import('../src/core');
+    const site = build('vela-nila');
+    const html = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'en', editable: true });
+    const dom = new JSDOM(html, {
+      runScripts: 'dangerously',
+      pretendToBeVisual: true,
+      beforeParse(w: unknown) {
+        const win = w as Record<string, unknown>;
+        win.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+        win.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+        win.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+        win.scrollTo = () => {};
+      },
+    });
+    await new Promise((r) => setTimeout(r, 450));
+    const allImgs = [...dom.window.document.querySelectorAll('#vela-nila img')];
+    const stamped = allImgs.filter((i) => /\|kit\.photos\./.test(i.getAttribute('data-wb-field') ?? ''));
+    expect(allImgs.length).toBeGreaterThanOrEqual(20);
+    expect(stamped.length).toBe(allImgs.length);
+  }, 60000);
+});

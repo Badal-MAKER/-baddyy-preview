@@ -16,6 +16,7 @@ import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { fieldOrder, orderFields, unusedFields } from './field-probe';
 import { KitEditor } from './KitEditor';
 import { kitFor } from '../catalogue/estates/kit';
+import { readSectionBg, writeSectionBg, type SectionBgV2 } from '../export/section-bg';
 
 /** Every photo of the selected section (path + readable name), so one photo can trade places with another. */
 type SectionPhoto = { path: string; label: string };
@@ -223,15 +224,20 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
       return <Field label={label} path={path}>{(id) => <Select id={id} value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)}>{site.forms.map((f) => <option key={f.id}>{f.id}</option>)}</Select>}</Field>;
     case 'link': {
       const l = isObj(value) ? value : { label: {}, href: '' };
+      const hrefVal = typeof l.href === 'string' ? l.href : '';
+      const unsafeHref = /^\s*(?:javascript|data|vbscript):/i.test(hrefVal);
       const pages = site.pages.map((p) => (p.slug ? `/${p.slug}` : '/'));
+      const anchors = site.pages.flatMap((p) => p.sections.map((sec) => sec.attrs.id).filter(Boolean).map((aid) => `#${aid}`));
+      const suggestions = [...new Set([...pages, ...anchors])];
       return (
         <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path} data-wb-label={label}>
           <legend className="px-1 text-xs font-semibold text-slate-300">🔘 {label}</legend>
           <Field label={lang === 'ru' ? 'Текст на кнопке' : 'Button text'} count={{ n: lt(l.label, locale).length, max: 40 }}>{(id) => <Input id={id} value={lt(l.label, locale)} placeholder={lang === 'ru' ? 'Например: Записаться' : 'e.g. Book now'} onChange={(e) => onChange({ ...l, label: { ...(isObj(l.label) ? l.label : {}), [locale]: e.target.value } })} />}</Field>
           <Field label={lang === 'ru' ? 'Куда ведёт' : 'Destination'}>{(id) => (
             <>
-              <Input id={id} list={`${id}-pages`} value={typeof l.href === 'string' ? l.href : ''} onChange={(e) => onChange({ ...l, href: e.target.value })} placeholder="/contact, #section, https://…" />
-              <datalist id={`${id}-pages`}>{pages.map((p) => <option key={p} value={p} />)}</datalist>
+              <Input id={id} list={`${id}-pages`} value={hrefVal} onChange={(e) => onChange({ ...l, href: e.target.value })} placeholder="/contact, #section, https://…, mailto:, tel:" />
+              <datalist id={`${id}-pages`}>{suggestions.map((p) => <option key={p} value={p} />)}</datalist>
+              {unsafeHref ? <p className="mt-1 text-[11px] text-rose-300" role="alert">{lang === 'ru' ? 'Небезопасная ссылка (javascript:/data:) будет заменена на #.' : 'Unsafe link scheme (javascript:/data:) will be replaced with #.'}</p> : null}
             </>
           )}</Field>
           {pro ? <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={l.external === true} onChange={(e) => onChange({ ...l, external: e.target.checked })} />{lang === 'ru' ? 'Открывать в новой вкладке' : 'Open in a new tab'}</label> : null}
@@ -451,7 +457,84 @@ export function Inspector() {
         </PhotosCtx.Provider>
       </Group>
       <Group title={lang === 'ru' ? 'Оформление' : 'Style'}>
-        <Field label={lang === 'ru' ? 'Фон' : 'Background'}>{(id) => <Select id={id} value={s.style.background} onChange={(e) => set({ style: { ...s.style, background: e.target.value as Section['style']['background'] } })}>{BG.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>
+        {(() => {
+          const bg2 = readSectionBg(s);
+          const hasBg2 = Boolean(bg2.bgColor || bg2.bgGradient || bg2.bgImage?.src);
+          const setBg2 = (next: SectionBgV2 | null) => set({ attrs: { ...s.attrs, data: writeSectionBg(s, next) } });
+          return (
+            <>
+              <Field label={lang === 'ru' ? 'Фон' : 'Background'}>{(id) => <Select id={id} value={s.style.background} onChange={(e) => set({ style: { ...s.style, background: e.target.value as Section['style']['background'] }, attrs: { ...s.attrs, data: writeSectionBg(s, null) } })}>{BG.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>
+              <div className="mb-3 rounded-lg border border-slate-800/80 bg-slate-950/50 p-2.5">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-slate-300">{T('Фон секции v2', 'Section background v2')}</span>
+                  {hasBg2 ? (
+                    <Button size="sm" variant="ghost" onClick={() => setBg2(null)}>{T('Сбросить', 'Reset')}</Button>
+                  ) : null}
+                </div>
+                <div className="mb-2 flex flex-wrap gap-1.5">
+                  {([
+                    [T('Светлый градиент', 'Soft gradient'), { bgGradient: { from: site.theme.colors.background, to: site.theme.colors.surface, angle: 135 } }],
+                    [T('Акцентный градиент', 'Brand gradient'), { bgGradient: { from: site.theme.colors.primary, to: site.theme.colors.secondary, angle: 135 } }],
+                    [T('Тёмный акцент', 'Deep night'), { bgGradient: { from: '#0F172A', to: '#1E293B', angle: 135 } }],
+                  ] as const).map(([label, patch]) => (
+                    <button key={label} type="button" onClick={() => setBg2(patch)}
+                      className="rounded-md bg-slate-900 px-2 py-1 text-[11px] text-slate-200 ring-1 ring-slate-700 hover:ring-indigo-400">
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {pro ? (
+                  <div className="space-y-2 border-t border-slate-800/80 pt-2">
+                    <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
+                      <label htmlFor={`bg-color-${s.id}`}>{T('Свой цвет (HEX)', 'Custom colour (HEX)')}</label>
+                      <input id={`bg-color-${s.id}`} type="color" className="h-7 w-10 cursor-pointer rounded border border-slate-700 bg-transparent"
+                        value={bg2.bgColor ?? site.theme.colors.background}
+                        onChange={(e) => setBg2({ bgColor: e.target.value.toUpperCase() })} />
+                    </div>
+                    <div className="grid grid-cols-3 gap-1.5 text-[11px] text-slate-300">
+                      <label className="flex flex-col gap-1">
+                        <span>{T('От', 'From')}</span>
+                        <input type="color" className="h-7 w-full cursor-pointer rounded border border-slate-700 bg-transparent"
+                          value={bg2.bgGradient?.from ?? site.theme.colors.primary}
+                          onChange={(e) => setBg2({ bgGradient: { from: e.target.value.toUpperCase(), to: bg2.bgGradient?.to ?? site.theme.colors.secondary, angle: bg2.bgGradient?.angle ?? 135 } })} />
+                      </label>
+                      <label className="flex flex-col gap-1">
+                        <span>{T('До', 'To')}</span>
+                        <input type="color" className="h-7 w-full cursor-pointer rounded border border-slate-700 bg-transparent"
+                          value={bg2.bgGradient?.to ?? site.theme.colors.secondary}
+                          onChange={(e) => setBg2({ bgGradient: { from: bg2.bgGradient?.from ?? site.theme.colors.primary, to: e.target.value.toUpperCase(), angle: bg2.bgGradient?.angle ?? 135 } })} />
+                      </label>
+                      <label className="flex flex-col gap-1">
+                        <span>{T('Угол', 'Angle')} ({bg2.bgGradient?.angle ?? 135}°)</span>
+                        <input type="range" min={0} max={360} step={15} className="mt-1.5 w-full accent-indigo-500"
+                          value={bg2.bgGradient?.angle ?? 135}
+                          onChange={(e) => setBg2({ bgGradient: { from: bg2.bgGradient?.from ?? site.theme.colors.primary, to: bg2.bgGradient?.to ?? site.theme.colors.secondary, angle: Number(e.target.value) } })} />
+                      </label>
+                    </div>
+                    {bg2.bgImage?.src ? (
+                      <label className="block text-[11px] text-slate-300">
+                        <span>{T('Затемнение фото', 'Photo overlay')}: {Math.round((bg2.bgImage.overlay ?? 0.45) * 100)}%</span>
+                        <input type="range" min={0} max={85} step={5} className="mt-1 w-full accent-indigo-500"
+                          value={Math.round((bg2.bgImage.overlay ?? 0.45) * 100)}
+                          onChange={(e) => setBg2({ bgImage: { ...bg2.bgImage!, overlay: Number(e.target.value) / 100 } })} />
+                      </label>
+                    ) : null}
+                  </div>
+                ) : null}
+                <div className="mt-2 border-t border-slate-800/80 pt-2">
+                  <ImageField label={T('Фоновое фото секции', 'Section background photo')}
+                    value={bg2.bgImage?.src ? { src: bg2.bgImage.src, alt: {} } : undefined}
+                    site={site} locale={locale} lang={lang} pro={pro}
+                    onChange={(v) => {
+                      const img = isObj(v) && typeof v.src === 'string' && v.src ? v : null;
+                      setBg2(img ? { bgImage: { src: String(img.src), overlay: bg2.bgImage?.overlay ?? 0.45 } } : null);
+                    }} />
+                </div>
+                <p className="text-[10px] text-slate-500">{T('Контраст текста подбирается автоматически.', 'Text contrast adjusts automatically.')}</p>
+              </div>
+            </>
+          );
+        })()}
         {pro && meta.columns[1] > 1 && s.type !== 'columns' ? <Field label={`${lang === 'ru' ? 'Колонки на десктопе' : 'Desktop columns'}: ${s.style.columns}`} hint={lang === 'ru' ? 'На телефонах сетка автоматически перестраивается в 1–2 колонки.' : 'On phones the grid collapses to 1–2 columns automatically.'}>{(id) => <input id={id} type="range" className="w-full accent-indigo-500" min={pro ? 1 : meta.columns[0]} max={pro ? 6 : meta.columns[1]} value={s.style.columns} onChange={(e) => set({ style: { ...s.style, columns: Number(e.target.value) } })} />}</Field> : null}
         {pro ? (
           <>

@@ -57,6 +57,7 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
           Object.keys(state.d ?? {}).length ||
           Object.keys(state.photos ?? {}).length ||
           Object.keys(state.colors ?? {}).length ||
+          Object.keys(state.links ?? {}).length ||
           (state.hidden ?? []).some((p) => p !== 'home') ||
           edits?.css),
     );

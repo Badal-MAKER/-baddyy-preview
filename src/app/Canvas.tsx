@@ -264,7 +264,7 @@ export function previewHtml(pageId: string, editable: boolean): string {
   const site = s.site!;
   const page = site.pages.find((p) => p.id === pageId) ?? site.pages[0]!;
   const detail = detailPages(site).find((d) => d.page.id === pageId);
-  const html = renderDocument(site, detail?.page ?? page, { target: 'preview', locale: s.locale, editable, inlineCss: siteCss(site) + (editable ? EDITOR_CSS : '') }, detail);
+  const html = renderDocument(site, detail?.page ?? page, { target: 'preview', locale: s.locale, editable, inlineCss: siteCss(site, defaultAssetUrl(site, 'preview')) + (editable ? EDITOR_CSS : '') }, detail);
   return editable ? html.replace('</body>', `<script>${EDITOR_JS}</script></body>`) : html;
 }
 
