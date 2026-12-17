@@ -46,6 +46,7 @@
  "catalogue-five-workwear-laundry": [
   "src/catalogue/legacy/catalogue-2026/photos/b2b.js"
  ],
+ "prism-flow": [],
  "flagship-switchyard": [
   "src/catalogue/legacy/flagship/duos/photos-0.js"
  ],
@@ -87,6 +88,7 @@
  "shop-street-pulse": [
   "src/catalogue/collection/photos.js"
  ],
+ "forma-atelier": [],
  "prism-beauty": [
   "src/catalogue/legacy/prism-beauty/photos.js"
  ],
@@ -151,6 +153,8 @@
  "catalogue-five-desk-light-shop": [
   "src/catalogue/legacy/catalogue-2026/photos/ecommerce.js"
  ],
+ "aura-skyline": [],
+ "solaris-riviera": [],
  "urbankey": [
   "src/catalogue/estates/urbankey/photos.js"
  ],
@@ -160,6 +164,7 @@
  "sola-quarter": [
   "src/catalogue/estates/sola-quarter/photos.js"
  ],
+ "valmont-palace": [],
  "dockline": [
   "src/catalogue/property/dockline-photos.js"
  ],
@@ -308,6 +313,9 @@
  "aurelia-medical": [
   "src/catalogue/estates/aurelia-medical/photos.js"
  ],
+ "solis-med": [],
+ "medcore-tech": [],
+ "lumin-dental": [],
  "clarity-clinic": [],
  "medical-iva": [
   "src/catalogue/legacy/medical/photos.js"
@@ -339,6 +347,7 @@
  "catalogue-five-community-clinic-desk": [
   "src/catalogue/legacy/catalogue-2026/photos/medical.js"
  ],
+ "nova-pulse-landing": [],
  "moveform": [
   "src/catalogue/legacy/landing-studios/photos.js"
  ],
@@ -444,6 +453,8 @@
  "solstice-pulse": [
   "src/catalogue/estates/solstice-pulse/photos.js"
  ],
+ "soiree-atelier": [],
+ "chroma-live": [],
  "phase-shift": [],
  "currents-27": [
   "src/catalogue/legacy/approved-studios/photos.js"
