@@ -669,11 +669,11 @@
   },
   {
    "id": "soiree-atelier",
-   "siteEn": "e12e19cc7a73ea6f04196454b5d469e964c30e7297159a52505a6c3d6b51161f",
+   "siteEn": "e85947bc1e5d7d1be27899a139a69f9dc3508408b4a3412c98da0e5500ecec2b",
    "html": [
     {
      "path": "/",
-     "sha256": "540e0f73ea03304c5451a2a247e5d5d4c189cf0f97a8bc0612900be9bef7023f"
+     "sha256": "11047157257a961b773bd7c2e71a5b701461d2c9075264aef0a458531baaa4f5"
     }
    ]
   },

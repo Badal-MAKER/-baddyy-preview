@@ -1,0 +1,1282 @@
+{
+  "images": [
+    "images/hero-garden-gala.jpg",
+    "images/evening-candlelight.jpg",
+    "images/corporate-brand-event.jpg"
+  ],
+  "fields": [
+    {
+      "id": "heroTitle",
+      "key": "soiree_heroTitle",
+      "kind": "text",
+      "label": {
+        "en": "heroTitle",
+        "ru": "SOIRÉEATELIER"
+      },
+      "initial": {
+        "en": "<span>SOIRÉE</span><span>ATELIER</span>",
+        "ru": "<span>SOIRÉE</span><span>ATELIER</span>"
+      }
+    },
+    {
+      "id": "navHome",
+      "key": "soiree_navHome",
+      "kind": "text",
+      "label": {
+        "en": "navHome",
+        "ru": "Главная"
+      },
+      "initial": {
+        "en": "Home",
+        "ru": "Главная"
+      }
+    },
+    {
+      "id": "navPortfolio",
+      "key": "soiree_navPortfolio",
+      "kind": "text",
+      "label": {
+        "en": "navPortfolio",
+        "ru": "Портфолио"
+      },
+      "initial": {
+        "en": "Portfolio",
+        "ru": "Портфолио"
+      }
+    },
+    {
+      "id": "navServices",
+      "key": "soiree_navServices",
+      "kind": "text",
+      "label": {
+        "en": "navServices",
+        "ru": "Услуги"
+      },
+      "initial": {
+        "en": "Services",
+        "ru": "Услуги"
+      }
+    },
+    {
+      "id": "navCalculator",
+      "key": "soiree_navCalculator",
+      "kind": "text",
+      "label": {
+        "en": "navCalculator",
+        "ru": "Калькулятор"
+      },
+      "initial": {
+        "en": "Calculator",
+        "ru": "Калькулятор"
+      }
+    },
+    {
+      "id": "navAbout",
+      "key": "soiree_navAbout",
+      "kind": "text",
+      "label": {
+        "en": "navAbout",
+        "ru": "О студии"
+      },
+      "initial": {
+        "en": "About",
+        "ru": "О студии"
+      }
+    },
+    {
+      "id": "bookDate",
+      "key": "soiree_bookDate",
+      "kind": "text",
+      "label": {
+        "en": "bookDate",
+        "ru": "Выбрать дату"
+      },
+      "initial": {
+        "en": "Book Date",
+        "ru": "Выбрать дату"
+      }
+    },
+    {
+      "id": "award",
+      "key": "soiree_award",
+      "kind": "text",
+      "label": {
+        "en": "award",
+        "ru": "Сайт дня Awwwards / 2026"
+      },
+      "initial": {
+        "en": "Awwwards Site of the Day / 2026",
+        "ru": "Сайт дня Awwwards / 2026"
+      }
+    },
+    {
+      "id": "heroSubtitle",
+      "key": "soiree_heroSubtitle",
+      "kind": "text",
+      "label": {
+        "en": "heroSubtitle",
+        "ru": "Архитектура праздника"
+      },
+      "initial": {
+        "en": "The Architecture of Celebration",
+        "ru": "Архитектура праздника"
+      }
+    },
+    {
+      "id": "heroMeta",
+      "key": "soiree_heroMeta",
+      "kind": "text",
+      "label": {
+        "en": "heroMeta",
+        "ru": "События и свадьбы премиум-класса · Париж · озеро Комо · Ривьера"
+      },
+      "initial": {
+        "en": "Luxury wedding & event production agency · Paris · Lake Como · Riviera",
+        "ru": "События и свадьбы премиум-класса · Париж · озеро Комо · Ривьера"
+      }
+    },
+    {
+      "id": "selectDate",
+      "key": "soiree_selectDate",
+      "kind": "text",
+      "label": {
+        "en": "selectDate",
+        "ru": "Выбрать дату"
+      },
+      "initial": {
+        "en": "Select Date",
+        "ru": "Выбрать дату"
+      }
+    },
+    {
+      "id": "location",
+      "key": "soiree_location",
+      "kind": "text",
+      "label": {
+        "en": "location",
+        "ru": "Место"
+      },
+      "initial": {
+        "en": "Location",
+        "ru": "Место"
+      }
+    },
+    {
+      "id": "locations",
+      "key": "soiree_locations",
+      "kind": "text",
+      "label": {
+        "en": "locations",
+        "ru": "Париж · озеро Комо · Лазурный берег"
+      },
+      "initial": {
+        "en": "Paris · Lake Como · French Riviera",
+        "ru": "Париж · озеро Комо · Лазурный берег"
+      }
+    },
+    {
+      "id": "checkAvailability",
+      "key": "soiree_checkAvailability",
+      "kind": "text",
+      "label": {
+        "en": "checkAvailability",
+        "ru": "Проверить дату"
+      },
+      "initial": {
+        "en": "Check Availability",
+        "ru": "Проверить дату"
+      }
+    },
+    {
+      "id": "miniEstimator",
+      "key": "soiree_miniEstimator",
+      "kind": "text",
+      "label": {
+        "en": "miniEstimator",
+        "ru": "Бюджет мероприятия"
+      },
+      "initial": {
+        "en": "Event Budget Estimator",
+        "ru": "Бюджет мероприятия"
+      }
+    },
+    {
+      "id": "guestCount",
+      "key": "soiree_guestCount",
+      "kind": "text",
+      "label": {
+        "en": "guestCount",
+        "ru": "Гости"
+      },
+      "initial": {
+        "en": "Guest Count",
+        "ru": "Гости"
+      }
+    },
+    {
+      "id": "complexity",
+      "key": "soiree_complexity",
+      "kind": "text",
+      "label": {
+        "en": "complexity",
+        "ru": "Сложность продакшена"
+      },
+      "initial": {
+        "en": "Production Complexity",
+        "ru": "Сложность продакшена"
+      }
+    },
+    {
+      "id": "liveInvestment",
+      "key": "soiree_liveInvestment",
+      "kind": "text",
+      "label": {
+        "en": "liveInvestment",
+        "ru": "Ориентировочный бюджет:"
+      },
+      "initial": {
+        "en": "Live Investment Counter:",
+        "ru": "Ориентировочный бюджет:"
+      }
+    },
+    {
+      "id": "customTags",
+      "key": "soiree_customTags",
+      "kind": "text",
+      "label": {
+        "en": "customTags",
+        "ru": "Включено в смету:"
+      },
+      "initial": {
+        "en": "Custom itemized tags:",
+        "ru": "Включено в смету:"
+      }
+    },
+    {
+      "id": "floral",
+      "key": "soiree_floral",
+      "kind": "text",
+      "label": {
+        "en": "floral",
+        "ru": "Флористика"
+      },
+      "initial": {
+        "en": "Floral Architecture",
+        "ru": "Флористика"
+      }
+    },
+    {
+      "id": "scenography",
+      "key": "soiree_scenography",
+      "kind": "text",
+      "label": {
+        "en": "scenography",
+        "ru": "Сценография"
+      },
+      "initial": {
+        "en": "Scenography",
+        "ru": "Сценография"
+      }
+    },
+    {
+      "id": "curation",
+      "key": "soiree_curation",
+      "kind": "text",
+      "label": {
+        "en": "curation",
+        "ru": "Кураторство"
+      },
+      "initial": {
+        "en": "Curation",
+        "ru": "Кураторство"
+      }
+    },
+    {
+      "id": "calculateBudget",
+      "key": "soiree_calculateBudget",
+      "kind": "text",
+      "label": {
+        "en": "calculateBudget",
+        "ru": "Рассчитать бюджет"
+      },
+      "initial": {
+        "en": "Calculate Event Budget",
+        "ru": "Рассчитать бюджет"
+      }
+    },
+    {
+      "id": "editorialWedding",
+      "key": "soiree_editorialWedding",
+      "kind": "text",
+      "label": {
+        "en": "editorialWedding",
+        "ru": "Свадьба в стиле editorial"
+      },
+      "initial": {
+        "en": "Editorial Wedding",
+        "ru": "Свадьба в стиле editorial"
+      }
+    },
+    {
+      "id": "grandGala",
+      "key": "soiree_grandGala",
+      "kind": "text",
+      "label": {
+        "en": "grandGala",
+        "ru": "Большой гала-вечер"
+      },
+      "initial": {
+        "en": "Grand Gala",
+        "ru": "Большой гала-вечер"
+      }
+    },
+    {
+      "id": "coastalSoiree",
+      "key": "soiree_coastalSoiree",
+      "kind": "text",
+      "label": {
+        "en": "coastalSoiree",
+        "ru": "Вечер на побережье"
+      },
+      "initial": {
+        "en": "Coastal Soirée",
+        "ru": "Вечер на побережье"
+      }
+    },
+    {
+      "id": "calculatorEyebrow",
+      "key": "soiree_calculatorEyebrow",
+      "kind": "text",
+      "label": {
+        "en": "calculatorEyebrow",
+        "ru": "Продуманное начало"
+      },
+      "initial": {
+        "en": "A considered beginning",
+        "ru": "Продуманное начало"
+      }
+    },
+    {
+      "id": "calculatorTitle",
+      "key": "soiree_calculatorTitle",
+      "kind": "text",
+      "label": {
+        "en": "calculatorTitle",
+        "ru": "Бюджет событияи мудборд"
+      },
+      "initial": {
+        "en": "Event Investment<br>& Moodboard",
+        "ru": "Бюджет события<br>и мудборд"
+      }
+    },
+    {
+      "id": "calculatorIntro",
+      "key": "soiree_calculatorIntro",
+      "kind": "text",
+      "label": {
+        "en": "calculatorIntro",
+        "ru": "Создайте атмосферу вашего события. Предварительная смета станет н"
+      },
+      "initial": {
+        "en": "Tailor your milestone celebration in real time. Each estimate is a starting point for a thoughtful conversation.",
+        "ru": "Создайте атмосферу вашего события. Предварительная смета станет началом личного разговора."
+      }
+    },
+    {
+      "id": "stepEvent",
+      "key": "soiree_stepEvent",
+      "kind": "text",
+      "label": {
+        "en": "stepEvent",
+        "ru": "1. Тип события"
+      },
+      "initial": {
+        "en": "1. Event type",
+        "ru": "1. Тип события"
+      }
+    },
+    {
+      "id": "stepGuests",
+      "key": "soiree_stepGuests",
+      "kind": "text",
+      "label": {
+        "en": "stepGuests",
+        "ru": "2. Количество гостей"
+      },
+      "initial": {
+        "en": "2. Guest count",
+        "ru": "2. Количество гостей"
+      }
+    },
+    {
+      "id": "stepStyle",
+      "key": "soiree_stepStyle",
+      "kind": "text",
+      "label": {
+        "en": "stepStyle",
+        "ru": "3. Стиль декора"
+      },
+      "initial": {
+        "en": "3. Decor style",
+        "ru": "3. Стиль декора"
+      }
+    },
+    {
+      "id": "intimateGala",
+      "key": "soiree_intimateGala",
+      "kind": "text",
+      "label": {
+        "en": "intimateGala",
+        "ru": "Камерный гала-вечер"
+      },
+      "initial": {
+        "en": "Intimate Gala",
+        "ru": "Камерный гала-вечер"
+      }
+    },
+    {
+      "id": "artisanalDinner",
+      "key": "soiree_artisanalDinner",
+      "kind": "text",
+      "label": {
+        "en": "artisanalDinner",
+        "ru": "Авторский ужин"
+      },
+      "initial": {
+        "en": "Artisanal Dinner",
+        "ru": "Авторский ужин"
+      }
+    },
+    {
+      "id": "culturalBenefit",
+      "key": "soiree_culturalBenefit",
+      "kind": "text",
+      "label": {
+        "en": "culturalBenefit",
+        "ru": "Благотворительный вечер"
+      },
+      "initial": {
+        "en": "Cultural Benefit",
+        "ru": "Благотворительный вечер"
+      }
+    },
+    {
+      "id": "frenchRomantic",
+      "key": "soiree_frenchRomantic",
+      "kind": "text",
+      "label": {
+        "en": "frenchRomantic",
+        "ru": "Французская романтика"
+      },
+      "initial": {
+        "en": "French Romantic",
+        "ru": "Французская романтика"
+      }
+    },
+    {
+      "id": "modernMinimalist",
+      "key": "soiree_modernMinimalist",
+      "kind": "text",
+      "label": {
+        "en": "modernMinimalist",
+        "ru": "Современный минимализм"
+      },
+      "initial": {
+        "en": "Modern Minimalist",
+        "ru": "Современный минимализм"
+      }
+    },
+    {
+      "id": "botanicalOpulence",
+      "key": "soiree_botanicalOpulence",
+      "kind": "text",
+      "label": {
+        "en": "botanicalOpulence",
+        "ru": "Ботаническая роскошь"
+      },
+      "initial": {
+        "en": "Botanical Opulence",
+        "ru": "Ботаническая роскошь"
+      }
+    },
+    {
+      "id": "terracottaCourtyard",
+      "key": "soiree_terracottaCourtyard",
+      "kind": "text",
+      "label": {
+        "en": "terracottaCourtyard",
+        "ru": "Терракотовый дворик"
+      },
+      "initial": {
+        "en": "Terracotta Courtyard",
+        "ru": "Терракотовый дворик"
+      }
+    },
+    {
+      "id": "estimatedInvestment",
+      "key": "soiree_estimatedInvestment",
+      "kind": "text",
+      "label": {
+        "en": "estimatedInvestment",
+        "ru": "Предварительный бюджет"
+      },
+      "initial": {
+        "en": "Estimated Investment",
+        "ru": "Предварительный бюджет"
+      }
+    },
+    {
+      "id": "venueCuration",
+      "key": "soiree_venueCuration",
+      "kind": "text",
+      "label": {
+        "en": "venueCuration",
+        "ru": "Подбор площадки"
+      },
+      "initial": {
+        "en": "Venue Curation",
+        "ru": "Подбор площадки"
+      }
+    },
+    {
+      "id": "floralStyling",
+      "key": "soiree_floralStyling",
+      "kind": "text",
+      "label": {
+        "en": "floralStyling",
+        "ru": "Флористика и стиль"
+      },
+      "initial": {
+        "en": "Floral & Styling",
+        "ru": "Флористика и стиль"
+      }
+    },
+    {
+      "id": "productionLighting",
+      "key": "soiree_productionLighting",
+      "kind": "text",
+      "label": {
+        "en": "productionLighting",
+        "ru": "Продакшен и свет"
+      },
+      "initial": {
+        "en": "Production & Lighting",
+        "ru": "Продакшен и свет"
+      }
+    },
+    {
+      "id": "cateringService",
+      "key": "soiree_cateringService",
+      "kind": "text",
+      "label": {
+        "en": "cateringService",
+        "ru": "Кейтеринг и сервис ателье"
+      },
+      "initial": {
+        "en": "Catering & Atelier Service",
+        "ru": "Кейтеринг и сервис ателье"
+      }
+    },
+    {
+      "id": "curateEvent",
+      "key": "soiree_curateEvent",
+      "kind": "text",
+      "label": {
+        "en": "curateEvent",
+        "ru": "Обсудить событие"
+      },
+      "initial": {
+        "en": "Curate My Event",
+        "ru": "Обсудить событие"
+      }
+    },
+    {
+      "id": "portfolioEyebrow",
+      "key": "soiree_portfolioEyebrow",
+      "kind": "text",
+      "label": {
+        "en": "portfolioEyebrow",
+        "ru": "Избранные события"
+      },
+      "initial": {
+        "en": "Selected celebrations",
+        "ru": "Избранные события"
+      }
+    },
+    {
+      "id": "portfolioTitle",
+      "key": "soiree_portfolioTitle",
+      "kind": "text",
+      "label": {
+        "en": "portfolioTitle",
+        "ru": "Наше портфолио"
+      },
+      "initial": {
+        "en": "Curated Portfolio",
+        "ru": "Наше портфолио"
+      }
+    },
+    {
+      "id": "portfolioIntro",
+      "key": "soiree_portfolioIntro",
+      "kind": "text",
+      "label": {
+        "en": "portfolioIntro",
+        "ru": "Истории, созданные местом, светом и людьми, которые в них собрали"
+      },
+      "initial": {
+        "en": "A collection of gatherings shaped by place, light and the people at their heart.",
+        "ru": "Истории, созданные местом, светом и людьми, которые в них собрались."
+      }
+    },
+    {
+      "id": "allWork",
+      "key": "soiree_allWork",
+      "kind": "text",
+      "label": {
+        "en": "allWork",
+        "ru": "Все проекты"
+      },
+      "initial": {
+        "en": "All work",
+        "ru": "Все проекты"
+      }
+    },
+    {
+      "id": "weddings",
+      "key": "soiree_weddings",
+      "kind": "text",
+      "label": {
+        "en": "weddings",
+        "ru": "Свадьбы"
+      },
+      "initial": {
+        "en": "Weddings",
+        "ru": "Свадьбы"
+      }
+    },
+    {
+      "id": "galas",
+      "key": "soiree_galas",
+      "kind": "text",
+      "label": {
+        "en": "galas",
+        "ru": "Гала-вечера"
+      },
+      "initial": {
+        "en": "Galas",
+        "ru": "Гала-вечера"
+      }
+    },
+    {
+      "id": "brandEvents",
+      "key": "soiree_brandEvents",
+      "kind": "text",
+      "label": {
+        "en": "brandEvents",
+        "ru": "Бренд-события"
+      },
+      "initial": {
+        "en": "Brand events",
+        "ru": "Бренд-события"
+      }
+    },
+    {
+      "id": "day",
+      "key": "soiree_day",
+      "kind": "text",
+      "label": {
+        "en": "day",
+        "ru": "День"
+      },
+      "initial": {
+        "en": "Day",
+        "ru": "День"
+      }
+    },
+    {
+      "id": "evening",
+      "key": "soiree_evening",
+      "kind": "text",
+      "label": {
+        "en": "evening",
+        "ru": "Вечер"
+      },
+      "initial": {
+        "en": "Evening",
+        "ru": "Вечер"
+      }
+    },
+    {
+      "id": "viewCase",
+      "key": "soiree_viewCase",
+      "kind": "text",
+      "label": {
+        "en": "viewCase",
+        "ru": "Смотреть проект →"
+      },
+      "initial": {
+        "en": "View Case Study →",
+        "ru": "Смотреть проект →"
+      }
+    },
+    {
+      "id": "servicesEyebrow",
+      "key": "soiree_servicesEyebrow",
+      "kind": "text",
+      "label": {
+        "en": "servicesEyebrow",
+        "ru": "Опыт ателье"
+      },
+      "initial": {
+        "en": "The atelier experience",
+        "ru": "Опыт ателье"
+      }
+    },
+    {
+      "id": "servicesTitle",
+      "key": "soiree_servicesTitle",
+      "kind": "text",
+      "label": {
+        "en": "servicesTitle",
+        "ru": "Праздник,созданный с любовью."
+      },
+      "initial": {
+        "en": "A celebration,<br>beautifully composed.",
+        "ru": "Праздник,<br>созданный с любовью."
+      }
+    },
+    {
+      "id": "servicesIntro",
+      "key": "soiree_servicesIntro",
+      "kind": "text",
+      "label": {
+        "en": "servicesIntro",
+        "ru": "От первого эскиза до последнего тоста — мы превращаем сложное в л"
+      },
+      "initial": {
+        "en": "From the first sketch to the final toast, we make the complex feel effortless.",
+        "ru": "От первого эскиза до последнего тоста — мы превращаем сложное в лёгкое."
+      }
+    },
+    {
+      "id": "serviceOne",
+      "key": "soiree_serviceOne",
+      "kind": "text",
+      "label": {
+        "en": "serviceOne",
+        "ru": "Коллекция Soirée"
+      },
+      "initial": {
+        "en": "The Soirée Collection",
+        "ru": "Коллекция Soirée"
+      }
+    },
+    {
+      "id": "serviceOneDesc",
+      "key": "soiree_serviceOneDesc",
+      "kind": "text",
+      "label": {
+        "en": "serviceOneDesc",
+        "ru": "Полный цикл организации свадьбы или важного события с учётом ваше"
+      },
+      "initial": {
+        "en": "Full-service wedding and milestone event production, shaped around your story and sense of place.",
+        "ru": "Полный цикл организации свадьбы или важного события с учётом вашей истории и места."
+      }
+    },
+    {
+      "id": "serviceTwo",
+      "key": "soiree_serviceTwo",
+      "kind": "text",
+      "label": {
+        "en": "serviceTwo",
+        "ru": "Опыт Atelier"
+      },
+      "initial": {
+        "en": "The Atelier Experience",
+        "ru": "Опыт Atelier"
+      }
+    },
+    {
+      "id": "serviceTwoDesc",
+      "key": "soiree_serviceTwoDesc",
+      "kind": "text",
+      "label": {
+        "en": "serviceTwoDesc",
+        "ru": "Творческая концепция и продакшен для камерных ужинов и культурных"
+      },
+      "initial": {
+        "en": "A considered creative direction and production partnership for intimate dinners and cultural gatherings.",
+        "ru": "Творческая концепция и продакшен для камерных ужинов и культурных встреч."
+      }
+    },
+    {
+      "id": "serviceThree",
+      "key": "soiree_serviceThree",
+      "kind": "text",
+      "label": {
+        "en": "serviceThree",
+        "ru": "Особые проекты"
+      },
+      "initial": {
+        "en": "Bespoke Commissions",
+        "ru": "Особые проекты"
+      }
+    },
+    {
+      "id": "serviceThreeDesc",
+      "key": "soiree_serviceThreeDesc",
+      "kind": "text",
+      "label": {
+        "en": "serviceThreeDesc",
+        "ru": "Частные праздники и уникальные бренд-события по всей Европе."
+      },
+      "initial": {
+        "en": "Private celebrations, brand experiences and one-of-a-kind commissions across Europe.",
+        "ru": "Частные праздники и уникальные бренд-события по всей Европе."
+      }
+    },
+    {
+      "id": "inquire",
+      "key": "soiree_inquire",
+      "kind": "text",
+      "label": {
+        "en": "inquire",
+        "ru": "Запросить →"
+      },
+      "initial": {
+        "en": "Inquire →",
+        "ru": "Запросить →"
+      }
+    },
+    {
+      "id": "aboutEyebrow",
+      "key": "soiree_aboutEyebrow",
+      "kind": "text",
+      "label": {
+        "en": "aboutEyebrow",
+        "ru": "Немного о нас"
+      },
+      "initial": {
+        "en": "A little about us",
+        "ru": "Немного о нас"
+      }
+    },
+    {
+      "id": "aboutTitle",
+      "key": "soiree_aboutTitle",
+      "kind": "text",
+      "label": {
+        "en": "aboutTitle",
+        "ru": "Создаём местодля удивительного."
+      },
+      "initial": {
+        "en": "We make room<br>for wonder.",
+        "ru": "Создаём место<br>для удивительного."
+      }
+    },
+    {
+      "id": "aboutCopyOne",
+      "key": "soiree_aboutCopyOne",
+      "kind": "text",
+      "label": {
+        "en": "aboutCopyOne",
+        "ru": "Soirée Atelier — независимая студия событий, посвящённая искусств"
+      },
+      "initial": {
+        "en": "Soirée Atelier is an independent event production studio devoted to the architecture of gathering. We bring together thoughtful design, generous hospitality and a clear-eyed respect for the places we work.",
+        "ru": "Soirée Atelier — независимая студия событий, посвящённая искусству собирать людей вместе. Мы соединяем продуманный дизайн, щедрое гостеприимство и уважение к месту."
+      }
+    },
+    {
+      "id": "aboutCopyTwo",
+      "key": "soiree_aboutCopyTwo",
+      "kind": "text",
+      "label": {
+        "en": "aboutCopyTwo",
+        "ru": "Наша студия в Париже, а сердце — на озере Комо и Лазурном берегу."
+      },
+      "initial": {
+        "en": "Rooted in Paris, with a heart in Lake Como and the French Riviera, our small team makes celebrations feel deeply personal and beautifully inevitable.",
+        "ru": "Наша студия в Париже, а сердце — на озере Комо и Лазурном берегу. Мы создаём личные и по-настоящему красивые праздники."
+      }
+    },
+    {
+      "id": "startConversation",
+      "key": "soiree_startConversation",
+      "kind": "text",
+      "label": {
+        "en": "startConversation",
+        "ru": "Начать разговор →"
+      },
+      "initial": {
+        "en": "Start a conversation →",
+        "ru": "Начать разговор →"
+      }
+    },
+    {
+      "id": "footerNote",
+      "key": "soiree_footerNote",
+      "kind": "text",
+      "label": {
+        "en": "footerNote",
+        "ru": "Архитектура праздника."
+      },
+      "initial": {
+        "en": "The architecture of celebration.",
+        "ru": "Архитектура праздника."
+      }
+    },
+    {
+      "id": "locationsTitle",
+      "key": "soiree_locationsTitle",
+      "kind": "text",
+      "label": {
+        "en": "locationsTitle",
+        "ru": "Мы рядом"
+      },
+      "initial": {
+        "en": "Find us",
+        "ru": "Мы рядом"
+      }
+    },
+    {
+      "id": "explore",
+      "key": "soiree_explore",
+      "kind": "text",
+      "label": {
+        "en": "explore",
+        "ru": "Разделы"
+      },
+      "initial": {
+        "en": "Explore",
+        "ru": "Разделы"
+      }
+    },
+    {
+      "id": "journalLetter",
+      "key": "soiree_journalLetter",
+      "kind": "text",
+      "label": {
+        "en": "journalLetter",
+        "ru": "Письмо Atelier"
+      },
+      "initial": {
+        "en": "The Atelier Letter",
+        "ru": "Письмо Atelier"
+      }
+    },
+    {
+      "id": "newsletterCopy",
+      "key": "soiree_newsletterCopy",
+      "kind": "text",
+      "label": {
+        "en": "newsletterCopy",
+        "ru": "Иногда — заметка о красивых встречах."
+      },
+      "initial": {
+        "en": "A note on beautiful gatherings, occasionally.",
+        "ru": "Иногда — заметка о красивых встречах."
+      }
+    },
+    {
+      "id": "reserveDate",
+      "key": "soiree_reserveDate",
+      "kind": "text",
+      "label": {
+        "en": "reserveDate",
+        "ru": "Забронировать дату"
+      },
+      "initial": {
+        "en": "Reserve Your Date",
+        "ru": "Забронировать дату"
+      }
+    },
+    {
+      "id": "eventType",
+      "key": "soiree_eventType",
+      "kind": "text",
+      "label": {
+        "en": "eventType",
+        "ru": "Тип события"
+      },
+      "initial": {
+        "en": "Event type",
+        "ru": "Тип события"
+      }
+    },
+    {
+      "id": "package",
+      "key": "soiree_package",
+      "kind": "text",
+      "label": {
+        "en": "package",
+        "ru": "Пакет"
+      },
+      "initial": {
+        "en": "Package",
+        "ru": "Пакет"
+      }
+    },
+    {
+      "id": "selectedDate",
+      "key": "soiree_selectedDate",
+      "kind": "text",
+      "label": {
+        "en": "selectedDate",
+        "ru": "Выбранная дата"
+      },
+      "initial": {
+        "en": "Selected date",
+        "ru": "Выбранная дата"
+      }
+    },
+    {
+      "id": "yourName",
+      "key": "soiree_yourName",
+      "kind": "text",
+      "label": {
+        "en": "yourName",
+        "ru": "Ваше имя"
+      },
+      "initial": {
+        "en": "Your name",
+        "ru": "Ваше имя"
+      }
+    },
+    {
+      "id": "emailAddress",
+      "key": "soiree_emailAddress",
+      "kind": "text",
+      "label": {
+        "en": "emailAddress",
+        "ru": "Электронная почта"
+      },
+      "initial": {
+        "en": "Email address",
+        "ru": "Электронная почта"
+      }
+    },
+    {
+      "id": "notes",
+      "key": "soiree_notes",
+      "kind": "text",
+      "label": {
+        "en": "notes",
+        "ru": "Несколько деталей"
+      },
+      "initial": {
+        "en": "A few details",
+        "ru": "Несколько деталей"
+      }
+    },
+    {
+      "id": "requestConsultation",
+      "key": "soiree_requestConsultation",
+      "kind": "text",
+      "label": {
+        "en": "requestConsultation",
+        "ru": "Отправить заявку"
+      },
+      "initial": {
+        "en": "Request Consultation",
+        "ru": "Отправить заявку"
+      }
+    },
+    {
+      "id": "chooseDate",
+      "key": "soiree_chooseDate",
+      "kind": "text",
+      "label": {
+        "en": "chooseDate",
+        "ru": "Выберите дату"
+      },
+      "initial": {
+        "en": "Choose a date",
+        "ru": "Выберите дату"
+      }
+    },
+    {
+      "id": "projectDetails",
+      "key": "soiree_projectDetails",
+      "kind": "text",
+      "label": {
+        "en": "projectDetails",
+        "ru": "Детали проекта"
+      },
+      "initial": {
+        "en": "Project details",
+        "ru": "Детали проекта"
+      }
+    },
+    {
+      "id": "investment",
+      "key": "soiree_investment",
+      "kind": "text",
+      "label": {
+        "en": "investment",
+        "ru": "Бюджет"
+      },
+      "initial": {
+        "en": "Investment",
+        "ru": "Бюджет"
+      }
+    },
+    {
+      "id": "bookingSuccess",
+      "key": "soiree_bookingSuccess",
+      "kind": "text",
+      "label": {
+        "en": "bookingSuccess",
+        "ru": "Спасибо — ваше письмо уже в ателье. Скоро мы с вами свяжемся."
+      },
+      "initial": {
+        "en": "Thank you — your note is with our atelier. We will be in touch shortly.",
+        "ru": "Спасибо — ваше письмо уже в ателье. Скоро мы с вами свяжемся."
+      }
+    },
+    {
+      "id": "newsletterSuccess",
+      "key": "soiree_newsletterSuccess",
+      "kind": "text",
+      "label": {
+        "en": "newsletterSuccess",
+        "ru": "Спасибо, что подписались на письмо Atelier."
+      },
+      "initial": {
+        "en": "Thank you for joining our letter.",
+        "ru": "Спасибо, что подписались на письмо Atelier."
+      }
+    },
+    {
+      "id": "caseVilla",
+      "key": "soiree_caseVilla",
+      "kind": "text",
+      "label": {
+        "en": "caseVilla",
+        "ru": "Камерный праздник в садах Villa Balbiano: выразительная флористик"
+      },
+      "initial": {
+        "en": "An intimate garden celebration at Villa Balbiano, with a sculptural floral language and long-table dining beside the lake.",
+        "ru": "Камерный праздник в садах Villa Balbiano: выразительная флористика и длинный стол у озера."
+      }
+    },
+    {
+      "id": "casePavilion",
+      "key": "soiree_casePavilion",
+      "kind": "text",
+      "label": {
+        "en": "casePavilion",
+        "ru": "Вечер при свечах под стеклянным куполом: тёплый свет, цветы и мен"
+      },
+      "initial": {
+        "en": "A candlelit evening gathering under glass, composed around warm light, abundant flowers and a late-summer menu.",
+        "ru": "Вечер при свечах под стеклянным куполом: тёплый свет, цветы и меню конца лета."
+      }
+    },
+    {
+      "id": "caseAtelier",
+      "key": "soiree_caseAtelier",
+      "kind": "text",
+      "label": {
+        "en": "caseAtelier",
+        "ru": "Солнечная встреча бренда, где ботанические формы, натуральный кам"
+      },
+      "initial": {
+        "en": "A sunlit brand gathering where sculptural botanicals, natural stone and thoughtful hospitality set the tone.",
+        "ru": "Солнечная встреча бренда, где ботанические формы, натуральный камень и гостеприимство задали настроение."
+      }
+    },
+    {
+      "id": "caseDetailsVilla",
+      "key": "soiree_caseDetailsVilla",
+      "kind": "text",
+      "label": {
+        "en": "caseDetailsVilla",
+        "ru": "Озеро Комо · 180 гостей · Свадьба"
+      },
+      "initial": {
+        "en": "Lake Como · 180 guests · Editorial Wedding",
+        "ru": "Озеро Комо · 180 гостей · Свадьба"
+      }
+    },
+    {
+      "id": "caseDetailsPavilion",
+      "key": "soiree_caseDetailsPavilion",
+      "kind": "text",
+      "label": {
+        "en": "caseDetailsPavilion",
+        "ru": "Париж · 240 гостей · Гала-вечер"
+      },
+      "initial": {
+        "en": "Paris · 240 guests · Grand Gala",
+        "ru": "Париж · 240 гостей · Гала-вечер"
+      }
+    },
+    {
+      "id": "caseDetailsAtelier",
+      "key": "soiree_caseDetailsAtelier",
+      "kind": "text",
+      "label": {
+        "en": "caseDetailsAtelier",
+        "ru": "Париж · 120 гостей · Бренд-событие"
+      },
+      "initial": {
+        "en": "Paris · 120 guests · Brand Gathering",
+        "ru": "Париж · 120 гостей · Бренд-событие"
+      }
+    },
+    {
+      "id": "photo0",
+      "key": "soiree_photo0",
+      "kind": "image",
+      "file": "images/hero-garden-gala.jpg",
+      "label": {
+        "en": "Garden wedding photograph",
+        "ru": "Фото свадьбы в саду"
+      },
+      "initial": {
+        "src": "/assets/soiree-atelier/hero-garden-gala.jpg",
+        "alt": {
+          "en": "SOIRÉE ATELIER event",
+          "ru": "Мероприятие SOIRÉE ATELIER"
+        }
+      }
+    },
+    {
+      "id": "photo1",
+      "key": "soiree_photo1",
+      "kind": "image",
+      "file": "images/evening-candlelight.jpg",
+      "label": {
+        "en": "Evening event photograph",
+        "ru": "Фото вечернего мероприятия"
+      },
+      "initial": {
+        "src": "/assets/soiree-atelier/evening-candlelight.jpg",
+        "alt": {
+          "en": "SOIRÉE ATELIER event",
+          "ru": "Мероприятие SOIRÉE ATELIER"
+        }
+      }
+    },
+    {
+      "id": "photo2",
+      "key": "soiree_photo2",
+      "kind": "image",
+      "file": "images/corporate-brand-event.jpg",
+      "label": {
+        "en": "Brand event photograph",
+        "ru": "Фото бренд-события"
+      },
+      "initial": {
+        "src": "/assets/soiree-atelier/corporate-brand-event.jpg",
+        "alt": {
+          "en": "SOIRÉE ATELIER event",
+          "ru": "Мероприятие SOIRÉE ATELIER"
+        }
+      }
+    }
+  ]
+}

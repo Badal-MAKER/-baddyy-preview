@@ -53,7 +53,6 @@ export default defineConfig(({ mode }) => ({
           const mpAssets = id.match(/\/src\/catalogue\/main-port\/([^/]+)\/assets\.ts$/);
           if (mpAssets) return `mp-assets-${mpAssets[1]}`;
           if (/\/src\/catalogue\/(?:drop|industrial|market|studio|booking|edition|collection)\//.test(id) && !/photos|fonts|runtime/.test(id)) return 'catalogue-series';
-          if (id.includes('/src/catalogue/legacy/') && !/photos|fonts|runtime|next-export/.test(id)) return 'catalogue-legacy';
           return undefined;
         },
       },
