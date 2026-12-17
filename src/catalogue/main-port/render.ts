@@ -47,7 +47,7 @@ function decodeBase64Utf8(b64: string): string {
 }
 
 /** Zero-diff theme override CSS: returns '' when the site's theme matches the template defaults. */
-function mainPortThemeCss(id: string, theme: Site['theme'], defaults: ColorTokens): string {
+export function mainPortThemeCss(id: string, theme: Site['theme'], defaults: ColorTokens): string {
   const c = theme.colors;
   const changed =
     c.background.toLowerCase() !== defaults.background.toLowerCase() ||
