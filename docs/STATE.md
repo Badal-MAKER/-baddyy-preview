@@ -3,7 +3,7 @@
 > Живой GitHub (`git log`, PR, CI) главнее этого текста. При расхождении верь GitHub и обнови этот файл.
 > Протокол работы — `AGENTS.md` / `CLAUDE.md`. Стратегия и правила владельца — `docs/HANDOVER.md` (его раздел 7 архивный).
 
-**Обновлено:** 2026-12-18 18:55 UTC — Claude Code (облачная сессия)
+**Обновлено:** 2026-12-18 19:20 UTC — Claude Code (облачная сессия)
 
 **Статус:** Этап 1 закрыт по коду и CI (source 18/18). 1C-архив реализован в ветке `fix/1c-leads-archive`, ЖДЁТ решения владельца по golden (Next 262×5 файлов). Открыты: проверка SQLite WAL-reset, этапы 2–7.
 
@@ -37,10 +37,11 @@
 
 ## Открытые хвосты
 1. **1C — архив заявок.** Реализован в ветке `fix/1c-leads-archive` (тесты зелёные), ждёт решения владельца: (а) порог 25 000 активных / перенос до 20 000, `WB_LEADS_ACTIVE_MAX`; (б) точечное обновление Next-контрольных сумм golden (262 шаблона × 5 файлов). Многоинстансная запись (несколько процессов на одном диске) НЕ защищена — блокировка внутри процесса.
-2. **SQLite WAL-reset — проверить до Stage 2 и до любого выпуска.** CI: PHP 8.3.6, SQLite 3.45.1, Ubuntu `libsqlite3-0 3.45.1-1ubuntu2.11`. Наличие патча в этой сборке НЕ подтверждено (HANDOVER §8). По официальным данным: исправленная сборка 3.51.3+/3.53.0+ или подтверждённый патч ОС; иначе рассмотреть rollback journal. Без разрешения CI и зависимости не менять.
+2. **SQLite WAL-reset — НЕ подтверждён (проверено 2026-12-18 по changelogs.ubuntu.com и archive.ubuntu.com).** CI: PDO `sqlite_version()=3.45.1`, `libsqlite3-0 3.45.1-1ubuntu2.11`. Исправление «Fix WAL-Reset corruption race (LP: #2171337)» было в `2.10`, откатано в `2.11` («DOES NOT contain the changes from 2.10»), отсутствует в `2.12` (текущая noble-updates/noble-security), возвращено в `2.13` — пока только `noble-proposed`. Вердикт: до выпуска нужен `libsqlite3-0 ≥ 3.45.1-1ubuntu2.13` из -updates (или SQLite 3.51.3 / 3.53.0+), иначе fallback на rollback journal (решение владельца). `bootstrap.php:412–418` предупреждает по номеру версии и не отличает пропатченную сборку Ubuntu от непропатченной.
 3. **Защита ветки `source`** (опционально; required status checks: build, transfer-smoke ×2, PR release-smoke ×2) — настройка репозитория, решает владелец.
 4. **Stage 1** — закрыт по коду и CI (Run #250, 18/18). Формальная приёмка — решение владельца.
 5. **Этапы 2–7** (HANDOVER §3) — только после приёмки Stage 1 и отдельной команды. Для каждого пункта вести запись «требование → проверка → доказательство → статус».
+6. **Stage 2 — факты из `source` (read-only, 2026-12-18):** base64 в `.ts` = 12,77 MiB в 11 файлах `src/catalogue/main-port/*/assets.ts` (это и есть «12.8 MB»); ещё ~39,8 MB base64 в `.js` (`photos.js` и др.). Отдельных `register.js` у 11 шаблонов `main-port` нет (регистрация общая, `main-port/index.ts`); в `source` один `src/catalogue/legacy/register.js`, в `main` — 7 `assets/*/register.js`. Число «10 register.js» в ТЗ НЕ указано и не подтверждено — требует уточнения. Paddle/billing Worker (`workers/billing/*`) — живая версия НЕ проверена (Cloudflare вне сети сессии). Публикация `source → main`: только `publish-site.yml` / `scripts/assemble-publish.mjs` (сборка поверх checkout `main`); `main` и `source` без общего предка (API: «No common ancestor») — обычный `git merge` запрещён; последние ручные запуски Publish site (#61–#63, 2026-12-12) — failure/cancelled.
 
 ## Блок эстафеты
 - **Последний агент:** Claude Code (облачная сессия), 2026-12-18
