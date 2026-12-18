@@ -1,7 +1,7 @@
 // Демо магазина — статические страницы в iframe. Переход по ссылке внутри iframe по умолчанию добавляет запись
 // в общую историю вкладки: после закрытия демо «Назад» проходил по невидимым страницам. Ссылки своего сайта
 // открываются через location.replace — история вкладки не растёт, и демо закрывается обычным history.back().
-export function keepFrameOutOfHistory(frame) {
+export function keepFrameOutOfHistory(frame, beforeRouter = false) {
   try {
     const win = frame?.contentWindow;
     const doc = frame?.contentDocument;
@@ -15,6 +15,6 @@ export function keepFrameOutOfHistory(frame) {
       if (url.origin !== win.location.origin) return;
       event.preventDefault();
       win.location.replace(url.href);
-    });
+    }, beforeRouter);
   } catch {}
 }

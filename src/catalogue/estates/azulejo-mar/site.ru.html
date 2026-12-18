@@ -2019,7 +2019,10 @@ footer{overflow-x:clip}
     lang = next;
     document.documentElement.lang = lang;
     const root = document.getElementById("am-root");
-    root.replaceChildren(document.getElementById("am-" + lang).content.cloneNode(true));
+    const content = document.getElementById("am-" + lang).content.cloneNode(true);
+    // Leave the lightbox image unset until shown. WebKit resolves an empty URL to this page.
+    content.querySelector('[data-lb-img][src=""]').removeAttribute("src");
+    root.replaceChildren(content);
     const T = KIT.t || {};
     root.querySelectorAll("[data-k]").forEach((el) => {
       const v = pickL(T[el.dataset.k], lang);
