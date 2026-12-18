@@ -88,7 +88,7 @@ describe('exported Next.js runtime hardening', () => {
     const clean = src
       .replace("import 'server-only';\n", '')
       .replace(/import type \{ Site \} from '\.\/core\/schema';\n/, '')
-      .replace(/import \{ readJson \} from '\.\/content';\n/, 'const readJson = async () => ({});\n');
+      .replace(/import \{ DATA_DIR, readJson, withLock, writeJson \} from '\.\/content';\n/, 'const readJson = async () => ({}); const DATA_DIR = ""; const withLock = (_n, fn) => fn(); const writeJson = async () => {};\n');
     const ts = await import('typescript');
     const js = ts.transpileModule(clean, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
     const mod = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`) as {

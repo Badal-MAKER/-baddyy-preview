@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { currentUser, users } from '@/lib/auth';
 import { catalogueOutdated, getSite, listBackups, readJson, type LogEntry } from '@/lib/content';
-import { formLabels, integrations, LEAD_STATUSES, notifySummary, type Lead } from '@/lib/leads';
+import { formLabels, integrations, LEAD_STATUSES, notifySummary, readAllLeads } from '@/lib/leads';
 import { CONFIG } from '@/lib/config';
 import type { LText, Section } from '@/lib/core/schema';
 import * as A from './actions';
@@ -208,7 +208,7 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
       ));
     }
     case 'leads': {
-      const leads = await readJson<Lead[]>('leads.json', []);
+      const leads = await readAllLeads();
       const filter = one(sp.status);
       const notifyFilter = one(sp.notify) === 'failed';
       const failed = leads.filter((l) => notifySummary(l.notify) === 'failed').length;
@@ -285,7 +285,7 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
       return shell(LABEL.log!, <table><thead><tr><th>When (UTC)</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody>{list.slice(0, 200).map((e, i) => <tr key={i}><td>{e.at.slice(0, 19).replace('T', ' ')}</td><td>{e.user}</td><td>{e.action}</td><td>{e.detail}</td></tr>)}</tbody></table>);
     }
     default: {
-      const leads = await readJson<Lead[]>('leads.json', []);
+      const leads = await readAllLeads();
       const list = await readJson<LogEntry[]>('log.json', []);
       const failed = leads.filter((l) => notifySummary(l.notify) === 'failed').length;
       return shell(LABEL.dashboard!, (
