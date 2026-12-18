@@ -90,6 +90,91 @@ final class WbSqliteStore implements WbStore {
     if (!in_array('notify', $cols, true)) $this->db->exec('ALTER TABLE leads ADD COLUMN notify TEXT');
     $this->db->exec('CREATE INDEX IF NOT EXISTS leads_key ON leads (form, lead_key)');
   }
+  private static function expectedSchema(): array {
+    static $schema = null;
+    if ($schema === null) {
+      $reference = new self(':memory:');
+      $schema = wb_sqlite_schema($reference->db);
+    }
+    return $schema;
+  }
+
+  public function backupTo(string $target): void {
+    // A fresh connection can read committed WAL frames even while restore holds a write reservation.
+    $reader = wb_sqlite_connection($this->path, true);
+    wb_sqlite_require_vacuum($reader);
+    if (wb_sqlite_schema($reader) !== self::expectedSchema()) throw new RuntimeException('Incompatible SQLite storage schema.');
+    $reader->exec('PRAGMA synchronous=FULL');
+    $reader->exec('VACUUM INTO ' . wb_sqlite_quote($reader, $target));
+    $reader = null;
+    $snapshot = wb_sqlite_connection($target, true);
+    wb_sqlite_validate($snapshot, self::expectedSchema());
+  }
+
+  public function restoreFromBackup(string $snapshot): string {
+    $db = $this->db;
+    wb_sqlite_require_vacuum($db);
+    $expected = self::expectedSchema();
+    $check = wb_sqlite_connection($snapshot, true);
+    wb_sqlite_validate($check, $expected);
+    $check = null;
+    if (wb_sqlite_schema($db) !== $expected) throw new RuntimeException('Incompatible live SQLite storage schema.');
+    $timeout = (int)$db->query('PRAGMA busy_timeout')->fetchColumn();
+    $attached = false;
+    $begun = false;
+    try {
+      $db->exec('PRAGMA busy_timeout=2000');
+      $db->exec('ATTACH DATABASE ' . wb_sqlite_quote($db, $snapshot) . ' AS restore_src');
+      $attached = true;
+      $db->exec('BEGIN IMMEDIATE');
+      $begun = true;
+      // Recheck under the write reservation; the private snapshot cannot be pruned mid-restore.
+      if (wb_sqlite_schema($db) !== $expected) throw new RuntimeException('Live SQLite schema changed before restore.');
+      wb_sqlite_validate($db, $expected, 'restore_src');
+      $safety = wb_create_backup($this, 'before-restore');
+      $columns = [
+        'kv' => 'k, v',
+        'items' => 'id, collection, slug, data, published_at, draft',
+        'leads' => 'id, form, data, created_at, status, lead_key, notify',
+        'hits' => 'bucket, at',
+      ];
+      // This schema has no foreign keys or AUTOINCREMENT. Unknown schema objects are rejected.
+      foreach ($columns as $table => $cols) {
+        $db->exec('DELETE FROM main.' . $table);
+        $db->exec("INSERT INTO main.$table ($cols) SELECT $cols FROM restore_src.$table");
+      }
+      foreach ($columns as $table => $cols) {
+        // Multiset comparison includes duplicate hits, not merely row counts or distinct values.
+        foreach ([['main', 'restore_src'], ['restore_src', 'main']] as [$from, $to]) {
+          $different = $db->query("SELECT 1 FROM (SELECT $cols, COUNT(*) FROM $from.$table GROUP BY $cols EXCEPT SELECT $cols, COUNT(*) FROM $to.$table GROUP BY $cols) LIMIT 1")->fetchColumn();
+          if ($different !== false) throw new RuntimeException('Restored SQLite data does not match snapshot.');
+        }
+      }
+      wb_sqlite_validate($db, $expected);
+      $db->exec('COMMIT');
+      $begun = false;
+      return $safety;
+    } catch (Throwable $e) {
+      if ($begun) {
+        // SQLite may already have rolled back on SQLITE_FULL/IOERR.
+        try { $db->exec('ROLLBACK'); } catch (Throwable $rollbackError) { error_log('SQLite restore rollback: ' . $rollbackError->getMessage()); }
+      }
+      if ($e instanceof PDOException) throw wb_sqlite_failure($e, 'restore');
+      throw $e;
+    } finally {
+      try {
+        if ($attached) $db->exec('DETACH DATABASE restore_src');
+      } catch (Throwable $cleanupError) {
+        error_log('SQLite restore detach: ' . $cleanupError->getMessage());
+        // Drop the old connection rather than leaving an attached temporary database in use.
+        $this->db = wb_sqlite_connection($this->path);
+        $this->db->exec('PRAGMA foreign_keys=ON');
+      } finally {
+        try { $this->db->exec('PRAGMA busy_timeout=' . $timeout); }
+        catch (Throwable $cleanupError) { error_log('SQLite restore timeout reset: ' . $cleanupError->getMessage()); }
+      }
+    }
+  }
   public function file(): string { return $this->path; }
   public function get(string $key): ?string { $s = $this->db->prepare('SELECT v FROM kv WHERE k = ?'); $s->execute([$key]); $r = $s->fetchColumn(); return $r === false ? null : (string)$r; }
   public function set(string $key, ?string $value): void {
@@ -312,13 +397,117 @@ function wb_catalogue_apply(): string {
 
 // ------------------------------------------------------------------ backups (auto-backup + rollback)
 
-function wb_backup(string $label = 'auto'): string {
-  $src = wb_store()->file();
+/** The connection version may be older even if the distribution backported the WAL fix. */
+function wb_sqlite_diagnostics(PDO $db): array {
+  $version = (string)$db->query('SELECT sqlite_version()')->fetchColumn();
+  $sourceId = (string)$db->query('SELECT sqlite_source_id()')->fetchColumn();
+  $warning = '';
+  if (version_compare($version, '3.52.0', '==')) {
+    $warning = 'SQLite 3.52.0 was withdrawn; upgrade to 3.51.3 or 3.53.0+.';
+  } elseif (version_compare($version, '3.51.3', '<') && !in_array($version, ['3.44.6', '3.50.7'], true)) {
+    $warning = 'Verify the OS WAL-reset patch for this SQLite version (3.7.0–3.51.2 without a patch are affected). Use a patched package, SQLite 3.51.3 or 3.53.0+, or configure rollback journal separately if the build is vulnerable (this runtime uses WAL).';
+  }
+  return ['version' => $version, 'sourceId' => $sourceId, 'warning' => $warning];
+}
+
+function wb_sqlite_connection(string $file, bool $readOnly = false): PDO {
+  // Use driver flags, not a URI assembled from a filesystem path. Never create a missing live database.
+  $flag = defined('Pdo\\Sqlite::ATTR_OPEN_FLAGS') ? constant('Pdo\\Sqlite::ATTR_OPEN_FLAGS') : PDO::SQLITE_ATTR_OPEN_FLAGS;
+  $mode = $readOnly ? 'OPEN_READONLY' : 'OPEN_READWRITE';
+  $value = defined('Pdo\\Sqlite::' . $mode) ? constant('Pdo\\Sqlite::' . $mode) : constant('PDO::SQLITE_' . $mode);
+  $db = new PDO('sqlite:' . $file, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, $flag => $value]);
+  $db->exec('PRAGMA busy_timeout=2000');
+  return $db;
+}
+function wb_sqlite_require_vacuum(PDO $db): void {
+  if (version_compare((string)$db->query('SELECT sqlite_version()')->fetchColumn(), '3.27.0', '<')) {
+    throw new RuntimeException('Safe SQLite backups require SQLite 3.27.0 or newer.');
+  }
+}
+function wb_sqlite_quote(PDO $db, string $path): string {
+  $quoted = $db->quote($path);
+  if ($quoted === false || str_contains($path, "\0")) throw new RuntimeException('Could not quote SQLite backup path.');
+  return $quoted;
+}
+function wb_sqlite_schema(PDO $db, string $name = 'main'): array {
+  // Only fixed internal aliases are used, never user input.
+  if (!in_array($name, ['main', 'restore_src'], true)) throw new RuntimeException('Invalid schema alias.');
+  return [
+    'version' => (int)$db->query("PRAGMA $name.user_version")->fetchColumn(),
+    'application' => (int)$db->query("PRAGMA $name.application_id")->fetchColumn(),
+    'objects' => $db->query("SELECT type, name, tbl_name, sql FROM $name.sqlite_master ORDER BY type, name")->fetchAll(PDO::FETCH_ASSOC),
+  ];
+}
+function wb_sqlite_validate(PDO $db, array $expected, string $name = 'main'): void {
+  if (wb_sqlite_schema($db, $name) !== $expected) throw new RuntimeException('Incompatible SQLite backup schema.');
+  if ($db->query("PRAGMA $name.integrity_check")->fetchAll(PDO::FETCH_COLUMN) !== ['ok']) throw new RuntimeException('SQLite integrity check failed.');
+  if ($db->query("PRAGMA $name.foreign_key_check")->fetchAll() !== []) throw new RuntimeException('SQLite foreign key check failed.');
+}
+function wb_sqlite_failure(PDOException $e, string $operation): RuntimeException {
+  $code = ((int)($e->errorInfo[1] ?? 0)) & 255;
+  if ($code === 5 || $code === 6) return new RuntimeException('SQLite is busy or locked; retry the ' . $operation . '.', 0, $e);
+  return new RuntimeException('SQLite ' . $operation . ' failed; check storage space, permissions and backup integrity.', 0, $e);
+}
+
+function wb_backup_temp(): string {
+  $dir = WB_DATA . '/backups';
+  $tmp = @tempnam($dir, '.wb-');
+  if ($tmp === false || realpath(dirname($tmp)) !== realpath($dir)) {
+    if ($tmp !== false) @unlink($tmp);
+    throw new RuntimeException('Could not create temporary backup file.');
+  }
+  return $tmp;
+}
+
+/** Serializes backup publication, rotation and restore; the SQLite transaction locks database writers. */
+function wb_with_backup_lock(callable $operation) {
+  $lock = @fopen(WB_DATA . '/backups/.lock', 'c');
+  if ($lock === false) throw new RuntimeException('Could not open backup lock.');
+  try {
+    if (!flock($lock, LOCK_EX | LOCK_NB)) throw new RuntimeException('Another backup or restore is in progress; retry.');
+    return $operation();
+  } finally {
+    fclose($lock);
+  }
+}
+
+/** Call with the backup lock held. Publish a complete snapshot but do not rotate yet. */
+function wb_create_backup(WbStore $store, string $label): string {
   $name = gmdate('Ymd-His') . '-' . preg_replace('/[^a-z0-9-]/', '', strtolower($label)) . '-' . bin2hex(random_bytes(3)) . '.bak';
-  if (is_file($src)) copy($src, WB_DATA . '/backups/' . $name);
-  $all = wb_backups();
-  foreach (array_slice($all, (int)wb_config('backupsKeep', 20)) as $old) @unlink(WB_DATA . '/backups/' . $old);
-  return $name;
+  $target = WB_DATA . '/backups/' . $name;
+  $tmp = wb_backup_temp();
+  try {
+    if ($store instanceof WbSqliteStore) {
+      $store->backupTo($tmp);
+    } else {
+      if (!@copy($store->file(), $tmp)) throw new RuntimeException('Could not copy JSON store.');
+      // Reading validates the same format used by the JSON store.
+      (new WbJsonStore($tmp))->overrides();
+    }
+    if ($store instanceof WbSqliteStore && is_file($tmp . '-wal')) throw new RuntimeException('Backup is not self-contained.');
+    if (is_file($target) || !@rename($tmp, $target)) throw new RuntimeException('Could not publish backup.');
+    return $name;
+  } catch (PDOException $e) {
+    throw wb_sqlite_failure($e, 'backup');
+  } finally {
+    foreach (['', '-wal', '-shm', '-journal'] as $suffix) if (is_file($tmp . $suffix)) @unlink($tmp . $suffix);
+  }
+}
+
+/** Keep the just-written copies even when their timestamps coincide with other backups. */
+function wb_rotate_backups(array $protected): void {
+  $keep = max(count($protected), (int)wb_config('backupsKeep', 20), 1);
+  $all = array_values(array_diff(wb_backups(), $protected));
+  foreach (array_slice($all, $keep - count($protected)) as $old) @unlink(WB_DATA . '/backups/' . $old);
+}
+
+function wb_backup(string $label = 'auto'): string {
+  $store = wb_store();
+  return wb_with_backup_lock(function () use ($store, $label) {
+    $name = wb_create_backup($store, $label);
+    wb_rotate_backups([$name]);
+    return $name;
+  });
 }
 
 function wb_backups(): array {
@@ -328,14 +517,31 @@ function wb_backups(): array {
 }
 
 function wb_restore(string $name): bool {
-  if (!preg_match('/^[\w.-]+\.bak$/', $name) || !is_file(WB_DATA . '/backups/' . $name)) return false;
-  wb_backup('before-restore');
+  if (!preg_match('/^[\w.-]+\.bak$/', $name)) return false;
   $store = wb_store();
-  if ($store instanceof WbJsonStore) {
-    $store->replaceFromBackup(WB_DATA . '/backups/' . $name);
-    return true;
-  }
-  return copy(WB_DATA . '/backups/' . $name, $store->file());
+  return wb_with_backup_lock(function () use ($store, $name) {
+    $source = WB_DATA . '/backups/' . $name;
+    if (!is_file($source)) return false;
+    $tmp = wb_backup_temp();
+    try {
+      if ($store instanceof WbSqliteStore && is_file($source . '-wal')) throw new RuntimeException('Restore requires a self-contained SQLite backup.');
+      if (!@copy($source, $tmp)) throw new RuntimeException('Could not stage backup for restore.');
+      if ($store instanceof WbSqliteStore) {
+        $safety = $store->restoreFromBackup($tmp);
+      } else {
+        (new WbJsonStore($tmp))->overrides();
+        $safety = wb_create_backup($store, 'before-restore');
+        $store->replaceFromBackup($tmp);
+      }
+      // No previous backup is removed unless the restore has committed.
+      wb_rotate_backups([$safety, $name]);
+      return true;
+    } catch (PDOException $e) {
+      throw wb_sqlite_failure($e, 'restore');
+    } finally {
+      foreach (['', '-wal', '-shm', '-journal'] as $suffix) if (is_file($tmp . $suffix)) @unlink($tmp . $suffix);
+    }
+  });
 }
 
 // ------------------------------------------------------------------ rendering helpers used by pages
