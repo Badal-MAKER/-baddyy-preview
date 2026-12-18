@@ -159,6 +159,35 @@ describe.runIf(hasPhp)('PHP backup/restore safety', () => {
     `);
   });
 
+  it('reports a committed restore when detach and reconnect both fail', () => {
+    php(String.raw`
+      seed('first'); $p = conn(); $expected = snapshot($p); $chosen = wb_backup('old');
+      seed('second'); $before = snapshot($p); wb_backup('new');
+      $store = wb_store(); $path = new ReflectionProperty(WbSqliteStore::class, 'path');
+      $originalPath = $store->file();
+      $instrument = instrument();
+      $instrument->hook = function($sql) use ($store, $path, $p, $expected) {
+        if ($sql !== 'DETACH DATABASE restore_src') return;
+        check(snapshot($p) === $expected, 'Cleanup ran before commit');
+        $path->setValue($store, WB_DATA . '/missing/site.sqlite');
+        throw new RuntimeException('simulated detach failure');
+      };
+      $cleanupFailed = false;
+      try {
+        check(wb_restore($chosen, $cleanupFailed), 'Restore did not report success after commit');
+        check($cleanupFailed, 'Restore did not report the cleanup failure');
+      } finally {
+        $path->setValue($store, $originalPath);
+      }
+      check(snapshot($p) === $expected, 'Committed rows are missing');
+      check(in_array($chosen, wb_backups(), true), 'Selected backup pruned');
+      $safety = array_values(array_filter(wb_backups(), fn($n) => str_contains($n, 'before-restore')));
+      check(count($safety) === 1, 'Safety backup not retained');
+      check(snapshot(conn(WB_DATA . '/backups/' . $safety[0])) === $before, 'Safety state differs');
+      echo 'PASS';
+    `);
+  });
+
   it('rejects a busy restore, and backup directory failure never changes live data or prior copies', () => {
     php(String.raw`
       seed('first'); $chosen = wb_backup('old'); seed('second'); $p = conn(); $before = snapshot($p); $old = hashes();

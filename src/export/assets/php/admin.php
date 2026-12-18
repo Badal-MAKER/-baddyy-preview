@@ -222,8 +222,9 @@ if ($user && $method === 'POST') {
       }
       if (post('action') === 'restore') {
         try {
-          $ok = wb_restore(post('name'));
+          $ok = wb_restore(post('name'), $cleanupFailed);
           $_SESSION['flash'] = $ok ? 'Restored. The previous state was backed up first.' : 'Backup not found.';
+          if ($ok && $cleanupFailed) $_SESSION['flash'] .= ' SQLite connection cleanup failed. Check the server logs before taking further action.';
         } catch (Throwable $e) {
           error_log('Backup restore failed: ' . $e->getMessage());
           $_SESSION['flash'] = 'Restore failed: ' . ($e instanceof RuntimeException && !($e instanceof PDOException) ? $e->getMessage() : 'Check backup integrity and server logs.');
@@ -233,7 +234,7 @@ if ($user && $method === 'POST') {
           try { wb_log($user['login'], 'restore', post('name')); }
           catch (Throwable $e) {
             error_log('Restored but audit log failed: ' . $e->getMessage());
-            $_SESSION['flash'] = 'Restored. The previous state was backed up first, but the audit log could not be written.';
+            $_SESSION['flash'] .= ' The audit log could not be written.';
           }
         }
       }

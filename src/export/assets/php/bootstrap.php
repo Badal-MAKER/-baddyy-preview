@@ -111,7 +111,7 @@ final class WbSqliteStore implements WbStore {
     wb_sqlite_validate($snapshot, self::expectedSchema());
   }
 
-  public function restoreFromBackup(string $snapshot): string {
+  public function restoreFromBackup(string $snapshot, bool &$cleanupFailed): string {
     $db = $this->db;
     wb_sqlite_require_vacuum($db);
     $expected = self::expectedSchema();
@@ -165,13 +165,23 @@ final class WbSqliteStore implements WbStore {
       try {
         if ($attached) $db->exec('DETACH DATABASE restore_src');
       } catch (Throwable $cleanupError) {
+        $cleanupFailed = true;
         error_log('SQLite restore detach: ' . $cleanupError->getMessage());
-        // Drop the old connection rather than leaving an attached temporary database in use.
-        $this->db = wb_sqlite_connection($this->path);
-        $this->db->exec('PRAGMA foreign_keys=ON');
-      } finally {
-        try { $this->db->exec('PRAGMA busy_timeout=' . $timeout); }
-        catch (Throwable $cleanupError) { error_log('SQLite restore timeout reset: ' . $cleanupError->getMessage()); }
+        // Never reuse a connection that might still have the staged backup attached.
+        unset($this->db);
+        try {
+          $replacement = wb_sqlite_connection($this->path);
+          $replacement->exec('PRAGMA foreign_keys=ON');
+          $this->db = $replacement;
+        } catch (Throwable $reopenError) {
+          error_log('SQLite restore reconnect: ' . $reopenError->getMessage());
+        }
+      }
+      try {
+        if (isset($this->db)) $this->db->exec('PRAGMA busy_timeout=' . $timeout);
+      } catch (Throwable $cleanupError) {
+        $cleanupFailed = true;
+        error_log('SQLite restore timeout reset: ' . $cleanupError->getMessage());
       }
     }
   }
@@ -516,10 +526,11 @@ function wb_backups(): array {
   return $files;
 }
 
-function wb_restore(string $name): bool {
+function wb_restore(string $name, ?bool &$cleanupFailed = null): bool {
+  $cleanupFailed = false;
   if (!preg_match('/^[\w.-]+\.bak$/', $name)) return false;
   $store = wb_store();
-  return wb_with_backup_lock(function () use ($store, $name) {
+  return wb_with_backup_lock(function () use ($store, $name, &$cleanupFailed) {
     $source = WB_DATA . '/backups/' . $name;
     if (!is_file($source)) return false;
     $tmp = wb_backup_temp();
@@ -527,7 +538,7 @@ function wb_restore(string $name): bool {
       if ($store instanceof WbSqliteStore && is_file($source . '-wal')) throw new RuntimeException('Restore requires a self-contained SQLite backup.');
       if (!@copy($source, $tmp)) throw new RuntimeException('Could not stage backup for restore.');
       if ($store instanceof WbSqliteStore) {
-        $safety = $store->restoreFromBackup($tmp);
+        $safety = $store->restoreFromBackup($tmp, $cleanupFailed);
       } else {
         (new WbJsonStore($tmp))->overrides();
         $safety = wb_create_backup($store, 'before-restore');
