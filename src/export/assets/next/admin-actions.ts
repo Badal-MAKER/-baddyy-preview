@@ -7,9 +7,9 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
 import { timingSafeEqual } from 'node:crypto';
-import { applyCatalogue, backup, getSite, log, restoreBackup, saveSite, sha256, updateJson, writeJson } from '@/lib/content';
+import { applyCatalogue, backup, getSite, log, restoreBackup, saveSite, sha256, writeJson } from '@/lib/content';
 import { currentUser, endSession, hashPassword, rateLimit, saveUsers, startSession, users, verifyPassword, type Role, type User } from '@/lib/auth';
-import { forwardLead, integrations, LEAD_STATUSES, type Lead } from '@/lib/leads';
+import { forwardLead, integrations, LEAD_STATUSES, updateLead, type Lead } from '@/lib/leads';
 import { CONFIG } from '@/lib/config';
 import { isPublicWebhookUrl, type Site } from '@/lib/core/schema';
 
@@ -160,14 +160,14 @@ export async function leadStatus(fd: FormData) {
   const u = await need();
   const status = s(fd, 'status') as Lead['status'];
   if (!LEAD_STATUSES.includes(status)) redirect('/admin?p=leads');
-  await updateJson<Lead[]>('leads.json', [], (leads) => leads.map((l) => (l.id === s(fd, 'id') ? { ...l, status } : l)));
+  await updateLead(s(fd, 'id'), (l) => ({ ...l, status }));
   await log(u.login, 'lead status', `${s(fd, 'id')} → ${status}`);
   redirect('/admin?p=leads&ok=1');
 }
 
 export async function deleteLead(fd: FormData) {
   const u = await need('admin');
-  await updateJson<Lead[]>('leads.json', [], (leads) => leads.filter((l) => l.id !== s(fd, 'id')));
+  await updateLead(s(fd, 'id'), () => null);
   await log(u.login, 'lead delete', s(fd, 'id'));
   redirect('/admin?p=leads&ok=1');
 }

@@ -1,9 +1,9 @@
 /** Lead endpoint: double-submit CSRF token, same-origin check, honeypot, time trap, rate limit, schema validation. */
 import { NextResponse, type NextRequest } from 'next/server';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { getSite, log, readJson, updateJson } from '@/lib/content';
+import { getSite, log, readJson } from '@/lib/content';
 import { rateLimit } from '@/lib/auth';
-import { notifyLead, type Lead } from '@/lib/leads';
+import { notifyLead, storeLead, updateLead, type Lead } from '@/lib/leads';
 
 export const dynamic = 'force-dynamic';
 const COOKIE = 'wb_csrf';
@@ -68,15 +68,10 @@ export async function POST(req: NextRequest) {
 
   // The lead is stored first (a failed notification never loses it); the delivery status is added after.
   const lead: Lead = { id: randomBytes(8).toString('hex'), form: form.id, data, createdAt: new Date().toISOString(), status: 'new', ...(key ? { key } : {}), notify: null };
-  let duplicate = false;
-  await updateJson<Lead[]>('leads.json', [], (leads) => {
-    if (seen(leads)) { duplicate = true; return leads; }
-    // Retain every accepted lead; retention/deletion must be an explicit owner decision.
-    return [lead, ...leads];
-  });
-  if (duplicate) return NextResponse.json({ ok: true, duplicate: true });
+  // Retain every accepted lead (older ones move to archive files); deletion must be an explicit owner decision.
+  if (!(await storeLead(lead, seen))) return NextResponse.json({ ok: true, duplicate: true });
   await log('visitor', 'lead', form.id);
   const notify = await notifyLead(site, lead);
-  await updateJson<Lead[]>('leads.json', [], (leads) => leads.map((l) => (l.id === lead.id ? { ...l, notify } : l)));
+  await updateLead(lead.id, (l) => ({ ...l, notify }));
   return NextResponse.json({ ok: true });
 }

@@ -1,6 +1,6 @@
 import { currentUser } from '@/lib/auth';
-import { getSite, log, readJson } from '@/lib/content';
-import { formLabels, notifySummary, type Lead } from '@/lib/leads';
+import { getSite, log } from '@/lib/content';
+import { formLabels, notifySummary, readAllLeads } from '@/lib/leads';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const user = await currentUser();
   if (!user) return new Response('Unauthorized', { status: 401 });
-  const leads = await readJson<Lead[]>('leads.json', []);
+  const leads = await readAllLeads();
   const site = await getSite();
   const labels: Record<string, string> = {};
   for (const f of site.forms) for (const [k, v] of Object.entries(formLabels(site, f.id, site.meta.defaultLocale))) labels[k] ??= v;

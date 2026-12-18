@@ -1,8 +1,10 @@
 import 'server-only';
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
+import { promises as fs } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import type { Site } from './core/schema';
-import { readJson } from './content';
+import { DATA_DIR, readJson, withLock, writeJson } from './content';
 
 export const LEAD_STATUSES = ['new', 'in_progress', 'paid', 'shipped', 'done', 'cancelled'] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
@@ -10,6 +12,68 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
 export type NotifyState = 'ok' | 'failed' | 'off';
 export interface LeadNotify { email: NotifyState; telegram: NotifyState; webhook: NotifyState }
 export interface Lead { id: string; form: string; data: Record<string, string>; createdAt: string; status: LeadStatus; key?: string; notify?: LeadNotify | null }
+
+/**
+ * Lead storage: data/leads.json holds the newest leads (at most leadsActiveMax()); on overflow the oldest
+ * move to data/leads-archive-<time>-<rand>.json. Nothing is deleted. All writes share the leads.json lock;
+ * the archive is written before leads.json, so a failure in between leaves a copy in both files and
+ * readAllLeads() shows each lead once (the active copy wins).
+ */
+const LEADS = 'leads.json';
+const ARCHIVE = /^leads-archive-[\w-]+\.json$/;
+export function leadsActiveMax(): number {
+  const n = Number(process.env.WB_LEADS_ACTIVE_MAX);
+  return Number.isInteger(n) && n > 1 ? n : 25_000;
+}
+async function archiveNames(): Promise<string[]> {
+  const names = await fs.readdir(DATA_DIR).catch((e: NodeJS.ErrnoException) => { if (e.code === 'ENOENT') return [] as string[]; throw e; });
+  return names.filter((n) => ARCHIVE.test(n)).sort().reverse(); // newest archive first
+}
+
+/** Every lead, newest first: leads.json, then the archives; each id once. */
+export async function readAllLeads(): Promise<Lead[]> {
+  const seen = new Set<string>();
+  const out: Lead[] = [];
+  for (const name of [LEADS, ...(await archiveNames())]) {
+    for (const l of await readJson<Lead[]>(name, [])) if (!seen.has(l.id)) { seen.add(l.id); out.push(l); }
+  }
+  return out;
+}
+
+/** Stores a new lead unless isDuplicate(active leads); archives the oldest on overflow. Returns false for a duplicate. */
+export function storeLead(lead: Lead, isDuplicate: (leads: Lead[]) => boolean): Promise<boolean> {
+  return withLock(LEADS, async () => {
+    const active = await readJson<Lead[]>(LEADS, []);
+    // A retry key is checked for 24 h: archives written in that window may hold a just-archived lead.
+    const cutoff = new Date(Date.now() - 86_400_000).toISOString().replace(/[:.]/g, '-');
+    const fresh = (await archiveNames()).filter((n) => n.slice('leads-archive-'.length) >= cutoff);
+    const recent = [...active, ...(await Promise.all(fresh.map((n) => readJson<Lead[]>(n, [])))).flat()];
+    if (isDuplicate(recent)) return false;
+    let next = [lead, ...active];
+    const max = leadsActiveMax();
+    if (next.length > max) {
+      const keep = Math.max(1, max - Math.ceil(max / 5));
+      await writeJson(`leads-archive-${new Date().toISOString().replace(/[:.]/g, '-')}-${randomBytes(4).toString('hex')}.json`, next.slice(keep));
+      next = next.slice(0, keep);
+    }
+    await writeJson(LEADS, next);
+    return true;
+  });
+}
+
+/** Changes (or, with null, deletes) one lead wherever it is stored. Returns false if no lead has this id. */
+export function updateLead(id: string, change: (lead: Lead) => Lead | null): Promise<boolean> {
+  return withLock(LEADS, async () => {
+    let found = false;
+    for (const name of [LEADS, ...(await archiveNames())]) {
+      const list = await readJson<Lead[]>(name, []);
+      if (!list.some((l) => l.id === id)) continue;
+      found = true;
+      await writeJson(name, list.flatMap((l) => (l.id === id ? (change(l) ?? []) : [l])));
+    }
+    return found;
+  });
+}
 
 /** Overall state: '' (older leads without a status) | 'off' | 'failed' | 'ok'. */
 export function notifySummary(n: LeadNotify | null | undefined): '' | NotifyState {

@@ -3,12 +3,12 @@
 > Живой GitHub (`git log`, PR, CI) главнее этого текста. При расхождении верь GitHub и обнови этот файл.
 > Протокол работы — `AGENTS.md` / `CLAUDE.md`. Стратегия и правила владельца — `docs/HANDOVER.md` (его раздел 7 архивный).
 
-**Обновлено:** 2026-12-18 18:05 UTC — Claude Code (облачная сессия)
+**Обновлено:** 2026-12-18 18:55 UTC — Claude Code (облачная сессия)
 
-**Статус:** Этап 1 закрыт по коду и CI (source 18/18 после PR #62). Открыты: хвост архивирования заявок `1C`, проверка SQLite WAL-reset (до Stage 2), этапы 2–7.
+**Статус:** Этап 1 закрыт по коду и CI (source 18/18). 1C-архив реализован в ветке `fix/1c-leads-archive`, ЖДЁТ решения владельца по golden (Next 262×5 файлов). Открыты: проверка SQLite WAL-reset, этапы 2–7.
 
 ## Живые SHA (проверено `git ls-remote` в момент обновления)
-- `source` = `cccb4504cc131c9a021350918edc9acbf7347c8d`
+- `source` = `5cbff33835129910a677449e7112797176985a93`
 - `main`   = `9218f7315e23042551a7f4ed87eb204c974b0553` (не трогать)
 - PR #54   = `e779641b4d9ae4d02304db88c61782f9487dcb0a` (не трогать, не мержить)
 
@@ -23,18 +23,20 @@
 | #60 | 1F.1 бюджет главной (реестр + lazy builders) | `2f263ee99d22eb02398df3a015e455221f46b8db` |
 | #61 | 1F.3 release-smoke «All 300 → 301 templates» (`scripts/stage-site.mjs`) | `9fe06094098afe3ef27b60c55564199d9dbc9a20` |
 | #62 | 1F.5 PR smoke: transfer-smoke ×2 + PR release-smoke ×2 на `pull_request` | `cccb4504cc131c9a021350918edc9acbf7347c8d` |
+| #63 | docs: эстафета (HANDOVER, STATE, AGENTS = CLAUDE) | `5cbff33835129910a677449e7112797176985a93` |
 
+- Post-merge CI на `5cbff33…` (после PR #63): Run #252 — **18/18 success** — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50366838066
 - Post-merge CI на `cccb450…` (после PR #62): Run #250 — **18/18 success** (job `PR release-smoke` на push пропускается по замыслу) — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50354441796
   - transfer-smoke Chromium: `Home: 1.60 MB` (≤ 1 700 000, assert прошёл); WebKit: `1.49 MB`. Точные байты при успехе скрипт не печатает.
   - release-smoke Chromium и WebKit — success.
 - Предыдущий: Run #246 на `9fe0609…` (после PR #61) — 18/18: https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50346675941
 
-## Открытые PR
+## Открытые PR и ветки
 - **#54** — не трогать.
-- **#63** `docs/shared-agent-state` → `source` — этот docs-PR, open, ждёт команды владельца на merge.
+- Ветка **`fix/1c-leads-archive`** (без PR — стоп на golden), см. блок эстафеты.
 
 ## Открытые хвосты
-1. **1C — критерий архивирования заявок.** `slice(0, 20000)` убран (PR #56), но архивирование `leads.json` для больших и многоинстансных сайтов не спроектировано. Нужен отдельный критерий (порог, формат архива, чтение админкой/CSV, конкурентность).
+1. **1C — архив заявок.** Реализован в ветке `fix/1c-leads-archive` (тесты зелёные), ждёт решения владельца: (а) порог 25 000 активных / перенос до 20 000, `WB_LEADS_ACTIVE_MAX`; (б) точечное обновление Next-контрольных сумм golden (262 шаблона × 5 файлов). Многоинстансная запись (несколько процессов на одном диске) НЕ защищена — блокировка внутри процесса.
 2. **SQLite WAL-reset — проверить до Stage 2 и до любого выпуска.** CI: PHP 8.3.6, SQLite 3.45.1, Ubuntu `libsqlite3-0 3.45.1-1ubuntu2.11`. Наличие патча в этой сборке НЕ подтверждено (HANDOVER §8). По официальным данным: исправленная сборка 3.51.3+/3.53.0+ или подтверждённый патч ОС; иначе рассмотреть rollback journal. Без разрешения CI и зависимости не менять.
 3. **Защита ветки `source`** (опционально; required status checks: build, transfer-smoke ×2, PR release-smoke ×2) — настройка репозитория, решает владелец.
 4. **Stage 1** — закрыт по коду и CI (Run #250, 18/18). Формальная приёмка — решение владельца.
@@ -42,23 +44,23 @@
 
 ## Блок эстафеты
 - **Последний агент:** Claude Code (облачная сессия), 2026-12-18
-- **Ветка:** `docs/shared-agent-state` (от `source` `9fe0609…`; PR #62 уже в `source`, файлы не пересекаются)
-- **PR:** #63 https://github.com/Badal-MAKER/-baddyy-preview/pull/63 (open, без merge)
-- **HEAD:** последний коммит ветки `docs/shared-agent-state` — коммит, обновивший этот файл (см. `git log`)
+- **Ветка:** `fix/1c-leads-archive` (от `source` `5cbff33…`)
+- **PR:** нет — СТОП перед golden по правилу владельца
+- **HEAD:** последний коммит ветки `fix/1c-leads-archive` (см. `git log`)
 
 **Что уже сделано и проверено**
-- PR #60 смержен (merge commit), Run #244: transfer-smoke ×2 зелёные, оставались 2 таймаута release-smoke.
-- PR #61 смержен, Run #246: 18/18. Локально: typecheck ✓, lint ✓ (0 ошибок, 1 старое предупреждение), vitest 2426 passed / 6 skipped / 0 failed, release-smoke Chromium EXIT=0. Staged `release-smoke.mjs`: ровно 5 замен 300→301.
-- PR #62 смержен (merge commit `cccb450…`), PR CI Run #247 success; post-merge Run #250 — 18/18.
-- Этот docs-PR: `docs/HANDOVER.md` (тело с 3-й строки побайтно = исходник, md5 `7cb518ee…`), `docs/STATE.md`, `AGENTS.md` = `CLAUDE.md`. В `dist/` и в `assemble-publish.mjs` не попадают: Vite публикует только `public/`, publish берёт `dist/` и checkout `main`.
+- PR #63 смержен (`5cbff33…`), Run #252 18/18; в `source` есть `docs/HANDOVER.md` (тело = md5 `7cb518ee…`), `docs/STATE.md`, `AGENTS.md` = `CLAUDE.md`.
+- 1C архив (TDD): `tests/next-lead-archive.test.ts` — 7 тестов, до правки 6 падали; после — зелёные (3 прогона подряд). Правка: `src/export/assets/next/{leads,lead-route,admin-csv,admin-page,admin-actions}.ts(x)`; обвязка `tests/security-hardening.test.ts` (только заглушка импорта).
+- Оценка роста (тот же формат лида): 20k = 8,9 МБ / ~70 мс на обновление; 50k = 22 МБ / ~207 мс; 200k = 90 МБ / ~1 с; POST = 2 обновления + 1 чтение под одной блокировкой.
+- Локально: typecheck ✓, lint 0 ошибок, build ✓, vitest 2431 passed / 6 skipped; падает только `catalogue-export` (golden).
+- Golden diff (EXPORT_DUMP до/после, без GOLDEN_UPDATE): html 0, php 0, php-update 0; next — 262 шаблона, ровно 5 файлов в каждом (`app/(admin)/admin/actions.ts`, `app/(admin)/admin/leads.csv/route.ts`, `app/(admin)/admin/page.tsx`, `app/api/lead/route.ts`, `lib/leads.ts`), 1310 экземпляров, 0 добавлено/удалено.
 
 **Что НЕ успели / блокеры**
-- Merge PR #63 — ждёт команды владельца.
-- `/workspace/shared` в облачных сессиях Claude Code отсутствует. Файлы `BADDY_CODEX_CHECKPOINT.md` и `BADDY_1F1_*` не передавались. Источник правды теперь — этот файл и GitHub.
-- WAL-reset (хвост 2) не проверен.
+- Решение владельца по порогу и по точечному обновлению 262 Next-SHA в `tests/golden/live-export.json`.
+- SQLite WAL-reset (ТЗ §8) — read-only проверка.
 
 **Точный следующий шаг**
-- По команде владельца: `gh api -X PUT repos/Badal-MAKER/-baddyy-preview/pulls/63/merge -f merge_method=merge -f sha=<HEAD PR #63>`, затем дождаться post-merge CI на `source` (ожидается 18/18) и обновить этот файл в новой рабочей ветке.
+- После «да» владельца: точечно обновить только Next-SHA 262 шаблонов в `tests/golden/live-export.json` (без GOLDEN_UPDATE=1, повторив EXPORT_DUMP-аудит), открыть PR `fix/1c-leads-archive` → `source` без merge, дождаться PR CI.
 
 ## Запреты
 - `main` — не трогать. PR #54 — не трогать.
