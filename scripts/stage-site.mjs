@@ -59,9 +59,9 @@ export function stageSite({ root, main, out, clean = true }) {
       .replace(/\.\.\/assets\/build-[\w-]+\.js/g, '../assets/compat/build.js')
       .replace(/\.\.\/assets\/hooks-api-[\w-]+\.js/g, '../assets/compat/hooks-api.js');
     // Adapt the published fixtures to the current release while preserving the legacy fingerprint.
-    code = code.replaceAll(/All (?:26[4-9]|27[0-9]|28[0-9]) templates/g, `All ${CATALOGUE_COUNT} templates`)
-      .replaceAll(/1–6 of (?:26[4-9]|27[0-9]|28[0-9])/g, `1–6 of ${CATALOGUE_COUNT}`)
-      .replaceAll(/\.size, (?:26[4-9]|27[0-9]|28[0-9])\)/g, `.size, ${CATALOGUE_COUNT})`);
+    code = code.replaceAll(/All (?:26[4-9]|27[0-9]|28[0-9]|29[0-9]|300) templates/g, `All ${CATALOGUE_COUNT} templates`)
+      .replaceAll(/1–6 of (?:26[4-9]|27[0-9]|28[0-9]|29[0-9]|300)/g, `1–6 of ${CATALOGUE_COUNT}`)
+      .replaceAll(/\.size, (?:26[4-9]|27[0-9]|28[0-9]|29[0-9]|300)\)/g, `.size, ${CATALOGUE_COUNT})`);
     if (name === 'release-smoke.mjs') {
       code = code.replace(
         /\['COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM','DOCKFIELD'\]/,
