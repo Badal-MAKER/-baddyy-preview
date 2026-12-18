@@ -3,10 +3,10 @@
  * auto-save + auto-backup snapshots, editing mode and entitlements (single source of truth).
  */
 import { useSyncExternalStore } from 'react';
-import { AI_PRESETS, type AiConfig } from '../ai';
+import { AI_PRESETS, type AiConfig } from '../ai/client';
 import { BillingService, entitlementsFor, FREE_STATE, requiredTier, type Entitlements, type Feature } from '../billing';
 import {
-  addSnapshot, applyGuardrails, blankTemplate, History, restoreSnapshot, templateById, uid,
+  addSnapshot, applyGuardrails, blankTemplate, History, restoreSnapshot, TEMPLATES, uid,
   type GuardNote, type Mode, type Site, type Snapshot,
 } from '../core';
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
@@ -227,7 +227,8 @@ export async function createProject(site: Site): Promise<boolean> {
 
 export async function createFromTemplate(templateId: string, name?: string) {
   await loadCatalogue();
-  const tpl = templateById(templateId);
+  const tpl = TEMPLATES.find((template) => template.id === templateId)
+    ?? (await import('../core/templates/library')).templateById(templateId);
   const locales = state.lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'];
   if (tpl) await ensurePhotos(tpl.id);
   return createProject(tpl ? tpl.build({ locales, name }) : blankTemplate(locales));
@@ -291,6 +292,7 @@ export async function openProject(id: string) {
       typeof s.at !== 'string' || typeof s.label !== 'string' || !s.site || s.site.id !== id)) {
       throw new Error('Invalid project snapshots');
     }
+    if (!readOnlyProject(id)) await import('./Editor');
     lastSnapshot = 0;
     projectSession = {id,body:raw,snapshots:stored.snapshots};
     history = new History(site);

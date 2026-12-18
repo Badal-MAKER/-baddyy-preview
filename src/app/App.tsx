@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
-import { Editor } from './Editor';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { LicenseScreen } from './License';
 import { Paywall } from './Paywall';
 import { Projects } from './Projects';
 import { pageDoc } from './TemplatePreview';
 import { boot, closeProject, downloadRecoveryCopy, readOnlyProject, useApp } from './store';
+
+const Editor = lazy(async () => ({ default: (await import('./Editor')).Editor }));
 
 /** Splash → projects → editor. Paywall and licence screen are global overlays. */
 export function App() {
@@ -35,7 +36,7 @@ export function App() {
   }
   return (
     <>
-      {screen === 'editor' ? (readOnly ? <ReadOnlyProject /> : <Editor />) : <Projects />}
+      {screen === 'editor' ? (readOnly ? <ReadOnlyProject /> : <Suspense><Editor /></Suspense>) : <Projects />}
       <Paywall />
       <LicenseScreen />
       {toast ? <div className="fixed bottom-20 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-slate-800 px-4 py-3 text-sm text-white shadow-2xl ring-1 ring-slate-700 md:bottom-6" role="status">{toast}</div> : null}
