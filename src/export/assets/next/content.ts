@@ -21,7 +21,16 @@ export const getSite = cache(async (): Promise<Site> => {
 });
 
 export async function readJson<T>(name: string, fallback: T): Promise<T> {
-  try { return JSON.parse(await fs.readFile(path.join(/*turbopackIgnore: true*/ DATA_DIR, name), 'utf8')) as T; } catch { return fallback; }
+  let raw: string;
+  try {
+    raw = await fs.readFile(path.join(/*turbopackIgnore: true*/ DATA_DIR, name), 'utf8');
+  } catch (error) {
+    // Only an absent file may be initialized from the fallback. Other I/O errors must stop an update.
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') return fallback;
+    throw error;
+  }
+  // Invalid JSON must also stop an update, leaving the original file available for recovery.
+  return JSON.parse(raw) as T;
 }
 
 /**
