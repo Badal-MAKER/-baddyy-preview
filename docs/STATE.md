@@ -3,12 +3,12 @@
 > Живой GitHub (`git log`, PR, CI) главнее этого текста. При расхождении верь GitHub и обнови этот файл.
 > Протокол работы — `AGENTS.md` / `CLAUDE.md`. Стратегия и правила владельца — `docs/HANDOVER.md` (его раздел 7 архивный).
 
-**Обновлено:** 2026-12-18 21:30 UTC — Claude Code (облачная сессия)
+**Обновлено:** 2026-12-18 — Claude Code (облачная сессия)
 
-**Статус:** Этап 1 закрыт по коду и CI (PR #64 смержен, Run #255 18/18). Stage 2.2 пилот chroma-live — ветка `feat/2.2-pilot-chroma-live-binary-assets`, PR в `source` без merge. ЖЁСТКИЙ РЕЛИЗНЫЙ БЛОКЕР §8 (SQLite WAL-reset).
+**Статус:** Этап 1 закрыт. Stage 2.2 пилот chroma-live смержен (PR #65, Run #258 18/18). Открыты отдельные PR без merge: 2.7 (число шаблонов), 2.5 (publish dry-run + защита от гонки), 2.3 (остальные 10 main-port в бинарные JPEG). ЖЁСТКИЙ РЕЛИЗНЫЙ БЛОКЕР §8 (SQLite WAL-reset).
 
 ## Живые SHA (проверено `git ls-remote` в момент обновления)
-- `source` = `6ece02320cdadb563a524dbb7c43b3f08b104ac8`
+- `source` = `f511f131f222a3ab3fa817fa9be33cb9fb3e9ad3`
 - `main`   = `9218f7315e23042551a7f4ed87eb204c974b0553` (не трогать)
 - PR #54 закрыт без merge, ветка `feat/pr54-budget-and-card-alt` = `e779641…` (сохранена)
 
@@ -25,6 +25,9 @@
 | #62 | 1F.5 PR smoke: transfer-smoke ×2 + PR release-smoke ×2 на `pull_request` | `cccb4504cc131c9a021350918edc9acbf7347c8d` |
 | #63 | docs: эстафета (HANDOVER, STATE, AGENTS = CLAUDE) | `5cbff33835129910a677449e7112797176985a93` |
 | #64 | 1C архив лидов Next.js (25k/20k, `WB_LEADS_ACTIVE_MAX`), 262 Next-SHA golden | `6ece02320cdadb563a524dbb7c43b3f08b104ac8` |
+| #65 | 2.2 пилот chroma-live: 10 JPEG бинарно + Vite `?inline`, golden 0 diff | `f511f131f222a3ab3fa817fa9be33cb9fb3e9ad3` |
+
+- Post-merge CI на `f511f13…` (после PR #65): Run #258 — **18/18 success** — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50392574350
 
 - Post-merge CI на `6ece023…` (после PR #64): Run #255 — **18/18 success** (вкл. server-smoke ×4 и main server-export next / next --sprint) — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50386826206
 
@@ -37,7 +40,8 @@
 ## Открытые PR и ветки
 - **#54** — ЗАКРЫТ без merge 2026-12-18 (владелец): «Superseded by PR #59 (localized alt) and PR #60 (home budget reduced to 1.60/1.49 MB without raising HOME_BUDGET).» Ветка `feat/pr54-budget-and-card-alt` сохранена (`e779641…`).
 - **#64** `fix/1c-leads-archive` — СМЕРЖЕН (merge commit `6ece023…`), ветка сохранена.
-- Ветка **`feat/2.2-pilot-chroma-live-binary-assets`** — PR в `source` без merge, см. блок эстафеты.
+- **#65** `feat/2.2-pilot-chroma-live-binary-assets` — СМЕРЖЕН (`f511f13…`), ветка сохранена.
+- Открыты без merge (каждый от `f511f13…`): `feat/2.7-single-source-catalogue-count`, `ci/2.5-publish-dry-run-and-race-guard`, `feat/2.3-main-port-binary-assets`. Все три правят `docs/STATE.md` → при merge второго и третьего возможен тривиальный конфликт в этом файле.
 
 ## Открытые хвосты
 1. **1C — архив заявок.** Решения владельца 2026-12-18: (а) порог 25 000 активных / перенос до 20 000, `WB_LEADS_ACTIVE_MAX` (целое ≥ 10, иначе 25 000) — ОДОБРЕНО; (б) точечное обновление 262 Next-SHA в `tests/golden/live-export.json` — ОДОБРЕНО и выполнено (html/php/php-update — 0 diff, 4 записи вне дампа не тронуты); (в) межпроцессная блокировка НЕ добавляется — **задача Stage 5** (multi-process / горизонтальное масштабирование: несколько процессов Next на одном `data/` сейчас не защищены, блокировка — внутри процесса).
@@ -48,7 +52,8 @@
 6. **Stage 2 — разведка (read-only, 2026-12-18):**
    - **2.1 register.js.** В `main` 7 файлов `assets/*/register.js` покрывают 10 шаблонов: chroma → chroma-live; luxury → aura-skyline, solaris-riviera; medical → lumin-dental, medcore-tech, solis-med; nova → nova-pulse-landing; prism → prism-flow; soiree → soiree-atelier; valmont → valmont-palace. Они дают редактируемые секции (`data-wb-section`), привязки полей и форм к редактору. В `source` все 11 `main-port` регистрируются общим `main-port/index.ts`, но полноценный runtime с привязками (260 строк, `data-wb-section`) есть только у `soiree-atelier`; у остальных 10 runtime — 20 строк (статический HTML, без `data-wb-section`). **Уточнено владельцем 2026-12-18:** «10» — это именно 10 шаблонов `main-port` со статичной 20-строчной заглушкой против 260-строчного runtime у `soiree-atelier`: 9 шаблонов из `main` с `register.js` (без привязок в `source`) + `forma-atelier` (в `main` нет `register.js`, переносить не из чего).
    - **2.2 пилот chroma-live.** `assets.ts` = 10 JPEG (expo-hall 408 КБ, venue-atrium 442 КБ, main-stage 394 КБ, 4 спикера 97–119 КБ, 3 аватара ~9 КБ): base64 2 255 364 Б, бинарно 1 691 516 Б (−25 %, −564 КБ). Ассеты идут в модель проекта `site.assets[].data` (схема `src/core/schema.ts:186–190`, base64 — ZERO DIFF ядра), экспорт пишет файлы из неё (`src/export/files.ts:72`). Безопасный путь без правки ядра: держать JPEG бинарными в репозитории, а в ленивом загрузчике runtime читать их и отдавать в модель тот же base64 → `site.json`, все 4 экспорта и `assemble-publish.mjs` получают те же байты, ожидаемый golden diff = 0 (`live-export`, `source-ahead` по chroma-live). Офлайн-HTML собирается захватом в браузере по http (`checks/build-offline-catalogue.mjs`), не по `file://` → данные встраиваются как раньше; проверить `workspace-smoke + standalone` локально (на PR не идёт). HOME_BUDGET не меняется: `mp-assets-chroma-live` — ленивый чанк (2 255 899 Б, gzip 1 699 781 Б), на главной не грузится. Выигрыш по передаче ≈ 0 (JPEG не сжимается gzip), выигрыш — размер репозитория/диска и парсинг JS. Риск: JPEG не класть в `/assets/photos/` — `lazy-photos-smoke` считает эти запросы, а в `photo-map.json` у chroma-live `[]`.
-7. **Stage 2.5 — разведка (read-only, 2026-12-18): сборка `source → main`.**
+7. **Stage 2.5 — PR `ci/2.5-publish-dry-run-and-race-guard` (без merge):** `publish-site.yml` — новый `target = dry-run` (та же сборка, те же проверки, сборка поверх `main` и release-smoke, ключ лицензии если задан; коммит только локально, в summary — что изменилось бы, push нет); шаг `base` запоминает SHA `main` при checkout; перед push в `main` — `git fetch --depth=1 origin main` и сравнение: сдвинулся → `::error::main moved from X to Y … re-run Publish site`, exit 1 (в dry-run — warning); `--force` для `main` нет, `site-preview` как раньше. Проверено: YAML, actionlint 1.7.12 — 0 замечаний; имитация шага на локальном git (dry-run без сдвига/со сдвигом, main со сдвигом → отказ без push, main без сдвига → push). Реальная публикация не запускалась. Golden 0 diff.
+   **Разведка (было):**  (read-only, 2026-12-18): сборка `source → main`.**
    - Publish site #63 (`bf48eca`, target main, 2026-12-12 07:41): все проверки и release-smoke на собранном сайте прошли, упал шаг «Commit and push» — `! [rejected] HEAD -> main (fetch first)`. Причина: пока шёл прогон (~9 мин), в `main` напрямую пушились коммиты владельца (07:37–07:51: SOLARIS RIVIERA/AURA SKYLINE, luxury-правки). Workflow берёт `main` один раз (`fetch-depth: 1`) и пушит без повторной сборки — гонка.
    - #62 (`aa4cdaa`): упал `checks / main export-corpus` — `page.setContent: Timeout 10000ms` у archive-objects, vibe-cart, neo-labs (278/281). Флейк тяжёлых шаблонов; сейчас `main export-corpus` зелёный в каждом push CI (Run #255).
    - #61 (`ab3ae31`): отменён через 20 с (ручная отмена/перезапуск), не ошибка.
