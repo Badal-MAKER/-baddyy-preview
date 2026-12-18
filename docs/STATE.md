@@ -28,7 +28,7 @@
 ## Открытые PR
 - **#62** `ci/1f5-pr-required-smoke` → `source`, HEAD `3263ea6c5db69e8cb637315895c086692aff401d`, open, не смержен. 1F.5: `transfer-smoke` ×2 и новый `pr-release-smoke` ×2 запускаются на `pull_request`; полная матрица push без изменений. PR CI Run #247 — success (7 мин 42 с): https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50350272952. Ждёт команды владельца на merge.
 - **#54** — не трогать.
-- Этот docs-PR (`docs/shared-agent-state`) — см. блок эстафеты.
+- **#63** `docs/shared-agent-state` → `source` — этот docs-PR, open, ждёт команды владельца на merge.
 
 ## Открытые хвосты
 1. **1C — критерий архивирования заявок.** `slice(0, 20000)` убран (PR #56), но архивирование `leads.json` для больших и многоинстансных сайтов не спроектировано. Нужен отдельный критерий (порог, формат архива, чтение админкой/CSV, конкурентность).
@@ -40,7 +40,7 @@
 ## Блок эстафеты
 - **Последний агент:** Claude Code (облачная сессия), 2026-12-18
 - **Ветка:** `docs/shared-agent-state` (от `source` `9fe0609…`)
-- **PR:** docs-PR в `source` (номер — в последнем обновлении этого файла в ветке)
+- **PR:** #63 https://github.com/Badal-MAKER/-baddyy-preview/pull/63 (open, без merge)
 - **HEAD:** см. `git log` ветки `docs/shared-agent-state`
 
 **Что уже сделано и проверено**
@@ -50,7 +50,7 @@
 - Этот docs-PR: `docs/HANDOVER.md` (тело с 3-й строки побайтно = исходник, md5 `7cb518ee…`), `docs/STATE.md`, `AGENTS.md` = `CLAUDE.md`. В `dist/` и в `assemble-publish.mjs` не попадают: Vite публикует только `public/`, publish берёт `dist/` и checkout `main`.
 
 **Что НЕ успели / блокеры**
-- Merge PR #62 и docs-PR — ждут команды владельца.
+- Merge PR #62 и PR #63 — ждут команды владельца.
 - `/workspace/shared` в облачных сессиях Claude Code отсутствует. Файлы `BADDY_CODEX_CHECKPOINT.md` и `BADDY_1F1_*` не передавались. Источник правды теперь — этот файл и GitHub.
 - WAL-reset (хвост 2) не проверен.
 
