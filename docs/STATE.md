@@ -3,12 +3,12 @@
 > Живой GitHub (`git log`, PR, CI) главнее этого текста. При расхождении верь GitHub и обнови этот файл.
 > Протокол работы — `AGENTS.md` / `CLAUDE.md`. Стратегия и правила владельца — `docs/HANDOVER.md` (его раздел 7 архивный).
 
-**Обновлено:** 2026-12-18 21:30 UTC — Claude Code (облачная сессия)
+**Обновлено:** 2026-12-18 — Claude Code (облачная сессия)
 
-**Статус:** Этап 1 закрыт по коду и CI (PR #64 смержен, Run #255 18/18). Stage 2.2 пилот chroma-live — ветка `feat/2.2-pilot-chroma-live-binary-assets`, PR в `source` без merge. ЖЁСТКИЙ РЕЛИЗНЫЙ БЛОКЕР §8 (SQLite WAL-reset).
+**Статус:** Этап 1 закрыт. Stage 2.2 пилот chroma-live смержен (PR #65, Run #258 18/18). Открыты отдельные PR без merge: 2.7 (число шаблонов), 2.5 (publish dry-run + защита от гонки), 2.3 (остальные 10 main-port в бинарные JPEG). ЖЁСТКИЙ РЕЛИЗНЫЙ БЛОКЕР §8 (SQLite WAL-reset).
 
 ## Живые SHA (проверено `git ls-remote` в момент обновления)
-- `source` = `6ece02320cdadb563a524dbb7c43b3f08b104ac8`
+- `source` = `f511f131f222a3ab3fa817fa9be33cb9fb3e9ad3`
 - `main`   = `9218f7315e23042551a7f4ed87eb204c974b0553` (не трогать)
 - PR #54 закрыт без merge, ветка `feat/pr54-budget-and-card-alt` = `e779641…` (сохранена)
 
@@ -25,6 +25,9 @@
 | #62 | 1F.5 PR smoke: transfer-smoke ×2 + PR release-smoke ×2 на `pull_request` | `cccb4504cc131c9a021350918edc9acbf7347c8d` |
 | #63 | docs: эстафета (HANDOVER, STATE, AGENTS = CLAUDE) | `5cbff33835129910a677449e7112797176985a93` |
 | #64 | 1C архив лидов Next.js (25k/20k, `WB_LEADS_ACTIVE_MAX`), 262 Next-SHA golden | `6ece02320cdadb563a524dbb7c43b3f08b104ac8` |
+| #65 | 2.2 пилот chroma-live: 10 JPEG бинарно + Vite `?inline`, golden 0 diff | `f511f131f222a3ab3fa817fa9be33cb9fb3e9ad3` |
+
+- Post-merge CI на `f511f13…` (после PR #65): Run #258 — **18/18 success** — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50392574350
 
 - Post-merge CI на `6ece023…` (после PR #64): Run #255 — **18/18 success** (вкл. server-smoke ×4 и main server-export next / next --sprint) — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50386826206
 
@@ -37,7 +40,8 @@
 ## Открытые PR и ветки
 - **#54** — ЗАКРЫТ без merge 2026-12-18 (владелец): «Superseded by PR #59 (localized alt) and PR #60 (home budget reduced to 1.60/1.49 MB without raising HOME_BUDGET).» Ветка `feat/pr54-budget-and-card-alt` сохранена (`e779641…`).
 - **#64** `fix/1c-leads-archive` — СМЕРЖЕН (merge commit `6ece023…`), ветка сохранена.
-- Ветка **`feat/2.2-pilot-chroma-live-binary-assets`** — PR в `source` без merge, см. блок эстафеты.
+- **#65** `feat/2.2-pilot-chroma-live-binary-assets` — СМЕРЖЕН (`f511f13…`), ветка сохранена.
+- Открыты без merge (каждый от `f511f13…`): `feat/2.7-single-source-catalogue-count`, `ci/2.5-publish-dry-run-and-race-guard`, `feat/2.3-main-port-binary-assets`. Все три правят `docs/STATE.md` → при merge второго и третьего возможен тривиальный конфликт в этом файле.
 
 ## Открытые хвосты
 1. **1C — архив заявок.** Решения владельца 2026-12-18: (а) порог 25 000 активных / перенос до 20 000, `WB_LEADS_ACTIVE_MAX` (целое ≥ 10, иначе 25 000) — ОДОБРЕНО; (б) точечное обновление 262 Next-SHA в `tests/golden/live-export.json` — ОДОБРЕНО и выполнено (html/php/php-update — 0 diff, 4 записи вне дампа не тронуты); (в) межпроцессная блокировка НЕ добавляется — **задача Stage 5** (multi-process / горизонтальное масштабирование: несколько процессов Next на одном `data/` сейчас не защищены, блокировка — внутри процесса).
@@ -64,6 +68,15 @@
 - **Ветка:** `feat/2.2-pilot-chroma-live-binary-assets` (от `source` `6ece023…`)
 - **PR:** в `source`, без merge (номер — см. GitHub)
 - **HEAD:** последний коммит ветки (см. `git log`)
+
+**Stage 2.3 — PR `feat/2.3-main-port-binary-assets` (без merge)**
+- Остальные 10 `main-port/*/assets.ts` → бинарные файлы в `<шаблон>/assets/` (НЕ `/assets/photos/`): 57 файлов (JPEG, WebP, WOFF2, TTF, 1 SVG). Base64 каждого файла проверен на каноничность до записи.
+- Загрузка: Vite `?inline` → тот же base64 (проверка префикса `data:<mime>;base64,`); `forma-atelier/icons.svg` — через `?raw` + base64 в коде (Vite инлайнит SVG URL-кодированием, не base64). `src/core/*` не тронут.
+- `vite.config.ts`: общий `manualChunks` — `assets/*?inline|?raw` остаются в своих ленивых чанках `mp-assets-<id>`.
+- Тест `tests/main-port-binary-assets.test.ts` — все 11 шаблонов: sha256(JSON(ASSETS)) = значению до переноса, число ассетов, каждый data = байты файла.
+- Репозиторий: 10 модулей 11 141 444 Б base64 → 8 352 500 Б бинарно + 14 761 Б модулей (−2 774 183 Б, −24,9 %). С пилотом 2.2: −3 338 000 Б.
+- Сборка: те же 168 файлов в `dist/assets`, чанки `mp-assets-*` ±0,3 КБ (обёртка; forma-atelier −185 Б), отдельных бинарных файлов нет.
+- Локально: golden 0 diff (`catalogue-export` зелёный), vitest 2453 passed / 6 skipped, typecheck, lint 0 ошибок, build ✓, `lazy-photos-smoke chromium` — Home 1.60 MB, 301 шаблон ✓.
 
 **Что уже сделано и проверено (2.2 пилот chroma-live)**
 - 10 JPEG вынесены из base64 в `src/catalogue/main-port/chroma-live/assets/*.jpg` (НЕ `/assets/photos/`); round-trip base64 → файл → base64 побайтно совпал для всех 10.
