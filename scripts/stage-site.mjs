@@ -12,8 +12,20 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** Templates in the source catalogue (the app's "All N templates"); main's checks name an older number. */
-const CATALOGUE_COUNT = 301; // 290 опубликованных в PROD (без скрытого archive-objects) + 11 перенесённых с main (main-port)
+/** Templates held back from the published catalogue (src/catalogue/index.ts removes them in PROD builds). */
+export const HIDDEN_TEMPLATES = process.env.VITE_ARCHIVE_OBJECTS ? [] : ['archive-objects'];
+
+/**
+ * Templates in the published source catalogue (the app's "All N templates"); main's checks name an older number.
+ * Single source of truth: one key per template in src/catalogue/photo-map.json, minus the hidden ones.
+ */
+export function catalogueCount(root = join(import.meta.dirname, '..')) {
+  const ids = Object.keys(JSON.parse(readFileSync(join(root, 'src', 'catalogue', 'photo-map.json'), 'utf8')));
+  const count = ids.filter((id) => !HIDDEN_TEMPLATES.includes(id)).length;
+  // main's fixtures are rewritten with \d{3}; a count outside 100–999 would leave them stale.
+  if (count < 100 || count > 999) throw new Error(`catalogue count ${count} is outside the 3-digit range main's checks use`);
+  return count;
+}
 
 export function stageSite({ root, main, out, clean = true }) {
   const dist = join(root, 'dist');
@@ -27,6 +39,7 @@ export function stageSite({ root, main, out, clean = true }) {
   const checks = readdirSync(checksDir, { withFileTypes: true }).filter((item) => item.isFile())
     .map((item) => [item.name, readFileSync(join(checksDir, item.name))]);
 
+  const CATALOGUE_COUNT = catalogueCount(root);
   if (clean) rmSync(out, { recursive: true, force: true });
   cpSync(dist, out, { recursive: true });
   // main's bundle carries every photo; here photos load on demand (photo-loader), so the shim waits for all of them
@@ -59,9 +72,9 @@ export function stageSite({ root, main, out, clean = true }) {
       .replace(/\.\.\/assets\/build-[\w-]+\.js/g, '../assets/compat/build.js')
       .replace(/\.\.\/assets\/hooks-api-[\w-]+\.js/g, '../assets/compat/hooks-api.js');
     // Adapt the published fixtures to the current release while preserving the legacy fingerprint.
-    code = code.replaceAll(/All (?:26[4-9]|27[0-9]|28[0-9]|29[0-9]|300) templates/g, `All ${CATALOGUE_COUNT} templates`)
-      .replaceAll(/1–6 of (?:26[4-9]|27[0-9]|28[0-9]|29[0-9]|300)/g, `1–6 of ${CATALOGUE_COUNT}`)
-      .replaceAll(/\.size, (?:26[4-9]|27[0-9]|28[0-9]|29[0-9]|300)\)/g, `.size, ${CATALOGUE_COUNT})`);
+    code = code.replaceAll(/All \d{3} templates/g, `All ${CATALOGUE_COUNT} templates`)
+      .replaceAll(/1–6 of \d{3}/g, `1–6 of ${CATALOGUE_COUNT}`)
+      .replaceAll(/\.size, \d{3}\)/g, `.size, ${CATALOGUE_COUNT})`);
     if (name === 'release-smoke.mjs') {
       code = code.replace(
         /\['COURTYARD HOMES','LEASE LINE','FORMLINE QUARTER','SALE ROOM','DOCKFIELD'\]/,
