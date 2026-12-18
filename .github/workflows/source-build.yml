@@ -46,8 +46,8 @@ jobs:
           name: baddyy-web-dist
           path: dist
           retention-days: 14
+  # Runs on pull requests too: home transfer budget, storage/transfer and lazy photos in Chromium and WebKit.
   transfer-smoke:
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     needs: build
     timeout-minutes: 40
@@ -162,3 +162,36 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
           BADDYY_BROWSER: ${{ matrix.browser }}
           BADDYY_STANDALONE: ${{ matrix.standalone }}
+  # Fast PR gate: main's release-smoke (shell, catalogue count, search, storage, export) in Chromium and WebKit.
+  # The full main-checks matrix above stays push-only.
+  pr-release-smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    needs: build
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    name: PR release-smoke · ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: .main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: baddyy-web-dist
+          path: dist
+      - run: npm install --prefix .e2e/playwright --no-package-lock playwright@1.56.1
+      - run: .e2e/playwright/node_modules/.bin/playwright install --with-deps ${{ matrix.browser }}
+      - run: node scripts/run-main-checks.mjs .main release-smoke
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+          BADDYY_BROWSER: ${{ matrix.browser }}
