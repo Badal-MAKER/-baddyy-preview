@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useState } from 'react';
 import * as jsxRuntime from 'react/jsx-runtime';
-import { AiClient, AiError, generateSiteFromBrief } from '../ai';
+import { AiClient, AiError } from '../ai/client';
 import { PLANS } from '../billing';
 import { blankTemplate, emptyCanvas, TEMPLATES, type TemplateInfo } from '../core';
 import { BaddyyCatalogue, useCatalogueRoute } from '../workspace/catalogue-view.js';
@@ -134,6 +134,7 @@ function AiBrief({ onClose }: { onClose: () => void }) {
         <Button disabled={busy || brief.trim().length < 20 || !ai.model} onClick={async () => {
           setBusy(true); setError('');
           try {
+            const { generateSiteFromBrief } = await import('../ai/tasks');
             const site = await generateSiteFromBrief(new AiClient(ai, getState().platform!.http), brief, { locale: lang === 'ru' ? 'ru' : 'en', locales: lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'] });
             if (await createProject(site)) onClose();
           } catch (e) { setError(e instanceof AiError ? e.hint(lang) : (e as Error).message); } finally { setBusy(false); }

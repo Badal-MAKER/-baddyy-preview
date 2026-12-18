@@ -52,13 +52,15 @@ try {
   step('home');
   // 1. Главная: без фото шаблонов, размер передачи в бюджете.
   const home = await browser.newPage({ locale: 'en-US' });
-  const photos = []; let bytes = 0; const sizes = [];
+  const photos = []; const retired = []; let bytes = 0; const sizes = [];
   home.on('response', async (response) => {
     if (response.url().includes('/assets/photos/')) photos.push(response.url());
     const body = await response.body().catch(() => null);
     // Текст хостинг отдаёт в gzip (GitHub Pages, Vercel); изображения — как есть.
     if (body) {
-      const size = /^(text|application\/(javascript|json|manifest))/.test(response.headers()['content-type'] ?? '') ? gzipSync(body).length : body.length;
+      const type = response.headers()['content-type'] ?? '';
+      if (type.includes('javascript') && body.includes('Ashvale Half Marathon')) retired.push(response.url());
+      const size = /^(text|application\/(javascript|json|manifest))/.test(type) ? gzipSync(body).length : body.length;
       bytes += size; sizes.push([size, response.url().replace(/^https?:\/\/[^/]+/, '')]);
     }
   });
@@ -67,6 +69,7 @@ try {
   await home.getByRole('button', { name: /^All \d+ templates$/ }).waitFor();
   await home.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
   assert.deepEqual(photos, [], 'home page must not load template photos');
+  assert.deepEqual(retired, [], 'home page must not load retired template builders');
   console.log(`Home: ${(bytes / 1e6).toFixed(2)} MB transferred (text gzip), 0 template photos`);
   const core = (await readdir(join(root, 'assets'))).find((name) => /^core-[\w-]+\.js$/.test(name));
   const templates = JSON.parse(await readFile(new URL('../src/catalogue/photo-map.json', import.meta.url), 'utf8'));
