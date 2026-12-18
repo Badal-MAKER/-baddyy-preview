@@ -21,9 +21,10 @@ export interface Lead { id: string; form: string; data: Record<string, string>; 
  */
 const LEADS = 'leads.json';
 const ARCHIVE = /^leads-archive-[\w-]+\.json$/;
+/** WB_LEADS_ACTIVE_MAX: a whole number ≥ 10 (smaller values would archive almost every lead); otherwise 25,000. */
 export function leadsActiveMax(): number {
   const n = Number(process.env.WB_LEADS_ACTIVE_MAX);
-  return Number.isInteger(n) && n > 1 ? n : 25_000;
+  return Number.isSafeInteger(n) && n >= 10 ? n : 25_000;
 }
 async function archiveNames(): Promise<string[]> {
   const names = await fs.readdir(DATA_DIR).catch((e: NodeJS.ErrnoException) => { if (e.code === 'ENOENT') return [] as string[]; throw e; });

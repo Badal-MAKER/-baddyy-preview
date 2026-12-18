@@ -100,6 +100,12 @@ describe('Next.js lead archive (1C)', () => {
     expect(leads.leadsActiveMax()).toBe(25_000);
   });
 
+  it.each(['0', '-5', 'NaN', '1.5', '1', '2', '9', '1e400'])('falls back to 25,000 for an invalid or too small WB_LEADS_ACTIVE_MAX=%s', (value) => {
+    // Below 10 every overflow would write an archive file for almost every lead.
+    vi.stubEnv('WB_LEADS_ACTIVE_MAX', value);
+    expect(leads.leadsActiveMax()).toBe(25_000);
+  });
+
   it('moves the oldest leads to an archive on overflow without losing or duplicating any lead', async () => {
     const before = await seed(10);
     expect(await (await post(request('new-key-0001'))).json()).toEqual({ ok: true });
