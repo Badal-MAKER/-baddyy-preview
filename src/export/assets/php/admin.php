@@ -211,8 +211,33 @@ if ($user && $method === 'POST') {
       if ($isAdmin && post('action') === 'apply') { $b = wb_catalogue_apply(); wb_log($user['login'], 'catalogue apply', $b); $_SESSION['flash'] = $L === 'ru' ? 'Новая версия каталога применена. Резервная копия: ' . $b : 'The new catalogue version is applied. Backup: ' . $b; }
       redirect('p=dashboard');
     case 'backups':
-      if (post('action') === 'create') { wb_backup('manual'); wb_log($user['login'], 'backup', 'manual'); $_SESSION['flash'] = 'Backup created.'; }
-      if (post('action') === 'restore') { $ok = wb_restore(post('name')); wb_log($user['login'], 'restore', post('name')); $_SESSION['flash'] = $ok ? 'Restored. The previous state was backed up first.' : 'Backup not found.'; }
+      if (post('action') === 'create') {
+        try { wb_backup('manual'); }
+        catch (Throwable $e) {
+          error_log('Backup failed: ' . $e->getMessage());
+          $_SESSION['flash'] = 'Backup failed: ' . ($e instanceof RuntimeException && !($e instanceof PDOException) ? $e->getMessage() : 'Check server logs.');
+          redirect('p=backups');
+        }
+        wb_log($user['login'], 'backup', 'manual'); $_SESSION['flash'] = 'Backup created.';
+      }
+      if (post('action') === 'restore') {
+        try {
+          $ok = wb_restore(post('name'), $cleanupFailed);
+          $_SESSION['flash'] = $ok ? 'Restored. The previous state was backed up first.' : 'Backup not found.';
+          if ($ok && $cleanupFailed) $_SESSION['flash'] .= ' SQLite connection cleanup failed. Check the server logs before taking further action.';
+        } catch (Throwable $e) {
+          error_log('Backup restore failed: ' . $e->getMessage());
+          $_SESSION['flash'] = 'Restore failed: ' . ($e instanceof RuntimeException && !($e instanceof PDOException) ? $e->getMessage() : 'Check backup integrity and server logs.');
+          redirect('p=backups');
+        }
+        if ($ok) {
+          try { wb_log($user['login'], 'restore', post('name')); }
+          catch (Throwable $e) {
+            error_log('Restored but audit log failed: ' . $e->getMessage());
+            $_SESSION['flash'] .= ' The audit log could not be written.';
+          }
+        }
+      }
       redirect('p=backups');
   }
 }
@@ -434,6 +459,11 @@ switch ($page) {
 
   case 'backups':
     layout_start(tr('backups'));
+    if (wb_store() instanceof WbSqliteStore) {
+      $diag = wb_sqlite_diagnostics(wb_sqlite_connection(wb_store()->file(), true));
+      echo '<p class="muted">SQLite ' . wb_e($diag['version']) . ' — ' . wb_e($diag['sourceId']) . '</p>';
+      if ($diag['warning'] !== '') echo '<p role="status">' . wb_e($diag['warning']) . '</p>';
+    }
     echo '<form method="post" action="?p=backups">' . csrf_field() . '<button name="action" value="create">' . tr('create_backup') . '</button></form><p class="muted">A backup is made automatically before every change; the newest ' . (int)wb_config('backupsKeep', 20) . ' are kept.</p><table><tr><th>File</th><th></th></tr>';
     foreach (wb_backups() as $b) echo '<tr><td>' . wb_e($b) . '</td><td><form method="post" action="?p=backups" class="inline" data-confirm="Restore this backup?">' . csrf_field() . '<input type="hidden" name="name" value="' . wb_e($b) . '"><button name="action" value="restore" style="margin:0">' . tr('restore') . '</button></form></td></tr>';
     echo '</table>';
