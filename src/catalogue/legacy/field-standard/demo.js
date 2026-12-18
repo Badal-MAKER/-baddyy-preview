@@ -8,7 +8,8 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
   // Русская версия: свои статические страницы (field-standard/ru/…) и переведённые названия в списке страниц.
   const ruStore=lang==='ru'&&!store;
   const {pages=ruStore?fieldPages.map(([path,title,description,...rest])=>[path,ru(title),ru(description),...rest]):fieldPages,
-    id=ruStore?'field-standard/ru':'field-standard',name='FIELD STANDARD'}=store||{};
+    id=ruStore?'field-standard/ru':'field-standard',name='FIELD STANDARD',hashRoutes=false}=store||{};
+  const framePath=path=>'./'+id+'/'+(hashRoutes?'#/'+(path||'home'):(path?path+'/':''));
   const widthOptions=[390,768,storePreviewWidth];
   const [width,setWidth]=runtime.useState(()=>matchMedia('(max-width: 767px)').matches?390:storePreviewWidth);
   const dialog=runtime.useRef(null);
@@ -31,9 +32,20 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
     'size-guide':['Compare your measurements','Сравните свои мерки'],
   }).map(([view,[en,ru]])=>[view,lang==='ru'?ru:en]));
   const onFrameLoad=event=>{
-    keepFrameOutOfHistory(event.currentTarget);
+    keepFrameOutOfHistory(event.currentTarget, hashRoutes);
     try {
-      const path=event.currentTarget.contentWindow.location.pathname;
+      const win=event.currentTarget.contentWindow;
+      if (hashRoutes) {
+        const readHash=()=>{
+          const route=win.location.hash.match(/^#\/([^/?]+)/)?.[1];
+          if (!route || route==='home') setVisible('');
+          else if (pages.some(([path])=>path===route)) setVisible(route);
+        };
+        readHash();
+        win.addEventListener('hashchange',readHash);
+        return;
+      }
+      const path=win.location.pathname;
       const part=path.split('/'+id+'/')[1]||'';
       setVisible((id==='prism-beauty'?part.replace(/^ru(?:\/|$)/,''):part).replace(/(?:index\.html)?\/$|index\.html$/,''));
     } catch {}
@@ -55,7 +67,7 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
   const changePage=event=>{
     const next=event.currentTarget.value;
     setVisible(next);
-    iframe.current.contentWindow.location.replace(new URL('./'+id+'/'+(next?next+'/':''),document.baseURI).href);
+    iframe.current.contentWindow.location.replace(new URL(framePath(next),document.baseURI).href);
   };
   return hs('dialog',{ref:dialog,'aria-label':t('Demo: ','Демо: ')+name,className:'baddyy-workspace-dialog baddyy-field-demo',
     onCancel:event=>{event.preventDefault();onClose();},
@@ -75,7 +87,7 @@ export function FieldStandardDemo({runtime,jsx,lang,initialPage,onClose,onUse,st
       h('div',{ref:stage,className:'baddyy-field-demo-stage',children:
         h('div',{className:'baddyy-field-demo-viewport',style:{width:Math.min(bounds.width,width),height:bounds.height},
           children:h('iframe',{ref:iframe,title:t('Template demo','Демо шаблона'),
-            src:'./'+id+'/'+(slug?slug+'/':''),onLoad:onFrameLoad,
+            src:framePath(slug),onLoad:onFrameLoad,
             style:{width,height:Math.ceil(bounds.height/scale),transform:'scale('+scale+')'}})})}),
       hs('footer',{className:'baddyy-field-demo-footer',children:[
         hs('p',{children:[h('strong',{children:screenTitle+' · '}),screenDescription,' ',actions[view]?actions[view]+'.':'',tip?' '+tip:'']}),

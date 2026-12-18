@@ -140,6 +140,32 @@ try {
   await dialog.waitFor({ state: 'hidden' });
   await templatePage.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'View demo: MERIDIAN COMMODITIES');
   assert.equal(new URL(templatePage.url()).searchParams.get('q'), 'meridian commodities');
+  await templatePage.goto(base + '?view=templates&niche=events&q=SOIR%C3%89E');
+  const soiree = templatePage.locator('.baddyy-template-card').filter({
+    has: templatePage.getByRole('heading', {name:'SOIRÉE // ATELIER', exact:true}),
+  });
+  await soiree.getByRole('img', {name:'Homepage preview of SOIRÉE // ATELIER', exact:true}).evaluate(image => image.decode());
+  await templatePage.goto(base + '?view=templates&niche=b2b&q=ARCLINE');
+  const arcline = templatePage.locator('.baddyy-template-card').filter({
+    has: templatePage.getByRole('heading', {name:/ARCLINE/i}),
+  });
+  await arcline.getByText('13 pages', {exact:true}).waitFor();
+  await arcline.getByRole('button', {name:/View demo:/}).click();
+  const arclineDemo = templatePage.getByRole('dialog', {name:/Demo: ARCLINE/i});
+  const arclinePages = arclineDemo.getByLabel('Preview page');
+  const arclineFrame = arclineDemo.frameLocator('iframe');
+  assert.equal(await arclinePages.locator('option').count(), 13);
+  await arclineFrame.locator('.view').waitFor();
+  const arclineHistory = await templatePage.evaluate(() => history.length);
+  await arclinePages.selectOption('products');
+  await arclineFrame.getByRole('heading', {name:'Wire & cable', exact:true}).waitFor();
+  await arclinePages.selectOption('tools');
+  await arclineFrame.getByRole('heading', {name:'Engineering calculators', exact:true}).waitFor();
+  await arclineDemo.getByRole('button', {name:'Desktop 1280', exact:true}).click();
+  await arclineFrame.locator('nav.nav').getByRole('link', {name:'Catalogue', exact:true}).click();
+  await arclineFrame.getByRole('heading', {name:'Wire & cable', exact:true}).waitFor();
+  await arclinePages.locator('option[value="products"]:checked').waitFor({state:'attached'});
+  assert.equal(await templatePage.evaluate(() => history.length), arclineHistory);
   await templatePage.goto(base + '?view=templates&niche=ecommerce&q=SPRINT');
   assert.equal(await templatePage.getByRole('searchbox', { name: 'Search' }).inputValue(), 'SPRINT');
   await templatePage.getByRole('button', {name: 'Use template: SPRINT', exact: true}).click();

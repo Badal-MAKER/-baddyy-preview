@@ -7,9 +7,49 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } 
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+// @ts-expect-error The repository provides jsdom without its optional type package.
+import { JSDOM, VirtualConsole } from 'jsdom';
 import { englishStrings } from '../scripts/ru-leftovers.mjs';
+// @ts-expect-error The catalogue metadata is a plain JavaScript module.
+import { previewMetadata } from '../src/workspace/preview-metadata.js';
 
 const root = join(import.meta.dirname, '..');
+
+it('counts the same 13 ARCLINE demo routes as its manifest and kit', () => {
+  const manifest = JSON.parse(readFileSync(join(root, 'public/arcline/manifest.json'), 'utf8'));
+  const kit = JSON.parse(readFileSync(join(root, 'src/catalogue/estates/arcline/kit.json'), 'utf8'));
+  expect(manifest.pages.map(({id, hash}: {id:string; hash:string}) => [id, hash]))
+    .toEqual(kit.pages.map(({id}: {id:string}) => [id, '#/' + id]));
+  expect(previewMetadata.arcline.pages).toBe(manifest.pages.length);
+  expect(previewMetadata.arcline.pages).toBe(13);
+});
+
+it.each([['index.html', 'en'], ['ru/index.html', 'ru']])('keeps the AZULEJO MAR gallery image unset until opened (%s)', (path, lang) => {
+  const dom = new JSDOM(readFileSync(join(root, 'public/azulejo-mar', path), 'utf8'), {
+    url: 'https://example.test/azulejo-mar/' + path,
+    runScripts: 'dangerously',
+    virtualConsole: new VirtualConsole(),
+    beforeParse(window: Window & typeof globalThis) {
+      window.scrollTo = () => {};
+      window.matchMedia = () => ({ matches: false }) as MediaQueryList;
+      window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof IntersectionObserver;
+    },
+  });
+  try {
+    const document: Document = dom.window.document;
+    const image = document.querySelector('[data-lb-img]');
+    expect(document.documentElement.lang).toBe(lang);
+    expect(image).not.toBeNull();
+    expect(image?.getAttribute('src')).toBeNull();
+    const photo = document.querySelector<HTMLButtonElement>('[data-gallery] [data-gi="0"]');
+    expect(photo).not.toBeNull();
+    photo!.click();
+    expect(image?.getAttribute('src')).toMatch(/images\/.*\.webp$/);
+  } finally {
+    dom.window.close();
+  }
+});
+
 const STORES: Record<string, string[]> = {
   sprint: [],
   forgefield: ['FORGEFIELD', 'Forgefield', 'SKU', 'demo', 'FF'],
