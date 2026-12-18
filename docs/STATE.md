@@ -3,7 +3,7 @@
 > Живой GitHub (`git log`, PR, CI) главнее этого текста. При расхождении верь GitHub и обнови этот файл.
 > Протокол работы — `AGENTS.md` / `CLAUDE.md`. Стратегия и правила владельца — `docs/HANDOVER.md` (его раздел 7 архивный).
 
-**Обновлено:** 2026-12-18 19:20 UTC — Claude Code (облачная сессия)
+**Обновлено:** 2026-12-18 19:40 UTC — Claude Code (облачная сессия)
 
 **Статус:** Этап 1 закрыт по коду и CI (source 18/18). 1C-архив реализован в ветке `fix/1c-leads-archive`, ЖДЁТ решения владельца по golden (Next 262×5 файлов). Открыты: проверка SQLite WAL-reset, этапы 2–7.
 
@@ -32,7 +32,7 @@
 - Предыдущий: Run #246 на `9fe0609…` (после PR #61) — 18/18: https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50346675941
 
 ## Открытые PR и ветки
-- **#54** — не трогать.
+- **#54** — ЗАКРЫТ без merge 2026-12-18 (владелец): «Superseded by PR #59 (localized alt) and PR #60 (home budget reduced to 1.60/1.49 MB without raising HOME_BUDGET).» Ветка `feat/pr54-budget-and-card-alt` сохранена (`e779641…`).
 - Ветка **`fix/1c-leads-archive`** (без PR — стоп на golden), см. блок эстафеты.
 
 ## Открытые хвосты
