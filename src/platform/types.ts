@@ -15,11 +15,14 @@ export interface ProjectMeta { id: string; name: string; templateId: string; upd
 export interface ProjectWriteResult { status: 'saved' | 'missing' | 'conflict' | 'limit'; projects: ProjectMeta[] }
 export interface ProjectStore {
   listProjects(): Promise<ProjectMeta[]>;
+  loadProject(id: string): Promise<{body: string | null; snapshots: string | null}>;
   createProject(id: string, changes: {body:string; record:ProjectMeta; limit:number}): Promise<ProjectWriteResult>;
-  saveProject(id: string, changes: {body:string; expectedBody:string; record:Partial<ProjectMeta>; snapshots?:string}): Promise<ProjectWriteResult>;
+  saveProject(id: string, changes: {body:string; expectedBody:string; record:Partial<ProjectMeta>; snapshotUpdate?: ProjectSnapshotUpdate}): Promise<ProjectWriteResult>;
   deleteProject(id: string): Promise<ProjectWriteResult>;
-  saveSnapshots(id: string, snapshots: string): Promise<ProjectWriteResult>;
+  saveSnapshots(id: string, expectedBody: string, update: ProjectSnapshotUpdate): Promise<ProjectWriteResult>;
 }
+
+export interface ProjectSnapshotUpdate { snapshots: string; expectedSnapshots: string | null }
 
 export interface KeyValueStore {
   get(key: string): Promise<string | null>;

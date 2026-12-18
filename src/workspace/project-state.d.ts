@@ -10,6 +10,6 @@ export function readProjectState(site: Site, mode: string): ProjectState;
 export function materializeProjectState(state: ProjectState, id?: string): Site;
 export function restoreProjectState(state: ProjectState, current: Site): Site;
 export function applyLegacyDefaults<T>(data: unknown, validated: T): T;
-export function readProjectRecord(json: string, id: string, legacyMode: string): { site: Site; mode: 'pro' | 'beginner' };
+export function readProjectRecord(json: string, id: string, legacyMode: string | (() => string)): { site: Site; mode: 'pro' | 'beginner' };
 export function writeProjectRecord(state: ProjectState): string;
 export function showProjectData(state: ProjectState, lang: string, save: (data: unknown) => Promise<void>): void;
