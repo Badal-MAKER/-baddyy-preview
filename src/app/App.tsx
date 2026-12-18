@@ -4,7 +4,7 @@ import { LicenseScreen } from './License';
 import { Paywall } from './Paywall';
 import { Projects } from './Projects';
 import { pageDoc } from './TemplatePreview';
-import { boot, closeProject, readOnlyProject, useApp } from './store';
+import { boot, closeProject, downloadRecoveryCopy, readOnlyProject, useApp } from './store';
 
 /** Splash → projects → editor. Paywall and licence screen are global overlays. */
 export function App() {
@@ -12,8 +12,18 @@ export function App() {
   const readOnly = useApp((s) => !!s.site && readOnlyProject(s.site.id, s));
   const screen = useApp((s) => s.screen);
   const toast = useApp((s) => s.toast);
+  const dirty = useApp((s) => !!s.site && (s.saving === 'saving' || s.saving === 'error'));
   const [error, setError] = useState('');
   useEffect(() => { boot().catch((e: Error) => setError(e.message)); }, []);
+  useEffect(() => {
+    if (!dirty) return;
+    const confirmLeave = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', confirmLeave);
+    return () => window.removeEventListener('beforeunload', confirmLeave);
+  }, [dirty]);
   if (!ready) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center bg-[#0B0B1A] text-white" role="status">
@@ -36,10 +46,12 @@ export function App() {
 function ReadOnlyProject() {
   const site = useApp((s) => s.site)!;
   const ru = useApp((s) => s.lang === 'ru');
+  const unsaved = useApp((s) => s.saving === 'saving' || s.saving === 'error');
   const [page, setPage] = useState(0);
   return <main>
     <header className="flex flex-wrap items-center gap-4 p-4">
       <button onClick={() => void closeProject()}>{ru ? 'К проектам' : 'Back to projects'}</button>
+      {unsaved ? <button onClick={() => void downloadRecoveryCopy()}>{ru ? 'Скачать несохранённую копию' : 'Download recovery copy'}</button> : null}
       <strong>{site.meta.name} · {ru ? 'Только чтение' : 'Read only'}</strong>
       <select aria-label={ru ? 'Страница' : 'Page'} value={page} onChange={e => setPage(Number(e.target.value))}>
         {site.pages.map((item, i) => <option key={item.id} value={i}>{item.slug || '/'}</option>)}

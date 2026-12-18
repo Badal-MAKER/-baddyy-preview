@@ -51,8 +51,8 @@ function mountTools(nav) {
     button.dataset.toolLabel = label;
     return button;
   };
-  const go = catalogue => {
-    closeProject();
+  const go = async catalogue => {
+    if (!await closeProject()) return;
     const destination = new URL(location.href);
     destination.search = catalogue ? catalogueSearch() : '';
     destination.hash = '';

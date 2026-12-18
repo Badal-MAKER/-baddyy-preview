@@ -4,7 +4,7 @@ import { addPage, addSection, duplicatePage, isDemo, movePage, SECTIONS, SECTION
 import { Canvas } from './Canvas';
 import { Inspector } from './Inspector';
 import { AiPanel, DataPanel, ExportPanel, PublishPanel, QaPanel, SeoPanel, SettingsPanel, ThemePanel } from './Panels';
-import { canRedo, canUndo, closeProject, flushSave, getState, goFlexible, redo, select, setDevice, setLocale, setMode, setPage, setPanel, undo, update, useApp, type Panel } from './store';
+import { canRedo, canUndo, closeProject, downloadRecoveryCopy, flushSave, getState, goFlexible, redo, select, setDevice, setLocale, setMode, setPage, setPanel, undo, update, useApp, type Panel } from './store';
 import { Badge, Button, Modal, cls } from './ui';
 import { PageDialogs, type PageDialog } from './PageDialogs';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
@@ -121,6 +121,7 @@ export function Editor() {
   const locale = useApp((s) => s.locale);
   const lang = useApp((s) => s.lang);
   const saving = useApp((s) => s.saving);
+  const saveError = useApp((s) => s.saveError);
   const pageId = useApp((s) => s.pageId);
   const [mobileTab, setMobileTab] = useState<'canvas' | 'structure' | 'panel'>('canvas');
   // Phones: settings open in a sheet under a live strip of the site, so every change is seen at once.
@@ -155,7 +156,11 @@ export function Editor() {
         <Button size="sm" variant="ghost" onClick={closeProject} aria-label={T('К проектам', 'Projects')}>←</Button>
         <p className={cls('max-w-[40vw] truncate text-sm font-semibold', sheet && 'max-md:max-w-[28vw]')}>{site.meta.name}</p>
         {saving === 'error'
-          ? <Button size="sm" variant="danger" onClick={() => void flushSave()} title={T('Изменения остаются в редакторе. Повторите сохранение.', 'Your changes stay in the editor. Retry saving.')}>{T('Не сохранено — повторить', 'Not saved — retry')}</Button>
+          ? <>
+              <Button size="sm" variant="danger" onClick={() => void flushSave()}>{T('Не сохранено — повторить', 'Not saved — retry')}</Button>
+              <Button size="sm" variant="secondary" onClick={() => void downloadRecoveryCopy()}>{T('Скачать несохранённую копию', 'Download recovery copy')}</Button>
+              <span role="alert" className="text-xs text-amber-300">{saveError}</span>
+            </>
           : <Badge tone="slate"><span role="status" aria-live="polite">{saving === 'saving' ? T('сохранение…', 'saving…') : T('сохранено', 'saved')}</span></Badge>}
         <span className="flex-1" />
         <span className="contents max-md:hidden"><ReadinessPill onOpen={() => { select(null); setPanel('inspector'); setMobileTab('panel'); }} /></span>

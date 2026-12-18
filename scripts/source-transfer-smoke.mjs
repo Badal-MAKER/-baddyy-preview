@@ -51,6 +51,13 @@ try {
   // Интерфейс main: дополнительные способы начать скрыты за «Other ways to start».
   await page.getByRole('button', { name: 'Other ways to start', exact: true }).click();
   await page.getByRole('button', { name: 'Starter skeleton' }).click();
+  await page.getByRole('button', { name: 'Project', exact: true }).click();
+  await page.evaluate(() => { window.rejectProjectWrites = true; });
+  await page.getByRole('textbox', { name: 'Site name' }).fill('Unsaved recovery test');
+  await page.getByRole('alert').filter({hasText:'Browser storage is full'}).waitFor();
+  const recovery = await download(page, () => page.getByRole('button', { name: 'Download recovery copy' }).click());
+  assert.match(recovery.name, /[.]recovery[.]json$/);
+  assert.equal(JSON.parse(recovery.bytes).projectState.contentData.meta.name, 'Unsaved recovery test');
   await page.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
   const saveJSON = page.getByRole('button', { name: 'Save site.json' });
   const saveZIP = page.getByRole('button', { name: 'Export ZIP', exact: true });
@@ -58,7 +65,6 @@ try {
   const unexpected = [];
   const observe = file => unexpected.push(file.suggestedFilename());
   page.on('download', observe);
-  await page.evaluate(() => { window.rejectProjectWrites = true; });
   await saveZIP.click();
   await page.getByText('Export stopped.', { exact: false }).waitFor();
   await saveJSON.click();

@@ -135,7 +135,8 @@ export function readProjectRecord(json, id, legacyMode) {
   }
   const source = {...record, id};
   const site = applyLegacyDefaults(source, checkedSite(source, 'Invalid legacy site'));
-  return {site, mode:legacyMode === 'pro' ? 'pro' : 'beginner'};
+  const mode = typeof legacyMode === 'function' ? legacyMode() : legacyMode;
+  return {site, mode:mode === 'pro' ? 'pro' : 'beginner'};
 }
 
 export function writeProjectRecord(projectState) {

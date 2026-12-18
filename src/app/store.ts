@@ -46,6 +46,7 @@ export interface AppState {
   notes: GuardNote[];
   snapshots: Snapshot[];
   saving: 'idle' | 'saving' | 'saved' | 'error';
+  saveError: string | null;
   ent: Entitlements;
   paywall: { open: boolean; feature?: Feature };
   licenseOpen: boolean;
@@ -55,7 +56,7 @@ export interface AppState {
 
 let state: AppState = {
   ready: false, catalogue: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], editableSelection: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
-  pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle',
+  pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle', saveError: null,
   ent: entitlementsFor(FREE_STATE), paywall: { open: false }, licenseOpen: false,
   ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null,
 };
@@ -63,7 +64,7 @@ const listeners = new Set<() => void>();
 let history: History | null = null;
 export let billing: BillingService | null = null;
 let notifyProjects = () => {};
-let projectSession: {id: string; body: string} | null = null;
+let projectSession: {id: string; body: string; snapshots: string | null} | null = null;
 let pendingWrites = Promise.resolve(false);
 
 /** Как `refreshProjects` в main: повторный вызов во время чтения ждёт то же чтение. */
@@ -272,23 +273,28 @@ export async function openProject(id: string) {
   await loadCatalogue();
   await pendingWrites;
   try {
-    const raw = await state.platform!.storage.get(KEY.project(id));
-    if (!raw) { toast('Project not found'); return; }
+    const {projectStore, storage} = state.platform!;
+    const stored = projectStore ? await projectStore.loadProject(id)
+      : {body: await storage.get(KEY.project(id)), snapshots: await storage.get(KEY.snaps(id))};
+    const raw = stored.body;
+    if (raw === null) { toast('Project not found'); return; }
     // Запись хранит шаблон и изменения; сайт пересобирается из шаблона, поэтому сначала его фото (шаг 4).
     await ensurePhotos(recordTemplateId(raw));
-    let legacyMode: Mode = state.mode;
-    try {
+    const record = readStoredProject(raw, id, () => {
       const choice = localStorage.getItem('baddyy-workspace-mode-v2:' + id);
-      if (choice === 'simple' || choice === 'pro') legacyMode = choice === 'pro' ? 'pro' : 'beginner';
-    } catch { /* storage optional */ }
-    let record: { site: EditableSite; mode: Mode };
-    try { record = readStoredProject(raw, id, legacyMode); } catch (error) { toast('Invalid project: ' + (error as Error).message); return; }
+      if (choice === 'simple' || choice === 'pro') return choice === 'pro' ? 'pro' : 'beginner';
+      return state.mode;
+    });
     const site = record.site;
-    const snaps = await state.platform!.storage.get(KEY.snaps(id));
+    const snapshots: unknown = stored.snapshots === null ? [] : JSON.parse(stored.snapshots);
+    if (!Array.isArray(snapshots) || snapshots.some(s => !s || typeof s.id !== 'string' ||
+      typeof s.at !== 'string' || typeof s.label !== 'string' || !s.site || s.site.id !== id)) {
+      throw new Error('Invalid project snapshots');
+    }
     lastSnapshot = 0;
-    projectSession = {id,body:raw};
+    projectSession = {id,body:raw,snapshots:stored.snapshots};
     history = new History(site);
-    set({ site, mode: record.mode, screen: 'editor', pageId: site.pages[0]!.id, sectionId: null, locale: site.meta.defaultLocale, snapshots: snaps ? (JSON.parse(snaps) as Snapshot[]) : [], notes: [], saving: 'saved' });
+    set({ site, mode: record.mode, screen: 'editor', pageId: site.pages[0]!.id, sectionId: null, locale: site.meta.defaultLocale, snapshots, notes: [], saving: 'saved', saveError:null });
   } catch (e) { toast((e as Error).message); }
 }
 
@@ -310,8 +316,9 @@ export async function deleteProject(id: string) {
 export async function duplicateProject(id: string) {
   await loadCatalogue();
   try {
-    const raw = await state.platform!.storage.get(KEY.project(id));
-    if (!raw) return;
+    const {projectStore, storage} = state.platform!;
+    const raw = projectStore ? (await projectStore.loadProject(id)).body : await storage.get(KEY.project(id));
+    if (raw === null) { toast('Project not found'); return; }
     await ensurePhotos(recordTemplateId(raw));
     const { site } = readStoredProject(raw, id, state.mode);
     await createProject({ ...site, meta: { ...site.meta, name: site.meta.name + ' (copy)' } });
@@ -319,12 +326,13 @@ export async function duplicateProject(id: string) {
 }
 
 export async function closeProject() {
-  if (state.site && !await flushSave() && !await workspaceDialog(state.lang === 'ru'
+  if (state.site && state.saving !== 'saved' && !await flushSave() && !await workspaceDialog(state.lang === 'ru'
     ? 'Запись не подтверждена. Выйти без сохранения последних изменений?'
-    : 'The write was not confirmed. Leave without saving the latest changes?')) return;
+    : 'The write was not confirmed. Leave without saving the latest changes?')) return false;
   projectSession = null;
   history = null;
-  set({ screen: 'projects', site: null, sectionId: null });
+  set({ screen: 'projects', site: null, sectionId: null, saving:'idle', saveError:null });
+  return true;
 }
 
 // ------------------------------------------------------------------ editing
@@ -332,52 +340,64 @@ export async function closeProject() {
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 let lastSnapshot = 0;
 
+function storageError(error: unknown) {
+  if (error instanceof Error && error.name === 'QuotaExceededError') {
+    return state.lang === 'ru'
+      ? 'Хранилище браузера переполнено. Скачайте копию изменений или освободите место и повторите сохранение.'
+      : 'Browser storage is full. Download a recovery copy or free space and retry saving.';
+  }
+  return error instanceof Error ? error.message : 'Project save failed';
+}
+
+function projectWriteError(status: string) {
+  const ru = state.lang === 'ru';
+  if (status === 'missing') return new Error(ru ? 'Проект удалён в другой вкладке.' : 'The project was deleted in another tab.');
+  if (status === 'conflict') return new Error(ru ? 'Проект или резервные копии изменены в другой вкладке.' : 'The project or its backups changed in another tab.');
+  return new Error(ru ? 'Не удалось сохранить проект.' : 'Project save failed');
+}
+
 function persist(site: Site): Promise<boolean> {
-  const platform = state.platform!;
+  const {platform, projectState} = state;
   const session = projectSession;
-  if (!session || session.id !== site.id || state.site !== site) return Promise.resolve(false);
-  const current = () => projectSession === session && state.site === site;
+  if (!platform || !projectState || !session || session.id !== site.id || state.site !== site) return Promise.resolve(false);
+  const current = () => projectSession === session && state.projectState === projectState;
   set({ saving: 'saving' });
   pendingWrites = pendingWrites.then(async () => {
     if (!current() || readOnlyProject(site.id)) return false;
     try {
-      const body = writeProjectRecord(current() ? state.projectState! : readProjectState(site, state.mode));
+      const body = writeProjectRecord(projectState);
       const now = Date.now();
-      const snapshots = current() && now - lastSnapshot > 5 * 60_000 ? addSnapshot(state.snapshots, site, 'auto', 30) : undefined;
+      const snapshots = now - lastSnapshot > 5 * 60_000 ? addSnapshot(state.snapshots, site, 'auto', 30) : undefined;
+      const snapshotBody = snapshots ? JSON.stringify(snapshots) : undefined;
       if (platform.projectStore) {
         const result = await platform.projectStore.saveProject(site.id,{
           body,expectedBody:session.body,record:{name:site.meta.name,updatedAt:site.meta.updatedAt},
-          snapshots:snapshots ? JSON.stringify(snapshots) : undefined,
+          snapshotUpdate:snapshotBody === undefined ? undefined : {snapshots:snapshotBody, expectedSnapshots:session.snapshots},
         });
         set({projects:result.projects,storageUnavailable:false});
-        if (result.status === 'missing') {
-          if (projectSession === session) {
-            projectSession = null; history = null;
-            set({screen:'projects',site:null,sectionId:null,notes:[],snapshots:[],saving:'idle'});
-            toast(state.lang === 'ru' ? 'Этот проект уже удалён.' : 'This project has already been deleted.');
-          }
-          return false;
-        }
-        if (result.status === 'conflict') throw new Error(state.lang === 'ru'
-          ? 'Проект изменён в другой вкладке. Откройте его заново.' : 'Project changed in another tab. Reopen it.');
-        if (result.status !== 'saved') throw new Error('Project save failed');
+        if (result.status !== 'saved') throw projectWriteError(result.status);
         notifyProjects();
       } else {
         if (await platform.storage.get(KEY.project(site.id)) !== session.body) throw new Error('Project changed on disk');
         await platform.storage.set(KEY.project(site.id),body);
         session.body = body;
-        if (snapshots) await platform.storage.set(KEY.snaps(site.id),JSON.stringify(snapshots)).catch(() => undefined);
+        if (snapshotBody !== undefined) await platform.storage.set(KEY.snaps(site.id),snapshotBody);
         await writeIndex(state.projects.map(x => x.id === site.id ? {...x,name:site.meta.name,updatedAt:site.meta.updatedAt} : x));
       }
       session.body = body;
+      if (snapshotBody !== undefined && projectSession === session) {
+        session.snapshots = snapshotBody;
+        lastSnapshot = now;
+        set({snapshots});
+      }
       if (!current()) return false;
-      if (snapshots) { lastSnapshot = now; set({snapshots}); }
-      set({saving:'saved'});
+      set({saving:'saved', saveError:null});
       return true;
     } catch (error) {
       if (current()) {
-        set({saving:'error'});
-        toast(error instanceof Error ? error.message : 'Project save failed');
+        const message = storageError(error);
+        set({saving:'error', saveError:message});
+        toast(message);
       }
       return false;
     }
@@ -391,15 +411,23 @@ export async function flushSave(): Promise<boolean> {
   return state.site ? persist(state.site) : false;
 }
 
+export async function downloadRecoveryCopy() {
+  const {site, projectState, platform} = state;
+  if (!site || !projectState || !platform) return;
+  try {
+    const name = (site.meta.name.replace(/[^\p{L}\p{N}-]+/gu, '-') || 'baddyy') + '.recovery.json';
+    await platform.saveFile(name, new TextEncoder().encode(writeProjectRecord(projectState)), 'application/json');
+  } catch (error) { toast(storageError(error)); }
+}
+
 export async function captureSavedExport() {
-  const {site,platform,lang} = state;
+  const {site,platform,lang,projectState} = state;
   const session = projectSession;
-  const changed = () => state.site !== site || projectSession !== session || state.saving !== 'saved';
+  const changed = () => state.projectState !== projectState || projectSession !== session || state.saving !== 'saved';
   const invalid = () => new Error(lang === 'ru' ? 'Экспорт остановлен. Сохраните актуальную версию проекта и повторите.'
     : 'Export stopped. Save the current project and try again.');
   if (!site || !platform || !session || !await flushSave() || changed()) throw invalid();
   const body = session.body;
-  const {projectState} = state;
   return {site, projectState, lang, async verify() {
     if (changed() || await platform.storage.get(KEY.project(site.id)) !== body || changed()) throw invalid();
   }};
@@ -434,24 +462,41 @@ export const canUndo = () => !!history?.canUndo;
 export const canRedo = () => !!history?.canRedo;
 
 export async function snapshotNow(label: string) {
-  if (!state.site || readOnlyProject(state.site.id)) return;
-  const snapshots = addSnapshot(state.snapshots, state.site, label, 30);
-  set({ snapshots });
   const { platform, site } = state;
-  const body = JSON.stringify(snapshots);
-  await (platform!.projectStore
-    ? platform!.projectStore.saveSnapshots(site!.id, body)
-    : platform!.storage.set(KEY.snaps(site!.id), body)).catch(() => undefined);
+  const session = projectSession;
+  if (!platform || !site || !session || readOnlyProject(site.id)) return false;
+  pendingWrites = pendingWrites.then(async () => {
+    if (state.site !== site || projectSession !== session || readOnlyProject(site.id)) return false;
+    try {
+      const snapshots = addSnapshot(state.snapshots, site, label, 30);
+      const body = JSON.stringify(snapshots);
+      if (platform.projectStore) {
+        const result = await platform.projectStore.saveSnapshots(site.id, session.body, {snapshots:body, expectedSnapshots:session.snapshots});
+        if (result.status !== 'saved') throw projectWriteError(result.status);
+      } else {
+        await platform.storage.set(KEY.snaps(site.id), body);
+      }
+      session.snapshots = body;
+      if (projectSession === session) set({snapshots});
+      return true;
+    } catch (error) {
+      if (projectSession === session) toast(storageError(error));
+      return false;
+    }
+  });
+  return pendingWrites;
 }
 
-export function rollback(id: string) {
+export async function rollback(id: string) {
+  const site = state.site;
   const s = restoreSnapshot(state.snapshots, id);
-  if (s) { void snapshotNow('before-rollback'); update(s, { guard: false }); toast(state.lang === 'ru' ? 'Откат выполнен' : 'Rolled back'); }
+  if (!s || !await snapshotNow('before-rollback') || state.site !== site) return;
+  update(s, { guard: false });
+  if (await flushSave()) toast(state.lang === 'ru' ? 'Откат выполнен' : 'Rolled back');
 }
 
 export function setMode(mode: Mode) {
-  void saveSettings({ mode });
-  // Switching modes never rewrites the project: only the warnings are recomputed.
+  void setPreferences({ mode });
   if (state.site) set({ notes: applyGuardrails(state.site, mode, { policy: 'safe' }).notes.filter((n) => n.level === 'warning') });
 }
 

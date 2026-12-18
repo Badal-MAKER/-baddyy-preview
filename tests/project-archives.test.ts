@@ -4,6 +4,7 @@ import { exportZip, unzipToMap, zipFiles } from '../src/export';
 import { readProjectArchive, verifyProjectExport } from '../src/export/archive-validation.js';
 import { readProjectRecord } from '../src/app/project-record';
 import { buildProjectTransfer, readProjectTransfer } from '../src/app/project-transfer';
+import { readProjectRecord as readStoredProject, readProjectState, writeProjectRecord } from '../src/workspace/project-state.js';
 
 describe('transfer archives', () => {
   const site = blankTemplate(['en']);
@@ -36,6 +37,12 @@ describe('transfer archives', () => {
     if (!restored.ok) throw new Error(JSON.stringify(restored.issues));
     expect(restored.site.id).toBe('stored-id');
     expect(restored.site.pages[0]!.sections[0]!.style).toMatchObject(style);
+  });
+  it('requires the legacy mode read only for projects without a stored mode', () => {
+    const unavailable = () => { throw new DOMException('Legacy settings unavailable', 'SecurityError'); };
+    expect(() => readStoredProject(serializeSite(site), site.id, unavailable)).toThrow('Legacy settings unavailable');
+    const record = writeProjectRecord(readProjectState(site, 'pro'));
+    expect(readStoredProject(record, site.id, unavailable).mode).toBe('pro');
   });
   it('preserves main and legacy snapshots in .baddyy.json and omits them from deployable ZIPs', async () => {
     const content = { name: 'Legacy example', color: '#1A5CFF', language: 'en', blocks: [

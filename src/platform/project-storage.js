@@ -100,8 +100,13 @@ export function createProjectStorage() {
   function withProjectIndex(store, read, work) {
     read(store.get(indexKey), value => {
       const projects = value === undefined ? [] : JSON.parse(value);
-      if (!Array.isArray(projects)) throw new Error('Invalid project index');
+      if (!Array.isArray(projects) || projects.some(project => typeof project?.id !== 'string' || !project.id)) {
+        throw new Error('Invalid project index');
+      }
       read(store.getAllKeys(), keys => {
+        if (value === undefined && keys.some(key => typeof key === 'string' && key.startsWith('project-'))) {
+          throw new Error('Project index is missing');
+        }
         const existing = new Set(keys);
         work(projects.filter(project => existing.has(projectKey(project.id))));
       });
@@ -133,16 +138,20 @@ export function createProjectStorage() {
               store.put(changes.body, projectKey(id));
               projects[index] = {...projects[index], ...changes.record};
             }
-            if (changes.snapshots !== undefined) store.put(changes.snapshots, snapshotsKey(id));
+            if (changes.snapshotUpdate) store.put(changes.snapshotUpdate.snapshots, snapshotsKey(id));
             store.put(JSON.stringify(projects), indexKey);
             finish({status:'saved', projects});
           };
-          if (operation === 'save' && Object.hasOwn(changes, 'expectedBody')) {
-            read(store.get(projectKey(id)), body => {
-              if (body !== changes.expectedBody) finish({status:'conflict', projects});
-              else apply();
-            });
-          } else apply();
+          read(store.get(projectKey(id)), body => {
+            if (body !== changes.expectedBody) {
+              finish({status:'conflict', projects});
+            } else if (changes.snapshotUpdate) {
+              read(store.get(snapshotsKey(id)), snapshots => {
+                if ((snapshots ?? null) !== changes.snapshotUpdate.expectedSnapshots) finish({status:'conflict', projects});
+                else apply();
+              });
+            } else apply();
+          });
           return;
         }
         store.put(JSON.stringify(projects), indexKey);
@@ -163,10 +172,15 @@ export function createProjectStorage() {
     listProjects: () => transaction('readonly', (store, read, finish) => {
       withProjectIndex(store, read, finish);
     }),
+    loadProject: id => transaction('readonly', (store, read, finish) => {
+      read(store.get(projectKey(id)), body => {
+        read(store.get(snapshotsKey(id)), snapshots => finish({body:body ?? null, snapshots:snapshots ?? null}));
+      });
+    }),
     createProject: (id, changes) => changeProject('create', id, changes),
     saveProject: (id, changes) => changeProject('save', id, changes),
     deleteProject: id => changeProject('delete', id),
-    saveSnapshots: (id, snapshots) => changeProject('snapshots', id, {snapshots}),
+    saveSnapshots: (id, expectedBody, snapshotUpdate) => changeProject('snapshots', id, {expectedBody, snapshotUpdate}),
   };
 }
 
