@@ -71,7 +71,8 @@ export async function POST(req: NextRequest) {
   let duplicate = false;
   await updateJson<Lead[]>('leads.json', [], (leads) => {
     if (seen(leads)) { duplicate = true; return leads; }
-    return [lead, ...leads].slice(0, 20000);
+    // Retain every accepted lead; retention/deletion must be an explicit owner decision.
+    return [lead, ...leads];
   });
   if (duplicate) return NextResponse.json({ ok: true, duplicate: true });
   await log('visitor', 'lead', form.id);
