@@ -57,7 +57,8 @@ function wrap(html, lang) {
 async function load(lang, runScripts) {
   const { doc, styles } = wrap(read(lang), lang);
   const dom = new JSDOM(doc, {
-    url: 'https://example.test/',
+    // --data-keys: page scripts that pick the language from `?lang=` (main-port copies) render in the run's language
+    url: flags.includes('--data-keys') ? `https://example.test/?lang=${lang}` : 'https://example.test/',
     runScripts: runScripts ? 'dangerously' : undefined,
     pretendToBeVisual: true,
     beforeParse(w) {
@@ -317,21 +318,26 @@ if (flags.includes('--data-keys')) {
   for (const lang of ['en', 'ru']) {
     const doc = run[lang].document;
     const collect = (r) => { for (const { el, text } of leaves(doc)) { if (el.closest('[data-lang],[data-lang-to],[data-action="language"],[data-action="lang"]')) continue; if (!seen[lang].has(text)) seen[lang].set(text, r); if (r === 'home') home[lang].push(text); } };
-    const nav = (r) => doc.querySelector(`#${id} [data-page="${r}"]`);
-    nav('home')?.click();
-    await new Promise((res) => setTimeout(res, 160));
+    // navigation of page-script routes: `data-page="<id>"` buttons, `data-route="<id>"` and `#/<id>` hash links
+    const routeOf = (e) => e.getAttribute('data-page') ?? e.getAttribute('data-route') ?? e.getAttribute('href')?.slice(2).split('/')[0];
+    const navEls = () => [...doc.querySelectorAll(`#${id} [data-page], #${id} [data-route], #${id} a[href^="#/"]`)];
+    const nav = async (r) => {
+      const el = navEls().find((e) => routeOf(e) === r);
+      if (el) el.click(); else run[lang].dom.window.location.hash = `#/${r}`;
+      await new Promise((res) => setTimeout(res, 160));
+    };
+    await nav('home');
     collect('home');
-    const rs = [...new Set([...doc.querySelectorAll(`#${id} [data-page]`)].map((e) => e.getAttribute('data-page')))].filter((r) => /^[\w-]+$/.test(r));
+    const rs = [...new Set(navEls().map(routeOf))].filter((r) => r && /^[\w-]+$/.test(r));
     for (const r of rs) {
       if (!dataRoutes.includes(r)) dataRoutes.push(r);
-      const label = [...doc.querySelectorAll(`#${id} nav [data-page="${r}"], #${id} [data-page="${r}"]`)].map((e) => norm(e.textContent)).find((t) => t && t.length < 40);
+      const label = navEls().filter((e) => routeOf(e) === r).sort((a, b) => Number(!!b.closest('nav')) - Number(!!a.closest('nav'))).map((e) => norm(e.textContent)).find((t) => t && t.length < 40);
       if (label) routeLabels[lang].set(r, label);
       if (r === 'home') continue;
-      nav(r)?.click();
-      await new Promise((res) => setTimeout(res, 160));
+      await nav(r);
       collect(r);
     }
-    nav('home')?.click();
+    await nav('home');
   }
   const pageTexts = { en: [...seen.en.keys()], ru: [...seen.ru.keys()] };
   const shown = (lang, v) => { const n = norm(v); if (!n) return null; if (seen[lang].has(n)) return seen[lang].get(n); const re = word(n); const hit = pageTexts[lang].find((t) => re.test(t)); return hit ? seen[lang].get(hit) : null; };

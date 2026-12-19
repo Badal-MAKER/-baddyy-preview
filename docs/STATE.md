@@ -131,3 +131,13 @@ Golden за Этапы 1–2 (только `tests/golden/live-export.json`, бе
 - `kit.json` (`build-kit-manifest.mjs solaris-riviera --stable-only --data-keys --write`): 89 текстов (82 пары + 7 нейтральных: бренд и 6 локаций), 1 фото (`data:FALLBACK`), 5 разделов, 6 цветов; 3 строки в `runtime.ts`.
 - Главная: 50/50 JS-текстов из ключей данных (у solaris нет чисел, собранных кодом).
 - Тест пилота обобщён: `tests/helpers/data-keys-suite.ts` (7 проверок на шаблон) + таблица `tests/main-port-data-keys-estates.test.ts` (aura-skyline, solaris-riviera). Экспорт solaris без правок HTML/PHP/Next = source `edebddf`.
+- Merge: PR #79 → `300ee77` (разрешение владельца).
+
+## Stage 3.2e — data keys: медицинская тройка (ветка `feat/3.2e-data-keys-medical`, 2026-12-19 UTC)
+- `kit.json` (генератор `--stable-only --data-keys --write`): lumin-dental 106 текстов, medcore-tech 98, solis-med 131; фото `data:images/{hero,service1,service2,space}/src` (у solis нет `service1`); разделы lumin home/treatments/calculator/booking, medcore home/catalog/specs/quote, solis home/diagnostics/checkups/doctors/booking; 9 цветов `--m-*`. По 3 строки в `runtime.ts`.
+- Механизм: пара `["X","X"]` (одинаковые EN/RU) теперь пара, а не две нейтральные строки; у фото-слота `…/src` соседние варианты (`small`, `large`, `mobile`, `webp`…) меняются вместе с ним — иначе на телефоне остаётся старое фото из `srcset`.
+- Генератор: разделы открываются и по `[data-route]` / `a[href^="#/"]`; язык страницы задаётся `?lang=` (медицинские шаблоны читают язык из URL).
+- Главная: lumin 97/97 (+1 единица после правки — текст с инлайн-разметкой), medcore 90/91 (`TECHNICAL STUDIO` — литерал в коде), solis 103/103. Экспорт без правок HTML/PHP/Next = source `edebddf` (дайджесты в `tests/main-port-data-keys-medical.test.ts`).
+- Тест манифеста «сломанная правка понижается до declared»: статических main-port копий больше нет (все 11 с адаптером), фикстура — любой шаблон без фото-слотов; проверки те же.
+- **Найден старый дефект (вне объёма, меняет golden):** медицинская тройка игнорирует `<html lang>` — RU-страница экспорта показывает EN (aura корректна). Исправление — отдельным PR после согласования списка golden-файлов.
+- Проверки: vitest 93 файла / 3457 passed / 6 skipped, typecheck/lint чистые (1 старое предупреждение), build OK, lazy-photos-smoke chromium — главная 1.60 MB.

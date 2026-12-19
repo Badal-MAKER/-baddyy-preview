@@ -1,0 +1,708 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "data:#lumin-dental-data/copy/home",
+   "page": "home",
+   "en": "Overview",
+   "ru": "Главная"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/catalog",
+   "page": "home",
+   "en": "Explore care",
+   "ru": "Диагностика"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/booking",
+   "page": "home",
+   "en": "Plan a visit",
+   "ru": "Запись"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/treatments",
+   "page": "home",
+   "en": "Treatments",
+   "ru": "Процедуры"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/calculator",
+   "page": "home",
+   "en": "Your smile plan",
+   "ru": "План улыбки"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/book",
+   "page": "home",
+   "en": "Plan your visit",
+   "ru": "Записаться на приём"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/bookShort",
+   "page": "home",
+   "en": "Book a visit",
+   "ru": "Записаться"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/viewAll",
+   "page": "home",
+   "en": "Explore all",
+   "ru": "Смотреть всё"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/minutes",
+   "page": "home",
+   "en": "min",
+   "ru": "мин"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/demo",
+   "page": "home",
+   "en": "DEMONSTRATION WEBSITE",
+   "ru": "ДЕМОНСТРАЦИОННЫЙ ШАБЛОН"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/demoNote",
+   "page": "home",
+   "en": "All people, availability, prices and credentials are fictional examples. No clinical advice, bookings or payments are provided.",
+   "ru": "Все специалисты, расписания, цены и квалификации — демонстрационные примеры. Сайт не даёт медицинских рекомендаций, не оформляет реальную запись и оплату."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/search",
+   "page": "treatments",
+   "en": "Search by name or reference",
+   "ru": "Поиск по названию или артикулу"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/department",
+   "page": "treatments",
+   "en": "Department",
+   "ru": "Направление"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/all",
+   "page": "treatments",
+   "en": "All departments",
+   "ru": "Все направления"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/sort",
+   "page": "treatments",
+   "en": "Sort by",
+   "ru": "Сортировка"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/reset",
+   "page": "treatments",
+   "en": "Reset filters",
+   "ru": "Сбросить фильтры"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/results",
+   "page": "treatments",
+   "en": "matching options",
+   "ru": "подходящих вариантов"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/preparation",
+   "page": "home",
+   "en": "Before your visit",
+   "ru": "Перед визитом"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/select",
+   "page": "home",
+   "en": "Select",
+   "ru": "Выбрать"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/variant",
+   "page": "treatments",
+   "en": "Configuration",
+   "ru": "Вариант"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/total",
+   "page": "calculator",
+   "en": "Estimated total",
+   "ru": "Расчётная стоимость"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/estimate",
+   "page": "home",
+   "en": "Illustrative estimate, subject to a specialist assessment.",
+   "ru": "Примерный расчёт. Итоговые условия определяются после консультации."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/name",
+   "page": "booking",
+   "en": "Full name",
+   "ru": "Имя и фамилия"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/email",
+   "page": "booking",
+   "en": "Email address",
+   "ru": "Электронная почта"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/phone",
+   "page": "booking",
+   "en": "Phone number",
+   "ru": "Номер телефона"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/notes",
+   "page": "booking",
+   "en": "Scheduling preferences (optional)",
+   "ru": "Пожелания по времени (необязательно)"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/privacy",
+   "page": "booking",
+   "en": "Please do not enter symptoms, medical records or other sensitive health information.",
+   "ru": "Не указывайте симптомы, медицинские документы и другие сведения о здоровье."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/date",
+   "page": "booking",
+   "en": "Preferred date",
+   "ru": "Желаемая дата"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/time",
+   "page": "booking",
+   "en": "Available demo time",
+   "ru": "Демонстрационное время"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/program",
+   "page": "calculator",
+   "en": "Selected service",
+   "ru": "Выбранная услуга"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/submit",
+   "page": "booking",
+   "en": "Confirm demo request",
+   "ru": "Подтвердить демо-заявку"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/consent",
+   "page": "booking",
+   "en": "I understand this is a local demonstration.",
+   "ru": "Я понимаю, что это локальная демонстрация."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/faq",
+   "page": "home",
+   "en": "A few things worth knowing",
+   "ru": "Ответы на важные вопросы"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/faqLabel",
+   "page": "home",
+   "en": "GOOD TO KNOW",
+   "ru": "ПОЛЕЗНО ЗНАТЬ"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/faq1",
+   "page": "home",
+   "en": "How does the demo request work?",
+   "ru": "Как работает демо-запись?"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/faq1a",
+   "page": "home",
+   "en": "Choose your service and preferred time. Your details stay in this window; no request is sent.",
+   "ru": "Выберите услугу и удобное время. Данные остаются в этом окне; заявка никуда не отправляется."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/faq2",
+   "page": "home",
+   "en": "Are the prices final?",
+   "ru": "Это окончательная стоимость?"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/faq2a",
+   "page": "home",
+   "en": "These are example prices for exploring the interface. A real provider would confirm scope and pricing.",
+   "ru": "Это примерные цены для изучения интерфейса. Реальный исполнитель подтверждает объём и стоимость отдельно."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/faq3",
+   "page": "home",
+   "en": "Can I change my selection?",
+   "ru": "Можно изменить выбор?"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/faq3a",
+   "page": "home",
+   "en": "Yes. Your selections remain available as you explore. Reopen the planner to adjust them.",
+   "ru": "Да. Выбор сохраняется при переходах. Откройте форму повторно, чтобы изменить параметры."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/address",
+   "page": "home",
+   "en": "12 Garden Avenue · demonstration address",
+   "ru": "Садовая аллея, 12 · демонстрационный адрес"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/contactTitle",
+   "page": "home",
+   "en": "A thoughtful next step.",
+   "ru": "Следующий шаг — без спешки."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/contactText",
+   "page": "home",
+   "en": "Explore your options, then choose a time that works for you.",
+   "ru": "Изучите возможности и выберите удобное время."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/hours",
+   "page": "booking",
+   "en": "08:00–21:00 · UTC+3",
+   "ru": "08:00–21:00 · UTC+3"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/quickTitle",
+   "page": "home",
+   "en": "Find your starting point",
+   "ru": "Найдите свой первый шаг"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/continue",
+   "page": "calculator",
+   "en": "Continue with this estimate",
+   "ru": "Продолжить с этим расчётом"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/plan",
+   "page": "calculator",
+   "en": "Selected plan",
+   "ru": "Выбранный план"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/materials",
+   "page": "calculator",
+   "en": "Material / tier",
+   "ru": "Материал / уровень"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/addons",
+   "page": "calculator",
+   "en": "Optional additions",
+   "ru": "Дополнительные опции"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/units",
+   "page": "home",
+   "en": "Teeth / stages",
+   "ru": "Зубов / этапов"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/months",
+   "page": "home",
+   "en": "Payment term, months",
+   "ru": "Срок оплаты, месяцев"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/monthly",
+   "page": "calculator",
+   "en": "Illustrative monthly payment",
+   "ru": "Примерный платёж в месяц"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/zeroInterest",
+   "page": "home",
+   "en": "0% INTEREST · DEMO TERMS",
+   "ru": "0% · ДЕМОНСТРАЦИОННЫЕ УСЛОВИЯ"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/noCredit",
+   "page": "calculator",
+   "en": "Simple total ÷ term illustration. No credit offer or agreement.",
+   "ru": "Иллюстрация: сумма ÷ срок. Не кредитное предложение и не договор."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/scan",
+   "page": "calculator",
+   "en": "Digital 3D scan",
+   "ru": "Цифровое 3D-сканирование"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/hygiene",
+   "page": "calculator",
+   "en": "Professional hygiene",
+   "ru": "Профессиональная гигиена"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/whitening",
+   "page": "calculator",
+   "en": "Studio whitening",
+   "ru": "Студийное отбеливание"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/availability",
+   "page": "home",
+   "en": "Example availability · not a live schedule",
+   "ru": "Пример доступности · не реальное расписание"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/eyebrow",
+   "page": "home",
+   "en": "DIGITAL DENTISTRY. A LIGHTER EXPERIENCE.",
+   "ru": "ЦИФРОВАЯ СТОМАТОЛОГИЯ. НОВОЕ ОЩУЩЕНИЕ."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/heroTitle",
+   "page": "home",
+   "en": "A little light.\nA whole new smile.",
+   "ru": "Больше света.\nБольше вашей улыбки."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/heroText",
+   "page": "home",
+   "en": "Digital precision meets a thoughtful, personal approach. Explore the possibilities before your first conversation.",
+   "ru": "Цифровая точность и внимательный персональный подход. Изучите возможности до первой консультации."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/heroCta",
+   "page": "home",
+   "en": "Design your smile plan",
+   "ru": "Собрать план улыбки"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/sectionTitle",
+   "page": "home",
+   "en": "Care, beautifully considered.",
+   "ru": "Эстетика начинается с внимания."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/sectionText",
+   "page": "home",
+   "en": "Explore materials, compare example estimates and bring your questions to a consultation.",
+   "ru": "Изучите материалы, сравните примерные расчёты и подготовьте вопросы для консультации."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/spaceTitle",
+   "page": "home",
+   "en": "A studio,\nnot a waiting room.",
+   "ru": "Студия,\nв которой спокойно."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/spaceText",
+   "page": "home",
+   "en": "Daylight, considered details and a quieter pace. A demonstration space designed around your comfort.",
+   "ru": "Дневной свет, продуманные детали и спокойный ритм. Демонстрационное пространство с вниманием к вашему комфорту."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/catalogTitle",
+   "page": "treatments",
+   "en": "Your smile. Your possibilities.",
+   "ru": "Ваша улыбка. Ваши возможности."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/calculatorTitle",
+   "page": "calculator",
+   "en": "Make your plan tangible.",
+   "ru": "План, который можно рассчитать."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/bookingTitle",
+   "page": "booking",
+   "en": "Let’s begin with a conversation.",
+   "ru": "Начнём со знакомства."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/stat1",
+   "page": "home",
+   "en": "3D",
+   "ru": "3D"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/stat1Label",
+   "page": "home",
+   "en": "digital approach",
+   "ru": "цифровой подход"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/stat2",
+   "page": "home",
+   "en": "0%",
+   "ru": "0%"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/stat2Label",
+   "page": "home",
+   "en": "illustrative instalments",
+   "ru": "пример рассрочки"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/stat3",
+   "page": "home",
+   "en": "Your pace",
+   "ru": "Ваш ритм"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/stat3Label",
+   "page": "home",
+   "en": "a considered consultation",
+   "ru": "внимательная консультация"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/compareAdd",
+   "page": "home",
+   "en": "Compare",
+   "ru": "Сравнить"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/journeyTitle",
+   "page": "home",
+   "en": "A clear next step. At your pace.",
+   "ru": "Понятный следующий шаг. В вашем ритме."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/journeyOne",
+   "page": "home",
+   "en": "Explore your options",
+   "ru": "Изучите варианты"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/journeyOneText",
+   "page": "home",
+   "en": "Browse the catalogue and compare the details that matter to you.",
+   "ru": "Посмотрите каталог и сравните важные для вас детали."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/journeyTwo",
+   "page": "home",
+   "en": "Make it yours",
+   "ru": "Настройте под себя"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/journeyTwoText",
+   "page": "home",
+   "en": "Explore the available plans and see how the total changes.",
+   "ru": "Выберите подходящий план и сразу увидите, как меняется итоговая стоимость."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/journeyThree",
+   "page": "home",
+   "en": "Take the next step",
+   "ru": "Перейдите к следующему шагу"
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/journeyThreeText",
+   "page": "home",
+   "en": "Review your selection and prepare your request in one place.",
+   "ru": "Проверьте выбранные варианты и подготовьте заявку в одном месте."
+  },
+  {
+   "k": "data:#lumin-dental-data/copy/backTop",
+   "page": "home",
+   "en": "Back to top",
+   "ru": "Наверх"
+  },
+  {
+   "k": "data:#lumin-dental-data/items/veneers/name",
+   "page": "home",
+   "en": "Ceramic veneers",
+   "ru": "Керамические виниры"
+  },
+  {
+   "k": "data:#lumin-dental-data/items/veneers/desc",
+   "page": "home",
+   "en": "Aesthetic planning with a choice of ceramic finish. Price per tooth.",
+   "ru": "Эстетическое планирование с выбором керамики. Цена за зуб."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/veneers/prep",
+   "page": "home",
+   "en": "A consultation is required before any treatment plan.",
+   "ru": "План лечения формируется после консультации."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/bonding/name",
+   "page": "treatments",
+   "en": "Aesthetic bonding",
+   "ru": "Эстетическая реставрация"
+  },
+  {
+   "k": "data:#lumin-dental-data/items/bonding/desc",
+   "page": "treatments",
+   "en": "A material-led approach to restoring visible surfaces. Price per tooth.",
+   "ru": "Выбор материала для эстетики видимых поверхностей. Цена за зуб."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/bonding/prep",
+   "page": "treatments",
+   "en": "The clinician confirms indications and the scope of care.",
+   "ru": "Врач уточнит показания и объём помощи."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/aligners/name",
+   "page": "home",
+   "en": "Clear aligner stages",
+   "ru": "Этапы лечения элайнерами"
+  },
+  {
+   "k": "data:#lumin-dental-data/items/aligners/desc",
+   "page": "home",
+   "en": "Explore an illustrative price per stage of a digital orthodontic plan.",
+   "ru": "Пример стоимости этапа цифрового ортодонтического плана."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/aligners/prep",
+   "page": "home",
+   "en": "Orthodontic assessment determines the number of stages.",
+   "ru": "Число этапов определяется после ортодонтической диагностики."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/retainer/name",
+   "page": "treatments",
+   "en": "Retention plan",
+   "ru": "Ретенционный этап"
+  },
+  {
+   "k": "data:#lumin-dental-data/items/retainer/desc",
+   "page": "treatments",
+   "en": "A demonstration estimate per appliance / stage.",
+   "ru": "Демонстрационный расчёт за аппарат / этап."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/retainer/prep",
+   "page": "treatments",
+   "en": "A clinician confirms individual suitability.",
+   "ru": "Специалист оценит индивидуальную применимость."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/cbct/name",
+   "page": "home",
+   "en": "3D CBCT imaging",
+   "ru": "3D КТ-диагностика"
+  },
+  {
+   "k": "data:#lumin-dental-data/items/cbct/desc",
+   "page": "home",
+   "en": "Digital imaging consultation; examination only when clinically indicated.",
+   "ru": "Цифровая диагностика; исследование проводится только по показаниям."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/cbct/prep",
+   "page": "home",
+   "en": "The clinician checks the need for the examination.",
+   "ru": "Необходимость исследования оценивает специалист."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/microscope/name",
+   "page": "treatments",
+   "en": "Microscope consultation",
+   "ru": "Консультация под микроскопом"
+  },
+  {
+   "k": "data:#lumin-dental-data/items/microscope/desc",
+   "page": "treatments",
+   "en": "A focused visual assessment with magnification.",
+   "ru": "Прицельный осмотр с оптическим увеличением."
+  },
+  {
+   "k": "data:#lumin-dental-data/items/microscope/prep",
+   "page": "treatments",
+   "en": "Bring previous dental reports if available.",
+   "ru": "При наличии возьмите предыдущие стоматологические заключения."
+  },
+  {
+   "k": "data:#lumin-dental-data/brand",
+   "page": "home",
+   "en": "LUMIN DENTAL",
+   "ru": "LUMIN DENTAL"
+  },
+  {
+   "k": "data:#lumin-dental-data/categories/aesthetic",
+   "page": "home",
+   "en": "Veneers & aesthetics",
+   "ru": "Виниры и эстетика"
+  },
+  {
+   "k": "data:#lumin-dental-data/categories/ortho",
+   "page": "home",
+   "en": "Aligners & orthodontics",
+   "ru": "Элайнеры и ортодонтия"
+  },
+  {
+   "k": "data:#lumin-dental-data/categories/digital",
+   "page": "home",
+   "en": "3D imaging & microscopy",
+   "ru": "3D КТ и микроскоп"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "data:#lumin-dental-data/images/hero/src",
+  "data:#lumin-dental-data/images/service1/src",
+  "data:#lumin-dental-data/images/service2/src",
+  "data:#lumin-dental-data/images/space/src"
+ ],
+ "colors": [
+  {
+   "var": "--m-bg",
+   "value": "#F8FAFC"
+  },
+  {
+   "var": "--m-surface",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--m-soft",
+   "value": "#EFF6FF"
+  },
+  {
+   "var": "--m-ink",
+   "value": "#0F172A"
+  },
+  {
+   "var": "--m-muted",
+   "value": "#526477"
+  },
+  {
+   "var": "--m-primary",
+   "value": "#0284C7"
+  },
+  {
+   "var": "--m-hover",
+   "value": "#0369A1"
+  },
+  {
+   "var": "--m-accent",
+   "value": "#84CC16"
+  },
+  {
+   "var": "--m-accent-ink",
+   "value": "#1A2E05"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "treatments",
+   "en": "Treatments",
+   "ru": "Процедуры"
+  },
+  {
+   "id": "calculator",
+   "en": "Your smile plan",
+   "ru": "План улыбки"
+  },
+  {
+   "id": "booking",
+   "en": "Plan a visit",
+   "ru": "Запись"
+  }
+ ]
+}

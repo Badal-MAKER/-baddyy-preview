@@ -122,6 +122,17 @@ describe('data keys: applying edits', () => {
     expect(r.html).toContain('const CODE=[1,2].map(x=>x*2);');
   });
 
+  it('a `src` photo slot replaces the other sizes of the same picture (srcset), never a different photo', () => {
+    const page = `<script>const D={"images":{"hero":{"src":"assets/h.webp","small":"assets/h-800.webp","width":1600},"logo":"assets/l.png"},"ASSETS":{"hero":"assets/a.webp","media":"assets/m.webp"}};</script>`;
+    const blocks = findDataBlocks(page);
+    expect(dataPhotoUnits(blocks).map((p) => p.key)).toEqual(['data:D/images/hero/src', 'data:D/images/logo', 'data:D/ASSETS/hero', 'data:D/ASSETS/media']);
+    const r = applyDataEdits(page, { photos: { 'data:D/images/hero/src': '/assets/img/o.webp', 'data:D/ASSETS/hero': '/assets/img/p.webp' } });
+    const out = runInNewContext(inlineScripts(r.html)[0]!.code + ';D') as { images: Record<string, unknown>; ASSETS: Record<string, string> };
+    expect(out.images.hero).toEqual({ src: '/assets/img/o.webp', small: '/assets/img/o.webp', width: 1600 });
+    expect(out.images.logo).toBe('assets/l.png');
+    expect(out.ASSETS).toEqual({ hero: '/assets/img/p.webp', media: 'assets/m.webp' });
+  });
+
   it('refuses unsafe photo URLs and photo edits on text keys', () => {
     expect(safePhotoUrl('javascript:alert(1)')).toBe(false);
     expect(safePhotoUrl(' data:text/html;base64,AAAA')).toBe(false);
