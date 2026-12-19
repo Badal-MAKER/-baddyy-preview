@@ -1,0 +1,596 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "data:CONFIG/brand",
+   "page": "home",
+   "en": "SOLARIS RIVIERA",
+   "ru": "SOLARIS RIVIERA"
+  },
+  {
+   "k": "data:CONFIG/title",
+   "page": "home",
+   "en": "Architectural Sanctuaries Along the Azur Coast.",
+   "ru": "Архитектурные оазисы Лазурного берега."
+  },
+  {
+   "k": "data:CONFIG/intro",
+   "page": "home",
+   "en": "A curated monograph of coastal estates, carved limestone villas, and cliffside retreats from Monaco to Saint-Tropez.",
+   "ru": "Коллекция прибрежных поместий, известняковых вилл и резиденций на скалах — от Монако до Сен-Тропе."
+  },
+  {
+   "k": "data:CONFIG/eyebrow",
+   "page": "home",
+   "en": "THE RIVIERA COLLECTION / 2027",
+   "ru": "КОЛЛЕКЦИЯ РИВЬЕРЫ / 2027"
+  },
+  {
+   "k": "data:CONFIG/items/0/name",
+   "page": "home",
+   "en": "Villa L’Horizon",
+   "ru": "Вилла «Горизонт»"
+  },
+  {
+   "k": "data:CONFIG/items/0/location",
+   "page": "home",
+   "en": "Ramatuelle",
+   "ru": "Ramatuelle"
+  },
+  {
+   "k": "data:CONFIG/items/1/name",
+   "page": "home",
+   "en": "Maison des Nuages",
+   "ru": "Дом над облаками"
+  },
+  {
+   "k": "data:CONFIG/items/1/location",
+   "page": "home",
+   "en": "Èze",
+   "ru": "Èze"
+  },
+  {
+   "k": "data:CONFIG/items/2/name",
+   "page": "home",
+   "en": "Marina Lumière",
+   "ru": "Марина Люмьер"
+  },
+  {
+   "k": "data:CONFIG/items/2/location",
+   "page": "home",
+   "en": "Monaco",
+   "ru": "Monaco"
+  },
+  {
+   "k": "data:CONFIG/items/3/name",
+   "page": "catalog",
+   "en": "Villa Aurelia",
+   "ru": "Вилла Аурелия"
+  },
+  {
+   "k": "data:CONFIG/items/3/location",
+   "page": "home",
+   "en": "Cap d’Antibes",
+   "ru": "Cap d’Antibes"
+  },
+  {
+   "k": "data:CONFIG/items/4/name",
+   "page": "catalog",
+   "en": "Domaine du Cap",
+   "ru": "Поместье на мысе"
+  },
+  {
+   "k": "data:CONFIG/items/4/location",
+   "page": "home",
+   "en": "Saint-Jean-Cap-Ferrat",
+   "ru": "Saint-Jean-Cap-Ferrat"
+  },
+  {
+   "k": "data:CONFIG/items/5/name",
+   "page": "catalog",
+   "en": "Les Pins Bleus",
+   "ru": "Голубые сосны"
+  },
+  {
+   "k": "data:CONFIG/items/5/location",
+   "page": "catalog",
+   "en": "Saint-Tropez",
+   "ru": "Saint-Tropez"
+  },
+  {
+   "k": "data:DICT/catalog",
+   "page": "home",
+   "en": "Properties",
+   "ru": "Объекты"
+  },
+  {
+   "k": "data:DICT/detail",
+   "page": "home",
+   "en": "Private collection",
+   "ru": "Частная коллекция"
+  },
+  {
+   "k": "data:DICT/invest",
+   "page": "home",
+   "en": "Investment",
+   "ru": "Инвестиции"
+  },
+  {
+   "k": "data:DICT/tour",
+   "page": "home",
+   "en": "Private tours",
+   "ru": "Приватные туры"
+  },
+  {
+   "k": "data:DICT/book",
+   "page": "home",
+   "en": "Request Private Visit",
+   "ru": "Записаться на просмотр"
+  },
+  {
+   "k": "data:DICT/location",
+   "page": "home",
+   "en": "Location",
+   "ru": "Локация"
+  },
+  {
+   "k": "data:DICT/type",
+   "page": "home",
+   "en": "Estate type",
+   "ru": "Тип недвижимости"
+  },
+  {
+   "k": "data:DICT/budget",
+   "page": "home",
+   "en": "Price range",
+   "ru": "Бюджет"
+  },
+  {
+   "k": "data:DICT/list",
+   "page": "catalog",
+   "en": "List View",
+   "ru": "Список"
+  },
+  {
+   "k": "data:DICT/map",
+   "page": "home",
+   "en": "Map Split",
+   "ru": "Карта"
+  },
+  {
+   "k": "data:DICT/search",
+   "page": "home",
+   "en": "Explore properties",
+   "ru": "Найти объекты"
+  },
+  {
+   "k": "data:DICT/explore",
+   "page": "home",
+   "en": "Explore Collection ↓",
+   "ru": "Смотреть коллекцию ↓"
+  },
+  {
+   "k": "data:DICT/featured",
+   "page": "home",
+   "en": "The exceptional, selected.",
+   "ru": "Исключительное. Избранное."
+  },
+  {
+   "k": "data:DICT/featuredIntro",
+   "page": "home",
+   "en": "Spaces with a rare sense of belonging. Discover our privately curated collection.",
+   "ru": "Пространства с особенным чувством дома. Откройте нашу частную коллекцию."
+  },
+  {
+   "k": "data:DICT/collection",
+   "page": "home",
+   "en": "THE PRIVATE COLLECTION",
+   "ru": "ЧАСТНАЯ КОЛЛЕКЦИЯ"
+  },
+  {
+   "k": "data:DICT/compare",
+   "page": "home",
+   "en": "Compare",
+   "ru": "Сравнить"
+  },
+  {
+   "k": "data:DICT/beds",
+   "page": "home",
+   "en": "Bedrooms",
+   "ru": "Спальни"
+  },
+  {
+   "k": "data:DICT/price",
+   "page": "invest",
+   "en": "Acquisition value",
+   "ru": "Стоимость объекта"
+  },
+  {
+   "k": "data:DICT/sqm",
+   "page": "detail",
+   "en": "Price / m²",
+   "ru": "Цена / м²"
+  },
+  {
+   "k": "data:DICT/yield",
+   "page": "detail",
+   "en": "Net yield",
+   "ru": "Чистая доходность"
+  },
+  {
+   "k": "data:DICT/results",
+   "page": "catalog",
+   "en": "residences available",
+   "ru": "объектов доступно"
+  },
+  {
+   "k": "data:DICT/new",
+   "page": "home",
+   "en": "PRIVATE RELEASE",
+   "ru": "ЗАКРЫТЫЙ СТАРТ"
+  },
+  {
+   "k": "data:DICT/gallery",
+   "page": "detail",
+   "en": "Views & perspectives",
+   "ru": "Виды и ракурсы"
+  },
+  {
+   "k": "data:DICT/exterior",
+   "page": "detail",
+   "en": "Exterior",
+   "ru": "Экстерьер"
+  },
+  {
+   "k": "data:DICT/terrace",
+   "page": "detail",
+   "en": "Terrace",
+   "ru": "Терраса"
+  },
+  {
+   "k": "data:DICT/interior",
+   "page": "detail",
+   "en": "Interior",
+   "ru": "Интерьер"
+  },
+  {
+   "k": "data:DICT/about",
+   "page": "detail",
+   "en": "A quieter kind of extraordinary.",
+   "ru": "Исключительность в каждой детали."
+  },
+  {
+   "k": "data:DICT/aboutText",
+   "page": "detail",
+   "en": "Light, space and craftsmanship in perfect balance. A private residence with generous entertaining spaces, natural materials and uninterrupted views.",
+   "ru": "Свет, пространство и мастерство в идеальном равновесии. Просторная резиденция с натуральными материалами и панорамными видами."
+  },
+  {
+   "k": "data:DICT/distances",
+   "page": "detail",
+   "en": "Your Riviera, within reach",
+   "ru": "Ваша Ривьера — рядом"
+  },
+  {
+   "k": "data:DICT/drive",
+   "page": "detail",
+   "en": "By car",
+   "ru": "На машине"
+  },
+  {
+   "k": "data:DICT/walk",
+   "page": "detail",
+   "en": "On foot",
+   "ru": "Пешком"
+  },
+  {
+   "k": "data:DICT/beach",
+   "page": "detail",
+   "en": "Beach",
+   "ru": "Пляж"
+  },
+  {
+   "k": "data:DICT/airport",
+   "page": "detail",
+   "en": "Airport",
+   "ru": "Аэропорт"
+  },
+  {
+   "k": "data:DICT/harbour",
+   "page": "detail",
+   "en": "Marina",
+   "ru": "Марина"
+  },
+  {
+   "k": "data:DICT/minutes",
+   "page": "detail",
+   "en": "min",
+   "ru": "мин"
+  },
+  {
+   "k": "data:DICT/seaAccess",
+   "page": "home",
+   "en": "Direct beach access",
+   "ru": "Выход к пляжу"
+  },
+  {
+   "k": "data:DICT/pool",
+   "page": "detail",
+   "en": "Infinity pool",
+   "ru": "Панорамный бассейн"
+  },
+  {
+   "k": "data:DICT/calcTitle",
+   "page": "invest",
+   "en": "A considered investment.",
+   "ru": "Продуманная инвестиция."
+  },
+  {
+   "k": "data:DICT/calcIntro",
+   "page": "invest",
+   "en": "Explore the numbers behind an exceptional address. Adjust the assumptions to create your own scenario.",
+   "ru": "Оцените потенциал исключительного адреса. Измените параметры и создайте свой сценарий."
+  },
+  {
+   "k": "data:DICT/annual",
+   "page": "invest",
+   "en": "Net annual income",
+   "ru": "Чистая годовая прибыль"
+  },
+  {
+   "k": "data:DICT/payback",
+   "page": "invest",
+   "en": "Payback period",
+   "ru": "Срок окупаемости"
+  },
+  {
+   "k": "data:DICT/years",
+   "page": "invest",
+   "en": "years",
+   "ru": "лет"
+  },
+  {
+   "k": "data:DICT/occupancy",
+   "page": "invest",
+   "en": "Season occupancy",
+   "ru": "Загрузка в сезон"
+  },
+  {
+   "k": "data:DICT/rate",
+   "page": "invest",
+   "en": "Nightly rate",
+   "ru": "Суточный тариф"
+  },
+  {
+   "k": "data:DICT/season",
+   "page": "invest",
+   "en": "Season length",
+   "ru": "Продолжительность сезона"
+  },
+  {
+   "k": "data:DICT/nights",
+   "page": "invest",
+   "en": "nights",
+   "ru": "ночей"
+  },
+  {
+   "k": "data:DICT/costs",
+   "page": "invest",
+   "en": "Operating costs",
+   "ru": "Операционные расходы"
+  },
+  {
+   "k": "data:DICT/gross",
+   "page": "invest",
+   "en": "Gross annual rent",
+   "ru": "Валовая годовая аренда"
+  },
+  {
+   "k": "data:DICT/netYield",
+   "page": "invest",
+   "en": "Net annual yield",
+   "ru": "Чистая годовая доходность"
+  },
+  {
+   "k": "data:DICT/assumptions",
+   "page": "invest",
+   "en": "Illustrative scenario, not a forecast. Operating costs are deducted from rental revenue; taxes, financing and acquisition fees are excluded.",
+   "ru": "Модельный сценарий, не прогноз. Из арендной выручки вычтены операционные расходы; налоги, кредит и расходы на покупку не учтены."
+  },
+  {
+   "k": "data:DICT/tourTitle",
+   "page": "booking",
+   "en": "An invitation to experience.",
+   "ru": "Приглашение к знакомству."
+  },
+  {
+   "k": "data:DICT/tourIntro",
+   "page": "booking",
+   "en": "Choose your residence and a preferred date. Explore in person or from anywhere in the world.",
+   "ru": "Выберите резиденцию и удобную дату. Посетите её лично или из любой точки мира."
+  },
+  {
+   "k": "data:DICT/name",
+   "page": "booking",
+   "en": "Your name",
+   "ru": "Ваше имя"
+  },
+  {
+   "k": "data:DICT/email",
+   "page": "booking",
+   "en": "Email address",
+   "ru": "Электронная почта"
+  },
+  {
+   "k": "data:DICT/date",
+   "page": "booking",
+   "en": "Preferred date",
+   "ru": "Желаемая дата"
+  },
+  {
+   "k": "data:DICT/lot",
+   "page": "booking",
+   "en": "Residence",
+   "ru": "Резиденция"
+  },
+  {
+   "k": "data:DICT/format",
+   "page": "booking",
+   "en": "Presentation format",
+   "ru": "Формат презентации"
+  },
+  {
+   "k": "data:DICT/personal",
+   "page": "booking",
+   "en": "Private visit",
+   "ru": "Личный визит"
+  },
+  {
+   "k": "data:DICT/online",
+   "page": "booking",
+   "en": "Online / 3D tour",
+   "ru": "Онлайн / 3D-тур"
+  },
+  {
+   "k": "data:DICT/submit",
+   "page": "booking",
+   "en": "Save viewing request →",
+   "ru": "Сохранить заявку →"
+  },
+  {
+   "k": "data:DICT/consent",
+   "page": "booking",
+   "en": "I agree to the processing of my contact details for arranging this viewing.",
+   "ru": "Согласен на обработку контактных данных для организации просмотра."
+  },
+  {
+   "k": "data:DICT/localForm",
+   "page": "booking",
+   "en": "Demo booking: requests are saved locally. Connect your CRM or booking endpoint before accepting live enquiries.",
+   "ru": "Демонстрационная форма: заявки сохраняются локально. Подключите CRM или сервер бронирования для приёма реальных заявок."
+  },
+  {
+   "k": "data:DICT/footer",
+   "page": "home",
+   "en": "Privately curated. Exceptionally yours.",
+   "ru": "Частная коллекция. Исключительно для вас."
+  },
+  {
+   "k": "data:DICT/demo",
+   "page": "home",
+   "en": "Demonstration properties & indicative prices",
+   "ru": "Демонстрационные объекты и условные цены"
+  },
+  {
+   "k": "data:DICT/expertise",
+   "page": "home",
+   "en": "A personal perspective",
+   "ru": "Персональный подход"
+  },
+  {
+   "k": "data:DICT/metric1",
+   "page": "home",
+   "en": "A single point of contact",
+   "ru": "Один персональный консультант"
+  },
+  {
+   "k": "data:DICT/metric2",
+   "page": "home",
+   "en": "Individually selected residences",
+   "ru": "Индивидуальный отбор резиденций"
+  },
+  {
+   "k": "data:DICT/metric3",
+   "page": "home",
+   "en": "Privacy, at every step",
+   "ru": "Приватность на каждом этапе"
+  },
+  {
+   "k": "data:DICT/fullCalc",
+   "page": "detail",
+   "en": "Open full simulator ↗",
+   "ru": "Полный калькулятор ↗"
+  },
+  {
+   "k": "data:DICT/catalogIntro",
+   "page": "catalog",
+   "en": "Exceptional addresses. Thoughtful details. Find the space that feels entirely yours.",
+   "ru": "Исключительные адреса. Продуманные детали. Найдите пространство, которое станет вашим."
+  },
+  {
+   "k": "data:DICT/reset",
+   "page": "catalog",
+   "en": "Reset filters",
+   "ru": "Сбросить фильтры"
+  },
+  {
+   "k": "data:DICT/available",
+   "page": "detail",
+   "en": "Available for private presentation",
+   "ru": "Доступно для приватного показа"
+  },
+  {
+   "k": "data:DICT/mapNote",
+   "page": "catalog",
+   "en": "Schematic location map · not for navigation",
+   "ru": "Схематичная карта · не для навигации"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "data:FALLBACK"
+ ],
+ "colors": [
+  {
+   "var": "--bg",
+   "value": "#FAF8F5"
+  },
+  {
+   "var": "--ink",
+   "value": "#122332"
+  },
+  {
+   "var": "--muted",
+   "value": "#586875"
+  },
+  {
+   "var": "--accent",
+   "value": "#E85D4A"
+  },
+  {
+   "var": "--blue",
+   "value": "#1D63DC"
+  },
+  {
+   "var": "--line",
+   "value": "#DCE2E3"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "catalog",
+   "en": "Properties",
+   "ru": "Объекты"
+  },
+  {
+   "id": "detail",
+   "en": "Private collection",
+   "ru": "Частная коллекция"
+  },
+  {
+   "id": "invest",
+   "en": "Investment",
+   "ru": "Инвестиции"
+  },
+  {
+   "id": "booking",
+   "en": "Private tours",
+   "ru": "Приватные туры"
+  }
+ ]
+}

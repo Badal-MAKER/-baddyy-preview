@@ -1,0 +1,240 @@
+// Shared suite of Stage 3.2c data keys on main-port templates whose page script renders from JS data: one table row per
+// template (tests/main-port-data-keys-*.test.ts). Texts and photos are edited in the data (src/catalogue/main-port/data-keys.ts).
+import { createHash } from 'node:crypto';
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error The repository provides jsdom without its optional type package.
+import { JSDOM } from 'jsdom';
+import { renderDocument, setText, TEMPLATES, updateSection, type Site } from '../../src/core';
+import '../../src/catalogue';
+import { describeTemplate, verifyCapabilities } from '../../src/catalogue/capabilities/manifest';
+import { kitFor, kitState } from '../../src/catalogue/estates/kit';
+import { mainPortHints } from '../../src/catalogue/main-port/adapter';
+import { findDataBlocks, isDataKey, resolveDataLeaf, scriptSafeString } from '../../src/catalogue/main-port/data-keys';
+import { localiseMainPortAssets } from '../../src/catalogue/main-port/render';
+import { exportHtml, exportNext, exportPhp, prepareExportFiles } from '../../src/export';
+import { NASTY } from './data-keys';
+
+export interface DataKeysCase {
+  id: string;
+  /** The template's site.html (Vite ?raw import in the test file). */
+  siteHtml: string;
+  /** Exports of the untouched template on source before its data keys existed. */
+  baseline: Record<'html' | 'php' | 'next', string>;
+  texts: number;
+  photos: string[];
+  pages: string[];
+  colors: string[];
+  /** Keys of neutral strings (one value for both languages). */
+  neutral: string[];
+  /** Script-rendered texts of the home page: how many, how many come from data keys, neutral ones, and the rest. */
+  home: { total: number; fromData: number; neutralOnRu: number; rest: { en: string[]; ru: string[] } };
+  ui: {
+    /** Where the page script renders (leaves are counted under it). */
+    root: string;
+    title: { key: string; sel: string };
+    nav: { key: string; sel: string };
+    item: string;
+    brand?: { key: string; sel: string };
+    /** The page's own language switch (left out of the counted texts). */
+    langButton: string;
+    /** A substring of the template's own photo URL that must disappear after the photo edit. */
+    photo: string;
+  };
+}
+
+const H = (x: string | Uint8Array) => createHash('sha256').update(x).digest('hex');
+const opts = { badge: false, admin: false, whiteLabel: true };
+const OWNER_PHOTO = '/assets/img/owner-photo.webp';
+
+function normalise(site: unknown): Site {
+  const ids = new Map<string, string>();
+  const walk = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') {
+      const o: Record<string, unknown> = {};
+      for (const k of Object.keys(v)) {
+        let x = (v as Record<string, unknown>)[k];
+        if ((k === 'id' || k.endsWith('Id')) && typeof x === 'string') {
+          if (!ids.has(x)) ids.set(x, 'n' + ids.size);
+          x = ids.get(x);
+        } else if (typeof x === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(x)) x = '2026-01-01T00:00:00.000Z';
+        o[k] = walk(x);
+      }
+      return o;
+    }
+    return v;
+  };
+  return walk(site) as Site;
+}
+
+const tick = () => new Promise((r) => setTimeout(r, 150));
+async function open(html: string) {
+  const dom = new JSDOM(html, {
+    url: 'https://example.test/',
+    runScripts: 'dangerously',
+    pretendToBeVisual: true,
+    beforeParse(w: Record<string, unknown> & { HTMLCanvasElement: { prototype: Record<string, unknown> }; addEventListener: (t: string, f: (e: Event) => void) => void }) {
+      w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+      w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+      w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+      w.scrollTo = () => {};
+      w.HTMLCanvasElement.prototype.getContext = () => null;
+      w.addEventListener('error', (e) => e.preventDefault());
+    },
+  });
+  await tick();
+  return dom;
+}
+const textOf = (el: Element | null) => el?.textContent ?? null;
+
+export function dataKeysSuite(cases: DataKeysCase[]): void {
+  describe.each(cases)('Stage 3.2c data keys: $id', (c) => {
+    const template = TEMPLATES.find((t) => t.id === c.id)!;
+    const build = () => template.build({ locales: ['ru', 'en'] });
+    const kit = () => kitFor(c.id)!;
+    const leaves = (document: Document): string[] =>
+      [...document.querySelectorAll(`#${c.id} ${c.ui.root} *`)]
+        .filter((el) => el.children.length === 0 && !el.closest(`${c.ui.langButton},script,style,svg,select,option`))
+        .map((el) => el.textContent!.replace(/\s+/g, ' ').trim())
+        .filter((t) => /\p{L}/u.test(t));
+    /** Owner edits made the way the editor makes them: setText on kit.t.<key> per language, photo through Kit state. */
+    function edited(texts: Record<string, { en?: string; ru?: string }>, photo = true): Site {
+      let site = build();
+      const sec = site.pages[0]!.sections[0]!;
+      for (const [k, v] of Object.entries(texts)) for (const lang of ['en', 'ru'] as const) if (v[lang] !== undefined) site = setText(site, sec.id, `kit.t.${k}`, lang, v[lang]!);
+      if (photo && c.photos[0]) {
+        const state = kitState(site.pages[0]!.sections[0]!.props);
+        site = updateSection(site, sec.id, { props: { ...site.pages[0]!.sections[0]!.props, kit: { ...state, photos: { [c.photos[0]]: { src: OWNER_PHOTO } } } } });
+        site.assets.push({ path: OWNER_PHOTO, mime: 'image/webp', data: 'UklGRgAAAABXRUJQ' });
+      }
+      return site;
+    }
+
+    it('registers a Kit manifest whose texts and photos are all data keys that resolve in the page', () => {
+      const { manifest, hints } = kit();
+      expect(hints).toEqual(mainPortHints(manifest));
+      expect(manifest.texts).toHaveLength(c.texts);
+      expect(manifest.texts.every((t) => isDataKey(t.k))).toBe(true);
+      expect(new Set(manifest.texts.map((t) => t.k)).size).toBe(c.texts);
+      expect(manifest.photos).toEqual(c.photos);
+      expect(manifest.pages.map((p) => p.id)).toEqual(c.pages);
+      expect(manifest.colors.map((x) => x.var)).toEqual(c.colors);
+      const blocks = findDataBlocks(localiseMainPortAssets(c.id, c.siteHtml));
+      for (const t of manifest.texts) {
+        expect(resolveDataLeaf(blocks, t.k, 'en')?.node.value, t.k).toBe(t.en);
+        expect(resolveDataLeaf(blocks, t.k, 'ru')?.node.value, t.k).toBe(t.ru);
+      }
+      for (const p of c.photos) expect(resolveDataLeaf(blocks, p, 'en')?.shape, p).toBe('neutral');
+      expect(manifest.texts.filter((t) => t.en === t.ru).map((t) => t.k)).toEqual(c.neutral);
+    });
+
+    it('an untouched site exports byte-identically to the baseline (HTML, PHP, Next.js)', () => {
+      const found: Record<string, string> = {};
+      for (const target of ['html', 'php', 'next'] as const) {
+        const r = prepareExportFiles(normalise(build()), target, { badge: false, admin: target !== 'html', random: (n) => '0'.repeat(n * 2) }, { language: 'en', qaErrors: 0 });
+        const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, x]) => `${p}\0${H(x as string)}\n`).join('');
+        found[target] = `${r.files.size}:${H(files)}`;
+      }
+      expect(found).toEqual(c.baseline);
+      const site = build();
+      expect(renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' })).not.toContain('window.__KIT');
+    });
+
+    it('Capability Manifest 3.1 confirms the template: texts and photos verified through the Kit engine', () => {
+      const site = build();
+      const entry = describeTemplate(template, site);
+      expect(entry.engine).toBe('kit');
+      expect(entry.editing.texts).toMatchObject({ status: 'implemented', count: c.texts });
+      expect(entry.editing.photos).toMatchObject({ status: c.photos.length ? 'implemented' : 'none', count: c.photos.length });
+      const { entry: verified, failures } = verifyCapabilities(template, entry, site);
+      expect(failures).toEqual([]);
+      expect(verified.editing.texts.status).toBe('verified');
+      if (c.photos.length) expect(verified.editing.photos.status).toBe('verified');
+      expect(verified.warnings.join(' ')).not.toMatch(/Static copy/);
+    });
+
+    it('the owner edits reach the HTML, PHP and Next.js exports', () => {
+      const site = edited({ [c.ui.title.key]: { en: 'Owner EN title', ru: 'Заголовок владельца' }, [c.ui.nav.key]: { en: NASTY } });
+      const html = String(exportHtml(site, opts).get('index.html'));
+      const php = String(exportPhp(site, opts).files.get('index.php'));
+      const nextFiles = exportNext(site, opts).files;
+      const next = String(nextFiles.get('content/pages/index.html'));
+      for (const [name, out] of [['html', html], ['php', php], ['next', next]] as const) {
+        expect(out, name).toContain('"Owner EN title"');
+        expect(out, name).toContain('"Заголовок владельца"');
+        expect(out, name).toContain(scriptSafeString(NASTY));
+        if (c.photos.length) expect(out, name).toContain('owner-photo.webp');
+        expect(out, name).not.toContain('globalThis.pwned=1</script>');
+        expect(out, name).not.toContain('"edit":');
+      }
+      expect(String(nextFiles.get('content/site.json'))).toContain('Заголовок владельца');
+    });
+
+    it('in the exported page the edited texts (special characters included) and the photo render and follow the EN/RU switch', async () => {
+      const site = edited({
+        [c.ui.title.key]: { en: NASTY, ru: 'Заголовок владельца' },
+        [c.ui.nav.key]: { en: 'Owner nav', ru: 'Меню владельца' },
+        [c.ui.item]: { en: 'Owner item', ru: 'Позиция владельца' },
+        ...(c.ui.brand ? { [c.ui.brand.key]: { en: 'Owner Brand' } } : {}),
+      });
+      const dom = await open(renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' }));
+      const { document } = dom.window;
+      const w = dom.window as unknown as { pwned?: number };
+      const $ = (s: string) => document.querySelector(`#${c.id} ${s}`);
+      expect(textOf($(c.ui.title.sel))).toBe(NASTY);
+      expect(w.pwned).toBeUndefined();
+      expect(textOf($(c.ui.nav.sel))).toBe('Owner nav');
+      if (c.ui.brand) expect(textOf($(c.ui.brand.sel))).toBe('Owner Brand');
+      expect(leaves(document)).toContain('Owner item');
+      if (c.photos.length) {
+        const srcs = [...document.querySelectorAll(`#${c.id} img`)].map((i) => i.getAttribute('src') ?? '');
+        expect(srcs).toContain(OWNER_PHOTO);
+        expect(srcs.filter((x) => x.includes(c.ui.photo))).toEqual([]);
+      }
+      ($(c.ui.langButton) as HTMLElement).click();
+      await tick();
+      expect(document.documentElement.lang).toBe('ru');
+      expect(textOf($(c.ui.title.sel))).toBe('Заголовок владельца');
+      expect(textOf($(c.ui.nav.sel))).toBe('Меню владельца');
+      if (c.ui.brand) expect(textOf($(c.ui.brand.sel))).toBe('Owner Brand');
+      expect(leaves(document)).toContain('Позиция владельца');
+      ($(c.ui.nav.sel) as HTMLElement).click();
+      await tick();
+      expect(leaves(document)).toContain('Меню владельца');
+      dom.window.close();
+    });
+
+    it('home page: every script-rendered text is accounted for (data keys or numbers the code formats)', async () => {
+      const neutral = new Set(c.neutral);
+      const all = Object.fromEntries(kit().manifest.texts.map((t, i) => [t.k, neutral.has(t.k) ? { en: `N${i}x`, ru: `Z${i}x` } : { en: `E${i}x`, ru: `R${i}x` }]));
+      for (const lang of ['en', 'ru'] as const) {
+        const base = await open(renderDocument(build(), build().pages[0]!, { target: 'html', locale: lang }));
+        expect(base.window.document.documentElement.lang).toBe(lang);
+        const before = leaves(base.window.document);
+        base.window.close();
+        const site = edited(all, false);
+        const dom = await open(renderDocument(site, site.pages[0]!, { target: 'html', locale: lang }));
+        const after = leaves(dom.window.document);
+        dom.window.close();
+        expect(before, lang).toHaveLength(c.home.total);
+        expect(after, lang).toHaveLength(c.home.total);
+        const marker = lang === 'en' ? /[EN]\d+x/ : /[RN]\d+x/;
+        expect(after.filter((t) => marker.test(t)), lang).toHaveLength(c.home.fromData);
+        // a neutral string shows the EN edit in both languages, never the RU one
+        expect(after.filter((t) => /Z\d+x/.test(t)), lang).toEqual([]);
+        if (lang === 'ru') expect(after.filter((t) => /N\d+x/.test(t))).toHaveLength(c.home.neutralOnRu);
+        expect(after.filter((t) => !marker.test(t)), lang).toEqual(c.home.rest[lang]);
+      }
+    });
+
+    it('the editor preview carries the Kit hooks; data texts are not handed to the DOM bridge', () => {
+      let site = build();
+      const sec = site.pages[0]!.sections[0]!;
+      site = setText(site, sec.id, `kit.t.${c.ui.title.key}`, 'en', 'Preview title');
+      const doc = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'en', editable: true });
+      expect(doc).toContain(`"edit":"${sec.id}"`);
+      expect(doc).toContain('"Preview title"');
+      expect(doc).not.toContain(`"${c.ui.title.key}"`);
+    });
+  });
+}
