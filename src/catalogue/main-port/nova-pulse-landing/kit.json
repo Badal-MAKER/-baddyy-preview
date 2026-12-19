@@ -1,0 +1,622 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "nav_home",
+   "page": "all",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "k": "nav_features",
+   "page": "all",
+   "en": "Features",
+   "ru": "Возможности"
+  },
+  {
+   "k": "nav_pricing",
+   "page": "all",
+   "en": "Pricing & ROI",
+   "ru": "Тарифы и ROI"
+  },
+  {
+   "k": "nav_cases",
+   "page": "all",
+   "en": "Cases",
+   "ru": "Кейсы"
+  },
+  {
+   "k": "nav_contact",
+   "page": "all",
+   "en": "Contact",
+   "ru": "Контакты"
+  },
+  {
+   "k": "nav_cta",
+   "page": "all",
+   "en": "Launch Now",
+   "ru": "Запустить"
+  },
+  {
+   "k": "hero_badge",
+   "page": "all",
+   "en": "2026 Dopamine Conversion Engine",
+   "ru": "Движок конверсии 2026"
+  },
+  {
+   "k": "hero_h1_pre",
+   "page": "all",
+   "en": "Launch Pages That",
+   "ru": "Лендинги, которые"
+  },
+  {
+   "k": "hero_h1_hi",
+   "page": "all",
+   "en": "Convert 3× Faster",
+   "ru": "конвертят в 3× быстрее"
+  },
+  {
+   "k": "hero_sub",
+   "page": "all",
+   "en": "A vibrant, interactive multi-page landing system engineered for flagship product drops, SaaS launches, and high-velocity growth campaigns.",
+   "ru": "Яркая интерактивная многостраничная система для запуска продуктов, SaaS-сервисов и высококонверсионных рекламных кампаний."
+  },
+  {
+   "k": "hero_cta_1",
+   "page": "all",
+   "en": "Calculate ROI & Launch",
+   "ru": "Рассчитать ROI и старт"
+  },
+  {
+   "k": "hero_cta_2",
+   "page": "all",
+   "en": "Explore Interactive Studio",
+   "ru": "Открыть студию функций"
+  },
+  {
+   "k": "stat_1",
+   "page": "all",
+   "en": "Avg. Lead Lift",
+   "ru": "Рост заявок"
+  },
+  {
+   "k": "stat_2",
+   "page": "all",
+   "en": "First Paint",
+   "ru": "Скорость старта"
+  },
+  {
+   "k": "stat_3",
+   "page": "all",
+   "en": "Offline Ready",
+   "ru": "Без интернета"
+  },
+  {
+   "k": "sim_label",
+   "page": "all",
+   "en": "Live Ad Spend Sim",
+   "ru": "Симулятор бюджета"
+  },
+  {
+   "k": "sim_btn",
+   "page": "all",
+   "en": "Full Calc",
+   "ru": "Калькулятор"
+  },
+  {
+   "k": "tick_1",
+   "page": "all",
+   "en": "Dopamine Color Engine",
+   "ru": "Палитра Dopamine Design"
+  },
+  {
+   "k": "tick_2",
+   "page": "all",
+   "en": "Zero External Dependencies",
+   "ru": "Ноль внешних зависимостей"
+  },
+  {
+   "k": "tick_3",
+   "page": "all",
+   "en": "Interactive ROI Calculator",
+   "ru": "Интерактивный ROI-калькулятор"
+  },
+  {
+   "k": "tick_4",
+   "page": "all",
+   "en": "EN / RU Native Localization",
+   "ru": "Полная локализация EN / RU"
+  },
+  {
+   "k": "tick_5",
+   "page": "all",
+   "en": "5-Page SPA Architecture",
+   "ru": "5 SPA-разделов внутри"
+  },
+  {
+   "k": "bento_kicker",
+   "page": "all",
+   "en": "Why Top Brands Switch",
+   "ru": "Почему выбирают лидеры"
+  },
+  {
+   "k": "bento_title",
+   "page": "all",
+   "en": "Built for Attention, Speed & Revenue",
+   "ru": "Создан для внимания, скорости и продаж"
+  },
+  {
+   "k": "bento_more",
+   "page": "all",
+   "en": "All Capabilities →",
+   "ru": "Все функции →"
+  },
+  {
+   "k": "b1_t",
+   "page": "all",
+   "en": "Modular Dopamine Bento System",
+   "ru": "Модульная Bento-сетка"
+  },
+  {
+   "k": "b1_d",
+   "page": "all",
+   "en": "High-contrast neon accents paired with deep obsidian glass cards keep visitor focus locked on your offer and primary CTA.",
+   "ru": "Контрастные неоновые акценты и стеклянные карточки удерживают внимание на оффере и главной кнопке."
+  },
+  {
+   "k": "b2_t",
+   "page": "all",
+   "en": "Instant Sub-Second Load",
+   "ru": "Мгновенная загрузка"
+  },
+  {
+   "k": "b2_d",
+   "page": "all",
+   "en": "100% self-contained CSS, JS, fonts, and WebP assets. Zero render-blocking CDNs.",
+   "ru": "Полностью автономные CSS, JS, шрифты и WebP-графика. Без сторонних CDN и задержек."
+  },
+  {
+   "k": "b3_t",
+   "page": "all",
+   "en": "Interactive Order Bag",
+   "ru": "Интерактивная корзина"
+  },
+  {
+   "k": "b3_d",
+   "page": "all",
+   "en": "Visitors configure packages, apply promo codes, and submit a brief in one flow.",
+   "ru": "Клиенты собирают тариф, применяют промокод NOVA20 и отправляют заявку в один клик."
+  },
+  {
+   "k": "cmp_kicker",
+   "page": "all",
+   "en": "Interactive Benchmark",
+   "ru": "Интерактивный тест"
+  },
+  {
+   "k": "cmp_title",
+   "page": "all",
+   "en": "See the Conversion Difference",
+   "ru": "Почувствуйте разницу конверсии"
+  },
+  {
+   "k": "cmp_sub",
+   "page": "all",
+   "en": "Drag the traffic optimization slider to preview how Nova Pulse outperforms a standard static page.",
+   "ru": "Двигайте ползунок оптимизации и сравните показатели Nova Pulse с обычным статичным сайтом."
+  },
+  {
+   "k": "cmp_slider_lbl",
+   "page": "all",
+   "en": "Optimization Intensity",
+   "ru": "Глубина оптимизации"
+  },
+  {
+   "k": "cmp_m1",
+   "page": "all",
+   "en": "Conversion Rate (CR)",
+   "ru": "Конверсия (CR)"
+  },
+  {
+   "k": "cmp_m2",
+   "page": "all",
+   "en": "Visitor Engagement Time",
+   "ru": "Время на сайте"
+  },
+  {
+   "k": "cmp_m3",
+   "page": "all",
+   "en": "Checkout / Brief Completion",
+   "ru": "Завершение заявки"
+  },
+  {
+   "k": "feat_kicker",
+   "page": "all",
+   "en": "Interactive Studio",
+   "ru": "Интерактивная студия"
+  },
+  {
+   "k": "feat_title",
+   "page": "all",
+   "en": "Every Tool You Need to Win Attention",
+   "ru": "Всё для максимального вовлечения"
+  },
+  {
+   "k": "ftab_design",
+   "page": "all",
+   "en": "Dopamine Design",
+   "ru": "Dopamine-дизайн"
+  },
+  {
+   "k": "ftab_analytics",
+   "page": "all",
+   "en": "Live Analytics",
+   "ru": "Аналитика"
+  },
+  {
+   "k": "ftab_speed",
+   "page": "all",
+   "en": "Offline & Speed",
+   "ru": "Автономность"
+  },
+  {
+   "k": "ftab_baddy",
+   "page": "all",
+   "en": "Baddy Ready",
+   "ru": "Baddy-разметка"
+  },
+  {
+   "k": "faq_kicker",
+   "page": "all",
+   "en": "Questions & Answers",
+   "ru": "Вопросы и ответы"
+  },
+  {
+   "k": "faq_title",
+   "page": "all",
+   "en": "Frequently Asked Questions",
+   "ru": "Частые вопросы"
+  },
+  {
+   "k": "prc_kicker",
+   "page": "all",
+   "en": "ROI & Packages",
+   "ru": "ROI и тарифы"
+  },
+  {
+   "k": "prc_title",
+   "page": "all",
+   "en": "Calculate Your Growth & Pick a Plan",
+   "ru": "Рассчитайте прибыль и выберите план"
+  },
+  {
+   "k": "roi_traffic",
+   "page": "all",
+   "en": "Monthly Visitors",
+   "ru": "Посетителей в месяц"
+  },
+  {
+   "k": "roi_cr",
+   "page": "all",
+   "en": "Current Conversion Rate",
+   "ru": "Текущая конверсия"
+  },
+  {
+   "k": "roi_aov",
+   "page": "all",
+   "en": "Average Order Value ($)",
+   "ru": "Средний чек ($)"
+  },
+  {
+   "k": "roi_est_lbl",
+   "page": "all",
+   "en": "Projected Monthly Revenue Lift",
+   "ru": "Прогноз прироста выручки в месяц"
+  },
+  {
+   "k": "bill_monthly",
+   "page": "all",
+   "en": "Monthly",
+   "ru": "Помесячно"
+  },
+  {
+   "k": "bill_annual",
+   "page": "all",
+   "en": "Annual (-25%)",
+   "ru": "На год (-25%)"
+  },
+  {
+   "k": "cas_kicker",
+   "page": "all",
+   "en": "Showcase",
+   "ru": "Портфолио"
+  },
+  {
+   "k": "cas_title",
+   "page": "all",
+   "en": "High-Converting Launches",
+   "ru": "Успешные запуски брендов"
+  },
+  {
+   "k": "cat_all",
+   "page": "all",
+   "en": "All",
+   "ru": "Все"
+  },
+  {
+   "k": "cat_product",
+   "page": "all",
+   "en": "Hardware & Drop",
+   "ru": "Продукт и дропы"
+  },
+  {
+   "k": "cat_saas",
+   "page": "all",
+   "en": "SaaS & AI",
+   "ru": "SaaS и ИИ"
+  },
+  {
+   "k": "cat_brand",
+   "page": "all",
+   "en": "Creative Brand",
+   "ru": "Брендинг"
+  },
+  {
+   "k": "cnt_kicker",
+   "page": "all",
+   "en": "Launch Brief",
+   "ru": "Бриф проекта"
+  },
+  {
+   "k": "cnt_title",
+   "page": "all",
+   "en": "Start Your Project Today",
+   "ru": "Запустите проект сегодня"
+  },
+  {
+   "k": "frm_goal_lbl",
+   "page": "all",
+   "en": "Project Focus",
+   "ru": "Фокус проекта"
+  },
+  {
+   "k": "chip_saas",
+   "page": "all",
+   "en": "SaaS Launch",
+   "ru": "Запуск SaaS"
+  },
+  {
+   "k": "chip_drop",
+   "page": "all",
+   "en": "Product Drop",
+   "ru": "Дроп товара"
+  },
+  {
+   "k": "chip_lead",
+   "page": "all",
+   "en": "Lead Gen",
+   "ru": "Лидогенерация"
+  },
+  {
+   "k": "chip_brand",
+   "page": "all",
+   "en": "Brand Redesign",
+   "ru": "Редизайн"
+  },
+  {
+   "k": "frm_name_lbl",
+   "page": "all",
+   "en": "Your Name",
+   "ru": "Ваше имя"
+  },
+  {
+   "k": "err_name",
+   "page": "all",
+   "en": "Please enter your name (min 2 characters).",
+   "ru": "Введите имя (минимум 2 символа)."
+  },
+  {
+   "k": "frm_email_lbl",
+   "page": "all",
+   "en": "Work Email",
+   "ru": "Рабочий Email"
+  },
+  {
+   "k": "err_email",
+   "page": "all",
+   "en": "Please enter a valid email address.",
+   "ru": "Введите корректный email адрес."
+  },
+  {
+   "k": "frm_msg_lbl",
+   "page": "all",
+   "en": "Project Details",
+   "ru": "Детали проекта"
+  },
+  {
+   "k": "err_msg",
+   "page": "all",
+   "en": "Please describe your project (min 10 characters).",
+   "ru": "Опишите проект (минимум 10 символов)."
+  },
+  {
+   "k": "frm_submit",
+   "page": "all",
+   "en": "Send Demo Brief",
+   "ru": "Отправить демо-бриф"
+  },
+  {
+   "k": "cnt_info_kicker",
+   "page": "all",
+   "en": "Direct Channels",
+   "ru": "Прямая связь"
+  },
+  {
+   "k": "cnt_info_title",
+   "page": "all",
+   "en": "Fast Response Studio",
+   "ru": "Студия быстрого запуска"
+  },
+  {
+   "k": "cnt_info_desc",
+   "page": "all",
+   "en": "Every brief is validated locally in demo mode. Use this view to test lead capture, form validation, and conversion confirmations.",
+   "ru": "Все формы работают в демо-режиме с локальной валидацией и мгновенным подтверждением без отправки на сервер."
+  },
+  {
+   "k": "cnt_c1_lbl",
+   "page": "all",
+   "en": "Studio Email",
+   "ru": "Почта студии"
+  },
+  {
+   "k": "cnt_c2_lbl",
+   "page": "all",
+   "en": "Average Reply",
+   "ru": "Время ответа"
+  },
+  {
+   "k": "footer_rights",
+   "page": "all",
+   "en": "All rights reserved",
+   "ru": "Все права защищены"
+  },
+  {
+   "k": "cart_title",
+   "page": "all",
+   "en": "Launch Bag",
+   "ru": "Корзина запуска"
+  },
+  {
+   "k": "promo_apply",
+   "page": "all",
+   "en": "Apply",
+   "ru": "Применить"
+  },
+  {
+   "k": "cart_total",
+   "page": "all",
+   "en": "Total",
+   "ru": "Итого"
+  },
+  {
+   "k": "cart_checkout",
+   "page": "all",
+   "en": "Complete Demo Order",
+   "ru": "Оформить демо-заказ"
+  },
+  {
+   "k": "sel:#nova-pulse-landing > div > header > div > a > span:nth-of-type(2)",
+   "page": "all",
+   "en": "Nova Pulse",
+   "ru": "Nova Pulse"
+  },
+  {
+   "k": "sel:#nova-pulse-landing > div > main > div:nth-of-type(1) > section:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1)",
+   "page": "all",
+   "en": "0.4s",
+   "ru": "0.4s"
+  },
+  {
+   "k": "sel:#nova-pulse-landing > div > main > div:nth-of-type(2) > section:nth-of-type(1) > div > div:nth-of-type(3) > div:nth-of-type(1) > div > button:nth-of-type(1)",
+   "page": "all",
+   "en": "Electric Dopamine",
+   "ru": "Electric Dopamine"
+  },
+  {
+   "k": "sel:#nova-pulse-landing > div > main > div:nth-of-type(2) > section:nth-of-type(1) > div > div:nth-of-type(3) > div:nth-of-type(1) > div > button:nth-of-type(2)",
+   "page": "all",
+   "en": "Sunset Mango",
+   "ru": "Sunset Mango"
+  },
+  {
+   "k": "sel:#nova-pulse-landing > div > main > div:nth-of-type(2) > section:nth-of-type(1) > div > div:nth-of-type(3) > div:nth-of-type(1) > div > button:nth-of-type(3)",
+   "page": "all",
+   "en": "Cyber Aurora",
+   "ru": "Cyber Aurora"
+  },
+  {
+   "k": "sel:#nova-pulse-landing > div > main > div:nth-of-type(5) > section > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+   "page": "all",
+   "en": "hello@novapulse.demo",
+   "ru": "hello@novapulse.demo"
+  },
+  {
+   "k": "sel:#nova-pulse-landing > div > main > div:nth-of-type(5) > section > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2)",
+   "page": "all",
+   "en": "< 15 min (Demo)",
+   "ru": "< 15 min (Demo)"
+  },
+  {
+   "k": "sel:#nova-pulse-landing > div > footer > div > div:nth-of-type(1)@0",
+   "page": "all",
+   "en": "© 2026 Nova Pulse —",
+   "ru": "© 2026 Nova Pulse —"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "hero-visual"
+ ],
+ "colors": [
+  {
+   "var": "--np-bg",
+   "value": "#080714"
+  },
+  {
+   "var": "--np-bg-elev",
+   "value": "#121026"
+  },
+  {
+   "var": "--np-text",
+   "value": "#F8F9FF"
+  },
+  {
+   "var": "--np-muted",
+   "value": "#B4B8D4"
+  },
+  {
+   "var": "--np-accent-1",
+   "value": "#FF3D7F"
+  },
+  {
+   "var": "--np-accent-2",
+   "value": "#B8FF2C"
+  },
+  {
+   "var": "--np-accent-3",
+   "value": "#7C3AED"
+  },
+  {
+   "var": "--np-accent-4",
+   "value": "#00F0FF"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "features",
+   "en": "Features",
+   "ru": "Возможности"
+  },
+  {
+   "id": "pricing",
+   "en": "Pricing & ROI",
+   "ru": "Тарифы и ROI"
+  },
+  {
+   "id": "cases",
+   "en": "Cases",
+   "ru": "Кейсы"
+  },
+  {
+   "id": "contact",
+   "en": "Contact",
+   "ru": "Контакты"
+  }
+ ]
+}

@@ -64,6 +64,21 @@ describe('capability manifest', () => {
     expect(byId.get('soiree-atelier')!.editing.texts.status).toBe('verified');
   });
 
+  it('confirms every main-port template with a TemplateAdapter (Stage 3.2) end to end', () => {
+    const adapted = [...MAIN_PORT_IDS].filter((id) => kitFor(id));
+    expect(adapted.length).toBeGreaterThan(0);
+    for (const id of adapted) {
+      const t = byId.get(id)!;
+      expect(t.engine, id).toBe('kit');
+      expect(t.staticPort, id).toBe(false);
+      expect(t.editing.texts.status, id).toBe('verified');
+      expect(t.editing.texts.count, id).toBe(kitFor(id)!.manifest.texts.length);
+      expect(t.editing.stableIds.count, id).toBe(t.editing.texts.count);
+      expect(t.editing.theme.status, id).toBe('verified');
+      expect(t.editing.photos.status, id).toBe(kitFor(id)!.manifest.photos.length ? 'verified' : 'none');
+    }
+  });
+
   it('is deterministic', () => {
     const sample = visible.filter((_, i) => i % 37 === 0);
     for (const t of sample) {

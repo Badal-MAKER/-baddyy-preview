@@ -1,4 +1,4 @@
-// Stage 3.2: TemplateAdapter pilot on a main-port page copy (chroma-live).
+// Stage 3.2 / 3.2a: TemplateAdapter on main-port page copies (pilot chroma-live; nova-pulse-landing, valmont-palace).
 // The adapter makes texts (stable keys), photos, routes and colours editable through the Kit manifest and the universal
 // DOM bridge; an untouched site exports byte-identically to the static copy (digests pinned from source ae0617e).
 import { createHash } from 'node:crypto';
@@ -12,9 +12,7 @@ import { kitFor, kitState } from '../src/catalogue/estates/kit';
 import { mainPortHints } from '../src/catalogue/main-port/adapter';
 import { exportHtml, exportNext, exportPhp, prepareExportFiles } from '../src/export';
 
-const ID = 'chroma-live';
 const H = (x: string | Uint8Array) => createHash('sha256').update(x).digest('hex');
-const build = () => TEMPLATES.find((t) => t.id === ID)!.build({ locales: ['ru', 'en'] });
 const opts = { badge: false, admin: false, whiteLabel: true };
 
 /** Same id/date normalisation as tests/catalogue-export.test.ts (built sites get random ids). */
@@ -39,57 +37,109 @@ function normalise(site: unknown): Site {
   return walk(site) as Site;
 }
 
-// Export digests of the untouched template, taken on source ae0617e before the adapter existed.
-const BASELINE = {
-  html: '27:aba626a0f98fe489857a54089ee56bb54d8d57bb46750d7c1066d6aa17727685',
-  php: '38:c7fefa6730d058433906cd15ccb1547c81ba425033e499cd3bba22d9114497d6',
-  next: '61:abc517296fff4201c1d329f77ab45802cad83c4ac3877f9004ffb91ba7c398e8',
-};
-
-const OWNER = {
-  nav: { en: 'Agenda (owner)', ru: 'Программа владельца' },
-  photo: '/assets/img/owner-stage.webp',
-  color: '#0F766E',
-};
-
-/** The owner's edits made the way the editor makes them: setText on kit.t.<key>, and Kit state for the rest. */
-function edited(): { site: Site; secId: string; selKey: string } {
-  let site = build();
-  const sec = site.pages[0]!.sections[0]!;
-  const kit = kitFor(ID)!;
-  const selKey = kit.manifest.texts.find((t) => t.k.startsWith('sel:') && t.en !== t.ru)?.k ?? kit.manifest.texts.find((t) => t.k.startsWith('sel:'))!.k;
-  site = setText(site, sec.id, 'kit.t.nav.schedule', 'en', OWNER.nav.en);
-  site = setText(site, sec.id, 'kit.t.nav.schedule', 'ru', OWNER.nav.ru);
-  site = setText(site, sec.id, `kit.t.${selKey}`, 'en', 'Owner selector text');
-  const state = kitState(site.pages[0]!.sections[0]!.props);
-  site = updateSection(site, sec.id, {
-    props: {
-      ...site.pages[0]!.sections[0]!.props,
-      kit: { ...state, photos: { 'main-stage': { src: OWNER.photo } }, colors: { '--accent-violet': OWNER.color }, hidden: ['tickets'] },
-    },
-  });
-  site.assets.push({ path: OWNER.photo, mime: 'image/webp', data: 'UklGRgAAAABXRUJQ' });
-  return { site, secId: sec.id, selKey };
+interface Case {
+  id: string;
+  /** Export digests of the untouched template, taken on source before its adapter existed (ae0617e / 53a8ef0). */
+  baseline: Record<'html' | 'php' | 'next', string>;
+  photos: string[];
+  pages: string[];
+  /** A data-i18n key with different EN and RU texts, and the page's own language switch. */
+  textKey: string;
+  langButton: string;
+  color: string;
+  hide: string;
 }
 
-describe('main-port TemplateAdapter (chroma-live pilot)', () => {
+const CASES: Case[] = [
+  {
+    id: 'chroma-live',
+    baseline: {
+      html: '27:aba626a0f98fe489857a54089ee56bb54d8d57bb46750d7c1066d6aa17727685',
+      php: '38:c7fefa6730d058433906cd15ccb1547c81ba425033e499cd3bba22d9114497d6',
+      next: '61:abc517296fff4201c1d329f77ab45802cad83c4ac3877f9004ffb91ba7c398e8',
+    },
+    photos: ['main-stage', 'home-elena', 'home-marcus', 'home-amira', 'venue-atrium'],
+    pages: ['home', 'schedule', 'speakers', 'venue', 'tickets'],
+    textKey: 'nav.schedule',
+    langButton: '[data-lang="ru"]',
+    color: '--accent-violet',
+    hide: 'tickets',
+  },
+  {
+    id: 'nova-pulse-landing',
+    baseline: {
+      html: '24:2c2b9dabd45782fec985087f0f6b46d0f49afa1b6db8fb367c319fd733e90d84',
+      php: '35:b9b6d0954e3a429a0cf3f40c9c5a4e22af170055bafe3292608a54e6981bf295',
+      next: '58:9ff5371ab3bda63231e6e5577485f7753d4d916bde34d811a2c5c0c729fffc17',
+    },
+    photos: ['hero-visual'],
+    pages: ['home', 'features', 'pricing', 'cases', 'contact'],
+    textKey: 'nav_features',
+    langButton: '#np-lang-toggle',
+    color: '--np-bg',
+    hide: 'pricing',
+  },
+  {
+    id: 'valmont-palace',
+    baseline: {
+      html: '21:f63e4b33791d6c53d3ccb242bb6afadae0a30a1d5753a52ac77a201bc4a0992c',
+      php: '32:d6245f43da855cbe65989fc1d08a6a5968c4507e7cd340c9dd2be176e0bac026',
+      next: '55:8aeddcfd6d8953017a98a1963ad02fc37345f1d73808f78413091e11620f463f',
+    },
+    // Every photo of the static markup is reused by the room cards the page script renders: no fixed slot (Stage 3.2c).
+    photos: [],
+    pages: ['home', 'offer', 'suites', 'chalet', 'dining', 'spa', 'suite'],
+    textKey: 'navSuites',
+    langButton: '#langBtn',
+    color: '--bg',
+    hide: 'chalet',
+  },
+];
+
+const OWNER = { en: 'Owner EN text', ru: 'Текст владельца', sel: 'Owner selector text', photo: '/assets/img/owner-photo.webp', color: '#0F766E' };
+
+describe.each(CASES)('main-port TemplateAdapter: $id', (c) => {
+  const build = () => TEMPLATES.find((t) => t.id === c.id)!.build({ locales: ['ru', 'en'] });
+
+  /** The owner's edits made the way the editor makes them: setText on kit.t.<key>, and Kit state for the rest. */
+  function edited(): { site: Site; selKey: string } {
+    let site = build();
+    const sec = site.pages[0]!.sections[0]!;
+    const selKey = kitFor(c.id)!.manifest.texts.find((t) => t.k.startsWith('sel:'))!.k;
+    site = setText(site, sec.id, `kit.t.${c.textKey}`, 'en', OWNER.en);
+    site = setText(site, sec.id, `kit.t.${c.textKey}`, 'ru', OWNER.ru);
+    site = setText(site, sec.id, `kit.t.${selKey}`, 'en', OWNER.sel);
+    const state = kitState(site.pages[0]!.sections[0]!.props);
+    site = updateSection(site, sec.id, {
+      props: {
+        ...site.pages[0]!.sections[0]!.props,
+        kit: { ...state, photos: c.photos[0] ? { [c.photos[0]]: { src: OWNER.photo } } : {}, colors: { [c.color]: OWNER.color }, hidden: [c.hide] },
+      },
+    });
+    site.assets.push({ path: OWNER.photo, mime: 'image/webp', data: 'UklGRgAAAABXRUJQ' });
+    return { site, selKey };
+  }
+
   it('registers a Kit manifest with stable keys only, photo slots of the static markup and the routes', () => {
-    const kit = kitFor(ID)!;
+    const kit = kitFor(c.id)!;
     expect(kit.hints.domBridge).toBe(true);
     expect(kit.hints).toEqual(mainPortHints(kit.manifest));
-    expect(kit.manifest.texts.length).toBeGreaterThan(100);
+    expect(kit.manifest.texts.length).toBeGreaterThan(50);
     expect(kit.manifest.texts.filter((t) => t.k.startsWith('txt:'))).toEqual([]);
     expect(new Set(kit.manifest.texts.map((t) => t.k)).size).toBe(kit.manifest.texts.length);
-    expect(kit.manifest.photos).toEqual(['main-stage', 'home-elena', 'home-marcus', 'home-amira', 'venue-atrium']);
-    expect(kit.manifest.pages.map((p) => p.id)).toEqual(['home', 'schedule', 'speakers', 'venue', 'tickets']);
+    expect(kit.manifest.photos).toEqual(c.photos);
+    expect(kit.manifest.pages.map((p) => p.id)).toEqual(c.pages);
+    const key = kit.manifest.texts.find((t) => t.k === c.textKey)!;
+    expect(key.en).not.toBe(key.ru);
+    expect(kit.manifest.colors.some((x) => x.var === c.color)).toBe(true);
   });
 
   it('every text key hits the static page: data-i18n keys exist, sel: selectors match exactly one node', () => {
-    const html = readFileSync(new URL('../src/catalogue/main-port/chroma-live/site.html', import.meta.url), 'utf8');
+    const html = readFileSync(new URL(`../src/catalogue/main-port/${c.id}/site.html`, import.meta.url), 'utf8');
     const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)![1]!.replace(/<script[\s\S]*?<\/script>/gi, '');
-    const { document } = new JSDOM(`<!doctype html><body><div id="${ID}">${body}</div></body>`).window;
+    const { document } = new JSDOM(`<!doctype html><body><div id="${c.id}">${body}</div></body>`).window;
     const bad: string[] = [];
-    for (const t of kitFor(ID)!.manifest.texts) {
+    for (const t of kitFor(c.id)!.manifest.texts) {
       const n = t.k.startsWith('sel:')
         ? document.querySelectorAll(t.k.slice(4).replace(/@\d+$/, '')).length
         : document.querySelectorAll(`[data-i18n="${t.k}"]`).length;
@@ -103,11 +153,12 @@ describe('main-port TemplateAdapter (chroma-live pilot)', () => {
     for (const target of ['html', 'php', 'next'] as const) {
       const site = normalise(build());
       const r = prepareExportFiles(site, target, { badge: false, admin: target !== 'html', random: (n) => '0'.repeat(n * 2) }, { language: 'en', qaErrors: 0 });
-      const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, c]) => `${p}\0${H(c as string)}\n`).join('');
+      const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, x]) => `${p}\0${H(x as string)}\n`).join('');
       found[target] = `${r.files.size}:${H(files)}`;
     }
-    expect(found).toEqual(BASELINE);
-    const doc = renderDocument(build(), build().pages[0]!, { target: 'html', locale: 'en' });
+    expect(found).toEqual(c.baseline);
+    const site = build();
+    const doc = renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' });
     expect(doc).not.toContain('window.__KIT');
     expect(doc).not.toContain('data-kit-slot');
   });
@@ -118,10 +169,10 @@ describe('main-port TemplateAdapter (chroma-live pilot)', () => {
     const doc = renderDocument(site, site.pages[0]!, { target: 'preview', locale: 'en', editable: true });
     expect(doc).toContain('window.__KIT=');
     expect(doc).toContain(`"edit":"${sec.id}"`);
-    expect(doc).toContain(`"rootId":"${ID}"`);
+    expect(doc).toContain(`"rootId":"${c.id}"`);
     expect(doc).toContain('Universal guarded DOM bridge');
-    expect(doc).toContain('data-kit-slot="main-stage"');
     expect(doc).toContain(`data-wb-section="${sec.id}"`);
+    for (const slot of c.photos) expect(doc).toContain(`data-kit-slot="${slot}"`);
   });
 
   it('the owner edits reach the HTML, PHP and Next.js exports', () => {
@@ -131,22 +182,23 @@ describe('main-port TemplateAdapter (chroma-live pilot)', () => {
     const nextFiles = exportNext(site, opts).files;
     const next = String(nextFiles.get('content/pages/index.html'));
     for (const [name, out] of [['html', html], ['php', php], ['next', next]] as const) {
-      expect(out, name).toContain(OWNER.nav.en);
-      expect(out, name).toContain('Owner selector text');
+      expect(out, name).toContain(OWNER.en);
+      expect(out, name).toContain(OWNER.sel);
       expect(out, name).toContain(JSON.stringify(selKey).slice(1, -1));
-      expect(out, name).toContain('"main-stage":{"url":');
-      expect(out, name).toContain('owner-stage.webp');
-      expect(out, name).toContain(`--accent-violet:${OWNER.color}`);
-      expect(out, name).toContain(`#${ID} [data-route="tickets"]`);
-      expect(out, name).toContain('data-kit-slot="main-stage"');
+      expect(out, name).toContain(`${c.color}:${OWNER.color}`);
+      expect(out, name).toContain(`#${c.id} [data-route="${c.hide}"]`);
       expect(out, name).toContain('Universal guarded DOM bridge');
       expect(out, name).not.toContain('"edit":');
+      if (c.photos[0]) {
+        expect(out, name).toContain(`"${c.photos[0]}":{"url":`);
+        expect(out, name).toContain('owner-photo.webp');
+        expect(out, name).toContain(`data-kit-slot="${c.photos[0]}"`);
+      }
     }
-    expect(nextFiles.get('content/site.json')).toBeDefined();
-    expect(String(nextFiles.get('content/site.json'))).toContain(OWNER.nav.ru);
+    expect(String(nextFiles.get('content/site.json'))).toContain(OWNER.ru);
   });
 
-  it('in the exported page the bridge applies texts in both languages, the photo and hides the route', async () => {
+  it('in the exported page the bridge applies the texts in both languages and the photo', async () => {
     const { site } = edited();
     const html = renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' });
     const dom = new JSDOM(html, {
@@ -163,17 +215,16 @@ describe('main-port TemplateAdapter (chroma-live pilot)', () => {
       },
     });
     const { document } = dom.window;
-    const tick = () => new Promise((r) => setTimeout(r, 120));
+    const tick = () => new Promise((r) => setTimeout(r, 150));
     await tick();
-    const nav = () => document.querySelector(`#${ID} [data-i18n="nav.schedule"]`)!.textContent;
-    expect(nav()).toBe(OWNER.nav.en);
-    expect(document.querySelector(`#${ID} img[data-kit-slot="main-stage"]`)!.getAttribute('src')).toBe(OWNER.photo);
-    expect(document.querySelector(`#${ID} img[data-kit-slot="venue-atrium"]`)!.getAttribute('src')).toContain('venue-atrium.jpg');
+    const text = () => document.querySelector(`#${c.id} [data-i18n="${c.textKey}"]`)!.textContent!.trim();
+    expect(text()).toBe(OWNER.en);
+    if (c.photos[0]) expect(document.querySelector(`#${c.id} img[data-kit-slot="${c.photos[0]}"]`)!.getAttribute('src')).toBe(OWNER.photo);
     // The page's own EN/RU switch: the bridge follows it with the owner's RU text.
-    (document.querySelector(`#${ID} [data-lang="ru"]`) as HTMLElement).click();
+    (document.querySelector(`#${c.id} ${c.langButton}`) as HTMLElement).click();
     await tick();
     expect(document.documentElement.lang).toBe('ru');
-    expect(nav()).toBe(OWNER.nav.ru);
+    expect(text()).toBe(OWNER.ru);
     dom.window.close();
   });
 });

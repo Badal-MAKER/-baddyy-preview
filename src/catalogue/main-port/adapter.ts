@@ -68,8 +68,11 @@ export function mainPortEdits(id: string, adapter: MainPortAdapter, section: Sec
     rootId: id,
   });
   const hidden = (state.hidden ?? []).filter((p) => p !== 'home' && manifest.pages.some((x) => x.id === p));
-  // main-port routes are `<section data-route="<id>">` views with `data-route-link="<id>"` navigation.
-  const hideRoutes = hidden.length ? `${hidden.map((p) => `#${id} [data-route="${p}"],#${id} [data-route-link="${p}"]`).join(',')}{display:none!important}` : '';
+  // main-port routes, by convention of the page copy: `#view-<id>` / `data-view="<id>"` views and
+  // `data-route="<id>"`, `data-route="#/<id>"` or `data-route-link="<id>"` navigation.
+  const routeRule = (p: string) =>
+    [`[data-route="${p}"]`, `[data-route="#/${p}"]`, `[data-route-link="${p}"]`, `[data-view="${p}"]`, `#view-${p}`].map((sel) => `#${id} ${sel}`).join(',');
+  const hideRoutes = hidden.length ? `${hidden.map(routeRule).join(',')}{display:none!important}` : '';
   const css = [edits.css, hideRoutes].filter(Boolean).join('\n');
   const changed = Boolean(
     Object.keys(state.t ?? {}).length ||

@@ -86,3 +86,10 @@ Golden за Этапы 1–2 (только `tests/golden/live-export.json`, бе
 - `kit.json` строит `node scripts/build-kit-manifest.mjs <id> --stable-only --write` (скрипт научен main-port): 108 текстов только со стабильными ключами (81 `data-i18n` + 27 `sel:`), 5 фото-слотов статичной разметки, 10 цветовых переменных, 5 разделов (home/schedule/speakers/venue/tickets — скрытие по стабильному `data-route`).
 - Ноль diff: мост и скрипты выводятся только в редакторе или после правок; экспорт нетронутого шаблона HTML/PHP/Next побайтно = `ae0617e` (дайджесты закреплены в `tests/main-port-adapter.test.ts`). `src/core/*` и `tests/golden/*` — 0 diff.
 - Не входит (честные пробелы): формы (нужна `site.forms` → меняется `tests/golden/source-ahead.json` → отдельный PR с одобрением golden); фото, которые подставляет скрипт страницы (карточки спикеров); тексты, генерируемые из JS-данных (расписание).
+
+## Stage 3.2a, пакет 1 — nova-pulse-landing + valmont-palace (ветка `feat/3.2a-adapter-nova-valmont`, 2026-12-19 UTC)
+- Подключены к TemplateAdapter по паттерну пилота: `kit.json` (`--stable-only`, 0 `txt:`) + 3 строки в `runtime.ts`.
+- nova-pulse-landing: 92 текста (84 `data-i18n` + 8 `sel:`), 1 фото-слот (hero-visual), 5 разделов, 8 цветов.
+- valmont-palace: 80 текстов (73 `data-i18n` + 7 `sel:`), 0 фото-слотов (все 4 фото статичной разметки повторно используют JS-карточки номеров → Stage 3.2c), 7 разделов, 7 цветов.
+- Общий адаптер: скрытие разделов покрывает все соглашения main-port (`#view-<id>`, `data-view`, `data-route`, `data-route="#/<id>"`, `data-route-link`); генератор знает переключатели языка новых шаблонов.
+- Тесты: `tests/main-port-adapter.test.ts` — таблица шаблонов (6 тестов × 3); `capability-manifest.test.ts` сам подтверждает каждый main-port с адаптером. Экспорт без правок HTML/PHP/Next побайтно = source 53a8ef0. `src/core/*`, `tests/golden/*` — 0 diff.
