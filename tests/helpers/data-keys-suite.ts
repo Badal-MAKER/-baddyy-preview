@@ -90,6 +90,14 @@ async function open(html: string, lang?: string) {
       w.scrollTo = () => {};
       w.HTMLCanvasElement.prototype.getContext = () => null;
       w.addEventListener('error', (e) => e.preventDefault());
+      // Page clocks are fixed (a weekday morning): texts that depend on the time of day (opening hours, today's
+      // slots) must not make the counts below depend on when the suite runs.
+      const RealDate = w.Date as DateConstructor;
+      const FIXED = RealDate.parse('2026-06-10T09:00:00Z');
+      w.Date = class extends RealDate {
+        constructor(...args: unknown[]) { super(...((args.length ? args : [FIXED]) as [number])); }
+        static override now() { return FIXED; }
+      };
     },
   });
   await tick();
