@@ -12,6 +12,7 @@ import { mainPortHints } from '../../src/catalogue/main-port/adapter';
 import { findDataBlocks, isDataKey, resolveDataLeaf, scriptSafeString, sinkSafe } from '../../src/catalogue/main-port/data-keys';
 import { localiseMainPortAssets } from '../../src/catalogue/main-port/render';
 import { exportHtml, exportNext, exportPhp, prepareExportFiles } from '../../src/export';
+import { withoutPortForms } from './port-forms';
 import { startLangSnippets, undoSchema33, undoStartLang } from './start-lang';
 import { NASTY } from './data-keys';
 
@@ -147,7 +148,7 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
       const undone = { undone: 0 };
       const schema33 = { undone: 0 };
       for (const target of ['html', 'php', 'next'] as const) {
-        const r = prepareExportFiles(normalise(build()), target, { badge: false, admin: target !== 'html', random: (n) => '0'.repeat(n * 2) }, { language: 'en', qaErrors: 0 });
+        const r = prepareExportFiles(normalise(withoutPortForms(c.id, build())), target, { badge: false, admin: target !== 'html', random: (n) => '0'.repeat(n * 2) }, { language: 'en', qaErrors: 0 });
         // Stage 3.2g: the RU page's start-language substitution is turned back, so the pre-3.2g digest still holds
         const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, x]) => `${p}\0${H(undoStartLang(c.id, undoSchema33(p, x as string, schema33) as string, undone) as string)}\n`).join('');
         found[target] = `${r.files.size}:${H(files)}`;

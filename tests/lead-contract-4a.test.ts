@@ -238,6 +238,28 @@ const CASES: Case[] = [
     csv: ['subscribe', 'news@example.com'],
   },
   {
+    // main-port: the booking drawer (wing and nights from the floating booking bar) sends through Lead contract v1.
+    id: 'valmont-palace', form: 'valmont-booking', path: '/',
+    send: async (page) => {
+      await page.selectOption('#bbNights', '7');
+      await page.click('#bbSubmitBtn');
+      await page.fill('#bookForm [name=name]', 'Vera Valmont');
+      await page.fill('#bookForm [name=email]', 'vera.v@example.com');
+      await page.click('#bookForm button[type=submit]');
+      await page.waitForSelector('#bookConfirm:has-text("Your request has been sent.")');
+    },
+    csv: ['valmont-booking', 'Vera Valmont', 'vera.v@example.com', '7 Nights', ',7,2,'],
+  },
+  {
+    id: 'valmont-palace', key: 'valmont-palace newsletter', form: 'valmont-newsletter', path: '/',
+    send: async (page) => {
+      await page.fill('#newsForm [name=email]', 'alps@example.com');
+      await page.click('#newsForm button[type=submit]');
+      await page.waitForSelector('#newsMsg:has-text("Your request has been sent.")');
+    },
+    csv: ['valmont-newsletter', 'alps@example.com'],
+  },
+  {
     // The checkout form (address card) sends the whole basket; the overlay opens only after the lead is stored.
     id: 'botanical-alchemy', form: 'botanical-order', path: '/',
     send: async (page) => {

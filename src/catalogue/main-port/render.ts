@@ -1,6 +1,8 @@
 import { buildTemplate, type ColorTokens, type RenderCtx, type Section, type Site, type VNode } from '../../core';
 import { mainPortEdits, type MainPortAdapter } from './adapter';
 import { MAIN_PORT_SPECS, type MainPortId } from './specs';
+import { bindMainPortForms, mainPortForms } from './forms';
+import leadClient from '../lead-client.js?raw';
 
 export interface MainPortAsset {
   file: string;
@@ -138,6 +140,8 @@ export function makeMainPortRenderer(
     // Stage 3.2 TemplateAdapter: nothing is added unless the template has an adapter and the site is edited or editable.
     const edits = adapter ? mainPortEdits(id, adapter, section, ctx, body, prefix) : null;
     const emit = Boolean(edits?.emit);
+    // Lead contract v1: mapped forms send to /admin on an exported site; nothing changes in the preview.
+    const leads = bindMainPortForms(id, emit ? edits!.body : body, ctx);
     return el('div', { id, 'data-wb-section': ctx.editable ? section.id : undefined }, [
       el('script', {}, [trusted(guardScript)]),
       styles ? el('style', {}, [trusted(resolve(styles))]) : null,
@@ -145,7 +149,8 @@ export function makeMainPortRenderer(
       emit && edits!.css ? el('style', {}, [trusted(edits!.css)]) : null,
       emit ? el('script', {}, [trusted(edits!.script)]) : null,
       isPreview && inlineSvgSprite ? el('div', { style: 'display:none', 'aria-hidden': 'true' }, [trusted(inlineSvgSprite)]) : null,
-      trusted(resolve(emit ? edits!.body : body)),
+      leads.bound ? el('script', {}, [trusted(leadClient)]) : null,
+      trusted(resolve(leads.body)),
       emit ? el('script', {}, [trusted(edits!.bridge)]) : null,
     ]) as VNode;
   };
@@ -158,7 +163,7 @@ export function buildMainPortSite(
 ): Site {
   const spec = MAIN_PORT_SPECS[id];
   const site = buildTemplate(
-    () => ({
+    (L) => ({
       id: spec.id,
       name: spec.name.en,
       preset: spec.preset,
@@ -173,7 +178,7 @@ export function buildMainPortSite(
           sections: [['hero', { variant: spec.id }]],
         },
       ],
-      forms: [],
+      forms: mainPortForms(id, L),
       themePatch: { colors: { ...spec.colors } },
     }),
     options,
