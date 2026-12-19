@@ -5,6 +5,7 @@ import '../src/catalogue';
 import {
   buildCapabilityManifest, CAPABILITIES, describeTemplate, ENGINES, validateTemplateCapabilities, verifyCapabilities,
 } from '../src/catalogue/capabilities/manifest';
+import { kitFor } from '../src/catalogue/estates/kit';
 import { MAIN_PORT_IDS } from '../src/catalogue/main-port/specs';
 // @ts-expect-error -- plain ESM build script without type declarations
 import { catalogueCount, HIDDEN_TEMPLATES } from '../scripts/stage-site.mjs';
@@ -51,7 +52,8 @@ describe('capability manifest', () => {
 
   it('marks the main-port static copies (Stage 2.1 gap) and nothing else as static ports', () => {
     const ports = manifest.templates.filter((t) => t.staticPort).map((t) => t.templateId).sort();
-    expect(ports).toEqual([...MAIN_PORT_IDS].filter((id) => id !== 'soiree-atelier').sort());
+    // A main-port template with a TemplateAdapter (Stage 3.2, Kit manifest) is no longer a static copy.
+    expect(ports).toEqual([...MAIN_PORT_IDS].filter((id) => id !== 'soiree-atelier' && !kitFor(id)).sort());
     for (const id of ports) {
       const t = byId.get(id)!;
       expect(t.engine).toBe('legacy-theme');
