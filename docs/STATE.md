@@ -3,12 +3,12 @@
 > Живой GitHub (`git log`, PR, CI) главнее этого текста. При расхождении верь GitHub и обнови этот файл.
 > Протокол работы — `AGENTS.md` / `CLAUDE.md`. Стратегия и правила владельца — `docs/HANDOVER.md` (его раздел 7 архивный).
 
-**Обновлено:** 2026-12-18 21:30 UTC — Claude Code (облачная сессия)
+**Обновлено:** 2026-12-18 — Claude Code (облачная сессия)
 
-**Статус:** Этап 1 закрыт по коду и CI (PR #64 смержен, Run #255 18/18). Stage 2.2 пилот chroma-live — ветка `feat/2.2-pilot-chroma-live-binary-assets`, PR в `source` без merge. ЖЁСТКИЙ РЕЛИЗНЫЙ БЛОКЕР §8 (SQLite WAL-reset).
+**Статус:** Этап 1 закрыт. Stage 2.2 пилот chroma-live смержен (PR #65, Run #258 18/18). Открыты отдельные PR без merge: 2.7 (число шаблонов), 2.5 (publish dry-run + защита от гонки), 2.3 (остальные 10 main-port в бинарные JPEG). ЖЁСТКИЙ РЕЛИЗНЫЙ БЛОКЕР §8 (SQLite WAL-reset).
 
 ## Живые SHA (проверено `git ls-remote` в момент обновления)
-- `source` = `6ece02320cdadb563a524dbb7c43b3f08b104ac8`
+- `source` = `f511f131f222a3ab3fa817fa9be33cb9fb3e9ad3`
 - `main`   = `9218f7315e23042551a7f4ed87eb204c974b0553` (не трогать)
 - PR #54 закрыт без merge, ветка `feat/pr54-budget-and-card-alt` = `e779641…` (сохранена)
 
@@ -25,6 +25,9 @@
 | #62 | 1F.5 PR smoke: transfer-smoke ×2 + PR release-smoke ×2 на `pull_request` | `cccb4504cc131c9a021350918edc9acbf7347c8d` |
 | #63 | docs: эстафета (HANDOVER, STATE, AGENTS = CLAUDE) | `5cbff33835129910a677449e7112797176985a93` |
 | #64 | 1C архив лидов Next.js (25k/20k, `WB_LEADS_ACTIVE_MAX`), 262 Next-SHA golden | `6ece02320cdadb563a524dbb7c43b3f08b104ac8` |
+| #65 | 2.2 пилот chroma-live: 10 JPEG бинарно + Vite `?inline`, golden 0 diff | `f511f131f222a3ab3fa817fa9be33cb9fb3e9ad3` |
+
+- Post-merge CI на `f511f13…` (после PR #65): Run #258 — **18/18 success** — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50392574350
 
 - Post-merge CI на `6ece023…` (после PR #64): Run #255 — **18/18 success** (вкл. server-smoke ×4 и main server-export next / next --sprint) — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50386826206
 
@@ -37,7 +40,8 @@
 ## Открытые PR и ветки
 - **#54** — ЗАКРЫТ без merge 2026-12-18 (владелец): «Superseded by PR #59 (localized alt) and PR #60 (home budget reduced to 1.60/1.49 MB without raising HOME_BUDGET).» Ветка `feat/pr54-budget-and-card-alt` сохранена (`e779641…`).
 - **#64** `fix/1c-leads-archive` — СМЕРЖЕН (merge commit `6ece023…`), ветка сохранена.
-- Ветка **`feat/2.2-pilot-chroma-live-binary-assets`** — PR в `source` без merge, см. блок эстафеты.
+- **#65** `feat/2.2-pilot-chroma-live-binary-assets` — СМЕРЖЕН (`f511f13…`), ветка сохранена.
+- Открыты без merge (каждый от `f511f13…`): `feat/2.7-single-source-catalogue-count`, `ci/2.5-publish-dry-run-and-race-guard`, `feat/2.3-main-port-binary-assets`. Все три правят `docs/STATE.md` → при merge второго и третьего возможен тривиальный конфликт в этом файле.
 
 ## Открытые хвосты
 1. **1C — архив заявок.** Решения владельца 2026-12-18: (а) порог 25 000 активных / перенос до 20 000, `WB_LEADS_ACTIVE_MAX` (целое ≥ 10, иначе 25 000) — ОДОБРЕНО; (б) точечное обновление 262 Next-SHA в `tests/golden/live-export.json` — ОДОБРЕНО и выполнено (html/php/php-update — 0 diff, 4 записи вне дампа не тронуты); (в) межпроцессная блокировка НЕ добавляется — **задача Stage 5** (multi-process / горизонтальное масштабирование: несколько процессов Next на одном `data/` сейчас не защищены, блокировка — внутри процесса).
@@ -59,6 +63,12 @@
    - В `main` эти числа стоят в 8 местах проверок: `release-smoke.mjs` (55, 314, 653 «All 300 templates»; 404 «1–6 of 300»; 305 `.size, 300)`), `build-offline-catalogue.mjs:39`, `capture-catalogue.mjs:52`, `export-corpus.mjs:34` (`.size, 280)`). Все 8 сейчас переписываются регулярками на 301; `main` не трогаем.
    - Фактический источник правды — список шаблонов каталога в сборке (`api.b5` в prod, его читает `lazy-photos-smoke`); `src/catalogue/photo-map.json` = 302 ключа = 301 видимый + скрытый `archive-objects`.
    - Предложение (самый узкий PR, только `scripts/stage-site.mjs` + 1 тест): считать `CATALOGUE_COUNT` из каталога (ключи `photo-map.json` минус скрытые), регулярки заменить на `\d{3}` в тех же трёх шаблонах (совпадают ровно те же 8 мест в `main`), плюс vitest: вычисленное число = числу видимых шаблонов реестра. Golden не затрагивается.
+9. **2026-12-19 — анализ остатка Этапа 2 и §8:**
+   - **2.6 PR `ci/2.6-billing-worker-checks` (без merge):** у Worker биллинга (`workers/billing`, 601 строка) был 1 node-тест (`check-webhooks.mjs`, 4 теста), и его не запускали ни CI, ни vitest; миграции 0006/0007 не применял ни один тест. Добавлено: `check-migrations.mjs` (цепочка 0001…0007 без пропусков на чистой БД; каждая таблица из SQL Worker существует; число `?` в позиционных `INSERT … VALUES` = числу столбцов) и `check-webhook-guards.mjs` (RevenueCat без секрета → 401, чужое окружение → 400 без записи, 405/404; возвраты Paddle по порядку событий, старая доставка не перетирает). Мутационно проверено: лишний `?`, неверная таблица, снятое условие `event_ms<?` — тесты падают. Job `billing-worker` в `source-build.yml` (PR и push, без npm install). Код Worker не менялся → выпуск биллинга не требуется.
+   - **Аудит Worker (только чтение), решение владельца:** (а) `Authorization` RevenueCat сравнивается обычным `===` — заменить на сравнение за постоянное время; (б) события RevenueCat из незнакомого стора (не APP_STORE/PLAY_STORE) получают 400 → бесконечные повторы у провайдера; лучше 204 с записью события без снимка. Оба — правка кода Worker = отдельный выпуск биллинга. Фактическую версию развёрнутого Worker из сессии проверить нельзя (Cloudflare вне сети); предложение: эндпоинт `/version` с SHA сборки — тоже релиз биллинга.
+   - **2.4 `photos.js` — только разведка:** 44 файла, 31,8 МБ base64. В production они уже НЕ в бандле: `build/external-photos.ts` вырезает base64 WebP в `assets/photos/<sha256>.webp` и оставляет заглушки, грузятся по требованию. Значит перенос в бинарные файлы даёт только размер репозитория (~−8 МБ), трафик и HOME_BUDGET не меняются. Риск выше, чем у main-port: модули разной формы (строки с `data:`-префиксом, объекты, `{width,height,data}`, склеенные `'…' +`), а плагин распознаёт только модули без `import` — простой `?inline` выключит внешние фото и раздует главный бандл. Нужен отдельный дизайн плагина (читать `photos/*.webp` по манифесту) и пилот на 1 модуле. Рекомендация: после 2.3, отдельным решением.
+   - **2.1 — рекомендация:** 10 статичных runtime `main-port` не дописывать по одному (у soiree-atelier 260 строк ручной разметки секций) — это задача Этапа 3 (тонкий TemplateAdapter + стабильные id). Сделать их первыми пилотами адаптера `legacy-theme`.
+   - **§8 перепроверка 2026-12-19 (archive.ubuntu.com):** noble-updates и noble-security — `libsqlite3-0 3.45.1-1ubuntu2.12`, noble-proposed — `2.13`. Блокер остаётся. Запасной путь (rollback journal при SQLite < 3.51.3 без известного патча) меняет `bootstrap.php` → golden PHP/PHP-update — только с решением владельца.
 ## Блок эстафеты
 - **Последний агент:** Claude Code (облачная сессия), 2026-12-18
 - **Ветка:** `feat/2.2-pilot-chroma-live-binary-assets` (от `source` `6ece023…`)
