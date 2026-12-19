@@ -62,6 +62,33 @@ export function mainPortThemeCss(id: string, theme: Site['theme'], defaults: Col
   return `${root}{background-color:${c.background}!important;color:${fg}!important;--bg:${c.background};--surface:${c.surface};--accent:${c.accent};--primary:${c.primary};--text:${fg};--ink:${fg}}`;
 }
 
+/**
+ * Stage 3.2g: the exported RU page starts in Russian. These page scripts take the start language from their own
+ * storage (and some from `?lang=`), never from `<html lang>`, so the /ru/ page opened in English. On a RU page the
+ * storage read below — the exact expression of the page copy — is replaced by `'ru'` (a `?lang=` override still wins
+ * where the script reads one; the visitor's switch during the visit works as before). EN pages are not changed.
+ * aura-skyline and solaris-riviera read `<html lang>` already.
+ */
+export const MAIN_PORT_START_LANG: Partial<Record<MainPortId, string>> = {
+  'chroma-live': "storage.get('chroma-lang','en')",
+  'forma-atelier': "store.get('lang','en')",
+  'lumin-dental': "localStorage.getItem(cfg.slug+'-lang')",
+  'medcore-tech': "localStorage.getItem(cfg.slug+'-lang')",
+  'nova-pulse-landing': "safeStorage.get('np_lang', 'en')",
+  'prism-flow': "window.localStorage.getItem('pf_lang')",
+  'solis-med': "localStorage.getItem(cfg.slug+'-lang')",
+  'valmont-palace': "getStore('vp_lang', 'en')",
+};
+
+/** The page body for a locale: on a RU page the start-language read becomes `'ru'` (exactly one occurrence). */
+export function mainPortBodyFor(id: MainPortId, body: string, locale: string | undefined): string {
+  const expr = MAIN_PORT_START_LANG[id];
+  if (locale !== 'ru' || !expr) return body;
+  const at = body.indexOf(expr);
+  if (at < 0 || body.indexOf(expr, at + 1) >= 0) return body;
+  return body.slice(0, at) + "'ru'" + body.slice(at + expr.length);
+}
+
 export function makeMainPortRenderer(
   id: MainPortId,
   h: unknown,
@@ -72,7 +99,8 @@ export function makeMainPortRenderer(
 ) {
   const localized = localiseMainPortAssets(id, siteHtml);
   const styles = [...localized.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1] ?? '').join('\n');
-  const body = localized.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
+  const pageBody = localized.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
+  const bodyRu = mainPortBodyFor(id, pageBody, 'ru');
   const el = h as (t: string, a?: Record<string, unknown>, c?: unknown[]) => VNode;
   const trusted = raw as (s: string) => VNode;
   const spec = MAIN_PORT_SPECS[id];
@@ -82,6 +110,7 @@ export function makeMainPortRenderer(
 
   return function renderMainPortSection(section: Section, ctx: RenderCtx): VNode {
     const isPreview = ctx.target === 'preview';
+    const body = ctx.locale === 'ru' ? bodyRu : pageBody;
     let previewMap: Record<string, string> | null = null;
     const resolve = (input: string): string => {
       if (!isPreview) return input;

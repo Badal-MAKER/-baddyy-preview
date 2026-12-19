@@ -36,7 +36,6 @@ const CASES: DataKeysCase[] = [
         ru: ['2 гостей · 495 кв. футов', '2 гостей · 645 кв. футов', '4 гостей · 785 кв. футов', '4 гостей · 1 590 кв. футов', '6 гостей · 2 690 кв. футов', '20 гостей · 1 500 кв. м'],
       },
     },
-    ruStart: 'button',
     ui: {
       root: '#homeRoomGrid',
       title: { key: 'data:ROOMS/0/title', sel: '#homeRoomGrid article:nth-of-type(1) h3' },
@@ -71,7 +70,6 @@ const CASES: DataKeysCase[] = [
         ru: ['ЭТАП 01', 'ЭТАП 02', 'ЭТАП 03', 'ЭТАП 04', '$49.00 / мес', '$79.00 / мес', '$39.00 / мес'],
       },
     },
-    ruStart: 'button',
     ui: {
       root: '#pf-view-home',
       title: { key: 'data:STATIC_COPY/hero-title', sel: '#pf-view-home h1.pf-h1' },
@@ -99,7 +97,6 @@ const CASES: DataKeysCase[] = [
     neutral: same('forma-atelier'),
     // the cart button label is a literal in the card code
     home: { total: 9, fromData: 6, neutralOnRu: 0, rest: { en: ['Add +', 'Add +', 'Add +'], ru: ['Добавить +', 'Добавить +', 'Добавить +'] } },
-    ruStart: 'button',
     ui: {
       root: '.fa-product-grid',
       title: { key: 'data:products/0/name', sel: '.fa-product-grid article:nth-of-type(1) .fa-product-name' },

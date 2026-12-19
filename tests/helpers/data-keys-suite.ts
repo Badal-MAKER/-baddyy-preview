@@ -12,6 +12,7 @@ import { mainPortHints } from '../../src/catalogue/main-port/adapter';
 import { findDataBlocks, isDataKey, resolveDataLeaf, scriptSafeString, sinkSafe } from '../../src/catalogue/main-port/data-keys';
 import { localiseMainPortAssets } from '../../src/catalogue/main-port/render';
 import { exportHtml, exportNext, exportPhp, prepareExportFiles } from '../../src/export';
+import { startLangSnippets, undoStartLang } from './start-lang';
 import { NASTY } from './data-keys';
 
 export interface DataKeysCase {
@@ -31,9 +32,6 @@ export interface DataKeysCase {
   /** Script-rendered texts of the home page: how many, how many come from data keys, neutral ones, and the rest. */
   /** `afterTotal`: leaves after the edit, when an original text with inline markup (`<br>`) becomes a plain leaf. */
   home: { total: number; afterTotal?: number; fromData: number; neutralOnRu: number; rest: { en: string[]; ru: string[] } };
-  /** `button`: the page script ignores <html lang> and `?lang=` (pre-existing main-port gap): RU is reached with the
-   *  template's own language button. */
-  ruStart?: 'button';
   ui: {
     /** Where the page script renders (leaves are counted under it). */
     root: string;
@@ -80,7 +78,7 @@ function normalise(site: unknown): Site {
 const tick = () => new Promise((r) => setTimeout(r, 150));
 async function open(html: string, lang?: string) {
   const dom = new JSDOM(html, {
-    // main-port page scripts take the start language from `?lang=` (some ignore <html lang>)
+    // `?lang=` as a preview link would pass it; the page language itself is covered by tests/main-port-start-lang.test.ts
     url: lang ? `https://example.test/?lang=${lang}` : 'https://example.test/',
     runScripts: 'dangerously',
     pretendToBeVisual: true,
@@ -146,12 +144,23 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
 
     it('an untouched site exports byte-identically to the baseline (HTML, PHP, Next.js)', () => {
       const found: Record<string, string> = {};
+      const undone = { undone: 0 };
       for (const target of ['html', 'php', 'next'] as const) {
         const r = prepareExportFiles(normalise(build()), target, { badge: false, admin: target !== 'html', random: (n) => '0'.repeat(n * 2) }, { language: 'en', qaErrors: 0 });
-        const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, x]) => `${p}\0${H(x as string)}\n`).join('');
+        // Stage 3.2g: the RU page's start-language substitution is turned back, so the pre-3.2g digest still holds
+        const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, x]) => `${p}\0${H(undoStartLang(c.id, x as string, undone) as string)}\n`).join('');
         found[target] = `${r.files.size}:${H(files)}`;
       }
       expect(found).toEqual(c.baseline);
+      // the RU page of each export carries the substitution (HTML and PHP here: the id-normalised Next.js fixture holds
+      // no page script), and the real Next.js export below; none for a template that needs none
+      const snip = startLangSnippets(c.id);
+      expect(undone.undone).toBe(snip ? 2 : 0);
+      if (snip) {
+        const next = prepareExportFiles(build(), 'next', { badge: false, admin: true }, { language: 'en', qaErrors: 0 }).files;
+        expect(String(next.get('content/pages/index.html'))).toContain(snip.patched);
+        expect(String(next.get('content/pages/en.html'))).toContain(snip.original);
+      }
       const site = build();
       expect(renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' })).not.toContain('window.__KIT');
     });
@@ -242,15 +251,12 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
       // every text of the manifest, bridge keys of a hybrid template included: what is left is not editable at all
       const all = Object.fromEntries(kit().manifest.texts.map((t, i) => [t.k, neutral.has(t.k) ? { en: `N${i}x`, ru: `Z${i}x` } : { en: `E${i}x`, ru: `R${i}x` }]));
       for (const lang of ['en', 'ru'] as const) {
-        const toRu = async (d: { window: Window }) => { if (lang === 'ru' && c.ruStart === 'button') { (d.window.document.querySelector(`#${c.id} ${c.ui.langButton}`) as HTMLElement).click(); await tick(); } };
         const base = await open(renderDocument(build(), build().pages[0]!, { target: 'html', locale: lang }), lang);
-        await toRu(base);
         expect(base.window.document.documentElement.lang).toBe(lang);
         const before = leaves(base.window.document);
         base.window.close();
         const site = edited(all, false);
         const dom = await open(renderDocument(site, site.pages[0]!, { target: 'html', locale: lang }), lang);
-        await toRu(dom);
         const after = leaves(dom.window.document);
         dom.window.close();
         expect(before, lang).toHaveLength(c.home.total);
