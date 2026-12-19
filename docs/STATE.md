@@ -94,3 +94,10 @@ Golden за Этапы 1–2 (только `tests/golden/live-export.json`, бе
 - Общий адаптер: скрытие разделов покрывает все соглашения main-port (`#view-<id>`, `data-view`, `data-route`, `data-route="#/<id>"`, `data-route-link`); генератор знает переключатели языка новых шаблонов.
 - Тесты: общий набор `tests/helpers/main-port-adapter.ts` (6 проверок на шаблон), таблица пакета — `tests/main-port-adapter.test.ts` (3 шаблона); `capability-manifest.test.ts` сам подтверждает каждый main-port с адаптером. Экспорт без правок HTML/PHP/Next побайтно = source 53a8ef0. `src/core/*`, `tests/golden/*` — 0 diff.
 - Синхронизация с пакетом 2: общий адаптер зеркалирует `lang` корня страницы в `<html lang>` (только вместе с мостом) и скрывает `#<prefix>-view-<id>`; общие файлы обоих пакетов побайтно одинаковы — при слиянии конфликт возможен только в STATE.md.
+
+## Stage 3.2a, пакет 2 — prism-flow + forma-atelier (ветка `feat/3.2a-adapter-prism-forma`, 2026-12-19 UTC)
+- Подключены к TemplateAdapter по паттерну пилота: `kit.json` (`--stable-only`, 0 `txt:`) + 3 строки в `runtime.ts`.
+- prism-flow: 50 текстов (47 `data-i18n` + 3 `sel:`), 0 фото-слотов (единственное фото hero-canvas подставляет и скрипт страницы → Stage 3.2c), 5 разделов, 9 цветов.
+- forma-atelier: 18 текстов (15 `data-i18n` + 3 `sel:`), 0 фото, 5 разделов, 0 цветовых переменных (oklch; глобальная тема работает). Страница почти целиком рисуется скриптом из данных — полное редактирование только через ключи данных (Stage 3.2c). Предупреждение в манифесте возможностей.
+- Найдено и исправлено в общем адаптере: prism/forma переключают язык на своём корне, а не на `<html>`; без зеркала `lang` мост показывал бы EN-текст владельца на RU-странице (мутационный тест это ловит). Зеркало выводится только вместе с мостом — экспорт без правок не меняется. Скрытие разделов покрывает и `#<prefix>-view-<id>`.
+- Общие файлы (адаптер, генератор, `tests/helpers/main-port-adapter.ts`, `capability-manifest.test.ts`) побайтно совпадают с пакетом 1; таблица пакета — `tests/main-port-adapter-prism-forma.test.ts`. Экспорт без правок HTML/PHP/Next = source 53a8ef0. `src/core/*`, `tests/golden/*` — 0 diff.
