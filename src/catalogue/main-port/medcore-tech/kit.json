@@ -35,7 +35,8 @@
    "k": "data:#medcore-tech-data/copy/bookShort",
    "page": "home",
    "en": "Quote list",
-   "ru": "Спецификация"
+   "ru": "Спецификация",
+   "esc": "plain"
   },
   {
    "k": "data:#medcore-tech-data/copy/viewAll",
@@ -47,7 +48,8 @@
    "k": "data:#medcore-tech-data/copy/minutes",
    "page": "specs",
    "en": "min",
-   "ru": "мин"
+   "ru": "мин",
+   "esc": "plain"
   },
   {
    "k": "data:#medcore-tech-data/copy/demo",
@@ -569,7 +571,8 @@
    "k": "data:#medcore-tech-data/brand",
    "page": "home",
    "en": "MEDCORE TECH",
-   "ru": "MEDCORE TECH"
+   "ru": "MEDCORE TECH",
+   "esc": "plain"
   },
   {
    "k": "data:#medcore-tech-data/categories/ultrasound",

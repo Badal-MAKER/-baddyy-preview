@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import {
-  applyDataEdits, dataKey, dataPhotoUnits, dataTextUnits, findDataBlocks, parseDataKey, resolveDataLeaf, safePhotoUrl, scriptSafeString,
+  applyDataEdits, dataKey, dataPhotoUnits, dataTextUnits, findDataBlocks, parseDataKey, resolveDataLeaf, safePhotoUrl, scriptSafeString, sinkSafe
 } from '../src/catalogue/main-port/data-keys';
 import { NASTY } from './helpers/data-keys';
 
@@ -74,6 +74,17 @@ describe('data keys: parser and keys', () => {
     expect(resolveDataLeaf(blocks, 'data:T/{lang}/deep/x', 'ru')!.node.value).toBe('Глубоко');
     expect(resolveDataLeaf(blocks, 'data:DICT/missing', 'en')).toBeNull();
     expect(resolveDataLeaf(blocks, 'data:NOPE/x', 'en')).toBeNull();
+  });
+});
+
+describe('data keys: owner text made safe for its sink', () => {
+  it('html escapes markup, quotes and entities; plain swaps them for look-alikes; a text sink keeps the text', () => {
+    const v = `R&D "x" 'y' <b>z</b> &amp;`;
+    expect(sinkSafe(v)).toBe(v);
+    expect(sinkSafe(v, 'html')).toBe('R&amp;D &quot;x&quot; &#39;y&#39; &lt;b&gt;z&lt;/b&gt; &amp;amp;');
+    expect(sinkSafe(v, 'plain')).toBe('R\uff06D \u201dx\u201d \u2019y\u2019 \u2039b\u203az\u2039/b\u203a \uff06amp;');
+    expect(sinkSafe('Plain text 15 min', 'html')).toBe('Plain text 15 min');
+    expect(sinkSafe('Plain text 15 min', 'plain')).toBe('Plain text 15 min');
   });
 });
 

@@ -9,7 +9,7 @@ import '../../src/catalogue';
 import { describeTemplate, verifyCapabilities } from '../../src/catalogue/capabilities/manifest';
 import { kitFor, kitState } from '../../src/catalogue/estates/kit';
 import { mainPortHints } from '../../src/catalogue/main-port/adapter';
-import { findDataBlocks, isDataKey, resolveDataLeaf, scriptSafeString } from '../../src/catalogue/main-port/data-keys';
+import { findDataBlocks, isDataKey, resolveDataLeaf, scriptSafeString, sinkSafe } from '../../src/catalogue/main-port/data-keys';
 import { localiseMainPortAssets } from '../../src/catalogue/main-port/render';
 import { exportHtml, exportNext, exportPhp, prepareExportFiles } from '../../src/export';
 import { NASTY } from './data-keys';
@@ -20,7 +20,9 @@ export interface DataKeysCase {
   siteHtml: string;
   /** Exports of the untouched template on source before its data keys existed. */
   baseline: Record<'html' | 'php' | 'next', string>;
+  /** Data-key texts; `bridge`: texts the DOM bridge edits (data-i18n / sel:) in a hybrid template (default 0). */
   texts: number;
+  bridge?: number;
   photos: string[];
   pages: string[];
   colors: string[];
@@ -29,6 +31,9 @@ export interface DataKeysCase {
   /** Script-rendered texts of the home page: how many, how many come from data keys, neutral ones, and the rest. */
   /** `afterTotal`: leaves after the edit, when an original text with inline markup (`<br>`) becomes a plain leaf. */
   home: { total: number; afterTotal?: number; fromData: number; neutralOnRu: number; rest: { en: string[]; ru: string[] } };
+  /** `button`: the page script ignores <html lang> and `?lang=` (pre-existing main-port gap): RU is reached with the
+   *  template's own language button. */
+  ruStart?: 'button';
   ui: {
     /** Where the page script renders (leaves are counted under it). */
     root: string;
@@ -42,6 +47,8 @@ export interface DataKeysCase {
     langGroup?: string;
     /** A substring of the template's own photo URL that must disappear after the photo edit. */
     photo: string;
+    /** Images that still show that URL after the edit, because another data photo uses the same file (default 0). */
+    photoLeft?: number;
   };
 }
 
@@ -117,19 +124,24 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
     it('registers a Kit manifest whose texts and photos are all data keys that resolve in the page', () => {
       const { manifest, hints } = kit();
       expect(hints).toEqual(mainPortHints(manifest));
-      expect(manifest.texts).toHaveLength(c.texts);
-      expect(manifest.texts.every((t) => isDataKey(t.k))).toBe(true);
-      expect(new Set(manifest.texts.map((t) => t.k)).size).toBe(c.texts);
-      expect(manifest.photos).toEqual(c.photos);
+      const data = manifest.texts.filter((t) => isDataKey(t.k));
+      expect(data).toHaveLength(c.texts);
+      expect(manifest.texts).toHaveLength(c.texts + (c.bridge ?? 0));
+      expect(new Set(manifest.texts.map((t) => t.k)).size).toBe(manifest.texts.length);
+      // a dictionary entry the bridge already edits is not offered a second time: it is the bridge key's alias
+      const aliases = manifest.texts.filter((t) => t.data);
+      expect(aliases.every((t) => !isDataKey(t.k) && t.data!.split('/').pop() === t.k), 'alias = same dictionary key').toBe(true);
+      expect(data.filter((t) => aliases.some((a) => a.data === t.k)).map((t) => t.k)).toEqual([]);
+      expect(manifest.photos.filter((p) => isDataKey(p))).toEqual(c.photos);
       expect(manifest.pages.map((p) => p.id)).toEqual(c.pages);
       expect(manifest.colors.map((x) => x.var)).toEqual(c.colors);
       const blocks = findDataBlocks(localiseMainPortAssets(c.id, c.siteHtml));
-      for (const t of manifest.texts) {
+      for (const t of [...data, ...manifest.texts.filter((x) => x.data).map((x) => ({ ...x, k: x.data! }))]) {
         expect(resolveDataLeaf(blocks, t.k, 'en')?.node.value, t.k).toBe(t.en);
         expect(resolveDataLeaf(blocks, t.k, 'ru')?.node.value, t.k).toBe(t.ru);
       }
       for (const p of c.photos) expect(resolveDataLeaf(blocks, p, 'en')?.shape, p).toBe('neutral');
-      expect(manifest.texts.filter((t) => t.en === t.ru).map((t) => t.k)).toEqual(c.neutral);
+      expect(data.filter((t) => t.en === t.ru).map((t) => t.k)).toEqual(c.neutral);
     });
 
     it('an untouched site exports byte-identically to the baseline (HTML, PHP, Next.js)', () => {
@@ -148,8 +160,9 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
       const site = build();
       const entry = describeTemplate(template, site);
       expect(entry.engine).toBe('kit');
-      expect(entry.editing.texts).toMatchObject({ status: 'implemented', count: c.texts });
-      expect(entry.editing.photos).toMatchObject({ status: c.photos.length ? 'implemented' : 'none', count: c.photos.length });
+      expect(entry.editing.texts).toMatchObject({ status: 'implemented', count: c.texts + (c.bridge ?? 0) });
+      const allPhotos = kit().manifest.photos.length;
+      expect(entry.editing.photos).toMatchObject({ status: allPhotos ? 'implemented' : 'none', count: allPhotos });
       const { entry: verified, failures } = verifyCapabilities(template, entry, site);
       expect(failures).toEqual([]);
       expect(verified.editing.texts.status).toBe('verified');
@@ -166,12 +179,26 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
       for (const [name, out] of [['html', html], ['php', php], ['next', next]] as const) {
         expect(out, name).toContain('"Owner EN title"');
         expect(out, name).toContain('"Заголовок владельца"');
-        expect(out, name).toContain(scriptSafeString(NASTY));
+        // a text the script puts into markup is stored HTML-escaped (Kit manifest `esc`, see sinkSafe)
+        expect(out, name).toContain(scriptSafeString(sinkSafe(NASTY, kit().manifest.texts.find((t) => t.k === c.ui.nav.key)?.esc)));
         if (c.photos.length) expect(out, name).toContain('owner-photo.webp');
         expect(out, name).not.toContain('globalThis.pwned=1</script>');
         expect(out, name).not.toContain('"edit":');
       }
       expect(String(nextFiles.get('content/site.json'))).toContain('Заголовок владельца');
+    });
+
+    it('a bridge key with a dictionary alias edits the dictionary too (both languages, every export)', () => {
+      const alias = kit().manifest.texts.find((t) => t.data);
+      if (!alias) return;
+      const site = edited({ [alias.k]: { en: 'Alias edit EN', ru: 'Правка псевдонима' } }, false);
+      const html = String(exportHtml(site, opts).get('index.html'));
+      const php = String(exportPhp(site, opts).files.get('index.php'));
+      for (const [name, out] of [['html', html], ['php', php]] as const) {
+        const blocks = findDataBlocks(out);
+        expect(resolveDataLeaf(blocks, alias.data!, 'en')?.node.value, name).toBe('Alias edit EN');
+        expect(resolveDataLeaf(blocks, alias.data!, 'ru')?.node.value, name).toBe('Правка псевдонима');
+      }
     });
 
     it('in the exported page the edited texts (special characters included) and the photo render and follow the EN/RU switch', async () => {
@@ -193,7 +220,7 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
       if (c.photos.length) {
         const srcs = [...document.querySelectorAll(`#${c.id} img`)].map((i) => i.getAttribute('src') ?? '');
         expect(srcs).toContain(OWNER_PHOTO);
-        expect(srcs.filter((x) => x.includes(c.ui.photo))).toEqual([]);
+        expect(srcs.filter((x) => x.includes(c.ui.photo))).toHaveLength(c.ui.photoLeft ?? 0);
       }
       ($(c.ui.langButton) as HTMLElement).click();
       await tick();
@@ -211,15 +238,19 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
     it('home page: every script-rendered text is accounted for (data keys or numbers the code formats)', async () => {
       // neutral = one string for both languages (shape), not a pair that happens to have the same EN and RU text
       const blocks = findDataBlocks(localiseMainPortAssets(c.id, c.siteHtml));
-      const neutral = new Set(kit().manifest.texts.filter((t) => resolveDataLeaf(blocks, t.k, 'en')?.shape === 'neutral').map((t) => t.k));
+      const neutral = new Set(kit().manifest.texts.filter((t) => isDataKey(t.k) && resolveDataLeaf(blocks, t.k, 'en')?.shape === 'neutral').map((t) => t.k));
+      // every text of the manifest, bridge keys of a hybrid template included: what is left is not editable at all
       const all = Object.fromEntries(kit().manifest.texts.map((t, i) => [t.k, neutral.has(t.k) ? { en: `N${i}x`, ru: `Z${i}x` } : { en: `E${i}x`, ru: `R${i}x` }]));
       for (const lang of ['en', 'ru'] as const) {
+        const toRu = async (d: { window: Window }) => { if (lang === 'ru' && c.ruStart === 'button') { (d.window.document.querySelector(`#${c.id} ${c.ui.langButton}`) as HTMLElement).click(); await tick(); } };
         const base = await open(renderDocument(build(), build().pages[0]!, { target: 'html', locale: lang }), lang);
+        await toRu(base);
         expect(base.window.document.documentElement.lang).toBe(lang);
         const before = leaves(base.window.document);
         base.window.close();
         const site = edited(all, false);
         const dom = await open(renderDocument(site, site.pages[0]!, { target: 'html', locale: lang }), lang);
+        await toRu(dom);
         const after = leaves(dom.window.document);
         dom.window.close();
         expect(before, lang).toHaveLength(c.home.total);
@@ -231,6 +262,30 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
         if (lang === 'ru') expect(after.filter((t) => /N\d+x/.test(t))).toHaveLength(c.home.neutralOnRu);
         expect(after.filter((t) => !marker.test(t)), lang).toEqual(c.home.rest[lang]);
       }
+    });
+
+    it('every data text is safe wherever the page script puts it (text, markup, attribute) on every page', async () => {
+      // the generator's sink probe marks texts the script concatenates into markup (`esc`); the adapter escapes them
+      const INJ = `x"' <img src=x onerror="globalThis.pwned=1"><b data-inj>y</b> &amp; </script>`;
+      // data keys and bridge keys with a dictionary alias (the alias is edited in the script's data too)
+      const data = kit().manifest.texts.filter((t) => isDataKey(t.k) || t.data);
+      const site = edited(Object.fromEntries(data.map((t) => [t.k, { en: INJ, ru: INJ }])), false);
+      const dom = await open(renderDocument(site, site.pages[0]!, { target: 'html', locale: 'en' }), 'en');
+      const { document } = dom.window;
+      const w = dom.window as unknown as { pwned?: number; location: { hash: string } };
+      const routeOf = (e: Element) => e.getAttribute('data-page') ?? e.getAttribute('data-route') ?? e.getAttribute('href')?.slice(2).split('/')[0];
+      let shown = 0;
+      for (const page of c.pages) {
+        const el = [...document.querySelectorAll(`#${c.id} [data-page], #${c.id} [data-route], #${c.id} a[href^="#/"]`)].find((e) => routeOf(e) === page);
+        if (el) (el as HTMLElement).click(); else w.location.hash = `#/${page}`;
+        await tick();
+        expect(document.querySelector(`#${c.id} [data-inj]`), page).toBeNull();
+        expect(document.querySelector(`#${c.id} img[onerror]`), page).toBeNull();
+        shown += (document.getElementById(c.id)!.textContent!.match(/<b data-inj>/g) ?? []).length;
+      }
+      expect(w.pwned).toBeUndefined();
+      expect(shown).toBeGreaterThan(0);
+      dom.window.close();
     });
 
     it('the editor preview carries the Kit hooks; data texts are not handed to the DOM bridge', () => {

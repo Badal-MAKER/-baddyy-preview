@@ -5,55 +5,64 @@
    "k": "nav_home",
    "page": "all",
    "en": "Platform",
-   "ru": "Платформа"
+   "ru": "Платформа",
+   "data": "data:I18N/{lang}/nav_home"
   },
   {
    "k": "nav_catalog",
    "page": "all",
    "en": "Modules",
-   "ru": "Модули"
+   "ru": "Модули",
+   "data": "data:I18N/{lang}/nav_catalog"
   },
   {
    "k": "nav_about",
    "page": "all",
    "en": "ROI & Architecture",
-   "ru": "ROI и архитектура"
+   "ru": "ROI и архитектура",
+   "data": "data:I18N/{lang}/nav_about"
   },
   {
    "k": "nav_contact",
    "page": "all",
    "en": "Book Demo",
-   "ru": "Заказать демо"
+   "ru": "Заказать демо",
+   "data": "data:I18N/{lang}/nav_contact"
   },
   {
    "k": "plan_bag",
    "page": "all",
    "en": "Stack",
-   "ru": "Стек"
+   "ru": "Стек",
+   "data": "data:I18N/{lang}/plan_bag"
   },
   {
    "k": "cta_explore",
    "page": "all",
    "en": "Explore SaaS Modules",
-   "ru": "Смотреть модули SaaS"
+   "ru": "Смотреть модули SaaS",
+   "data": "data:I18N/{lang}/cta_explore"
   },
   {
    "k": "cta_calc",
    "page": "all",
    "en": "Calculate Team ROI",
-   "ru": "Рассчитать ROI команды"
+   "ru": "Рассчитать ROI команды",
+   "data": "data:I18N/{lang}/cta_calc"
   },
   {
    "k": "cta_inspect",
    "page": "all",
    "en": "Inspect Node",
-   "ru": "Открыть узел"
+   "ru": "Открыть узел",
+   "data": "data:I18N/{lang}/cta_inspect"
   },
   {
    "k": "canvas_sub",
    "page": "all",
    "en": "Select any pipeline stage to inspect live event payloads and latency.",
-   "ru": "Выберите этап пайплайна, чтобы увидеть JSON-событие и задержку."
+   "ru": "Выберите этап пайплайна, чтобы увидеть JSON-событие и задержку.",
+   "data": "data:I18N/{lang}/canvas_sub"
   },
   {
    "k": "demo_metrics",
@@ -65,37 +74,43 @@
    "k": "featured_heading",
    "page": "all",
    "en": "Core Platform Modules",
-   "ru": "Ключевые модули платформы"
+   "ru": "Ключевые модули платформы",
+   "data": "data:I18N/{lang}/featured_heading"
   },
   {
    "k": "view_all",
    "page": "all",
    "en": "View All Modules →",
-   "ru": "Все модули →"
+   "ru": "Все модули →",
+   "data": "data:I18N/{lang}/view_all"
   },
   {
    "k": "catalog_title",
    "page": "all",
    "en": "SaaS Modules & Cloud Connectors",
-   "ru": "Модули SaaS и облачные коннекторы"
+   "ru": "Модули SaaS и облачные коннекторы",
+   "data": "data:I18N/{lang}/catalog_title"
   },
   {
    "k": "catalog_sub",
    "page": "all",
    "en": "Filter by pipeline layer, search capabilities, and build your monthly workspace stack.",
-   "ru": "Фильтруйте по уровню пайплайна, ищите функции и собирайте свой стек."
+   "ru": "Фильтруйте по уровню пайплайна, ищите функции и собирайте свой стек.",
+   "data": "data:I18N/{lang}/catalog_sub"
   },
   {
    "k": "lbl_search",
    "page": "all",
    "en": "Search modules",
-   "ru": "Поиск модулей"
+   "ru": "Поиск модулей",
+   "data": "data:I18N/{lang}/lbl_search"
   },
   {
    "k": "lbl_category",
    "page": "all",
    "en": "Layer",
-   "ru": "Уровень"
+   "ru": "Уровень",
+   "data": "data:I18N/{lang}/lbl_category"
   },
   {
    "k": "opt_all",
@@ -107,25 +122,32 @@
    "k": "opt_media",
    "page": "all",
    "en": "Media & Video",
-   "ru": "Медиа и видео"
+   "ru": "Медиа и видео",
+   "data": "data:I18N/{lang}/opt_media",
+   "esc": "plain"
   },
   {
    "k": "opt_ai",
    "page": "all",
    "en": "AI Curation",
-   "ru": "AI-курация"
+   "ru": "AI-курация",
+   "data": "data:I18N/{lang}/opt_ai",
+   "esc": "plain"
   },
   {
    "k": "opt_publish",
    "page": "all",
    "en": "Web Publishing",
-   "ru": "Веб-публикация"
+   "ru": "Веб-публикация",
+   "data": "data:I18N/{lang}/opt_publish",
+   "esc": "plain"
   },
   {
    "k": "lbl_sort",
    "page": "all",
    "en": "Sort by",
-   "ru": "Сортировка"
+   "ru": "Сортировка",
+   "data": "data:I18N/{lang}/lbl_sort"
   },
   {
    "k": "sort_featured",
@@ -149,49 +171,57 @@
    "k": "btn_reset",
    "page": "all",
    "en": "Reset",
-   "ru": "Сбросить"
+   "ru": "Сбросить",
+   "data": "data:I18N/{lang}/btn_reset"
   },
   {
    "k": "empty_msg",
    "page": "all",
    "en": "No modules match your current filter.",
-   "ru": "По выбранным фильтрам модули не найдены."
+   "ru": "По выбранным фильтрам модули не найдены.",
+   "data": "data:I18N/{lang}/empty_msg"
   },
   {
    "k": "back_catalog",
    "page": "all",
    "en": "← Back to Modules",
-   "ru": "← Назад к модулям"
+   "ru": "← Назад к модулям",
+   "data": "data:I18N/{lang}/back_catalog"
   },
   {
    "k": "calc_heading",
    "page": "all",
    "en": "Team Efficiency & Cost Simulator",
-   "ru": "Калькулятор эффективности и экономии"
+   "ru": "Калькулятор эффективности и экономии",
+   "data": "data:I18N/{lang}/calc_heading"
   },
   {
    "k": "calc_seats",
    "page": "all",
    "en": "Active team seats (1 – 250)",
-   "ru": "Участников в команде (1 – 250)"
+   "ru": "Участников в команде (1 – 250)",
+   "data": "data:I18N/{lang}/calc_seats"
   },
   {
    "k": "calc_assets",
    "page": "all",
    "en": "Monthly media releases (5 – 500)",
-   "ru": "Медиа-релизов в месяц (5 – 500)"
+   "ru": "Медиа-релизов в месяц (5 – 500)",
+   "data": "data:I18N/{lang}/calc_assets"
   },
   {
    "k": "calc_rate",
    "page": "all",
    "en": "Avg. specialist hourly rate ($20 – $250/hr)",
-   "ru": "Ставка специалиста ($20 – $250/ч)"
+   "ru": "Ставка специалиста ($20 – $250/ч)",
+   "data": "data:I18N/{lang}/calc_rate"
   },
   {
    "k": "res_hours",
    "page": "all",
    "en": "Estimated Hours Saved / Month",
-   "ru": "Экономия часов в месяц"
+   "ru": "Экономия часов в месяц",
+   "data": "data:I18N/{lang}/res_hours"
   },
   {
    "k": "res_savings",
@@ -209,79 +239,92 @@
    "k": "contact_sub",
    "page": "all",
    "en": "Local interactive demo form — test validation and instant confirmation in sandbox mode.",
-   "ru": "Локальная демо-форма — проверка валидации и подтверждения в режиме песочницы."
+   "ru": "Локальная демо-форма — проверка валидации и подтверждения в режиме песочницы.",
+   "data": "data:I18N/{lang}/contact_sub"
   },
   {
    "k": "frm_name",
    "page": "all",
    "en": "Full Name *",
-   "ru": "Имя и фамилия *"
+   "ru": "Имя и фамилия *",
+   "data": "data:I18N/{lang}/frm_name"
   },
   {
    "k": "frm_email",
    "page": "all",
    "en": "Work Email *",
-   "ru": "Рабочий Email *"
+   "ru": "Рабочий Email *",
+   "data": "data:I18N/{lang}/frm_email"
   },
   {
    "k": "frm_notes",
    "page": "all",
    "en": "Workflow Goals",
-   "ru": "Задачи по автоматизации"
+   "ru": "Задачи по автоматизации",
+   "data": "data:I18N/{lang}/frm_notes"
   },
   {
    "k": "frm_submit",
    "page": "all",
    "en": "Submit Demo Request",
-   "ru": "Отправить демо-запрос"
+   "ru": "Отправить демо-запрос",
+   "data": "data:I18N/{lang}/frm_submit"
   },
   {
    "k": "drawer_title",
    "page": "all",
    "en": "Workspace Module Stack",
-   "ru": "Выбранный стек модулей"
+   "ru": "Выбранный стек модулей",
+   "data": "data:I18N/{lang}/drawer_title"
   },
   {
    "k": "promo_label",
    "page": "all",
    "en": "Promo code (try PRISM20)",
-   "ru": "Промокод (попробуйте PRISM20)"
+   "ru": "Промокод (попробуйте PRISM20)",
+   "data": "data:I18N/{lang}/promo_label"
   },
   {
    "k": "promo_apply",
    "page": "all",
    "en": "Apply",
-   "ru": "Применить"
+   "ru": "Применить",
+   "data": "data:I18N/{lang}/promo_apply"
   },
   {
    "k": "subtotal_lbl",
    "page": "all",
    "en": "Subtotal",
-   "ru": "Подытог"
+   "ru": "Подытог",
+   "data": "data:I18N/{lang}/subtotal_lbl"
   },
   {
    "k": "discount_lbl",
    "page": "all",
    "en": "Discount",
-   "ru": "Скидка"
+   "ru": "Скидка",
+   "data": "data:I18N/{lang}/discount_lbl"
   },
   {
    "k": "total_lbl",
    "page": "all",
    "en": "Monthly Total",
-   "ru": "Итого в месяц"
+   "ru": "Итого в месяц",
+   "data": "data:I18N/{lang}/total_lbl"
   },
   {
    "k": "checkout_btn",
    "page": "all",
    "en": "Simulate Stack Activation",
-   "ru": "Симулировать активацию"
+   "ru": "Симулировать активацию",
+   "data": "data:I18N/{lang}/checkout_btn"
   },
   {
    "k": "demo_notice",
    "page": "all",
    "en": "Interactive workflow workspace",
-   "ru": "Интерактивное рабочее пространство"
+   "ru": "Интерактивное рабочее пространство",
+   "data": "data:I18N/{lang}/demo_notice"
   },
   {
    "k": "sel:#prism-flow > div > header > div:nth-of-type(1) > a > span",
@@ -300,10 +343,230 @@
    "page": "all",
    "en": "RU",
    "ru": "RU"
+  },
+  {
+   "k": "data:NODES/0/title",
+   "page": "home",
+   "en": "Ingest Media",
+   "ru": "Загрузка медиа"
+  },
+  {
+   "k": "data:NODES/0/sub",
+   "page": "home",
+   "en": "4K RAW & Photo Upload",
+   "ru": "Приём 4K-видео и фото"
+  },
+  {
+   "k": "data:NODES/0/payload",
+   "page": "home",
+   "en": "{\n  \"node\": \"ingest.stream\",\n  \"accepted\": [\"MP4\", \"WebP\", \"RAW\"],\n  \"edge_region\": \"auto-nearest\",\n  \"latency_ms\": 11\n}",
+   "ru": "{\n  \"node\": \"ingest.stream\",\n  \"accepted\": [\"MP4\", \"WebP\", \"RAW\"],\n  \"edge_region\": \"auto-nearest\",\n  \"latency_ms\": 11\n}"
+  },
+  {
+   "k": "data:NODES/1/title",
+   "page": "home",
+   "en": "Curate // AI",
+   "ru": "AI-Курация"
+  },
+  {
+   "k": "data:NODES/1/sub",
+   "page": "home",
+   "en": "Auto-Tag & Color Match",
+   "ru": "Автотеги и цветокор"
+  },
+  {
+   "k": "data:NODES/2/title",
+   "page": "home",
+   "en": "Client Gallery",
+   "ru": "Галерея клиента"
+  },
+  {
+   "k": "data:NODES/2/sub",
+   "page": "home",
+   "en": "Live Frame Comments",
+   "ru": "Комментарии по кадрам"
+  },
+  {
+   "k": "data:NODES/3/title",
+   "page": "home",
+   "en": "Publish to Web",
+   "ru": "Публикация в сеть"
+  },
+  {
+   "k": "data:NODES/3/sub",
+   "page": "home",
+   "en": "Instant Global CDN",
+   "ru": "Мгновенный деплой"
+  },
+  {
+   "k": "data:MODULES/0/tag",
+   "page": "home",
+   "en": "Media & Video",
+   "ru": "Медиа и видео"
+  },
+  {
+   "k": "data:MODULES/0/name",
+   "page": "home",
+   "en": "Ingest & Media Studio",
+   "ru": "Студия приёма медиа"
+  },
+  {
+   "k": "data:MODULES/0/desc",
+   "page": "home",
+   "en": "Drag-and-drop 4K video and high-res photography workspace with frame-accurate client annotations and custom media slots.",
+   "ru": "Рабочее пространство для 4K-видео и фото высокого разрешения с покадровыми заметками клиентов и заменяемыми слотами."
+  },
+  {
+   "k": "data:MODULES/0/variants/0/label",
+   "page": "product",
+   "en": "Team (10 Seats)",
+   "ru": "Команда (10 мест)"
+  },
+  {
+   "k": "data:MODULES/0/variants/1/label",
+   "page": "product",
+   "en": "Studio (30 Seats)",
+   "ru": "Студия (30 мест)"
+  },
+  {
+   "k": "data:MODULES/1/tag",
+   "page": "home",
+   "en": "AI Curation",
+   "ru": "AI-курация"
+  },
+  {
+   "k": "data:MODULES/1/name",
+   "page": "home",
+   "en": "AI Curate & Tag Engine",
+   "ru": "Движок AI-курации"
+  },
+  {
+   "k": "data:MODULES/1/desc",
+   "page": "home",
+   "en": "Automatically classifies visual assets, extracts dominant brand palettes, and builds ready-to-publish client showcases.",
+   "ru": "Автоматически классифицирует визуальные материалы, выделяет палитру бренда и собирает витрины для клиентов."
+  },
+  {
+   "k": "data:MODULES/2/tag",
+   "page": "home",
+   "en": "Web Publishing",
+   "ru": "Веб-публикация"
+  },
+  {
+   "k": "data:MODULES/2/name",
+   "page": "home",
+   "en": "Web Publish Grid",
+   "ru": "Сетка веб-публикации"
+  },
+  {
+   "k": "data:MODULES/2/desc",
+   "page": "home",
+   "en": "One-click deployment of responsive client portals, password-protected lookbooks, and static HTML exports.",
+   "ru": "Публикация адаптивных клиентских порталов, защищённых лукбуков и статического HTML-экспорта в один клик."
+  },
+  {
+   "k": "data:I18N/{lang}/details_btn",
+   "page": "home",
+   "en": "Configure",
+   "ru": "Настроить"
+  },
+  {
+   "k": "data:I18N/{lang}/add_stack",
+   "page": "product",
+   "en": "Add to Stack",
+   "ru": "Добавить в стек"
+  },
+  {
+   "k": "data:I18N/{lang}/select_tier",
+   "page": "product",
+   "en": "Select Plan Tier",
+   "ru": "Выберите тарифный уровень"
+  },
+  {
+   "k": "data:I18N/{lang}/qty_label",
+   "page": "product",
+   "en": "Quantity (Workspaces)",
+   "ru": "Количество (воркспейсов)"
+  },
+  {
+   "k": "data:I18N/{lang}/empty_cart",
+   "page": "home",
+   "en": "Your workspace stack is empty. Add modules from the catalog.",
+   "ru": "Стек пока пуст. Добавьте модули из каталога."
+  },
+  {
+   "k": "data:STATIC_COPY/brand-name",
+   "page": "home",
+   "en": "PRISM FLOW",
+   "ru": "PRISM FLOW"
+  },
+  {
+   "k": "data:STATIC_COPY/hero-eyebrow",
+   "page": "home",
+   "en": "VISUAL WORKFLOW OS // RELEASE 4.2",
+   "ru": "ВИЗУАЛЬНАЯ ПЛАТФОРМА ПРОЦЕССОВ // ВЕРСИЯ 4.2"
+  },
+  {
+   "k": "data:STATIC_COPY/hero-title",
+   "page": "home",
+   "en": "Automate Your Creative Architecture.",
+   "ru": "Автоматизируйте творческие процессы."
+  },
+  {
+   "k": "data:STATIC_COPY/hero-subtitle",
+   "page": "home",
+   "en": "The visual workflow canvas that unites media production, client reviews, and architectural publishing in one fluid space.",
+   "ru": "Визуальное пространство, которое объединяет производство медиа, согласование с клиентами и публикацию проектов в едином потоке."
+  },
+  {
+   "k": "data:STATIC_COPY/hero-card-title",
+   "page": "home",
+   "en": "Client Media & Video Slot",
+   "ru": "Клиентские фото и видео"
+  },
+  {
+   "k": "data:STATIC_COPY/hero-card-meta",
+   "page": "home",
+   "en": "Replaceable cover for your media project",
+   "ru": "Заменяемая обложка вашего медиапроекта"
+  },
+  {
+   "k": "data:STATIC_COPY/canvas-title",
+   "page": "home",
+   "en": "Interactive Pipeline Inspector",
+   "ru": "Интерактивный инспектор процессов"
+  },
+  {
+   "k": "data:STATIC_COPY/about-title",
+   "page": "home",
+   "en": "Built for High-Velocity Product Teams",
+   "ru": "Для команд с быстрым темпом работы"
+  },
+  {
+   "k": "data:STATIC_COPY/about-desc",
+   "page": "home",
+   "en": "PRISM FLOW eliminates manual asset handoffs between creative directors, developers, and client stakeholders. Estimate your monthly savings below.",
+   "ru": "PRISM FLOW упрощает передачу материалов между креативной командой, разработчиками и клиентами. Оцените потенциальную экономию времени ниже."
+  },
+  {
+   "k": "data:STATIC_COPY/contact-title",
+   "page": "home",
+   "en": "Request Guided Workspace Demo",
+   "ru": "Закажите демонстрацию платформы"
+  },
+  {
+   "k": "data:STATIC_COPY/footer-copy",
+   "page": "home",
+   "en": "© 2026 PRISM FLOW Inc. — Visual Workflow Platform",
+   "ru": "© 2026 PRISM FLOW — платформа визуальных процессов"
   }
  ],
  "content": {},
- "photos": [],
+ "photos": [
+  "data:ASSETS/media",
+  "data:ASSETS/ai",
+  "data:ASSETS/publish"
+ ],
  "colors": [
   {
    "var": "--pf-bg",
@@ -365,8 +628,8 @@
   },
   {
    "id": "product",
-   "en": "Product",
-   "ru": "Product"
+   "en": "Inspect Node",
+   "ru": "Открыть узел"
   }
  ]
 }

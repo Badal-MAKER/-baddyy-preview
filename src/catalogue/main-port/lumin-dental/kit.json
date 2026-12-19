@@ -617,7 +617,8 @@
    "k": "data:#lumin-dental-data/brand",
    "page": "home",
    "en": "LUMIN DENTAL",
-   "ru": "LUMIN DENTAL"
+   "ru": "LUMIN DENTAL",
+   "esc": "plain"
   },
   {
    "k": "data:#lumin-dental-data/categories/aesthetic",

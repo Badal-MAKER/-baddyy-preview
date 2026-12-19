@@ -32,10 +32,10 @@ const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SELECT', 'OPTION', 'TEXTAR
 const esc = (s) => s.replace(/[^\w-]/g, (c) => `\\${c}`);
 const hasLetter = (s) => /\p{L}/u.test(s);
 
-const read = (lang) => {
+const read = (lang, src) => {
   const splitPath = path.join(dir, `site.${lang}.html`);
-  if (fs.existsSync(splitPath)) return fs.readFileSync(splitPath, 'utf8');
-  let html = fs.readFileSync(path.join(dir, 'site.html'), 'utf8');
+  if (src === undefined && fs.existsSync(splitPath)) return fs.readFileSync(splitPath, 'utf8');
+  let html = src ?? fs.readFileSync(path.join(dir, 'site.html'), 'utf8');
   const target = lang === 'ru' ? "'ru'" : "'en'";
   html = html
     .replace("safeGetStorage(STORAGE_LANG_KEY, 'en')", target)
@@ -54,8 +54,8 @@ function wrap(html, lang) {
   return { styles, doc: `<!doctype html><html lang="${lang}"><head><style>${styles}</style></head><body><div id="${id}">${body}</div></body></html>` };
 }
 
-async function load(lang, runScripts) {
-  const { doc, styles } = wrap(read(lang), lang);
+async function load(lang, runScripts, src) {
+  const { doc, styles } = wrap(read(lang, src), lang);
   const dom = new JSDOM(doc, {
     // --data-keys: page scripts that pick the language from `?lang=` (main-port copies) render in the run's language
     url: flags.includes('--data-keys') ? `https://example.test/?lang=${lang}` : 'https://example.test/',
@@ -296,7 +296,7 @@ const manifest = {
 let dataReport = null;
 if (flags.includes('--data-keys')) {
   if (!isMainPort) { console.error('--data-keys: main-port templates only'); process.exit(2); }
-  const { findDataBlocks, dataTextUnits, dataPhotoUnits } = await import('../src/catalogue/main-port/data-keys.ts');
+  const { findDataBlocks, dataTextUnits, dataPhotoUnits, applyDataEdits } = await import('../src/catalogue/main-port/data-keys.ts');
   const raw = fs.readFileSync(path.join(dir, 'site.html'), 'utf8');
   const blocks = findDataBlocks(raw);
   // the page CODE outside the data literals (inline scripts only: the <title> or a meta tag may repeat the brand)
@@ -364,16 +364,99 @@ if (flags.includes('--data-keys')) {
     return { total: js.length, covered: js.length - left.length, uncovered: left };
   };
   const imgs = [...run.en.document.querySelectorAll(`#${id} img[src]`)].map((i) => i.getAttribute('src'));
-  const photosD = dataPhotoUnits(blocks).filter((p) => imgs.some((src) => src === p.src || src.endsWith('/' + p.src.replace(/^\.?\//, ''))));
+  // only a value the page uses verbatim as the image URL: a script that prefixes it (`'assets/' + p.image`) would
+  // turn the owner's URL into a broken one
+  const photoCands = dataPhotoUnits(blocks).filter((p) => imgs.some((src) => src === p.src));
+  // photo probe: each candidate gets a marker URL; it stays a slot only if the marker reaches an <img> (a data value the
+  // page never draws — e.g. a copy of a static image's URL — is not an edit the owner would see)
+  const photoSeen = new Set();
+  if (photoCands.length) {
+    const ppSrc = applyDataEdits(raw, { photos: Object.fromEntries(photoCands.map((p, i) => [p.key, `probe-photo-${i}.webp`])) }).html;
+    for (const lang of ['en', 'ru']) {
+      const pr = await load(lang, true, ppSrc);
+      const doc = pr.document;
+      const routeOf = (e) => e.getAttribute('data-page') ?? e.getAttribute('data-route') ?? e.getAttribute('href')?.slice(2).split('/')[0];
+      const navEls = () => [...doc.querySelectorAll(`#${id} [data-page], #${id} [data-route], #${id} a[href^="#/"]`)];
+      const look = () => { for (const im of doc.querySelectorAll(`#${id} img`)) { const v = `${im.getAttribute('src')} ${im.getAttribute('srcset') ?? ''}`; photoCands.forEach((_, i) => { if (v.includes(`probe-photo-${i}.webp`)) photoSeen.add(i); }); } };
+      look();
+      for (const r of dataRoutes) {
+        const el = navEls().find((e) => routeOf(e) === r);
+        if (el) el.click(); else pr.dom.window.location.hash = `#/${r}`;
+        await new Promise((res) => setTimeout(res, 160));
+        look();
+      }
+      pr.dom.window.close();
+    }
+  }
+  const photosD = photoCands.filter((_, i) => photoSeen.has(i));
   const ids = new Set(manifest.texts.map((t) => t.k));
-  for (const t of kept) if (!ids.has(t.k)) manifest.texts.push({ ...t, page: dataRoutes.includes(t.page) ? t.page : 'all' });
+  // A dictionary entry the DOM bridge already edits (`data:I18N/{lang}/X` behind `data-i18n="X"`, same texts) keeps its
+  // bridge key — owners' edits may already be stored under it, and one text must not appear twice in the editor — and
+  // becomes that key's alias: the adapter applies the bridge edit to the dictionary too, so the texts the script
+  // renders from it (card buttons, re-renders on the language switch) follow the edit.
+  const bridgeOf = (t) => manifest.texts.find((m) => !m.k.startsWith('data:') && m.k === t.k.split('/').pop() && m.en === t.en && m.ru === t.ru);
+  const aliases = kept.filter((t) => bridgeOf(t));
+  const shadowed = aliases.length;
+  const adding = kept.filter((t) => !ids.has(t.k) && !bridgeOf(t));
+  // Sink probe: many page scripts build markup by string concatenation (`el.innerHTML = '<h3>' + r.title + …`). Every
+  // unit gets a marker with markup, a quote and an entity; rendered on every route in both languages, a marker that
+  // survives literally means a text sink (textContent / setAttribute), a marker the HTML parser consumed means an HTML
+  // sink: such a unit is marked `html` and the adapter HTML-escapes the owner's text. Mixed or unseen sinks, and HTML
+  // sinks whose template value already holds markup or entities, are not offered for editing.
+  const mark = (i) => `\u27e6${i}\u27e7"<u>${i}</u>&amp;`;
+  const probed = [...adding, ...aliases];
+  const probeSrc = applyDataEdits(raw, { texts: Object.fromEntries(probed.map((t, i) => [t.k, { en: mark(i), ru: mark(i) }])) }).html;
+  const sinks = probed.map(() => ({ lit: 0, html: 0 }));
+  for (const lang of ['en', 'ru']) {
+    const pr = await load(lang, true, probeSrc);
+    const doc = pr.document;
+    const routeOf = (e) => e.getAttribute('data-page') ?? e.getAttribute('data-route') ?? e.getAttribute('href')?.slice(2).split('/')[0];
+    const navEls = () => [...doc.querySelectorAll(`#${id} [data-page], #${id} [data-route], #${id} a[href^="#/"]`)];
+    const look = () => {
+      const strs = [];
+      const walker = doc.createTreeWalker(doc.getElementById(id), 4 | 1);
+      for (let n = walker.currentNode; n; n = walker.nextNode()) {
+        if (n.nodeType === 3) { if (!inSkipped(n.parentElement)) strs.push(n.nodeValue); }
+        else for (const a of n.attributes ?? []) strs.push(a.value);
+      }
+      const all = strs.join('\n');
+      probed.forEach((_, i) => {
+        const m = mark(i), open = `\u27e6${i}\u27e7`;
+        let at = all.indexOf(open);
+        while (at >= 0) { if (all.slice(at, at + m.length).toLowerCase() === m.toLowerCase()) sinks[i].lit++; else sinks[i].html++; at = all.indexOf(open, at + 1); }
+      });
+    };
+    look();
+    for (const r of dataRoutes) {
+      const el = navEls().find((e) => routeOf(e) === r);
+      if (el) el.click(); else pr.dom.window.location.hash = `#/${r}`;
+      await new Promise((res) => setTimeout(res, 160));
+      look();
+    }
+    pr.dom.window.close();
+  }
+  const unsafe = [];
+  probed.forEach((t, i) => {
+    const sk = sinks[i];
+    const markup = /[<&]/.test(t.en + t.ru);
+    let esc = sk.html ? 'html' : undefined;
+    if (!sk.lit && !sk.html) { esc = 'plain'; unsafe.push(`${t.k} (not seen: plain)`); }
+    else if (sk.lit && sk.html) { esc = 'plain'; unsafe.push(`${t.k} (mixed sinks: plain)`); }
+    else if (sk.html && markup) { esc = 'plain'; unsafe.push(`${t.k} (markup in an HTML sink: plain)`); }
+    if (i >= adding.length) {
+      const br = bridgeOf(t);
+      delete br.esc;
+      br.data = t.k;
+      if (esc) br.esc = esc;
+    } else manifest.texts.push({ ...t, page: dataRoutes.includes(t.page) ? t.page : 'all', ...(esc ? { esc } : {}) });
+  });
   for (const p of photosD) if (!manifest.photos.includes(p.key)) manifest.photos.push(p.key);
   if (!prev && dataRoutes.length > 1) {
     const pg = (r) => r.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
     manifest.pages = ['home', ...dataRoutes.filter((r) => r !== 'home')].map((r) => (r === 'home' ? { id: 'home', en: 'Home', ru: 'Главная' } : { id: r, en: routeLabels.en.get(r) ?? pg(r), ru: routeLabels.ru.get(r) ?? pg(r) }));
   }
   dataReport = {
-    blocks: blocks.map((b) => b.name), units: units.length, kept: kept.length,
+    blocks: blocks.map((b) => b.name), units: units.length, kept: kept.length, shadowedByBridge: shadowed, aliases: aliases.length, htmlSinks: manifest.texts.filter((t) => t.esc === 'html').length, plain: unsafe,
     shapes: Object.fromEntries(['pair', 'object', 'table', 'neutral'].map((s) => [s, kept.filter((t) => units.find((u) => u.key === t.k)?.shape === s).length])),
     photos: photosD.map((p) => p.key), routes: dataRoutes, homeCoverage: { en: cover('en'), ru: cover('ru') },
   };

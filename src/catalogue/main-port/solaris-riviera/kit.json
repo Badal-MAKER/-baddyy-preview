@@ -305,13 +305,15 @@
    "k": "data:DICT/minutes",
    "page": "detail",
    "en": "min",
-   "ru": "мин"
+   "ru": "мин",
+   "esc": "html"
   },
   {
    "k": "data:DICT/seaAccess",
    "page": "home",
    "en": "Direct beach access",
-   "ru": "Выход к пляжу"
+   "ru": "Выход к пляжу",
+   "esc": "plain"
   },
   {
    "k": "data:DICT/pool",

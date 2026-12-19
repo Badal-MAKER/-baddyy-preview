@@ -5,91 +5,106 @@
    "k": "nav.catalog",
    "page": "all",
    "en": "Collection",
-   "ru": "Коллекция"
+   "ru": "Коллекция",
+   "data": "data:T/{lang}/nav.catalog"
   },
   {
    "k": "nav.story",
    "page": "all",
    "en": "Our story",
-   "ru": "О нас"
+   "ru": "О нас",
+   "data": "data:T/{lang}/nav.story"
   },
   {
    "k": "nav.contact",
    "page": "all",
    "en": "Contact",
-   "ru": "Контакты"
+   "ru": "Контакты",
+   "data": "data:T/{lang}/nav.contact"
   },
   {
    "k": "footer.tagline",
    "page": "all",
    "en": "Considered objects for expressive spaces. Designed slowly, made to remain.",
-   "ru": "Продуманные объекты для выразительных пространств. Созданы не спеша, чтобы остаться надолго."
+   "ru": "Продуманные объекты для выразительных пространств. Созданы не спеша, чтобы остаться надолго.",
+   "data": "data:T/{lang}/footer.tagline"
   },
   {
    "k": "footer.explore",
    "page": "all",
    "en": "Explore",
-   "ru": "Разделы"
+   "ru": "Разделы",
+   "data": "data:T/{lang}/footer.explore"
   },
   {
    "k": "footer.visit",
    "page": "all",
    "en": "Visit",
-   "ru": "Встреча"
+   "ru": "Встреча",
+   "data": "data:T/{lang}/footer.visit"
   },
   {
    "k": "footer.showroom",
    "page": "all",
    "en": "Showrooms",
-   "ru": "Шоурумы"
+   "ru": "Шоурумы",
+   "data": "data:T/{lang}/footer.showroom"
   },
   {
    "k": "footer.trade",
    "page": "all",
    "en": "Trade program",
-   "ru": "Для дизайнеров"
+   "ru": "Для дизайнеров",
+   "data": "data:T/{lang}/footer.trade"
   },
   {
    "k": "footer.delivery",
    "page": "all",
    "en": "Delivery & care",
-   "ru": "Доставка и уход"
+   "ru": "Доставка и уход",
+   "data": "data:T/{lang}/footer.delivery"
   },
   {
    "k": "footer.demo",
    "page": "all",
    "en": "Demonstration template · No real orders",
-   "ru": "Демонстрационный шаблон · Заказы не отправляются"
+   "ru": "Демонстрационный шаблон · Заказы не отправляются",
+   "data": "data:T/{lang}/footer.demo"
   },
   {
    "k": "cart.title",
    "page": "all",
    "en": "Your selection",
-   "ru": "Ваш выбор"
+   "ru": "Ваш выбор",
+   "data": "data:T/{lang}/cart.title"
   },
   {
    "k": "cart.subtotal",
    "page": "all",
    "en": "Subtotal",
-   "ru": "Итого"
+   "ru": "Итого",
+   "data": "data:T/{lang}/cart.subtotal"
   },
   {
    "k": "cart.checkout",
    "page": "all",
    "en": "Demo checkout",
-   "ru": "Демо-оформление"
+   "ru": "Демо-оформление",
+   "data": "data:T/{lang}/cart.checkout"
   },
   {
    "k": "cart.note",
    "page": "all",
    "en": "No payment or data transmission. Demonstration only.",
-   "ru": "Без оплаты и передачи данных. Только демонстрация."
+   "ru": "Без оплаты и передачи данных. Только демонстрация.",
+   "data": "data:T/{lang}/cart.note"
   },
   {
    "k": "checkout.title",
    "page": "all",
    "en": "Complete the demo order",
-   "ru": "Завершите демо-заказ"
+   "ru": "Завершите демо-заказ",
+   "data": "data:T/{lang}/checkout.title"
   },
   {
    "k": "sel:#forma-atelier > div > header > div > a > span:nth-of-type(2)",
@@ -108,6 +123,125 @@
    "page": "all",
    "en": "© 2026 FORMA ATELIER",
    "ru": "© 2026 FORMA ATELIER"
+  },
+  {
+   "k": "data:products/0/name",
+   "page": "home",
+   "en": "Orbit Lounge 01",
+   "ru": "Кресло Orbit 01",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/0/meta",
+   "page": "home",
+   "en": "Oak · Wool · Steel",
+   "ru": "Дуб · Шерсть · Сталь",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/0/desc",
+   "page": "product",
+   "en": "A low, generous lounge chair balanced on a precise steel gesture. Solid oak warms the silhouette; hand-finished wool softens the geometry.",
+   "ru": "Низкое кресло с щедрой посадкой и точным стальным контуром. Массив дуба смягчает силуэт, а шерсть ручной отделки — геометрию.",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/1/name",
+   "page": "home",
+   "en": "Arc Chair 03",
+   "ru": "Стул Arc 03",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/1/meta",
+   "page": "home",
+   "en": "Cast aluminium · pigment",
+   "ru": "Литой алюминий · Пигмент",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/2/name",
+   "page": "home",
+   "en": "Line Light 02",
+   "ru": "Светильник Line 02",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/2/meta",
+   "page": "home",
+   "en": "Anodised aluminium · LED",
+   "ru": "Анодированный алюминий · LED",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/3/name",
+   "page": "catalog",
+   "en": "Aurea Glow",
+   "ru": "Светильник Aurea",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/3/meta",
+   "page": "catalog",
+   "en": "Plant polymer · opal core",
+   "ru": "Растительный полимер · Опал",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/4/name",
+   "page": "catalog",
+   "en": "X-Line Table",
+   "ru": "Стол X-Line",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/4/meta",
+   "page": "catalog",
+   "en": "Blackened steel · oak",
+   "ru": "Чернёная сталь · Дуб",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/5/name",
+   "page": "catalog",
+   "en": "Don Plywood Chair",
+   "ru": "Кресло Don",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/5/meta",
+   "page": "catalog",
+   "en": "Cherry plywood · oil",
+   "ru": "Вишнёвая фанера · Масло",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/6/name",
+   "page": "catalog",
+   "en": "Nonna Stone",
+   "ru": "Светильник Nonna",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/6/meta",
+   "page": "catalog",
+   "en": "Travertine · linen",
+   "ru": "Травертин · Лён",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/7/name",
+   "page": "catalog",
+   "en": "Sitting Bull",
+   "ru": "Кресло Sitting Bull",
+   "esc": "html"
+  },
+  {
+   "k": "data:products/7/meta",
+   "page": "catalog",
+   "en": "Stainless steel · acrylic",
+   "ru": "Нержавеющая сталь · Акрил",
+   "esc": "html"
   }
  ],
  "content": {},

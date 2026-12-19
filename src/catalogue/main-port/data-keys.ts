@@ -426,6 +426,21 @@ export function safePhotoUrl(url: unknown): url is string {
   return true;
 }
 
+/**
+ * How an owner text is made safe for the place the page script puts it (Kit manifest `esc`, found by the generator's
+ * sink probe): `html` — the script concatenates it into markup (`innerHTML`), so it is HTML-escaped; `plain` — it goes
+ * both into markup and into text (or the probe did not see it), so the characters that differ between the two are
+ * replaced by look-alikes (typographic quotes, ‹ › ＆); no flag — a text sink, the text is kept as typed.
+ */
+export type DataTextEscape = 'html' | 'plain';
+const HTML_ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const PLAIN: Record<string, string> = { '&': '\uff06', '<': '\u2039', '>': '\u203a', '"': '\u201d', "'": '\u2019' };
+export function sinkSafe(value: string, esc?: DataTextEscape): string {
+  if (esc === 'html') return value.replace(/[&<>"']/g, (c) => HTML_ESC[c]!);
+  if (esc === 'plain') return value.replace(/[&<>"']/g, (c) => PLAIN[c]!);
+  return value;
+}
+
 export interface DataEdits {
   /** Owner texts by data key: `{ en?, ru? }`. */
   texts?: Record<string, Record<string, string> | undefined>;

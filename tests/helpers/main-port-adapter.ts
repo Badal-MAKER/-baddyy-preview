@@ -10,6 +10,7 @@ import { renderDocument, setText, TEMPLATES, updateSection, type Site } from '..
 import '../../src/catalogue';
 import { kitFor, kitState } from '../../src/catalogue/estates/kit';
 import { mainPortHints } from '../../src/catalogue/main-port/adapter';
+import { isDataKey } from '../../src/catalogue/main-port/data-keys';
 import { exportHtml, exportNext, exportPhp, prepareExportFiles } from '../../src/export';
 
 const H = (x: string | Uint8Array) => createHash('sha256').update(x).digest('hex');
@@ -84,7 +85,8 @@ export function adapterSuite(cases: AdapterCase[]): void {
       expect(kit.manifest.texts.length).toBeGreaterThan(10);
       expect(kit.manifest.texts.filter((t) => t.k.startsWith('txt:'))).toEqual([]);
       expect(new Set(kit.manifest.texts.map((t) => t.k)).size).toBe(kit.manifest.texts.length);
-      expect(kit.manifest.photos).toEqual(c.photos);
+      // data: keys (Stage 3.2c/3.2f, texts and photos in the page script's JS data) are checked by tests/helpers/data-keys-suite.ts
+      expect(kit.manifest.photos.filter((p) => !isDataKey(p))).toEqual(c.photos);
       expect(kit.manifest.pages.map((p) => p.id)).toEqual(c.pages);
       const key = kit.manifest.texts.find((t) => t.k === c.textKey)!;
       expect(key.en).not.toBe(key.ru);
@@ -96,7 +98,7 @@ export function adapterSuite(cases: AdapterCase[]): void {
       const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)![1]!.replace(/<script[\s\S]*?<\/script>/gi, '');
       const { document } = new JSDOM(`<!doctype html><body><div id="${c.id}">${body}</div></body>`).window;
       const bad: string[] = [];
-      for (const t of kitFor(c.id)!.manifest.texts) {
+      for (const t of kitFor(c.id)!.manifest.texts.filter((x) => !isDataKey(x.k))) {
         const n = t.k.startsWith('sel:')
           ? document.querySelectorAll(t.k.slice(4).replace(/@\d+$/, '')).length
           : document.querySelectorAll(`[data-i18n="${t.k}"]`).length;
