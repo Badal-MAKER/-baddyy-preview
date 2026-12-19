@@ -287,11 +287,98 @@ const manifest = {
   pages: prev?.pages ?? [{ id: 'home', en: 'Home', ru: 'Главная' }, ...pagesIds.filter((p) => p !== 'home').map((p) => ({ id: p, en: label('en', p), ru: label('ru', p) }))],
 };
 
+// ---------- --data-keys (Stage 3.2c): texts and photos the page script renders from its JS data ----------
+// Keys are paths in the data (src/catalogue/main-port/data-keys.ts). A unit is kept when the page renders it: every
+// route of the page (`[data-page]` navigation) is visited in EN and RU, and the unit's EN text must appear in the EN page
+// and its RU text in the RU page. A neutral string (one value for both languages) is kept only when it is a whole text
+// of the page and the page code never names it outside the data (filter values, ids stay out).
+let dataReport = null;
+if (flags.includes('--data-keys')) {
+  if (!isMainPort) { console.error('--data-keys: main-port templates only'); process.exit(2); }
+  const { findDataBlocks, dataTextUnits, dataPhotoUnits } = await import('../src/catalogue/main-port/data-keys.ts');
+  const raw = fs.readFileSync(path.join(dir, 'site.html'), 'utf8');
+  const blocks = findDataBlocks(raw);
+  // the page CODE outside the data literals (inline scripts only: the <title> or a meta tag may repeat the brand)
+  let outside = '';
+  for (const m of raw.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)) {
+    const from = m.index + m[0].indexOf('>') + 1;
+    const to = from + m[1].length;
+    let at = from;
+    for (const b of blocks.filter((x) => x.start >= from && x.end <= to).sort((a, b) => a.start - b.start)) { outside += raw.slice(at, b.start); at = b.end; }
+    outside += raw.slice(at, to) + '\n';
+  }
+  const norm = (t) => t.replace(/\s+/g, ' ').trim();
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const word = (v) => new RegExp(`(?<![\\p{L}\\p{N}])${reEsc(norm(v))}(?![\\p{L}\\p{N}])`, 'u');
+  const seen = { en: new Map(), ru: new Map() };
+  const home = { en: [], ru: [] };
+  const routeLabels = { en: new Map(), ru: new Map() };
+  const dataRoutes = [];
+  for (const lang of ['en', 'ru']) {
+    const doc = run[lang].document;
+    const collect = (r) => { for (const { el, text } of leaves(doc)) { if (el.closest('[data-lang],[data-lang-to],[data-action="language"],[data-action="lang"]')) continue; if (!seen[lang].has(text)) seen[lang].set(text, r); if (r === 'home') home[lang].push(text); } };
+    const nav = (r) => doc.querySelector(`#${id} [data-page="${r}"]`);
+    nav('home')?.click();
+    await new Promise((res) => setTimeout(res, 160));
+    collect('home');
+    const rs = [...new Set([...doc.querySelectorAll(`#${id} [data-page]`)].map((e) => e.getAttribute('data-page')))].filter((r) => /^[\w-]+$/.test(r));
+    for (const r of rs) {
+      if (!dataRoutes.includes(r)) dataRoutes.push(r);
+      const label = [...doc.querySelectorAll(`#${id} nav [data-page="${r}"], #${id} [data-page="${r}"]`)].map((e) => norm(e.textContent)).find((t) => t && t.length < 40);
+      if (label) routeLabels[lang].set(r, label);
+      if (r === 'home') continue;
+      nav(r)?.click();
+      await new Promise((res) => setTimeout(res, 160));
+      collect(r);
+    }
+    nav('home')?.click();
+  }
+  const pageTexts = { en: [...seen.en.keys()], ru: [...seen.ru.keys()] };
+  const shown = (lang, v) => { const n = norm(v); if (!n) return null; if (seen[lang].has(n)) return seen[lang].get(n); const re = word(n); const hit = pageTexts[lang].find((t) => re.test(t)); return hit ? seen[lang].get(hit) : null; };
+  const units = dataTextUnits(blocks);
+  const kept = [];
+  for (const u of units) {
+    if (u.shape === 'neutral') {
+      const n = norm(u.en);
+      if (!seen.en.has(n) || !seen.ru.has(n) || n.length < 2 || outside.includes(u.en)) continue;
+      kept.push({ k: u.key, page: seen.en.get(n), en: u.en, ru: u.ru });
+      continue;
+    }
+    const r = shown('en', u.en);
+    if (!r || !shown('ru', u.ru)) continue;
+    kept.push({ k: u.key, page: r, en: u.en, ru: u.ru });
+  }
+  // coverage of the home page's script-generated texts: a text is covered when nothing with letters is left after the
+  // kept units' values are taken out of it (composites such as "15 years" are covered by the unit "years").
+  const statics = staticSet;
+  const cover = (lang) => {
+    const vals = [...new Set(kept.map((t) => norm(lang === 'ru' ? t.ru : t.en)))].sort((a, b) => b.length - a.length);
+    const js = home[lang].filter((t) => !statics[lang].has(t));
+    const left = js.filter((t) => { let rest = t; for (const v of vals) rest = rest.replace(new RegExp(word(v).source, 'gu'), ' '); return hasLetter(rest); });
+    return { total: js.length, covered: js.length - left.length, uncovered: left };
+  };
+  const imgs = [...run.en.document.querySelectorAll(`#${id} img[src]`)].map((i) => i.getAttribute('src'));
+  const photosD = dataPhotoUnits(blocks).filter((p) => imgs.some((src) => src === p.src || src.endsWith('/' + p.src.replace(/^\.?\//, ''))));
+  const ids = new Set(manifest.texts.map((t) => t.k));
+  for (const t of kept) if (!ids.has(t.k)) manifest.texts.push({ ...t, page: dataRoutes.includes(t.page) ? t.page : 'all' });
+  for (const p of photosD) if (!manifest.photos.includes(p.key)) manifest.photos.push(p.key);
+  if (!prev && dataRoutes.length > 1) {
+    const pg = (r) => r.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+    manifest.pages = ['home', ...dataRoutes.filter((r) => r !== 'home')].map((r) => (r === 'home' ? { id: 'home', en: 'Home', ru: 'Главная' } : { id: r, en: routeLabels.en.get(r) ?? pg(r), ru: routeLabels.ru.get(r) ?? pg(r) }));
+  }
+  dataReport = {
+    blocks: blocks.map((b) => b.name), units: units.length, kept: kept.length,
+    shapes: Object.fromEntries(['pair', 'object', 'table', 'neutral'].map((s) => [s, kept.filter((t) => units.find((u) => u.key === t.k)?.shape === s).length])),
+    photos: photosD.map((p) => p.key), routes: dataRoutes, homeCoverage: { en: cover('en'), ru: cover('ru') },
+  };
+}
+
 console.log(JSON.stringify({
   id, texts: manifest.texts.length, keptFromPrevious: prev ? prev.texts.length : 0, dataI18n: manifest.texts.filter((t) => !t.k.startsWith('sel:') && !t.k.startsWith('txt:')).length, sel: manifest.texts.filter((t) => t.k.startsWith('sel:')).length, txt: manifest.texts.filter((t) => t.k.startsWith('txt:')).length,
   photos: photoKeys, colors: colors.map((c) => `${c.var}=${c.value}`), pages: manifest.pages.map((p) => p.id),
   dropped, txtKeyed: txtKeyed.size, jsGeneratedLeaves: { en: dyn.en.length, ru: dyn.ru.length }, mixedMarkupTexts: { en: mixedTexts.en.length, ru: mixedTexts.ru.length },
 }, null, 1));
+if (dataReport) console.log('\nData keys:', JSON.stringify(dataReport, null, 1));
 console.log('\nDropped examples:', dropExamples.slice(0, 8));
 console.log('\ntxt: examples (EN):', [...txtKeyed.keys()].slice(0, 12));
 console.log('\nMixed-markup examples (EN):', mixedTexts.en.slice(0, 12));

@@ -19,6 +19,16 @@ async function verifiedPaddle(header, raw, secret, now) {
   }
   return false;
 }
+// Constant-time check of a shared secret header: both sides are hashed to fixed-length digests first, so neither the
+// length nor the first differing byte of the expected value shows in the response time.
+async function sameSecret(given, expected) {
+  if (typeof expected !== 'string' || !expected || typeof given !== 'string') return false;
+  const [a, b] = await Promise.all([given, expected].map(v => crypto.subtle.digest('SHA-256', encoder.encode(v))));
+  const x = new Uint8Array(a), y = new Uint8Array(b);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
 const paddleTypes = new Set(['created','activated','trialing','updated','paused','resumed','past_due','canceled'].map(k => 'subscription.' + k));
 const rcTypes = new Set(['INITIAL_PURCHASE','RENEWAL','UNCANCELLATION','CANCELLATION','EXPIRATION','NON_RENEWING_PURCHASE']);
 function snapshot(provider, message, env) {
@@ -34,6 +44,9 @@ function snapshot(provider, message, env) {
   if (e.environment !== env.RC_ENVIRONMENT || !['SANDBOX','PRODUCTION'].includes(e.environment)) throw Error('Wrong environment');
   if (!rcTypes.has(e.type)) return null;
   const store = { APP_STORE:'apple', PLAY_STORE:'google' }[e.store];
+  // A store the product is not sold through (Stripe, Amazon, promotional grants): the event is logged and acknowledged,
+  // not projected — a 400 would only make RevenueCat retry it.
+  if (!store) return null;
   return [e.original_transaction_id,e.app_user_id,store,e.product_id,e.type,e.expiration_at_ms ?? null,Number(e.type === 'CANCELLATION')];
 }
 
@@ -42,6 +55,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === '/version') {
+      if (request.method !== 'GET') return new Response(null, { status:405 });
+      // BUILD_SHA is set at deploy (`wrangler deploy --var BUILD_SHA:<commit>`): the live Worker can be checked against GitHub.
+      const sha = typeof env.BUILD_SHA === 'string' && /^[0-9a-f]{7,40}$/i.test(env.BUILD_SHA) ? env.BUILD_SHA : 'unknown';
+      return Response.json({ worker:'billing', sha }, { headers:{'Cache-Control':'no-store'} });
+    }
     if (path.startsWith('/legal/') && request.method==='GET') return legal(url,env);
     if (path === '/billing/guest' || path === '/billing/rights' || path === '/billing/sync') return reader(request,env);
     if (path === '/account' || path.startsWith('/account/')) return account(request,env);
@@ -56,7 +75,7 @@ export default {
     const raw = await request.text();
     const verified = provider === 'paddle'
       ? await verifiedPaddle(request.headers.get('Paddle-Signature'), raw, env.PADDLE_WEBHOOK_SECRET, Date.now())
-      : env.RC_AUTHORIZATION && request.headers.get('Authorization') === env.RC_AUTHORIZATION;
+      : await sameSecret(request.headers.get('Authorization'), env.RC_AUTHORIZATION);
     if (!verified) return new Response(null, { status:401 });
     let id, kind, time, row, transaction, receipt, historical, adjustment, transfer;
     try {
