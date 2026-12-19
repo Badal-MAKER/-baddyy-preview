@@ -12,6 +12,19 @@ permissions:
   contents: read
 
 jobs:
+  # Billing Worker (workers/billing): webhook, account and D1 migration checks with node:test and node:sqlite.
+  # No npm install: the Worker uses only its own modules and Web/Node built-ins. Runs on PRs and on push.
+  billing-worker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test workers/billing/check-*.mjs
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
