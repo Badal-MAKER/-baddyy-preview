@@ -1,7 +1,7 @@
 import type { TemplateInfo } from '../../core';
 import { registerTemplateResource } from '../photo-loader';
 import { MAIN_PORT_IDS, MAIN_PORT_SPECS, type MainPortId } from './specs';
-import { mainPortLeadFormId } from './forms';
+import { MAIN_PORT_LEAD_FORM } from './lead-ids';
 
 type Module = { register(): void; build(options?: { locales?: string[]; name?: string }): ReturnType<TemplateInfo['build']> };
 
@@ -37,7 +37,7 @@ export const mainPortTemplates: TemplateInfo[] = MAIN_PORT_IDS.map((id) => {
     category: spec.category,
     name: spec.name,
     description: spec.description,
-    ...(mainPortLeadFormId(id) ? { lead: { formId: mainPortLeadFormId(id)! } } : {}),
+    ...(MAIN_PORT_LEAD_FORM[id] ? { lead: { formId: MAIN_PORT_LEAD_FORM[id]! } } : {}),
     build(options) {
       const runtime = runtimes.get(id);
       if (!runtime) throw new Error(`${spec.name.en} resources have not loaded`);
