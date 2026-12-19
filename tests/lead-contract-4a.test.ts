@@ -203,6 +203,41 @@ const CASES: Case[] = [
     csv: ['Sam Grocer', 'sam@example.com', '+1 555 0100', '2 Market Road', 'Extra Virgin Olive Oil × 2 · $19.80', 'Coffee Beans × 1 · $12.90', 'Delivery window: Today 18:00–20:00', '$32.70'],
   },
   {
+    // The node passport sends a request about the selected node.
+    id: 'orbit-pulse-explorer', form: 'node-request', path: '/',
+    send: async (page) => {
+      await page.click('#cta');
+      for (const [name, value] of [['name', 'Olga Orbit'], ['email', 'olga@example.com'], ['message', 'Is the hub open to visits?']] as const)
+        await page.fill(`#node-request [name=${name}]`, value);
+      await page.click('#request-send');
+      await page.waitForSelector('#request-status:has-text("Request sent")');
+    },
+    csv: ['node-request', 'Jakarta Hub · JKT', 'Olga Orbit', 'olga@example.com', 'Is the hub open to visits?'],
+  },
+  {
+    // The booking window: quick booking bar → date, time and guests → contacts.
+    id: 'priboy-restaurant', form: 'booking', path: '/', locale: 'ru',
+    send: async (page) => {
+      await page.selectOption('#qbGuests', '4');
+      await page.click('#quickBook button[type=submit]');
+      await page.fill('#bName', 'Пётр Прибоев');
+      await page.fill('#bPhone', '+7 900 111-22-33');
+      await page.fill('#bNote', 'У окна');
+      await page.click('#bookForm button[type=submit]');
+      await page.waitForSelector('#bookForm.done #summary:has-text("Пётр Прибоев")');
+    },
+    csv: ['booking', 'Пётр Прибоев', '+7 900 111-22-33', 'У окна', ',4,'],
+  },
+  {
+    id: 'priboy-restaurant', key: 'priboy-restaurant newsletter', form: 'subscribe', path: '/',
+    send: async (page) => {
+      await page.fill('[data-priboy-subscribe] input[type=email]', 'news@example.com');
+      await page.click('[data-priboy-subscribe] button');
+      await page.waitForSelector('[data-priboy-subscribe] button:has-text("Subscribed")');
+    },
+    csv: ['subscribe', 'news@example.com'],
+  },
+  {
     // The checkout form (address card) sends the whole basket; the overlay opens only after the lead is stored.
     id: 'botanical-alchemy', form: 'botanical-order', path: '/',
     send: async (page) => {

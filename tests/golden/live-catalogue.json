@@ -1549,7 +1549,7 @@
   {
    "id": "priboy-restaurant",
    "category": "horeca",
-   "sha256": "5c8ec6d7fa77aec7c5fd42083b4b4585a293f44950ef1a548cfeb89203a68aab"
+   "sha256": "4191f4cca293c45bc5d7744a3ad8c3368e312eed5ddd64eab434b2bab4a77978"
   },
   {
    "id": "horeca-atelier",
@@ -2629,7 +2629,7 @@
    ],
    "collections": 0,
    "forms": 1,
-   "sha256": "e5d0aa3e0a6e4ccc510a9782f79613ca52f11bc1baa091eb3f494e8a3fc1ba97",
+   "sha256": "0063a81a11e0f2bf40d6e2293e91a9f2f0dc19c0bfae8751dc58ce6bbd775e8a",
    "bytes": 7566
   },
   {

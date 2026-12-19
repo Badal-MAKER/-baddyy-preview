@@ -1502,19 +1502,19 @@
    "exports": {
     "html": {
      "files": 21,
-     "sha256": "d6d6d7e9edd090a0bc82ffb8212d3006e58af1d50eb89e55ebf0a5d60f351224"
+     "sha256": "0a8349df1fcdec12c4c7cd013ef4e14270d1189d7b1a8369cf7ea9db27d78d2a"
     },
     "php": {
      "files": 32,
-     "sha256": "954e507aa07826eafc4e1e277fe45816272de4122cdb00366b6af3045c6d4a62"
+     "sha256": "b1c9b3b621a87b97b6bdfd2613550de0ee7bbf9d7d91b577ec095dfc80eb7ec2"
     },
     "next": {
      "files": 55,
-     "sha256": "5f760a57c8dc8b68f869761954fa8b39b3b6dafcaeb47b5588c2e9cc6729ed22"
+     "sha256": "72d0e1f4bccc6924ba41f6ca765d33f64eb69aa55a75ba95d33a877848284a9d"
     },
     "php-update": {
      "files": 31,
-     "sha256": "2119be3868344621d994403d5a3b181c32851439a8ce411f7ee1dbdc15fc42f6"
+     "sha256": "1ee56e0203c0459d54e0d26342d4b056aca39e30611ae1aae842b5b0dfa62c89"
     }
    }
   },
@@ -2552,19 +2552,19 @@
    "exports": {
     "html": {
      "files": 16,
-     "sha256": "ace32904b2e14d06910c424677a688e7e2f8e958d5cdd4e1c009a70269304c6a"
+     "sha256": "d923b54bba4936fa9ded6f34db857943c1b4bc2341884c489c6e49a8ce73da79"
     },
     "php": {
      "files": 27,
-     "sha256": "cb3bc67578958c9c24c0dc05cbe0165173bc36bb77b32e41cbfc7504d3820ffd"
+     "sha256": "8080b813237cd84cf86fbe9c0ee44173875df5348d66405f284a127c0a3d9782"
     },
     "next": {
      "files": 52,
-     "sha256": "cd87c60e7babb54d5c7de60af060839a6dcd19968ef5fb30c691996390e2a869"
+     "sha256": "2fec06f52e7c51aba6c214626e21381d1bc6bcb6e76b8291ee8d253a02d32264"
     },
     "php-update": {
      "files": 26,
-     "sha256": "78437bb99d75ec656e8eb0467995fe17645467128855ab5f870251b5333bb100"
+     "sha256": "7fb2ee4ed2a09a704309e274b2ca906db018a22003bf1f5a5c7209aad00e3e7b"
     }
    }
   },
