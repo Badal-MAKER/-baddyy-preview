@@ -1,0 +1,372 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "nav_home",
+   "page": "all",
+   "en": "Platform",
+   "ru": "Платформа"
+  },
+  {
+   "k": "nav_catalog",
+   "page": "all",
+   "en": "Modules",
+   "ru": "Модули"
+  },
+  {
+   "k": "nav_about",
+   "page": "all",
+   "en": "ROI & Architecture",
+   "ru": "ROI и архитектура"
+  },
+  {
+   "k": "nav_contact",
+   "page": "all",
+   "en": "Book Demo",
+   "ru": "Заказать демо"
+  },
+  {
+   "k": "plan_bag",
+   "page": "all",
+   "en": "Stack",
+   "ru": "Стек"
+  },
+  {
+   "k": "cta_explore",
+   "page": "all",
+   "en": "Explore SaaS Modules",
+   "ru": "Смотреть модули SaaS"
+  },
+  {
+   "k": "cta_calc",
+   "page": "all",
+   "en": "Calculate Team ROI",
+   "ru": "Рассчитать ROI команды"
+  },
+  {
+   "k": "cta_inspect",
+   "page": "all",
+   "en": "Inspect Node",
+   "ru": "Открыть узел"
+  },
+  {
+   "k": "canvas_sub",
+   "page": "all",
+   "en": "Select any pipeline stage to inspect live event payloads and latency.",
+   "ru": "Выберите этап пайплайна, чтобы увидеть JSON-событие и задержку."
+  },
+  {
+   "k": "demo_metrics",
+   "page": "all",
+   "en": "DEMO // simulated 14ms edge",
+   "ru": "ДЕМО // условная задержка 14 мс"
+  },
+  {
+   "k": "featured_heading",
+   "page": "all",
+   "en": "Core Platform Modules",
+   "ru": "Ключевые модули платформы"
+  },
+  {
+   "k": "view_all",
+   "page": "all",
+   "en": "View All Modules →",
+   "ru": "Все модули →"
+  },
+  {
+   "k": "catalog_title",
+   "page": "all",
+   "en": "SaaS Modules & Cloud Connectors",
+   "ru": "Модули SaaS и облачные коннекторы"
+  },
+  {
+   "k": "catalog_sub",
+   "page": "all",
+   "en": "Filter by pipeline layer, search capabilities, and build your monthly workspace stack.",
+   "ru": "Фильтруйте по уровню пайплайна, ищите функции и собирайте свой стек."
+  },
+  {
+   "k": "lbl_search",
+   "page": "all",
+   "en": "Search modules",
+   "ru": "Поиск модулей"
+  },
+  {
+   "k": "lbl_category",
+   "page": "all",
+   "en": "Layer",
+   "ru": "Уровень"
+  },
+  {
+   "k": "opt_all",
+   "page": "all",
+   "en": "All Layers",
+   "ru": "Все уровни"
+  },
+  {
+   "k": "opt_media",
+   "page": "all",
+   "en": "Media & Video",
+   "ru": "Медиа и видео"
+  },
+  {
+   "k": "opt_ai",
+   "page": "all",
+   "en": "AI Curation",
+   "ru": "AI-курация"
+  },
+  {
+   "k": "opt_publish",
+   "page": "all",
+   "en": "Web Publishing",
+   "ru": "Веб-публикация"
+  },
+  {
+   "k": "lbl_sort",
+   "page": "all",
+   "en": "Sort by",
+   "ru": "Сортировка"
+  },
+  {
+   "k": "sort_featured",
+   "page": "all",
+   "en": "Featured",
+   "ru": "Рекомендуемые"
+  },
+  {
+   "k": "sort_asc",
+   "page": "all",
+   "en": "Price: Low to High",
+   "ru": "Цена: по возрастанию"
+  },
+  {
+   "k": "sort_desc",
+   "page": "all",
+   "en": "Price: High to Low",
+   "ru": "Цена: по убыванию"
+  },
+  {
+   "k": "btn_reset",
+   "page": "all",
+   "en": "Reset",
+   "ru": "Сбросить"
+  },
+  {
+   "k": "empty_msg",
+   "page": "all",
+   "en": "No modules match your current filter.",
+   "ru": "По выбранным фильтрам модули не найдены."
+  },
+  {
+   "k": "back_catalog",
+   "page": "all",
+   "en": "← Back to Modules",
+   "ru": "← Назад к модулям"
+  },
+  {
+   "k": "calc_heading",
+   "page": "all",
+   "en": "Team Efficiency & Cost Simulator",
+   "ru": "Калькулятор эффективности и экономии"
+  },
+  {
+   "k": "calc_seats",
+   "page": "all",
+   "en": "Active team seats (1 – 250)",
+   "ru": "Участников в команде (1 – 250)"
+  },
+  {
+   "k": "calc_assets",
+   "page": "all",
+   "en": "Monthly media releases (5 – 500)",
+   "ru": "Медиа-релизов в месяц (5 – 500)"
+  },
+  {
+   "k": "calc_rate",
+   "page": "all",
+   "en": "Avg. specialist hourly rate ($20 – $250/hr)",
+   "ru": "Ставка специалиста ($20 – $250/ч)"
+  },
+  {
+   "k": "res_hours",
+   "page": "all",
+   "en": "Estimated Hours Saved / Month",
+   "ru": "Экономия часов в месяц"
+  },
+  {
+   "k": "res_savings",
+   "page": "all",
+   "en": "Gross Monthly Time Value",
+   "ru": "Стоимость сэкономленного времени / мес"
+  },
+  {
+   "k": "calc_note",
+   "page": "all",
+   "en": "Illustrative estimate: 2.4 hours per release + 0.5 hours per team member. Recovered time value excludes subscription fees.",
+   "ru": "Условная оценка: 2,4 часа на релиз + 0,5 часа на участника. Стоимость сэкономленного времени рассчитана без вычета подписки."
+  },
+  {
+   "k": "contact_sub",
+   "page": "all",
+   "en": "Local interactive demo form — test validation and instant confirmation in sandbox mode.",
+   "ru": "Локальная демо-форма — проверка валидации и подтверждения в режиме песочницы."
+  },
+  {
+   "k": "frm_name",
+   "page": "all",
+   "en": "Full Name *",
+   "ru": "Имя и фамилия *"
+  },
+  {
+   "k": "frm_email",
+   "page": "all",
+   "en": "Work Email *",
+   "ru": "Рабочий Email *"
+  },
+  {
+   "k": "frm_notes",
+   "page": "all",
+   "en": "Workflow Goals",
+   "ru": "Задачи по автоматизации"
+  },
+  {
+   "k": "frm_submit",
+   "page": "all",
+   "en": "Submit Demo Request",
+   "ru": "Отправить демо-запрос"
+  },
+  {
+   "k": "drawer_title",
+   "page": "all",
+   "en": "Workspace Module Stack",
+   "ru": "Выбранный стек модулей"
+  },
+  {
+   "k": "promo_label",
+   "page": "all",
+   "en": "Promo code (try PRISM20)",
+   "ru": "Промокод (попробуйте PRISM20)"
+  },
+  {
+   "k": "promo_apply",
+   "page": "all",
+   "en": "Apply",
+   "ru": "Применить"
+  },
+  {
+   "k": "subtotal_lbl",
+   "page": "all",
+   "en": "Subtotal",
+   "ru": "Подытог"
+  },
+  {
+   "k": "discount_lbl",
+   "page": "all",
+   "en": "Discount",
+   "ru": "Скидка"
+  },
+  {
+   "k": "total_lbl",
+   "page": "all",
+   "en": "Monthly Total",
+   "ru": "Итого в месяц"
+  },
+  {
+   "k": "checkout_btn",
+   "page": "all",
+   "en": "Simulate Stack Activation",
+   "ru": "Симулировать активацию"
+  },
+  {
+   "k": "demo_notice",
+   "page": "all",
+   "en": "Interactive workflow workspace",
+   "ru": "Интерактивное рабочее пространство"
+  },
+  {
+   "k": "sel:#prism-flow > div > header > div:nth-of-type(1) > a > span",
+   "page": "all",
+   "en": "PRISM FLOW",
+   "ru": "PRISM FLOW"
+  },
+  {
+   "k": "sel:#prism-flow > div > header > div:nth-of-type(1) > div > div > button:nth-of-type(1)",
+   "page": "all",
+   "en": "EN",
+   "ru": "EN"
+  },
+  {
+   "k": "sel:#prism-flow > div > header > div:nth-of-type(1) > div > div > button:nth-of-type(2)",
+   "page": "all",
+   "en": "RU",
+   "ru": "RU"
+  }
+ ],
+ "content": {},
+ "photos": [],
+ "colors": [
+  {
+   "var": "--pf-bg",
+   "value": "#FAFBFD"
+  },
+  {
+   "var": "--pf-surface",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--pf-text",
+   "value": "#0F172A"
+  },
+  {
+   "var": "--pf-muted",
+   "value": "#475569"
+  },
+  {
+   "var": "--pf-border",
+   "value": "#E2E8F0"
+  },
+  {
+   "var": "--pf-coral",
+   "value": "#FF4F5A"
+  },
+  {
+   "var": "--pf-coral-hover",
+   "value": "#E13B46"
+  },
+  {
+   "var": "--pf-cobalt",
+   "value": "#2563EB"
+  },
+  {
+   "var": "--pf-mint",
+   "value": "#10B981"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "catalog",
+   "en": "Modules",
+   "ru": "Модули"
+  },
+  {
+   "id": "about",
+   "en": "ROI & Architecture",
+   "ru": "ROI и архитектура"
+  },
+  {
+   "id": "contact",
+   "en": "Book Demo",
+   "ru": "Заказать демо"
+  },
+  {
+   "id": "product",
+   "en": "Product",
+   "ru": "Product"
+  }
+ ]
+}

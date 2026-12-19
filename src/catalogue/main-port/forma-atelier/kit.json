@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "nav.catalog",
+   "page": "all",
+   "en": "Collection",
+   "ru": "Коллекция"
+  },
+  {
+   "k": "nav.story",
+   "page": "all",
+   "en": "Our story",
+   "ru": "О нас"
+  },
+  {
+   "k": "nav.contact",
+   "page": "all",
+   "en": "Contact",
+   "ru": "Контакты"
+  },
+  {
+   "k": "footer.tagline",
+   "page": "all",
+   "en": "Considered objects for expressive spaces. Designed slowly, made to remain.",
+   "ru": "Продуманные объекты для выразительных пространств. Созданы не спеша, чтобы остаться надолго."
+  },
+  {
+   "k": "footer.explore",
+   "page": "all",
+   "en": "Explore",
+   "ru": "Разделы"
+  },
+  {
+   "k": "footer.visit",
+   "page": "all",
+   "en": "Visit",
+   "ru": "Встреча"
+  },
+  {
+   "k": "footer.showroom",
+   "page": "all",
+   "en": "Showrooms",
+   "ru": "Шоурумы"
+  },
+  {
+   "k": "footer.trade",
+   "page": "all",
+   "en": "Trade program",
+   "ru": "Для дизайнеров"
+  },
+  {
+   "k": "footer.delivery",
+   "page": "all",
+   "en": "Delivery & care",
+   "ru": "Доставка и уход"
+  },
+  {
+   "k": "footer.demo",
+   "page": "all",
+   "en": "Demonstration template · No real orders",
+   "ru": "Демонстрационный шаблон · Заказы не отправляются"
+  },
+  {
+   "k": "cart.title",
+   "page": "all",
+   "en": "Your selection",
+   "ru": "Ваш выбор"
+  },
+  {
+   "k": "cart.subtotal",
+   "page": "all",
+   "en": "Subtotal",
+   "ru": "Итого"
+  },
+  {
+   "k": "cart.checkout",
+   "page": "all",
+   "en": "Demo checkout",
+   "ru": "Демо-оформление"
+  },
+  {
+   "k": "cart.note",
+   "page": "all",
+   "en": "No payment or data transmission. Demonstration only.",
+   "ru": "Без оплаты и передачи данных. Только демонстрация."
+  },
+  {
+   "k": "checkout.title",
+   "page": "all",
+   "en": "Complete the demo order",
+   "ru": "Завершите демо-заказ"
+  },
+  {
+   "k": "sel:#forma-atelier > div > header > div > a > span:nth-of-type(2)",
+   "page": "all",
+   "en": "FORMA",
+   "ru": "FORMA"
+  },
+  {
+   "k": "sel:#forma-atelier > div > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > a",
+   "page": "all",
+   "en": "FORMA",
+   "ru": "FORMA"
+  },
+  {
+   "k": "sel:#forma-atelier > div > footer > div > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "© 2026 FORMA ATELIER",
+   "ru": "© 2026 FORMA ATELIER"
+  }
+ ],
+ "content": {},
+ "photos": [],
+ "colors": [],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "catalog",
+   "en": "Collection",
+   "ru": "Коллекция"
+  },
+  {
+   "id": "story",
+   "en": "Our story",
+   "ru": "О нас"
+  },
+  {
+   "id": "contact",
+   "en": "Contact",
+   "ru": "Контакты"
+  },
+  {
+   "id": "product",
+   "en": "Product",
+   "ru": "Product"
+  }
+ ]
+}
