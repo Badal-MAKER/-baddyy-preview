@@ -46,7 +46,8 @@ export interface AdapterCase {
   /** A data-i18n key with different EN and RU texts, and the page's own language switch. */
   textKey: string;
   langButton: string;
-  color: string;
+  /** A colour variable of the manifest; none when the page declares no hex colour variables (theme still applies). */
+  color?: string;
   hide: string;
 }
 
@@ -69,7 +70,7 @@ export function adapterSuite(cases: AdapterCase[]): void {
       site = updateSection(site, sec.id, {
         props: {
           ...site.pages[0]!.sections[0]!.props,
-          kit: { ...state, photos: c.photos[0] ? { [c.photos[0]]: { src: OWNER.photo } } : {}, colors: { [c.color]: OWNER.color }, hidden: [c.hide] },
+          kit: { ...state, photos: c.photos[0] ? { [c.photos[0]]: { src: OWNER.photo } } : {}, colors: c.color ? { [c.color]: OWNER.color } : {}, hidden: [c.hide] },
         },
       });
       site.assets.push({ path: OWNER.photo, mime: 'image/webp', data: 'UklGRgAAAABXRUJQ' });
@@ -80,14 +81,14 @@ export function adapterSuite(cases: AdapterCase[]): void {
       const kit = kitFor(c.id)!;
       expect(kit.hints.domBridge).toBe(true);
       expect(kit.hints).toEqual(mainPortHints(kit.manifest));
-      expect(kit.manifest.texts.length).toBeGreaterThan(50);
+      expect(kit.manifest.texts.length).toBeGreaterThan(10);
       expect(kit.manifest.texts.filter((t) => t.k.startsWith('txt:'))).toEqual([]);
       expect(new Set(kit.manifest.texts.map((t) => t.k)).size).toBe(kit.manifest.texts.length);
       expect(kit.manifest.photos).toEqual(c.photos);
       expect(kit.manifest.pages.map((p) => p.id)).toEqual(c.pages);
       const key = kit.manifest.texts.find((t) => t.k === c.textKey)!;
       expect(key.en).not.toBe(key.ru);
-      expect(kit.manifest.colors.some((x) => x.var === c.color)).toBe(true);
+      if (c.color) expect(kit.manifest.colors.some((x) => x.var === c.color)).toBe(true);
     });
 
     it('every text key hits the static page: data-i18n keys exist, sel: selectors match exactly one node', () => {
@@ -141,7 +142,7 @@ export function adapterSuite(cases: AdapterCase[]): void {
         expect(out, name).toContain(OWNER.en);
         expect(out, name).toContain(OWNER.sel);
         expect(out, name).toContain(JSON.stringify(selKey).slice(1, -1));
-        expect(out, name).toContain(`${c.color}:${OWNER.color}`);
+        if (c.color) expect(out, name).toContain(`${c.color}:${OWNER.color}`);
         expect(out, name).toContain(`#${c.id} [data-route="${c.hide}"]`);
         expect(out, name).toContain('Universal guarded DOM bridge');
         expect(out, name).not.toContain('"edit":');

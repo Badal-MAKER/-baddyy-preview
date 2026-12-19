@@ -46,6 +46,15 @@ export function registerMainPortAdapter(id: string, manifest: KitManifest, hints
   return { manifest, hints };
 }
 
+/**
+ * Some page copies switch EN/RU on their own root element (`<div id="<id>" lang>`), not on `<html>`; the Kit bridge follows
+ * `<html lang>`. This mirrors the root's `lang` to `<html>` (a no-op for pages that set `<html lang>` themselves).
+ */
+function langMirror(id: string): string {
+  const sel = JSON.stringify(`[id="${id}"]`);
+  return `(function(){var r=document.querySelectorAll(${sel});if(!r.length)return;function s(){for(var i=0;i<r.length;i++){var l=r[i].getAttribute('lang');if(l){if(document.documentElement.getAttribute('lang')!==l)document.documentElement.setAttribute('lang',l);return;}}}s();try{var o=new MutationObserver(s);for(var j=0;j<r.length;j++)o.observe(r[j],{attributes:true,attributeFilter:['lang']});}catch(e){}})();\n`;
+}
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&');
 
 /** What the main-port renderer adds for the owner's edits; `emit: false` = nothing at all (byte-identical export). */
@@ -68,10 +77,12 @@ export function mainPortEdits(id: string, adapter: MainPortAdapter, section: Sec
     rootId: id,
   });
   const hidden = (state.hidden ?? []).filter((p) => p !== 'home' && manifest.pages.some((x) => x.id === p));
-  // main-port routes, by convention of the page copy: `#view-<id>` / `data-view="<id>"` views and
-  // `data-route="<id>"`, `data-route="#/<id>"` or `data-route-link="<id>"` navigation.
+  // main-port routes, by convention of the page copy: `#view-<id>`, `#<prefix>-view-<id>` or `data-view="<id>"` views and
+  // `data-route="<id>"`, `data-route="#/<id>"` or `data-route-link="<id>"` navigation (`a[href="#/<id>"]` is Kit's own rule).
   const routeRule = (p: string) =>
-    [`[data-route="${p}"]`, `[data-route="#/${p}"]`, `[data-route-link="${p}"]`, `[data-view="${p}"]`, `#view-${p}`].map((sel) => `#${id} ${sel}`).join(',');
+    [`[data-route="${p}"]`, `[data-route="#/${p}"]`, `[data-route-link="${p}"]`, `[data-view="${p}"]`, `[id="view-${p}"]`, `[id$="-view-${p}"]`]
+      .map((sel) => `#${id} ${sel}`)
+      .join(',');
   const hideRoutes = hidden.length ? `${hidden.map(routeRule).join(',')}{display:none!important}` : '';
   const css = [edits.css, hideRoutes].filter(Boolean).join('\n');
   const changed = Boolean(
@@ -90,5 +101,5 @@ export function mainPortEdits(id: string, adapter: MainPortAdapter, section: Sec
   const tagged = manifest.photos.length
     ? body.replace(slotImg, (all, pre: string, slot: string, ext: string) => (manifest.photos.includes(slot) ? `${pre} data-kit-slot="${slot}" src="${prefix}${slot}.${ext}"` : all))
     : body;
-  return { emit, body: tagged, css, script: edits.script, bridge: KIT_DOM_BRIDGE };
+  return { emit, body: tagged, css, script: edits.script, bridge: langMirror(id) + KIT_DOM_BRIDGE };
 }
