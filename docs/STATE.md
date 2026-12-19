@@ -72,3 +72,11 @@ Golden за Этапы 1–2 (только `tests/golden/live-export.json`, бе
 - `src/core/*` и `tests/golden/live-*.json` — zero diff без отдельного разрешения; `GOLDEN_UPDATE=1` запрещён.
 - `HOME_BUDGET` не выше 1 700 000 байт, в том числе через переменные среды; проверки не ослаблять.
 - Код, коммит, push, PR, merge и публикация — только по явной команде владельца на этот объём. Merge — методом merge commit. Ветки не удалять.
+
+## Stage 3.1 — Capability Manifest (ветка `feat/3.1-capability-manifest-and-ids`, 2026-12-19 UTC)
+- Код: `src/catalogue/capabilities/manifest.ts` (схема, генератор `buildCapabilityManifest`, валидатор `validateTemplateCapabilities`, сквозная проверка `verifyCapabilities`); тест `tests/capability-manifest.test.ts` (9 тестов, все 301 видимый шаблон). `src/core/*` и `tests/golden/*` — 0 diff.
+- Статусы: none → declared → implemented → verified. verified = правка через `setText`/props реально дошла до экспорта HTML (формы — до HTML и PHP).
+- Движки: core 190, wb-field 68, legacy-theme 29 (в т.ч. 10 статичных main-port), kit 14.
+- Итог: texts verified 291 / none 10 (10 main-port); photos verified 254 / none 47; theme verified 301; forms verified 284 / none 14 / declared 3 (botanical-alchemy, orbit-pulse-explorer, priboy-restaurant: форма объявлена, но `<form>` не выводится — честный пробел с предупреждением).
+- Пробелы каталога: версии шаблонов и миграции — Stage 3.3; версия серверного ядра — Stage 5.
+- `CAPABILITY_MANIFEST_OUT=<file> npx vitest run tests/capability-manifest.test.ts` — выгрузка JSON.
