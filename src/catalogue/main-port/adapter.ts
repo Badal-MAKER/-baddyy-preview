@@ -1,7 +1,7 @@
 import type { RenderCtx, Section } from '../../core';
 import { kitFor, kitRuntime, kitState, registerKit, type KitHints, type KitManifest } from '../estates/kit';
 import { KIT_DOM_BRIDGE } from '../estates/kit-dom-bridge';
-import { applyDataEdits, isDataKey } from './data-keys';
+import { applyDataEdits, isDataKey, sinkSafe } from './data-keys';
 
 /**
  * Stage 3.2 TemplateAdapter for main-port page copies (legacy-theme engine).
@@ -84,7 +84,14 @@ export function mainPortEdits(id: string, adapter: MainPortAdapter, section: Sec
   const state = kitState(section.props);
   // Stage 3.2c data keys: texts and photos the page script keeps in its JS data are edited in the data itself (see
   // data-keys.ts); the DOM bridge gets only its own keys.
-  const dataTexts = pick(state.t, (k) => isDataKey(k) && manifest.texts.some((x) => x.k === k));
+  // Each text is made safe for the place the page script puts it (Kit manifest `esc`, see sinkSafe).
+  const dataTexts: Record<string, Record<string, string>> = {};
+  // A bridge key with a dictionary alias (`data`) edits the dictionary entry as well (see build-kit-manifest.mjs).
+  for (const [k, v] of Object.entries(pick(state.t, (k) => manifest.texts.some((x) => x.k === k && (isDataKey(k) || !!x.data))))) {
+    const unit = manifest.texts.find((x) => x.k === k)!;
+    const def = (l: string) => (l === 'ru' ? unit.ru : unit.en);
+    dataTexts[unit.data ?? k] = Object.fromEntries(Object.entries(v ?? {}).filter(([, x]) => typeof x === 'string').map(([l, x]) => [l, x === def(l) ? x : sinkSafe(x as string, unit.esc)]));
+  }
   const dataPhotos: Record<string, string> = {};
   for (const [k, p] of Object.entries(state.photos ?? {})) if (isDataKey(k) && p?.src && manifest.photos.includes(k)) dataPhotos[k] = ctx.asset(p.src);
   const bridgeState = { ...state, t: pick(state.t, (k) => !isDataKey(k)), photos: pick(state.photos, (k) => !isDataKey(k)) };

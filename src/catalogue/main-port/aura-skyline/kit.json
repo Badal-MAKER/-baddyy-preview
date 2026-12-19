@@ -365,7 +365,8 @@
    "k": "data:DICT/south",
    "page": "detail",
    "en": "South",
-   "ru": "Юг"
+   "ru": "Юг",
+   "esc": "html"
   },
   {
    "k": "data:DICT/floor",
@@ -377,7 +378,8 @@
    "k": "data:DICT/duplex",
    "page": "catalog",
    "en": "Duplex",
-   "ru": "Дуплекс"
+   "ru": "Дуплекс",
+   "esc": "plain"
   },
   {
    "k": "data:DICT/floorplan",

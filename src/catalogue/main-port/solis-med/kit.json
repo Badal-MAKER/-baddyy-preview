@@ -59,7 +59,8 @@
    "k": "data:#solis-med-data/copy/from",
    "page": "checkups",
    "en": "from",
-   "ru": "от"
+   "ru": "от",
+   "esc": "plain"
   },
   {
    "k": "data:#solis-med-data/copy/demo",
@@ -293,7 +294,8 @@
    "k": "data:#solis-med-data/copy/open",
    "page": "home",
    "en": "Open until 21:00",
-   "ru": "Открыто до 21:00"
+   "ru": "Открыто до 21:00",
+   "esc": "html"
   },
   {
    "k": "data:#solis-med-data/copy/quickTitle",
@@ -761,7 +763,8 @@
    "k": "data:#solis-med-data/brand",
    "page": "home",
    "en": "SOLIS MED",
-   "ru": "SOLIS MED"
+   "ru": "SOLIS MED",
+   "esc": "plain"
   },
   {
    "k": "data:#solis-med-data/categories/checkup",

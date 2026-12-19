@@ -5,91 +5,108 @@
    "k": "ribbonText",
    "page": "all",
    "en": "Stay Longer: From 4 nights booked, 1 night is complimentary · From 7 nights, 2 nights",
-   "ru": "Stay Longer: от 4 ночей — 1 ночь в подарок · от 7 ночей — 2 ночи в подарок"
+   "ru": "Stay Longer: от 4 ночей — 1 ночь в подарок · от 7 ночей — 2 ночи в подарок",
+   "data": "data:I18N/{lang}/ribbonText"
   },
   {
    "k": "ribbonCta",
    "page": "all",
    "en": "Discover the offer",
-   "ru": "Узнать об акции"
+   "ru": "Узнать об акции",
+   "data": "data:I18N/{lang}/ribbonCta"
   },
   {
    "k": "navSuites",
    "page": "all",
    "en": "Suites & Apartments",
-   "ru": "Люксы и апартаменты"
+   "ru": "Люксы и апартаменты",
+   "data": "data:I18N/{lang}/navSuites",
+   "esc": "plain"
   },
   {
    "k": "navChalet",
    "page": "all",
    "en": "The Chalet",
-   "ru": "Частное шале"
+   "ru": "Частное шале",
+   "data": "data:I18N/{lang}/navChalet"
   },
   {
    "k": "navOffer",
    "page": "all",
    "en": "Offer",
-   "ru": "Акция"
+   "ru": "Акция",
+   "data": "data:I18N/{lang}/navOffer"
   },
   {
    "k": "navDining",
    "page": "all",
    "en": "Restaurant & Bar",
-   "ru": "Ресторан и бар"
+   "ru": "Ресторан и бар",
+   "data": "data:I18N/{lang}/navDining"
   },
   {
    "k": "navSpa",
    "page": "all",
    "en": "Spa",
-   "ru": "Спа"
+   "ru": "Спа",
+   "data": "data:I18N/{lang}/navSpa"
   },
   {
    "k": "bookStay",
    "page": "all",
    "en": "Book a stay",
-   "ru": "Забронировать"
+   "ru": "Забронировать",
+   "data": "data:I18N/{lang}/bookStay",
+   "esc": "plain"
   },
   {
    "k": "navHome",
    "page": "all",
    "en": "Home",
-   "ru": "Главная"
+   "ru": "Главная",
+   "data": "data:I18N/{lang}/navHome"
   },
   {
    "k": "navSuitesShort",
    "page": "all",
    "en": "Suites",
-   "ru": "Люксы"
+   "ru": "Люксы",
+   "data": "data:I18N/{lang}/navSuitesShort"
   },
   {
    "k": "navChaletShort",
    "page": "all",
    "en": "Chalet",
-   "ru": "Шале"
+   "ru": "Шале",
+   "data": "data:I18N/{lang}/navChaletShort"
   },
   {
    "k": "navDiningShort",
    "page": "all",
    "en": "Dining",
-   "ru": "Ресторан"
+   "ru": "Ресторан",
+   "data": "data:I18N/{lang}/navDiningShort"
   },
   {
    "k": "heroLoc",
    "page": "all",
    "en": "SWISS ALPS · GSTAAD & SAANENLAND",
-   "ru": "ШВЕЙЦАРСКИЕ АЛЬПЫ · ГШТАД"
+   "ru": "ШВЕЙЦАРСКИЕ АЛЬПЫ · ГШТАД",
+   "data": "data:I18N/{lang}/heroLoc"
   },
   {
    "k": "heroTitle",
    "page": "all",
    "en": "Valmont Palace Gstaad",
-   "ru": "Valmont Palace Gstaad"
+   "ru": "Valmont Palace Gstaad",
+   "data": "data:I18N/{lang}/heroTitle"
   },
   {
    "k": "bbDest",
    "page": "all",
    "en": "Destination",
-   "ru": "Крыло / Вилла"
+   "ru": "Крыло / Вилла",
+   "data": "data:I18N/{lang}/bbDest"
   },
   {
    "k": "optSuites",
@@ -113,7 +130,8 @@
    "k": "bbGuests",
    "page": "all",
    "en": "Guests",
-   "ru": "Гости"
+   "ru": "Гости",
+   "data": "data:I18N/{lang}/bbGuests"
   },
   {
    "k": "guests2",
@@ -143,7 +161,8 @@
    "k": "bbNights",
    "page": "all",
    "en": "Nights",
-   "ru": "Ночей"
+   "ru": "Ночей",
+   "data": "data:I18N/{lang}/bbNights"
   },
   {
    "k": "nights2",
@@ -167,121 +186,141 @@
    "k": "bbArrival",
    "page": "all",
    "en": "Arrival",
-   "ru": "Заезд"
+   "ru": "Заезд",
+   "data": "data:I18N/{lang}/bbArrival"
   },
   {
    "k": "bbBook",
    "page": "all",
    "en": "Book",
-   "ru": "Бронь"
+   "ru": "Бронь",
+   "data": "data:I18N/{lang}/bbBook"
   },
   {
    "k": "introEyebrow",
    "page": "all",
    "en": "NOW OPEN · ALPINE PALACE",
-   "ru": "ОТКРЫТО · АЛЬПИЙСКИЙ ДВОРЕЦ"
+   "ru": "ОТКРЫТО · АЛЬПИЙСКИЙ ДВОРЕЦ",
+   "data": "data:I18N/{lang}/introEyebrow"
   },
   {
    "k": "introTitle",
    "page": "all",
    "en": "An exceptional address in the heart of the Swiss Alps.",
-   "ru": "Исключительный адрес в самом сердце Швейцарских Альп."
+   "ru": "Исключительный адрес в самом сердце Швейцарских Альп.",
+   "data": "data:I18N/{lang}/introTitle"
   },
   {
    "k": "introText",
    "page": "all",
    "en": "Reinventing the alpine chalet spirit, Valmont Palace blends mountain authenticity with palace elegance: 11 Suites, 6 Apartments, and a 1,500 sq. m private Chalet with bronze fireplaces, panoramic balconies, and an 800 sq. m thermal spa.",
-   "ru": "Valmont Palace соединяет уют альпийского шале с изысканностью дворца: 11 люксов, 6 апартаментов и частное шале 1 500 кв. м с бронзовыми каминами, балконами на вершины и термальным спа 800 кв. м."
+   "ru": "Valmont Palace соединяет уют альпийского шале с изысканностью дворца: 11 люксов, 6 апартаментов и частное шале 1 500 кв. м с бронзовыми каминами, балконами на вершины и термальным спа 800 кв. м.",
+   "data": "data:I18N/{lang}/introText"
   },
   {
    "k": "discoverRooms",
    "page": "all",
    "en": "Explore Suites & Apartments",
-   "ru": "Все люксы и апартаменты"
+   "ru": "Все люксы и апартаменты",
+   "data": "data:I18N/{lang}/discoverRooms"
   },
   {
    "k": "discoverChalet",
    "page": "all",
    "en": "Discover The Chalet",
-   "ru": "Открыть частное шале"
+   "ru": "Открыть частное шале",
+   "data": "data:I18N/{lang}/discoverChalet"
   },
   {
    "k": "accEyebrow",
    "page": "all",
    "en": "ACCOMMODATIONS",
-   "ru": "РАЗМЕЩЕНИЕ"
+   "ru": "РАЗМЕЩЕНИЕ",
+   "data": "data:I18N/{lang}/accEyebrow"
   },
   {
    "k": "accTitle",
    "page": "all",
    "en": "The Suites, Apartments & Private Chalet",
-   "ru": "Люксы, апартаменты и частное шале"
+   "ru": "Люксы, апартаменты и частное шале",
+   "data": "data:I18N/{lang}/accTitle"
   },
   {
    "k": "dinEyebrow",
    "page": "all",
    "en": "GASTRONOMY & NIGHTLIFE",
-   "ru": "ГАСТРОНОМИЯ И БАР"
+   "ru": "ГАСТРОНОМИЯ И БАР",
+   "data": "data:I18N/{lang}/dinEyebrow"
   },
   {
    "k": "dinTitle",
    "page": "all",
    "en": "Soraia Alpine Izakaya & Bar",
-   "ru": "Soraia Alpine Izakaya & Bar"
+   "ru": "Soraia Alpine Izakaya & Bar",
+   "data": "data:I18N/{lang}/dinTitle"
   },
   {
    "k": "dinText",
    "page": "all",
    "en": "Contemporary Japanese robata cuisine meets Swiss mountain hospitality. Enjoy inventive cocktails by the travertine bar after a day on the slopes.",
-   "ru": "Современная японская кухня робата и авторские коктейли у травертиновой стойки после дня на горнолыжных склонах."
+   "ru": "Современная японская кухня робата и авторские коктейли у травертиновой стойки после дня на горнолыжных склонах.",
+   "data": "data:I18N/{lang}/dinText"
   },
   {
    "k": "hoursLabel",
    "page": "all",
    "en": "Opening Hours:",
-   "ru": "Часы работы:"
+   "ru": "Часы работы:",
+   "data": "data:I18N/{lang}/hoursLabel"
   },
   {
    "k": "discoverBtn",
    "page": "all",
    "en": "Discover Restaurant & Bar →",
-   "ru": "Подробнее о ресторане →"
+   "ru": "Подробнее о ресторане →",
+   "data": "data:I18N/{lang}/discoverBtn"
   },
   {
    "k": "spaEyebrow",
    "page": "all",
    "en": "800 SQ. M WELLNESS SANCTUARY",
-   "ru": "ВЕЛНЕС-ПРОСТРАНСТВО 800 КВ. М"
+   "ru": "ВЕЛНЕС-ПРОСТРАНСТВО 800 КВ. М",
+   "data": "data:I18N/{lang}/spaEyebrow"
   },
   {
    "k": "spaTitle",
    "page": "all",
    "en": "Thermal Pool, Hammam & Alpine Spa",
-   "ru": "Термальный бассейн, хаммам и спа"
+   "ru": "Термальный бассейн, хаммам и спа",
+   "data": "data:I18N/{lang}/spaTitle"
   },
   {
    "k": "spaText",
    "page": "all",
    "en": "Centered around a 15-meter heated indoor-outdoor stone pool, Finnish saunas, hammam, snow shower, and bespoke cellular facial rituals.",
-   "ru": "15-метровый тёплый каменный бассейн с выходом на воздух, финские сауны, хаммам, снежный душ и клеточные уходы."
+   "ru": "15-метровый тёплый каменный бассейн с выходом на воздух, финские сауны, хаммам, снежный душ и клеточные уходы.",
+   "data": "data:I18N/{lang}/spaText"
   },
   {
    "k": "discoverSpa",
    "page": "all",
    "en": "Discover The Spa",
-   "ru": "Подробнее о спа"
+   "ru": "Подробнее о спа",
+   "data": "data:I18N/{lang}/discoverSpa"
   },
   {
    "k": "galEyebrow",
    "page": "all",
    "en": "CURATED MOMENTS",
-   "ru": "АТМОСФЕРА"
+   "ru": "АТМОСФЕРА",
+   "data": "data:I18N/{lang}/galEyebrow"
   },
   {
    "k": "galTitle",
    "page": "all",
    "en": "Inside Valmont Palace",
-   "ru": "Внутри Valmont Palace"
+   "ru": "Внутри Valmont Palace",
+   "data": "data:I18N/{lang}/galTitle"
   },
   {
    "k": "chaletSpecs",
@@ -293,13 +332,15 @@
    "k": "chaletDesc",
    "page": "all",
    "en": "Set on the Promenade, The Chalet accommodates 20 guests across 8 suites and a four-bed bunk room. Served by a private elevator, it features a 260 sq. m private spa, cinema, nightclub, and Michelin-trained private chef.",
-   "ru": "Пятиэтажное частное шале на Променаде вмещает до 20 гостей: 8 люксов, лифт, собственный спа 260 кв. м, кинозал, клуб и шеф-повар со звездой Мишлен."
+   "ru": "Пятиэтажное частное шале на Променаде вмещает до 20 гостей: 8 люксов, лифт, собственный спа 260 кв. м, кинозал, клуб и шеф-повар со звездой Мишлен.",
+   "data": "data:I18N/{lang}/chaletDesc"
   },
   {
    "k": "chHighlights",
    "page": "all",
    "en": "Highlights",
-   "ru": "Особенности"
+   "ru": "Особенности",
+   "data": "data:I18N/{lang}/chHighlights"
   },
   {
    "k": "chSpa",
@@ -323,7 +364,8 @@
    "k": "chServices",
    "page": "all",
    "en": "Included",
-   "ru": "Включено"
+   "ru": "Включено",
+   "data": "data:I18N/{lang}/chServices"
   },
   {
    "k": "chValet",
@@ -347,31 +389,36 @@
    "k": "bookChalet",
    "page": "all",
    "en": "Inquire About The Chalet",
-   "ru": "Запросить шале"
+   "ru": "Запросить шале",
+   "data": "data:I18N/{lang}/bookChalet"
   },
   {
    "k": "offEyebrow",
    "page": "all",
    "en": "EXCLUSIVE PRIVILEGE",
-   "ru": "ПРИВИЛЕГИЯ"
+   "ru": "ПРИВИЛЕГИЯ",
+   "data": "data:I18N/{lang}/offEyebrow"
   },
   {
    "k": "offTitle",
    "page": "all",
    "en": "Stay Longer: Complimentary Nights",
-   "ru": "Stay Longer: ночи в подарок"
+   "ru": "Stay Longer: ночи в подарок",
+   "data": "data:I18N/{lang}/offTitle"
   },
   {
    "k": "offDesc",
    "page": "all",
    "en": "Enjoy 1 complimentary night for bookings of 4+ nights, or 2 complimentary nights for stays of 7+ nights. Includes daily alpine breakfast, valet parking, ski room access, and full thermal spa privileges.",
-   "ru": "1 ночь бесплатно при брони от 4 ночей или 2 ночи бесплатно от 7 ночей. Включает альпийский завтрак, валет-паркинг, лыжную комнату и доступ в спа."
+   "ru": "1 ночь бесплатно при брони от 4 ночей или 2 ночи бесплатно от 7 ночей. Включает альпийский завтрак, валет-паркинг, лыжную комнату и доступ в спа.",
+   "data": "data:I18N/{lang}/offDesc"
   },
   {
    "k": "bookOffer",
    "page": "all",
    "en": "Book This Offer",
-   "ru": "Забронировать по акции"
+   "ru": "Забронировать по акции",
+   "data": "data:I18N/{lang}/bookOffer"
   },
   {
    "k": "lobbyBar",
@@ -395,49 +442,57 @@
    "k": "reserveTable",
    "page": "all",
    "en": "Reserve a Table",
-   "ru": "Забронировать стол"
+   "ru": "Забронировать стол",
+   "data": "data:I18N/{lang}/reserveTable"
   },
   {
    "k": "bookSpa",
    "page": "all",
    "en": "Book Spa Ritual",
-   "ru": "Записаться в спа"
+   "ru": "Записаться в спа",
+   "data": "data:I18N/{lang}/bookSpa"
   },
   {
    "k": "ftStay",
    "page": "all",
    "en": "The Palace",
-   "ru": "Отель"
+   "ru": "Отель",
+   "data": "data:I18N/{lang}/ftStay"
   },
   {
    "k": "ftExp",
    "page": "all",
    "en": "Experiences",
-   "ru": "Впечатления"
+   "ru": "Впечатления",
+   "data": "data:I18N/{lang}/ftExp"
   },
   {
    "k": "ftNews",
    "page": "all",
    "en": "Newsletter",
-   "ru": "Рассылка"
+   "ru": "Рассылка",
+   "data": "data:I18N/{lang}/ftNews"
   },
   {
    "k": "subscribe",
    "page": "all",
    "en": "Subscribe",
-   "ru": "Подписаться"
+   "ru": "Подписаться",
+   "data": "data:I18N/{lang}/subscribe"
   },
   {
    "k": "guestName",
    "page": "all",
    "en": "Full Name",
-   "ru": "Имя и фамилия"
+   "ru": "Имя и фамилия",
+   "data": "data:I18N/{lang}/guestName"
   },
   {
    "k": "confirmReq",
    "page": "all",
    "en": "Request Reservation",
-   "ru": "Отправить запрос"
+   "ru": "Отправить запрос",
+   "data": "data:I18N/{lang}/confirmReq"
   },
   {
    "k": "sel:#valmont-palace > header > div > a",
@@ -480,10 +535,149 @@
    "page": "all",
    "en": "Lobby Bar 09:00–17:00 · Signature Bar 17:00–00:00 · Restaurant 18:00–22:00",
    "ru": "Lobby Bar 09:00–17:00 · Signature Bar 17:00–00:00 · Restaurant 18:00–22:00"
+  },
+  {
+   "k": "data:I18N/{lang}/discoverOne",
+   "page": "home",
+   "en": "Discover",
+   "ru": "Подробнее",
+   "esc": "html"
+  },
+  {
+   "k": "data:I18N/{lang}/bookOne",
+   "page": "home",
+   "en": "Book",
+   "ru": "Бронь",
+   "esc": "html"
+  },
+  {
+   "k": "data:I18N/{lang}/promo4",
+   "page": "home",
+   "en": "✦ Stay Longer active: 1 complimentary night included with breakfast & spa.",
+   "ru": "✦ Акция Stay Longer: 1 ночь в подарок + завтрак и спа."
+  },
+  {
+   "k": "data:ROOMS/0/title",
+   "page": "home",
+   "en": "Junior Suite",
+   "ru": "Полулюкс Junior Suite",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/0/desc",
+   "page": "home",
+   "en": "Framed by a bronze-clad fireplace and sunlit balcony overlooking the Alpine peaks.",
+   "ru": "Бронзовый камин и солнечный балкон с панорамным видом на альпийские вершины.",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/1/title",
+   "page": "home",
+   "en": "Signature Suite",
+   "ru": "Люкс Signature Suite",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/1/desc",
+   "page": "home",
+   "en": "Noble oak and refined leather lounge facing the Bernese peaks.",
+   "ru": "Благородный дуб и просторная гостиная с видом на Бернские Альпы.",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/2/title",
+   "page": "home",
+   "en": "Pearl Suite",
+   "ru": "Люкс Pearl Suite",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/2/desc",
+   "page": "home",
+   "en": "Two alpine-inspired bedrooms with a sunlit terrace above Gstaad village.",
+   "ru": "Две спальни в альпийском стиле и терраса над Гштадом.",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/3/title",
+   "page": "home",
+   "en": "Two-Bedroom Apartment",
+   "ru": "Апартаменты с 2 спальнями",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/3/desc",
+   "page": "home",
+   "en": "Private residence with lounge, dining room, open kitchen, and garden.",
+   "ru": "Частная резиденция с гостиной, столовой, кухней и садом.",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/4/title",
+   "page": "home",
+   "en": "Royal Apartment",
+   "ru": "Королевские апартаменты",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/4/desc",
+   "page": "home",
+   "en": "High timber ceilings, fireplace lounge, and panoramic wrap-around balcony.",
+   "ru": "Высокие деревянные потолки, каминный зал и панорамный балкон.",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/5/title",
+   "page": "home",
+   "en": "The Private Chalet",
+   "ru": "Частное шале (20 гостей)",
+   "esc": "html"
+  },
+  {
+   "k": "data:ROOMS/5/desc",
+   "page": "home",
+   "en": "9 bedrooms, 5 floors, private cinema, nightclub, and 260 sq. m spa.",
+   "ru": "9 спален, 5 этажей, частный кинозал, клуб и собственный спа 260 кв. м.",
+   "esc": "html"
+  },
+  {
+   "k": "data:cats/0",
+   "page": "home",
+   "en": "All rooms",
+   "ru": "Все номера",
+   "esc": "html"
+  },
+  {
+   "k": "data:cats/1",
+   "page": "home",
+   "en": "Suites",
+   "ru": "Люксы",
+   "esc": "html"
+  },
+  {
+   "k": "data:cats/2",
+   "page": "home",
+   "en": "Apartments",
+   "ru": "Апартаменты",
+   "esc": "html"
+  },
+  {
+   "k": "data:cats/3",
+   "page": "home",
+   "en": "Chalet",
+   "ru": "Шале",
+   "esc": "html"
   }
  ],
  "content": {},
- "photos": [],
+ "photos": [
+  "data:ROOMS/0/img",
+  "data:ROOMS/1/img",
+  "data:ROOMS/2/img",
+  "data:ROOMS/3/img",
+  "data:ROOMS/4/img",
+  "data:ROOMS/5/img"
+ ],
  "colors": [
   {
    "var": "--bg",
@@ -522,8 +716,8 @@
   },
   {
    "id": "offer",
-   "en": "Discover the offer",
-   "ru": "Узнать об акции"
+   "en": "Offer",
+   "ru": "Акция"
   },
   {
    "id": "suites",
@@ -547,8 +741,8 @@
   },
   {
    "id": "suite",
-   "en": "Suite",
-   "ru": "Suite"
+   "en": "Discover",
+   "ru": "Подробнее"
   }
  ]
 }

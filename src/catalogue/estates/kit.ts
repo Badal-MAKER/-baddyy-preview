@@ -19,7 +19,7 @@ import { contrast, ensureContrast, FONT_STACKS } from '../../core/tokens';
 import type { ColorTokens, FontId, Theme } from '../../core/schema';
 
 export type LText = Record<string, string>;
-export interface KitText { k: string; page: string; en: string; ru: string }
+export interface KitText { k: string; page: string; en: string; ru: string; /** data keys: see sinkSafe (main-port/data-keys.ts) */ esc?: 'html' | 'plain'; /** a bridge key's dictionary alias (data key) */ data?: string }
 export interface KitManifest {
   version: 1;
   texts: KitText[];
