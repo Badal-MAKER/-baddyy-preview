@@ -343,9 +343,26 @@ export function runOrbitPulse(){
      $('passport-title').textContent=selected.name+' · '+selected.id;
      $('passport-info').textContent=selected.description+' '+config.cta.note;
      $('passport-coords').value=selected.lat.toFixed(2)+', '+selected.lon.toFixed(2);
-     $('copy-result').textContent='';passport.showModal();
+     $('copy-result').textContent='';$('request-status').textContent='';passport.showModal();
     };
     $('close').onclick=()=>passport.close();
+    const reqForm=$('node-request');
+    reqForm.addEventListener('submit',e=>{
+     e.preventDefault();
+     const status=$('request-status'),name=reqForm.elements.name.value.trim(),email=reqForm.elements.email.value.trim(),message=reqForm.elements.message.value.trim();
+     if(!selected)return;
+     if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent=T('Укажите имя и корректный email.','Enter your name and a valid email.');return}
+     const fields={node:selected.name+' · '+selected.id,coordinates:$('passport-coords').value,name,email,message};
+     if(reqForm.dataset.lead&&typeof window.siteLead==='function'){
+      const button=$('request-send');if(button.disabled)return;
+      button.disabled=true;status.textContent=T('Отправляем запрос…','Sending your request…');
+      window.siteLead(reqForm,fields)
+       .then(()=>{status.textContent=T('Запрос отправлен. Ответим на указанный email.','Request sent. We will reply to the email you gave.');reqForm.reset()},()=>{status.textContent=T('Запрос не отправлен. Попробуйте ещё раз.','Request not sent. Please try again.')})
+       .then(()=>{button.disabled=false});
+      return;
+     }
+     status.textContent=T('Предпросмотр: на опубликованном сайте запрос придёт владельцу.','Preview: on the published site this request reaches the owner.');
+    });
     passport.addEventListener('close',()=>{if(selected)$('cta').focus()});
     $('copy').onclick=async()=>{
      const input=$('passport-coords'),value=input.value;

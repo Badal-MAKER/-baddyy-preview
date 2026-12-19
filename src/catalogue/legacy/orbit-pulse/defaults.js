@@ -141,5 +141,6 @@ export const markupEn = {
   'Доступный узел': 'Available node', 'Выбранный узел': 'Selected node', 'Закрыть паспорт': 'Close passport',
   'Координаты': 'Coordinates', 'Скопировать координаты': 'Copy coordinates',
   'ORBIT PULSE EXPLORER · Схематичная география': 'ORBIT PULSE EXPLORER · Schematic geography',
-  'Координаты можно перенести в карту или каталог.': 'Coordinates can be copied into a map or catalogue.',
+  'Координаты можно перенести в карту или каталог.': 'Coordinates can be copied into a map or catalogue.',  'Запросить данные по узлу': 'Request details about this node', 'Имя': 'Name', 'Сообщение': 'Message',
+  'Что нужно узнать об узле': 'What would you like to know about this node', 'Отправить запрос': 'Send request',
 };

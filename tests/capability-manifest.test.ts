@@ -40,8 +40,8 @@ describe('capability manifest', () => {
     for (const t of manifest.templates) {
       for (const c of ['texts', 'photos', 'theme'] as const) expect(t.editing[c].status, `${t.templateId}:${c}`).not.toBe('declared');
     }
-    // Known honest gaps today (site.forms without a <form> on any page); a fix moves them to verified.
-    expect(declared.map((t) => t.templateId).sort()).toEqual(['orbit-pulse-explorer', 'priboy-restaurant']);
+    // Every site.forms entry is rendered and bound (the last gaps, orbit-pulse-explorer and priboy-restaurant, closed in the forms step).
+    expect(declared.map((t) => t.templateId)).toEqual([]);
   });
 
   it('assigns one of the four Stage 3 engines to every template', () => {

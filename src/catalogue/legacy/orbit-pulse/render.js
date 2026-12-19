@@ -11,10 +11,14 @@ export function renderer(h,raw,markup,css,script,en){
    nodes:Array.isArray(p.nodes)?p.nodes.map(n=>({id:str(n.id),name:str(n.name),lat:number(n.lat),lon:number(n.lon),
     category:str(n.category),description:str(n.description),audioUrl:str(n.audioUrl)})):undefined,
    cta:{label:str(p.ctaLabel),note:str(p.ctaNote)}};
+  // Lead contract v1: on an exported site the node request goes to /admin.
+  const lead=ctx.lead?ctx.lead('node-request'):null;
   function node(entry){
    if(typeof entry==='string')return tr(entry);
    const [tag,attrs,children]=entry;
-   return tag==='@'?heading:h(tag,attrsOf(attrs),...children.map(node));
+   if(tag==='@')return heading;
+   if(lead&&attrs.id==='node-request')return h(tag,{...attrsOf(attrs),...lead.attrs},...lead.hidden,...children.map(node));
+   return h(tag,attrsOf(attrs),...children.map(node));
   }
   return h('section',{class:'orbit-pulse',lang:ctx.locale,'data-config':JSON.stringify(config),'data-wb-section':ctx.editable?section.id:undefined},
    css?h('style',null,raw(css)):null,...markup.map(node),script?h('script',null,raw(script)):null);

@@ -136,8 +136,8 @@ export const translations = {
   "Телефон": "Phone",
   "Пожелания": "Special requests",
   "Подтвердить бронь": "Confirm booking",
-  "Демо: данные не отправляются.": "Demo: no data is sent.",
-  "Демонстрация бронирования": "Booking demo",
-  "Пример сводки. Заявка в ресторан не отправлена.": "Example summary. No request was sent to the restaurant.",
+  "Подтвердим бронь звонком по указанному телефону.": "We will confirm by calling the phone number you gave.",
+  "Заявка на бронь принята": "Booking request received",
+  "Мы перезвоним, чтобы подтвердить стол.": "We will call you to confirm your table.",
   "Готово": "Done"
 };
