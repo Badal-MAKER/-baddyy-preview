@@ -3,12 +3,12 @@
 > Живой GitHub (`git log`, PR, CI) главнее этого текста. При расхождении верь GitHub и обнови этот файл.
 > Протокол работы — `AGENTS.md` / `CLAUDE.md`. Стратегия и правила владельца — `docs/HANDOVER.md` (его раздел 7 архивный).
 
-**Обновлено:** 2026-12-18 21:30 UTC — Claude Code (облачная сессия)
+**Обновлено:** 2026-12-18 — Claude Code (облачная сессия)
 
-**Статус:** Этап 1 закрыт по коду и CI (PR #64 смержен, Run #255 18/18). Stage 2.2 пилот chroma-live — ветка `feat/2.2-pilot-chroma-live-binary-assets`, PR в `source` без merge. ЖЁСТКИЙ РЕЛИЗНЫЙ БЛОКЕР §8 (SQLite WAL-reset).
+**Статус:** Этап 1 закрыт. Stage 2.2 пилот chroma-live смержен (PR #65, Run #258 18/18). Открыты отдельные PR без merge: 2.7 (число шаблонов), 2.5 (publish dry-run + защита от гонки), 2.3 (остальные 10 main-port в бинарные JPEG). ЖЁСТКИЙ РЕЛИЗНЫЙ БЛОКЕР §8 (SQLite WAL-reset).
 
 ## Живые SHA (проверено `git ls-remote` в момент обновления)
-- `source` = `6ece02320cdadb563a524dbb7c43b3f08b104ac8`
+- `source` = `f511f131f222a3ab3fa817fa9be33cb9fb3e9ad3`
 - `main`   = `9218f7315e23042551a7f4ed87eb204c974b0553` (не трогать)
 - PR #54 закрыт без merge, ветка `feat/pr54-budget-and-card-alt` = `e779641…` (сохранена)
 
@@ -25,6 +25,9 @@
 | #62 | 1F.5 PR smoke: transfer-smoke ×2 + PR release-smoke ×2 на `pull_request` | `cccb4504cc131c9a021350918edc9acbf7347c8d` |
 | #63 | docs: эстафета (HANDOVER, STATE, AGENTS = CLAUDE) | `5cbff33835129910a677449e7112797176985a93` |
 | #64 | 1C архив лидов Next.js (25k/20k, `WB_LEADS_ACTIVE_MAX`), 262 Next-SHA golden | `6ece02320cdadb563a524dbb7c43b3f08b104ac8` |
+| #65 | 2.2 пилот chroma-live: 10 JPEG бинарно + Vite `?inline`, golden 0 diff | `f511f131f222a3ab3fa817fa9be33cb9fb3e9ad3` |
+
+- Post-merge CI на `f511f13…` (после PR #65): Run #258 — **18/18 success** — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50392574350
 
 - Post-merge CI на `6ece023…` (после PR #64): Run #255 — **18/18 success** (вкл. server-smoke ×4 и main server-export next / next --sprint) — https://github.com/Badal-MAKER/-baddyy-preview/actions/runs/50386826206
 
@@ -37,7 +40,8 @@
 ## Открытые PR и ветки
 - **#54** — ЗАКРЫТ без merge 2026-12-18 (владелец): «Superseded by PR #59 (localized alt) and PR #60 (home budget reduced to 1.60/1.49 MB without raising HOME_BUDGET).» Ветка `feat/pr54-budget-and-card-alt` сохранена (`e779641…`).
 - **#64** `fix/1c-leads-archive` — СМЕРЖЕН (merge commit `6ece023…`), ветка сохранена.
-- Ветка **`feat/2.2-pilot-chroma-live-binary-assets`** — PR в `source` без merge, см. блок эстафеты.
+- **#65** `feat/2.2-pilot-chroma-live-binary-assets` — СМЕРЖЕН (`f511f13…`), ветка сохранена.
+- Открыты без merge (каждый от `f511f13…`): `feat/2.7-single-source-catalogue-count`, `ci/2.5-publish-dry-run-and-race-guard`, `feat/2.3-main-port-binary-assets`. Все три правят `docs/STATE.md` → при merge второго и третьего возможен тривиальный конфликт в этом файле.
 
 ## Открытые хвосты
 1. **1C — архив заявок.** Решения владельца 2026-12-18: (а) порог 25 000 активных / перенос до 20 000, `WB_LEADS_ACTIVE_MAX` (целое ≥ 10, иначе 25 000) — ОДОБРЕНО; (б) точечное обновление 262 Next-SHA в `tests/golden/live-export.json` — ОДОБРЕНО и выполнено (html/php/php-update — 0 diff, 4 записи вне дампа не тронуты); (в) межпроцессная блокировка НЕ добавляется — **задача Stage 5** (multi-process / горизонтальное масштабирование: несколько процессов Next на одном `data/` сейчас не защищены, блокировка — внутри процесса).
@@ -54,7 +58,8 @@
    - #61 (`ab3ae31`): отменён через 20 с (ручная отмена/перезапуск), не ошибка.
    - Сухой прогон локально 2026-12-18 (без push): `assemble-publish.mjs` поверх текущего `main` `9218f73` + legacy `0b4615f` — успех (kept 214 prev-release, pruned 1); `main checks/release-smoke.mjs` на собранном сайте (Chromium) — успех. Итог дерева: 36 изменённых, 197 новых, 1 удалённый файл. Отличие от CI: ключ лицензии dev, только Chromium, сборка с веткой 2.2.
    - Что чинить (узкий PR, решение владельца): (а) режим `target = dry-run` — та же сборка и проверки, но без push (артефакт с деревом); (б) перед push — `git fetch origin main` и проверка, что `main` не сдвинулся, иначе понятная ошибка «main moved, rerun» (без force); (в) правило: не пушить в `main` вручную во время Publish. Опционально: retry/таймаут для export-corpus — только отдельно и без ослабления проверок.
-8. **Stage 2.7 — разведка (read-only, 2026-12-18): единый источник числа шаблонов.**
+8. **Stage 2.7 — PR `feat/2.7-single-source-catalogue-count` (без merge):** `scripts/stage-site.mjs` — `catalogueCount()` = ключи `photo-map.json` минус `HIDDEN_TEMPLATES` (`archive-objects`, если не задан `VITE_ARCHIVE_OBJECTS` — как в `src/catalogue/index.ts`), сейчас 301; три регулярки → `\d{3}`. Проверено: staging `main/checks` старой и новой версией побайтно идентичен, меняются ровно 8 мест (3 «All N templates», 1 «1–6 of N», 4 «.size, N)»). Тест `tests/catalogue-count.test.ts`: число = видимым шаблонам `TEMPLATES`, множество ключей `photo-map.json` = множеству id, текущее значение 301. vitest 2445 passed / 6 skipped, typecheck, lint, build ✓, golden 0 diff.
+   **Разведка (было):**  (read-only, 2026-12-18): единый источник числа шаблонов.**
    - В `source` число зашито в одном месте: `scripts/stage-site.mjs:16` `CATALOGUE_COUNT = 301` + три регулярки (строки 62–64) с перечнем старых чисел `26[4-9]|27x|28x|29x|300`, которые приходится расширять при каждом росте каталога (PR #61).
    - В `main` эти числа стоят в 8 местах проверок: `release-smoke.mjs` (55, 314, 653 «All 300 templates»; 404 «1–6 of 300»; 305 `.size, 300)`), `build-offline-catalogue.mjs:39`, `capture-catalogue.mjs:52`, `export-corpus.mjs:34` (`.size, 280)`). Все 8 сейчас переписываются регулярками на 301; `main` не трогаем.
    - Фактический источник правды — список шаблонов каталога в сборке (`api.b5` в prod, его читает `lazy-photos-smoke`); `src/catalogue/photo-map.json` = 302 ключа = 301 видимый + скрытый `archive-objects`.
