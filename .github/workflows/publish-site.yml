@@ -1,7 +1,11 @@
 # Publishes the source build as the GitHub Pages site. Manual only: nothing here runs on push.
 #   target = site-preview (default): the assembled site goes to the `site-preview` branch; the live site is untouched.
+#   target = dry-run: the same build, checks and assembly over main as for target main (licence key included when set),
+#   but nothing is pushed anywhere; the step summary shows what would change in main.
 #   target = main: switches the live site. Requires confirm = "PUBLISH MAIN" and the `production` environment
 #   (give it required reviewers in Settings → Environments so a person approves every switch).
+#   Race guard: the push to main is refused with a clear error if main moved after this run checked it out
+#   (somebody pushed to main meanwhile); re-run the workflow then. The push never uses --force.
 # Before publishing: the whole "Baddyy source build" workflow (unit tests, transfer/niche/lazy-photo smokes, main's
 # checks on the source build) must pass for this commit, then main's release-smoke runs on the assembled tree.
 # Licence keys: the build embeds the repository variable VITE_LICENSE_PUBLIC_KEY (public part only, from
@@ -13,7 +17,7 @@ on:
       target:
         description: Where to publish
         type: choice
-        options: [site-preview, main]
+        options: [site-preview, dry-run, main]
         default: site-preview
       confirm:
         description: 'For target main type: PUBLISH MAIN'
@@ -63,6 +67,10 @@ jobs:
           ref: main
           path: .site
           fetch-depth: 1
+      - name: Remember the main commit this run builds on
+        id: base
+        working-directory: .site
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: 0b4615fac79dc02df1ce84d08aa010bbedb52a0b
@@ -91,11 +99,29 @@ jobs:
         working-directory: .site
         env:
           TARGET: ${{ inputs.target }}
+          BASE: ${{ steps.base.outputs.sha }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           git commit -q -m "Publish source ${GITHUB_SHA::7}" -m "Built from ${GITHUB_REPOSITORY}@${GITHUB_SHA} by the Publish site workflow (run ${GITHUB_RUN_ID})."
-          if [ "$TARGET" = main ]; then git push origin HEAD:main
-          else git push --force origin HEAD:refs/heads/site-preview; fi
-          echo "Published ${GITHUB_SHA::7} to $TARGET" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TARGET" = site-preview ]; then
+            git push --force origin HEAD:refs/heads/site-preview
+            echo "Published ${GITHUB_SHA::7} to site-preview" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # dry-run and main: has main moved since this run checked it out?
+          git fetch -q --depth=1 origin main
+          NOW=$(git rev-parse FETCH_HEAD)
+          if [ "$NOW" != "$BASE" ]; then
+            MSG="main moved from ${BASE::7} to ${NOW::7} during this run (somebody pushed to main); nothing was published, re-run Publish site"
+            if [ "$TARGET" = main ]; then echo "::error::$MSG"; exit 1; fi
+            echo "::warning::$MSG"
+          fi
+          if [ "$TARGET" = dry-run ]; then
+            { echo "Dry run: ${GITHUB_SHA::7} assembled over main ${BASE::7}, all checks passed, nothing pushed."
+              echo; echo '```'; git diff --stat HEAD~1 HEAD | tail -n 1; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git push origin HEAD:main
+          echo "Published ${GITHUB_SHA::7} to main" >> "$GITHUB_STEP_SUMMARY"
