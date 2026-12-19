@@ -194,3 +194,12 @@ Golden за Этапы 1–2 (только `tests/golden/live-export.json`, бе
 - Тесты: 2 сквозных кейса в `tests/lead-contract-4a.test.ts` (PHP + /admin, Chromium), мутация «без привязки» → 4 падения. Закреплённые дайджесты экспорта valmont (3.2a/3.2f) не менялись: `tests/helpers/port-forms.ts` (`withoutPortForms`) проверяет их на том же сайте без новых форм — совпадение байт-в-байт доказывает, что формы единственное изменение.
 - Эталон `source-ahead.json`: 1 строка (`siteEn` valmont-palace), точечно. `src/core/*`, `live-*.json`, `HOME_BUDGET` — 0 diff.
 - Проверки: vitest 96 файлов / 3544 passed / 6 skipped, typecheck/lint чистые (1 старое предупреждение), build OK, lazy-photos-smoke chromium — 1.60 MB.
+- Merge: PR #86 → `3089f10`, PR Run #307 — 6/6, post-merge Run #308 — 19/19.
+
+## Forms — main-port: aura-skyline и solaris-riviera (ветка `feat/forms-main-port-estates`, 2026-12-19 UTC; разрешение владельца на `source-ahead.json`)
+- Общий движок недвижимости: страница бронирования строится скриптом, заявка на просмотр сохранялась только в localStorage («Demo booking: requests are saved locally…» — видно на опубликованном сайте). Форма `aura-viewing` / `solaris-viewing` (код и название объекта, имя, email, дата, формат, согласие).
+- `bindMainPortForms` добавляет привязку и к `<form>` в шаблонной строке скрипта (атрибуты и скрытые поля — в разметке формы, которую строит скрипт). В `site.html` обоих: ветка `siteLead` в обработчике отправки (подтверждение «Заявка на просмотр отправлена», ошибка — текст в блоке подтверждения, кнопка заблокирована на время отправки); без привязки (превью) — прежний локальный поток. Подпись о локальном демо помечена `data-local-note` и скрывается на привязанной форме (`render.ts`, общее правило).
+- Тесты: 2 сквозных кейса PHP + /admin (Chromium), в них же — подпись о демо не видна. Мутации: без ветки `siteLead` и без правила скрытия — обе пойманы. Закреплённые дайджесты экспорта (3.2c) не менялись: `undoPortFormScript` убирает живую ветку и маркер перед хешированием (и проверяет, что они есть только у этих двух шаблонов).
+- Эталон `source-ahead.json`: 2 строки (`siteEn` aura-skyline и solaris-riviera). `src/core/*`, `live-*.json`, `HOME_BUDGET` — 0 diff.
+- Проверки: vitest 96 файлов / 3550 passed / 6 skipped, typecheck/lint чистые (1 старое предупреждение), build OK, lazy-photos-smoke chromium — 1.60 MB.
+- Тексты живой ветки (отправлено/ошибка) пока встроены в код на EN/RU и не редактируются в студии — кнопка и остальные тексты страницы редактируются как раньше.
