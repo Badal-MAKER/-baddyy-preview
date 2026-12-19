@@ -295,6 +295,50 @@ const CASES: Case[] = [
     csv: ['solaris-viewing', 'Sol Riva', 'sol@example.com', 'yes'],
   },
   {
+    // main-port medical engine: the appointment form (page) sends through Lead contract v1; live texts replace the demo copy.
+    id: 'lumin-dental', form: 'lumin-booking', path: '/#/booking',
+    send: async (page) => {
+      await page.waitForSelector('form[data-form=booking]');
+      if ((await page.content()).includes('Confirm demo request')) throw new Error('demo copy on the published form');
+      await page.fill('#page-name', 'Lena Lumin');
+      await page.fill('#page-phone', '+1 555 0142');
+      await page.click('form[data-form=booking] [data-form-field=consent]');
+      await page.click('form[data-form=booking] button[type=submit]');
+      await page.waitForSelector('.success:has-text("Your request has been sent.")');
+    },
+    csv: ['lumin-booking', 'Lena Lumin', '+1 555 0142', 'yes'],
+  },
+  {
+    // main-port medical engine: the appointment form (page) sends through Lead contract v1; live texts replace the demo copy.
+    id: 'solis-med', form: 'solis-booking', path: '/#/booking',
+    send: async (page) => {
+      await page.waitForSelector('form[data-form=booking]');
+      if ((await page.content()).includes('Confirm demo request')) throw new Error('demo copy on the published form');
+      await page.fill('#page-name', 'Sam Solis');
+      await page.fill('#page-phone', '+1 555 0142');
+      await page.click('form[data-form=booking] [data-form-field=consent]');
+      await page.click('form[data-form=booking] button[type=submit]');
+      await page.waitForSelector('.success:has-text("Your request has been sent.")');
+    },
+    csv: ['solis-booking', 'Sam Solis', '+1 555 0142', 'yes'],
+  },
+  {
+    // main-port medical engine (equipment): the specification goes out as a request for a proposal.
+    id: 'medcore-tech', form: 'medcore-quote', path: '/#/catalog',
+    send: async (page) => {
+      await page.click('[data-action=add-item]');
+      await page.goto(new URL(page.url()).origin + '/#/quote');
+      await page.waitForSelector('form[data-form=quote]');
+      await page.fill('#q-company', 'Medi Corp');
+      await page.fill('#q-name', 'Max Med');
+      await page.fill('#q-email', 'max@example.com');
+      await page.click('form[data-form=quote] [data-form-field=consent]');
+      await page.click('form[data-form=quote] button[type=submit]');
+      await page.waitForSelector('#quote-confirmation:has-text("Your request has been sent.")');
+    },
+    csv: ['medcore-quote', 'Medi Corp', 'Max Med', 'max@example.com', ' × '],
+  },
+  {
     // The checkout form (address card) sends the whole basket; the overlay opens only after the lead is stored.
     id: 'botanical-alchemy', form: 'botanical-order', path: '/',
     send: async (page) => {
