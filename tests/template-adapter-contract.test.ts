@@ -11,9 +11,10 @@ const visible = TEMPLATES.filter((t) => !(HIDDEN_TEMPLATES as string[]).includes
 describe('TemplateAdapter contract', () => {
   it('covers every visible template', () => expect(visible).toHaveLength(catalogueCount()));
 
-  it('every adapter agrees with its Capability Manifest entry and lists unique field ids', () => {
+  // One test per template (a single loop over 301 templates outran the 20 s test timeout on CI).
+  it.each(visible.map((t) => [t.id, t] as const))('%s: the adapter agrees with its Capability Manifest entry and lists unique field ids', (_id, t) => {
     const bad: string[] = [];
-    for (const t of visible) {
+    {
       const site = t.build();
       const a = adapterFor(t, site);
       const fields = a.listEditableFields();
@@ -29,9 +30,9 @@ describe('TemplateAdapter contract', () => {
     expect(bad).toEqual([]);
   });
 
-  it('applyEdit performs the editor operation for each field kind and rejects unknown ids and unsafe values', () => {
+  it.each(visible.map((t) => [t.id, t] as const))('%s: applyEdit performs the editor operation for each field kind and rejects unknown ids and unsafe values', (_id, t) => {
     const bad: string[] = [];
-    for (const t of visible) {
+    {
       const site = t.build();
       const fields = listEditableFields(site);
       const text = fields.find((f) => f.kind === 'text');
@@ -79,19 +80,12 @@ describe('TemplateAdapter contract', () => {
     expect(routeParityProblems(site, 'next', new Map([['content/site.json', '{']]))[0]).toMatch(/not valid JSON/);
   });
 
-  it('verifyExportParity: every route and an owner edit reach every export format', { timeout: 600_000 }, () => {
-    const bad: string[] = [];
-    const unchecked: string[] = [];
-    const noTexts: string[] = [];
-    for (const t of visible) {
-      const a = adapterFor(t);
-      const r = a.verifyExportParity();
-      if (!r.ok) bad.push(`${t.id}: ${r.problems.slice(0, 3).join('; ')}`);
-      if (!r.editChecked) unchecked.push(t.id);
-      if (a.getCapabilities().editing.texts.count === 0) noTexts.push(t.id);
-    }
-    expect(bad).toEqual([]);
+  it.each(visible.map((t) => [t.id, t] as const))('%s: verifyExportParity — every route and an owner edit reach every export format', (_id, t) => {
+    const a = adapterFor(t);
+    const r = a.verifyExportParity();
+    expect(r.problems).toEqual([]);
+    expect(r.ok).toBe(true);
     // the edit is skipped exactly where the Capability Manifest reports no editable text (and warns about it)
-    expect(unchecked).toEqual(noTexts);
+    expect(r.editChecked).toBe(a.getCapabilities().editing.texts.count > 0);
   });
 });
