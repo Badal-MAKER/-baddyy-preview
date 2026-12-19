@@ -1,0 +1,660 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "data:#medcore-tech-data/copy/home",
+   "page": "home",
+   "en": "Overview",
+   "ru": "Главная"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/catalog",
+   "page": "home",
+   "en": "Equipment",
+   "ru": "Каталог"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/specs",
+   "page": "home",
+   "en": "Engineering",
+   "ru": "Спецификации"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/quote",
+   "page": "home",
+   "en": "Request a quote",
+   "ru": "Спецификация"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/book",
+   "page": "home",
+   "en": "Request a demo proposal",
+   "ru": "Запросить демо-КП"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/bookShort",
+   "page": "home",
+   "en": "Quote list",
+   "ru": "Спецификация"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/viewAll",
+   "page": "home",
+   "en": "Explore all",
+   "ru": "Смотреть всё"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/minutes",
+   "page": "specs",
+   "en": "min",
+   "ru": "мин"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/demo",
+   "page": "home",
+   "en": "DEMONSTRATION WEBSITE",
+   "ru": "ДЕМОНСТРАЦИОННЫЙ ШАБЛОН"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/demoNote",
+   "page": "home",
+   "en": "All people, availability, prices and credentials are fictional examples. No clinical advice, bookings or payments are provided.",
+   "ru": "Все специалисты, расписания, цены и квалификации — демонстрационные примеры. Сайт не даёт медицинских рекомендаций, не оформляет реальную запись и оплату."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/search",
+   "page": "catalog",
+   "en": "Search by name or reference",
+   "ru": "Поиск по названию или артикулу"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/department",
+   "page": "catalog",
+   "en": "Department",
+   "ru": "Направление"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/sort",
+   "page": "catalog",
+   "en": "Sort by",
+   "ru": "Сортировка"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/reset",
+   "page": "catalog",
+   "en": "Reset filters",
+   "ru": "Сбросить фильтры"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/results",
+   "page": "catalog",
+   "en": "matching options",
+   "ru": "подходящих вариантов"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/variant",
+   "page": "catalog",
+   "en": "Configuration",
+   "ru": "Вариант"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/total",
+   "page": "quote",
+   "en": "Estimated total",
+   "ru": "Расчётная стоимость"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/subtotal",
+   "page": "quote",
+   "en": "Subtotal",
+   "ru": "Подытог"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/name",
+   "page": "quote",
+   "en": "Full name",
+   "ru": "Имя и фамилия"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/email",
+   "page": "quote",
+   "en": "Email address",
+   "ru": "Электронная почта"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/consent",
+   "page": "quote",
+   "en": "I understand this is a local demonstration.",
+   "ru": "Я понимаю, что это локальная демонстрация."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/faq",
+   "page": "home",
+   "en": "A few things worth knowing",
+   "ru": "Ответы на важные вопросы"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/faqLabel",
+   "page": "home",
+   "en": "GOOD TO KNOW",
+   "ru": "ПОЛЕЗНО ЗНАТЬ"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/faq1",
+   "page": "home",
+   "en": "How does the demo request work?",
+   "ru": "Как работает демо-запись?"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/faq1a",
+   "page": "home",
+   "en": "Choose your service and preferred time. Your details stay in this window; no request is sent.",
+   "ru": "Выберите услугу и удобное время. Данные остаются в этом окне; заявка никуда не отправляется."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/faq2",
+   "page": "home",
+   "en": "Are the prices final?",
+   "ru": "Это окончательная стоимость?"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/faq2a",
+   "page": "home",
+   "en": "These are example prices for exploring the interface. A real provider would confirm scope and pricing.",
+   "ru": "Это примерные цены для изучения интерфейса. Реальный исполнитель подтверждает объём и стоимость отдельно."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/faq3",
+   "page": "home",
+   "en": "Can I change my selection?",
+   "ru": "Можно изменить выбор?"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/faq3a",
+   "page": "home",
+   "en": "Yes. Your selections remain available as you explore. Reopen the planner to adjust them.",
+   "ru": "Да. Выбор сохраняется при переходах. Откройте форму повторно, чтобы изменить параметры."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/address",
+   "page": "home",
+   "en": "12 Garden Avenue · demonstration address",
+   "ru": "Садовая аллея, 12 · демонстрационный адрес"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/contactTitle",
+   "page": "home",
+   "en": "A thoughtful next step.",
+   "ru": "Следующий шаг — без спешки."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/contactText",
+   "page": "home",
+   "en": "Explore your options, then choose a time that works for you.",
+   "ru": "Изучите возможности и выберите удобное время."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/quickTitle",
+   "page": "home",
+   "en": "Find your starting point",
+   "ru": "Найдите свой первый шаг"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/quickText",
+   "page": "home",
+   "en": "A few choices. A clear next step.",
+   "ru": "Несколько параметров. Понятный следующий шаг."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/addQuote",
+   "page": "home",
+   "en": "Add to specification",
+   "ru": "В спецификацию"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/openQuote",
+   "page": "home",
+   "en": "Quote list",
+   "ru": "Спецификация"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/emptyQuote",
+   "page": "quote",
+   "en": "Your specification is empty. Add a system from the catalogue.",
+   "ru": "Спецификация пуста. Добавьте оборудование из каталога."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/tax",
+   "page": "quote",
+   "en": "Illustrative VAT",
+   "ru": "Расчётный НДС"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/taxRate",
+   "page": "quote",
+   "en": "VAT rate, % · editable assumption",
+   "ru": "Ставка НДС, % · допущение"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/lease",
+   "page": "quote",
+   "en": "Illustrative leasing, 36 months",
+   "ru": "Пример лизинга, 36 месяцев"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/leaseNote",
+   "page": "quote",
+   "en": "No interest, fees or residual value are modelled. This is not a financing offer.",
+   "ru": "Проценты, комиссии и выкупная стоимость не учитываются. Это не предложение финансирования."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/company",
+   "page": "quote",
+   "en": "Organisation",
+   "ru": "Организация"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/generate",
+   "page": "quote",
+   "en": "Generate demo proposal",
+   "ru": "Сформировать демо-КП"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/profile",
+   "page": "home",
+   "en": "Room profile",
+   "ru": "Профиль кабинета"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/configure",
+   "page": "home",
+   "en": "Add this room to the quote",
+   "ru": "Добавить кабинет в спецификацию"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/certNote",
+   "page": "home",
+   "en": "Illustrative specifications. ISO 13485 / CE MDR labels are demo fields, not verified certifications.",
+   "ru": "Характеристики приведены для демонстрации. ISO 13485 / CE MDR — поля примера, а не подтверждённые сертификаты."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/tableFeature",
+   "page": "specs",
+   "en": "Included / specification",
+   "ru": "Состав / характеристика"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/eyebrow",
+   "page": "home",
+   "en": "SYSTEMS THINKING. CLINICAL PRECISION.",
+   "ru": "СИСТЕМНЫЙ ПОДХОД. КЛИНИЧЕСКАЯ ТОЧНОСТЬ."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/heroTitle",
+   "page": "home",
+   "en": "Engineered for\nwhat comes next.",
+   "ru": "Точное оснащение.\nСистемный результат."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/heroText",
+   "page": "home",
+   "en": "From a single workstation to a complete room. Compare systems, configure your scope and build a transparent specification.",
+   "ru": "От одного рабочего места до целого кабинета. Сравнивайте системы, выбирайте комплектацию и формируйте прозрачную спецификацию."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/heroCta",
+   "page": "home",
+   "en": "Build your specification",
+   "ru": "Собрать спецификацию"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/sectionTitle",
+   "page": "home",
+   "en": "The right system.\nThe complete picture.",
+   "ru": "Нужная система.\nПолная картина."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/sectionText",
+   "page": "home",
+   "en": "Model references, configurations and clear example budgets for three clinical departments.",
+   "ru": "Модели, комплектации и понятные примерные бюджеты для трёх клинических направлений."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/spaceTitle",
+   "page": "home",
+   "en": "Every interface.\nEvery detail.",
+   "ru": "Каждый интерфейс.\nКаждая деталь."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/spaceText",
+   "page": "home",
+   "en": "Illustrative connectivity, calibration and support specifications help your team ask the right engineering questions.",
+   "ru": "Примеры интерфейсов, калибровки и сервиса помогают команде сформировать точные инженерные требования."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/catalogTitle",
+   "page": "catalog",
+   "en": "Specify with confidence.",
+   "ru": "Спецификация без неопределённости."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/specsTitle",
+   "page": "specs",
+   "en": "Precision, side by side.",
+   "ru": "Точность в сравнении."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/quoteTitle",
+   "page": "quote",
+   "en": "Your next room starts here.",
+   "ru": "Ваш следующий кабинет начинается здесь."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/stat1Label",
+   "page": "home",
+   "en": "clinical departments",
+   "ru": "клинических направления"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/stat2Label",
+   "page": "home",
+   "en": "reference systems",
+   "ru": "моделей в каталоге"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/stat3Label",
+   "page": "home",
+   "en": "coordinated specification",
+   "ru": "единая спецификация"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/compareAdd",
+   "page": "home",
+   "en": "Compare",
+   "ru": "Сравнить"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/journeyTitle",
+   "page": "home",
+   "en": "A clear next step. At your pace.",
+   "ru": "Понятный следующий шаг. В вашем ритме."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/journeyOne",
+   "page": "home",
+   "en": "Explore your options",
+   "ru": "Изучите варианты"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/journeyOneText",
+   "page": "home",
+   "en": "Browse the catalogue and compare the details that matter to you.",
+   "ru": "Посмотрите каталог и сравните важные для вас детали."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/journeyTwo",
+   "page": "home",
+   "en": "Make it yours",
+   "ru": "Настройте под себя"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/journeyTwoText",
+   "page": "home",
+   "en": "Explore the available plans and see how the total changes.",
+   "ru": "Выберите подходящий план и сразу увидите, как меняется итоговая стоимость."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/journeyThree",
+   "page": "home",
+   "en": "Take the next step",
+   "ru": "Перейдите к следующему шагу"
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/journeyThreeText",
+   "page": "home",
+   "en": "Review your selection and prepare your request in one place.",
+   "ru": "Проверьте выбранные варианты и подготовьте заявку в одном месте."
+  },
+  {
+   "k": "data:#medcore-tech-data/copy/backTop",
+   "page": "home",
+   "en": "Back to top",
+   "ru": "Наверх"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/u7/name",
+   "page": "home",
+   "en": "SonoCore U7",
+   "ru": "SonoCore U7"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/u7/desc",
+   "page": "home",
+   "en": "Demonstration system with a configurable accessory package.",
+   "ru": "Демонстрационная система с выбором пакета принадлежностей."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/u7/sku",
+   "page": "home",
+   "en": "MC-US-070",
+   "ru": "MC-US-070"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/u7/spec",
+   "page": "home",
+   "en": "DICOM export · 3 transducer ports · 24-month demo warranty",
+   "ru": "DICOM-экспорт · 3 порта датчиков · гарантия в примере 24 мес."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/u3/name",
+   "page": "catalog",
+   "en": "SonoCore U3",
+   "ru": "SonoCore U3"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/u3/desc",
+   "page": "home",
+   "en": "Demonstration system with a configurable accessory package.",
+   "ru": "Демонстрационная система с выбором пакета принадлежностей."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/u3/sku",
+   "page": "catalog",
+   "en": "MC-US-030",
+   "ru": "MC-US-030"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/u3/spec",
+   "page": "home",
+   "en": "DICOM export · 3 transducer ports · 24-month demo warranty",
+   "ru": "DICOM-экспорт · 3 порта датчиков · гарантия в примере 24 мес."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/m12/name",
+   "page": "home",
+   "en": "VitalCore M12",
+   "ru": "VitalCore M12"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/m12/desc",
+   "page": "home",
+   "en": "Demonstration system with a configurable accessory package.",
+   "ru": "Демонстрационная система с выбором пакета принадлежностей."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/m12/sku",
+   "page": "home",
+   "en": "MC-PM-120",
+   "ru": "MC-PM-120"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/m12/spec",
+   "page": "home",
+   "en": "12-lead ECG option · HL7 gateway option · 24-month demo warranty",
+   "ru": "Опция ЭКГ 12 отведений · опция шлюза HL7 · гарантия в примере 24 мес."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/m8/name",
+   "page": "catalog",
+   "en": "VitalCore M8",
+   "ru": "VitalCore M8"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/m8/desc",
+   "page": "home",
+   "en": "Demonstration system with a configurable accessory package.",
+   "ru": "Демонстрационная система с выбором пакета принадлежностей."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/m8/sku",
+   "page": "catalog",
+   "en": "MC-PM-080",
+   "ru": "MC-PM-080"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/m8/spec",
+   "page": "home",
+   "en": "12-lead ECG option · HL7 gateway option · 24-month demo warranty",
+   "ru": "Опция ЭКГ 12 отведений · опция шлюза HL7 · гарантия в примере 24 мес."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/l80/name",
+   "page": "home",
+   "en": "LumaCore L80",
+   "ru": "LumaCore L80"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/l80/desc",
+   "page": "home",
+   "en": "Demonstration system with a configurable accessory package.",
+   "ru": "Демонстрационная система с выбором пакета принадлежностей."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/l80/sku",
+   "page": "home",
+   "en": "MC-OR-080",
+   "ru": "MC-OR-080"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/l80/spec",
+   "page": "home",
+   "en": "40–160 klx demo range · 3,500–5,000 K · 24-month demo warranty",
+   "ru": "В примере 40–160 клк · 3500–5000 K · гарантия в примере 24 мес."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/l40/name",
+   "page": "catalog",
+   "en": "LumaCore L40",
+   "ru": "LumaCore L40"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/l40/desc",
+   "page": "home",
+   "en": "Demonstration system with a configurable accessory package.",
+   "ru": "Демонстрационная система с выбором пакета принадлежностей."
+  },
+  {
+   "k": "data:#medcore-tech-data/items/l40/sku",
+   "page": "catalog",
+   "en": "MC-OR-040",
+   "ru": "MC-OR-040"
+  },
+  {
+   "k": "data:#medcore-tech-data/items/l40/spec",
+   "page": "home",
+   "en": "40–160 klx demo range · 3,500–5,000 K · 24-month demo warranty",
+   "ru": "В примере 40–160 клк · 3500–5000 K · гарантия в примере 24 мес."
+  },
+  {
+   "k": "data:#medcore-tech-data/brand",
+   "page": "home",
+   "en": "MEDCORE TECH",
+   "ru": "MEDCORE TECH"
+  },
+  {
+   "k": "data:#medcore-tech-data/categories/ultrasound",
+   "page": "home",
+   "en": "Ultrasound systems",
+   "ru": "УЗ-диагностика"
+  },
+  {
+   "k": "data:#medcore-tech-data/categories/monitor",
+   "page": "home",
+   "en": "Critical care & monitoring",
+   "ru": "Реанимация и мониторинг"
+  },
+  {
+   "k": "data:#medcore-tech-data/categories/light",
+   "page": "home",
+   "en": "Surgical lighting",
+   "ru": "Хирургический свет"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "data:#medcore-tech-data/images/hero/src",
+  "data:#medcore-tech-data/images/service1/src",
+  "data:#medcore-tech-data/images/service2/src",
+  "data:#medcore-tech-data/images/space/src"
+ ],
+ "colors": [
+  {
+   "var": "--m-bg",
+   "value": "#F3F6FB"
+  },
+  {
+   "var": "--m-surface",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--m-soft",
+   "value": "#E8EEF9"
+  },
+  {
+   "var": "--m-ink",
+   "value": "#132440"
+  },
+  {
+   "var": "--m-muted",
+   "value": "#52647C"
+  },
+  {
+   "var": "--m-primary",
+   "value": "#1D4ED8"
+  },
+  {
+   "var": "--m-hover",
+   "value": "#1E40AF"
+  },
+  {
+   "var": "--m-accent",
+   "value": "#F59E0B"
+  },
+  {
+   "var": "--m-accent-ink",
+   "value": "#27200A"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "catalog",
+   "en": "Equipment",
+   "ru": "Каталог"
+  },
+  {
+   "id": "specs",
+   "en": "Engineering",
+   "ru": "Спецификации"
+  },
+  {
+   "id": "quote",
+   "en": "Request a quote",
+   "ru": "Спецификация"
+  }
+ ]
+}

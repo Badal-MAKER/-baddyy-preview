@@ -1,0 +1,862 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "data:#solis-med-data/copy/home",
+   "page": "home",
+   "en": "Overview",
+   "ru": "Главная"
+  },
+  {
+   "k": "data:#solis-med-data/copy/catalog",
+   "page": "home",
+   "en": "Explore care",
+   "ru": "Диагностика"
+  },
+  {
+   "k": "data:#solis-med-data/copy/checkups",
+   "page": "home",
+   "en": "Annual checkups",
+   "ru": "Чекапы"
+  },
+  {
+   "k": "data:#solis-med-data/copy/doctors",
+   "page": "home",
+   "en": "Our clinicians",
+   "ru": "Врачи"
+  },
+  {
+   "k": "data:#solis-med-data/copy/booking",
+   "page": "home",
+   "en": "Plan a visit",
+   "ru": "Запись"
+  },
+  {
+   "k": "data:#solis-med-data/copy/book",
+   "page": "home",
+   "en": "Plan your visit",
+   "ru": "Записаться на приём"
+  },
+  {
+   "k": "data:#solis-med-data/copy/bookShort",
+   "page": "home",
+   "en": "Book a visit",
+   "ru": "Записаться"
+  },
+  {
+   "k": "data:#solis-med-data/copy/viewAll",
+   "page": "home",
+   "en": "Explore all",
+   "ru": "Смотреть всё"
+  },
+  {
+   "k": "data:#solis-med-data/copy/minutes",
+   "page": "home",
+   "en": "min",
+   "ru": "мин"
+  },
+  {
+   "k": "data:#solis-med-data/copy/from",
+   "page": "checkups",
+   "en": "from",
+   "ru": "от"
+  },
+  {
+   "k": "data:#solis-med-data/copy/demo",
+   "page": "home",
+   "en": "DEMONSTRATION WEBSITE",
+   "ru": "ДЕМОНСТРАЦИОННЫЙ ШАБЛОН"
+  },
+  {
+   "k": "data:#solis-med-data/copy/demoNote",
+   "page": "home",
+   "en": "All people, availability, prices and credentials are fictional examples. No clinical advice, bookings or payments are provided.",
+   "ru": "Все специалисты, расписания, цены и квалификации — демонстрационные примеры. Сайт не даёт медицинских рекомендаций, не оформляет реальную запись и оплату."
+  },
+  {
+   "k": "data:#solis-med-data/copy/search",
+   "page": "diagnostics",
+   "en": "Search by name or reference",
+   "ru": "Поиск по названию или артикулу"
+  },
+  {
+   "k": "data:#solis-med-data/copy/department",
+   "page": "home",
+   "en": "Department",
+   "ru": "Направление"
+  },
+  {
+   "k": "data:#solis-med-data/copy/sort",
+   "page": "diagnostics",
+   "en": "Sort by",
+   "ru": "Сортировка"
+  },
+  {
+   "k": "data:#solis-med-data/copy/duration",
+   "page": "checkups",
+   "en": "Duration: shortest first",
+   "ru": "Длительность: сначала короткие"
+  },
+  {
+   "k": "data:#solis-med-data/copy/reset",
+   "page": "diagnostics",
+   "en": "Reset filters",
+   "ru": "Сбросить фильтры"
+  },
+  {
+   "k": "data:#solis-med-data/copy/results",
+   "page": "diagnostics",
+   "en": "matching options",
+   "ru": "подходящих вариантов"
+  },
+  {
+   "k": "data:#solis-med-data/copy/preparation",
+   "page": "home",
+   "en": "Before your visit",
+   "ru": "Перед визитом"
+  },
+  {
+   "k": "data:#solis-med-data/copy/included",
+   "page": "checkups",
+   "en": "What is included",
+   "ru": "Что входит"
+  },
+  {
+   "k": "data:#solis-med-data/copy/select",
+   "page": "checkups",
+   "en": "Select",
+   "ru": "Выбрать"
+  },
+  {
+   "k": "data:#solis-med-data/copy/total",
+   "page": "booking",
+   "en": "Estimated total",
+   "ru": "Расчётная стоимость"
+  },
+  {
+   "k": "data:#solis-med-data/copy/subtotal",
+   "page": "checkups",
+   "en": "Subtotal",
+   "ru": "Подытог"
+  },
+  {
+   "k": "data:#solis-med-data/copy/discount",
+   "page": "checkups",
+   "en": "Package saving",
+   "ru": "Скидка пакета"
+  },
+  {
+   "k": "data:#solis-med-data/copy/estimate",
+   "page": "home",
+   "en": "Illustrative estimate, subject to a specialist assessment.",
+   "ru": "Примерный расчёт. Итоговые условия определяются после консультации."
+  },
+  {
+   "k": "data:#solis-med-data/copy/name",
+   "page": "booking",
+   "en": "Full name",
+   "ru": "Имя и фамилия"
+  },
+  {
+   "k": "data:#solis-med-data/copy/email",
+   "page": "booking",
+   "en": "Email address",
+   "ru": "Электронная почта"
+  },
+  {
+   "k": "data:#solis-med-data/copy/phone",
+   "page": "booking",
+   "en": "Phone number",
+   "ru": "Номер телефона"
+  },
+  {
+   "k": "data:#solis-med-data/copy/notes",
+   "page": "booking",
+   "en": "Scheduling preferences (optional)",
+   "ru": "Пожелания по времени (необязательно)"
+  },
+  {
+   "k": "data:#solis-med-data/copy/privacy",
+   "page": "booking",
+   "en": "Please do not enter symptoms, medical records or other sensitive health information.",
+   "ru": "Не указывайте симптомы, медицинские документы и другие сведения о здоровье."
+  },
+  {
+   "k": "data:#solis-med-data/copy/date",
+   "page": "booking",
+   "en": "Preferred date",
+   "ru": "Желаемая дата"
+  },
+  {
+   "k": "data:#solis-med-data/copy/time",
+   "page": "booking",
+   "en": "Available demo time",
+   "ru": "Демонстрационное время"
+  },
+  {
+   "k": "data:#solis-med-data/copy/doctor",
+   "page": "booking",
+   "en": "Clinician",
+   "ru": "Специалист"
+  },
+  {
+   "k": "data:#solis-med-data/copy/program",
+   "page": "booking",
+   "en": "Selected service",
+   "ru": "Выбранная услуга"
+  },
+  {
+   "k": "data:#solis-med-data/copy/submit",
+   "page": "booking",
+   "en": "Confirm demo request",
+   "ru": "Подтвердить демо-заявку"
+  },
+  {
+   "k": "data:#solis-med-data/copy/consent",
+   "page": "booking",
+   "en": "I understand this is a local demonstration.",
+   "ru": "Я понимаю, что это локальная демонстрация."
+  },
+  {
+   "k": "data:#solis-med-data/copy/faq",
+   "page": "home",
+   "en": "A few things worth knowing",
+   "ru": "Ответы на важные вопросы"
+  },
+  {
+   "k": "data:#solis-med-data/copy/faqLabel",
+   "page": "home",
+   "en": "GOOD TO KNOW",
+   "ru": "ПОЛЕЗНО ЗНАТЬ"
+  },
+  {
+   "k": "data:#solis-med-data/copy/faq1",
+   "page": "home",
+   "en": "How does the demo request work?",
+   "ru": "Как работает демо-запись?"
+  },
+  {
+   "k": "data:#solis-med-data/copy/faq1a",
+   "page": "home",
+   "en": "Choose your service and preferred time. Your details stay in this window; no request is sent.",
+   "ru": "Выберите услугу и удобное время. Данные остаются в этом окне; заявка никуда не отправляется."
+  },
+  {
+   "k": "data:#solis-med-data/copy/faq2",
+   "page": "home",
+   "en": "Are the prices final?",
+   "ru": "Это окончательная стоимость?"
+  },
+  {
+   "k": "data:#solis-med-data/copy/faq2a",
+   "page": "home",
+   "en": "These are example prices for exploring the interface. A real provider would confirm scope and pricing.",
+   "ru": "Это примерные цены для изучения интерфейса. Реальный исполнитель подтверждает объём и стоимость отдельно."
+  },
+  {
+   "k": "data:#solis-med-data/copy/faq3",
+   "page": "home",
+   "en": "Can I change my selection?",
+   "ru": "Можно изменить выбор?"
+  },
+  {
+   "k": "data:#solis-med-data/copy/faq3a",
+   "page": "home",
+   "en": "Yes. Your selections remain available as you explore. Reopen the planner to adjust them.",
+   "ru": "Да. Выбор сохраняется при переходах. Откройте форму повторно, чтобы изменить параметры."
+  },
+  {
+   "k": "data:#solis-med-data/copy/address",
+   "page": "home",
+   "en": "12 Garden Avenue · demonstration address",
+   "ru": "Садовая аллея, 12 · демонстрационный адрес"
+  },
+  {
+   "k": "data:#solis-med-data/copy/contactTitle",
+   "page": "home",
+   "en": "A thoughtful next step.",
+   "ru": "Следующий шаг — без спешки."
+  },
+  {
+   "k": "data:#solis-med-data/copy/contactText",
+   "page": "home",
+   "en": "Explore your options, then choose a time that works for you.",
+   "ru": "Изучите возможности и выберите удобное время."
+  },
+  {
+   "k": "data:#solis-med-data/copy/hours",
+   "page": "booking",
+   "en": "08:00–21:00 · UTC+3",
+   "ru": "08:00–21:00 · UTC+3"
+  },
+  {
+   "k": "data:#solis-med-data/copy/open",
+   "page": "home",
+   "en": "Open until 21:00",
+   "ru": "Открыто до 21:00"
+  },
+  {
+   "k": "data:#solis-med-data/copy/quickTitle",
+   "page": "home",
+   "en": "Find your starting point",
+   "ru": "Найдите свой первый шаг"
+  },
+  {
+   "k": "data:#solis-med-data/copy/quickText",
+   "page": "home",
+   "en": "A few choices. A clear next step.",
+   "ru": "Несколько параметров. Понятный следующий шаг."
+  },
+  {
+   "k": "data:#solis-med-data/copy/quickAction",
+   "page": "home",
+   "en": "Explore your options",
+   "ru": "Подобрать вариант"
+  },
+  {
+   "k": "data:#solis-med-data/copy/familyTitle",
+   "page": "checkups",
+   "en": "Care that fits your circle.",
+   "ru": "Забота о близких — в одном плане."
+  },
+  {
+   "k": "data:#solis-med-data/copy/familyText",
+   "page": "checkups",
+   "en": "Choose a programme and the number of participants. A 10% saving applies from two people.",
+   "ru": "Выберите программу и число участников. При записи от двух человек действует скидка 10%."
+  },
+  {
+   "k": "data:#solis-med-data/copy/people",
+   "page": "checkups",
+   "en": "Participants",
+   "ru": "Участников"
+  },
+  {
+   "k": "data:#solis-med-data/copy/continue",
+   "page": "checkups",
+   "en": "Continue with this estimate",
+   "ru": "Продолжить с этим расчётом"
+  },
+  {
+   "k": "data:#solis-med-data/copy/plan",
+   "page": "checkups",
+   "en": "Selected plan",
+   "ru": "Выбранный план"
+  },
+  {
+   "k": "data:#solis-med-data/copy/years",
+   "page": "doctors",
+   "en": "years of experience · demo",
+   "ru": "лет практики · демо"
+  },
+  {
+   "k": "data:#solis-med-data/copy/schedule",
+   "page": "doctors",
+   "en": "Example schedule",
+   "ru": "Пример расписания"
+  },
+  {
+   "k": "data:#solis-med-data/copy/credentials",
+   "page": "doctors",
+   "en": "Demo professional profile",
+   "ru": "Демонстрационный профиль специалиста"
+  },
+  {
+   "k": "data:#solis-med-data/copy/seeDoctor",
+   "page": "doctors",
+   "en": "Book with this clinician",
+   "ru": "Выбрать этого специалиста"
+  },
+  {
+   "k": "data:#solis-med-data/copy/tableFeature",
+   "page": "checkups",
+   "en": "Included / specification",
+   "ru": "Состав / характеристика"
+  },
+  {
+   "k": "data:#solis-med-data/copy/availability",
+   "page": "home",
+   "en": "Example availability · not a live schedule",
+   "ru": "Пример доступности · не реальное расписание"
+  },
+  {
+   "k": "data:#solis-med-data/copy/eyebrow",
+   "page": "home",
+   "en": "PREVENTIVE CARE, WITH A HUMAN RHYTHM",
+   "ru": "ПРЕВЕНТИВНАЯ МЕДИЦИНА В ВАШЕМ РИТМЕ"
+  },
+  {
+   "k": "data:#solis-med-data/copy/heroTitle",
+   "page": "home",
+   "en": "More clarity.\nMore life.",
+   "ru": "Больше ясности.\nБольше жизни."
+  },
+  {
+   "k": "data:#solis-med-data/copy/heroText",
+   "page": "home",
+   "en": "A considered approach to checkups, diagnostics and the conversations that matter. In a space that lets you exhale.",
+   "ru": "Внимательный подход к чекапам, диагностике и важным разговорам. В пространстве, где можно выдохнуть."
+  },
+  {
+   "k": "data:#solis-med-data/copy/heroCta",
+   "page": "home",
+   "en": "Find your care pathway",
+   "ru": "Подобрать маршрут заботы"
+  },
+  {
+   "k": "data:#solis-med-data/copy/sectionTitle",
+   "page": "home",
+   "en": "Start with understanding.",
+   "ru": "Начните с понимания."
+  },
+  {
+   "k": "data:#solis-med-data/copy/sectionText",
+   "page": "home",
+   "en": "Six ways to make room for your wellbeing. Clear scope, transparent example pricing, a personal next step.",
+   "ru": "Шесть направлений заботы о себе. Понятный состав, прозрачные примерные цены и персональный следующий шаг."
+  },
+  {
+   "k": "data:#solis-med-data/copy/spaceTitle",
+   "page": "home",
+   "en": "Architecture that\ngives you space.",
+   "ru": "Архитектура,\nв которой спокойно."
+  },
+  {
+   "k": "data:#solis-med-data/copy/spaceText",
+   "page": "home",
+   "en": "Natural light, quiet corners and warm materials. Our demonstration clinic puts comfort at the centre of the visit.",
+   "ru": "Естественный свет, тихие зоны и тёплые материалы. В нашей демонстрационной клинике комфорт сопровождает каждый визит."
+  },
+  {
+   "k": "data:#solis-med-data/copy/reviewsTitle",
+   "page": "home",
+   "en": "Small details. Lasting impressions.",
+   "ru": "Из небольших деталей складывается доверие."
+  },
+  {
+   "k": "data:#solis-med-data/copy/review1",
+   "page": "home",
+   "en": "“I could explore every step before choosing a visit.”",
+   "ru": "«Я смогла спокойно изучить каждый шаг до выбора визита»."
+  },
+  {
+   "k": "data:#solis-med-data/copy/review2",
+   "page": "home",
+   "en": "“Clear descriptions made the first appointment feel simpler.”",
+   "ru": "«Понятные описания помогли подготовиться к первому приёму»."
+  },
+  {
+   "k": "data:#solis-med-data/copy/reviewLabel",
+   "page": "home",
+   "en": "Illustrative patient story · not a real review",
+   "ru": "Пример истории пациента · не реальный отзыв"
+  },
+  {
+   "k": "data:#solis-med-data/copy/catalogTitle",
+   "page": "diagnostics",
+   "en": "Diagnostics, made clear.",
+   "ru": "Диагностика без лишних вопросов."
+  },
+  {
+   "k": "data:#solis-med-data/copy/plansTitle",
+   "page": "checkups",
+   "en": "A year of thoughtful care.",
+   "ru": "Год внимательной заботы."
+  },
+  {
+   "k": "data:#solis-med-data/copy/doctorsTitle",
+   "page": "doctors",
+   "en": "People you can talk to.",
+   "ru": "Люди, с которыми можно поговорить."
+  },
+  {
+   "k": "data:#solis-med-data/copy/bookingTitle",
+   "page": "booking",
+   "en": "Make space for yourself.",
+   "ru": "Найдите время для себя."
+  },
+  {
+   "k": "data:#solis-med-data/copy/stat1Label",
+   "page": "home",
+   "en": "care pathways",
+   "ru": "направлений заботы"
+  },
+  {
+   "k": "data:#solis-med-data/copy/stat2Label",
+   "page": "home",
+   "en": "every day · UTC+3",
+   "ru": "ежедневно · UTC+3"
+  },
+  {
+   "k": "data:#solis-med-data/copy/stat3",
+   "page": "home",
+   "en": "One",
+   "ru": "Один"
+  },
+  {
+   "k": "data:#solis-med-data/copy/stat3Label",
+   "page": "home",
+   "en": "considered next step",
+   "ru": "понятный следующий шаг"
+  },
+  {
+   "k": "data:#solis-med-data/copy/compareAdd",
+   "page": "home",
+   "en": "Compare",
+   "ru": "Сравнить"
+  },
+  {
+   "k": "data:#solis-med-data/copy/journeyTitle",
+   "page": "home",
+   "en": "A clear next step. At your pace.",
+   "ru": "Понятный следующий шаг. В вашем ритме."
+  },
+  {
+   "k": "data:#solis-med-data/copy/journeyOne",
+   "page": "home",
+   "en": "Explore your options",
+   "ru": "Изучите варианты"
+  },
+  {
+   "k": "data:#solis-med-data/copy/journeyOneText",
+   "page": "home",
+   "en": "Browse the catalogue and compare the details that matter to you.",
+   "ru": "Посмотрите каталог и сравните важные для вас детали."
+  },
+  {
+   "k": "data:#solis-med-data/copy/journeyTwo",
+   "page": "home",
+   "en": "Make it yours",
+   "ru": "Настройте под себя"
+  },
+  {
+   "k": "data:#solis-med-data/copy/journeyTwoText",
+   "page": "home",
+   "en": "Explore the available plans and see how the total changes.",
+   "ru": "Выберите подходящий план и сразу увидите, как меняется итоговая стоимость."
+  },
+  {
+   "k": "data:#solis-med-data/copy/journeyThree",
+   "page": "home",
+   "en": "Take the next step",
+   "ru": "Перейдите к следующему шагу"
+  },
+  {
+   "k": "data:#solis-med-data/copy/journeyThreeText",
+   "page": "home",
+   "en": "Review your selection and prepare your request in one place.",
+   "ru": "Проверьте выбранные варианты и подготовьте заявку в одном месте."
+  },
+  {
+   "k": "data:#solis-med-data/copy/backTop",
+   "page": "home",
+   "en": "Back to top",
+   "ru": "Наверх"
+  },
+  {
+   "k": "data:#solis-med-data/items/balance/name",
+   "page": "home",
+   "en": "Essential Balance",
+   "ru": "Essential Balance"
+  },
+  {
+   "k": "data:#solis-med-data/items/balance/desc",
+   "page": "home",
+   "en": "A baseline preventive consultation and example laboratory panel.",
+   "ru": "Базовая профилактическая консультация и пример лабораторной панели."
+  },
+  {
+   "k": "data:#solis-med-data/items/balance/prep",
+   "page": "home",
+   "en": "Confirm the personal preparation instructions with your clinician.",
+   "ru": "Уточните индивидуальную подготовку у специалиста."
+  },
+  {
+   "k": "data:#solis-med-data/items/ultrasound/name",
+   "page": "diagnostics",
+   "en": "Abdominal ultrasound",
+   "ru": "УЗИ органов брюшной полости"
+  },
+  {
+   "k": "data:#solis-med-data/items/ultrasound/desc",
+   "page": "diagnostics",
+   "en": "A focused imaging visit with a written demonstration report.",
+   "ru": "Прицельное исследование с демонстрационным описанием."
+  },
+  {
+   "k": "data:#solis-med-data/items/ultrasound/prep",
+   "page": "diagnostics",
+   "en": "Preparation depends on the examination; request individual instructions.",
+   "ru": "Подготовка зависит от исследования; запросите индивидуальную инструкцию."
+  },
+  {
+   "k": "data:#solis-med-data/items/echo/name",
+   "page": "home",
+   "en": "Cardiac ultrasound",
+   "ru": "УЗИ сердца"
+  },
+  {
+   "k": "data:#solis-med-data/items/echo/desc",
+   "page": "home",
+   "en": "An appointment dedicated to cardiac imaging and discussion.",
+   "ru": "Приём с исследованием сердца и обсуждением результатов."
+  },
+  {
+   "k": "data:#solis-med-data/items/echo/prep",
+   "page": "home",
+   "en": "Bring previous reports if available.",
+   "ru": "При наличии возьмите предыдущие заключения."
+  },
+  {
+   "k": "data:#solis-med-data/items/cardio/name",
+   "page": "diagnostics",
+   "en": "Cardio & Metabolic",
+   "ru": "Cardio & Metabolic"
+  },
+  {
+   "k": "data:#solis-med-data/items/cardio/desc",
+   "page": "diagnostics",
+   "en": "An expanded cardiology and metabolic assessment package.",
+   "ru": "Расширенный пакет кардиологической и метаболической диагностики."
+  },
+  {
+   "k": "data:#solis-med-data/items/cardio/prep",
+   "page": "diagnostics",
+   "en": "The coordinator confirms the sequence of visits.",
+   "ru": "Координатор уточнит последовательность визитов."
+  },
+  {
+   "k": "data:#solis-med-data/items/lab/name",
+   "page": "home",
+   "en": "Laboratory essentials",
+   "ru": "Базовая лабораторная панель"
+  },
+  {
+   "k": "data:#solis-med-data/items/lab/desc",
+   "page": "home",
+   "en": "An illustrative collection of baseline laboratory tests.",
+   "ru": "Пример набора базовых лабораторных исследований."
+  },
+  {
+   "k": "data:#solis-med-data/items/lab/prep",
+   "page": "home",
+   "en": "Test-specific instructions are confirmed individually.",
+   "ru": "Подготовка к каждому анализу уточняется индивидуально."
+  },
+  {
+   "k": "data:#solis-med-data/items/executive/name",
+   "page": "diagnostics",
+   "en": "Executive Longevity",
+   "ru": "Executive Longevity"
+  },
+  {
+   "k": "data:#solis-med-data/items/executive/desc",
+   "page": "diagnostics",
+   "en": "A coordinated extended checkup with a personal care review.",
+   "ru": "Расширенный чекап с координацией визитов и персональным разбором."
+  },
+  {
+   "k": "data:#solis-med-data/items/executive/prep",
+   "page": "diagnostics",
+   "en": "A coordinator prepares a personalised visit itinerary.",
+   "ru": "Координатор подготовит индивидуальный маршрут визита."
+  },
+  {
+   "k": "data:#solis-med-data/doctors/mira/name",
+   "page": "doctors",
+   "en": "Mira Orlova",
+   "ru": "Мира Орлова"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/mira/role",
+   "page": "doctors",
+   "en": "Preventive care physician",
+   "ru": "Врач превентивной медицины"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/mira/schedule",
+   "page": "doctors",
+   "en": "Mon / Wed / Fri · 09:00–17:00",
+   "ru": "Пн / Ср / Пт · 09:00–17:00"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/mira/credential",
+   "page": "doctors",
+   "en": "Illustrative specialist profile; qualifications not verified.",
+   "ru": "Пример профиля специалиста; квалификации не подтверждены."
+  },
+  {
+   "k": "data:#solis-med-data/doctors/alex/name",
+   "page": "doctors",
+   "en": "Alex Levin",
+   "ru": "Алекс Левин"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/alex/role",
+   "page": "doctors",
+   "en": "Cardiologist",
+   "ru": "Кардиолог"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/alex/schedule",
+   "page": "doctors",
+   "en": "Tue / Thu · 10:00–18:00",
+   "ru": "Вт / Чт · 10:00–18:00"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/alex/credential",
+   "page": "doctors",
+   "en": "Illustrative specialist profile; qualifications not verified.",
+   "ru": "Пример профиля специалиста; квалификации не подтверждены."
+  },
+  {
+   "k": "data:#solis-med-data/doctors/anna/name",
+   "page": "doctors",
+   "en": "Anna Volkova",
+   "ru": "Анна Волкова"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/anna/role",
+   "page": "doctors",
+   "en": "Ultrasound specialist",
+   "ru": "Врач УЗ-диагностики"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/anna/schedule",
+   "page": "doctors",
+   "en": "Mon–Fri · 08:00–16:00",
+   "ru": "Пн–Пт · 08:00–16:00"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/anna/credential",
+   "page": "doctors",
+   "en": "Illustrative specialist profile; qualifications not verified.",
+   "ru": "Пример профиля специалиста; квалификации не подтверждены."
+  },
+  {
+   "k": "data:#solis-med-data/doctors/leo/name",
+   "page": "doctors",
+   "en": "Leo Markov",
+   "ru": "Лев Марков"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/leo/role",
+   "page": "doctors",
+   "en": "Clinical laboratory physician",
+   "ru": "Врач лабораторной диагностики"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/leo/schedule",
+   "page": "doctors",
+   "en": "Tue / Sat · 09:00–15:00",
+   "ru": "Вт / Сб · 09:00–15:00"
+  },
+  {
+   "k": "data:#solis-med-data/doctors/leo/credential",
+   "page": "doctors",
+   "en": "Illustrative specialist profile; qualifications not verified.",
+   "ru": "Пример профиля специалиста; квалификации не подтверждены."
+  },
+  {
+   "k": "data:#solis-med-data/brand",
+   "page": "home",
+   "en": "SOLIS MED",
+   "ru": "SOLIS MED"
+  },
+  {
+   "k": "data:#solis-med-data/categories/checkup",
+   "page": "home",
+   "en": "Checkups",
+   "ru": "Чекапы"
+  },
+  {
+   "k": "data:#solis-med-data/categories/imaging",
+   "page": "diagnostics",
+   "en": "Ultrasound & imaging",
+   "ru": "УЗИ и визуализация"
+  },
+  {
+   "k": "data:#solis-med-data/categories/cardio",
+   "page": "home",
+   "en": "Cardiology",
+   "ru": "Кардиология"
+  },
+  {
+   "k": "data:#solis-med-data/categories/lab",
+   "page": "home",
+   "en": "Laboratory",
+   "ru": "Лаборатория"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "data:#solis-med-data/images/hero/src",
+  "data:#solis-med-data/images/service2/src",
+  "data:#solis-med-data/images/space/src"
+ ],
+ "colors": [
+  {
+   "var": "--m-bg",
+   "value": "#FFFBF5"
+  },
+  {
+   "var": "--m-surface",
+   "value": "#FFFFFF"
+  },
+  {
+   "var": "--m-soft",
+   "value": "#F5EFE6"
+  },
+  {
+   "var": "--m-ink",
+   "value": "#173C39"
+  },
+  {
+   "var": "--m-muted",
+   "value": "#556964"
+  },
+  {
+   "var": "--m-primary",
+   "value": "#0F766E"
+  },
+  {
+   "var": "--m-hover",
+   "value": "#115E59"
+  },
+  {
+   "var": "--m-accent",
+   "value": "#E85D4A"
+  },
+  {
+   "var": "--m-accent-ink",
+   "value": "#FFFFFF"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "diagnostics",
+   "en": "Explore care",
+   "ru": "Диагностика"
+  },
+  {
+   "id": "checkups",
+   "en": "Annual checkups",
+   "ru": "Чекапы"
+  },
+  {
+   "id": "doctors",
+   "en": "Our clinicians",
+   "ru": "Врачи"
+  },
+  {
+   "id": "booking",
+   "en": "Plan a visit",
+   "ru": "Запись"
+  }
+ ]
+}

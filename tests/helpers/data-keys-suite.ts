@@ -24,10 +24,11 @@ export interface DataKeysCase {
   photos: string[];
   pages: string[];
   colors: string[];
-  /** Keys of neutral strings (one value for both languages). */
+  /** Keys whose EN and RU texts are the same (neutral strings and identical pairs). */
   neutral: string[];
   /** Script-rendered texts of the home page: how many, how many come from data keys, neutral ones, and the rest. */
-  home: { total: number; fromData: number; neutralOnRu: number; rest: { en: string[]; ru: string[] } };
+  /** `afterTotal`: leaves after the edit, when an original text with inline markup (`<br>`) becomes a plain leaf. */
+  home: { total: number; afterTotal?: number; fromData: number; neutralOnRu: number; rest: { en: string[]; ru: string[] } };
   ui: {
     /** Where the page script renders (leaves are counted under it). */
     root: string;
@@ -35,8 +36,10 @@ export interface DataKeysCase {
     nav: { key: string; sel: string };
     item: string;
     brand?: { key: string; sel: string };
-    /** The page's own language switch (left out of the counted texts). */
+    /** The page's own button that switches to RU. */
     langButton: string;
+    /** The whole language switch, left out of the counted texts (default: langButton). */
+    langGroup?: string;
     /** A substring of the template's own photo URL that must disappear after the photo edit. */
     photo: string;
   };
@@ -68,9 +71,10 @@ function normalise(site: unknown): Site {
 }
 
 const tick = () => new Promise((r) => setTimeout(r, 150));
-async function open(html: string) {
+async function open(html: string, lang?: string) {
   const dom = new JSDOM(html, {
-    url: 'https://example.test/',
+    // main-port page scripts take the start language from `?lang=` (some ignore <html lang>)
+    url: lang ? `https://example.test/?lang=${lang}` : 'https://example.test/',
     runScripts: 'dangerously',
     pretendToBeVisual: true,
     beforeParse(w: Record<string, unknown> & { HTMLCanvasElement: { prototype: Record<string, unknown> }; addEventListener: (t: string, f: (e: Event) => void) => void }) {
@@ -94,7 +98,7 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
     const kit = () => kitFor(c.id)!;
     const leaves = (document: Document): string[] =>
       [...document.querySelectorAll(`#${c.id} ${c.ui.root} *`)]
-        .filter((el) => el.children.length === 0 && !el.closest(`${c.ui.langButton},script,style,svg,select,option`))
+        .filter((el) => el.children.length === 0 && !el.closest(`${c.ui.langGroup ?? c.ui.langButton},script,style,svg,select,option`))
         .map((el) => el.textContent!.replace(/\s+/g, ' ').trim())
         .filter((t) => /\p{L}/u.test(t));
     /** Owner edits made the way the editor makes them: setText on kit.t.<key> per language, photo through Kit state. */
@@ -205,19 +209,21 @@ export function dataKeysSuite(cases: DataKeysCase[]): void {
     });
 
     it('home page: every script-rendered text is accounted for (data keys or numbers the code formats)', async () => {
-      const neutral = new Set(c.neutral);
+      // neutral = one string for both languages (shape), not a pair that happens to have the same EN and RU text
+      const blocks = findDataBlocks(localiseMainPortAssets(c.id, c.siteHtml));
+      const neutral = new Set(kit().manifest.texts.filter((t) => resolveDataLeaf(blocks, t.k, 'en')?.shape === 'neutral').map((t) => t.k));
       const all = Object.fromEntries(kit().manifest.texts.map((t, i) => [t.k, neutral.has(t.k) ? { en: `N${i}x`, ru: `Z${i}x` } : { en: `E${i}x`, ru: `R${i}x` }]));
       for (const lang of ['en', 'ru'] as const) {
-        const base = await open(renderDocument(build(), build().pages[0]!, { target: 'html', locale: lang }));
+        const base = await open(renderDocument(build(), build().pages[0]!, { target: 'html', locale: lang }), lang);
         expect(base.window.document.documentElement.lang).toBe(lang);
         const before = leaves(base.window.document);
         base.window.close();
         const site = edited(all, false);
-        const dom = await open(renderDocument(site, site.pages[0]!, { target: 'html', locale: lang }));
+        const dom = await open(renderDocument(site, site.pages[0]!, { target: 'html', locale: lang }), lang);
         const after = leaves(dom.window.document);
         dom.window.close();
         expect(before, lang).toHaveLength(c.home.total);
-        expect(after, lang).toHaveLength(c.home.total);
+        expect(after, lang).toHaveLength(c.home.afterTotal ?? c.home.total);
         const marker = lang === 'en' ? /[EN]\d+x/ : /[RN]\d+x/;
         expect(after.filter((t) => marker.test(t)), lang).toHaveLength(c.home.fromData);
         // a neutral string shows the EN edit in both languages, never the RU one

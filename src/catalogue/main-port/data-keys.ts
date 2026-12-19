@@ -320,7 +320,8 @@ const hasLetter = (s: string) => /\p{L}/u.test(s);
 const hasCyrillic = (s: string) => /\p{Script=Cyrillic}/u.test(s);
 const isStr = (n: DataNode | undefined): n is Extract<DataNode, { kind: 'str' }> => !!n && n.kind === 'str';
 const isLangObj = (n: DataNode) => n.kind === 'obj' && n.keys.length >= 2 && n.keys.includes('en') && n.keys.includes('ru') && n.keys.every((k) => /^[a-z]{2}$/.test(k));
-const isPair = (n: DataNode) => n.kind === 'arr' && n.items.length === 2 && isStr(n.items[0]) && isStr(n.items[1]) && hasLetter(n.items[0].value) && hasCyrillic(n.items[1].value);
+// an EN/RU pair: two strings, the RU one in Cyrillic or the same text in both languages (a product name, `08:00–21:00`)
+const isPair = (n: DataNode) => n.kind === 'arr' && n.items.length === 2 && isStr(n.items[0]) && isStr(n.items[1]) && /[\p{L}\p{N}]/u.test(n.items[0].value) && (hasCyrillic(n.items[1].value) || n.items[0].value === n.items[1].value);
 
 /** The string token a data key addresses in one language; null when the key does not resolve in this page. */
 export function resolveDataLeaf(blocks: readonly DataBlock[], key: string, lang: Lang): { block: DataBlock; node: Extract<DataNode, { kind: 'str' }>; shape: DataShape } | null {
@@ -380,10 +381,25 @@ export function dataTextUnits(blocks: readonly DataBlock[]): DataTextUnit[] {
 }
 
 /** String values of the data that are image paths (`assets/x.jpg`, `images/x.webp`): candidate photo slots. */
+/** Keys that hold another size of the same picture next to `src` (`{ src, small }` → `srcset`): replaced with the slot. */
+const VARIANT_KEY = /^(?:small|medium|large|thumb|thumbnail|mobile|desktop|retina|x2|2x|hd|webp|avif)$/i;
+
+/** The variant siblings of a `src` photo leaf: the same picture in other sizes, replaced together with the slot. */
+function photoVariants(block: DataBlock, path: readonly string[]): Extract<DataNode, { kind: 'str' }>[] {
+  if (path[path.length - 1] !== 'src') return [];
+  const parent = nodeAt(block.root, path.slice(0, -1));
+  if (!parent || parent.kind !== 'obj') return [];
+  return parent.keys.filter((k) => VARIANT_KEY.test(k)).map((k) => parent.entries[k]!).filter((n): n is Extract<DataNode, { kind: 'str' }> => isStr(n) && IMAGE_RE.test(n.value));
+}
+
 export function dataPhotoUnits(blocks: readonly DataBlock[]): DataPhotoUnit[] {
   const out: DataPhotoUnit[] = [];
   const walk = (b: DataBlock, n: DataNode, path: DataSeg[]) => {
-    if (n.kind === 'obj') for (const k of n.keys) walk(b, n.entries[k]!, [...path, k]);
+    if (n.kind === 'obj') for (const k of n.keys) {
+      // a size variant of a `src` photo is part of that slot, not a slot of its own
+      if (VARIANT_KEY.test(k) && isStr(n.entries.src) && IMAGE_RE.test((n.entries.src as { value: string }).value)) continue;
+      walk(b, n.entries[k]!, [...path, k]);
+    }
     else if (n.kind === 'arr') n.items.forEach((x, i) => walk(b, x, [...path, i]));
     else if (n.kind === 'str' && IMAGE_RE.test(n.value)) out.push({ key: dataKey(b.name, path), src: n.value });
   };
@@ -465,6 +481,7 @@ export function applyDataEdits(html: string, edits: DataEdits): DataEditResult {
     const leaf = resolveDataLeaf(blocks, key, 'en');
     if (!leaf || leaf.shape !== 'neutral' || !safePhotoUrl(url)) { skipped.add(key); continue; }
     put(key, leaf.node, url.trim());
+    for (const v of photoVariants(leaf.block, parseDataKey(key)!.path)) put(key, v, url.trim());
   }
   if (!repl.size) return { html, applied: [], skipped: [...skipped] };
   let out = '';
