@@ -13,10 +13,10 @@ export interface MainPortForm {
   match: string;
   build: (L: Tx) => Form;
   /**
-   * Code changes for a bound page only ([exact original, replacement]; each original must occur exactly once): the
-   * page script's live branch. Applied on exports, so the preview, the demo pages and an unbound export are unchanged.
+   * Code changes for a bound page only ([exact original, replacement]; each original must occur exactly once, or any
+   * number of times with 'all' for demo wording): the page script's live branch. Applied on exports, so the preview, the demo pages and an unbound export are unchanged.
    */
-  live?: readonly (readonly [string, string])[];
+  live?: readonly (readonly [string, string] | readonly [string, string, 'all'])[];
 }
 
 const form = (id: string, match: string, submit: [string, string], success: [string, string], fields: (L: Tx) => Form['fields'], live?: MainPortForm['live']): MainPortForm => ({
@@ -77,6 +77,52 @@ const viewing = (id: string) => form(id, 'id="booking-form"', ['Send viewing req
   { name: 'consent', type: 'checkbox', label: L('Consent to be contacted', 'Согласие на связь'), required: true, maxLength: 10 },
 ]);
 
+/** chroma-live: newsletter. */
+const CHROMA_LIVE: MainPortForm['live'] = [
+  ["if(ok){$('#newsletter-email').value='';toast(state.lang==='ru'?'Подписка оформлена':'Subscribed')}", "if(ok){var lf=$('#newsletter-form'),lb=lf.querySelector('button[type=submit]');if(lb.disabled)return;lb.disabled=true;window.siteLead(lf,{email:email}).then(function(){lb.disabled=false;$('#newsletter-email').value='';toast(state.lang==='ru'?'Подписка оформлена':'Subscribed')},function(){lb.disabled=false;toast(state.lang==='ru'?'Подписка не оформлена. Повторите попытку.':'Not subscribed. Please retry.')})}"],
+];
+
+/** nova-pulse-landing: project brief (goal chips, name, email, details); the launch bag becomes a package request sent through the brief. */
+const NOVA_LIVE: MainPortForm['live'] = [
+  ["const msg = root.querySelector('#np-checkout-msg');\n        const orderId = 'NP-' + Math.floor(1000 + Math.random() * 9000);\n        msg.style.display = 'block';\n        msg.textContent = state.lang === 'en'\n          ? `Demo order ${orderId} confirmed! No real charge made.`\n          : `Демо-заказ ${orderId} оформлен! Оплата не списывалась.`;\n        state.cart = [];\n        renderCart();", "const msg = root.querySelector('#np-checkout-msg'), en = state.lang === 'en';\n        // Published site: the bag becomes a package request — the brief form sends it with the visitor's contacts.\n        const lines = [...root.querySelectorAll('#np-cart-items > *')].map((row) => row.innerText.replace(/\\s+/g, ' ').trim()).filter(Boolean);\n        const total = root.querySelector('#np-cart-total').textContent.trim();\n        cartDrawer.classList.remove('is-open');\n        navigate('#/contact');\n        const details = root.querySelector('#np-input-msg');\n        details.value = (en ? 'Package request:\\n' : 'Запрос пакета:\\n') + lines.join('\\n') + '\\n' + (en ? 'Total: ' : 'Итого: ') + total;\n        msg.style.display = 'block';\n        msg.textContent = en ? 'Add your contact details in the brief to send the request.' : 'Укажите контакты в брифе, чтобы отправить запрос.';\n        root.querySelector('#np-input-name').focus();"],
+  ['Complete Demo Order', 'Request this package', 'all'],
+  ['Оформить демо-заказ', 'Запросить пакет', 'all'],
+  ["        if (okName && okEmail && okMsg) {\n          const box = root.querySelector('#np-brief-success');\n          const ticket = 'BRF-' + Math.floor(10000 + Math.random() * 89999);\n          box.style.display = 'block';\n          box.textContent = state.lang === 'en'\n            ? `Demo Brief #${ticket} received! We'll never transmit data externally.`\n            : `Демо-бриф #${ticket} принят! Данные проверены локально.`;\n          e.target.reset();\n        }", "        if (okName && okEmail && okMsg) {\n          const box = root.querySelector('#np-brief-success'), form = e.target, btn = form.querySelector('button[type=submit]');\n          if (btn.disabled) return;\n          btn.disabled = true;\n          const goal = [...root.querySelectorAll('#np-goal-chips .np-chip.is-selected')].map((c) => c.dataset.chip).join(', ');\n          window.siteLead(form, { goal, name: nameEl.value.trim(), email: emailEl.value.trim(), message: msgEl.value.trim() }).then(() => {\n            box.style.display = 'block';\n            box.textContent = state.lang === 'en' ? 'Brief sent. We will reply to your email.' : 'Бриф отправлен. Ответим на ваш email.';\n            form.reset();\n          }, () => {\n            box.style.display = 'block';\n            box.textContent = state.lang === 'en' ? 'Your brief was not sent. Please retry.' : 'Бриф не отправлен. Повторите попытку.';\n          }).then(() => { btn.disabled = false; });\n        }"],
+  ["Send Demo Brief", "Send Brief", "all"],
+  ["Отправить демо-бриф", "Отправить бриф", "all"],
+];
+
+/** prism-flow: request for a product demo; the module stack is added to that request instead of a simulated activation. */
+const PRISM_LIVE: MainPortForm['live'] = [
+  ["var box=document.createElement('div');box.className='pf-alert pf-alert-ok';box.dataset.pfMessage='ok_checkout';box.textContent=t('ok_checkout');msg.appendChild(box);state.cart=[];renderCart();});", "var ru=state.lang==='ru',lines=[].slice.call(root.querySelectorAll('#pf-cart-items > *')).map(function(r){return r.innerText.replace(/\\s+/g,' ').trim();}).filter(Boolean),notes=root.querySelector('#pf-in-notes');/* Published site: the stack becomes part of the demo request (contact form). */notes.value=(ru?'Стек: ':'Stack: ')+lines.join('; ')+' · '+(ru?'Итого в месяц: ':'Monthly total: ')+root.querySelector('#pf-total').textContent.trim();var box=document.createElement('div');box.className='pf-alert pf-alert-ok';box.textContent=ru?'Стек добавлен в заявку. Укажите контакты, чтобы отправить её.':'Stack added to your request. Add your contact details to send it.';msg.appendChild(box);navigate('#/contact');root.querySelector('#pf-in-name').focus();});"],
+  ['Simulate Stack Activation', 'Request this stack', 'all'],
+  ['Симулировать активацию', 'Запросить этот стек', 'all'],
+  ["}else{div.className='pf-alert pf-alert-ok';div.dataset.pfMessage='ok_form';div.textContent=t('ok_form');demoForm.reset();}fb.appendChild(div);});", "}else{var pb=demoForm.querySelector('button[type=\"submit\"]'),ru=state.lang==='ru';if(pb.disabled)return;pb.disabled=true;window.siteLead(demoForm,{name:nm,email:em,notes:(root.querySelector('#pf-in-notes').value||'').trim()}).then(function(){div.className='pf-alert pf-alert-ok';div.textContent=ru?'Заявка отправлена. Мы свяжемся с вами по email.':'Request sent. We will contact you by email.';demoForm.reset();},function(){div.className='pf-alert pf-alert-err';div.textContent=ru?'Заявка не отправлена. Повторите попытку.':'Your request was not sent. Please retry.';}).then(function(){pb.disabled=false;fb.appendChild(div);});return;}fb.appendChild(div);});"],
+];
+
+/** forma-atelier: newsletter, contact and checkout (order request without online payment). */
+const FORMA_LIVE: MainPortForm['live'] = [
+  ['Demonstration template · No real orders', 'Orders are confirmed by email', 'all'],
+  ['Демонстрационный шаблон · Заказы не отправляются', 'Заказы подтверждаются по email', 'all'],
+  ['Complete the demo order', 'Complete your order', 'all'],
+  ['Завершите демо-заказ', 'Оформление заказа', 'all'],
+  ['Demo checkout', 'Checkout', 'all'],
+  ['Демо-оформление', 'Оформление заказа', 'all'],
+  ['No payment or data transmission. Demonstration only.', 'No online payment. We will confirm your order by email.', 'all'],
+  ['Без оплаты и передачи данных. Только демонстрация.', 'Без онлайн-оплаты. Подтвердим заказ по email.', 'all'],
+  ["${L('A complete local demonstration. No payment is requested and no personal data is sent.','Полная локальная демонстрация. Оплата не запрашивается, личные данные не отправляются.')}", "${L('No payment is taken online. We will confirm your order and delivery by email.','Онлайн-оплата не требуется. Мы подтвердим заказ и доставку по email.')}"],
+  ["${L('Confirm demo order','Подтвердить демо-заказ')}", "${L('Send order','Отправить заказ')}"],
+  ["${L('Send demo request','Отправить демо-запрос')}", "${L('Send request','Отправить запрос')}"],
+  ["${L('Nothing is transmitted. This form validates and confirms locally.','Данные не передаются. Форма проверяет и подтверждает запрос локально.')}", "${L('We will reply to the email you provide.','Ответим на указанный email.')}"],
+  ["err.textContent='';form.innerHTML=`<div class=\"fa-form-success\">${L('You are on the list. Locally, beautifully, privately.','Вы в списке. Локально, красиво и конфиденциально.')}</div>`;return}", "err.textContent='';const nb=form.querySelector('button[type=submit]');if(nb.disabled)return;nb.disabled=true;window.siteLead(form,{email}).then(()=>{form.innerHTML=`<div class=\"fa-form-success\">${L('You are on the list.','Вы в списке.')}</div>`},()=>{nb.disabled=false;err.textContent=L('Not sent. Please retry.','Не отправлено. Повторите попытку.')});return}"],
+  ["if(!ok)return;form.hidden=true;const success=$('[data-contact-success]');success.hidden=false;success.textContent=L(`Thank you, ${d.get('name')}. Your demo request is confirmed on this device. No data was sent.`,`Спасибо, ${d.get('name')}. Демо-запрос подтверждён на этом устройстве. Данные не отправлялись.`);success.focus();return}", "if(!ok)return;const cb=form.querySelector('button[type=submit]');if(cb.disabled)return;cb.disabled=true;window.siteLead(form,{name:String(d.get('name')).trim(),email:String(d.get('email')).trim(),topic:String(d.get('topic')||''),message:String(d.get('message')).trim()}).then(()=>{form.hidden=true;const success=$('[data-contact-success]');success.hidden=false;success.textContent=L(`Thank you, ${d.get('name')}. Your request has been sent — we will reply by email.`,`Спасибо, ${d.get('name')}. Запрос отправлен — ответим по email.`);success.focus()},()=>{cb.disabled=false;setError(form,'message',L('Your request was not sent. Please retry.','Запрос не отправлен. Повторите попытку.'))});return}"],
+  ["if(!ok)return;cart=[];saveCart();$('[data-checkout-content]').innerHTML=`<div class=\"fa-form-success\"><h3 style=\"font:30px var(--display);margin-bottom:12px\">${L('Demo order confirmed','Демо-заказ подтверждён')}</h3><p>${L('Nothing was charged or transmitted. Your selection is now cleared. Thank you for exploring FORMA.','Оплата и передача данных не выполнялись. Корзина очищена. Спасибо, что исследовали FORMA.')}</p><button class=\"fa-button fa-button--dark\" style=\"margin-top:20px\" type=\"button\" data-action=\"close-overlays\">${L('Return to the atelier','Вернуться в ателье')}</button></div>`}", "if(!ok)return;const ob=form.querySelector('button[type=submit]');if(ob.disabled)return;ob.disabled=true;const items=cart.map(x=>{const p=products.find(q=>q.id===x.id);return p.name[lang]+' × '+x.qty+' · '+L('Finish','Отделка')+' '+(x.finish+1)+' · '+money(p.price*x.qty)}).join('\\n'),total=money(cart.reduce((s,x)=>s+x.qty*products.find(p=>p.id===x.id).price,0));window.siteLead(form,{name:String(d.get('name')).trim(),email:String(d.get('email')).trim(),address:String(d.get('address')).trim(),items,total}).then(()=>{cart=[];saveCart();$('[data-checkout-content]').innerHTML=`<div class=\"fa-form-success\"><h3 style=\"font:30px var(--display);margin-bottom:12px\">${L('Order sent','Заказ отправлен')}</h3><p>${L('We will confirm availability, delivery and payment by email. Your selection is now cleared.','Мы подтвердим наличие, доставку и оплату по email. Корзина очищена.')}</p><button class=\"fa-button fa-button--dark\" style=\"margin-top:20px\" type=\"button\" data-action=\"close-overlays\">${L('Return to the atelier','Вернуться в ателье')}</button></div>`},()=>{ob.disabled=false;setError(form,'address',L('Your order was not sent. Please retry.','Заказ не отправлен. Повторите попытку.'))})}"],
+];
+
+const email = (id: string, match: string, live?: MainPortForm['live']) => form(id, match, ['Subscribe', 'Подписаться'], ['You are subscribed.', 'Вы подписаны.'], (L) => [
+  { name: 'email', type: 'email', label: L('Email', 'Email'), required: true, maxLength: 200 },
+], live);
+
 export const MAIN_PORT_FORMS: Partial<Record<MainPortId, readonly MainPortForm[]>> = {
   'valmont-palace': [
     form('valmont-booking', 'id="bookForm"', ['Request reservation', 'Запросить бронирование'], ['Your request has been sent.', 'Заявка отправлена.'], (L) => [
@@ -95,6 +141,38 @@ export const MAIN_PORT_FORMS: Partial<Record<MainPortId, readonly MainPortForm[]
     // The booking page is rendered by the page script: the binding is added to the <form> of its template literal.
     viewing('aura-viewing'),
   ],
+  'chroma-live': [email('chroma-newsletter', 'id="newsletter-form"', CHROMA_LIVE)],
+  'nova-pulse-landing': [
+    form('nova-brief', 'id="np-brief-form"', ['Send brief', 'Отправить бриф'], ['Brief sent. We will reply to your email.', 'Бриф отправлен. Ответим на ваш email.'], (L) => [
+      { name: 'goal', type: 'text', label: L('Project focus', 'Фокус проекта'), required: false, maxLength: 200 },
+      { name: 'name', type: 'text', label: L('Name', 'Имя'), required: true, maxLength: 100 },
+      { name: 'email', type: 'email', label: L('Work email', 'Рабочий email'), required: true, maxLength: 200 },
+      { name: 'message', type: 'textarea', label: L('Project details', 'О проекте'), required: true, maxLength: 4000 },
+    ], NOVA_LIVE),
+  ],
+  'prism-flow': [
+    form('prism-demo', 'id="pf-demo-form"', ['Submit demo request', 'Отправить демо-запрос'], ['Request sent. We will contact you by email.', 'Заявка отправлена. Мы свяжемся с вами по email.'], (L) => [
+      { name: 'name', type: 'text', label: L('Full name', 'Имя и фамилия'), required: true, maxLength: 100 },
+      { name: 'email', type: 'email', label: L('Work email', 'Рабочий email'), required: true, maxLength: 200 },
+      { name: 'notes', type: 'textarea', label: L('Workflow goals', 'Цели'), required: false, maxLength: 2000 },
+    ], PRISM_LIVE),
+  ],
+  'forma-atelier': [
+    form('forma-order', 'data-checkout-form', ['Send order', 'Отправить заказ'], ['Order sent. We will confirm by email.', 'Заказ отправлен. Подтвердим по email.'], (L) => [
+      { name: 'name', type: 'text', label: L('Full name', 'Имя и фамилия'), required: true, maxLength: 120 },
+      { name: 'email', type: 'email', label: L('Email', 'Email'), required: true, maxLength: 200 },
+      { name: 'address', type: 'text', label: L('Delivery address', 'Адрес доставки'), required: true, maxLength: 300 },
+      { name: 'items', type: 'textarea', label: L('Order', 'Заказ'), required: true, maxLength: 4000 },
+      { name: 'total', type: 'text', label: L('Total', 'Итого'), required: false, maxLength: 40 },
+    ], FORMA_LIVE),
+    form('forma-contact', 'data-contact-form', ['Send request', 'Отправить запрос'], ['Your request has been sent.', 'Запрос отправлен.'], (L) => [
+      { name: 'name', type: 'text', label: L('Name', 'Имя'), required: true, maxLength: 120 },
+      { name: 'email', type: 'email', label: L('Email', 'Email'), required: true, maxLength: 200 },
+      { name: 'topic', type: 'text', label: L('Interested in', 'Интересует'), required: false, maxLength: 120 },
+      { name: 'message', type: 'textarea', label: L('Message', 'Сообщение'), required: true, maxLength: 4000 },
+    ]),
+    email('forma-newsletter', 'class="fa-newsletter-form"'),
+  ],
   'lumin-dental': [appointment('lumin-booking')],
   'medcore-tech': [proposal('medcore-quote')],
   'solis-med': [appointment('solis-booking')],
@@ -107,8 +185,6 @@ export const MAIN_PORT_FORMS: Partial<Record<MainPortId, readonly MainPortForm[]
 /** site.forms of a main-port template. */
 export const mainPortForms = (id: MainPortId, L: Tx): Form[] => (MAIN_PORT_FORMS[id] ?? []).map((f) => f.build(L));
 
-/** The form the template's own scripts send (TemplateInfo.lead), if any. */
-export const mainPortLeadFormId = (id: MainPortId): string | undefined => MAIN_PORT_FORMS[id]?.[0]?.id;
 
 /** Adds the Lead binding to every mapped form of the page; returns the body unchanged when nothing is bound (preview). */
 export function bindMainPortForms(id: MainPortId, body: string, ctx: RenderCtx): { body: string; bound: boolean } {
@@ -126,7 +202,9 @@ export function bindMainPortForms(id: MainPortId, body: string, ctx: RenderCtx):
   if (!bound) return { body, bound };
   let live = out;
   for (const spec of specs) {
-    for (const [from, to] of spec.live ?? []) {
+    for (const [from, to, mode] of spec.live ?? []) {
+      // 'all': demo wording that an owner may already have replaced (any number of occurrences, none included)
+      if (mode === 'all') { live = live.split(from).join(to); continue; }
       if (live.split(from).length !== 2) throw new Error(`${id}: live patch for ${spec.id} must match exactly once`);
       live = live.replace(from, () => to);
     }

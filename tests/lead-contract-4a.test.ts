@@ -339,6 +339,103 @@ const CASES: Case[] = [
     csv: ['medcore-quote', 'Medi Corp', 'Max Med', 'max@example.com', ' × '],
   },
   {
+    id: 'chroma-live', form: 'chroma-newsletter', path: '/',
+    send: async (page) => {
+      await page.fill('#newsletter-email', 'fan@example.com');
+      await page.click('#newsletter-form button[type=submit]');
+      await page.waitForSelector('text=Subscribed');
+    },
+    csv: ['chroma-newsletter', 'fan@example.com'],
+  },
+  {
+    id: 'nova-pulse-landing', form: 'nova-brief', path: '/#/contact',
+    send: async (page) => {
+      if ((await page.content()).includes('Send Demo Brief')) throw new Error('demo wording on the published form');
+      await page.fill('#np-input-name', 'Nora Nova');
+      await page.fill('#np-input-email', 'nora@example.com');
+      await page.fill('#np-input-msg', 'Launch page for a new SaaS product.');
+      await page.click('#np-brief-form button[type=submit]');
+      await page.waitForSelector('#np-brief-success:has-text("Brief sent")');
+    },
+    csv: ['nova-brief', 'SaaS Launch', 'Nora Nova', 'nora@example.com', 'Launch page for a new SaaS product.'],
+  },
+  {
+    // The nova launch bag becomes a package request sent through the brief.
+    id: 'nova-pulse-landing', key: 'nova-pulse-landing package', form: 'nova-brief', path: '/#/pricing',
+    send: async (page) => {
+      await page.click('[data-add-plan]');
+      if (!(await page.isVisible('#np-checkout-btn'))) await page.click('#np-open-cart');
+      await page.click('#np-checkout-btn');
+      await page.fill('#np-input-name', 'Paco Package');
+      await page.fill('#np-input-email', 'paco@example.com');
+      await page.click('#np-brief-form button[type=submit]');
+      await page.waitForSelector('#np-brief-success:has-text("Brief sent")');
+    },
+    csv: ['nova-brief', 'Paco Package', 'paco@example.com', 'Package request:', 'Total: '],
+  },
+  {
+    id: 'prism-flow', form: 'prism-demo', path: '/#/contact',
+    send: async (page) => {
+      await page.fill('#pf-in-name', 'Pia Prism');
+      await page.fill('#pf-in-email', 'pia@example.com');
+      await page.fill('#pf-in-notes', 'Automate publishing');
+      await page.click('#pf-demo-form button[type=submit]');
+      await page.waitForSelector('#pf-form-feedback:has-text("Request sent")');
+    },
+    csv: ['prism-demo', 'Pia Prism', 'pia@example.com', 'Automate publishing'],
+  },
+  {
+    // The prism stack (cart) becomes part of the demo request instead of a simulated activation.
+    id: 'prism-flow', key: 'prism-flow stack', form: 'prism-demo', path: '/',
+    send: async (page) => {
+      await page.click('[data-pf-quick-add] >> visible=true');
+      await page.click('#pf-open-cart');
+      if ((await page.content()).includes('Simulate Stack Activation')) throw new Error('demo wording on the published cart');
+      await page.click('#pf-checkout-btn');
+      await page.fill('#pf-in-name', 'Stan Stack');
+      await page.fill('#pf-in-email', 'stan@example.com');
+      await page.click('#pf-demo-form button[type=submit]');
+      await page.waitForSelector('#pf-form-feedback:has-text("Request sent")');
+    },
+    csv: ['prism-demo', 'Stan Stack', 'stan@example.com', 'Stack: '],
+  },
+  {
+    // forma-atelier: the cart's checkout is an order request (no online payment).
+    id: 'forma-atelier', form: 'forma-order', path: '/#/catalog',
+    send: async (page) => {
+      await page.click('[data-add]');
+      if (!(await page.isVisible('[data-action=checkout]'))) await page.click('[data-action=cart]');
+      await page.click('[data-action=checkout]');
+      if ((await page.content()).match(/Demo checkout|Confirm demo order|Demonstration only/)) throw new Error('demo wording on the published checkout');
+      await page.fill('#co-name', 'Fay Forma');
+      await page.fill('#co-email', 'fay@example.com');
+      await page.fill('#co-address', '5 Oak Street, Leeds');
+      await page.click('[data-checkout-form] button[type=submit]');
+      await page.waitForSelector('[data-checkout-content]:has-text("Order sent")');
+    },
+    csv: ['forma-order', 'Fay Forma', 'fay@example.com', '5 Oak Street, Leeds', ' × 1 · '],
+  },
+  {
+    id: 'forma-atelier', key: 'forma-atelier contact', form: 'forma-contact', path: '/#/contact',
+    send: async (page) => {
+      await page.fill('#fa-name', 'Cole Contact');
+      await page.fill('#fa-email', 'cole@example.com');
+      await page.fill('#fa-message', 'Showroom visit next week, please.');
+      await page.click('[data-contact-form] button[type=submit]');
+      await page.waitForSelector('[data-contact-success]:has-text("Your request has been sent")');
+    },
+    csv: ['forma-contact', 'Cole Contact', 'cole@example.com', 'Showroom visit next week, please.'],
+  },
+  {
+    id: 'forma-atelier', key: 'forma-atelier newsletter', form: 'forma-newsletter', path: '/',
+    send: async (page) => {
+      await page.fill('.fa-newsletter-form [name=email]', 'list@example.com');
+      await page.click('.fa-newsletter-form button[type=submit]');
+      await page.waitForSelector('.fa-form-success:has-text("You are on the list.")');
+    },
+    csv: ['forma-newsletter', 'list@example.com'],
+  },
+  {
     // The checkout form (address card) sends the whole basket; the overlay opens only after the lead is stored.
     id: 'botanical-alchemy', form: 'botanical-order', path: '/',
     send: async (page) => {
