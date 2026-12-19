@@ -1,4 +1,4 @@
-import { emptyCanvas, parseSite, type ParseResult, type Site } from '../core';
+import { emptyCanvas, parseSite, upgradeParsedSite, type ParseResult, type Site } from '../core';
 import { format, fromSite, maxBytes, pack, parse, sameContent } from './project-transfer-format.js';
 
 export type EditableSite = Site & { portableTransfer?: unknown };
@@ -18,7 +18,7 @@ export function readProjectTransfer(value: unknown) {
   const transfer = parse(value);
   const { content, snapshots } = transfer;
   if (snapshots.main && sameContent(snapshots.main.projection, content)) {
-    return retainTransfer(parseSite(snapshots.main.data), transfer);
+    return retainTransfer(upgradeParsedSite(parseSite(snapshots.main.data)), transfer);
   }
   const { language, name, color, blocks } = content;
   const site = emptyCanvas([language], name);
@@ -35,7 +35,7 @@ export function readProjectTransfer(value: unknown) {
       })),
     }],
   };
-  return retainTransfer(parseSite(raw), transfer);
+  return retainTransfer(upgradeParsedSite(parseSite(raw)), transfer);
 }
 
 export function buildProjectTransfer(site: EditableSite) {

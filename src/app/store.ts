@@ -6,7 +6,7 @@ import { useSyncExternalStore } from 'react';
 import { AI_PRESETS, type AiConfig } from '../ai/client';
 import { BillingService, entitlementsFor, FREE_STATE, requiredTier, type Entitlements, type Feature } from '../billing';
 import {
-  addSnapshot, applyGuardrails, blankTemplate, History, restoreSnapshot, TEMPLATES, uid,
+  addSnapshot, applyGuardrails, blankTemplate, History, migrateTemplateSite, restoreSnapshot, TEMPLATES, uid,
   type GuardNote, type Mode, type Site, type Snapshot,
 } from '../core';
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
@@ -286,7 +286,9 @@ export async function openProject(id: string) {
       if (choice === 'simple' || choice === 'pro') return choice === 'pro' ? 'pro' : 'beginner';
       return state.mode;
     });
-    const site = record.site;
+    // Stage 3.3: the template upgrade runs on a copy and keeps every owner edit; Undo goes back to the site as stored.
+    const upgrade = migrateTemplateSite(record.site);
+    const site = upgrade.site;
     const snapshots: unknown = stored.snapshots === null ? [] : JSON.parse(stored.snapshots);
     if (!Array.isArray(snapshots) || snapshots.some(s => !s || typeof s.id !== 'string' ||
       typeof s.at !== 'string' || typeof s.label !== 'string' || !s.site || s.site.id !== id)) {
@@ -295,8 +297,13 @@ export async function openProject(id: string) {
     if (!readOnlyProject(id)) await import('./Editor');
     lastSnapshot = 0;
     projectSession = {id,body:raw,snapshots:stored.snapshots};
-    history = new History(site);
+    history = new History(record.site);
+    if (upgrade.status === 'migrated') history.push(site);
     set({ site, mode: record.mode, screen: 'editor', pageId: site.pages[0]!.id, sectionId: null, locale: site.meta.defaultLocale, snapshots, notes: [], saving: 'saved', saveError:null });
+    const ru = state.lang === 'ru';
+    if (upgrade.status === 'migrated') toast(ru ? `Шаблон обновлён до версии ${upgrade.to}; ваши правки сохранены (отменить — Undo). ${upgrade.applied.join(' ')}` : `Template upgraded to version ${upgrade.to}; your edits are kept (Undo reverts). ${upgrade.applied.join(' ')}`);
+    else if (upgrade.status === 'newer') toast(ru ? `Сайт создан в более новой версии шаблона (${upgrade.from}); открыт без изменений.` : `The site was made with a newer template version (${upgrade.from}); opened unchanged.`);
+    else if (upgrade.status === 'failed') toast(ru ? 'Обновление шаблона пропущено, сайт не изменён.' : 'Template upgrade skipped; the site is unchanged.');
   } catch (e) { toast((e as Error).message); }
 }
 
@@ -322,7 +329,7 @@ export async function duplicateProject(id: string) {
     const raw = projectStore ? (await projectStore.loadProject(id)).body : await storage.get(KEY.project(id));
     if (raw === null) { toast('Project not found'); return; }
     await ensurePhotos(recordTemplateId(raw));
-    const { site } = readStoredProject(raw, id, state.mode);
+    const { site } = migrateTemplateSite(readStoredProject(raw, id, state.mode).site);
     await createProject({ ...site, meta: { ...site.meta, name: site.meta.name + ' (copy)' } });
   } catch (e) { toast('Invalid project: ' + (e as Error).message); }
 }

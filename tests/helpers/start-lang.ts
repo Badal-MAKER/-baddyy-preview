@@ -29,3 +29,12 @@ export function undoStartLang(id: string, content: string | Uint8Array, count: {
   count.undone += content.split(s.patched).length - 1;
   return content.split(s.patched).join(s.original);
 }
+
+// Stage 3.3: the Next.js export ships the site schema (lib/core/schema.ts), which gained meta.templateVersion. The
+// pinned digests stay the reference: the two added lines are taken out of that one file before hashing.
+export const SCHEMA_33_LINES = "    /** Stage 3.3: version of the template the site was built with or last migrated to; absent = version 1. */\n    templateVersion: z.number().int().min(1).optional(),\n";
+export function undoSchema33(path: string, content: string | Uint8Array, count: { undone: number }): string | Uint8Array {
+  if (path !== 'lib/core/schema.ts' || typeof content !== 'string' || !content.includes(SCHEMA_33_LINES)) return content;
+  count.undone++;
+  return content.replace(SCHEMA_33_LINES, '');
+}

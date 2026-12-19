@@ -12,7 +12,7 @@ import { kitFor, kitState } from '../../src/catalogue/estates/kit';
 import { mainPortHints } from '../../src/catalogue/main-port/adapter';
 import { isDataKey } from '../../src/catalogue/main-port/data-keys';
 import { exportHtml, exportNext, exportPhp, prepareExportFiles } from '../../src/export';
-import { startLangSnippets, undoStartLang } from './start-lang';
+import { startLangSnippets, undoSchema33, undoStartLang } from './start-lang';
 
 const H = (x: string | Uint8Array) => createHash('sha256').update(x).digest('hex');
 const opts = { badge: false, admin: false, whiteLabel: true };
@@ -111,11 +111,12 @@ export function adapterSuite(cases: AdapterCase[]): void {
     it('an untouched site exports byte-identically to the static copy (HTML, PHP, Next.js)', () => {
       const found: Record<string, string> = {};
       const undone = { undone: 0 };
+      const schema33 = { undone: 0 };
       for (const target of ['html', 'php', 'next'] as const) {
         const site = normalise(build());
         const r = prepareExportFiles(site, target, { badge: false, admin: target !== 'html', random: (n) => '0'.repeat(n * 2) }, { language: 'en', qaErrors: 0 });
         // Stage 3.2g: the RU page's start-language substitution is turned back, so the pre-3.2g digest still holds
-        const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, x]) => `${p}\0${H(undoStartLang(c.id, x as string, undone) as string)}\n`).join('');
+        const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, x]) => `${p}\0${H(undoStartLang(c.id, undoSchema33(p, x as string, schema33) as string, undone) as string)}\n`).join('');
         found[target] = `${r.files.size}:${H(files)}`;
       }
       expect(found).toEqual(c.baseline);
@@ -123,6 +124,8 @@ export function adapterSuite(cases: AdapterCase[]): void {
       // no page script), and the real Next.js export below; none for a template that needs none
       const snip = startLangSnippets(c.id);
       expect(undone.undone).toBe(snip ? 2 : 0);
+      // the Next.js export carries the Stage 3.3 schema (the only other change)
+      expect(schema33.undone).toBe(1);
       if (snip) {
         const next = prepareExportFiles(build(), 'next', { badge: false, admin: true }, { language: 'en', qaErrors: 0 }).files;
         expect(String(next.get('content/pages/index.html'))).toContain(snip.patched);

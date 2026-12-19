@@ -3,7 +3,7 @@ import './next-addons';
 // Каталог шаблонов 2026: пакеты шаблонов и выпуск «catalogue-five» из опубликованной сборки,
 // подключённые к движку исходников. Пакеты получают объект core с теми же полями, что и
 // в сжатой сборке (b5, bx, S, bn, bX, cd, bL, bJ, bN), поэтому их файлы перенесены без изменений.
-import { assertSite, BOUND_VARIANTS, buildTemplate, contactForm, h, raw, RENDERERS, SECTION_TYPES, SECTIONS, TEMPLATES, type TemplateInfo } from '../core';
+import { assertSite, BOUND_VARIANTS, buildTemplate, contactForm, h, raw, RENDERERS, SECTION_TYPES, SECTIONS, TEMPLATES, withTemplateVersion, type TemplateInfo } from '../core';
 import { editionTemplates, registerPacks, registerStorePacks, type LegacyCore } from './legacy/register.js';
 import { fieldstandExhibits, gridformEnergy } from './b2b-projects';
 import { auraStudio } from './aura-studio';
@@ -133,7 +133,8 @@ export function installCatalogue(): void {
     if (held >= 0) list.splice(held, 1);
   }
   prioritizeRecentTemplates(list);
-  TEMPLATES.splice(0, TEMPLATES.length, ...list);
+  // Stage 3.3: a template above version 1 stamps its version into the sites it builds
+  TEMPLATES.splice(0, TEMPLATES.length, ...list.map(withTemplateVersion));
 }
 
 installCatalogue();

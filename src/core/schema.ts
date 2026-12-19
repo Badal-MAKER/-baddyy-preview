@@ -250,6 +250,8 @@ export const Site = z.object({
     defaultLocale: z.string().regex(LOCALE),
     locales: z.array(z.string().regex(LOCALE)).min(1),
     templateId: z.string().default('blank'),
+    /** Stage 3.3: version of the template the site was built with or last migrated to; absent = version 1. */
+    templateVersion: z.number().int().min(1).optional(),
     createdAt: z.string(),
     updatedAt: z.string(),
   }),
