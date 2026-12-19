@@ -1,0 +1,730 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "nav.home",
+   "page": "all",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "k": "nav.schedule",
+   "page": "all",
+   "en": "Schedule",
+   "ru": "Программа"
+  },
+  {
+   "k": "nav.speakers",
+   "page": "all",
+   "en": "Speakers",
+   "ru": "Спикеры"
+  },
+  {
+   "k": "nav.venue",
+   "page": "all",
+   "en": "Venue",
+   "ru": "Площадка"
+  },
+  {
+   "k": "nav.tickets",
+   "page": "all",
+   "en": "Tickets",
+   "ru": "Билеты"
+  },
+  {
+   "k": "nav.getTickets",
+   "page": "all",
+   "en": "Register",
+   "ru": "Регистрация"
+  },
+  {
+   "k": "home.kicker",
+   "page": "all",
+   "en": "CHROMA LIVE 2026",
+   "ru": "CHROMA LIVE 2026"
+  },
+  {
+   "k": "home.dates",
+   "page": "all",
+   "en": "Oct 14–16 • Copenhagen, DK.",
+   "ru": "14–16 октября • Копенгаген, Дания."
+  },
+  {
+   "k": "home.lede",
+   "page": "all",
+   "en": "Where design, spatial audio, and AI intersect.",
+   "ru": "Где дизайн, пространственный звук и AI пересекаются."
+  },
+  {
+   "k": "home.ctaPrimary",
+   "page": "all",
+   "en": "Get Tickets",
+   "ru": "Купить билет"
+  },
+  {
+   "k": "home.ctaSecondary",
+   "page": "all",
+   "en": "Explore Schedule",
+   "ru": "Смотреть программу"
+  },
+  {
+   "k": "home.mainStageBadge",
+   "page": "all",
+   "en": "MAIN STAGE • KEYNOTE ARCHITECTURE",
+   "ru": "ГЛАВНАЯ СЦЕНА • АРХИТЕКТУРА КЕЙНОУТА"
+  },
+  {
+   "k": "home.mainStageTitle",
+   "page": "all",
+   "en": "01 / OPENING ADDRESS",
+   "ru": "01 / ОТКРЫВАЮЩИЙ АДРЕС"
+  },
+  {
+   "k": "home.speakersKicker",
+   "page": "all",
+   "en": "SPEAKERS • 48+ GLOBAL VISIONARIES",
+   "ru": "СПИКЕРЫ • 48+ МИРОВЫХ ВИЗИОНЕРОВ"
+  },
+  {
+   "k": "home.roleSpatial",
+   "page": "all",
+   "en": "Spatial Computing",
+   "ru": "Пространственные вычисления"
+  },
+  {
+   "k": "home.roleSound",
+   "page": "all",
+   "en": "Sound Design",
+   "ru": "Саунд-дизайн"
+  },
+  {
+   "k": "home.roleArt",
+   "page": "all",
+   "en": "Generative Art",
+   "ru": "Генеративное искусство"
+  },
+  {
+   "k": "home.format",
+   "page": "all",
+   "en": "3 STAGES • 18 WORKSHOPS • 4,500+ ATTENDEES",
+   "ru": "3 СЦЕНЫ • 18 ВОРКШОПОВ • 4 500+ УЧАСТНИКОВ"
+  },
+  {
+   "k": "home.agendaKicker",
+   "page": "all",
+   "en": "MULTI-TRACK AGENDA",
+   "ru": "МНОГОТРЕКОВАЯ ПРОГРАММА"
+  },
+  {
+   "k": "home.trackSpatial",
+   "page": "all",
+   "en": "Spatial Audio",
+   "ru": "Пространственный звук"
+  },
+  {
+   "k": "home.trackAi",
+   "page": "all",
+   "en": "AI & Synthesis",
+   "ru": "AI и синтез"
+  },
+  {
+   "k": "home.trackFuture",
+   "page": "all",
+   "en": "Future Interfaces",
+   "ru": "Интерфейсы будущего"
+  },
+  {
+   "k": "home.mapKicker",
+   "page": "all",
+   "en": "INTERACTIVE STAGE MAP",
+   "ru": "ИНТЕРАКТИВНАЯ КАРТА СЦЕН"
+  },
+  {
+   "k": "home.earlyKicker",
+   "page": "all",
+   "en": "EARLY-BIRD TICKETS",
+   "ru": "РАННИЕ БИЛЕТЫ"
+  },
+  {
+   "k": "home.sold",
+   "page": "all",
+   "en": "74% SOLD",
+   "ru": "ПРОДАНО 74%"
+  },
+  {
+   "k": "home.pass",
+   "page": "all",
+   "en": "PASS",
+   "ru": "БИЛЕТ"
+  },
+  {
+   "k": "home.securePass",
+   "page": "all",
+   "en": "Secure Pass",
+   "ru": "Оформить билет"
+  },
+  {
+   "k": "schedule.kicker",
+   "page": "all",
+   "en": "Interactive schedule & track builder",
+   "ru": "Интерактивная программа и конструктор трека"
+  },
+  {
+   "k": "schedule.title",
+   "page": "all",
+   "en": "Build your custom track across three days",
+   "ru": "Соберите личный трек на три дня события"
+  },
+  {
+   "k": "schedule.lede",
+   "page": "all",
+   "en": "Filter by day and discipline, then save sessions to your personal track. Your selection stays on this device.",
+   "ru": "Фильтруйте по дням и направлениям, сохраняйте сессии в личный трек. Выбор остаётся на этом устройстве."
+  },
+  {
+   "k": "filters.all",
+   "page": "all",
+   "en": "All Tracks",
+   "ru": "Все треки"
+  },
+  {
+   "k": "tracks.tech",
+   "page": "all",
+   "en": "Tech & AI",
+   "ru": "Технологии и AI"
+  },
+  {
+   "k": "tracks.design",
+   "page": "all",
+   "en": "Design & Craft",
+   "ru": "Дизайн и крафт"
+  },
+  {
+   "k": "tracks.code",
+   "page": "all",
+   "en": "Creative Code",
+   "ru": "Креативный код"
+  },
+  {
+   "k": "tracks.culture",
+   "page": "all",
+   "en": "Future Culture",
+   "ru": "Культура будущего"
+  },
+  {
+   "k": "schedule.customKicker",
+   "page": "all",
+   "en": "Your Custom Track",
+   "ru": "Ваш личный трек"
+  },
+  {
+   "k": "schedule.sessions",
+   "page": "all",
+   "en": "sessions",
+   "ru": "сессий"
+  },
+  {
+   "k": "schedule.clear",
+   "page": "all",
+   "en": "Clear track",
+   "ru": "Очистить трек"
+  },
+  {
+   "k": "speakers.kicker",
+   "page": "all",
+   "en": "Speaker lineup & checkout drawer",
+   "ru": "Спикеры и checkout-drawer"
+  },
+  {
+   "k": "speakers.title",
+   "page": "all",
+   "en": "Global visionaries across creative technology",
+   "ru": "Мировые визионеры креативных технологий"
+  },
+  {
+   "k": "speakers.lede",
+   "page": "all",
+   "en": "Search by name or filter by direction. Open a profile to read the bio and add that speaker’s sessions to your custom track.",
+   "ru": "Ищите по имени или фильтруйте по направлению. Откройте профиль, чтобы прочитать био и добавить сессии спикера в личный трек."
+  },
+  {
+   "k": "venue.kicker",
+   "page": "all",
+   "en": "Interactive venue & stage seating map",
+   "ru": "Интерактивная площадка и карта посадки"
+  },
+  {
+   "k": "venue.title",
+   "page": "all",
+   "en": "Explore the atrium, stages, and expo zones",
+   "ru": "Исследуйте атриум, сцены и экспо-зоны"
+  },
+  {
+   "k": "venue.lede",
+   "page": "all",
+   "en": "Choose a zone to update the live session status and highlight it on the seating map. Use zoom controls for detail.",
+   "ru": "Выберите зону, чтобы обновить текущую сессию и подсветить её на схеме. Для деталей используйте масштаб."
+  },
+  {
+   "k": "tickets.kicker",
+   "page": "all",
+   "en": "CHROMA passes // checkout",
+   "ru": "CHROMA passes // checkout"
+  },
+  {
+   "k": "tickets.title",
+   "page": "all",
+   "en": "Choose your pass and generate an instant QR badge",
+   "ru": "Выберите билет и мгновенно получите QR-пропуск"
+  },
+  {
+   "k": "tickets.lede",
+   "page": "all",
+   "en": "Select a pass, set the quantity, and complete registration. The QR pass renders instantly in the browser.",
+   "ru": "Выберите тип, количество и завершите регистрацию. QR-пропуск создаётся сразу в браузере."
+  },
+  {
+   "k": "tickets.accessKicker",
+   "page": "all",
+   "en": "Access Pass — $299",
+   "ru": "Access Pass — $299"
+  },
+  {
+   "k": "tickets.accessDesc",
+   "page": "all",
+   "en": "For attendees joining keynotes, expo halls, community sessions, and evening performances.",
+   "ru": "Для участников кейноутов, экспо-зон, сообщества и вечерней программы."
+  },
+  {
+   "k": "tickets.f1",
+   "page": "all",
+   "en": "Main Stage access",
+   "ru": "Доступ к главной сцене"
+  },
+  {
+   "k": "tickets.f2",
+   "page": "all",
+   "en": "Expo Hall and workshops",
+   "ru": "Экспо-холл и воркшопы"
+  },
+  {
+   "k": "tickets.f3",
+   "page": "all",
+   "en": "Community evening program",
+   "ru": "Вечерняя программа сообщества"
+  },
+  {
+   "k": "tickets.selectAccess",
+   "page": "all",
+   "en": "Select Access Pass",
+   "ru": "Выбрать Access Pass"
+  },
+  {
+   "k": "tickets.vipKicker",
+   "page": "all",
+   "en": "All-Access VIP — $649",
+   "ru": "All-Access VIP — $649"
+  },
+  {
+   "k": "tickets.vipDesc",
+   "page": "all",
+   "en": "A front-row pass for collectors, studios, and teams who want priority access and intimate sessions.",
+   "ru": "Первый ряд для коллекционеров, студий и команд, которым важны приоритетный доступ и камерные сессии."
+  },
+  {
+   "k": "tickets.v1",
+   "page": "all",
+   "en": "VIP Lounge access",
+   "ru": "Доступ в VIP-лаунж"
+  },
+  {
+   "k": "tickets.v2",
+   "page": "all",
+   "en": "Afterparty and masterclass",
+   "ru": "Афтепати и мастер-класс"
+  },
+  {
+   "k": "tickets.v3",
+   "page": "all",
+   "en": "Priority seating",
+   "ru": "Приоритетные места"
+  },
+  {
+   "k": "tickets.selectVip",
+   "page": "all",
+   "en": "Select VIP Pass",
+   "ru": "Выбрать VIP Pass"
+  },
+  {
+   "k": "tickets.regKicker",
+   "page": "all",
+   "en": "Instant QR pass",
+   "ru": "Мгновенный QR pass"
+  },
+  {
+   "k": "tickets.name",
+   "page": "all",
+   "en": "Full name",
+   "ru": "Полное имя"
+  },
+  {
+   "k": "tickets.nameError",
+   "page": "all",
+   "en": "Enter at least 2 characters.",
+   "ru": "Введите минимум 2 символа."
+  },
+  {
+   "k": "tickets.email",
+   "page": "all",
+   "en": "Email",
+   "ru": "Email"
+  },
+  {
+   "k": "tickets.emailError",
+   "page": "all",
+   "en": "Enter a valid email address.",
+   "ru": "Введите корректный email."
+  },
+  {
+   "k": "tickets.quantity",
+   "page": "all",
+   "en": "Quantity",
+   "ru": "Количество"
+  },
+  {
+   "k": "tickets.checkout",
+   "page": "all",
+   "en": "Complete Registration",
+   "ru": "Завершить регистрацию"
+  },
+  {
+   "k": "footer.kicker",
+   "page": "all",
+   "en": "Stay in the chromatic loop",
+   "ru": "Оставайтесь в хроматическом потоке"
+  },
+  {
+   "k": "footer.title",
+   "page": "all",
+   "en": "Get line-up drops, ticket releases, and session recaps.",
+   "ru": "Получайте новые имена, релизы билетов и материалы сессий."
+  },
+  {
+   "k": "footer.subscribe",
+   "page": "all",
+   "en": "Subscribe",
+   "ru": "Подписаться"
+  },
+  {
+   "k": "footer.error",
+   "page": "all",
+   "en": "Enter a valid email address.",
+   "ru": "Введите корректный email."
+  },
+  {
+   "k": "footer.backHome",
+   "page": "all",
+   "en": "Back to home",
+   "ru": "На главную"
+  },
+  {
+   "k": "footer.reset",
+   "page": "all",
+   "en": "Reset demo data",
+   "ru": "Сбросить демо-данные"
+  },
+  {
+   "k": "footer.legal",
+   "page": "all",
+   "en": "Privacy • Terms • Accessibility",
+   "ru": "Конфиденциальность • Условия • Доступность"
+  },
+  {
+   "k": "drawer.kicker",
+   "page": "all",
+   "en": "CHROMA passes // checkout",
+   "ru": "CHROMA passes // checkout"
+  },
+  {
+   "k": "drawer.title",
+   "page": "all",
+   "en": "Review registration",
+   "ru": "Проверка регистрации"
+  },
+  {
+   "k": "drawer.pass",
+   "page": "all",
+   "en": "Pass",
+   "ru": "Билет"
+  },
+  {
+   "k": "drawer.holder",
+   "page": "all",
+   "en": "Holder",
+   "ru": "Участник"
+  },
+  {
+   "k": "drawer.total",
+   "page": "all",
+   "en": "Total",
+   "ru": "Итого"
+  },
+  {
+   "k": "drawer.complete",
+   "page": "all",
+   "en": "Complete Registration",
+   "ru": "Завершить регистрацию"
+  },
+  {
+   "k": "drawer.note",
+   "page": "all",
+   "en": "Demo checkout: data stays in this browser and no payment is processed.",
+   "ru": "Демо-checkout: данные остаются в браузере, платёж не обрабатывается."
+  },
+  {
+   "k": "speakers.sessions",
+   "page": "all",
+   "en": "Sessions",
+   "ru": "Сессии"
+  },
+  {
+   "k": "sel:#chroma-live > header > a > span > em",
+   "page": "all",
+   "en": "LIVE",
+   "ru": "LIVE"
+  },
+  {
+   "k": "sel:#chroma-live > header > div > div > button:nth-of-type(1)",
+   "page": "all",
+   "en": "EN",
+   "ru": "EN"
+  },
+  {
+   "k": "sel:#chroma-live > header > div > div > button:nth-of-type(2)",
+   "page": "all",
+   "en": "RU",
+   "ru": "RU"
+  },
+  {
+   "k": "sel:#vip-card > div > div:nth-of-type(2) > div > div:nth-of-type(1)",
+   "page": "all",
+   "en": "CHROMA LIVE 2026",
+   "ru": "CHROMA LIVE 2026"
+  },
+  {
+   "k": "sel:#view-home > div > div:nth-of-type(2) > article:nth-of-type(3) > a > div:nth-of-type(2) > div:nth-of-type(1) > strong",
+   "page": "all",
+   "en": "Dr. Elena Vance",
+   "ru": "Dr. Elena Vance"
+  },
+  {
+   "k": "sel:#view-home > div > div:nth-of-type(2) > article:nth-of-type(3) > a > div:nth-of-type(2) > div:nth-of-type(2) > strong",
+   "page": "all",
+   "en": "Marcus Chen",
+   "ru": "Marcus Chen"
+  },
+  {
+   "k": "sel:#view-home > div > div:nth-of-type(2) > article:nth-of-type(3) > a > div:nth-of-type(2) > div:nth-of-type(3) > strong",
+   "page": "all",
+   "en": "Amira K.",
+   "ru": "Amira K."
+  },
+  {
+   "k": "sel:#view-home > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > span",
+   "page": "all",
+   "en": "Track 01",
+   "ru": "Track 01"
+  },
+  {
+   "k": "sel:#view-home > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(3) > span",
+   "page": "all",
+   "en": "Track 02",
+   "ru": "Track 02"
+  },
+  {
+   "k": "sel:#view-home > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(4) > span",
+   "page": "all",
+   "en": "Track 03",
+   "ru": "Track 03"
+  },
+  {
+   "k": "sel:#day-pills > button:nth-of-type(1)",
+   "page": "all",
+   "en": "DAY 01 — OCT 12",
+   "ru": "DAY 01 — OCT 12"
+  },
+  {
+   "k": "sel:#day-pills > button:nth-of-type(2)",
+   "page": "all",
+   "en": "DAY 02 — OCT 13",
+   "ru": "DAY 02 — OCT 13"
+  },
+  {
+   "k": "sel:#day-pills > button:nth-of-type(3)",
+   "page": "all",
+   "en": "DAY 03 — OCT 14",
+   "ru": "DAY 03 — OCT 14"
+  },
+  {
+   "k": "sel:#pass-type",
+   "page": "all",
+   "en": "ALL-ACCESS VIP",
+   "ru": "ALL-ACCESS VIP"
+  },
+  {
+   "k": "sel:#pass-name",
+   "page": "all",
+   "en": "SARAH JENKINS",
+   "ru": "SARAH JENKINS"
+  },
+  {
+   "k": "sel:#pass-preview > div > div:nth-of-type(2) > span:nth-of-type(1)",
+   "page": "all",
+   "en": "CHROMA LIVE 2026",
+   "ru": "CHROMA LIVE 2026"
+  },
+  {
+   "k": "sel:#chroma-live > footer > div:nth-of-type(2) > a:nth-of-type(1)",
+   "page": "all",
+   "en": "hello@chromalive.example",
+   "ru": "hello@chromalive.example"
+  },
+  {
+   "k": "sel:#summary-pass",
+   "page": "all",
+   "en": "All-Access VIP",
+   "ru": "All-Access VIP"
+  },
+  {
+   "k": "sel:#summary-name",
+   "page": "all",
+   "en": "Sarah Jenkins",
+   "ru": "Sarah Jenkins"
+  },
+  {
+   "k": "sel:#summary-email",
+   "page": "all",
+   "en": "sarah@studio.com",
+   "ru": "sarah@studio.com"
+  },
+  {
+   "k": "sel:#modal-track",
+   "page": "all",
+   "en": "Tech & AI",
+   "ru": "Tech & AI"
+  },
+  {
+   "k": "sel:#modal-name",
+   "page": "all",
+   "en": "Dr. Elena Vance",
+   "ru": "Dr. Elena Vance"
+  },
+  {
+   "k": "sel:#modal-role",
+   "page": "all",
+   "en": "Spatial Computing",
+   "ru": "Spatial Computing"
+  },
+  {
+   "k": "sel:#chroma-live > header > a > span@0",
+   "page": "all",
+   "en": "CHROMA",
+   "ru": "CHROMA"
+  },
+  {
+   "k": "sel:#vip-card > div > div:nth-of-type(1) > div@0",
+   "page": "all",
+   "en": "VIP ACCESS",
+   "ru": "VIP ACCESS"
+  },
+  {
+   "k": "sel:#vip-card > div > div:nth-of-type(1) > div@2",
+   "page": "all",
+   "en": "PASS",
+   "ru": "PASS"
+  },
+  {
+   "k": "sel:#chroma-live > footer > div:nth-of-type(3) > span:nth-of-type(1)@2",
+   "page": "all",
+   "en": "CHROMA LIVE",
+   "ru": "CHROMA LIVE"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "main-stage",
+  "home-elena",
+  "home-marcus",
+  "home-amira",
+  "venue-atrium"
+ ],
+ "colors": [
+  {
+   "var": "--bg-canvas",
+   "value": "#F5F4EF"
+  },
+  {
+   "var": "--bg-surface",
+   "value": "#F8F7F3"
+  },
+  {
+   "var": "--bg-solid",
+   "value": "#FDFEFD"
+  },
+  {
+   "var": "--text-ink",
+   "value": "#18182E"
+  },
+  {
+   "var": "--text-muted",
+   "value": "#5A5A68"
+  },
+  {
+   "var": "--accent-violet",
+   "value": "#6C5CE7"
+  },
+  {
+   "var": "--accent-peach",
+   "value": "#FF7E5F"
+  },
+  {
+   "var": "--accent-mint",
+   "value": "#00D2D3"
+  },
+  {
+   "var": "--accent-lavender",
+   "value": "#B9B3FF"
+  },
+  {
+   "var": "--accent-soft",
+   "value": "#FFF0E9"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "schedule",
+   "en": "Schedule",
+   "ru": "Программа"
+  },
+  {
+   "id": "speakers",
+   "en": "Speakers",
+   "ru": "Спикеры"
+  },
+  {
+   "id": "venue",
+   "en": "Venue",
+   "ru": "Площадка"
+  },
+  {
+   "id": "tickets",
+   "en": "Tickets",
+   "ru": "Билеты"
+  }
+ ]
+}

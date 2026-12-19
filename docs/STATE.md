@@ -80,3 +80,9 @@ Golden за Этапы 1–2 (только `tests/golden/live-export.json`, бе
 - Итог: texts verified 291 / none 10 (10 main-port); photos verified 254 / none 47; theme verified 301; forms verified 284 / none 14 / declared 3 (botanical-alchemy, orbit-pulse-explorer, priboy-restaurant: форма объявлена, но `<form>` не выводится — честный пробел с предупреждением).
 - Пробелы каталога: версии шаблонов и миграции — Stage 3.3; версия серверного ядра — Stage 5.
 - `CAPABILITY_MANIFEST_OUT=<file> npx vitest run tests/capability-manifest.test.ts` — выгрузка JSON.
+
+## Stage 3.2 — TemplateAdapter pilot (ветка `feat/3.2-template-adapter-pilot`, 2026-12-19 UTC)
+- Пилот: `chroma-live` (main-port, legacy-theme). Адаптер `src/catalogue/main-port/adapter.ts` (~90 строк, общий для всех main-port): Kit-манифест `kit.json` + универсальный `KIT_DOM_BRIDGE`; подключение — 3 строки в `runtime.ts` шаблона и необязательный параметр в `makeMainPortRenderer`.
+- `kit.json` строит `node scripts/build-kit-manifest.mjs <id> --stable-only --write` (скрипт научен main-port): 108 текстов только со стабильными ключами (81 `data-i18n` + 27 `sel:`), 5 фото-слотов статичной разметки, 10 цветовых переменных, 5 разделов (home/schedule/speakers/venue/tickets — скрытие по стабильному `data-route`).
+- Ноль diff: мост и скрипты выводятся только в редакторе или после правок; экспорт нетронутого шаблона HTML/PHP/Next побайтно = `ae0617e` (дайджесты закреплены в `tests/main-port-adapter.test.ts`). `src/core/*` и `tests/golden/*` — 0 diff.
+- Не входит (честные пробелы): формы (нужна `site.forms` → меняется `tests/golden/source-ahead.json` → отдельный PR с одобрением golden); фото, которые подставляет скрипт страницы (карточки спикеров); тексты, генерируемые из JS-данных (расписание).

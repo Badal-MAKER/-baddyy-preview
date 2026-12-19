@@ -1,4 +1,5 @@
 import { buildTemplate, type ColorTokens, type RenderCtx, type Section, type Site, type VNode } from '../../core';
+import { mainPortEdits, type MainPortAdapter } from './adapter';
 import { MAIN_PORT_SPECS, type MainPortId } from './specs';
 
 export interface MainPortAsset {
@@ -67,6 +68,7 @@ export function makeMainPortRenderer(
   raw: unknown,
   siteHtml: string,
   assets: readonly MainPortAsset[],
+  adapter?: MainPortAdapter,
 ) {
   const localized = localiseMainPortAssets(id, siteHtml);
   const styles = [...localized.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1] ?? '').join('\n');
@@ -104,12 +106,18 @@ export function makeMainPortRenderer(
     }
     const themeCss = mainPortThemeCss(id, ctx.site.theme, spec.colors);
     const guardScript = buildRuntimeGuard(id, previewMap);
+    // Stage 3.2 TemplateAdapter: nothing is added unless the template has an adapter and the site is edited or editable.
+    const edits = adapter ? mainPortEdits(id, adapter, section, ctx, body, prefix) : null;
+    const emit = Boolean(edits?.emit);
     return el('div', { id, 'data-wb-section': ctx.editable ? section.id : undefined }, [
       el('script', {}, [trusted(guardScript)]),
       styles ? el('style', {}, [trusted(resolve(styles))]) : null,
       themeCss ? el('style', {}, [trusted(themeCss)]) : null,
+      emit && edits!.css ? el('style', {}, [trusted(edits!.css)]) : null,
+      emit ? el('script', {}, [trusted(edits!.script)]) : null,
       isPreview && inlineSvgSprite ? el('div', { style: 'display:none', 'aria-hidden': 'true' }, [trusted(inlineSvgSprite)]) : null,
-      trusted(resolve(body)),
+      trusted(resolve(emit ? edits!.body : body)),
+      emit ? el('script', {}, [trusted(edits!.bridge)]) : null,
     ]) as VNode;
   };
 }
