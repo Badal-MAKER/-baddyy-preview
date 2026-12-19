@@ -1,6 +1,7 @@
 import type { RenderCtx, Section } from '../../core';
 import { kitFor, kitRuntime, kitState, registerKit, type KitHints, type KitManifest } from '../estates/kit';
 import { KIT_DOM_BRIDGE } from '../estates/kit-dom-bridge';
+import { applyDataEdits, isDataKey } from './data-keys';
 
 /**
  * Stage 3.2 TemplateAdapter for main-port page copies (legacy-theme engine).
@@ -19,6 +20,11 @@ export interface MainPortAdapter {
 }
 
 const pair = (name: string): readonly [string, string] => {
+  // Stage 3.2c data keys (`data:FALLBACK`, `data:ROOMS/0/img`): the path inside the page data, readable.
+  if (isDataKey(name)) {
+    const label = name.slice(5).replace(/^#/, '').split('/').join(' › ');
+    return [label, label] as const;
+  }
   const label = name.replace(/^--/, '').replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
   return [label, label] as const;
 };
@@ -55,6 +61,12 @@ function langMirror(id: string): string {
   return `(function(){var r=document.querySelectorAll(${sel});if(!r.length)return;function s(){for(var i=0;i<r.length;i++){var l=r[i].getAttribute('lang');if(l){if(document.documentElement.getAttribute('lang')!==l)document.documentElement.setAttribute('lang',l);return;}}}s();try{var o=new MutationObserver(s);for(var j=0;j<r.length;j++)o.observe(r[j],{attributes:true,attributeFilter:['lang']});}catch(e){}})();\n`;
 }
 
+function pick<T>(o: Record<string, T> | undefined, keep: (k: string) => boolean): Record<string, T> {
+  const out: Record<string, T> = {};
+  for (const [k, v] of Object.entries(o ?? {})) if (keep(k)) out[k] = v;
+  return out;
+}
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&');
 
 /** What the main-port renderer adds for the owner's edits; `emit: false` = nothing at all (byte-identical export). */
@@ -70,7 +82,13 @@ export interface MainPortEdits {
 export function mainPortEdits(id: string, adapter: MainPortAdapter, section: Section, ctx: RenderCtx, body: string, prefix: string): MainPortEdits {
   const { manifest, hints } = adapter;
   const state = kitState(section.props);
-  const edits = kitRuntime(manifest, hints, state, {
+  // Stage 3.2c data keys: texts and photos the page script keeps in its JS data are edited in the data itself (see
+  // data-keys.ts); the DOM bridge gets only its own keys.
+  const dataTexts = pick(state.t, (k) => isDataKey(k) && manifest.texts.some((x) => x.k === k));
+  const dataPhotos: Record<string, string> = {};
+  for (const [k, p] of Object.entries(state.photos ?? {})) if (isDataKey(k) && p?.src && manifest.photos.includes(k)) dataPhotos[k] = ctx.asset(p.src);
+  const bridgeState = { ...state, t: pick(state.t, (k) => !isDataKey(k)), photos: pick(state.photos, (k) => !isDataKey(k)) };
+  const edits = kitRuntime(manifest, hints, bridgeState, {
     lang: ctx.locale === 'ru' ? 'ru' : 'en',
     edit: ctx.editable ? section.id : undefined,
     asset: (p) => ctx.asset(p),
@@ -96,6 +114,7 @@ export function mainPortEdits(id: string, adapter: MainPortAdapter, section: Sec
   );
   const emit = ctx.editable || changed;
   if (!emit) return { emit, body, css: '', script: '', bridge: '' };
+  if (Object.keys(dataTexts).length || Object.keys(dataPhotos).length) body = applyDataEdits(body, { texts: dataTexts, photos: dataPhotos }).html;
   // In the editor preview the photo paths become data URIs before the bridge runs: tag each slot photo by its file name.
   const slotImg = new RegExp(`(<img\\b[^>]*?)\\ssrc="${escapeRe(prefix)}([\\w-]+)\\.(jpe?g|png|webp|avif)"`, 'g');
   const tagged = manifest.photos.length
