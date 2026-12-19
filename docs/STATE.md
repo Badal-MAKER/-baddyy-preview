@@ -126,3 +126,8 @@ Golden за Этапы 1–2 (только `tests/golden/live-export.json`, бе
 - PR #75 (3.2c) → `6be790e`, post-merge Run #286 — 19/19. PR #76 (2.6+) → `8d4565a`, Run #288 — 19/19. PR #77 (3.4) → `7bdddb9`, Run #290 — **build упал**: тест контракта перебирал 301 шаблон в одном `it` и вышел за 20 с на push-раннере (21,9 с).
 - PR #77: `PR release-smoke · chromium` один раз упал на `checks/sprint-smoke.mjs:26` (поле «Delivery window» SPRINT читается без ожидания — флейк проверки `main`, не связан с изменением); перезапуск упавшего job — 6/6.
 - Исправление: `fix/3.4-contract-test-per-template` — по тесту на шаблон (`it.each`, 906 тестов), проверки те же; мутация «правка текста не применяется» → 594 падения.
+
+## Stage 3.2d — data keys: solaris-riviera (ветка `feat/3.2d-data-keys-solaris`, 2026-12-19 UTC)
+- `kit.json` (`build-kit-manifest.mjs solaris-riviera --stable-only --data-keys --write`): 89 текстов (82 пары + 7 нейтральных: бренд и 6 локаций), 1 фото (`data:FALLBACK`), 5 разделов, 6 цветов; 3 строки в `runtime.ts`.
+- Главная: 50/50 JS-текстов из ключей данных (у solaris нет чисел, собранных кодом).
+- Тест пилота обобщён: `tests/helpers/data-keys-suite.ts` (7 проверок на шаблон) + таблица `tests/main-port-data-keys-estates.test.ts` (aura-skyline, solaris-riviera). Экспорт solaris без правок HTML/PHP/Next = source `edebddf`.
