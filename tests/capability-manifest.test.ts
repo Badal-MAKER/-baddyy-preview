@@ -78,7 +78,8 @@ describe('capability manifest', () => {
   });
 
   it('catches a broken edit: a capability the renderer cannot back is downgraded to declared', () => {
-    const template = visible.find((t) => t.id === 'chroma-live')!;
+    // Any static main-port copy (no photo slots); chroma-live stops being one once the Stage 3.2 adapter lands.
+    const template = visible.find((t) => byId.get(t.id)!.staticPort)!;
     const entry = describeTemplate(template);
     expect(entry.editing.photos.status).toBe('none');
     const lying = { ...entry, editing: { ...entry.editing, photos: { status: 'implemented' as const, count: 1 } } };
