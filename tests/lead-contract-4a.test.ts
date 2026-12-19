@@ -202,6 +202,18 @@ const CASES: Case[] = [
     },
     csv: ['Sam Grocer', 'sam@example.com', '+1 555 0100', '2 Market Road', 'Extra Virgin Olive Oil × 2 · $19.80', 'Coffee Beans × 1 · $12.90', 'Delivery window: Today 18:00–20:00', '$32.70'],
   },
+  {
+    // The checkout form (address card) sends the whole basket; the overlay opens only after the lead is stored.
+    id: 'botanical-alchemy', form: 'botanical-order', path: '/',
+    send: async (page) => {
+      await page.click('[data-main-nav=cart]');
+      for (const [name, value] of [['name', 'Bea Botanic'], ['email', 'bea@example.com'], ['address', '7 Fig Lane, Bath']] as const)
+        await page.fill(`#checkout-form [name=${name}]`, value);
+      await page.click('#checkout-form button[type=submit]');
+      await page.waitForSelector('#checkout-overlay.flex');
+    },
+    csv: ['botanical-order', 'Bea Botanic', 'bea@example.com', '7 Fig Lane, Bath', 'BLOOD ORANGE & FIG ELIXIR — 500 ML ×1', 'BOTANICAL BURRATA & TOMATO KIT ×1', 'CHANTERELLE & TRUFFLE MEAL-KIT ×1'],
+  },
 ];
 
 describe('step 4a: the studio preview keeps the demo, exports are honest', () => {

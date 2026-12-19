@@ -1,7 +1,8 @@
 import { BOUND_VARIANTS, buildTemplate, h, raw, RENDERERS, SECTIONS, type ColorTokens, type TemplateInfo } from '../../core';
 import { registerKit, type KitManifest } from '../estates/kit';
 import { KIT_HINTS } from '../estates/kit-hints';
-import { makeBotanicalRenderer, BOTANICAL_VARIANT } from './render';
+import leadClient from '../lead-client.js?raw';
+import { makeBotanicalRenderer, BOTANICAL_VARIANT, BOTANICAL_FORM_ID } from './render';
 import kit from './kit.json';
 import siteHtml from './site.html?raw';
 
@@ -34,7 +35,7 @@ export function registerBotanicalAlchemy(): void {
   const hints = KIT_HINTS[BOTANICAL_ID];
   const manifest = kit as KitManifest;
   if (hints) registerKit(BOTANICAL_ID, manifest, hints);
-  const render = makeBotanicalRenderer(h, raw, siteHtml, hints ? { manifest, hints, defaultColors: BOTANICAL_COLORS } : undefined);
+  const render = makeBotanicalRenderer(h, raw, siteHtml, hints ? { manifest, hints, defaultColors: BOTANICAL_COLORS } : undefined, leadClient);
   RENDERERS.hero = (section, ctx) => (section.variant === BOTANICAL_VARIANT ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(BOTANICAL_VARIANT);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), BOTANICAL_VARIANT]);
@@ -44,7 +45,7 @@ export function buildBotanicalAlchemy(options: { locales?: string[]; name?: stri
   if (!SECTIONS.hero.variants.includes(BOTANICAL_VARIANT)) throw new Error('BOTANICAL ALCHEMY runtime is not registered yet');
   // Одна секция hero с вариантом botanical-alchemy: рендерер отдаёт разметку статического
   // файла целиком, поэтому заголовок/подвал платформы отключены (noHeader + footer=null).
-  const site = buildTemplate(() => ({
+  const site = buildTemplate((L) => ({
     id: BOTANICAL_ID,
     name: 'BOTANICAL ALCHEMY',
     preset: 'midnight',
@@ -62,6 +63,21 @@ export function buildBotanicalAlchemy(options: { locales?: string[]; name?: stri
         'BOTANICAL ALCHEMY — магазин ботанической гастрономии: главная с сенсорным радаром, молекулярный каталог, 360°-сфера терруара, корзина с допами и промокодом SENSORY10, плюс мобильный док жестов.',
       ],
       sections: [['hero', { variant: BOTANICAL_VARIANT }]],
+    }],
+    // the checkout sends the order (no online payment: the owner confirms availability, delivery and payment)
+    forms: [{
+      id: BOTANICAL_FORM_ID, endpoint: '', notifyEmail: '',
+      submitLabel: L('Confirm dispatch', 'Подтвердить заказ'),
+      successMessage: L('Dispatch confirmed — we will confirm delivery and payment by email.', 'Заказ принят — доставку и оплату подтвердим по электронной почте.'),
+      fields: [
+        { name: 'type', type: 'text', label: L('Request type', 'Тип запроса'), required: false, maxLength: 40 },
+        { name: 'name', type: 'text', label: L('Contact name', 'Контактное лицо'), required: true, maxLength: 140 },
+        { name: 'email', type: 'email', label: L('Email', 'Эл. почта'), required: true, maxLength: 160 },
+        { name: 'address', type: 'text', label: L('Delivery address', 'Адрес доставки'), required: true, maxLength: 240 },
+        { name: 'payment', type: 'text', label: L('Payment method', 'Способ оплаты'), required: false, maxLength: 60 },
+        { name: 'items', type: 'textarea', label: L('Order', 'Заказ'), required: true, maxLength: 4000 },
+        { name: 'total', type: 'text', label: L('Total to confirm', 'Сумма к подтверждению'), required: false, maxLength: 60 },
+      ],
     }],
     themePatch: {
       colors: { ...BOTANICAL_COLORS },
