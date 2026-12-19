@@ -71,6 +71,15 @@
 - **PR:** в `source`, без merge (номер — см. GitHub)
 - **HEAD:** последний коммит ветки (см. `git log`)
 
+**Stage 2.3 — PR `feat/2.3-main-port-binary-assets` (без merge)**
+- Остальные 10 `main-port/*/assets.ts` → бинарные файлы в `<шаблон>/assets/` (НЕ `/assets/photos/`): 57 файлов (JPEG, WebP, WOFF2, TTF, 1 SVG). Base64 каждого файла проверен на каноничность до записи.
+- Загрузка: Vite `?inline` → тот же base64 (проверка префикса `data:<mime>;base64,`); `forma-atelier/icons.svg` — через `?raw` + base64 в коде (Vite инлайнит SVG URL-кодированием, не base64). `src/core/*` не тронут.
+- `vite.config.ts`: общий `manualChunks` — `assets/*?inline|?raw` остаются в своих ленивых чанках `mp-assets-<id>`.
+- Тест `tests/main-port-binary-assets.test.ts` — все 11 шаблонов: sha256(JSON(ASSETS)) = значению до переноса, число ассетов, каждый data = байты файла.
+- Репозиторий: 10 модулей 11 141 444 Б base64 → 8 352 500 Б бинарно + 14 761 Б модулей (−2 774 183 Б, −24,9 %). С пилотом 2.2: −3 338 000 Б.
+- Сборка: те же 168 файлов в `dist/assets`, чанки `mp-assets-*` ±0,3 КБ (обёртка; forma-atelier −185 Б), отдельных бинарных файлов нет.
+- Локально: golden 0 diff (`catalogue-export` зелёный), vitest 2453 passed / 6 skipped, typecheck, lint 0 ошибок, build ✓, `lazy-photos-smoke chromium` — Home 1.60 MB, 301 шаблон ✓.
+
 **Что уже сделано и проверено (2.2 пилот chroma-live)**
 - 10 JPEG вынесены из base64 в `src/catalogue/main-port/chroma-live/assets/*.jpg` (НЕ `/assets/photos/`); round-trip base64 → файл → base64 побайтно совпал для всех 10.
 - `assets.ts` (2 256 065 Б → ~2 КБ) импортирует их через Vite `?inline` и отдаёт в `site.assets` тот же base64 (проверка префикса `data:image/jpeg;base64,`, иначе ошибка). `src/core/*` и схема не тронуты.
