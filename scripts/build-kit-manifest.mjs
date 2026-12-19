@@ -41,7 +41,11 @@ const read = (lang) => {
     .replace("safeGetStorage(STORAGE_LANG_KEY, 'en')", target)
     .replace("safeGet('vc_lang', 'en')", target)
     .replace("store.get('ao_lang_v1','en')", target)
-    .replace("storage.get('chroma-lang','en')", target);
+    .replace("storage.get('chroma-lang','en')", target)
+    .replace("safeStorage.get('np_lang', 'en')", target)
+    .replace("getStore('vp_lang', 'en')", target)
+    .replace("window.localStorage.getItem('pf_lang')", target)
+    .replace("store.get('lang','en')", target);
   return html;
 };
 function wrap(html, lang) {

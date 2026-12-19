@@ -1,6 +1,9 @@
 import { BOUND_VARIANTS, h, raw, RENDERERS, SECTIONS } from '../../../core';
+import type { KitManifest } from '../../estates/kit';
+import { registerMainPortAdapter } from '../adapter';
 import { buildMainPortSite, makeMainPortRenderer } from '../render';
 import { ASSETS } from './assets';
+import kit from './kit.json';
 import siteHtml from './site.html?raw';
 
 const ID = 'nova-pulse-landing' as const;
@@ -8,7 +11,9 @@ const ID = 'nova-pulse-landing' as const;
 export function register(): void {
   if (SECTIONS.hero.variants.includes(ID)) return;
   const previous = RENDERERS.hero;
-  const render = makeMainPortRenderer(ID, h, raw, siteHtml, ASSETS);
+  // Stage 3.2a: texts, photos, routes and colours editable through the TemplateAdapter (kit.json).
+  const adapter = registerMainPortAdapter(ID, kit as KitManifest);
+  const render = makeMainPortRenderer(ID, h, raw, siteHtml, ASSETS, adapter);
   RENDERERS.hero = (section, ctx) => (section.variant === ID ? render(section, ctx) : previous(section, ctx));
   SECTIONS.hero.variants.push(ID);
   BOUND_VARIANTS.hero = new Set([...(BOUND_VARIANTS.hero ?? []), ID]);
