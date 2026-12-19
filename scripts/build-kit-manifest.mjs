@@ -3,7 +3,8 @@
  * Builds `src/catalogue/estates/<id>/kit.json` (Kit v1 manifest) for a single-file template from its two authored pages
  * (site.en.html / site.ru.html) WITHOUT touching those pages (their bytes are pinned by tests/golden).
  *
- *   node scripts/build-kit-manifest.mjs <id> [--write]      (without --write: dry run, prints the report)
+ *   node scripts/build-kit-manifest.mjs <id> [--write] [--stable-only]   (without --write: dry run, prints the report)
+ *   Also builds src/catalogue/main-port/<id>/kit.json for a main-port page copy (Stage 3.2 TemplateAdapter).
  *
  * Texts come in two flavours, matching what the DOM bridge (src/catalogue/estates/kit-dom-bridge.ts) applies:
  *   - `data-i18n` keys: the key is the text key; EN/RU texts are what the page script renders in each language;
@@ -22,8 +23,11 @@ const [id, ...flags] = process.argv.slice(2);
 if (!id) { console.error('usage: build-kit-manifest.mjs <estate-id> [--write]'); process.exit(2); }
 const write = flags.includes('--write');
 const estatesDir = path.join(root, 'src/catalogue/estates', id);
+const mainPortDir = path.join(root, 'src/catalogue/main-port', id);
 const isEstate = fs.existsSync(estatesDir);
-const dir = isEstate ? estatesDir : path.join(root, 'src/catalogue', id);
+// main-port templates (Stage 3.2 TemplateAdapter): the published page copy lives in src/catalogue/main-port/<id>/site.html.
+const isMainPort = !isEstate && fs.existsSync(path.join(mainPortDir, 'site.html'));
+const dir = isEstate ? estatesDir : isMainPort ? mainPortDir : path.join(root, 'src/catalogue', id);
 const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SELECT', 'OPTION', 'TEXTAREA', 'TEMPLATE', 'SVG', 'PATH', 'TITLE']);
 const esc = (s) => s.replace(/[^\w-]/g, (c) => `\\${c}`);
 const hasLetter = (s) => /\p{L}/u.test(s);
@@ -36,7 +40,8 @@ const read = (lang) => {
   html = html
     .replace("safeGetStorage(STORAGE_LANG_KEY, 'en')", target)
     .replace("safeGet('vc_lang', 'en')", target)
-    .replace("store.get('ao_lang_v1','en')", target);
+    .replace("store.get('ao_lang_v1','en')", target)
+    .replace("storage.get('chroma-lang','en')", target);
   return html;
 };
 function wrap(html, lang) {
@@ -229,14 +234,22 @@ for (const [sel, en] of dynBySel.en) {
   if (!ru || txtKeyed.has(`txt:${en}`)) continue;
   txtKeyed.set(`txt:${en}`, { k: `txt:${en}`, page: 'all', en, ru });
 }
-for (const t of txtKeyed.values()) if (!texts.has(t.k)) texts.set(t.k, t);
+// --stable-only: no `txt:<EN text>` keys (they change when the source text changes); only data-i18n and sel: keys.
+if (!flags.includes('--stable-only')) for (const t of txtKeyed.values()) if (!texts.has(t.k)) texts.set(t.k, t);
 dyn.ru = [...dynBySel.ru.values()];
 const mixedTexts = { en: [...rawMixed.en].filter(([k]) => !mixedKeyed.has(k)).map(([, v]) => v.text), ru: [...rawMixed.ru].filter(([k]) => !mixedKeyed.has(k)).map(([, v]) => v.text) };
 
 // ---------- photos, colours, pages ----------
 const photoPath = ['photos.js', 'aether-photos.js'].map((f) => path.join(dir, f)).find((p) => fs.existsSync(p));
 const photosJs = photoPath ? fs.readFileSync(photoPath, 'utf8') : '';
-const photoKeys = [...photosJs.matchAll(/^\s*"([\w-]+)"\s*:/gm)].map((m) => m[1]);
+// main-port: one slot per photo of the STATIC markup (`<img src="images/<slot>.<ext>">`); photos the page script inserts
+// from its data are rewritten to data URIs in the editor preview before the bridge sees them, so they are not slots yet.
+// A photo the page script also names (a speaker card it swaps) is left out: a fixed slot would pin one picture everywhere.
+const pageScripts = isMainPort ? [...fs.readFileSync(path.join(dir, 'site.html'), 'utf8').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n') : '';
+const photoKeys = isMainPort
+  ? [...new Set([...stat.en.document.querySelectorAll('img[src]')].map((img) => img.getAttribute('src').match(/^(?:\.\/)?(?:images|assets)\/([\w-]+)\.(?:jpe?g|png|webp|avif)$/)?.[1]).filter(Boolean))]
+    .filter((slot) => !pageScripts.includes(slot))
+  : [...photosJs.matchAll(/^\s*"([\w-]+)"\s*:/gm)].map((m) => m[1]);
 const pageAttrs = [...stat.en.document.querySelectorAll('[data-page]')].map((e) => e.getAttribute('data-page'));
 const viewIds = [...stat.en.document.querySelectorAll('[id^="page-"]')].map((e) => e.id.replace(/^page-/, ''));
 const hashRoutes = [...run.en.document.querySelectorAll('a[href^="#/"]')]

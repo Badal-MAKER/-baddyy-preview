@@ -108,3 +108,9 @@
 - `src/core/*` и `tests/golden/live-*.json` — zero diff без отдельного разрешения; `GOLDEN_UPDATE=1` запрещён.
 - `HOME_BUDGET` не выше 1 700 000 байт, в том числе через переменные среды; проверки не ослаблять.
 - Merge — только по явной команде владельца, методом merge commit. Ветки не удалять.
+
+## Stage 3.2 — TemplateAdapter pilot (ветка `feat/3.2-template-adapter-pilot`, 2026-12-19 UTC)
+- Пилот: `chroma-live` (main-port, legacy-theme). Адаптер `src/catalogue/main-port/adapter.ts` (~90 строк, общий для всех main-port): Kit-манифест `kit.json` + универсальный `KIT_DOM_BRIDGE`; подключение — 3 строки в `runtime.ts` шаблона и необязательный параметр в `makeMainPortRenderer`.
+- `kit.json` строит `node scripts/build-kit-manifest.mjs <id> --stable-only --write` (скрипт научен main-port): 108 текстов только со стабильными ключами (81 `data-i18n` + 27 `sel:`), 5 фото-слотов статичной разметки, 10 цветовых переменных, 5 разделов (home/schedule/speakers/venue/tickets — скрытие по стабильному `data-route`).
+- Ноль diff: мост и скрипты выводятся только в редакторе или после правок; экспорт нетронутого шаблона HTML/PHP/Next побайтно = `ae0617e` (дайджесты закреплены в `tests/main-port-adapter.test.ts`). `src/core/*` и `tests/golden/*` — 0 diff.
+- Не входит (честные пробелы): формы (нужна `site.forms` → меняется `tests/golden/source-ahead.json` → отдельный PR с одобрением golden); фото, которые подставляет скрипт страницы (карточки спикеров); тексты, генерируемые из JS-данных (расписание).
