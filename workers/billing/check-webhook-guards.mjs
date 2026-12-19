@@ -54,3 +54,47 @@ test('Paddle refund adjustments update the request in event order and ignore old
   assert.equal((await deliver('ev2', 'adjustment.updated', 'approved', '2027-01-02T00:00:00Z')).status, 204);
   assert.equal(count(db, 'billing_events'), 2);
 });
+
+// Owner decision 6 (2026-12-19): hardening before the billing release.
+const rcEvent = (store, id = 'e-' + store) => JSON.stringify({ event: { id, type: 'INITIAL_PURCHASE', event_timestamp_ms: Date.now(), environment: 'SANDBOX',
+  store, app_user_id: 'u', original_transaction_id: 'tx-' + store, product_id: 'p', expiration_at_ms: Date.now() + 1000, purchased_at_ms: Date.now() } });
+
+test('RevenueCat events from a store the Worker does not sell through are acknowledged (204) and only logged', async () => {
+  const { db, call } = await setup({ RC_AUTHORIZATION: 'Bearer rc' });
+  for (const store of ['STRIPE', 'PROMOTIONAL', 'AMAZON', 'RC_BILLING']) {
+    const res = await call('/webhooks/revenuecat', { method: 'POST', headers: { Authorization: 'Bearer rc' }, body: rcEvent(store) });
+    assert.equal(res.status, 204, store);
+  }
+  assert.equal(count(db, 'billing_events'), 4);
+  assert.equal(count(db, 'provider_subscriptions'), 0);
+  assert.equal(count(db, 'legacy_grants'), 0);
+  // a known store still projects the subscription
+  assert.equal((await call('/webhooks/revenuecat', { method: 'POST', headers: { Authorization: 'Bearer rc' }, body: rcEvent('APP_STORE') })).status, 204);
+  assert.equal(count(db, 'provider_subscriptions'), 1);
+});
+
+test('RevenueCat authorization: only the exact configured value passes (prefix, suffix, case and length variants are refused)', async () => {
+  const { db, call } = await setup({ RC_AUTHORIZATION: 'Bearer rc-secret' });
+  for (const auth of ['Bearer rc-secre', 'bearer rc-secret', 'Bearer rc-secreT', 'Bearer rc-secretX', 'Bearer', 'x'.repeat(4096)]) {
+    const res = await call('/webhooks/revenuecat', { method: 'POST', headers: { Authorization: auth }, body: rcEvent('APP_STORE') });
+    assert.equal(res.status, 401, JSON.stringify(auth));
+  }
+  assert.equal(count(db, 'billing_events'), 0);
+  assert.equal((await call('/webhooks/revenuecat', { method: 'POST', headers: { Authorization: 'Bearer rc-secret' }, body: rcEvent('APP_STORE') })).status, 204);
+});
+
+test('the Authorization check does not use a plain string comparison', async () => {
+  const src = await readFile(new URL('./worker.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /get\('Authorization'\)\s*===/);
+});
+
+test('GET /version reports the deployed build so the live Worker can be checked against GitHub', async () => {
+  const set = await setup({ BUILD_SHA: 'a'.repeat(40) });
+  const res = await set.call('/version', { method: 'GET' });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('Cache-Control'), 'no-store');
+  assert.deepEqual(await res.json(), { worker: 'billing', sha: 'a'.repeat(40)});
+  const unset = await setup();
+  assert.deepEqual(await (await unset.call('/version', { method: 'GET' })).json(), { worker: 'billing', sha: 'unknown'});
+  assert.equal((await unset.call('/version', { method: 'POST' })).status, 405);
+});

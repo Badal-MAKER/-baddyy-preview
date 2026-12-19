@@ -4,6 +4,7 @@
   "compatibility_date": "2026-01-01",
   "triggers": {"crons":["*/10 * * * *"]},
   "vars": {
+    "BUILD_SHA": "",
     "ACCOUNT_ORIGIN": "https://account.example.invalid",
     "EMAIL_FROM": "signin@example.invalid",
     "PADDLE_ENVIRONMENT": "sandbox",

@@ -101,3 +101,8 @@ Golden за Этапы 1–2 (только `tests/golden/live-export.json`, бе
 - forma-atelier: 18 текстов (15 `data-i18n` + 3 `sel:`), 0 фото, 5 разделов, 0 цветовых переменных (oklch; глобальная тема работает). Страница почти целиком рисуется скриптом из данных — полное редактирование только через ключи данных (Stage 3.2c). Предупреждение в манифесте возможностей.
 - Найдено и исправлено в общем адаптере: prism/forma переключают язык на своём корне, а не на `<html>`; без зеркала `lang` мост показывал бы EN-текст владельца на RU-странице (мутационный тест это ловит). Зеркало выводится только вместе с мостом — экспорт без правок не меняется. Скрытие разделов покрывает и `#<prefix>-view-<id>`.
 - Общие файлы (адаптер, генератор, `tests/helpers/main-port-adapter.ts`, `capability-manifest.test.ts`) побайтно совпадают с пакетом 1; таблица пакета — `tests/main-port-adapter-prism-forma.test.ts`. Экспорт без правок HTML/PHP/Next = source 53a8ef0. `src/core/*`, `tests/golden/*` — 0 diff.
+
+## 2.6+ — Worker биллинга: доработки перед выпуском (ветка `fix/2.6-billing-worker-hardening`, 2026-12-19 UTC)
+- Решение владельца №6: `Authorization` RevenueCat сравнивается за постоянное время (SHA-256 обеих сторон + XOR, `sameSecret`); событие из незнакомого стора (Stripe, Amazon, promotional) → `204` и только запись в `billing_events`, без проекции подписки; `GET /version` → `{worker:"billing", sha}` из `BUILD_SHA` (деплой: `wrangler deploy --var BUILD_SHA:<commit>`), иначе `"unknown"`.
+- Тесты: `workers/billing/check-webhook-guards.mjs` +4 (13/13 локально); мутации 3/3 пойманы. Других сравнений секретов через `===` в Worker нет.
+- Осталось (вне репозитория, владелец): задеплоить Worker с `BUILD_SHA` и сверить `GET /version` живого Worker с SHA в GitHub.
