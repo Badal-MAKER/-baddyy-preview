@@ -15,6 +15,7 @@ export * from './history';
 export * from './provenance';
 export * from './demo';
 export * from './templates/build';
+export * from './templates/migrate';
 export * from './templates/library';
 
 export * from './catalogue-variants';

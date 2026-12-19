@@ -54,6 +54,22 @@ export interface TemplateInfo {
   buildPreview?: (opts?: { locales?: string[]; name?: string }) => Site;
   /** Hook templates: loads what the demo needs instead of the bundled photo map. */
   preparePreview?: () => Promise<unknown>;
+  /** Stage 3.3: template version (omitted = 1). Raise it only together with a migration to the new version. */
+  version?: number;
+  /** Stage 3.3: one migration per version step, `to` = 2…version (see templates/migrate.ts). */
+  migrations?: readonly TemplateMigration[];
+}
+
+/**
+ * One step of a template upgrade (Stage 3.3). `migrate` gets a private copy of the owner's site at version `to - 1`
+ * and returns it at version `to`. It may add, move or restructure sections, but must keep every section id and every
+ * text the owner has (migrateTemplateSite checks both and rolls the step back otherwise).
+ */
+export interface TemplateMigration {
+  to: number;
+  /** What changes for the owner, in plain words (shown with the upgrade). */
+  note: string;
+  migrate: (site: Site) => Site;
 }
 
 /** Export formats of a template (all three unless the template narrows them). */

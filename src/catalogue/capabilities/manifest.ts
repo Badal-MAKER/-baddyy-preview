@@ -20,7 +20,7 @@
  * Nothing here is imported by the app: it is used by tests and scripts only.
  */
 import {
-  BOUND_VARIANTS, renderDocument, SCHEMA_VERSION, SECTIONS, setPath, setText, templateExports,
+  BOUND_VARIANTS, renderDocument, SCHEMA_VERSION, SECTIONS, setPath, setText, templateExports, templateVersion,
   type ExportTarget, type Section, type SectionType, type Site, type TemplateInfo,
 } from '../../core';
 import { passportCopy } from '../../export/passport';
@@ -59,8 +59,9 @@ export interface TemplateCapabilities {
   /** True for the main-port templates that still render a static copy of the published page (Stage 2.1 gap). */
   staticPort: boolean;
   schemaVersion: number;
-  /** Templates are not versioned yet (Stage 3.3 adds versions and migrations). */
-  templateVersion: null;
+  /** Stage 3.3: the template's version (sites record it in meta.templateVersion) and its migration steps. */
+  templateVersion: number;
+  migrations: number;
   locales: string[];
   routes: string[];
   editing: Record<CapabilityName, Capability>;
@@ -80,7 +81,6 @@ export interface CapabilityManifest {
 
 /** Gaps of the catalogue as a whole (kept here so the manifest states them instead of a document). */
 export const CATALOGUE_GAPS = [
-  'Template versions and data migrations are not tracked yet (Stage 3.3).',
   'The PHP and Next.js server core has no version marker yet (Stage 5: core versioning and integrity).',
 ] as const;
 
@@ -175,7 +175,8 @@ export function describeTemplate(template: TemplateInfo, site: Site = template.b
     engine,
     staticPort,
     schemaVersion: SCHEMA_VERSION,
-    templateVersion: null,
+    templateVersion: templateVersion(template),
+    migrations: template.migrations?.length ?? 0,
     locales: [...site.meta.locales],
     routes: site.pages.map((p) => '/' + p.slug),
     editing,
@@ -271,6 +272,8 @@ export function validateTemplateCapabilities(entry: TemplateCapabilities): strin
   if (!entry.templateId) at('templateId is empty');
   if (!(ENGINES as readonly string[]).includes(entry.engine)) at(`unknown engine ${entry.engine}`);
   if (entry.schemaVersion !== SCHEMA_VERSION) at('schemaVersion does not match the site schema');
+  if (!Number.isInteger(entry.templateVersion) || entry.templateVersion < 1) at('templateVersion must be an integer ≥ 1');
+  if (entry.migrations !== entry.templateVersion - 1) at('one migration per template version step is required');
   if (!entry.locales.length) at('no locales');
   if (!entry.routes.length || !entry.routes.every((r) => r.startsWith('/'))) at('routes must start with /');
   if (!entry.exports.length) at('no export formats');
