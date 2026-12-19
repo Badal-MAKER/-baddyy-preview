@@ -1,0 +1,650 @@
+{
+ "version": 1,
+ "texts": [
+  {
+   "k": "data:CONFIG/brand",
+   "page": "home",
+   "en": "AURA SKYLINE",
+   "ru": "AURA SKYLINE"
+  },
+  {
+   "k": "data:CONFIG/title",
+   "page": "home",
+   "en": "Sculpted Above the Cloudline.",
+   "ru": "Создано выше облаков."
+  },
+  {
+   "k": "data:CONFIG/intro",
+   "page": "home",
+   "en": "Ultra-high-altitude glass penthouses and biophilic sky terraces engineered for autonomous living.",
+   "ru": "Панорамные пентхаусы и зелёные небесные террасы, созданные для жизни на новой высоте."
+  },
+  {
+   "k": "data:CONFIG/eyebrow",
+   "page": "home",
+   "en": "COLLECTION 2027 // 420M ELEVATION",
+   "ru": "КОЛЛЕКЦИЯ 2027 // ВЫСОТА 420 М"
+  },
+  {
+   "k": "data:CONFIG/items/0/name",
+   "page": "home",
+   "en": "Sky Salon 84",
+   "ru": "Скай Салон 84"
+  },
+  {
+   "k": "data:CONFIG/items/0/location",
+   "page": "home",
+   "en": "Sky District",
+   "ru": "Sky District"
+  },
+  {
+   "k": "data:CONFIG/items/1/name",
+   "page": "home",
+   "en": "Master Oasis 76",
+   "ru": "Мастер Оазис 76"
+  },
+  {
+   "k": "data:CONFIG/items/1/location",
+   "page": "home",
+   "en": "Garden Quarter",
+   "ru": "Garden Quarter"
+  },
+  {
+   "k": "data:CONFIG/items/2/name",
+   "page": "home",
+   "en": "Botanical Lanai 68",
+   "ru": "Ботаник Ланаи 68"
+  },
+  {
+   "k": "data:CONFIG/items/2/location",
+   "page": "home",
+   "en": "Sky District",
+   "ru": "Sky District"
+  },
+  {
+   "k": "data:CONFIG/items/3/name",
+   "page": "catalog",
+   "en": "Horizon Duplex 82",
+   "ru": "Горизонт Дуплекс 82"
+  },
+  {
+   "k": "data:CONFIG/items/3/location",
+   "page": "home",
+   "en": "River District",
+   "ru": "River District"
+  },
+  {
+   "k": "data:CONFIG/items/4/name",
+   "page": "catalog",
+   "en": "Cloud Atelier 62",
+   "ru": "Облачное Ателье 62"
+  },
+  {
+   "k": "data:CONFIG/items/4/location",
+   "page": "home",
+   "en": "Garden Quarter",
+   "ru": "Garden Quarter"
+  },
+  {
+   "k": "data:CONFIG/items/5/name",
+   "page": "catalog",
+   "en": "The Crown 80",
+   "ru": "Корона 80"
+  },
+  {
+   "k": "data:CONFIG/items/5/location",
+   "page": "home",
+   "en": "River District",
+   "ru": "River District"
+  },
+  {
+   "k": "data:DICT/catalog",
+   "page": "home",
+   "en": "Properties",
+   "ru": "Объекты"
+  },
+  {
+   "k": "data:DICT/detail",
+   "page": "home",
+   "en": "Private collection",
+   "ru": "Частная коллекция"
+  },
+  {
+   "k": "data:DICT/invest",
+   "page": "home",
+   "en": "Investment",
+   "ru": "Инвестиции"
+  },
+  {
+   "k": "data:DICT/tour",
+   "page": "home",
+   "en": "Private tours",
+   "ru": "Приватные туры"
+  },
+  {
+   "k": "data:DICT/book",
+   "page": "invest",
+   "en": "Request Private Visit",
+   "ru": "Записаться на просмотр"
+  },
+  {
+   "k": "data:DICT/auraBook",
+   "page": "home",
+   "en": "Book Private Tour",
+   "ru": "Приватный тур"
+  },
+  {
+   "k": "data:DICT/location",
+   "page": "home",
+   "en": "Location",
+   "ru": "Локация"
+  },
+  {
+   "k": "data:DICT/explore",
+   "page": "home",
+   "en": "Explore Collection ↓",
+   "ru": "Смотреть коллекцию ↓"
+  },
+  {
+   "k": "data:DICT/featured",
+   "page": "home",
+   "en": "The exceptional, selected.",
+   "ru": "Исключительное. Избранное."
+  },
+  {
+   "k": "data:DICT/featuredIntro",
+   "page": "home",
+   "en": "Spaces with a rare sense of belonging. Discover our privately curated collection.",
+   "ru": "Пространства с особенным чувством дома. Откройте нашу частную коллекцию."
+  },
+  {
+   "k": "data:DICT/collection",
+   "page": "home",
+   "en": "THE PRIVATE COLLECTION",
+   "ru": "ЧАСТНАЯ КОЛЛЕКЦИЯ"
+  },
+  {
+   "k": "data:DICT/compare",
+   "page": "home",
+   "en": "Compare",
+   "ru": "Сравнить"
+  },
+  {
+   "k": "data:DICT/beds",
+   "page": "home",
+   "en": "Bedrooms",
+   "ru": "Спальни"
+  },
+  {
+   "k": "data:DICT/price",
+   "page": "home",
+   "en": "Acquisition value",
+   "ru": "Стоимость объекта"
+  },
+  {
+   "k": "data:DICT/sqm",
+   "page": "detail",
+   "en": "Price / m²",
+   "ru": "Цена / м²"
+  },
+  {
+   "k": "data:DICT/yield",
+   "page": "detail",
+   "en": "Net yield",
+   "ru": "Чистая доходность"
+  },
+  {
+   "k": "data:DICT/results",
+   "page": "catalog",
+   "en": "residences available",
+   "ru": "объектов доступно"
+  },
+  {
+   "k": "data:DICT/gallery",
+   "page": "detail",
+   "en": "Views & perspectives",
+   "ru": "Виды и ракурсы"
+  },
+  {
+   "k": "data:DICT/about",
+   "page": "detail",
+   "en": "A quieter kind of extraordinary.",
+   "ru": "Исключительность в каждой детали."
+  },
+  {
+   "k": "data:DICT/aboutText",
+   "page": "detail",
+   "en": "Light, space and craftsmanship in perfect balance. A private residence with generous entertaining spaces, natural materials and uninterrupted views.",
+   "ru": "Свет, пространство и мастерство в идеальном равновесии. Просторная резиденция с натуральными материалами и панорамными видами."
+  },
+  {
+   "k": "data:DICT/calcTitle",
+   "page": "invest",
+   "en": "A considered investment.",
+   "ru": "Продуманная инвестиция."
+  },
+  {
+   "k": "data:DICT/calcIntro",
+   "page": "invest",
+   "en": "Explore the numbers behind an exceptional address. Adjust the assumptions to create your own scenario.",
+   "ru": "Оцените потенциал исключительного адреса. Измените параметры и создайте свой сценарий."
+  },
+  {
+   "k": "data:DICT/years",
+   "page": "home",
+   "en": "years",
+   "ru": "лет"
+  },
+  {
+   "k": "data:DICT/tourTitle",
+   "page": "booking",
+   "en": "An invitation to experience.",
+   "ru": "Приглашение к знакомству."
+  },
+  {
+   "k": "data:DICT/tourIntro",
+   "page": "booking",
+   "en": "Choose your residence and a preferred date. Explore in person or from anywhere in the world.",
+   "ru": "Выберите резиденцию и удобную дату. Посетите её лично или из любой точки мира."
+  },
+  {
+   "k": "data:DICT/name",
+   "page": "booking",
+   "en": "Your name",
+   "ru": "Ваше имя"
+  },
+  {
+   "k": "data:DICT/email",
+   "page": "booking",
+   "en": "Email address",
+   "ru": "Электронная почта"
+  },
+  {
+   "k": "data:DICT/date",
+   "page": "booking",
+   "en": "Preferred date",
+   "ru": "Желаемая дата"
+  },
+  {
+   "k": "data:DICT/lot",
+   "page": "booking",
+   "en": "Residence",
+   "ru": "Резиденция"
+  },
+  {
+   "k": "data:DICT/format",
+   "page": "booking",
+   "en": "Presentation format",
+   "ru": "Формат презентации"
+  },
+  {
+   "k": "data:DICT/personal",
+   "page": "booking",
+   "en": "Private visit",
+   "ru": "Личный визит"
+  },
+  {
+   "k": "data:DICT/online",
+   "page": "booking",
+   "en": "Online / 3D tour",
+   "ru": "Онлайн / 3D-тур"
+  },
+  {
+   "k": "data:DICT/submit",
+   "page": "booking",
+   "en": "Save viewing request →",
+   "ru": "Сохранить заявку →"
+  },
+  {
+   "k": "data:DICT/consent",
+   "page": "booking",
+   "en": "I agree to the processing of my contact details for arranging this viewing.",
+   "ru": "Согласен на обработку контактных данных для организации просмотра."
+  },
+  {
+   "k": "data:DICT/localForm",
+   "page": "booking",
+   "en": "Demo booking: requests are saved locally. Connect your CRM or booking endpoint before accepting live enquiries.",
+   "ru": "Демонстрационная форма: заявки сохраняются локально. Подключите CRM или сервер бронирования для приёма реальных заявок."
+  },
+  {
+   "k": "data:DICT/footer",
+   "page": "home",
+   "en": "Privately curated. Exceptionally yours.",
+   "ru": "Частная коллекция. Исключительно для вас."
+  },
+  {
+   "k": "data:DICT/demo",
+   "page": "home",
+   "en": "Demonstration properties & indicative prices",
+   "ru": "Демонстрационные объекты и условные цены"
+  },
+  {
+   "k": "data:DICT/expertise",
+   "page": "home",
+   "en": "A personal perspective",
+   "ru": "Персональный подход"
+  },
+  {
+   "k": "data:DICT/metric1",
+   "page": "home",
+   "en": "A single point of contact",
+   "ru": "Один персональный консультант"
+  },
+  {
+   "k": "data:DICT/metric2",
+   "page": "home",
+   "en": "Individually selected residences",
+   "ru": "Индивидуальный отбор резиденций"
+  },
+  {
+   "k": "data:DICT/metric3",
+   "page": "home",
+   "en": "Privacy, at every step",
+   "ru": "Приватность на каждом этапе"
+  },
+  {
+   "k": "data:DICT/tier",
+   "page": "home",
+   "en": "Elevation tier",
+   "ru": "Ярус высоты"
+  },
+  {
+   "k": "data:DICT/layout",
+   "page": "home",
+   "en": "Spatial typology",
+   "ru": "Планировка"
+  },
+  {
+   "k": "data:DICT/aspect",
+   "page": "catalog",
+   "en": "Aspect",
+   "ru": "Сторона света"
+  },
+  {
+   "k": "data:DICT/south",
+   "page": "detail",
+   "en": "South",
+   "ru": "Юг"
+  },
+  {
+   "k": "data:DICT/floor",
+   "page": "home",
+   "en": "Floor",
+   "ru": "Этаж"
+  },
+  {
+   "k": "data:DICT/duplex",
+   "page": "catalog",
+   "en": "Duplex",
+   "ru": "Дуплекс"
+  },
+  {
+   "k": "data:DICT/floorplan",
+   "page": "home",
+   "en": "INTERACTIVE 3D FLOORPLAN",
+   "ru": "ИНТЕРАКТИВНЫЙ 3D-ПЛАН"
+  },
+  {
+   "k": "data:DICT/salon",
+   "page": "home",
+   "en": "Sky Salon",
+   "ru": "Небесная гостиная"
+  },
+  {
+   "k": "data:DICT/master",
+   "page": "home",
+   "en": "Master Oasis",
+   "ru": "Мастер-спальня"
+  },
+  {
+   "k": "data:DICT/kitchen",
+   "page": "home",
+   "en": "Kitchen",
+   "ru": "Кухня"
+  },
+  {
+   "k": "data:DICT/lanai",
+   "page": "home",
+   "en": "Botanical Lanai",
+   "ru": "Зелёная терраса"
+  },
+  {
+   "k": "data:DICT/sim",
+   "page": "home",
+   "en": "MORTGAGE & YIELD SIMULATOR",
+   "ru": "ИПОТЕКА И ДОХОДНОСТЬ"
+  },
+  {
+   "k": "data:DICT/target",
+   "page": "home",
+   "en": "Target net yield",
+   "ru": "Целевая чистая доходность"
+  },
+  {
+   "k": "data:DICT/term",
+   "page": "home",
+   "en": "Amortization",
+   "ru": "Срок кредита"
+  },
+  {
+   "k": "data:DICT/growth",
+   "page": "home",
+   "en": "Projected 5-year growth",
+   "ru": "Рост стоимости за 5 лет"
+  },
+  {
+   "k": "data:DICT/eco",
+   "page": "detail",
+   "en": "Sustainability, by design.",
+   "ru": "Экологичность по замыслу."
+  },
+  {
+   "k": "data:DICT/ecoText",
+   "page": "detail",
+   "en": "Biophilic materials, solar control glazing, filtered fresh air and intelligent energy management. Demonstration specifications are provided for this concept residence.",
+   "ru": "Природные материалы, солнцезащитное остекление, фильтрация воздуха и интеллектуальное управление энергией. Характеристики приведены для концептуальной резиденции."
+  },
+  {
+   "k": "data:DICT/glazing",
+   "page": "detail",
+   "en": "CRI 98 Solar Glazing",
+   "ru": "Солнцезащитное стекло CRI 98"
+  },
+  {
+   "k": "data:DICT/leed",
+   "page": "detail",
+   "en": "LEED Platinum concept",
+   "ru": "Концепция LEED Platinum"
+  },
+  {
+   "k": "data:DICT/energy",
+   "page": "detail",
+   "en": "Energy recovery ventilation",
+   "ru": "Вентиляция с рекуперацией"
+  },
+  {
+   "k": "data:DICT/water",
+   "page": "detail",
+   "en": "Rainwater recovery",
+   "ru": "Сбор дождевой воды"
+  },
+  {
+   "k": "data:DICT/down",
+   "page": "invest",
+   "en": "Down payment",
+   "ru": "Первоначальный взнос"
+  },
+  {
+   "k": "data:DICT/interest",
+   "page": "invest",
+   "en": "Annual interest rate",
+   "ru": "Годовая ставка"
+  },
+  {
+   "k": "data:DICT/rent",
+   "page": "invest",
+   "en": "Monthly rental income",
+   "ru": "Ежемесячная аренда"
+  },
+  {
+   "k": "data:DICT/appreciation",
+   "page": "invest",
+   "en": "Annual capital growth",
+   "ru": "Ежегодный рост стоимости"
+  },
+  {
+   "k": "data:DICT/payment",
+   "page": "home",
+   "en": "Monthly mortgage payment",
+   "ru": "Платёж по ипотеке / месяц"
+  },
+  {
+   "k": "data:DICT/cashflow",
+   "page": "invest",
+   "en": "Net annual cash flow",
+   "ru": "Чистый годовой денежный поток"
+  },
+  {
+   "k": "data:DICT/loan",
+   "page": "invest",
+   "en": "Loan principal",
+   "ru": "Сумма кредита"
+  },
+  {
+   "k": "data:DICT/fiveYear",
+   "page": "invest",
+   "en": "Value after 5 years",
+   "ru": "Стоимость через 5 лет"
+  },
+  {
+   "k": "data:DICT/equity",
+   "page": "invest",
+   "en": "Equity after 5 years",
+   "ru": "Капитал через 5 лет"
+  },
+  {
+   "k": "data:DICT/auraAssumptions",
+   "page": "invest",
+   "en": "Illustrative fixed-rate annuity model. 20% rental operating costs; taxes, closing costs and vacancy are excluded. Growth is hypothetical and not guaranteed.",
+   "ru": "Модель аннуитетной ипотеки с фиксированной ставкой. Расходы на аренду — 20%; налоги, расходы на сделку и простой не учтены. Рост стоимости условный и не гарантирован."
+  },
+  {
+   "k": "data:DICT/fullCalc",
+   "page": "home",
+   "en": "Open full simulator ↗",
+   "ru": "Полный калькулятор ↗"
+  },
+  {
+   "k": "data:DICT/rooms",
+   "page": "detail",
+   "en": "A space for every moment.",
+   "ru": "Пространство для каждого момента."
+  },
+  {
+   "k": "data:DICT/zoneNote",
+   "page": "detail",
+   "en": "Concept floorplan. Select a room to see its net area; the remaining area includes circulation, bathrooms and storage.",
+   "ru": "Концептуальная схема. Выберите комнату для точного метража; оставшаяся площадь включает коридоры, санузлы и хранение."
+  },
+  {
+   "k": "data:DICT/viewDay",
+   "page": "detail",
+   "en": "Daylight",
+   "ru": "Дневной вид"
+  },
+  {
+   "k": "data:DICT/viewSunset",
+   "page": "detail",
+   "en": "Golden hour",
+   "ru": "Закат"
+  },
+  {
+   "k": "data:DICT/viewNight",
+   "page": "detail",
+   "en": "City lights",
+   "ru": "Огни города"
+  },
+  {
+   "k": "data:DICT/catalogIntro",
+   "page": "catalog",
+   "en": "Exceptional addresses. Thoughtful details. Find the space that feels entirely yours.",
+   "ru": "Исключительные адреса. Продуманные детали. Найдите пространство, которое станет вашим."
+  },
+  {
+   "k": "data:DICT/countSearch",
+   "page": "home",
+   "en": "Search residences",
+   "ru": "Найти резиденции"
+  },
+  {
+   "k": "data:DICT/reset",
+   "page": "catalog",
+   "en": "Reset filters",
+   "ru": "Сбросить фильтры"
+  },
+  {
+   "k": "data:DICT/available",
+   "page": "detail",
+   "en": "Available for private presentation",
+   "ru": "Доступно для приватного показа"
+  }
+ ],
+ "content": {},
+ "photos": [
+  "data:FALLBACK"
+ ],
+ "colors": [
+  {
+   "var": "--bg",
+   "value": "#FAF8F5"
+  },
+  {
+   "var": "--ink",
+   "value": "#122332"
+  },
+  {
+   "var": "--muted",
+   "value": "#586875"
+  },
+  {
+   "var": "--accent",
+   "value": "#E85D4A"
+  },
+  {
+   "var": "--blue",
+   "value": "#1D63DC"
+  },
+  {
+   "var": "--line",
+   "value": "#DCE2E3"
+  }
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "en": "Home",
+   "ru": "Главная"
+  },
+  {
+   "id": "catalog",
+   "en": "Properties",
+   "ru": "Объекты"
+  },
+  {
+   "id": "detail",
+   "en": "Private collection",
+   "ru": "Частная коллекция"
+  },
+  {
+   "id": "invest",
+   "en": "Investment",
+   "ru": "Инвестиции"
+  },
+  {
+   "id": "booking",
+   "en": "Private tours",
+   "ru": "Приватные туры"
+  }
+ ]
+}
