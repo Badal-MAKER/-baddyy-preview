@@ -149,6 +149,8 @@ export function makeMainPortRenderer(
       emit && edits!.css ? el('style', {}, [trusted(edits!.css)]) : null,
       emit ? el('script', {}, [trusted(edits!.script)]) : null,
       isPreview && inlineSvgSprite ? el('div', { style: 'display:none', 'aria-hidden': 'true' }, [trusted(inlineSvgSprite)]) : null,
+      // a page note that only describes the preview's local demo flow ([data-local-note]) is hidden on a bound form
+      leads.bound ? el('style', {}, [trusted('form[data-lead] [data-local-note]{display:none!important}')]) : null,
       leads.bound ? el('script', {}, [trusted(leadClient)]) : null,
       trusted(resolve(leads.body)),
       emit ? el('script', {}, [trusted(edits!.bridge)]) : null,

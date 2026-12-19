@@ -18,6 +18,17 @@ const form = (id: string, match: string, submit: [string, string], success: [str
   id, match, build: (L) => ({ id, endpoint: '', notifyEmail: '', submitLabel: L(...submit), successMessage: L(...success), fields: fields(L) }),
 });
 
+/** Estates engine (aura-skyline, solaris-riviera): viewing request from the booking page. */
+const viewing = (id: string) => form(id, 'id="booking-form"', ['Send viewing request', 'Отправить заявку на просмотр'], ['Your viewing request has been sent.', 'Заявка на просмотр отправлена.'], (L) => [
+  { name: 'lot', type: 'text', label: L('Residence code', 'Код объекта'), required: true, maxLength: 60 },
+  { name: 'residence', type: 'text', label: L('Residence', 'Объект'), required: false, maxLength: 160 },
+  { name: 'name', type: 'text', label: L('Name', 'Имя'), required: true, maxLength: 100 },
+  { name: 'email', type: 'email', label: L('Email', 'Email'), required: true, maxLength: 200 },
+  { name: 'date', type: 'date', label: L('Viewing date', 'Дата просмотра'), required: true, maxLength: 10 },
+  { name: 'format', type: 'text', label: L('Format', 'Формат'), required: false, maxLength: 60 },
+  { name: 'consent', type: 'checkbox', label: L('Consent to be contacted', 'Согласие на связь'), required: true, maxLength: 10 },
+]);
+
 export const MAIN_PORT_FORMS: Partial<Record<MainPortId, readonly MainPortForm[]>> = {
   'valmont-palace': [
     form('valmont-booking', 'id="bookForm"', ['Request reservation', 'Запросить бронирование'], ['Your request has been sent.', 'Заявка отправлена.'], (L) => [
@@ -32,6 +43,13 @@ export const MAIN_PORT_FORMS: Partial<Record<MainPortId, readonly MainPortForm[]
     form('valmont-newsletter', 'id="newsForm"', ['Subscribe', 'Подписаться'], ['Your request has been sent.', 'Заявка отправлена.'], (L) => [
       { name: 'email', type: 'email', label: L('Email', 'Email'), required: true, maxLength: 160 },
     ]),
+  ],  'aura-skyline': [
+    // The booking page is rendered by the page script: the binding is added to the <form> of its template literal.
+    viewing('aura-viewing'),
+  ],
+  'solaris-riviera': [
+    // The booking page is rendered by the page script: the binding is added to the <form> of its template literal.
+    viewing('solaris-viewing'),
   ],
 };
 

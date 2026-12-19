@@ -33,6 +33,7 @@ type Page = {
   content(): Promise<string>;
   url(): string;
   textContent(s: string): Promise<string | null>;
+  isVisible(s: string): Promise<boolean>;
   $$eval<T>(s: string, f: (els: HTMLButtonElement[]) => T): Promise<T>;
 };
 type Browser = { newPage(): Promise<Page>; close(): Promise<void> };
@@ -258,6 +259,40 @@ const CASES: Case[] = [
       await page.waitForSelector('#newsMsg:has-text("Your request has been sent.")');
     },
     csv: ['valmont-newsletter', 'alps@example.com'],
+  },
+  {
+    // main-port estates engine: the booking page is rendered by the page script; the viewing request goes to /admin.
+    id: 'aura-skyline', form: 'aura-viewing', path: '/#booking',
+    send: async (page) => {
+      const date = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10);
+      await page.waitForSelector('#booking-form');
+      // the preview-only note (requests are saved locally) is hidden on the published site
+      if (await page.isVisible('#booking-form [data-local-note]')) throw new Error('local demo note is visible');
+      await page.fill('#booking-form [name=name]', 'Ada Aura');
+      await page.fill('#booking-form [name=email]', 'ada.aura@example.com');
+      await page.fill('#booking-form [name=date]', date);
+      await page.click('#booking-form [name=consent]');
+      await page.click('#booking-form button[type=submit]');
+      await page.waitForSelector('#confirmation:has-text("Your viewing request has been sent.")');
+    },
+    csv: ['aura-viewing', 'Ada Aura', 'ada.aura@example.com', 'yes'],
+  },
+  {
+    // main-port estates engine: the booking page is rendered by the page script; the viewing request goes to /admin.
+    id: 'solaris-riviera', form: 'solaris-viewing', path: '/#booking',
+    send: async (page) => {
+      const date = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10);
+      await page.waitForSelector('#booking-form');
+      // the preview-only note (requests are saved locally) is hidden on the published site
+      if (await page.isVisible('#booking-form [data-local-note]')) throw new Error('local demo note is visible');
+      await page.fill('#booking-form [name=name]', 'Sol Riva');
+      await page.fill('#booking-form [name=email]', 'sol@example.com');
+      await page.fill('#booking-form [name=date]', date);
+      await page.click('#booking-form [name=consent]');
+      await page.click('#booking-form button[type=submit]');
+      await page.waitForSelector('#confirmation:has-text("Your viewing request has been sent.")');
+    },
+    csv: ['solaris-viewing', 'Sol Riva', 'sol@example.com', 'yes'],
   },
   {
     // The checkout form (address card) sends the whole basket; the overlay opens only after the lead is stored.

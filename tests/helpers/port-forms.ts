@@ -12,3 +12,12 @@ export function withoutPortForms<T extends { forms: { id: string }[] }>(id: stri
   if (site.forms.map((f) => f.id).join() !== mapped.map((f) => f.id).join()) throw new Error(`${id}: site.forms ≠ MAIN_PORT_FORMS`);
   return { ...site, forms: [] };
 }
+
+// aura-skyline / solaris-riviera: the page script got a live branch for the bound booking form, and the preview-only
+// note a data-local-note marker. Both are taken back out before hashing, so the digests pinned before the forms step
+// still hold; `undone` counts the changes found (2 per page document).
+const LIVE_BRANCH = /if\(form\.dataset\.lead&&typeof window\.siteLead==='function'\)\{const btn=form\.querySelector\('button\[type=submit\]'\),out=\$\('#confirmation'\)[\s\S]*?\.then\(\(\)=>\{btn\.disabled=false;\}\);return;\}/g;
+export function undoPortFormScript(id: string, content: string | Uint8Array, count: { undone: number }): string | Uint8Array {
+  if (!['aura-skyline', 'solaris-riviera'].includes(id) || typeof content !== 'string') return content;
+  return content.replace(LIVE_BRANCH, () => { count.undone++; return ''; }).replaceAll(' data-local-note', () => { count.undone++; return ''; });
+}
