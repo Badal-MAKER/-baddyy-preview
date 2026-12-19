@@ -88,11 +88,11 @@ const EDIT_TOKEN = 'WbCapabilityCheck7319';
 const PHOTO_TOKEN = 'wbcapabilityphoto7319';
 const THEME_TOKEN = '#13a5c7';
 
-function sectionsOf(site: Site): Section[] {
+export function sectionsOf(site: Site): Section[] {
   return [...site.pages.flatMap((p) => p.sections), site.layout.header, site.layout.footer].filter((s): s is Section => !!s);
 }
 
-function mapSection(site: Site, id: string, change: (s: Section) => Section): Site {
+export function mapSection(site: Site, id: string, change: (s: Section) => Section): Site {
   const one = (s: Section | null) => (s && s.id === id ? change(s) : s);
   return {
     ...site,
@@ -101,15 +101,15 @@ function mapSection(site: Site, id: string, change: (s: Section) => Section): Si
   };
 }
 
-function renderAll(site: Site, target: 'preview' | 'html' | 'php', editable = false, locale = site.meta.defaultLocale): string {
+export function renderAll(site: Site, target: 'preview' | 'html' | 'php', editable = false, locale = site.meta.defaultLocale): string {
   return site.pages.map((page) => renderDocument(site, page, { target, locale, editable })).join('\n');
 }
 
-const fieldsFor = (s: Section) => (SECTIONS[s.type as SectionType]?.fields ?? []).filter((f) => f.variants?.includes(s.variant));
+export const fieldsFor = (s: Section) => (SECTIONS[s.type as SectionType]?.fields ?? []).filter((f) => f.variants?.includes(s.variant));
 const isBound = (s: Section) => !!BOUND_VARIANTS[s.type as SectionType]?.has(s.variant);
 
 /** The editor markers the preview renders: `data-wb-field="<section>|<path>"`, split into text and image markers. */
-function editorMarkers(site: Site) {
+export function editorMarkers(site: Site) {
   const html = renderAll(site, 'preview', true);
   const all = [...html.matchAll(/<([a-z0-9]+)\b[^>]*?\sdata-wb-field="([^"|]+)\|([^"]+)"/gi)].map((m) => ({ tag: m[1]!.toLowerCase(), section: m[2]!, path: m[3]! }));
   return { text: all.filter((m) => m.tag !== 'img'), image: all.filter((m) => m.tag === 'img') };
