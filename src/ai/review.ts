@@ -104,3 +104,14 @@ export function patchLabel(site: Site, path: string): string {
   }
   return path.replace(/^layout\.(header|footer)\.props\./, '$1 · ');
 }
+
+const LINKISH = /\b(?:https?:\/\/|www\.)[^\s"'<>]+|\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\b[a-z0-9-]+\.(?:com|net|org|io|ru|xyz|top|app|link|info|biz|online|site|shop|ly|me|co)\b(?:\/[^\s"'<>]*)?|<\s*\/?\s*[a-z][^>]*>|javascript:/gi;
+
+/**
+ * Stage 6.3 — what a patch adds that a text-only rewrite should not: links, email addresses, domains or markup that the
+ * text did not have before. Such a patch is the typical result of an injected instruction; the review leaves it unticked.
+ */
+export function patchWarnings(p: TextPatch): string[] {
+  const had = new Set((p.before.match(LINKISH) ?? []).map((x) => x.toLowerCase()));
+  return [...new Set((p.after.match(LINKISH) ?? []).filter((x) => !had.has(x.toLowerCase())))];
+}
