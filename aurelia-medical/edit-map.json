@@ -1,0 +1,43 @@
+{
+  "template": "aurelia-medical",
+  "sections": [
+    {
+      "id": "home",
+      "label": "Home",
+      "route": "#/home"
+    },
+    {
+      "id": "conditions",
+      "label": "Conditions",
+      "route": "#/conditions"
+    },
+    {
+      "id": "specialists",
+      "label": "Specialists",
+      "route": "#/specialists"
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "route": "#/research"
+    },
+    {
+      "id": "locations",
+      "label": "Campuses",
+      "route": "#/locations"
+    },
+    {
+      "id": "appointment",
+      "label": "Appointment",
+      "route": "#/appointment"
+    }
+  ],
+  "editableImages": [
+    "images/hero.webp",
+    "images/campus-zurich.webp",
+    "images/care-team.webp",
+    "images/diagnostics.webp",
+    "images/global-desk.webp",
+    "images/research-lab.webp"
+  ]
+}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import * as core from '../assets/build-DHDGr8E3.js';
+import * as core from '../assets/compat/build.js';
 import {l as leadClient} from '../assets/lead-client-C2lMs7fM.js';
 const moduleUrl=new URL('../assets/soiree/register.js',import.meta.url);
 let source=await fs.readFile(moduleUrl,'utf8');

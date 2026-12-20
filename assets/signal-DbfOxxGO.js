@@ -1,0 +1,1 @@
+import{r as o}from"./catalogue-series-CUKWgaXR.js";import"./vendor-zod-BacIF-hl.js";const t=await Promise.all([new URL("photos/b938765245f69699.webp",import.meta.url).href].map(o)),p={width:1050,height:788,source:"https://www.pexels.com/photo/13230484/",base64:t[0]};export{p as __default};

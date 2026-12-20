@@ -24,6 +24,7 @@ Disallow: /mono-volt/
 Disallow: /azulejo-mar/
 Disallow: /koji/
 Disallow: /arcline/
+Disallow: /aurelia-medical/
 Disallow: /vibe-cart/
 Disallow: /chroma-live/
 Disallow: /lumin-dental/

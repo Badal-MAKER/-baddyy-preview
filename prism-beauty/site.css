@@ -1,4 +1,5 @@
 html,body{margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .prism-beauty{--pb-ink:#14151d;--pb-paper:#fff;--pb-action:#43dedd;--pb-lilac:#eadcff;--pb-border:#e0dfea;--pb-gradient:linear-gradient(100deg,#b2eeff,#d8c9ff 57%,#ffb7d9);font:16px/1.5 system-ui,sans-serif;color:var(--pb-ink);background:var(--pb-paper);text-align:start;overflow-wrap:anywhere}
 .prism-beauty *{box-sizing:border-box}.prism-beauty [hidden]{display:none!important}.prism-beauty a{color:inherit;text-underline-offset:4px}.prism-beauty button,.prism-beauty input,.prism-beauty select{font:inherit;color:inherit}.prism-beauty :focus-visible{outline:3px solid #5b2ec1;outline-offset:3px}
@@ -56,5 +57,3 @@ html,body{margin:0}
  .prism-beauty .pb-home-listing .pb-grid,.prism-beauty .pb-home-listing [data-pb-empty]{grid-column:1/-1}
  .prism-beauty .pb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.prism-beauty .pb-card-image .pb-photo{aspect-ratio:1.2}.prism-beauty .pb-card-copy{padding:.5rem}.prism-beauty .pb-tag{left:.35rem;top:.37rem}.prism-beauty .pb-card-actions .pb-primary{font-size:.75rem;padding:.35rem}.prism-beauty .pb-card-actions button{padding:.35rem;min-width:34px}
 }
-
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

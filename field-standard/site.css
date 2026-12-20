@@ -1,4 +1,5 @@
 html,body{margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .field-standard{--fs-ink:#111214;--fs-blue:#1742f5;--fs-line:#d9dce2;--fs-tile:#f2f1ef;background:#fff;color:var(--fs-ink);min-height:100vh;font:400 16px/1.5 system-ui,sans-serif;isolation:isolate}
 .field-standard *{box-sizing:border-box}.field-standard [hidden]{display:none!important}.field-standard :focus-visible{outline:3px solid #1742f5;outline-offset:3px}
@@ -41,4 +42,3 @@ html,body{margin:0}
  .fs-filter-drawer[open] summary::after{content:' · Close'}.fs-filters{grid-template-columns:1fr;padding:10px 14px}
 }
 @media(max-width:390px){.fs-tools{gap:6px}.field-standard .fs-logo{font-size:.88rem}.fs-header{gap:6px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
