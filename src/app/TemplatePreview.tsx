@@ -74,6 +74,9 @@ export function TemplateDemo(props: DemoProps) {
     const id = props.tpl.id;
     (props.tpl.preparePreview ? props.tpl.preparePreview() : ensurePhotos(id)).then(() => { if (live) setStatus({ id, ok: true }); }, () => { if (live) setStatus({ id, ok: false }); });
     return () => { live = false; };
+    // Keyed by the template id on purpose: a parent may pass a new object for the same template on every render,
+    // and photos must load once per template, not once per render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.tpl.id]);
   const failed = status?.id === props.tpl.id && !status.ok;
   if (status?.id === props.tpl.id && status.ok) return <DemoView {...props} />;
