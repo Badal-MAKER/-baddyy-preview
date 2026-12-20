@@ -344,7 +344,7 @@ function HomeShelf({ runtime, jsx, route, templates, niches, counts, lang }) {
   ]});
 }
 
-export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, projects, openProject, createProject, Demo }) {
+export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, projects, openProject, createProject, Demo, projectLimit }) {
   const { jsx: h, jsxs: hs, Fragment } = jsx;
   const t = (ru, en) => lang === 'ru' ? ru : en;
   const validNiche = niches.some(({id}) => id === route.niche) ? route.niche : '';
@@ -368,6 +368,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
 
   const [selectedTemplate, selectTemplate] = runtime.useState(null);
   const [creating, setCreating] = runtime.useState(false);
+  const [carry, setCarry] = runtime.useState({ from: '', palette: false });
   const inProgress = runtime.useRef(false);
   const useTemplate = template => selectTemplate(template);
   const selectMode = async mode => {
@@ -375,12 +376,13 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
     inProgress.current = true;
     setCreating(true);
     try {
-      if (await createProject(selectedTemplate.id)) {
+      if (await createProject(selectedTemplate.id, carry.from ? carry : undefined)) {
         await applyWorkspaceMode(mode);
         route.finishCreation();
       }
     } finally {
       selectTemplate(null);
+      setCarry({ from: '', palette: false });
       inProgress.current = false;
       setCreating(false);
     }
@@ -492,6 +494,7 @@ export function BaddyyCatalogue({ runtime, jsx, route, templates, niches, lang, 
     }:ESTATES[route.demo.id]?{id:lang==='ru'?route.demo.id+'/ru':route.demo.id,name:route.demo.name.en,pages:[['',t(ESTATES[route.demo.id].summary[1],ESTATES[route.demo.id].summary[0])]]}:route.demo.id==='botanical-alchemy'?{id:'botanical-alchemy',name:'BOTANICAL ALCHEMY',pages:[['',t('Ботаническая гастрономия: изображения высокого разрешения, сенсорный каталог, вращаемая фотокомпозиция, корзина с промокодом SENSORY10 и локальный демо-заказ.','Botanical gastronomy: high-resolution imagery, sensory catalog, rotating photographic composition, SENSORY10 cart and local demo checkout.')]]}:route.demo.id==='vibe-cart'?{id:'vibe-cart',name:'VIBE CART',pages:[['',t("Кроссовки и уличная одежда: витрина, каталог, карточка 360°, лукбук, корзина и оформление заказа в одном файле.","Sneakers & streetwear: storefront, shop, 360\u00b0 product page, lookbook, cart and checkout in a single file.")]]}:route.demo.id==='neo-labs'?{id:'neo-labs',name:'NEO / LABS',pages:[['',t("Техника в прозрачных корпусах: витрина, каталог-матрица, карточка с послойной схемой, корзина и оформление заказа в одном файле.","Transparent-chassis tech: storefront, spec-matrix catalogue, exploded product view, cart and checkout in a single file.")]]}:route.demo.id==='archive-objects'?{id:'archive-objects',name:'ARCHIVE OBJECTS',pages:[['',t('Дизайнерские предметы и ассамбляжи: интерактивная композиция с точками, каталог, карточка с конструктором набора, журнал, корзина и оформление заказа в одном файле.','Design objects & assemblages: interactive hotspot totem, shop, product page with bundle builder, journal, cart and checkout in a single file.')]]}:route.demo.id==='aether-peak'?{id:'aether-peak',name:'AETHER PEAK',pages:[['',t('Техническая альпийская и лыжная экипировка: витрина, каталог, корзина и оформление заказа в одном файле.','Technical alpine & ski outerwear: storefront, catalogue, cart and checkout in a single file.')]]}:route.demo.id==='forgefield'?{id:lang==='ru'?'forgefield/ru':'forgefield',name:'FORGEFIELD',pages:forgefieldPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='prism-beauty'?{id:lang==='ru'?'prism-beauty/ru':'prism-beauty',name:'PRISM BEAUTY',actions:Object.fromEntries(Object.entries(prismActions).map(([view,[en,ru]])=>[view,t(ru,en)])),pages:prismPages.map(([slug,en,ru,desc,descRu,view])=>[slug,t(ru,en),t(descRu,desc),view])}:route.demo.id==='sprint'?{id:lang==='ru'?'sprint/ru':'sprint',name:'SPRINT',pages:sprintPages.map(([slug,en,ru,desc,descRu])=>[slug,t(ru,en),t(descRu,desc)])}:route.demo.id==='object-mobile'?{pages:lang==='ru'?objectPages.map(([slug,title,description,...rest])=>[slug,objectRu(title),objectRu(description),...rest]):objectPages,id:lang==='ru'?'object-mobile/ru':'object-mobile',name:'OBJECT MOBILE'}:undefined,tpl:route.demo, initialPage:route.demoPage, onClose:route.closeDemo, tip:tip && t(tip[2],tip[3]),
       onUse:() => useTemplate(route.demo)}, route.demo.id),
     selectedTemplate && h(WorkspaceMode, {runtime, jsx, template:selectedTemplate, lang, busy:creating,
-      onClose:() => selectTemplate(null), onChoose:selectMode}, selectedTemplate.id)
+      projects, carry, onCarry:setCarry, projectLimit,
+      onClose:() => { selectTemplate(null); setCarry({ from: '', palette: false }); }, onChoose:selectMode}, selectedTemplate.id)
   ]});
 }

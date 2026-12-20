@@ -10,7 +10,7 @@ export async function applyWorkspaceMode(mode) {
   return true;
 }
 
-export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose, busy }) {
+export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose, busy, projects = [], carry = { from: '', palette: false }, onCarry, projectLimit = Infinity }) {
   const { jsx: h, jsxs: hs } = jsx;
   const ref = runtime.useRef(null);
   const t = (ru, en) => lang === 'ru' ? ru : en;
@@ -63,6 +63,23 @@ export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose,
         'Этот шаблон пока доступен в режиме интерактивного демо (просмотр и экспорт). Визуальное редактирование текстов, фото и цветов для него скоро появится — для полной настройки сейчас выберите любой шаблон без метки «только просмотр».',
         'This template is currently an interactive preview showcase (view & export only). Visual editing for texts, photos and colours is coming soon — for full visual editing right now, pick any template without the “preview only” label.'
       )}),
+      // Stage 4 — Universal Business Data: take the company core of an existing project (the source is not changed).
+      projects.length > 0 && onCarry && hs('fieldset',{className:'baddyy-workspace-carry',children:[
+        h('legend',{children:t('Данные компании','Company data')}),
+        hs('label',{className:'baddyy-workspace-carry-row',children:[
+          h('span',{children:t('Взять из проекта','Take from project')}),
+          hs('select',{value:carry.from,disabled:busy,onChange:event=>onCarry({from:event.target.value,palette:event.target.value?carry.palette:false}),children:[
+            h('option',{value:'',children:t('Не переносить — демо-данные шаблона','Do not carry — the template’s demo data')},''),
+            ...projects.map(project=>h('option',{value:project.id,children:project.name},project.id))
+          ]})
+        ]}),
+        hs('label',{className:'baddyy-workspace-carry-check',children:[
+          h('input',{type:'checkbox',checked:!!carry.palette,disabled:busy||!carry.from,onChange:event=>onCarry({...carry,palette:event.target.checked})}),
+          h('span',{children:t('Перенести и палитру (контраст проверяется автоматически)','Also carry the palette (contrast is checked automatically)')})
+        ]}),
+        projects.length >= projectLimit && h('p',{role:'note',className:'baddyy-workspace-carry-limit',children:t(`Перенос создаёт новый проект, а на вашем тарифе их ${projectLimit}: сначала освободите место или смените тариф. Исходный проект при этом не меняется.`,`The transfer creates a new project and your plan allows ${projectLimit}: free a slot or upgrade first. The source project is not changed.`)}),
+        h('p',{children:t('Переносятся название, контакты, логотип, соцсети, настройки заявок, аналитика, домен и /admin. Тексты, фото и страницы — от нового шаблона. Исходный проект не меняется: создаётся новый.','Carries the name, contacts, logo, social profiles, request settings, analytics, domain and /admin. Texts, photos and pages come from the new template. The source project is not changed: a new one is created.')})
+      ]}),
       hs('div',{className:'baddyy-workspace-mode-grid',children:[card(false),card(true)]}),
       h('p',{className:'baddyy-workspace-note',children:t('Режим можно сменить в любой момент переключателем «Простой старт / Гибкая настройка» в верхней панели редактора. Проект при этом не меняется.','You can switch at any time with the Simple start / Flexible editing switch at the top of the editor. Your project stays the same.')})
     ]});
