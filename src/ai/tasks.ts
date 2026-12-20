@@ -6,15 +6,18 @@ import {
   addLocale, Collection, createSection, getPath, isObj, lFactory, mapTexts, parseSite, SECTIONS, SECTION_TYPES, setPath,
   smartTruncate, slugify, t, templateById, TEMPLATES, touch, uid, uniqueSlug, type FieldDef, type LText, type Page, type Section, type SectionType, type Site,
 } from '../core';
-import type { AiClient, ChatMessage } from './client';
+import { AiError, type AiClient, type ChatMessage } from './client';
 import { extractJson } from './json';
 import { ensurePhotos } from '../catalogue/photo-loader';
 
 const SYSTEM = 'You are the built-in assistant of "Baddy site builder", a professional website studio. You write like a senior copywriter and SEO specialist: concrete, factual, no clichés, no exaggerated claims, no emojis. Always answer with a single valid JSON value and nothing else.';
 
-async function askJson(ai: AiClient, prompt: string, signal?: AbortSignal): Promise<unknown> {
+/** Answer limits per task (tokens): enough for the JSON each task expects, never an open-ended bill. */
+const TOKENS = { brief: 8192, texts: 2048, translate: 4096, seo: 512, alt: 2048, schema: 2048 } as const;
+
+async function askJson(ai: AiClient, prompt: string, signal: AbortSignal | undefined, maxTokens: number): Promise<unknown> {
   const messages: ChatMessage[] = [{ role: 'system', content: SYSTEM }, { role: 'user', content: prompt }];
-  const out = await ai.chat(messages, { json: true, signal });
+  const out = await ai.chat(messages, { json: true, signal, maxTokens });
   return extractJson(out);
 }
 
@@ -52,7 +55,7 @@ export function briefPrompt(brief: string, locale: string): string {
 
 /** Build a complete, valid site from a free-text description. */
 export async function generateSiteFromBrief(ai: AiClient, brief: string, opts: BriefOptions): Promise<Site> {
-  const raw = await askJson(ai, briefPrompt(brief, opts.locale), opts.signal);
+  const raw = await askJson(ai, briefPrompt(brief, opts.locale), opts.signal, TOKENS.brief);
   // Фото шаблона загружаются по требованию (photo-loader): до синхронной сборки шаблона.
   await ensurePhotos(isObj(raw) && typeof raw.templateId === 'string' ? raw.templateId : undefined);
   return siteFromOutline(raw, opts.locales?.length ? opts.locales : [opts.locale]);
@@ -123,28 +126,44 @@ export async function generateSectionTexts(ai: AiClient, site: Site, section: Se
   const textFields = meta.fields.filter((f) => f.kind === 'text' || f.kind === 'textarea' || f.kind === 'list' || f.kind === 'link');
   const current = JSON.stringify(section.props).slice(0, 3000);
   const prompt = `Website: "${site.meta.name}". Section type: ${section.type} (${meta.label.en}).\nCurrent content (JSON): ${current}\nTask: rewrite the texts in ${langName(locale)}${instruction ? `, following: "${instruction.slice(0, 500)}"` : ''}.\nReturn JSON with only these keys: ${textFields.map((f) => `${f.key}${f.max ? ` (≤${f.max} chars)` : ''}`).join(', ')}. Keep list lengths; plain strings, no markup.`;
-  const raw = await askJson(ai, prompt, signal);
+  const raw = await askJson(ai, prompt, signal, TOKENS.texts);
   return mergeLocale(section.props, propsFromAi(section.type, isObj(raw) ? raw : {}, locale), locale);
 }
 
 // ------------------------------------------------------------------ translation
 
-/** Translate every text of the site from `from` into `to` in batches; adds the locale if needed. */
-export async function translateSite(ai: AiClient, site: Site, from: string, to: string, opts: { signal?: AbortSignal; onProgress?: (done: number, total: number) => void; batch?: number } = {}): Promise<Site> {
-  let s = addLocale(site, to);
+/** Most requests one translation may make; a bigger site is translated page by page or with a larger batch. */
+export const MAX_TRANSLATION_REQUESTS = 80;
+
+function translationEntries(site: Site, from: string): { path: string; text: string }[] {
   const entries: { path: string; text: string }[] = [];
-  mapTexts(s, (lt, path) => {
+  mapTexts(site, (lt, path) => {
     const src = lt[from];
     if (src && src.trim()) entries.push({ path, text: src });
     return lt;
   });
+  return entries;
+}
+
+/** What a translation will cost before it starts: texts, requests and characters sent. */
+export function translationPlan(site: Site, from: string, batch = 30): { texts: number; requests: number; chars: number } {
+  const entries = translationEntries(site, from);
+  return { texts: entries.length, requests: Math.ceil(entries.length / batch), chars: entries.reduce((n, e) => n + e.text.length, 0) };
+}
+
+/** Translate every text of the site from `from` into `to` in batches; adds the locale if needed. */
+export async function translateSite(ai: AiClient, site: Site, from: string, to: string, opts: { signal?: AbortSignal; onProgress?: (done: number, total: number) => void; batch?: number } = {}): Promise<Site> {
+  let s = addLocale(site, to);
   const batch = opts.batch ?? 30;
+  const plan = translationPlan(s, from, batch);
+  if (plan.requests > MAX_TRANSLATION_REQUESTS) throw new AiError('too_large', `${plan.requests} requests > ${MAX_TRANSLATION_REQUESTS}`);
+  const entries = translationEntries(s, from);
   const result = new Map<string, string>();
   for (let i = 0; i < entries.length; i += batch) {
     const chunk = entries.slice(i, i + batch);
     const input = Object.fromEntries(chunk.map((e, j) => [String(j), e.text]));
     const prompt = `Translate the JSON values from ${langName(from)} into ${langName(to)} as a professional native translator for a business website: idiomatic, industry-correct terminology, not literal; keep numbers, units, brand names, URLs and line breaks. Return a JSON object with the same keys.\n${JSON.stringify(input)}`;
-    const raw = await askJson(ai, prompt, opts.signal);
+    const raw = await askJson(ai, prompt, opts.signal, TOKENS.translate);
     if (isObj(raw)) chunk.forEach((e, j) => { const v = raw[String(j)]; if (typeof v === 'string' && v.trim()) result.set(e.path, v); });
     opts.onProgress?.(Math.min(i + batch, entries.length), entries.length);
   }
@@ -157,7 +176,7 @@ export async function translateSite(ai: AiClient, site: Site, from: string, to: 
 export async function generateSeoMeta(ai: AiClient, site: Site, page: Page, locale: string, signal?: AbortSignal): Promise<{ title: string; description: string }> {
   const headings = page.sections.map((s) => t(s.props.heading as LText, locale)).filter(Boolean).slice(0, 8);
   const prompt = `Write Google-friendly metadata in ${langName(locale)} for the page "${page.slug || 'home'}" of "${site.meta.name}". Headings on the page: ${JSON.stringify(headings)}. Return {"title": 30-60 characters, unique, brand at the end if it fits, "description": 120-155 characters, concrete benefit + call to action}.`;
-  const raw = await askJson(ai, prompt, signal);
+  const raw = await askJson(ai, prompt, signal, TOKENS.seo);
   const o = isObj(raw) ? raw : {};
   return { title: str(o.title, 60) || t(page.title, locale), description: str(o.description, 160) || t(page.description, locale) };
 }
@@ -190,7 +209,7 @@ export async function generateAltTexts(ai: AiClient, site: Site, locale: string,
   if (!refs.length) return site;
   const input = Object.fromEntries(refs.map((r, i) => [String(i), `${r.context} · file: ${r.src.split('/').pop()}`]));
   const prompt = `Write concise, descriptive alt texts (5-12 words, ${langName(locale)}, no "image of") for website images of "${site.meta.name}". Context per image: ${JSON.stringify(input)}. Return a JSON object with the same keys.`;
-  const raw = await askJson(ai, prompt, signal);
+  const raw = await askJson(ai, prompt, signal, TOKENS.alt);
   let s = site;
   refs.forEach((r, i) => {
     const v = isObj(raw) ? raw[String(i)] : undefined;
@@ -212,7 +231,7 @@ function applyToSection(site: Site, id: string, fn: (s: Section) => Section): Si
 export async function generateAdminSchema(ai: AiClient, site: Site, brief: string, signal?: AbortSignal): Promise<Collection[]> {
   const locale = site.meta.defaultLocale;
   const prompt = `For the website "${site.meta.name}" (${brief.slice(0, 1000)}), propose the content collections an editor needs in the admin panel. Return {"collections":[{"id":"lowercase-id","label":"name in ${langName(locale)}","kind":"posts"|"products"|"generic","fields":[{"key":"camelCase","label":"...","type":"text"|"richtext"|"number"|"image"|"date"|"url"|"boolean"|"select","required":bool,"localized":bool,"options":[...]}]}]}. 1-4 collections; every collection must have a "title" text field.`;
-  const raw = await askJson(ai, prompt, signal);
+  const raw = await askJson(ai, prompt, signal, TOKENS.schema);
   const list = isObj(raw) && Array.isArray(raw.collections) ? raw.collections : [];
   const out: Collection[] = [];
   for (const c of list.filter(isObj).slice(0, 6)) {

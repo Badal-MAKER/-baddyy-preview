@@ -1,7 +1,16 @@
 /**
  * OpenAI-compatible client for local AI servers (Ollama, LM Studio, llama.cpp server, vLLM).
  * Transport is injectable: Tauri uses plugin-http, Capacitor uses CapacitorHttp (both CORS-free).
+ * Fails closed: site texts never reach a non-local server the user has not agreed to, requests and answers are
+ * size-limited, and the key is never sent across a redirect.
  */
+import { aiConsentHost } from './consent';
+
+/** Upper bound of one request's text (prompt + site data); bigger jobs must be split by the caller. */
+export const MAX_INPUT_CHARS = 48_000;
+/** Default answer limit (tokens) when a task does not set its own, and the ceiling no task can exceed. */
+export const DEFAULT_MAX_TOKENS = 4096;
+export const MAX_TOKENS_CAP = 8192;
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
 export interface AiConfig {
@@ -13,6 +22,8 @@ export interface AiConfig {
   temperature?: number;
   /** Non-local server the user explicitly agreed to send site texts to (Apple 5.1.2(i)). */
   consentedHost?: string;
+  /** Answer limit in tokens (cost control); tasks may lower it. */
+  maxTokens?: number;
 }
 
 export const AI_PRESETS = [
@@ -21,7 +32,7 @@ export const AI_PRESETS = [
   { id: 'llamacpp', label: 'llama.cpp server', baseUrl: 'http://localhost:8080/v1' },
 ] as const;
 
-export type AiErrorCode = 'invalid_url' | 'offline' | 'timeout' | 'aborted' | 'unauthorized' | 'model_not_found' | 'http' | 'bad_response' | 'no_model';
+export type AiErrorCode = 'invalid_url' | 'offline' | 'timeout' | 'aborted' | 'unauthorized' | 'model_not_found' | 'http' | 'bad_response' | 'no_model' | 'consent' | 'too_large';
 
 const HINTS: Record<AiErrorCode, { ru: string; en: string }> = {
   invalid_url: { ru: 'Адрес сервера указан неверно. Пример: http://localhost:11434/v1', en: 'Invalid server address. Example: http://localhost:11434/v1' },
@@ -36,6 +47,8 @@ const HINTS: Record<AiErrorCode, { ru: string; en: string }> = {
   http: { ru: 'Сервер ИИ вернул ошибку.', en: 'The AI server returned an error.' },
   bad_response: { ru: 'Сервер вернул непонятный ответ. Убедитесь, что адрес заканчивается на /v1.', en: 'Unexpected response. Make sure the address ends with /v1.' },
   no_model: { ru: 'Не выбрана модель.', en: 'No model selected.' },
+  consent: { ru: 'Тексты сайта не отправлены: вы не разрешили отправку на этот сторонний сервер.', en: 'Site texts were not sent: you have not allowed this third-party server.' },
+  too_large: { ru: 'Слишком большой запрос к ИИ. Выберите одну секцию или страницу, либо разбейте задачу.', en: 'The AI request is too large. Choose one section or page, or split the task.' },
 };
 
 export class AiError extends Error {
@@ -83,7 +96,8 @@ export class AiClient {
     const onAbort = () => ctrl.abort();
     signal?.addEventListener('abort', onAbort);
     try {
-      return await this.fetchImpl(url, { ...init, signal: ctrl.signal });
+      // The key is sent only to the configured server: a redirect is an error, never followed with the key.
+      return await this.fetchImpl(url, { ...init, redirect: 'error', signal: ctrl.signal });
     } catch (e) {
       if (timedOut) throw new AiError('timeout', `timeout after ${timeoutMs} ms`);
       if (signal?.aborted) throw new AiError('aborted', 'aborted');
@@ -132,9 +146,14 @@ export class AiClient {
   /** Chat completion. `json: true` asks for a JSON object (retries without response_format if unsupported). */
   async chat(messages: ChatMessage[], opts: { json?: boolean; signal?: AbortSignal; maxTokens?: number } = {}): Promise<string> {
     if (!this.config.model) throw new AiError('no_model', 'no model');
+    // Site texts go out only here: a third-party server needs the user's consent first (checked again on every call).
+    const host = aiConsentHost(this.config);
+    if (host) throw new AiError('consent', `no consent for ${host}`);
+    const size = messages.reduce((n, m) => n + m.content.length, 0);
+    if (size > MAX_INPUT_CHARS) throw new AiError('too_large', `${size} characters > ${MAX_INPUT_CHARS}`);
+    const maxTokens = Math.min(opts.maxTokens ?? DEFAULT_MAX_TOKENS, this.config.maxTokens ?? MAX_TOKENS_CAP, MAX_TOKENS_CAP);
     const send = async (withFormat: boolean) => {
-      const body: Record<string, unknown> = { model: this.config.model, messages, temperature: this.config.temperature ?? 0.4, stream: false };
-      if (opts.maxTokens) body.max_tokens = opts.maxTokens;
+      const body: Record<string, unknown> = { model: this.config.model, messages, temperature: this.config.temperature ?? 0.4, stream: false, max_tokens: maxTokens };
       if (withFormat) body.response_format = { type: 'json_object' };
       return this.request(`${this.base}/chat/completions`, { method: 'POST', headers: this.headers(), body: JSON.stringify(body) }, opts.signal);
     };

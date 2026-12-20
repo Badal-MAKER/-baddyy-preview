@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FOCUS_EVENT, peekFocus, revealPath } from './focus';
 import {
-  AiClient, AiError, AI_PRESETS, generateAdminSchema, generateAltTexts, generateSectionTexts, generateSeoMeta, langName, translateSite,
+  AiClient, AiError, AI_PRESETS, generateAdminSchema, MAX_TRANSLATION_REQUESTS, translationPlan, generateAltTexts, generateSectionTexts, generateSeoMeta, langName, translateSite,
 } from '../ai';
 import { FEATURE_LABELS, PLANS } from '../billing';
 import {
@@ -29,8 +29,9 @@ import { Badge, Button, copyText, Field, Gate, Input, Section, Select, Textarea,
 const ru = () => getState().lang === 'ru';
 
 export { aiConsentHost, isLocalAiHost } from '../ai/consent';
-import { aiConsentHost, isLocalAiHost } from '../ai/consent';
+import { isLocalAiHost } from '../ai/consent';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
+import { forgetAiKey, openAi } from './ai-session';
 const T = (r: string, e: string) => (ru() ? r : e);
 
 
@@ -138,7 +139,6 @@ export function SeoPanel() {
   const site = useApp((s) => s.site)!;
   const pageId = useApp((s) => s.pageId);
   const locale = useApp((s) => s.locale);
-  const ai = useApp((s) => s.ai);
   const page = site.pages.find((p) => p.id === pageId) ?? site.pages[0]!;
   const [busy, setBusy] = useState(false);
   const [urlOpen, setUrlOpen] = useState(false);
@@ -156,7 +156,7 @@ export function SeoPanel() {
         <Gate feature="ai.basic">
           <Button size="sm" variant="secondary" disabled={busy} onClick={async () => {
             setBusy(true);
-            try { const m = await generateSeoMeta(new AiClient(ai, getState().platform!.http), site, page, locale); const cur = getState().site!; update(updatePage(cur, page.id, { title: { ...page.title, [locale]: m.title }, description: { ...page.description, [locale]: m.description } })); }
+            try { const client = await openAi(); if (!client) return; const m = await generateSeoMeta(client, site, page, locale); const cur = getState().site!; update(updatePage(cur, page.id, { title: { ...page.title, [locale]: m.title }, description: { ...page.description, [locale]: m.description } })); }
             catch (e) { toast(e instanceof AiError ? e.hint(ru() ? 'ru' : 'en') : (e as Error).message); } finally { setBusy(false); }
           }}>✨ {busy ? '…' : T('Сгенерировать ИИ', 'Generate with AI')}</Button>
         </Gate>
@@ -393,7 +393,6 @@ function SchemaEditor({ json, onApply }: { json: string; onApply: (fields: Site[
 }
 
 function AdminSchemaButton() {
-  const ai = useApp((s) => s.ai);
   const [busy, setBusy] = useState(false);
   return (
     <Gate feature="ai.advanced">
@@ -401,7 +400,9 @@ function AdminSchemaButton() {
         setBusy(true);
         try {
           const site = getState().site!;
-          const cols = await generateAdminSchema(new AiClient(ai, getState().platform!.http), site, site.meta.name);
+          const client = await openAi();
+          if (!client) return;
+          const cols = await generateAdminSchema(client, site, site.meta.name);
           const existing = new Set(site.collections.map((c) => c.id));
           update({ ...site, collections: [...site.collections, ...cols.filter((c) => !existing.has(c.id))] });
           toast(T(`Добавлено коллекций: ${cols.filter((c) => !existing.has(c.id)).length}`, `Collections added: ${cols.filter((c) => !existing.has(c.id)).length}`));
@@ -422,26 +423,26 @@ export function AiPanel() {
   const [busy, setBusy] = useState('');
   const [instruction, setInstruction] = useState('');
   const [target, setTarget] = useState('de');
-  const client = () => new AiClient(ai, getState().platform!.http);
-  const run = async (name: string, fn: () => Promise<void>) => {
-    // "check" only lists models; every other action sends your site texts to the server.
-    const host = name === 'check' ? null : aiConsentHost(ai);
-    if (host) {
-      if (!await workspaceDialog(T(`Тексты вашего сайта будут отправлены на сторонний сервер ${host} и обработаны по его условиям. Отправить?`, `Your site texts will be sent to the third-party server ${host} and processed under its terms. Send them?`))) return;
-      await saveSettings({ ai: { ...ai, consentedHost: host } });
-    }
-    setBusy(name);
-    try { await fn(); } catch (e) { setStatus({ ok: false, text: e instanceof AiError ? `${e.hint(ru() ? 'ru' : 'en')} (${e.message.slice(0, 120)})` : (e as Error).message }); } finally { setBusy(''); }
+  const [abort, setAbort] = useState<AbortController | null>(null);
+  // "check" only lists models (no site texts); every other action asks first when the server is not local.
+  const run = async (name: string, fn: (client: AiClient, signal: AbortSignal) => Promise<void>) => {
+    const client = name === 'check' ? new AiClient(getState().ai, getState().platform!.http) : await openAi();
+    if (!client) return;
+    const ctrl = new AbortController();
+    setAbort(ctrl); setBusy(name); setStatus(null);
+    try { await fn(client, ctrl.signal); } catch (e) { setStatus({ ok: false, text: e instanceof AiError ? `${e.hint(ru() ? 'ru' : 'en')} (${e.message.slice(0, 120)})` : (e as Error).message }); } finally { setBusy(''); setAbort(null); }
   };
   const section = sectionId ? findSection(site, sectionId)?.section : undefined;
   return (
     <div>
+      {abort ? <div className="sticky top-0 z-10 mb-3 flex items-center justify-between gap-2 rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-200" role="status"><span>{T('ИИ работает…', 'AI is working…')}{status?.ok ? ` ${status.text}` : ''}</span><Button size="sm" variant="secondary" data-ai-cancel onClick={() => abort.abort()}>{T('Отменить', 'Cancel')}</Button></div> : null}
       <Section title={T('Локальный ИИ-сервер', 'Local AI server')}>
         <div className="mb-3 flex flex-wrap gap-2">{AI_PRESETS.map((p) => <Button key={p.id} size="sm" variant="secondary" onClick={() => void saveSettings({ ai: { ...ai, baseUrl: p.baseUrl } })}>{p.label}</Button>)}</div>
         <Field label={T('Адрес (OpenAI-совместимый)', 'Address (OpenAI-compatible)')} hint={T('Телефон: укажите IP компьютера в Wi-Fi, например http://192.168.1.10:11434/v1', 'Phone: use the PC’s Wi-Fi IP, e.g. http://192.168.1.10:11434/v1')}>{(id) => <Input id={id} value={ai.baseUrl} onChange={(e) => void saveSettings({ ai: { ...ai, baseUrl: e.target.value } })} />}</Field>
         {!isLocalAiHost(ai.baseUrl) ? <p className="mb-3 rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-200" role="alert">{T('Этот адрес не локальный: тексты вашего сайта будут отправляться на сторонний сервер. Убедитесь, что доверяете ему и что это допускают его условия.', 'This address is not local: your site texts will be sent to a third-party server. Make sure you trust it and its terms allow this.')}</p> : null}
-        <Field label={T('API-ключ (если нужен)', 'API key (if required)')}>{(id) => <Input id={id} type="password" autoComplete="off" value={ai.apiKey ?? ''} onChange={(e) => void saveSettings({ ai: { ...ai, apiKey: e.target.value } })} />}</Field>
-        <Button size="sm" disabled={!!busy} onClick={() => run('check', async () => { const r = await client().check(); setStatus({ ok: true, text: `${r.server} · ${r.models.length} ${T('моделей', 'models')} · ${r.latencyMs} ms`, models: r.models }); if (!ai.model && r.models[0]) void saveSettings({ ai: { ...ai, model: r.models[0] } }); })}>{busy === 'check' ? '…' : T('Проверить подключение', 'Check connection')}</Button>
+        <Field label={T('API-ключ (если нужен)', 'API key (if required)')} hint={T('Хранится только на этом устройстве: не попадает в проект, экспорт и файл переноса.', 'Kept on this device only: never in the project, exports or transfer files.')}>{(id) => <Input id={id} type="password" autoComplete="off" value={ai.apiKey ?? ''} onChange={(e) => void saveSettings({ ai: { ...ai, apiKey: e.target.value } })} />}</Field>
+        {ai.apiKey || ai.consentedHost ? <Button size="sm" variant="secondary" className="mb-3" data-ai-forget onClick={() => void forgetAiKey().then(() => toast(T('Ключ и разрешения на отправку удалены с устройства', 'Key and send permissions removed from this device')))}>{T('Забыть ключ', 'Forget key')}</Button> : null}
+        <Button size="sm" disabled={!!busy} onClick={() => run('check', async (client) => { const r = await client.check(); setStatus({ ok: true, text: `${r.server} · ${r.models.length} ${T('моделей', 'models')} · ${r.latencyMs} ms`, models: r.models }); if (!ai.model && r.models[0]) void saveSettings({ ai: { ...ai, model: r.models[0] } }); })}>{busy === 'check' ? '…' : T('Проверить подключение', 'Check connection')}</Button>
         {status ? <p className={cls('mt-3 rounded-lg px-3 py-2 text-xs', status.ok ? 'bg-emerald-500/10 text-emerald-200' : 'bg-rose-500/10 text-rose-200')} role="status">{status.ok ? '● ' : '○ '}{status.text}</p> : null}
         <Field label={T('Модель', 'Model')}>{(id) => (status?.models?.length ? <Select id={id} value={ai.model} onChange={(e) => void saveSettings({ ai: { ...ai, model: e.target.value } })}>{status.models.map((m) => <option key={m}>{m}</option>)}</Select> : <Input id={id} value={ai.model} placeholder="llama3.1:8b" onChange={(e) => void saveSettings({ ai: { ...ai, model: e.target.value } })} />)}</Field>
       </Section>
@@ -450,21 +451,27 @@ export function AiPanel() {
           {section ? (
             <>
               <Field label={T('Задание (необязательно)', 'Instruction (optional)')}>{(id) => <Textarea id={id} value={instruction} onChange={(e) => setInstruction(e.target.value)} placeholder={T('Короче, деловой тон, упор на сроки…', 'Shorter, business tone, focus on lead times…')} />}</Field>
-              <Button size="sm" disabled={!!busy} onClick={() => run('texts', async () => { const props = await generateSectionTexts(client(), site, section, locale, instruction); update(updateSection(getState().site!, section.id, { props })); toast(T('Тексты обновлены — проверьте их', 'Texts updated — please review')); })}>✨ {busy === 'texts' ? '…' : T('Переписать тексты', 'Rewrite texts')}</Button>
+              <Button size="sm" disabled={!!busy} onClick={() => run('texts', async (client, signal) => { const props = await generateSectionTexts(client, site, section, locale, instruction, signal); update(updateSection(getState().site!, section.id, { props })); toast(T('Тексты обновлены — проверьте их', 'Texts updated — please review')); })}>✨ {busy === 'texts' ? '…' : T('Переписать тексты', 'Rewrite texts')}</Button>
             </>
           ) : <p className="text-xs text-slate-500">{T('Выберите секцию на холсте.', 'Select a section on the canvas.')}</p>}
-          <Button size="sm" variant="secondary" className="mt-2" disabled={!!busy} onClick={() => run('alt', async () => { update(await generateAltTexts(client(), getState().site!, locale)); toast(T('Alt-описания добавлены', 'Alt texts added')); })}>✨ {busy === 'alt' ? '…' : T('Заполнить alt у всех изображений', 'Fill alt texts for all images')}</Button>
+          <Button size="sm" variant="secondary" className="mt-2" disabled={!!busy} onClick={() => run('alt', async (client, signal) => { update(await generateAltTexts(client, getState().site!, locale, signal)); toast(T('Alt-описания добавлены', 'Alt texts added')); })}>✨ {busy === 'alt' ? '…' : T('Заполнить alt у всех изображений', 'Fill alt texts for all images')}</Button>
         </Gate>
       </Section>
       <Section title={T('Перевод всего сайта', 'Translate the whole site')}>
         <Gate feature="ai.advanced">
           <Field label={T('Язык', 'Language')}>{(id) => <Select id={id} value={target} onChange={(e) => setTarget(e.target.value)}>{['en', 'ru', 'de', 'fr', 'es', 'it', 'pt', 'tr', 'id', 'zh', 'ar', 'uk', 'kk', 'hy', 'ja', 'ko'].filter((l) => l !== site.meta.defaultLocale).map((l) => <option key={l} value={l}>{langName(l)}</option>)}</Select>}</Field>
-          <Button size="sm" disabled={!!busy} onClick={() => run('translate', async () => {
+          <Button size="sm" disabled={!!busy} onClick={async () => {
             const st = getState();
             if (!site.meta.locales.includes(target) && site.meta.locales.length >= st.ent.limits.locales) { openPaywall(); return; }
-            update(await translateSite(client(), getState().site!, site.meta.defaultLocale, target, { onProgress: (d, n) => setStatus({ ok: true, text: `${d}/${n}` }) }));
+            // Cost before the start: how many texts, requests and characters this translation sends.
+            const plan = translationPlan(st.site!, site.meta.defaultLocale);
+            if (plan.requests > MAX_TRANSLATION_REQUESTS) { setStatus({ ok: false, text: T(`Слишком большой перевод: ${plan.requests} запросов (не больше ${MAX_TRANSLATION_REQUESTS}).`, `Translation too large: ${plan.requests} requests (at most ${MAX_TRANSLATION_REQUESTS}).`) }); return; }
+            if (!await workspaceDialog(T(`Перевод отправит ${plan.texts} текстов (~${plan.chars} символов) за ${plan.requests} запросов к ИИ. Начать?`, `The translation sends ${plan.texts} texts (~${plan.chars} characters) in ${plan.requests} AI requests. Start?`))) return;
+            await run('translate', async (client, signal) => {
+            update(await translateSite(client, getState().site!, site.meta.defaultLocale, target, { signal, onProgress: (d, n) => setStatus({ ok: true, text: `${d}/${n}` }) }));
             setLocale(target); toast(T('Перевод готов — проверьте ключевые страницы', 'Translation done — review key pages'));
-          })}>✨ {busy === 'translate' ? '…' : T('Перевести', 'Translate')}</Button>
+            });
+          }}>✨ {busy === 'translate' ? '…' : T('Перевести', 'Translate')}</Button>
         </Gate>
       </Section>
     </div>
