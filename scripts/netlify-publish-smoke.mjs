@@ -46,15 +46,25 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   const requests = [];
   let deployState = 0;
+  let live = null; // the deploy the simulated site serves
   const netlifyApi = async (route) => {
     const req = route.request();
-    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' } });
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, PUT', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' } });
     const path = new URL(req.url()).pathname.replace('/api/v1', '');
     requests.push({ method: req.method(), path, auth: await req.headerValue('authorization'), type: await req.headerValue('content-type'), body: req.postDataBuffer() });
     const cors = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
     if (req.method() === 'POST' && path === '/sites') return route.fulfill({ status: 201, headers: cors, body: JSON.stringify(SITE) });
-    if (req.method() === 'GET' && path === `/sites/${SITE.id}`) return route.fulfill({ headers: cors, body: JSON.stringify(SITE) });
-    if (req.method() === 'POST' && path === `/sites/${SITE.id}/deploys`) { deployState = 0; return route.fulfill({ headers: cors, body: JSON.stringify({ id: 'dep-1', state: 'uploaded' }) }); }
+    if (req.method() === 'GET' && path === `/sites/${SITE.id}`) return route.fulfill({ headers: cors, body: JSON.stringify({ ...SITE, ...(live ? { published_deploy: { id: live } } : {}) }) });
+    if (req.method() === 'POST' && path === `/sites/${SITE.id}/deploys` && /json/.test(await req.headerValue('content-type') ?? '')) {
+      const { files, draft } = JSON.parse(req.postData());
+      assert.equal(draft, true);
+      return route.fulfill({ headers: cors, body: JSON.stringify({ id: 'draft-1', state: 'uploading', required: [...new Set(Object.values(files))] }) });
+    }
+    if (req.method() === 'PUT' && path.startsWith('/deploys/draft-1/files/')) return route.fulfill({ headers: cors, body: '{}' });
+    if (req.method() === 'GET' && path === `/sites/${SITE.id}/deploys/draft-1`) return route.fulfill({ headers: cors, body: JSON.stringify({ id: 'draft-1', state: 'ready', deploy_ssl_url: 'https://draft-1--calm-otter-7319.netlify.app' }) });
+    const restore = path.match(new RegExp(`^/sites/${SITE.id}/deploys/([\\w-]+)/restore$`));
+    if (req.method() === 'POST' && restore) { live = restore[1]; return route.fulfill({ headers: cors, body: '{}' }); }
+    if (req.method() === 'POST' && path === `/sites/${SITE.id}/deploys`) { deployState = 0; live = 'dep-1'; return route.fulfill({ headers: cors, body: JSON.stringify({ id: 'dep-1', state: 'uploaded' }) }); }
     if (req.method() === 'GET' && path === `/sites/${SITE.id}/deploys/dep-1`) return route.fulfill({ headers: cors, body: JSON.stringify({ id: 'dep-1', state: ++deployState > 1 ? 'ready' : 'processing', deploy_ssl_url: 'https://dep-1--calm-otter-7319.netlify.app' }) });
     return route.fulfill({ status: 404, headers: cors, body: '{}' });
   };
@@ -129,10 +139,55 @@ try {
   await panel.getByText(`Site published: ${SITE.ssl_url}`).waitFor({ timeout: 60000 });
   assert.deepEqual(requests.slice(0, 2).map(r => `${r.method} ${r.path}`), [`GET /sites/${SITE.id}`, `POST /sites/${SITE.id}/deploys`]);
 
+  // 3a. Staging (Stage 7.3): a draft deploy to review, the live site untouched until the draft is published.
+  requests.length = 0;
+  await token.fill(TOKEN);
+  await panel.getByRole('button', { name: 'Draft first', exact: true }).click();
+  if (await qa.waitFor({ timeout: 3000 }).then(() => true, () => false)) await qa.getByRole('button', { name: 'Continue' }).click();
+  await panel.getByText('Draft ready — the live site is unchanged.', { exact: false }).waitFor({ timeout: 60000 });
+  const draftCreate = requests[1];
+  assert.equal(`${draftCreate.method} ${draftCreate.path}`, `POST /sites/${SITE.id}/deploys`);
+  assert.equal(draftCreate.type, 'application/json');
+  const manifest = Object.keys(JSON.parse(draftCreate.body.toString()).files);
+  assert.ok(manifest.includes('/index.html') && manifest.includes('/404.html'), 'site files in the draft');
+  for (const owner of ['README.md', 'export-report.json', 'package.json', '.htaccess']) assert.ok(!manifest.includes(`/${owner}`), `${owner} is not in the draft`);
+  const puts = requests.filter(r => r.method === 'PUT');
+  assert.ok(puts.length > 0 && puts.length <= manifest.length, 'only the requested files are uploaded');
+  assert.ok(puts.every(r => r.type === 'application/octet-stream' && r.auth === `Bearer ${TOKEN}`));
+  assert.ok(!requests.some(r => r.path.endsWith('/restore')), 'staging does not touch the live site');
+  assert.equal(live, 'dep-1');
+  assert.equal(await status.getByRole('link', { name: 'Open the site' }).count(), 0, 'a draft does not point at the live site');
+  assert.equal(await panel.locator('[data-netlify-draft] a').getAttribute('href'), 'https://draft-1--calm-otter-7319.netlify.app');
+  assert.equal(await token.inputValue(), TOKEN, 'the token stays in memory for publishing the reviewed draft');
+  const stagedData = await deviceData(page);
+  assert.ok(stagedData.includes('draft-1') && !stagedData.includes(TOKEN), 'the draft is remembered, the token is not');
+  await shot(page, 'netlify-draft');
+
+  // 3b. Publishing the draft makes it live and keeps the replaced version for a one-click rollback.
+  requests.length = 0;
+  await panel.getByRole('button', { name: 'Publish the draft', exact: true }).click();
+  await panel.getByText(`Draft published: ${SITE.ssl_url}`).waitFor({ timeout: 60000 });
+  assert.deepEqual(requests.map(r => `${r.method} ${r.path}`), [`GET /sites/${SITE.id}`, `POST /sites/${SITE.id}/deploys/draft-1/restore`]);
+  assert.equal(live, 'draft-1');
+  assert.equal(await token.inputValue(), '', 'token cleared after publishing');
+  await panel.locator('[data-netlify-draft]').waitFor({ state: 'detached' });
+  await panel.locator('[data-netlify-previous]').waitFor();
+
+  // 3c. Rollback restores the version before; the rollback itself can be undone the same way.
+  requests.length = 0;
+  await token.fill(TOKEN);
+  await panel.getByRole('button', { name: 'Restore the previous version', exact: true }).click();
+  await panel.getByText(`The previous version is live again: ${SITE.ssl_url}`).waitFor({ timeout: 60000 });
+  assert.deepEqual(requests.map(r => `${r.method} ${r.path}`), [`GET /sites/${SITE.id}`, `POST /sites/${SITE.id}/deploys/dep-1/restore`]);
+  assert.equal(live, 'dep-1');
+  await panel.locator('[data-netlify-previous]').waitFor();
+  assert.ok((await deviceData(page)).includes('draft-1'), 'the undo point is the draft that was live');
+  await shot(page, 'netlify-rollback');
+
   // 4. A revoked token gets a plain message and the token is kept in the field for a retry.
   await page.unroute('https://api.netlify.com/**');
   await page.route('https://api.netlify.com/**', route => route.request().method() === 'OPTIONS'
-    ? route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' } })
+    ? route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, PUT', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' } })
     : route.fulfill({ status: 401, headers: { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' }, body: '{}' }));
   await token.fill(TOKEN);
   await panel.getByRole('button', { name: 'Update the site on Netlify', exact: true }).click();
@@ -165,7 +220,7 @@ try {
   assert.equal(await status.getAttribute('data-netlify-status'), 'ready');
   assert.ok(!(await deviceData(page)).includes(SITE.id));
   assert.deepEqual(errors, []);
-  console.log('PASS: checked HTML export published to Netlify (simulated API), token never stored, site link remembered and updated, errors explained');
+  console.log('PASS: checked HTML export published to Netlify (simulated API), draft → publish → rollback, token never stored, site link remembered and updated, errors explained');
 } finally {
   await browser?.close();
   server.kill();

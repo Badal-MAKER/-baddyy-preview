@@ -14,7 +14,7 @@ import { exportZip, passportCopy, type ExportTarget } from '../export';
 import { exportDoctor, formFacts, sortDoctor, type DoctorItem } from '../catalogue/capabilities/export-doctor';
 import { checkSiteJSON, verifyProjectExport } from '../export/archive-validation.js';
 import { prepareProjectHTMLFile } from '../export/standalone-html.js';
-import { checkDomain, checkHttps, dnsPlan, HOSTING_TARGETS, isIPv4, NETLIFY_KEY, NETLIFY_TOKEN_PAGE, netlifyDeployZip, netlifyErrorText, netlifyPublish, parseNetlifySite, publishGuide, verifyDnsPlan, type HostingId, type NetlifySite, type NetlifyState, type RecordStatus } from '../publish';
+import { checkDomain, checkHttps, dnsPlan, HOSTING_TARGETS, isIPv4, NETLIFY_KEY, NETLIFY_STAGE_KEY, NETLIFY_TOKEN_PAGE, netlifyDeployZip, netlifyErrorText, netlifyPromote, netlifyPublish, netlifyStage, parseNetlifySite, parseStageMemo, type NetlifyStageMemo, publishGuide, verifyDnsPlan, type HostingId, type NetlifySite, type NetlifyState, type RecordStatus } from '../publish';
 import { autoFix, runQaCycle, audit, type CycleResult, type Report } from '../qa';
 import { responsiveCheck } from './Canvas';
 import { buildProjectTransfer } from './project-transfer';
@@ -604,7 +604,7 @@ export function ExportPanel() {
   const lang = useApp((s) => s.lang);
   const ent = useApp((s) => s.ent);
   const platform = useApp((s) => s.platform)!;
-  const [busy, setBusy] = useState<ExportTarget | 'project' | 'standalone' | 'netlify' | null>(null);
+  const [busy, setBusy] = useState<ExportTarget | 'project' | 'standalone' | 'netlify' | 'netlify-stage' | 'netlify-promote' | null>(null);
   const [secrets, setSecrets] = useState<{ label: string; value: string }[]>([]);
   const [lastQa, setLastQa] = useState<Report | null>(null);
   const targets: { id: ExportTarget; feature: 'export.html' | 'export.php' | 'export.next'; title: string; desc: string }[] = [
@@ -668,9 +668,20 @@ export function ExportPanel() {
   const [netlifyToken, setNetlifyToken] = useState(''); // memory only: never stored, cleared after a successful publish
   const [netlifyState, setNetlifyState] = useState<NetlifyState | 'error' | null>(null);
   const [netlifyMessage, setNetlifyMessage] = useState('');
+  // Stage 7.3: draft (staging) deploy → review → promote; the version replaced is remembered for a one-click rollback.
+  const [stageMemo, setStageMemo] = useState<NetlifyStageMemo | null>(null);
+  const rememberStage = (projectId: string, memo: NetlifyStageMemo | null) => {
+    if (getState().site?.id === projectId) setStageMemo(memo);
+    return (memo ? platform.storage.set(NETLIFY_STAGE_KEY(projectId), JSON.stringify(memo)) : platform.storage.remove(NETLIFY_STAGE_KEY(projectId))).then(() => true, () => false);
+  };
+  const netlifyFail = (e: unknown) => {
+    setNetlifyState('error');
+    setNetlifyMessage(e instanceof Error && e.name === 'NetlifyError' ? netlifyErrorText(e, lang === 'ru') : (e as Error).message);
+  };
   useEffect(() => {
     let live = true;
     void platform.storage.get(NETLIFY_KEY(site.id)).then((raw) => { if (live) setNetlifySite(parseNetlifySite(raw)); }, () => undefined);
+    void platform.storage.get(NETLIFY_STAGE_KEY(site.id)).then((raw) => { if (live) setStageMemo(parseStageMemo(raw)); }, () => undefined);
     return () => { live = false; };
   }, [platform, site.id]);
   async function publishNetlify() {
@@ -689,16 +700,55 @@ export function ExportPanel() {
       // The site is live from here on: a failure to remember its link must not be reported as a failed publish.
       const linked = await platform.storage.set(NETLIFY_KEY(projectId), JSON.stringify(remembered)).then(() => true, () => false);
       if (getState().site?.id === projectId) setNetlifySite(remembered);
+      await rememberStage(projectId, null); // a direct publish replaces both the draft and the rollback point
       setNetlifyToken('');
       if (getState().site === saved.site) await snapshotNow('publish-netlify');
       setNetlifyMessage(`${T('Сайт опубликован', 'Site published')}: ${result.url}${linked ? '' : T(' (ссылку на сайт не удалось запомнить на этом устройстве — следующая публикация создаст новый сайт)', ' (the site link could not be remembered on this device — the next publish creates a new site)')}`);
-    } catch (e) {
-      setNetlifyState('error');
-      setNetlifyMessage(e instanceof Error && e.name === 'NetlifyError' ? netlifyErrorText(e, lang === 'ru') : (e as Error).message);
-    } finally { setBusy(null); }
+    } catch (e) { netlifyFail(e); } finally { setBusy(null); }
+  }
+  async function stageNetlify() {
+    if (withdrawn.length) { toast(T('Сначала замените материалы снятого шаблона (см. выше)', 'Replace the withdrawn template material first (see above)')); return; }
+    if (busy || !netlifyToken.trim() || !requireFeature('export.html')) return;
+    setBusy('netlify-stage');
+    setNetlifyMessage('');
+    setNetlifyState(null);
+    try {
+      const checked = await checkedExport('html', false, true);
+      if (!checked) return;
+      const projectId = checked.saved.site.id;
+      const draft = await netlifyStage(checked.z.files, netlifyToken, { http: platform.http, siteId: netlifySite?.siteId, onState: setNetlifyState });
+      const remembered: NetlifySite = { siteId: draft.siteId, url: draft.url, adminUrl: draft.adminUrl };
+      const linked = await platform.storage.set(NETLIFY_KEY(projectId), JSON.stringify(remembered)).then(() => true, () => false);
+      if (getState().site?.id === projectId) setNetlifySite(remembered);
+      const memo: NetlifyStageMemo = { siteId: draft.siteId, draft: { deployId: draft.deployId, previewUrl: draft.previewUrl, at: Date.now() }, previous: stageMemo?.siteId === draft.siteId ? stageMemo.previous : undefined };
+      const kept = await rememberStage(projectId, memo) && linked;
+      // The token stays in memory (never stored) so the reviewed draft can be published without pasting it again.
+      setNetlifyState(null); // the status line must not offer “Open the site”: the live site did not change
+      setNetlifyMessage(`${T('Черновик готов — живой сайт не изменился. Проверьте черновик и опубликуйте его.', 'Draft ready — the live site is unchanged. Check the draft, then publish it.')}${kept ? '' : T(' (черновик не удалось запомнить на этом устройстве)', ' (the draft could not be remembered on this device)')}`);
+    } catch (e) { netlifyFail(e); } finally { setBusy(null); }
+  }
+  /** Promote the reviewed draft, or roll back to the version it replaced: both make an existing deploy live. */
+  async function promoteNetlify(rollback: boolean) {
+    const memo = stageMemo;
+    const target = rollback ? memo?.previous : memo?.draft;
+    if (busy || !memo || !target || !netlifyToken.trim()) return;
+    setBusy('netlify-promote');
+    setNetlifyMessage('');
+    setNetlifyState(null);
+    const projectId = site.id;
+    try {
+      const r = await netlifyPromote(netlifyToken, memo.siteId, target.deployId, { http: platform.http });
+      const next: NetlifyStageMemo = { siteId: memo.siteId, ...(rollback && memo.draft ? { draft: memo.draft } : {}), ...(r.previousDeployId ? { previous: { deployId: r.previousDeployId, at: Date.now() } } : {}) };
+      await rememberStage(projectId, next);
+      setNetlifyToken('');
+      setNetlifyState('ready');
+      setNetlifyMessage(`${rollback ? T('Предыдущая версия снова опубликована', 'The previous version is live again') : T('Черновик опубликован', 'Draft published')}: ${r.site.url || netlifySite?.url || ''}`);
+      if (!rollback && getState().site?.id === projectId) await snapshotNow('publish-netlify');
+    } catch (e) { netlifyFail(e); } finally { setBusy(null); }
   }
   async function unlinkNetlify() {
     if (!await platform.storage.remove(NETLIFY_KEY(site.id)).then(() => true, () => false)) { toast(T('Не удалось отвязать сайт: хранилище браузера недоступно.', 'Could not unlink the site: browser storage is unavailable.')); return; }
+    await rememberStage(site.id, null);
     setNetlifySite(null);
     setNetlifyState(null);
     setNetlifyMessage('');
@@ -782,7 +832,18 @@ export function ExportPanel() {
             {(id) => <Input id={id} type="password" autoComplete="off" spellCheck={false} value={netlifyToken} onChange={(e) => setNetlifyToken(e.target.value)} placeholder="nfp_…" />}
           </Field>
           <p><a className="text-indigo-300 underline" href={NETLIFY_TOKEN_PAGE} target="_blank" rel="noopener noreferrer">{T('Открыть страницу токенов Netlify', 'Open the Netlify token page')}</a></p>
-          <Button size="sm" disabled={!!busy || withdrawn.length > 0 || !supported.includes('html') || !netlifyToken.trim()} onClick={publishNetlify}>{busy === 'netlify' ? '…' : ent.can('export.html') ? (netlifySite ? T('Обновить сайт на Netlify', 'Update the site on Netlify') : T('Опубликовать на Netlify', 'Publish to Netlify')) : `🔒 ${T('Открыть', 'Unlock')}`}</Button>
+          <Button size="sm" disabled={!!busy || withdrawn.length > 0 || !supported.includes('html') || !netlifyToken.trim()} onClick={publishNetlify}>{busy === 'netlify' ? '…' : ent.can('export.html') ? (netlifySite ? T('Обновить сайт на Netlify', 'Update the site on Netlify') : T('Опубликовать на Netlify', 'Publish to Netlify')) : `🔒 ${T('Открыть', 'Unlock')}`}</Button>{' '}
+          <Button size="sm" variant="secondary" data-netlify-stage disabled={!!busy || withdrawn.length > 0 || !supported.includes('html') || !netlifyToken.trim() || !ent.can('export.html')} onClick={stageNetlify}>{busy === 'netlify-stage' ? '…' : T('Сначала черновик', 'Draft first')}</Button>
+          <p className="text-[11px] text-slate-500">{T('«Сначала черновик» загружает сайт по отдельному адресу для проверки; живой сайт не меняется, пока вы не опубликуете черновик.', '“Draft first” uploads the site to a separate address for review; the live site does not change until you publish the draft.')}</p>
+          {stageMemo?.siteId && stageMemo.siteId === netlifySite?.siteId && (stageMemo.draft || stageMemo.previous) ? (
+            <div data-netlify-staging className="space-y-1 rounded border border-slate-700 p-2">
+              {stageMemo.draft ? <p data-netlify-draft>{T('Черновик', 'Draft')} ({new Date(stageMemo.draft.at).toLocaleString(lang)}): <a className="text-indigo-300 underline" href={stageMemo.draft.previewUrl} target="_blank" rel="noopener noreferrer">{T('Открыть черновик', 'Open the draft')}</a>{' '}
+                <Button size="sm" data-netlify-promote disabled={!!busy || !netlifyToken.trim()} onClick={() => void promoteNetlify(false)}>{busy === 'netlify-promote' ? '…' : T('Опубликовать черновик', 'Publish the draft')}</Button></p> : null}
+              {stageMemo.previous ? <p data-netlify-previous>{T('Версия до последней публикации черновика сохранена в Netlify.', 'The version before the last draft publish is kept in Netlify.')}{' '}
+                <Button size="sm" variant="secondary" data-netlify-rollback disabled={!!busy || !netlifyToken.trim()} onClick={() => void promoteNetlify(true)}>{T('Вернуть предыдущую версию', 'Restore the previous version')}</Button></p> : null}
+              {!netlifyToken.trim() ? <p className="text-[11px] text-slate-500">{T('Для публикации и отката нужен токен (поле выше).', 'Publishing and rollback need the token (field above).')}</p> : null}
+            </div>
+          ) : null}
           <p role="status" aria-live="polite" data-netlify-status={netlifyState ?? ''} className={netlifyState === 'error' ? 'text-rose-300' : 'text-slate-300'}>
             {netlifyState && netlifyState !== 'error' && netlifyState !== 'ready' ? netlifyStateText[netlifyState] : netlifyMessage}
             {netlifyState === 'ready' && netlifySite ? <> — <a className="text-indigo-300 underline" href={netlifySite.url} target="_blank" rel="noopener noreferrer">{T('Открыть сайт', 'Open the site')}</a></> : null}

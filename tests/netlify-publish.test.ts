@@ -118,3 +118,77 @@ describe('Stage 4.2 — Netlify one-click publish', () => {
     expect(panels).toMatch(/setNetlifyToken\(''\)/);
   });
 });
+
+describe('Stage 7.3 — Netlify staging: draft, promote, rollback', () => {
+  const files = new Map<string, string | Uint8Array>([['index.html', '<h1>Hi</h1>'], ['ru/index.html', '<h1>Привет</h1>'], ['copy.html', '<h1>Hi</h1>'], ['img/a b.png', new Uint8Array([1, 2, 3])], ['README.md', 'owner note'], ['export-report.json', '{}']]);
+  const sha = async (v: string | Uint8Array) => [...new Uint8Array(await crypto.subtle.digest('SHA-1', (typeof v === 'string' ? new TextEncoder().encode(v) : v) as BufferSource))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+  it('digests only public files with SHA-1 and refuses an export without index.html', async () => {
+    const { netlifyDigest } = await import('../src/publish');
+    const d = await netlifyDigest(files);
+    expect([...d.keys()].sort()).toEqual(['copy.html', 'img/a b.png', 'index.html', 'ru/index.html']);
+    expect(d.get('index.html')!.sha).toBe(await sha('<h1>Hi</h1>'));
+    expect(d.get('index.html')!.sha).toMatch(/^[0-9a-f]{40}$/);
+    await expect(netlifyDigest(new Map([['a.html', 'x']]))).rejects.toMatchObject({ code: 'no-index' });
+  });
+
+  it('creates a draft deploy, uploads only the files Netlify asks for (once per content) and leaves the live site alone', async () => {
+    const { netlifyStage } = await import('../src/publish');
+    const hi = await sha('<h1>Hi</h1>');
+    const png = await sha(new Uint8Array([1, 2, 3]));
+    const { http, calls } = api([json(SITE), json({ id: 'dr1', state: 'uploading', required: [hi, png] }), json({}), json({}), json({ id: 'dr1', state: 'processing' }), json({ id: 'dr1', state: 'ready', deploy_ssl_url: 'https://dr1--calm-otter-1.netlify.app' })]);
+    const states: string[] = [];
+    const r = await netlifyStage(files, TOKEN, { http, siteId: 'site-1', sleep: noSleep, onState: (s) => states.push(s) });
+    expect(r).toEqual({ siteId: 'site-1', url: SITE.ssl_url, adminUrl: SITE.admin_url, deployId: 'dr1', previewUrl: 'https://dr1--calm-otter-1.netlify.app' });
+    const seq = calls.map((c) => `${c.method} ${c.url.replace(NETLIFY_API, '')}`);
+    expect(seq).toEqual(['GET /sites/site-1', 'POST /sites/site-1/deploys', 'PUT /deploys/dr1/files/index.html', 'PUT /deploys/dr1/files/img/a%20b.png', 'GET /sites/site-1/deploys/dr1', 'GET /sites/site-1/deploys/dr1']);
+    const body = JSON.parse(calls[1]!.body as string) as { draft: boolean; files: Record<string, string> };
+    expect(body.draft).toBe(true);
+    expect(Object.keys(body.files).sort()).toEqual(['/copy.html', '/img/a b.png', '/index.html', '/ru/index.html']);
+    expect(calls[2]!.headers['Content-Type']).toBe('application/octet-stream');
+    expect(calls[3]!.body).toEqual(new Uint8Array([1, 2, 3]));
+    expect(calls.every((c) => c.headers.Authorization === `Bearer ${TOKEN}`)).toBe(true);
+    expect(calls.some((c) => /restore/.test(c.url))).toBe(false);
+    expect(states).toEqual(['checking', 'uploading', 'processing', 'ready']);
+  });
+
+  it('fails honestly when Netlify asks for unknown content, the draft fails or the token is bad', async () => {
+    const { netlifyStage } = await import('../src/publish');
+    const unknown = api([json(SITE), json({ id: 'dr2', state: 'uploading', required: ['f'.repeat(40)] })]);
+    await expect(netlifyStage(files, TOKEN, { http: unknown.http, siteId: 'site-1', sleep: noSleep })).rejects.toMatchObject({ code: 'deploy-failed' });
+    const failed = api([json(SITE), json({ id: 'dr3', state: 'uploading', required: [] }), json({ id: 'dr3', state: 'error', error_message: 'boom' })]);
+    await expect(netlifyStage(files, TOKEN, { http: failed.http, siteId: 'site-1', sleep: noSleep })).rejects.toMatchObject({ code: 'deploy-failed', detail: 'boom' });
+    const revoked = api([json({}, 401)]);
+    await expect(netlifyStage(files, TOKEN, { http: revoked.http, siteId: 'site-1', sleep: noSleep })).rejects.toMatchObject({ code: 'unauthorized' });
+    const none = api([]);
+    await expect(netlifyStage(files, 'short', { http: none.http })).rejects.toMatchObject({ code: 'token' });
+    expect(none.calls).toEqual([]);
+  });
+
+  it('promotes a deploy and reports the version it replaced; rollback is the same call', async () => {
+    const { netlifyPromote } = await import('../src/publish');
+    const { http, calls } = api([json({ ...SITE, published_deploy: { id: 'live-0' } }), json({ id: 'dr1', state: 'ready' })]);
+    const r = await netlifyPromote(TOKEN, 'site-1', 'dr1', { http });
+    expect(r.previousDeployId).toBe('live-0');
+    expect(r.site.url).toBe(SITE.ssl_url);
+    expect(calls.map((c) => `${c.method} ${c.url.replace(NETLIFY_API, '')}`)).toEqual(['GET /sites/site-1', 'POST /sites/site-1/deploys/dr1/restore']);
+    const again = api([json({ ...SITE, published_deploy: { id: 'dr1' } }), json({})]);
+    expect((await netlifyPromote(TOKEN, 'site-1', 'dr1', { http: again.http })).previousDeployId).toBeNull();
+    const bad = api([]);
+    await expect(netlifyPromote(TOKEN, '../x', 'dr1', { http: bad.http })).rejects.toMatchObject({ code: 'site-missing' });
+    await expect(netlifyPromote(TOKEN, 'site-1', 'a/b', { http: bad.http })).rejects.toMatchObject({ code: 'deploy-failed' });
+    expect(bad.calls).toEqual([]);
+  });
+
+  it('remembers only ids, URLs and times — malformed memos are dropped', async () => {
+    const { parseStageMemo, NETLIFY_STAGE_KEY } = await import('../src/publish');
+    expect(NETLIFY_STAGE_KEY('p1')).toBe('netlify-stage-p1');
+    const memo = { siteId: 'site-1', draft: { deployId: 'dr1', previewUrl: 'https://dr1--x.netlify.app', at: 1 }, previous: { deployId: 'live-0', at: 2 } };
+    expect(parseStageMemo(JSON.stringify(memo))).toEqual(memo);
+    expect(parseStageMemo(JSON.stringify({ ...memo, token: TOKEN }))).toEqual(memo);
+    expect(parseStageMemo(JSON.stringify({ siteId: 'site-1', draft: { deployId: 'dr1', previewUrl: 'javascript:alert(1)', at: 1 } }))).toEqual({ siteId: 'site-1' });
+    expect(parseStageMemo(JSON.stringify({ siteId: '../x' }))).toBeNull();
+    expect(parseStageMemo('{')).toBeNull();
+    expect(parseStageMemo(null)).toBeNull();
+  });
+});
