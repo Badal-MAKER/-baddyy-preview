@@ -25,6 +25,7 @@ import {
 } from '../../core';
 import { passportCopy } from '../../export/passport';
 import { kitFor } from '../estates/kit';
+import { EXPORT_DELIVERY, nextPagesOf } from './export-doctor';
 import { MAIN_PORT_IDS } from '../main-port/specs';
 
 export const CAPABILITY_MANIFEST_VERSION = 1 as const;
@@ -67,6 +68,10 @@ export interface TemplateCapabilities {
   editing: Record<CapabilityName, Capability>;
   exports: ExportTarget[];
   hosting: HostingNeeds;
+  /** Storage class, /admin and e-mail transport per format (HANDOVER §10; the Export Doctor warns from the same facts). */
+  delivery: typeof EXPORT_DELIVERY;
+  /** Next.js pages: rendered live from site.json (`react`) or pre-rendered at export (`prerendered`: /admin cannot change them). */
+  nextPages: 'react' | 'prerendered';
   forms: string[];
   warnings: string[];
 }
@@ -170,6 +175,8 @@ export function describeTemplate(template: TemplateInfo, site: Site = template.b
   if (textDerivedKeys) warnings.push(`${textDerivedKeys} text keys are derived from the text itself (txt:): an edited source text loses the owner's change.`);
   if (!site.forms.length) warnings.push('No lead form: exports collect no requests.');
   if (unrendered.length) warnings.push(`Forms defined but not rendered on any page: ${unrendered.join(', ')}.`);
+  const nextPages = nextPagesOf(template.id);
+  if (nextPages === 'prerendered' && templateExports(template).includes('next')) warnings.push('Next.js export serves pages pre-rendered at export time: /admin cannot change their texts or SEO.');
   return {
     templateId: template.id,
     engine,
@@ -182,6 +189,8 @@ export function describeTemplate(template: TemplateInfo, site: Site = template.b
     editing,
     exports: [...templateExports(template)],
     hosting: hostingNeeds(),
+    delivery: EXPORT_DELIVERY,
+    nextPages,
     forms: site.forms.map((f) => f.id),
     warnings,
   };
@@ -290,7 +299,12 @@ export function validateTemplateCapabilities(entry: TemplateCapabilities): strin
   if (entry.forms.length !== entry.editing.forms.count) at('forms list does not match the forms capability');
   if (entry.staticPort && entry.editing.texts.status !== 'none') at('a static port cannot have editable texts');
   if (entry.editing.texts.status === 'none' && !entry.warnings.length) at('a template without editable texts must say so in warnings');
-  for (const key of ['html', 'php', 'nextStatic', 'nextDynamic'] as const) if (!entry.hosting[key]) at(`hosting.${key} is empty`);
+  for (const key of ['html', 'php', 'nextStatic', 'nextDynamic'] as const) {
+    if (!entry.hosting[key]) at(`hosting.${key} is empty`);
+    const d = entry.delivery?.[key];
+    if (!d || !d.storage || !d.admin || !d.email) at(`delivery.${key} is incomplete`);
+  }
+  if (entry.nextPages !== 'react' && entry.nextPages !== 'prerendered') at(`nextPages: unknown value ${String(entry.nextPages)}`);
   return errors;
 }
 

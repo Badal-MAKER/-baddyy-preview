@@ -3,9 +3,9 @@
 > Живой GitHub (`git log`, PR, CI) главнее этого текста. При расхождении верь GitHub и обнови этот файл.
 > Протокол работы — `AGENTS.md` / `CLAUDE.md`. Стратегия и правила владельца — `docs/HANDOVER.md` (его разделы 7 и 9 архивные).
 
-**Обновлено:** 2026-12-19 UTC — Claude Code (облачная сессия)
+**Обновлено:** 2026-12-20 UTC — Claude Code (облачная сессия)
 
-**Статус:** Этапы 1 и 2 официально приняты владельцем по коду и CI (Run #266, 19/19). Идёт Этап 3 (Capability Manifest, стабильные ID, TemplateAdapter). ⛔ Релиз `source → main` заблокирован §8 (SQLite WAL-reset) — это блокер релиза, не Этапа 3.
+**Статус:** Этапы 1 и 2 официально приняты владельцем по коду и CI (Run #266, 19/19). Этап 3 (Capability Manifest, стабильные ID, TemplateAdapter, честные предупреждения экспорта) закрыт — итог в разделе Stage 3.5; следующий по HANDOVER — Этап 4. ⛔ Релиз `source → main` заблокирован §8 (SQLite WAL-reset) — это блокер релиза, не Этапа 3.
 
 ## Живые SHA (проверено по GitHub API 2026-12-19)
 - `source` = `ae0617e1f6a77c90bc7c646890310a2d8f2ce121` (merge PR #69)
@@ -226,3 +226,26 @@ Golden за Этапы 1–2 (только `tests/golden/live-export.json`, бе
 - Эталон `source-ahead.json`: 4 строки (`siteEn`). `src/core/*`, `live-*.json`, `HOME_BUDGET` — 0 diff.
 - Проверки: vitest 97 файлов / 3584 passed / 6 skipped, typecheck/lint чистые (1 старое предупреждение), build OK, lazy-photos-smoke chromium — 1.60 MB.
 - Тексты живых веток (отправлено/ошибка) встроены в код EN/RU и в студии не редактируются; правка владельцем кнопок и подписей, заменяемых в режиме `'all'`, по-прежнему главнее.
+- Merge: PR #89 → `deaa50e`, PR Run #313 — 6/6, post-merge Run #314 — 19/19.
+
+## Stage 3.5 — Export Doctor: честные предупреждения о хостинге, /admin и email до скачивания (ветка `feat/3.5-export-hosting-warnings`, 2026-12-20 UTC) — закрывает Этап 3
+- HANDOVER §3 п. 3 («честные предупреждения о хостингах/админке/email») и §10 (Export Doctor до скачивания; классы хостинга static-edge / single-process-disk / php-sqlite; не обещать живое редактирование там, где его нет).
+- `src/catalogue/capabilities/export-doctor.ts`: `exportDoctor(site, target, {admin, badge})` — предупреждения по фактам конкретного сайта и формата, уровни critical / warn / info, EN/RU. `formFacts(site)` — один проход рендера HTML: какие формы — формы движка (`data-wb-form`, отправляет site.js), какие — Lead contract (`data-lead`), какие не показаны ни на одной странице, у каких будет пометка Free «Приём заявок — в тарифе Pro» (то же правило, что `withProFormNote`). Весь каталог — 1,3 с.
+- Коды: HTML — `html.fake-success` (critical: нет endpoint и email → site.js покажет «спасибо» и ничего не отправит), `html.endpoint-insecure` (critical: endpoint не https), `html.lead-off` (форма покажет «Форма не подключена»), `html.mailto`, `html.endpoint` (куда уходит, хранение — забота сервиса), `html.pro-note`, `html.admin`, `html.webhook`; PHP — `php.no-admin` (заявки в data/, читать нечем; совет зависит от того, выключен /admin в проекте или тарифом), `php.mail` (PHP mail(), спам, статус в /admin), `php.silent`; Next.js — `next.server` (Node.js + постоянный диск; GitHub Pages / Vercel / Netlify теряют заявки), `next.mail` (транспорта почты нет — «Не доставлено»), `next.no-admin`, `next.prerendered` (шаблоны универсального адаптера: /admin не меняет тексты и SEO готовых страниц); общие — `forms.none`, `forms.unrendered`. Подсказки ведут на реальные места интерфейса (Данные → Формы заявок, SEO → Сайт → E-mail, Данные → Админка /admin, /admin → «Интеграции и аналитика»).
+- Панель экспорта: предупреждения видны в карточке каждого формата до кнопки (не в свёрнутом паспорте). Перед скачиванием — одно подтверждение со всеми критическими пунктами и ошибками QA (раньше было только QA): сценарии `transfer-smoke` и `.main`-проверки закрывают ровно один диалог.
+- Манифест возможностей (3.1): `delivery` по форматам (`storage`, `admin`, `email` — те же факты, что у доктора), `nextPages: react | prerendered` и предупреждение для «готовых страниц»; валидатор проверяет оба поля.
+- Светлая тема: `text-amber-200/300`, `text-rose-200/300`, `text-red-200/300` тёмной палитры были почти невидимы на белом (касалось и прежних предупреждений редактора) → `#8a4b00` / `#a4153e` в `src/workspace/main-overrides.css` (WCAG AA).
+- Экспортные архивы не меняются: `export-report.json`, README и файлы сайтов — побайтно прежние; `src/core/*`, `tests/golden/*` (включая `source-ahead.json`) — 0 diff, `HOME_BUDGET` не менялся.
+- Тесты `tests/export-doctor.test.ts` (309): по каждому из 301 видимого шаблона каждое утверждение сверяется с реальным экспортом (тег формы в HTML: `action="#"` без `data-wb-mailto` ⇔ fake-success, `data-wb-mailto` ⇔ mailto, `wb-pro-note` в Free-экспорте ⇔ pro-note, `route.ts` с `content/pages` в Next-экспорте ⇔ prerendered, манифест = доктор); JSDOM-доказательство: site.js на такой форме показывает сообщение об успехе и не вызывает fetch; точечные случаи всех кодов, оба языка. Мутации 4/4 пойманы (fake→mailto — 37 падений, prerendered выключен — 30, пометка Pro — 298, php.no-admin — 1).
+- Проверки: vitest 98 файлов / 3893 passed / 6 skipped, typecheck/lint чистые (1 старое предупреждение), build OK, `source-transfer-smoke chromium` PASS, `.main release-smoke chromium` PASS, `lazy-photos-smoke chromium` — главная 1.60 MB. Скриншоты панели (обычный и критический случай) проверены вручную.
+- **Найдено, ждёт решения владельца:** HTML-экспорт формы движка без endpoint и без email показывает посетителю «спасибо», ничего не отправляя (`src/export/assets/site.js`, ветка `!action && !to`). Многие шаблоны «из коробки» без email компании попадают сюда — теперь доктор показывает это красным до скачивания. Исправление в самом site.js (например, как у Lead contract: «Форма не подключена» и неактивная кнопка) меняет `site.js` во всех HTML-экспортах → эталоны `live-export.json` / `live-html.json` — только с отдельного разрешения.
+- Мелочь вне объёма: README PHP-экспорта без /admin пишет «Studio plan», а /admin открыт с Pro (`src/export/php.ts:171`; правка меняет PHP-эталоны).
+
+### Этап 3 — итог по HANDOVER §3 п. 3
+- Capability Manifest declared / implemented / verified (3.1) + delivery / nextPages (3.5) ✅
+- Четыре пилота core, kit, wb-field, legacy-theme и тонкий TemplateAdapter (3.2, 3.4: паритет у всех 301) ✅
+- Стабильные field/instance ID: все 11 main-port по стабильным ключам, data keys (3.2a–3.2f) ✅
+- Версии и миграции (3.3) ✅
+- Хостинг отдельно для HTML / PHP / Next Static / Next Dynamic и честные предупреждения о хостинге, /admin и email (3.1 + 3.5) ✅
+- Формы опубликованных сайтов отправляют заявки, а не изображают отправку (PR #84–#89) ✅
+- Вне Этапа 3: релиз `source → main` (§8 SQLite), подарочная карта priboy и миграция priboy v2 (нужно разрешение на `live-*.json`), Worker биллинга (деплой — владелец).
