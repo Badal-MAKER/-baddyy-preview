@@ -1,5 +1,5 @@
 /** Editor side panels. Every plan-gated action goes through `requireFeature` / <Gate> (entitlements). */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FOCUS_EVENT, peekFocus, revealPath } from './focus';
 import {
   AiClient, AiError, AI_PRESETS, generateAdminSchema, generateAltTexts, generateSectionTexts, generateSeoMeta, langName, translateSite,
@@ -11,6 +11,7 @@ import {
   templateById, templateExports,
 } from '../core';
 import { exportZip, passportCopy, type ExportTarget } from '../export';
+import { exportDoctor, formFacts, sortDoctor, type DoctorItem } from '../catalogue/capabilities/export-doctor';
 import { checkSiteJSON, verifyProjectExport } from '../export/archive-validation.js';
 import { prepareProjectHTMLFile } from '../export/standalone-html.js';
 import { checkDomain, checkHttps, dnsPlan, HOSTING_TARGETS, isIPv4, publishGuide, verifyDnsPlan, type HostingId, type RecordStatus } from '../publish';
@@ -569,6 +570,13 @@ export function ExportPanel() {
   // Lead contract v1: some template packs have no Next.js renderer (e.g. CRUMB & FIELD) — the format is honestly off.
   const supported = templateExports(templateById(site.meta.templateId) ?? {});
   const withdrawn = findWithdrawn(site);
+  // Export Doctor: honest, site-specific warnings per format before the download (one render pass for all formats).
+  const doctor = useMemo(() => {
+    const facts = formFacts(site);
+    const out = {} as Record<ExportTarget, DoctorItem[]>;
+    for (const t of ['html', 'php', 'next'] as const) out[t] = sortDoctor(exportDoctor(site, t, auditOptionsFor(site, ent, t), facts));
+    return out;
+  }, [site, ent]);
   async function run(id: ExportTarget, feature: 'export.html' | 'export.php' | 'export.next', update = false) {
     if (withdrawn.length) { toast(T('Сначала замените материалы снятого шаблона (см. выше)', 'Replace the withdrawn template material first (see above)')); return; }
     if (!supported.includes(id)) { toast(T('Этот шаблон не поддерживает этот формат экспорта — выберите PHP или HTML.', 'This template does not support this export format — choose PHP or HTML.')); return; }
@@ -584,7 +592,13 @@ export function ExportPanel() {
       }
       const qa = audit(saved.site, id, opts);
       setLastQa(qa);
-      if (qa.errors > 0 && !await workspaceDialog(T(`QA нашёл ошибок: ${qa.errors}. Экспортировать всё равно? (Рекомендуем сначала «Проверка» → Auto-Fix.)`, `QA found ${qa.errors} errors. Export anyway? (We recommend QA → Auto-Fix first.)`))) return;
+      // One confirmation for everything that would make the published site mislead or fail (Export Doctor + QA).
+      const critical = exportDoctor(saved.site, id, opts).filter((d) => d.level === 'critical');
+      const reasons = [
+        ...critical.map((d) => T(d.ru, d.en)),
+        ...(qa.errors > 0 ? [T(`QA нашёл ошибок: ${qa.errors} (рекомендуем сначала «Проверка» → Auto-Fix).`, `QA found ${qa.errors} errors (we recommend QA → Auto-Fix first).`)] : []),
+      ];
+      if (reasons.length && !await workspaceDialog(`${reasons.join(' ')} ${T('Экспортировать всё равно?', 'Export anyway?')}`)) return;
       const z = exportZip(saved.site, id, opts, { language: lang, qaErrors: qa.errors, update });
       await verifyProjectExport(z.zip, { target: id, update });
       await saved.verify();
@@ -632,6 +646,15 @@ export function ExportPanel() {
             <div key={x.id} className="rounded-xl bg-slate-950/60 p-3 ring-1 ring-slate-800">
               <div className="flex items-center justify-between gap-2"><p className="text-sm font-semibold text-white">{x.title}</p>{ent.can(x.feature) ? <Badge tone="green">✓</Badge> : <Badge tone="indigo">{x.id === 'next' ? 'Studio' : 'Pro'}</Badge>}</div>
               <p className="mt-1 text-xs text-slate-400">{x.desc}</p>
+              {supported.includes(x.id) && doctor[x.id].length ? (
+                <ul className="mt-2 space-y-1 text-xs" data-export-doctor={x.id} aria-label={T('Что важно знать перед экспортом', 'What to know before you export')}>
+                  {doctor[x.id].map((d) => (
+                    <li key={d.code} data-doctor={d.code} data-level={d.level} className={cls('rounded-lg px-2 py-1.5', d.level === 'critical' ? 'bg-rose-500/10 text-rose-200' : d.level === 'warn' ? 'bg-amber-500/10 text-amber-200' : 'text-slate-400')}>
+                      <span className="sr-only">{d.level === 'critical' ? T('Важно: ', 'Important: ') : d.level === 'warn' ? T('Внимание: ', 'Note: ') : ''}</span>{lang === 'ru' ? d.ru : d.en}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {supported.includes(x.id) ? null : <p className="mt-1 text-xs text-amber-300">{T('Этот шаблон не поддерживает Next.js — используйте PHP или HTML.', 'This template does not support Next.js — use PHP or HTML.')}</p>}
               <Button size="sm" className="mt-2" disabled={!!busy || withdrawn.length > 0 || !supported.includes(x.id)} onClick={() => run(x.id, x.feature)}>{busy === x.id ? '…' : ent.can(x.feature) ? T('Экспортировать ZIP', 'Export ZIP') : `🔒 ${T('Открыть', 'Unlock')}`}</Button>
               {x.id === 'php' && ent.can(x.feature) ? <Button size="sm" variant="secondary" className="mt-2" disabled={!!busy || withdrawn.length > 0} onClick={() => run(x.id, x.feature, true)}>{T('ZIP для обновления PHP', 'PHP update ZIP')}</Button> : null}
