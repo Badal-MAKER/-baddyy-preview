@@ -663,18 +663,19 @@ export function ExportPanel() {
       const projectId = saved.site.id;
       const result = await netlifyPublish(netlifyDeployZip(z.files), netlifyToken, { http: platform.http, siteId: netlifySite?.siteId, onState: setNetlifyState });
       const remembered: NetlifySite = { siteId: result.siteId, url: result.url, adminUrl: result.adminUrl };
-      await platform.storage.set(NETLIFY_KEY(projectId), JSON.stringify(remembered));
+      // The site is live from here on: a failure to remember its link must not be reported as a failed publish.
+      const linked = await platform.storage.set(NETLIFY_KEY(projectId), JSON.stringify(remembered)).then(() => true, () => false);
       if (getState().site?.id === projectId) setNetlifySite(remembered);
       setNetlifyToken('');
       if (getState().site === saved.site) await snapshotNow('publish-netlify');
-      setNetlifyMessage(`${T('Сайт опубликован', 'Site published')}: ${result.url}`);
+      setNetlifyMessage(`${T('Сайт опубликован', 'Site published')}: ${result.url}${linked ? '' : T(' (ссылку на сайт не удалось запомнить на этом устройстве — следующая публикация создаст новый сайт)', ' (the site link could not be remembered on this device — the next publish creates a new site)')}`);
     } catch (e) {
       setNetlifyState('error');
       setNetlifyMessage(e instanceof Error && e.name === 'NetlifyError' ? netlifyErrorText(e, lang === 'ru') : (e as Error).message);
     } finally { setBusy(null); }
   }
   async function unlinkNetlify() {
-    await platform.storage.remove(NETLIFY_KEY(site.id));
+    if (!await platform.storage.remove(NETLIFY_KEY(site.id)).then(() => true, () => false)) { toast(T('Не удалось отвязать сайт: хранилище браузера недоступно.', 'Could not unlink the site: browser storage is unavailable.')); return; }
     setNetlifySite(null);
     setNetlifyState(null);
     setNetlifyMessage('');
