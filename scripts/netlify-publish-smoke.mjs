@@ -46,7 +46,7 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   const requests = [];
   let deployState = 0;
-  await page.route('https://api.netlify.com/**', async (route) => {
+  const netlifyApi = async (route) => {
     const req = route.request();
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' } });
     const path = new URL(req.url()).pathname.replace('/api/v1', '');
@@ -57,7 +57,8 @@ try {
     if (req.method() === 'POST' && path === `/sites/${SITE.id}/deploys`) { deployState = 0; return route.fulfill({ headers: cors, body: JSON.stringify({ id: 'dep-1', state: 'uploaded' }) }); }
     if (req.method() === 'GET' && path === `/sites/${SITE.id}/deploys/dep-1`) return route.fulfill({ headers: cors, body: JSON.stringify({ id: 'dep-1', state: ++deployState > 1 ? 'ready' : 'processing', deploy_ssl_url: 'https://dep-1--calm-otter-7319.netlify.app' }) });
     return route.fulfill({ status: 404, headers: cors, body: '{}' });
-  });
+  };
+  await page.route('https://api.netlify.com/**', netlifyApi);
   await page.goto(base);
   await page.getByRole('button', { name: 'Other ways to start', exact: true }).click();
   await page.getByRole('button', { name: 'Starter skeleton' }).click();
@@ -144,6 +145,24 @@ try {
   // 5. Unlink forgets the site link (the Netlify site itself stays in the user's account).
   await panel.getByRole('button', { name: 'Unlink', exact: true }).click();
   await panel.locator('[data-netlify-site]').waitFor({ state: 'detached' });
+  assert.ok(!(await deviceData(page)).includes(SITE.id));
+
+  // 6. The site goes live even if this device cannot remember its link: success is reported, with an honest note.
+  await page.unroute('https://api.netlify.com/**');
+  await page.route('https://api.netlify.com/**', netlifyApi);
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (value, key) {
+      if (typeof key === 'string' && key.startsWith('netlify-')) throw new DOMException('Test write refused', 'QuotaExceededError');
+      return put.call(this, value, key);
+    };
+  });
+  await token.fill(TOKEN);
+  await publish.click();
+  if (await qa.waitFor({ timeout: 3000 }).then(() => true, () => false)) await qa.getByRole('button', { name: 'Continue' }).click();
+  await panel.getByText('the site link could not be remembered on this device', { exact: false }).waitFor({ timeout: 60000 });
+  assert.match(await status.innerText(), /^Site published: https:\/\/calm-otter-7319\.netlify\.app/);
+  assert.equal(await status.getAttribute('data-netlify-status'), 'ready');
   assert.ok(!(await deviceData(page)).includes(SITE.id));
   assert.deepEqual(errors, []);
   console.log('PASS: checked HTML export published to Netlify (simulated API), token never stored, site link remembered and updated, errors explained');
