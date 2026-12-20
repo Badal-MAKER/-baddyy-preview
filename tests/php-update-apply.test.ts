@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -9,6 +9,7 @@ import '../src/catalogue';
 import { prepareExportFiles } from '../src/export';
 import { PHP_CORE_VERSION, sha256Bytes } from '../src/export/php';
 import { writeFileMap } from './helpers/fs';
+import { freePort } from './helpers/port';
 
 const hasPhp = (() => { try { execFileSync('php', ['-v']); return true; } catch { return false; } })();
 const root = mkdtempSync(join(tmpdir(), 'wb-update-'));
@@ -173,14 +174,22 @@ describe.runIf(hasPhp)('PHP update: preflight and apply-update (real PHP)', () =
     expect(JSON.parse(read('data/deployment.json')).core).toBe(PHP_CORE_VERSION);
   });
 
-  it('is CLI only', () => {
-    for (const f of ['preflight.php', 'apply-update.php']) {
-      const r = spawnSync('php-cgi', ['-f', join(stage, 'inc', f)], { encoding: 'utf8' });
-      if (r.error) continue; // php-cgi is optional; the SAPI guard is the first statement either way
-      expect(r.stdout).toMatch(/Status: 404/);
-    }
-    for (const f of ['preflight.php', 'apply-update.php']) {
-      expect(readFileSync(join(stage, 'inc', f), 'utf8').split('\n')[2]).toBe("if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }");
+  it('is CLI only: over HTTP both tools answer 404 and run nothing', async () => {
+    const port = await freePort();
+    const server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', stage], { stdio: 'ignore' });
+    try {
+      const before = snapshot(live);
+      for (const f of ['preflight.php', 'apply-update.php']) {
+        let res: Response | undefined;
+        for (let i = 0; i < 50 && !res; i++) {
+          try { res = await fetch(`http://127.0.0.1:${port}/inc/${f}?${encodeURIComponent(live)}`); } catch { await new Promise((r) => setTimeout(r, 100)); }
+        }
+        expect(res!.status).toBe(404);
+        expect(await res!.text()).toBe('');
+      }
+      expect(snapshot(live)).toEqual(before);
+    } finally {
+      server.kill();
     }
   });
 });
