@@ -38,6 +38,7 @@ try {
     if (request.url().endsWith('/models')) return route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ data: [{ id: 'smoke-model' }] }) });
     chats.push({ auth: await request.headerValue('authorization'), body: request.postDataJSON() });
     if (mode === 'hang') return; // never answered: the editor must cancel it
+    if (mode === 'slow') await new Promise(resolve => setTimeout(resolve, 2500));
     const content = JSON.stringify({ title: 'Smoke title from AI for this page', description: 'A smoke description from the stand-in AI server, long enough for the description field of the page in Google.' });
     return route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ choices: [{ message: { content } }] }) });
   });
@@ -69,14 +70,35 @@ try {
   assert.equal(await title.inputValue(), before);
   await generate.click();
   await dialog.getByRole('button', { name: 'Continue' }).click();
-  await page.waitForFunction(() => document.querySelector('input[value="Smoke title from AI for this page"]') !== null || [...document.querySelectorAll('input')].some(i => i.value === 'Smoke title from AI for this page'));
+  // 6.2: nothing changes until the user reviews and applies; discard leaves the page as it was.
+  const review = page.locator('[data-ai-review]');
+  await review.waitFor();
   assert.equal(chats.length, 1);
   assert.equal(chats[0].auth, 'Bearer ' + KEY);
   assert.equal(chats[0].body.max_tokens, 512, 'the answer is size-limited');
+  assert.equal(await title.inputValue(), before, 'not applied before review');
+  await review.getByText('Smoke title from AI for this page').waitFor();
+  await page.locator('[data-ai-discard]').click();
+  await review.waitFor({ state: 'detached' });
+  assert.equal(await title.inputValue(), before, 'discard changes nothing');
   await generate.click(); // consent is remembered for this host
-  await page.waitForTimeout(300);
-  assert.equal(await dialog.count(), 0);
+  await review.waitFor();
+  assert.equal(await page.locator('.baddyy-action-dialog[open]').count(), 0, 'consent asked once per host');
   assert.equal(chats.length, 2);
+  await page.locator('[data-ai-apply]').click();
+  await review.waitFor({ state: 'detached' });
+  assert.equal(await title.inputValue(), 'Smoke title from AI for this page', 'applied after review');
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  assert.equal(await title.inputValue(), before, 'one undo step restores the page');
+  // An edit made while the AI is working is never overwritten: the stale proposal is refused.
+  mode = 'slow';
+  await generate.click();
+  await title.fill('Typed while the AI was working');
+  await review.waitFor();
+  await page.locator('[data-ai-apply]').click();
+  await page.getByText('The site changed while the AI was working').waitFor();
+  assert.equal(await title.inputValue(), 'Typed while the AI was working');
+  mode = 'answer';
 
   // 3. Cancel: a request that never answers stops on "Cancel" and the section stays as it was.
   await page.locator('aside').first().locator('ul').nth(1).getByRole('button').first().click();
@@ -100,7 +122,7 @@ try {
   await page.getByText('Request cancelled.', { exact: false }).waitFor();
   await cancel.waitFor({ state: 'detached' });
   assert.equal(await page.locator('iframe[title="Canvas"]').contentFrame().locator('body').innerText(), sectionBefore);
-  assert.equal(chats.length, 3);
+  assert.equal(chats.length, 4);
   mode = 'answer';
 
   // 4. The key lives only in the device settings record: not in the project, its transfer file or an export.
@@ -133,9 +155,9 @@ try {
   await generate.click();
   await dialog.getByText('api.example-ai.test').waitFor();
   await dialog.getByRole('button', { name: 'Cancel' }).click();
-  assert.equal(chats.length, 3);
+  assert.equal(chats.length, 4);
   assert.deepEqual(errors, []);
-  console.log('AI safety verified in ' + (process.argv[2] || 'chromium') + ': consent, cancel, key only in device settings, forget key');
+  console.log('AI safety verified in ' + (process.argv[2] || 'chromium') + ': consent, review before apply, one undo step, stale proposal refused, cancel, key only in device settings, forget key');
 } finally {
   await browser?.close();
   server.kill();

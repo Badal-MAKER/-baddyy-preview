@@ -113,7 +113,7 @@ describe('AI wiring in the app', () => {
   const sources = readdirSync(app).filter((f) => /\.tsx?$/.test(f)).map((f) => [f, readFileSync(join(app, f), 'utf8')] as const);
 
   it('every AI task call in the editor and start screen goes through openAi (consent first)', () => {
-    const TASKS = /\b(generateSiteFromBrief|generateSectionTexts|translateSite|generateSeoMeta|generateAltTexts|generateAdminSchema)\(/g;
+    const TASKS = /\b(generateSiteFromBrief|generateSectionTexts|translateSite|generateSeoMeta|generateAltTexts|generateAdminSchema|proposeSectionTexts|proposeTranslation|proposeSeoMeta|proposeAltTexts)\(/g;
     let seen = 0;
     for (const [file, src] of sources) {
       for (const m of src.matchAll(TASKS)) {
