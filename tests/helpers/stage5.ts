@@ -17,3 +17,20 @@ export function undoStage5(target: string, path: string, content: string | Uint8
   count.undone++;
   return out;
 }
+
+/** Stage 5.2 adds inc/apply-update.php and the core version + SHA-256 map to data/deployment.json (PHP targets):
+ * drop the new file and rebuild the inventory and the passport file list exactly as before (JSON with 2 spaces). */
+export function stage5Files<T>(target: string, files: Map<string, T>): Map<string, T> {
+  if (target !== 'php' && target !== 'php-update') return files;
+  const out = new Map(files);
+  if (!out.delete('inc/apply-update.php')) throw new Error('Stage 5 undo: inc/apply-update.php missing');
+  const inv = JSON.parse(String(out.get('data/deployment.json'))) as { schema: number; core: string; projectId: string; files: string[]; sha256: Record<string, string> };
+  if (!inv.core || !inv.sha256) throw new Error('Stage 5 undo: deployment.json has no core version or checksums');
+  out.set('data/deployment.json', JSON.stringify({
+    schema: inv.schema, projectId: inv.projectId, files: inv.files.filter((p) => p !== 'inc/apply-update.php'),
+  }, null, 2) as T);
+  // the export passport lists every file of the archive
+  const report = JSON.parse(String(out.get('export-report.json'))) as { files: string[] };
+  out.set('export-report.json', JSON.stringify({ ...report, files: report.files.filter((p) => p !== 'inc/apply-update.php') }, null, 2) + '\n' as T);
+  return out;
+}
