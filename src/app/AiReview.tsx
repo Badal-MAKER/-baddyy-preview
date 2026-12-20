@@ -1,6 +1,6 @@
 /** Stage 6.2 — review AI changes before they touch the project: before → after per text, choose, apply as one undo step. */
 import { useEffect, useMemo, useState } from 'react';
-import { applyProposal, patchLabel, type Proposal } from '../ai';
+import { applyProposal, patchLabel, patchWarnings, type Proposal } from '../ai';
 import { touch, type Site } from '../core';
 import { getState, toast, update, useApp } from './store';
 import { Button, Modal } from './ui';
@@ -14,7 +14,9 @@ export function AiReview({ review, onClose }: { review: AiReviewState; onClose: 
   const lang = useApp((s) => s.lang);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   const { proposal, origin } = review;
-  const [chosen, setChosen] = useState(() => new Set(proposal.patches.map((_, i) => i)));
+  const warnings = useMemo(() => proposal.patches.map(patchWarnings), [proposal]);
+  // A change that adds links, addresses or markup is left unticked: the user has to opt in on purpose.
+  const [chosen, setChosen] = useState(() => new Set(proposal.patches.flatMap((_, i) => (warnings[i]!.length ? [] : [i]))));
   const originContent = useMemo(() => content(origin), [origin]);
   const apply = () => {
     const now = getState().site;
@@ -43,6 +45,7 @@ export function AiReview({ review, onClose }: { review: AiReviewState; onClose: 
                     <span className="block text-[11px] text-slate-500">{patchLabel(proposal.base, p.path)} [{p.locale}]</span>
                     {p.before ? <span className="block whitespace-pre-wrap text-slate-500 line-through" data-before>{p.before}</span> : null}
                     <span className="block whitespace-pre-wrap text-slate-100" data-after>{p.after}</span>
+                    {warnings[i]!.length ? <span className="mt-1 block text-xs text-amber-300" data-ai-warn>⚠ {T('ИИ добавил ссылку или разметку, которой не было', 'The AI added a link or markup that was not there')}: {warnings[i]!.join(', ')}. {T('Проверьте, прежде чем применять.', 'Check it before applying.')}</span> : null}
                   </span>
                 </label>
               </li>

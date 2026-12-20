@@ -39,7 +39,9 @@ try {
     chats.push({ auth: await request.headerValue('authorization'), body: request.postDataJSON() });
     if (mode === 'hang') return; // never answered: the editor must cancel it
     if (mode === 'slow') await new Promise(resolve => setTimeout(resolve, 2500));
-    const content = JSON.stringify({ title: 'Smoke title from AI for this page', description: 'A smoke description from the stand-in AI server, long enough for the description field of the page in Google.' });
+    const content = mode === 'inject'
+      ? JSON.stringify({ title: 'Cheap deals at https://evil.example/pay', description: 'A smoke description from the stand-in AI server, long enough for the description field of the page in Google.' })
+      : JSON.stringify({ title: 'Smoke title from AI for this page', description: 'A smoke description from the stand-in AI server, long enough for the description field of the page in Google.' });
     return route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ choices: [{ message: { content } }] }) });
   });
 
@@ -76,6 +78,9 @@ try {
   assert.equal(chats.length, 1);
   assert.equal(chats[0].auth, 'Bearer ' + KEY);
   assert.equal(chats[0].body.max_tokens, 512, 'the answer is size-limited');
+  // 6.3: site content reaches the model only as fenced data under the system rule.
+  assert.match(chats[0].body.messages[0].content, /untrusted content/);
+  assert.match(chats[0].body.messages.at(-1).content, /<data name="website_name">/);
   assert.equal(await title.inputValue(), before, 'not applied before review');
   await review.getByText('Smoke title from AI for this page').waitFor();
   await page.locator('[data-ai-discard]').click();
@@ -97,6 +102,19 @@ try {
   await review.waitFor();
   await page.locator('[data-ai-apply]').click();
   await page.getByText('The site changed while the AI was working').waitFor();
+  assert.equal(await title.inputValue(), 'Typed while the AI was working');
+  // 6.3: a change that adds a link is flagged and left unticked; only a deliberate tick applies it.
+  mode = 'inject';
+  await generate.click();
+  await review.waitFor();
+  await review.locator('[data-ai-warn]').first().waitFor();
+  assert.match(await review.locator('[data-ai-warn]').first().innerText(), /evil\.example/);
+  const boxes = review.locator('input[type=checkbox]');
+  assert.equal(await boxes.count(), 2);
+  assert.equal(await boxes.nth(0).isChecked(), false, 'a change with a new link is unticked');
+  assert.equal(await boxes.nth(1).isChecked(), true);
+  await page.locator('[data-ai-discard]').click();
+  await review.waitFor({ state: 'detached' });
   assert.equal(await title.inputValue(), 'Typed while the AI was working');
   mode = 'answer';
 
@@ -122,7 +140,7 @@ try {
   await page.getByText('Request cancelled.', { exact: false }).waitFor();
   await cancel.waitFor({ state: 'detached' });
   assert.equal(await page.locator('iframe[title="Canvas"]').contentFrame().locator('body').innerText(), sectionBefore);
-  assert.equal(chats.length, 4);
+  assert.equal(chats.length, 5);
   mode = 'answer';
 
   // 4. The key lives only in the device settings record: not in the project, its transfer file or an export.
@@ -155,7 +173,7 @@ try {
   await generate.click();
   await dialog.getByText('api.example-ai.test').waitFor();
   await dialog.getByRole('button', { name: 'Cancel' }).click();
-  assert.equal(chats.length, 4);
+  assert.equal(chats.length, 5);
   assert.deepEqual(errors, []);
   console.log('AI safety verified in ' + (process.argv[2] || 'chromium') + ': consent, review before apply, one undo step, stale proposal refused, cancel, key only in device settings, forget key');
 } finally {

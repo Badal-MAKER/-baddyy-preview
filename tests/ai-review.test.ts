@@ -89,7 +89,7 @@ describe('AI proposals', () => {
 
   it('translation: only the new language; the source language stays byte for byte', async () => {
     const s = site();
-    const ai = local((prompt) => Object.fromEntries(Object.entries(JSON.parse(prompt.slice(prompt.indexOf('{')))).map(([k, v]) => [k, `DE ${v}`])));
+    const ai = local((prompt) => Object.fromEntries(Object.entries(JSON.parse(/<data name="texts">\n(.*)\n<\/data>/.exec(prompt)![1]!) as Record<string, string>).map(([k, v]) => [k, `DE ${v}`])));
     const p = await proposeTranslation(ai, s, 'en', 'de');
     expect(p.patches.length).toBeGreaterThan(5);
     expect(p.patches.every((x) => x.locale === 'de' && x.after.startsWith('DE '))).toBe(true);

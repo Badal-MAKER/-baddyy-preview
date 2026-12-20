@@ -71,7 +71,7 @@ describe('AI tasks', () => {
   it('translates the whole site in batches and keeps it valid', async () => {
     const f: FetchLike = async (_u, init) => {
       const prompt = JSON.parse(String(init?.body)).messages[1].content as string;
-      const obj = JSON.parse(prompt.slice(prompt.lastIndexOf('{')));
+      const obj = JSON.parse(/<data name="texts">\n(.*)\n<\/data>/.exec(prompt)![1]!) as Record<string, string>; // 6.3: texts arrive as a fenced data block
       return chatReply(JSON.stringify(Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, `DE:${v}`]))));
     };
     const s = await translateSite(new AiClient({ baseUrl: 'localhost:1', model: 'm' }, f), blankTemplate(['en']), 'en', 'de', { batch: 10 });
