@@ -4,6 +4,7 @@ import { applyProposal, patchLabel, patchWarnings, type Proposal } from '../ai';
 import { touch, type Site } from '../core';
 import { getState, toast, update, useApp } from './store';
 import { Button, Modal } from './ui';
+import { pick } from './i18n';
 
 export interface AiReviewState { title: string; proposal: Proposal; origin: Site; onApplied?: () => void }
 
@@ -12,7 +13,7 @@ const content = (s: Site) => JSON.stringify({ ...s, meta: { ...s.meta, updatedAt
 
 export function AiReview({ review, onClose }: { review: AiReviewState; onClose: () => void }) {
   const lang = useApp((s) => s.lang);
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   const { proposal, origin } = review;
   const warnings = useMemo(() => proposal.patches.map(patchWarnings), [proposal]);
   // A change that adds links, addresses or markup is left unticked: the user has to opt in on purpose.

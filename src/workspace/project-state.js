@@ -1,4 +1,5 @@
 import * as core from './core-api';
+import { pick } from '../app/i18n';
 
 export function workspaceCoreExport(name, type = 'function') {
   const member = core[name];
@@ -145,13 +146,12 @@ export function writeProjectRecord(projectState) {
 }
 
 export function showProjectData(state, lang, save) {
-  const ru = lang === 'ru';
   const previous = document.activeElement;
   const dialog = document.createElement('dialog');
   dialog.className = 'baddyy-workspace-dialog baddyy-project-data';
   const header = document.createElement('h2');
   header.id = 'baddyy-project-data-title';
-  header.textContent = ru ? 'Данные проекта' : 'Project data';
+  header.textContent = pick(lang, 'Данные проекта', 'Project data');
   dialog.setAttribute('aria-labelledby', header.id);
   const form = document.createElement('form');
   const editor = document.createElement('textarea');
@@ -177,7 +177,7 @@ export function showProjectData(state, lang, save) {
     status.append(list);
     if (error.remaining) {
       const more = document.createElement('p');
-      more.textContent = (ru ? 'Ещё ошибок: ' : 'Additional issues: ') + error.remaining;
+      more.textContent = (pick(lang, 'Ещё ошибок: ', 'Additional issues: ')) + error.remaining;
       status.append(more);
     }
   }
@@ -186,12 +186,12 @@ export function showProjectData(state, lang, save) {
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'baddyy-workspace-close';
-  close.textContent = ru ? 'Отмена' : 'Cancel';
+  close.textContent = pick(lang, 'Отмена', 'Cancel');
   close.onclick = () => dialog.close();
   const apply = document.createElement('button');
   apply.type = 'submit';
   apply.className = 'baddyy-workspace-choice';
-  apply.textContent = ru ? 'Применить' : 'Apply';
+  apply.textContent = pick(lang, 'Применить', 'Apply');
   controls.append(close, apply);
   form.append(editor, status, controls);
   dialog.append(header, form);
@@ -206,7 +206,7 @@ export function showProjectData(state, lang, save) {
     try {
       data = JSON.parse(editor.value);
     } catch (error) {
-      status.textContent = (ru ? 'Ошибка JSON: ' : 'Invalid JSON: ') + error.message;
+      status.textContent = (pick(lang, 'Ошибка JSON: ', 'Invalid JSON: ')) + error.message;
       editor.setAttribute('aria-invalid', 'true');
       editor.focus();
       return;
@@ -220,7 +220,7 @@ export function showProjectData(state, lang, save) {
       await save(data);
       dialog.close();
     } catch (error) {
-      showError(error ?? new Error(ru ? 'Ошибка сохранения' : 'Save failed'));
+      showError(error ?? new Error(pick(lang, 'Ошибка сохранения', 'Save failed')));
       status.focus();
     } finally {
       saving = false;

@@ -3,6 +3,7 @@ import { LicenseScreen } from './License';
 import { Paywall } from './Paywall';
 import { Projects } from './Projects';
 import { pageDoc } from './TemplatePreview';
+import { pick } from './i18n';
 import { boot, closeProject, downloadRecoveryCopy, readOnlyProject, useApp } from './store';
 
 const Editor = lazy(async () => ({ default: (await import('./Editor')).Editor }));
@@ -46,15 +47,15 @@ export function App() {
 
 function ReadOnlyProject() {
   const site = useApp((s) => s.site)!;
-  const ru = useApp((s) => s.lang === 'ru');
+  const lng = useApp((s) => s.lang);
   const unsaved = useApp((s) => s.saving === 'saving' || s.saving === 'error');
   const [page, setPage] = useState(0);
   return <main>
     <header className="flex flex-wrap items-center gap-4 p-4">
-      <button onClick={() => void closeProject()}>{ru ? 'К проектам' : 'Back to projects'}</button>
-      {unsaved ? <button onClick={() => void downloadRecoveryCopy()}>{ru ? 'Скачать несохранённую копию' : 'Download recovery copy'}</button> : null}
-      <strong>{site.meta.name} · {ru ? 'Только чтение' : 'Read only'}</strong>
-      <select aria-label={ru ? 'Страница' : 'Page'} value={page} onChange={e => setPage(Number(e.target.value))}>
+      <button onClick={() => void closeProject()}>{pick(lng, 'К проектам', 'Back to projects')}</button>
+      {unsaved ? <button onClick={() => void downloadRecoveryCopy()}>{pick(lng, 'Скачать несохранённую копию', 'Download recovery copy')}</button> : null}
+      <strong>{site.meta.name} · {pick(lng, 'Только чтение', 'Read only')}</strong>
+      <select aria-label={pick(lng, 'Страница', 'Page')} value={page} onChange={e => setPage(Number(e.target.value))}>
         {site.pages.map((item, i) => <option key={item.id} value={i}>{item.slug || '/'}</option>)}
       </select>
     </header>

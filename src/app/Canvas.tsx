@@ -8,12 +8,13 @@ import { defaultAssetUrl, detailPages, getPath, setPath, t, duplicateSection, fi
 import { HIGHLIGHT_EVENT, peekField, requestFocus, setSlotAspects } from './focus';
 import { siteCss } from '../export/files';
 import { getState, goFlexible, select, setLocale, setPage, setPanel, toast, update, useApp } from './store';
+import { pick, translate, type UiLang } from './i18n';
 
 const EDITOR_JS = `
 (function(){
   var sel = null, editing = null, cfg = { lang: 'en', pro: false }, bar = null, ebar = null;
   function send(m){ parent.postMessage(Object.assign({ wb: 1 }, m), '*'); }
-  function L(ru, en){ return cfg.lang === 'ru' ? ru : en; }
+  function L(ru, en){ return cfg.lang === 'ru' ? ru : cfg.lang === 'en' ? en : (cfg.t && cfg.t[en]) || en; }
   // Small toolbars live in a shadow root, so the site's own CSS never restyles them.
   var BAR_CSS = ':host{all:initial}div{display:flex;gap:4px;padding:4px;border-radius:10px;background:#0f172a;box-shadow:0 6px 20px rgba(15,23,42,.35);font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button{all:unset;cursor:pointer;color:#fff;padding:7px 9px;border-radius:7px;white-space:nowrap}button:hover,button:focus-visible{background:#4f46e5}button[disabled]{opacity:.45;cursor:default;background:none}';
   function makeBar(items){
@@ -150,12 +151,19 @@ const EDITOR_JS = `
   window.addEventListener('load', frames); var ft; window.addEventListener('resize', function(){ clearTimeout(ft); ft = setTimeout(frames, 200); });
   send({ type: 'ready' }); setTimeout(frames, 300);
 })();`;
+/** Stage 7.2: the frame script's English strings (`L('ru', 'en')`) in the interface language, sent with its config. */
+const FRAME_EN = [...EDITOR_JS.matchAll(/L\('(?:[^'\\]|\\.)*',\s*'((?:[^'\\]|\\.)*)'\)/g)].map((m) => m[1]!);
+function frameStrings(lang: UiLang): Record<string, string> | undefined {
+  if (lang === 'ru' || lang === 'en') return undefined;
+  return Object.fromEntries(FRAME_EN.map((en) => [en, translate(lang, en)]));
+}
+
 
 const EDITOR_CSS = `[data-wb-section] img{cursor:pointer}[data-wb-section] img:hover{outline:3px dashed rgba(99,102,241,.75);outline-offset:-3px}[data-wb-field]{cursor:text}[data-wb-field]:focus-visible{outline:2px solid #6366F1;outline-offset:2px}[data-wb-field]:hover{outline:2px dashed rgba(99,102,241,.6);outline-offset:2px}[contenteditable]{outline:2px solid #6366F1!important;outline-offset:2px;background:rgba(99,102,241,.06)}[data-wb-section]{position:relative}[data-wb-section]:hover{box-shadow:inset 0 0 0 1px rgba(99,102,241,.35)}.wb-selected{box-shadow:inset 0 0 0 2px #6366F1!important}img[data-wb-field]{cursor:pointer}.wb-hl{outline:3px solid #f59e0b!important;outline-offset:3px;background-color:rgba(245,158,11,.12)!important;border-radius:4px}@keyframes wbflash{0%{box-shadow:inset 0 0 0 4px #22c55e,0 0 0 9999px rgba(34,197,94,0)}100%{box-shadow:inset 0 0 0 4px rgba(34,197,94,0)}}.wb-flash{animation:wbflash 1.2s ease-out}`;
 
 /** Where a tapped canvas photo is edited: its section field, a collection record, or nowhere (template art). */
 function openPhoto(site: Site, d: { id?: string; field?: string; src?: string }) {
-  const ru = getState().lang === 'ru';
+  const lng = getState().lang;
   if (d.field) {
     const [secId, path] = d.field.split('|');
     // kit images mark their alt text (`image.alt`); the field itself is `image`.
@@ -178,7 +186,7 @@ function openPhoto(site: Site, d: { id?: string; field?: string; src?: string })
     }
   }
   if (d.id) select(d.id);
-  toast(ru ? 'Это фото — часть оформления шаблона, в редакторе оно не меняется. Тексты и остальные фото секции — в «Свойствах».' : 'This photo is part of the template design and is not edited here. The section’s text and other photos are in Properties.');
+  toast(pick(lng, 'Это фото — часть оформления шаблона, в редакторе оно не меняется. Тексты и остальные фото секции — в «Свойствах».', 'This photo is part of the template design and is not edited here. The section’s text and other photos are in Properties.'));
 }
 
 /** What the section toolbar on the canvas may offer: shared header/footer only open settings. */
@@ -215,7 +223,7 @@ function moveItem(site: Site, field: string, dir: number) {
   if (!m || !sec || !dir) return;
   const list = getPath(sec.props, m[1]!);
   const i = Number(m[2]), j = i + dir;
-  if (!Array.isArray(list) || j < 0 || j >= list.length) { toast(getState().lang === 'ru' ? 'Дальше двигать некуда.' : 'It cannot move further.'); return; }
+  if (!Array.isArray(list) || j < 0 || j >= list.length) { toast(pick(getState().lang, 'Дальше двигать некуда.', 'It cannot move further.')); return; }
   const next = [...list]; [next[i], next[j]] = [next[j], next[i]];
   update(updateSection(site, sec.id, { props: setPath(sec.props, m[1]!, next) }));
   select(sec.id);
@@ -223,15 +231,15 @@ function moveItem(site: Site, field: string, dir: number) {
 
 /** A link on the canvas leads to a page of this site: open that page in the editor (collection pages too). */
 function openHref(site: Site, href: string) {
-  const ru = getState().lang === 'ru';
+  const lng = getState().lang;
   let parts = href.split(/[?#]/)[0]!.split('/').filter(Boolean);
   if (parts[0] && site.meta.locales.includes(parts[0])) { setLocale(parts[0]); parts = parts.slice(1); }
   const slug = parts.join('/');
   const page = site.pages.find((p) => p.slug === slug) ?? detailPages(site).find((d) => d.page.slug === slug)?.page;
-  if (!page) { toast(ru ? 'Эта ссылка ведёт не на страницу сайта — она откроется на опубликованном сайте.' : 'This link does not lead to a page of the site; it opens on the published site.'); return; }
+  if (!page) { toast(pick(lng, 'Эта ссылка ведёт не на страницу сайта — она откроется на опубликованном сайте.', 'This link does not lead to a page of the site; it opens on the published site.')); return; }
   setPage(page.id);
   const name = t(page.title, getState().locale) || slug;
-  toast(ru ? `Открыта страница «${name || 'Главная'}». Вернуться — список «Страницы».` : `Opened page “${name || 'Home'}”. Go back from the Pages list.`);
+  toast(pick(lng, `Открыта страница «${name || 'Главная'}». Вернуться — список «Страницы».`, `Opened page “${name || 'Home'}”. Go back from the Pages list.`));
 }
 
 /** Section toolbar actions from the canvas. Duplicate and delete switch on Flexible editing (free) first. */
@@ -239,7 +247,7 @@ function canvasAction(act: string, id: string, field?: string) {
   const st = getState();
   const site = st.site;
   if (!site) return;
-  const ru = st.lang === 'ru';
+  const lng = st.lang;
   const showPanel = () => window.dispatchEvent(new Event('baddyy:show-panel'));
   if (act === 'field' && field) {
     const [secId, path] = field.split('|');
@@ -250,12 +258,12 @@ function canvasAction(act: string, id: string, field?: string) {
   if (act === 'up' || act === 'down') { update(moveSection(site, id, act === 'up' ? -1 : 1)); return; }
   if (act === 'hide') {
     update(updateSection(site, id, { hidden: true })); select(id);
-    toast(ru ? 'Секция скрыта и не попадёт на сайт. Вернуть — галочка «Скрыть секцию» в «Свойствах» или кнопка ↶.' : 'Section hidden; it is left off the site. Bring it back with “Hide section” in Properties or ↶.');
+    toast(pick(lng, 'Секция скрыта и не попадёт на сайт. Вернуть — галочка «Скрыть секцию» в «Свойствах» или кнопка ↶.', 'Section hidden; it is left off the site. Bring it back with “Hide section” in Properties or ↶.'));
     return;
   }
   goFlexible();
   if (act === 'dup') update(duplicateSection(site, id));
-  if (act === 'del') { update(removeSection(site, id)); select(null); toast(ru ? 'Секция удалена. Вернуть — кнопка ↶.' : 'Section deleted. Undo with ↶.'); }
+  if (act === 'del') { update(removeSection(site, id)); select(null); toast(pick(lng, 'Секция удалена. Вернуть — кнопка ↶.', 'Section deleted. Undo with ↶.')); }
 }
 
 /** Full preview HTML for a page (also used by the responsive QA check). */
@@ -309,7 +317,7 @@ export function Canvas({ sheet = false }: { sheet?: boolean } = {}) {
   const scaleRef = useRef(1);
   const sheetRef = useRef(sheet);
   const fit = box.w ? Math.min(1, box.w / device) : 1;
-  useEffect(() => { scaleRef.current = fit; sheetRef.current = sheet; post({ type: 'cfg', cfg: { lang, pro: mode === 'pro', scale: fit, nobar: sheet } }); post({ type: 'select', id: getState().sectionId, bar: barInfo(getState().site!, getState().sectionId) }); }, [mode, lang, fit, sheet]);
+  useEffect(() => { scaleRef.current = fit; sheetRef.current = sheet; post({ type: 'cfg', cfg: { lang, t: frameStrings(lang), pro: mode === 'pro', scale: fit, nobar: sheet } }); post({ type: 'select', id: getState().sectionId, bar: barInfo(getState().site!, getState().sectionId) }); }, [mode, lang, fit, sheet]);
   useEffect(() => {
     const onHl = (e: Event) => post({ type: 'hl', field: (e as CustomEvent<string | null>).detail });
     window.addEventListener(HIGHLIGHT_EVENT, onHl);
@@ -322,7 +330,7 @@ export function Canvas({ sheet = false }: { sheet?: boolean } = {}) {
       const d = e.data as { type: string; id?: string; field?: string; value?: string; y?: number };
       const st = getState();
       if (d.type === 'ready') {
-        post({ type: 'cfg', cfg: { lang: st.lang, pro: st.mode === 'pro', scale: scaleRef.current, nobar: sheetRef.current } });
+        post({ type: 'cfg', cfg: { lang: st.lang, t: frameStrings(st.lang), pro: st.mode === 'pro', scale: scaleRef.current, nobar: sheetRef.current } });
         post({ type: 'scroll', y: scrollY.current });
         post({ type: 'select', id: st.sectionId, bar: st.site ? barInfo(st.site, st.sectionId) : null });
         if (flash.current) { post({ type: 'flash', ...flash.current }); flash.current = null; }

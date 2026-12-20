@@ -11,11 +11,12 @@ import { isB2bProjectTemplate } from '../catalogue/b2b-projects';
 import { ensurePhotos } from '../catalogue/photo-loader';
 import { assetSource } from '../catalogue/asset-sources';
 import { useApp } from './store';
+import { loc, pick, type UiLang } from './i18n';
 
 
 const cache = new Map<string, Site>();
 /** The template as a site in the UI language (built once per template and language). */
-export function templateSite(tpl: TemplateInfo, lang: 'ru' | 'en'): Site {
+export function templateSite(tpl: TemplateInfo, lang: UiLang): Site {
   const key = `${tpl.id}:${lang}`;
   if (!cache.has(key)) cache.set(key, (tpl.buildPreview ?? tpl.build).call(tpl, { locales: lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'] }));
   return cache.get(key)!;
@@ -80,9 +81,9 @@ export function TemplateDemo(props: DemoProps) {
   }, [props.tpl.id]);
   const failed = status?.id === props.tpl.id && !status.ok;
   if (status?.id === props.tpl.id && status.ok) return <DemoView {...props} />;
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   return (
-    <DemoShell name={props.tpl.name[lang]} label={`${T('Демо', 'Demo')}: ${props.tpl.name[lang]}`} onClose={props.onClose} device={1280} setDevice={() => {}}
+    <DemoShell name={loc(lang, props.tpl.name)} label={`${T('Демо', 'Demo')}: ${loc(lang, props.tpl.name)}`} onClose={props.onClose} device={1280} setDevice={() => {}}
       status={<p role="status" className="baddyy-field-demo-status">
         {failed ? T('Не удалось загрузить фото шаблона. Проверьте соединение и откройте демо снова.', 'Could not load the template photos. Check the connection and open the demo again.') : T('Загружаем фото шаблона…', 'Loading template photos…')}
       </p>} />
@@ -91,7 +92,7 @@ export function TemplateDemo(props: DemoProps) {
 
 function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const lang = useApp((s) => s.lang);
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   const site = templateSite(tpl, lang);
   // Open in the app's language whenever the template has it: some templates keep Russian as their default locale.
   const [locale, setLocale] = useState(() => (site.meta.locales.includes(lang) ? lang : site.meta.defaultLocale));
@@ -157,9 +158,9 @@ function DemoView({ tpl, initialPage, onClose, onUse, tip }: DemoProps) {
   const doc = useMemo(() => pageDoc(site, pageIndex, true, search, detail, locale, initialFrameState, true), [site, pageIndex, search, detail, locale, initialFrameState]);
   const page = detail?.page ?? site.pages[pageIndex] ?? site.pages[0]!;
   const pageName = (p: Site['pages'][number]) => (p.slug ? t(p.title, locale).split(' — ')[0] : T('Главная', 'Home'));
-  const pageText = (page.slug ? t(page.description, locale) : '') || tpl.description[lang];
+  const pageText = (page.slug ? t(page.description, locale) : '') || loc(lang, tpl.description);
   return (
-    <DemoShell name={tpl.name[lang]} label={`${T('Демо', 'Demo')}: ${tpl.name[lang]}`} onClose={onClose} onUse={onUse} device={device} setDevice={setDevice}
+    <DemoShell name={loc(lang, tpl.name)} label={`${T('Демо', 'Demo')}: ${loc(lang, tpl.name)}`} onClose={onClose} onUse={onUse} device={device} setDevice={setDevice}
       pageSelect={
         <label className="baddyy-field-demo-page">{T('Страница демо', 'Preview page')}
           <select value={detail ? 'detail' : String(pageIndex)} onChange={(e) => { if (e.target.value !== 'detail') { setInitialFrameState(frameState.current); setView({ pageIndex: Number(e.target.value), search: '' }); } }}>
@@ -185,7 +186,7 @@ type ShellProps = {
  * title and close, three equal width buttons, a page list, the scaled page and a footer with "Use template". */
 function DemoShell({ name, label, onClose, onUse, device, setDevice, pageSelect, footer, frame, status }: ShellProps) {
   const lang = useApp((s) => s.lang);
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   const dialog = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [bounds, setBounds] = useState({ width: 0, height: 0 });
@@ -208,7 +209,7 @@ function DemoShell({ name, label, onClose, onUse, device, setDevice, pageSelect,
         <button type="button" className="baddyy-workspace-close" onClick={onClose} aria-label="Close" title={T('Закрыть демо', 'Close demo')}>×</button>
       </header>
       <div role="group" aria-label={T('Ширина', 'Width')} className="baddyy-field-demo-widths">
-        {DEVICES.map(([px, ru, en]) => <button key={px} type="button" aria-pressed={device === px} aria-label={`${lang === 'ru' ? ru : en} ${px}`} onClick={() => setDevice(px)}>{lang === 'ru' ? ru : en}</button>)}
+        {DEVICES.map(([px, ru, en]) => <button key={px} type="button" aria-pressed={device === px} aria-label={`${pick(lang, ru, en)} ${px}`} onClick={() => setDevice(px)}>{lang === 'ru' ? ru : en}</button>)}
       </div>
       {pageSelect ?? <span />}
       <div ref={stage} className="baddyy-field-demo-stage">

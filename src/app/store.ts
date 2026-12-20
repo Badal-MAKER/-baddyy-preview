@@ -12,7 +12,7 @@ import {
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
 import { AccountProvider } from '../billing/providers/account';
 import { displacedProject, editableProjects } from './project-access';
-import { detectLang, type UiLang } from './i18n';
+import { baseLang, detectLang, ensureUiLang, isUiLang, pick, translate, type UiLang } from './i18n';
 import { readProjectRecord } from './project-record';
 import { materializeProjectState, readProjectRecord as readStoredProject, readProjectState, writeProjectRecord, type ProjectState } from '../workspace/project-state.js';
 import { isProjectTransfer, readProjectTransfer, type EditableSite } from './project-transfer';
@@ -58,7 +58,7 @@ export interface AppState {
 }
 
 let state: AppState = {
-  ready: false, catalogue: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], editableSelection: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
+  ready: false, catalogue: false, platform: null, lang: baseLang(detectLang()), screen: 'projects', projects: [], editableSelection: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
   pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle', saveError: null,
   ent: entitlementsFor(FREE_STATE), paywall: { open: false }, licenseOpen: false,
   ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null, transferReport: null,
@@ -134,10 +134,11 @@ export async function boot(): Promise<void> {
     const raw = await s.get(KEY.settings);
     let settings: Partial<Pick<AppState, 'lang' | 'ai' | 'mode'>> = {};
     try { settings = (JSON.parse(raw ?? 'null') as typeof settings | null) ?? {}; } catch { /* повреждённые настройки = значения по умолчанию */ }
+    const lang = await uiLangReady(isUiLang(settings.lang) ? settings.lang : detectLang());
     const ent = await billing!.init();
     preferencesLoaded = true;
     set({
-      ent, lang: settings.lang ?? state.lang,
+      ent, lang,
       ai: bindAiKey({ ...state.ai, baseUrl: platform.aiHint, ...(settings.ai ?? {}) }),
       mode: settings.mode === 'pro' ? 'pro' : 'beginner',
     });
@@ -169,14 +170,21 @@ export async function boot(): Promise<void> {
 }
 
 /** Как `rA` в main: смена режима сразу сохраняет открытый проект (режим входит в его запись). */
+/** Stage 7.2: an interface language with a dictionary is switched to once its chunk has loaded; offline → English. */
+async function uiLangReady(lang: UiLang): Promise<UiLang> {
+  return ensureUiLang(lang).then(() => lang, () => baseLang(lang));
+}
+
 export async function setPreferences(changes: Partial<Pick<AppState, 'lang' | 'ai' | 'mode'>>) {
   const modeChanged = Object.hasOwn(changes, 'mode') && changes.mode !== state.mode;
+  if (changes.lang) changes = { ...changes, lang: await uiLangReady(changes.lang) };
   set(changes);
   if (modeChanged && state.site) await flushSave();
   await state.platform?.storage.set(KEY.settings, JSON.stringify({ lang: state.lang, ai: state.ai, mode: state.mode })).catch(() => undefined);
 }
 
 export async function saveSettings(patch: Partial<Pick<AppState, 'lang' | 'ai' | 'mode'>>) {
+  if (patch.lang) patch = { ...patch, lang: await uiLangReady(patch.lang) };
   set(patch);
   // Settings stay in memory if the device storage refuses the write; the next change retries.
   await state.platform?.storage.set(KEY.settings, JSON.stringify({ lang: state.lang, ai: state.ai, mode: state.mode })).catch(() => undefined);
@@ -204,9 +212,9 @@ async function writeIndex(projects: ProjectMeta[]) {
 
 export async function createProject(site: Site): Promise<boolean> {
   assertPhotosLoaded(site);
-  if (state.projects.length >= state.ent.limits.projects) { openPaywall(); toast(state.lang === 'ru' ? `Лимит проектов тарифа: ${state.ent.limits.projects}` : `Plan project limit: ${state.ent.limits.projects}`); return false; }
+  if (state.projects.length >= state.ent.limits.projects) { openPaywall(); toast(pick(state.lang, `Лимит проектов тарифа: ${state.ent.limits.projects}`, `Plan project limit: ${state.ent.limits.projects}`)); return false; }
   // Imports and AI-generated sites obey the language limit too (audit F-BILL-4).
-  if (site.meta.locales.length > state.ent.limits.locales) { openPaywall(); toast(state.lang === 'ru' ? `Тариф позволяет языков в проекте: ${state.ent.limits.locales}` : `Your plan allows ${state.ent.limits.locales} languages per project`); return false; }
+  if (site.meta.locales.length > state.ent.limits.locales) { openPaywall(); toast(pick(state.lang, `Тариф позволяет языков в проекте: ${state.ent.limits.locales}`, `Your plan allows ${state.ent.limits.locales} languages per project`)); return false; }
   const s = { ...site, id: uid('prj') };
   try {
     const platform = state.platform!;
@@ -221,7 +229,7 @@ export async function createProject(site: Site): Promise<boolean> {
       await writeIndex([record,...state.projects]);
     }
   } catch {
-    toast(state.lang === 'ru' ? 'Не удалось сохранить новый проект на устройстве (хранилище браузера недоступно или переполнено). Освободите место и попробуйте ещё раз.' : 'Could not save the new project on this device (browser storage unavailable or full). Free some space and try again.');
+    toast(pick(state.lang, 'Не удалось сохранить новый проект на устройстве (хранилище браузера недоступно или переполнено). Освободите место и попробуйте ещё раз.', 'Could not save the new project on this device (browser storage unavailable or full). Free some space and try again.'));
     return false;
   }
   await openProject(s.id);
@@ -269,7 +277,7 @@ export async function chooseEditableProject(id: string) {
     set({ editableSelection: selection });
     notifyProjects();
   } catch {
-    toast(state.lang === 'ru' ? 'Не удалось сохранить выбор.' : 'Could not save the selection.');
+    toast(pick(state.lang, 'Не удалось сохранить выбор.', 'Could not save the selection.'));
   }
 }
 
@@ -281,15 +289,15 @@ export async function chooseEditableProject(id: string) {
 export async function createFromTemplateWithBusiness(templateId: string, fromId: string, opts: { palette?: boolean } = {}): Promise<boolean> {
   await loadCatalogue();
   await pendingWrites;
-  const ru = state.lang === 'ru';
+  const lng = state.lang;
   try {
     const {projectStore, storage} = state.platform!;
     const raw = projectStore ? (await projectStore.loadProject(fromId)).body : await storage.get(KEY.project(fromId));
-    if (raw === null) { toast(ru ? 'Проект с данными компании не найден' : 'The project with the company data was not found'); return false; }
+    if (raw === null) { toast(pick(lng, 'Проект с данными компании не найден', 'The project with the company data was not found')); return false; }
     await ensurePhotos(recordTemplateId(raw));
     const { site: from } = migrateTemplateSite(readStoredProject(raw, fromId, state.mode).site);
     const tpl = TEMPLATES.find((t) => t.id === templateId) ?? (await import('../core/templates/library')).templateById(templateId);
-    if (!tpl) { toast(ru ? 'Шаблон не найден' : 'Template not found'); return false; }
+    if (!tpl) { toast(pick(lng, 'Шаблон не найден', 'Template not found')); return false; }
     await ensurePhotos(tpl.id);
     // The source as it was created (demo values that are not company data): catalogue template, starter skeleton or
     // empty canvas (its name depends on the interface language at creation, so both are known demo values).
@@ -298,12 +306,12 @@ export async function createFromTemplateWithBusiness(templateId: string, fromId:
       : from.meta.templateId === 'blank' ? blankTemplate(from.meta.locales)
       : from.meta.templateId === 'scratch' ? [emptyCanvas(from.meta.locales, 'My website'), emptyCanvas(from.meta.locales, 'Мой сайт')]
       : undefined;
-    const locales = ru ? ['ru', 'en'] : ['en', 'ru'];
+    const locales = lng === 'ru' ? ['ru', 'en'] : ['en', 'ru'];
     const { site, report } = transferBusinessCore(from, tpl.build({ locales }), { palette: opts.palette, sourceDefault });
     if (!await createProject(site)) return false;
-    set({ transferReport: describeTransfer(report, ru) });
+    set({ transferReport: describeTransfer(report, lng === 'ru').map((line) => translate(lng, line)) });
     return true;
-  } catch (e) { toast((ru ? 'Не удалось перенести данные компании: ' : 'Could not carry over the company data: ') + (e as Error).message); return false; }
+  } catch (e) { toast((pick(lng, 'Не удалось перенести данные компании: ', 'Could not carry over the company data: ')) + (e as Error).message); return false; }
 }
 
 export function dismissTransferReport() { set({ transferReport: null }); }
@@ -338,10 +346,10 @@ export async function openProject(id: string) {
     history = new History(record.site);
     if (upgrade.status === 'migrated') history.push(site);
     set({ site, mode: record.mode, screen: 'editor', pageId: site.pages[0]!.id, sectionId: null, locale: site.meta.defaultLocale, snapshots, notes: [], saving: 'saved', saveError:null, transferReport: null });
-    const ru = state.lang === 'ru';
-    if (upgrade.status === 'migrated') toast(ru ? `Шаблон обновлён до версии ${upgrade.to}; ваши правки сохранены (отменить — Undo). ${upgrade.applied.join(' ')}` : `Template upgraded to version ${upgrade.to}; your edits are kept (Undo reverts). ${upgrade.applied.join(' ')}`);
-    else if (upgrade.status === 'newer') toast(ru ? `Сайт создан в более новой версии шаблона (${upgrade.from}); открыт без изменений.` : `The site was made with a newer template version (${upgrade.from}); opened unchanged.`);
-    else if (upgrade.status === 'failed') toast(ru ? 'Обновление шаблона пропущено, сайт не изменён.' : 'Template upgrade skipped; the site is unchanged.');
+    const lng = state.lang;
+    if (upgrade.status === 'migrated') toast(pick(lng, `Шаблон обновлён до версии ${upgrade.to}; ваши правки сохранены (отменить — Undo). ${upgrade.applied.join(' ')}`, `Template upgraded to version ${upgrade.to}; your edits are kept (Undo reverts). ${upgrade.applied.join(' ')}`));
+    else if (upgrade.status === 'newer') toast(pick(lng, `Сайт создан в более новой версии шаблона (${upgrade.from}); открыт без изменений.`, `The site was made with a newer template version (${upgrade.from}); opened unchanged.`));
+    else if (upgrade.status === 'failed') toast(pick(lng, 'Обновление шаблона пропущено, сайт не изменён.', 'Template upgrade skipped; the site is unchanged.'));
   } catch (e) { toast((e as Error).message); }
 }
 
@@ -375,9 +383,7 @@ export async function duplicateProject(id: string) {
 }
 
 export async function closeProject() {
-  if (state.site && state.saving !== 'saved' && !await flushSave() && !await workspaceDialog(state.lang === 'ru'
-    ? 'Запись не подтверждена. Выйти без сохранения последних изменений?'
-    : 'The write was not confirmed. Leave without saving the latest changes?')) return false;
+  if (state.site && state.saving !== 'saved' && !await flushSave() && !await workspaceDialog(pick(state.lang, 'Запись не подтверждена. Выйти без сохранения последних изменений?', 'The write was not confirmed. Leave without saving the latest changes?'))) return false;
   projectSession = null;
   history = null;
   set({ screen: 'projects', site: null, sectionId: null, saving:'idle', saveError:null });
@@ -391,18 +397,16 @@ let lastSnapshot = 0;
 
 function storageError(error: unknown) {
   if (error instanceof Error && error.name === 'QuotaExceededError') {
-    return state.lang === 'ru'
-      ? 'Хранилище браузера переполнено. Скачайте копию изменений или освободите место и повторите сохранение.'
-      : 'Browser storage is full. Download a recovery copy or free space and retry saving.';
+    return pick(state.lang, 'Хранилище браузера переполнено. Скачайте копию изменений или освободите место и повторите сохранение.', 'Browser storage is full. Download a recovery copy or free space and retry saving.');
   }
   return error instanceof Error ? error.message : 'Project save failed';
 }
 
 function projectWriteError(status: string) {
-  const ru = state.lang === 'ru';
-  if (status === 'missing') return new Error(ru ? 'Проект удалён в другой вкладке.' : 'The project was deleted in another tab.');
-  if (status === 'conflict') return new Error(ru ? 'Проект или резервные копии изменены в другой вкладке.' : 'The project or its backups changed in another tab.');
-  return new Error(ru ? 'Не удалось сохранить проект.' : 'Project save failed');
+  const lng = state.lang;
+  if (status === 'missing') return new Error(pick(lng, 'Проект удалён в другой вкладке.', 'The project was deleted in another tab.'));
+  if (status === 'conflict') return new Error(pick(lng, 'Проект или резервные копии изменены в другой вкладке.', 'The project or its backups changed in another tab.'));
+  return new Error(pick(lng, 'Не удалось сохранить проект.', 'Project save failed'));
 }
 
 function persist(site: Site): Promise<boolean> {
@@ -473,8 +477,7 @@ export async function captureSavedExport() {
   const {site,platform,lang,projectState} = state;
   const session = projectSession;
   const changed = () => state.projectState !== projectState || projectSession !== session || state.saving !== 'saved';
-  const invalid = () => new Error(lang === 'ru' ? 'Экспорт остановлен. Сохраните актуальную версию проекта и повторите.'
-    : 'Export stopped. Save the current project and try again.');
+  const invalid = () => new Error(pick(lang, 'Экспорт остановлен. Сохраните актуальную версию проекта и повторите.', 'Export stopped. Save the current project and try again.'));
   if (!site || !platform || !session || !await flushSave() || changed()) throw invalid();
   const body = session.body;
   return {site, projectState, lang, async verify() {
@@ -541,7 +544,7 @@ export async function rollback(id: string) {
   const s = restoreSnapshot(state.snapshots, id);
   if (!s || !await snapshotNow('before-rollback') || state.site !== site) return;
   update(s, { guard: false });
-  if (await flushSave()) toast(state.lang === 'ru' ? 'Откат выполнен' : 'Rolled back');
+  if (await flushSave()) toast(pick(state.lang, 'Откат выполнен', 'Rolled back'));
 }
 
 export function setMode(mode: Mode) {
@@ -553,7 +556,7 @@ export function setMode(mode: Mode) {
 export function goFlexible() {
   if (state.mode === 'pro') return;
   setMode('pro');
-  toast(state.lang === 'ru' ? 'Включена «Гибкая настройка» — она бесплатна. Вернуться к «Простому старту» можно переключателем вверху.' : 'Flexible editing is on — it is free. Switch back to Simple start with the toggle at the top.');
+  toast(pick(state.lang, 'Включена «Гибкая настройка» — она бесплатна. Вернуться к «Простому старту» можно переключателем вверху.', 'Flexible editing is on — it is free. Switch back to Simple start with the toggle at the top.'));
 }
 export const select = (sectionId: string | null) => set({ sectionId, panel: sectionId ? 'inspector' : state.panel });
 export const setPage = (pageId: string) => set({ pageId, sectionId: null });

@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { changePageSlug, linksToPage, removePage, renamePage, SECTIONS, slugify, t, type Page } from '../core';
 import { getState, setPage, toast, update, useApp } from './store';
 import { Button, Field, Input, Modal } from './ui';
+import { loc, pick } from './i18n';
 
 export type PageDialog = { kind: 'rename' | 'url' | 'delete'; pageId: string } | null;
 
@@ -13,7 +14,7 @@ export function PageDialogs({ dialog, onClose }: { dialog: PageDialog; onClose: 
   const site = useApp((s) => s.site);
   const locale = useApp((s) => s.locale);
   const lang = useApp((s) => s.lang);
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   const page = site?.pages.find((p) => p.id === dialog?.pageId);
   if (!site || !dialog || !page) return null;
   if (dialog.kind === 'rename') return <RenameDialog page={page} locale={locale} T={T} onClose={onClose} />;
@@ -26,7 +27,7 @@ export function PageDialogs({ dialog, onClose }: { dialog: PageDialog; onClose: 
     if (l.where === 'collection') return T('Карточка в коллекции', 'Collection item');
     const p = site.pages.find((x) => x.id === l.pageId);
     const sec = p?.sections.find((x) => x.id === l.sectionId);
-    return `${t(p?.title, locale).split(' — ')[0] || '/'} · ${sec ? SECTIONS[sec.type].label[lang] : ''}`;
+    return `${t(p?.title, locale).split(' — ')[0] || '/'} · ${sec ? loc(lang, SECTIONS[sec.type].label) : ''}`;
   };
   const del = (retargetLinks: boolean) => {
     update(removePage(getState().site!, page.id, { retargetLinks }));

@@ -10,6 +10,7 @@ import { FOCUS_EVENT, PEEK_EVENT, peekFocus } from './focus';
 import { ImageField } from './Inspector';
 import { getState, toast, update, useApp } from './store';
 import { Button, Field, Input, Select, Textarea, cls } from './ui';
+import { pick } from './i18n';
 
 type Pair = readonly [string, string];
 type Tab = 'texts' | 'data' | 'photos' | 'colors' | 'pages';
@@ -77,8 +78,8 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
   const pro = useApp((s) => s.mode) === 'pro';
   const { manifest, hints } = kit;
   const loc = locale === 'ru' ? 'ru' : 'en';
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
-  const P = (pair: Pair | undefined, fallback = '') => (pair ? (lang === 'ru' ? pair[1] : pair[0]) : fallback);
+  const T = (r: string, e: string) => pick(lang, r, e);
+  const P = (pair: Pair | undefined, fallback = '') => (pair ? pick(lang, pair[1], pair[0]) : fallback);
   const state = kitState(section.props);
   const [tab, setTab] = useState<Tab>('texts');
   const [query, setQuery] = useState('');

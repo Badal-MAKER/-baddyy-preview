@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, type ReactNode, type InputHTMLAttributes, typ
 import type { Feature } from '../billing';
 import { FEATURE_LABELS } from '../billing';
 import { openPaywall, requiredTier, useApp } from './store';
+import { loc, pick } from './i18n';
 
 export const cls = (...p: (string | false | null | undefined)[]) => p.filter(Boolean).join(' ');
 
@@ -62,9 +63,9 @@ export function Gate({ feature, children }: { feature: Feature; children: ReactN
   const tier = requiredTier(feature);
   return (
     <div className="rounded-xl border border-dashed border-indigo-500/40 bg-indigo-500/5 p-4 text-sm">
-      <p className="font-semibold text-indigo-200">🔒 {FEATURE_LABELS[feature][lang]}</p>
-      <p className="mt-1 text-slate-400">{lang === 'ru' ? 'Доступно в тарифе' : 'Available on'} <strong className="text-slate-200">{tier === 'pro' ? 'Pro' : 'Studio'}</strong>.</p>
-      <Button size="sm" className="mt-3" onClick={() => openPaywall(feature)}>{lang === 'ru' ? 'Открыть тарифы' : 'See plans'}</Button>
+      <p className="font-semibold text-indigo-200">🔒 {loc(lang, FEATURE_LABELS[feature])}</p>
+      <p className="mt-1 text-slate-400">{pick(lang, 'Доступно в тарифе', 'Available on')} <strong className="text-slate-200">{tier === 'pro' ? 'Pro' : 'Studio'}</strong>.</p>
+      <Button size="sm" className="mt-3" onClick={() => openPaywall(feature)}>{pick(lang, 'Открыть тарифы', 'See plans')}</Button>
     </div>
   );
 }

@@ -1,8 +1,9 @@
+import { pick } from '../app/i18n';
 export function DeleteProjectButton({runtime, jsx, Button, Dialog, project, lang, remove}) {
   const [open, setOpen] = runtime.useState(false);
   const [status, setStatus] = runtime.useState('idle');
   const pending = runtime.useRef(false);
-  const text = (ru, en) => lang === 'ru' ? ru : en;
+  const text = (ru, en) => pick(lang, ru, en);
   const label = text('Удалить', 'Delete');
 
   const close = () => setOpen(false);

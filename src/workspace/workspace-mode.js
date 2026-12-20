@@ -1,5 +1,6 @@
 import { aD as setNativePreferences } from './core-api';
 import { PREVIEW_ONLY_TEMPLATES } from '../app/own-design';
+import { pick } from '../app/i18n';
 
 const orbit = 'orbit-pulse-explorer';
 const interactive = /^(?:pop-arcade|vortex|flagship-|commerce-|agency-|property-|medical-|currents-|vesper-|phase-|lime-|b2b-aether)/;
@@ -13,7 +14,7 @@ export async function applyWorkspaceMode(mode) {
 export function WorkspaceMode({ runtime, jsx, template, lang, onClose, onChoose, busy, projects = [], carry = { from: '', palette: false }, onCarry, projectLimit = Infinity }) {
   const { jsx: h, jsxs: hs } = jsx;
   const ref = runtime.useRef(null);
-  const t = (ru, en) => lang === 'ru' ? ru : en;
+  const t = (ru, en) => pick(lang, ru, en);
   runtime.useEffect(() => {
     const dialog = ref.current;
     if (dialog && !dialog.open) dialog.showModal();

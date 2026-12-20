@@ -4,21 +4,22 @@
  * nothing at all (test build). Pure, so every mode is unit-tested without a device.
  */
 import { PLANS, type PlanId } from '../billing';
+import { loc, pick, type UiLang } from './i18n';
 
 export type PaywallMode = 'store' | 'license' | 'sandbox';
 
-export function paywallCopy(mode: PaywallMode, store: string | null, lang: 'ru' | 'en', productSite: boolean) {
-  const R = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+export function paywallCopy(mode: PaywallMode, store: string | null, lang: UiLang, productSite: boolean) {
+  const R = (ru: string, en: string) => pick(lang, ru, en);
   const term = (period: string) => (period === 'month' ? R('1 месяц', '1 month') : R('1 год', '1 year'));
   const lifetimeScope = R('Все функции Studio, которые есть в приложении, и обновления версий 1.x — для одного пользователя', 'All Studio features in the app and 1.x updates — for one user');
   return {
     describe(id: PlanId): string {
       const plan = PLANS.find((p) => p.id === id)!;
-      if (id === 'free') return plan.renewal[lang];
+      if (id === 'free') return loc(lang, plan.renewal);
       if (mode === 'sandbox') return R('Тестовая сборка: покупка имитируется, деньги не списываются.', 'Test build: the purchase is simulated, no money is charged.');
       if (mode === 'store') return plan.period === 'lifetime'
         ? R(`Разовая покупка в ${store}, без продления и повторных списаний. ${lifetimeScope}, на устройствах с этим аккаунтом ${store}.`, `One-time purchase in ${store}, no renewal and no further charges. ${lifetimeScope}, on devices with this ${store} account.`)
-        : plan.renewal[lang].replace('App Store / Google Play', store ?? '');
+        : loc(lang, plan.renewal).replace('App Store / Google Play', store ?? '');
       return plan.period === 'lifetime'
         ? R(`Бессрочный ключ, разовая оплата на сайте. ${lifetimeScope}.`, `Perpetual key, one-time payment on the website. ${lifetimeScope}.`)
         : R(`Ключ на ${term(plan.period)}, оплата на сайте. Не продлевается автоматически и не списывает деньги повторно; после окончания срока действует Free, проекты сохраняются.`, `Key for ${term(plan.period)}, paid on the website. Does not renew and never charges again; after it ends Free applies and your projects are kept.`);

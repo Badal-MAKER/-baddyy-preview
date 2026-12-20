@@ -12,6 +12,7 @@ import { billing, closePaywall, openLicense, toast, useApp } from './store';
 import { LegalDoc } from './Legal';
 import { storeName } from './product';
 import { paywallCopy } from './paywall-copy';
+import { loc, pick } from './i18n';
 
 const PERIOD = { none: { ru: 'бесплатно', en: 'free' }, month: { ru: 'в месяц', en: 'per month' }, year: { ru: 'в год', en: 'per year' }, lifetime: { ru: 'один раз', en: 'one-time' } };
 
@@ -48,7 +49,7 @@ function OpenPaywall() {
   /** How THIS build actually takes money: a store subscription / one-time purchase, an offline key, or nothing (test build). */
   const mode: 'store' | 'license' | 'sandbox' = billing?.provider.id === 'sandbox' ? 'sandbox' : store && !isLicenseOnly ? 'store' : 'license';
   const copy = paywallCopy(mode, store, lang, !!accountOrigin);
-  const R = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+  const R = (ru: string, en: string) => pick(lang, ru, en);
   const manageUrl = isLicenseOnly && accountOrigin ? new URL('/account',accountOrigin).href : billing?.provider.manageUrl;
   const describe = (id: PlanId) => isLicenseOnly && id !== 'free' ? R('Подписка продлевается автоматически до отмены.', 'Renews automatically until cancelled.') : copy.describe(id);
   const priceNote = (fromStore: boolean) => isLicenseOnly ? '' : copy.priceNote(fromStore);
@@ -70,8 +71,8 @@ function OpenPaywall() {
     setBusy(id);
     try {
       const r = await billing.purchase(id);
-      if (r.status === 'purchased') { toast(lang === 'ru' ? 'Готово! Функции открыты.' : 'Done! Features unlocked.'); closePaywall(); }
-      if (r.status === 'pending') toast(lang === 'ru' ? 'Покупка ожидает подтверждения магазином' : 'Purchase pending store approval');
+      if (r.status === 'purchased') { toast(pick(lang, 'Готово! Функции открыты.', 'Done! Features unlocked.')); closePaywall(); }
+      if (r.status === 'pending') toast(pick(lang, 'Покупка ожидает подтверждения магазином', 'Purchase pending store approval'));
     } catch (e) {
       setError((e as Error).message);
     } finally { setBusy(null); }
@@ -82,7 +83,7 @@ function OpenPaywall() {
     setBusy('restore'); setError('');
     try {
       const found = await billing.restore();
-      toast(found ? (lang === 'ru' ? 'Покупки восстановлены' : 'Purchases restored') : (lang === 'ru' ? 'Активных покупок не найдено' : 'No active purchases found'));
+      toast(found ? (pick(lang, 'Покупки восстановлены', 'Purchases restored')) : (pick(lang, 'Активных покупок не найдено', 'No active purchases found')));
     } catch (e) { setError((e as Error).message); } finally { setBusy(null); }
   }
 
@@ -93,19 +94,19 @@ function OpenPaywall() {
   ];
 
   return (
-    <Modal title={lang === 'ru' ? 'Тарифы Baddy site builder' : 'Baddy site builder plans'} onClose={closePaywall} wide>
-      {feature ? <p className="mb-4 rounded-lg bg-indigo-500/10 px-4 py-3 text-sm text-indigo-100">{lang === 'ru' ? 'Чтобы открыть' : 'To unlock'}: <strong>{FEATURE_LABELS[feature][lang]}</strong></p> : null}
-      <p className="mb-4 text-sm text-slate-300" data-testid="plan-status">{lang === 'ru' ? 'Текущий тариф' : 'Current plan'}: <Badge tone={ent.active ? 'green' : 'slate'}>{PLANS.find((p) => p.id === ent.plan)?.name[lang]}</Badge> <span className="ml-1">{planStatus(ent, lang)}</span></p>
+    <Modal title={pick(lang, 'Тарифы Baddy site builder', 'Baddy site builder plans')} onClose={closePaywall} wide>
+      {feature ? <p className="mb-4 rounded-lg bg-indigo-500/10 px-4 py-3 text-sm text-indigo-100">{pick(lang, 'Чтобы открыть', 'To unlock')}: <strong>{loc(lang, FEATURE_LABELS[feature])}</strong></p> : null}
+      <p className="mb-4 text-sm text-slate-300" data-testid="plan-status">{pick(lang, 'Текущий тариф', 'Current plan')}: <Badge tone={ent.active ? 'green' : 'slate'}>{loc(lang, PLANS.find((p) => p.id === ent.plan)?.name)}</Badge> <span className="ml-1">{pick(lang, planStatus(ent, 'ru'), planStatus(ent, 'en'))}</span></p>
       {mode === 'sandbox' ? <p className="mb-4 rounded-lg bg-amber-500/10 px-4 py-2 text-xs text-amber-200">{R('Тестовая сборка: цены с пометкой (test), покупки только имитируются.', 'Test build: prices marked (test), purchases are only simulated.')}</p> : null}
       <div className="grid gap-4 md:grid-cols-3">
         <label className="col-span-full flex items-center gap-2 text-sm"><input type="checkbox" checked={consented} onChange={(e) => setConsented(e.target.checked)} />{R('Я принимаю условия использования и политику конфиденциальности.', 'I accept the Terms of Use and Privacy Policy.')}</label>
         {groups.map((g) => (
           <div key={g.tier} className={cls('flex flex-col rounded-2xl p-5 ring-1', g.tier === 'studio' ? 'bg-indigo-950/40 ring-indigo-500/50' : 'bg-slate-950 ring-slate-800')}>
             <h3 className="text-lg font-bold text-white">{g.title}</h3>
-            <p className="text-xs text-slate-400">{lang === 'ru' ? 'Проектов' : 'Projects'}: {TIER_LIMITS[g.tier].projects === Infinity ? '∞' : TIER_LIMITS[g.tier].projects} · {lang === 'ru' ? 'языков' : 'languages'}: {TIER_LIMITS[g.tier].locales === Infinity ? '∞' : TIER_LIMITS[g.tier].locales}</p>
+            <p className="text-xs text-slate-400">{pick(lang, 'Проектов', 'Projects')}: {TIER_LIMITS[g.tier].projects === Infinity ? '∞' : TIER_LIMITS[g.tier].projects} · {pick(lang, 'языков', 'languages')}: {TIER_LIMITS[g.tier].locales === Infinity ? '∞' : TIER_LIMITS[g.tier].locales}</p>
             <ul className="mt-3 flex-1 space-y-1.5 text-sm text-slate-200">
-              <li className="flex gap-2"><span className="text-emerald-400" aria-hidden="true">✓</span>{lang === 'ru' ? 'Оба режима редактирования: «Простой старт» и «Гибкая настройка»' : 'Both editing modes: Simple start and Flexible editing'}</li>
-              {TIER_FEATURES[g.tier].map((f) => <li key={f} className="flex gap-2"><span className="text-emerald-400" aria-hidden="true">✓</span>{FEATURE_LABELS[f][lang]}</li>)}
+              <li className="flex gap-2"><span className="text-emerald-400" aria-hidden="true">✓</span>{pick(lang, 'Оба режима редактирования: «Простой старт» и «Гибкая настройка»', 'Both editing modes: Simple start and Flexible editing')}</li>
+              {TIER_FEATURES[g.tier].map((f) => <li key={f} className="flex gap-2"><span className="text-emerald-400" aria-hidden="true">✓</span>{loc(lang, FEATURE_LABELS[f])}</li>)}
             </ul>
             <div className="mt-4 space-y-2">
               {g.plans.map((id) => {
@@ -115,13 +116,13 @@ function OpenPaywall() {
                 return (
                   <div key={id} className="rounded-xl bg-slate-900 p-3 ring-1 ring-slate-800">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-sm font-semibold text-white">{plan.name[lang]}</span>
-                      <span className="text-right"><span className="text-lg font-bold text-white">{id === 'free' ? '0' : mode === 'store' && !price.fromStore ? '—' : price.label}</span> <span className="text-xs text-slate-400">{PERIOD[plan.period][lang]}</span></span>
+                      <span className="text-sm font-semibold text-white">{loc(lang, plan.name)}</span>
+                      <span className="text-right"><span className="text-lg font-bold text-white">{id === 'free' ? '0' : mode === 'store' && !price.fromStore ? '—' : price.label}</span> <span className="text-xs text-slate-400">{loc(lang, PERIOD[plan.period])}</span></span>
                     </div>
                     <p className="mt-1 text-[11px] leading-snug text-slate-400">{describe(id)}</p>
                     {id !== 'free' ? (
                       <Button className="mt-2 w-full" variant={g.tier === 'studio' ? 'primary' : 'secondary'} disabled={!!busy || current || !consented || (isLicenseOnly && !accountOrigin) || (mode === 'store' && !price.fromStore)} onClick={() => buy(id)}>
-                        {current ? (lang === 'ru' ? 'Активен' : 'Active') : busy === id ? '…' : mode === 'store' && !price.fromStore ? R('Цена недоступна', 'Price unavailable') : buyLabel(id, price.label)}
+                        {current ? (pick(lang, 'Активен', 'Active')) : busy === id ? '…' : mode === 'store' && !price.fromStore ? R('Цена недоступна', 'Price unavailable') : buyLabel(id, price.label)}
                       </Button>
                     ) : null}
                     {id !== 'free' && priceNote(price.fromStore) ? <p className="mt-1 text-[10px] text-slate-500">{priceNote(price.fromStore)}</p> : null}
@@ -150,12 +151,12 @@ function OpenPaywall() {
       {error ? <p className="mt-4 rounded-lg bg-rose-500/10 px-4 py-3 text-sm text-rose-200" role="alert">{error}</p> : null}
 
       <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-800 pt-4">
-        <Button variant="secondary" onClick={restore} disabled={!!busy}>{busy === 'restore' ? '…' : lang === 'ru' ? 'Восстановить покупки' : 'Restore Purchases'}</Button>
-        {platform?.supportsLicenseKeys ? <Button variant="secondary" onClick={() => openLicense(true)}>{lang === 'ru' ? 'Ввести лицензионный ключ' : 'Enter a licence key'}</Button> : null}
-        {ent.active && manageUrl && manageUrl !== '#' ? <Button variant="ghost" onClick={() => platform?.openExternal(manageUrl)}>{lang === 'ru' ? 'Управление подпиской' : 'Manage subscription'}</Button> : null}
+        <Button variant="secondary" onClick={restore} disabled={!!busy}>{busy === 'restore' ? '…' : pick(lang, 'Восстановить покупки', 'Restore Purchases')}</Button>
+        {platform?.supportsLicenseKeys ? <Button variant="secondary" onClick={() => openLicense(true)}>{pick(lang, 'Ввести лицензионный ключ', 'Enter a licence key')}</Button> : null}
+        {ent.active && manageUrl && manageUrl !== '#' ? <Button variant="ghost" onClick={() => platform?.openExternal(manageUrl)}>{pick(lang, 'Управление подпиской', 'Manage subscription')}</Button> : null}
         <span className="flex-1" />
-        {!accountOrigin && <><button type="button" className="text-xs text-slate-400 underline hover:text-white" onClick={() => setDoc('terms')}>{lang === 'ru' ? 'Условия использования' : 'Terms of Use'}</button>
-        <button type="button" className="text-xs text-slate-400 underline hover:text-white" onClick={() => setDoc('privacy')}>{lang === 'ru' ? 'Политика конфиденциальности' : 'Privacy Policy'}</button></>}
+        {!accountOrigin && <><button type="button" className="text-xs text-slate-400 underline hover:text-white" onClick={() => setDoc('terms')}>{pick(lang, 'Условия использования', 'Terms of Use')}</button>
+        <button type="button" className="text-xs text-slate-400 underline hover:text-white" onClick={() => setDoc('privacy')}>{pick(lang, 'Политика конфиденциальности', 'Privacy Policy')}</button></>}
       </div>
       <p className="mt-3 text-[11px] leading-snug text-slate-500">{isLicenseOnly ? R('Готовый код можно передать клиенту на любом тарифе.', 'You may transfer exported code to clients on every plan.') : copy.footer}</p>
 

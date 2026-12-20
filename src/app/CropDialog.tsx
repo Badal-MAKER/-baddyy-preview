@@ -5,6 +5,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Modal, cls } from './ui';
+import { pick, type UiLang } from './i18n';
 
 export interface CropResult { dataUrl: string; width: number; height: number }
 
@@ -21,10 +22,10 @@ const MAX_SIDE = 2400;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 export function CropDialog({ src, slotAspect, lang, onApply, onKeep, onClose }: {
-  src: string; slotAspect?: number; lang: 'ru' | 'en';
+  src: string; slotAspect?: number; lang: UiLang;
   onApply: (r: CropResult) => void; onKeep?: () => void; onClose: () => void;
 }) {
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [failed, setFailed] = useState(false);
   const [preset, setPreset] = useState(slotAspect ? 'slot' : 'free');
