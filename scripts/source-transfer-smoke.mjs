@@ -111,9 +111,13 @@ try {
   await otherTab.getByRole('textbox', { name: 'Site name' }).fill('Saved in the second tab');
   await otherTab.getByText('saved', { exact: true }).waitFor();
   page.on('download', observe);
+  // A background tab runs its timers but checks for elements slowly: bring each tab to the front before acting in it,
+  // or the 3.5 s "Export stopped" notice can come and go unseen (CI run #65, chromium).
+  await page.bringToFront();
   await page.getByRole('button', { name: 'Save site.json' }).click();
   await page.getByText('Export stopped.', { exact: false }).waitFor();
   assert.deepEqual(unexpected, []);
+  await otherTab.bringToFront();
   await otherTab.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
   const newest = await download(otherTab, () => otherTab.getByRole('button', { name: 'Save site.json' }).click());
   assert.equal(JSON.parse(newest.bytes).meta.name, 'Saved in the second tab');
