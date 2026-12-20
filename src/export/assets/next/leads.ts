@@ -176,8 +176,11 @@ export async function isSafeWebhookUrl(rawUrl: string, resolve: DnsResolver = (h
   }
 }
 
-/** Forward to Telegram and/or webhook; never blocks or fails the visitor's request. */
-export async function forwardLead(site: Site, lead: Lead): Promise<{ telegram: NotifyState; webhook: NotifyState }> {
+export type NotifyChannel = keyof LeadNotify;
+const ALL_CHANNELS: NotifyChannel[] = ['email', 'telegram', 'webhook'];
+
+/** Forward to Telegram and/or webhook; never blocks or fails the visitor's request. `channels` limits a retry. */
+export async function forwardLead(site: Site, lead: Lead, channels: NotifyChannel[] = ['telegram', 'webhook']): Promise<{ telegram: NotifyState; webhook: NotifyState }> {
   const i = await integrations(site);
   const res: { telegram: NotifyState; webhook: NotifyState } = { telegram: 'off', webhook: 'off' };
   const labels = formLabels(site, lead.form, site.meta.defaultLocale);
@@ -189,21 +192,70 @@ export async function forwardLead(site: Site, lead: Lead): Promise<{ telegram: N
   if (i.telegramToken || i.telegramChat) res.telegram = 'failed';
   if (i.webhookUrl) res.webhook = 'failed';
   const ok = (sent: boolean): NotifyState => (sent ? 'ok' : 'failed');
-  if (/^\d+:[\w-]{20,}$/.test(i.telegramToken) && i.telegramChat) {
+  if (channels.includes('telegram') && /^\d+:[\w-]{20,}$/.test(i.telegramToken) && i.telegramChat) {
     res.telegram = ok(await send(`https://api.telegram.org/bot${i.telegramToken}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: i.telegramChat, text: text.slice(0, 4000) }) }));
   }
-  if (/^https:\/\/\S+$/.test(i.webhookUrl) && await isSafeWebhookUrl(i.webhookUrl)) {
+  if (channels.includes('webhook') && /^https:\/\/\S+$/.test(i.webhookUrl) && await isSafeWebhookUrl(i.webhookUrl)) {
     res.webhook = ok(await send(i.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: site.meta.name, id: lead.id, form: lead.form, data: Object.fromEntries(visible), createdAt: lead.createdAt }) }));
   }
   return res;
 }
 
+/** Resend e-mail API (fixed address: the key is never sent anywhere else). */
+export const RESEND_API = 'https://api.resend.com/emails';
+const EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
+
 /**
- * Notify the owner about a stored lead. The Next.js export has no mail transport: a form with notifyEmail
- * is reported as 'failed' for e-mail (shown in /admin) — use Telegram or a webhook (e.g. to a mail service).
+ * Mail transport settings, only from the server environment (never from the site, /admin or the code):
+ * RESEND_API_KEY and RESEND_FROM — an address on a domain verified in Resend, optionally "Name <address>".
+ * Without both, e-mail notifications are honestly reported as "Not delivered".
  */
-export async function notifyLead(site: Site, lead: Lead): Promise<LeadNotify> {
+export function resendConfig(env: NodeJS.ProcessEnv = process.env): { key: string; from: string } | null {
+  const key = (env.RESEND_API_KEY ?? '').trim();
+  const from = (env.RESEND_FROM ?? '').trim();
+  const addr = /^[^<>\r\n]{0,80}<([^<>]+)>$/.exec(from)?.[1] ?? from;
+  return /^[\x21-\x7e]{8,200}$/.test(key) && EMAIL.test(addr) && !/[\r\n]/.test(from) ? { key, from } : null;
+}
+
+/** E-mail the lead to the form's notifyEmail through Resend. 'ok' = accepted by Resend, not read by the owner. */
+export async function emailLead(site: Site, lead: Lead, to: string): Promise<NotifyState> {
+  const cfg = resendConfig();
+  if (!cfg || !EMAIL.test(to)) return 'failed';
+  const labels = formLabels(site, lead.form, site.meta.defaultLocale);
+  const text = Object.entries(lead.data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${labels[k] ?? k}: ${String(v).replace(/[\r\n]+/g, ' ')}`).join('\n');
+  try {
+    const r = await fetch(RESEND_API, {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10_000),
+      headers: { Authorization: `Bearer ${cfg.key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: cfg.from, to: [to], subject: `New request: ${site.meta.name}`.slice(0, 200), text: `${text}\n\n${lead.createdAt}` }),
+    });
+    return r.ok ? 'ok' : 'failed';
+  } catch { return 'failed'; }
+}
+
+async function deliver(site: Site, lead: Lead, channels: NotifyChannel[]): Promise<Partial<LeadNotify>> {
   const form = site.forms.find((f) => f.id === lead.form);
-  const email: NotifyState = form?.notifyEmail ? 'failed' : 'off';
-  try { return { email, ...(await forwardLead(site, lead)) }; } catch { return { email, telegram: 'failed', webhook: 'failed' }; }
+  const out: Partial<LeadNotify> = {};
+  if (channels.includes('email')) out.email = form?.notifyEmail ? await emailLead(site, lead, form.notifyEmail) : 'off';
+  const rest = channels.filter((c): c is 'telegram' | 'webhook' => c !== 'email');
+  if (rest.length) {
+    let f: { telegram: NotifyState; webhook: NotifyState };
+    try { f = await forwardLead(site, lead, rest); } catch { f = { telegram: 'failed', webhook: 'failed' }; }
+    for (const c of rest) out[c] = f[c];
+  }
+  return out;
+}
+
+/** Notify the owner about a stored lead: e-mail through Resend (server environment) + Telegram/webhook. */
+export async function notifyLead(site: Site, lead: Lead): Promise<LeadNotify> {
+  return await deliver(site, lead, ALL_CHANNELS) as LeadNotify;
+}
+
+/**
+ * Retry a stored lead's notification: only channels marked 'failed' are sent again, delivered ones stay as they
+ * are (nobody gets a message twice). Returns the statuses to merge, or null when there is nothing to retry.
+ */
+export async function retryNotify(site: Site, lead: Lead): Promise<Partial<LeadNotify> | null> {
+  const failed = ALL_CHANNELS.filter((c) => lead.notify?.[c] === 'failed');
+  return failed.length ? deliver(site, lead, failed) : null;
 }

@@ -168,7 +168,7 @@ export function exportPhp(site: Site, opts: ExportOptions): ExportResult {
   return {
     files,
     secrets: opts.admin ? [{ label: '/admin setup token', value: setupToken }] : [],
-    notes: opts.admin ? [] : ['Admin panel not included (enable it in project settings — Studio plan).'],
+    notes: opts.admin ? [] : ['Admin panel not included (enable it in project settings — Pro plan).'],
   };
 }
 

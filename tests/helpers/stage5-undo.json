@@ -1,0 +1,158 @@
+{
+ "note": "Stage 5 (owner-approved for live-export php/php-update/next only): exact new->old hunks so the per-template baselines recorded in tests keep proving the untouched pre-Stage-5 output byte for byte. Generated from git diff against 6e7d93e.",
+ "base": "6e7d93e",
+ "files": {
+  "php:inc/bootstrap.php": [
+   [
+    "/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel.\n *  $channels limits the attempt (a retry sends only what failed); $createdAt keeps the lead's own time on a retry. */\nfunction wb_forward_lead(string $form, array $data, array $channels = ['telegram', 'webhook'], string $createdAt = ''): array {\n",
+    "/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel. */\nfunction wb_forward_lead(string $form, array $data): array {\n"
+   ],
+   [
+    "  if (in_array('telegram', $channels, true) && $i['telegramToken'] !== '' && $i['telegramChat'] !== '' && preg_match('/^\\d+:[\\w-]{20,}$/', $i['telegramToken'])) {\n",
+    "  if ($i['telegramToken'] !== '' && $i['telegramChat'] !== '' && preg_match('/^\\d+:[\\w-]{20,}$/', $i['telegramToken'])) {\n"
+   ],
+   [
+    "  if (in_array('webhook', $channels, true) && preg_match('~^https://\\S+$~', $i['webhookUrl']) && wb_is_safe_webhook_url($i['webhookUrl'])) {\n    $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => $createdAt !== '' ? $createdAt : gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json') ? 'ok' : 'failed';\n",
+    "  if (preg_match('~^https://\\S+$~', $i['webhookUrl']) && wb_is_safe_webhook_url($i['webhookUrl'])) {\n    $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json') ? 'ok' : 'failed';\n"
+   ],
+   [
+    "  return array_intersect_key($res, array_flip($channels));\n",
+    "  return $res;\n"
+   ],
+   [
+    "function wb_notify_lead(array $form, array $data, array $channels = ['email', 'telegram', 'webhook'], string $createdAt = ''): array {\n",
+    "function wb_notify_lead(array $form, array $data): array {\n"
+   ],
+   [
+    "  if ($to !== '' && in_array('email', $channels, true)) {\n",
+    "  if ($to !== '') {\n"
+   ],
+   [
+    "  $out = in_array('email', $channels, true) ? ['email' => $email] : [];\n  return $out + wb_forward_lead((string)$form['id'], $data, array_values(array_intersect(['telegram', 'webhook'], $channels)), $createdAt);\n}\n\n/** Retry the owner notification of a stored lead: only the channels that failed are sent again; delivered ones stay as\n *  they are, so nobody gets a message twice. Returns the new status per channel (null: nothing to retry). */\nfunction wb_retry_lead_notify(array $lead, ?array $form): ?array {\n  $prev = is_array($lead['notify'] ?? null) ? $lead['notify'] : [];\n  $failed = array_keys(array_filter($prev, fn($v) => $v === 'failed'));\n  if (!$failed || !$form) return null;\n  try { $again = wb_notify_lead($form, $lead['data'] ?? [], $failed, (string)($lead['createdAt'] ?? '')); }\n  catch (Throwable $e) { $again = array_fill_keys($failed, 'failed'); }\n  return array_replace($prev, array_intersect_key($again, array_flip($failed)));\n",
+    "  return ['email' => $email] + wb_forward_lead((string)$form['id'], $data);\n"
+   ]
+  ],
+  "php-update:inc/bootstrap.php": [
+   [
+    "/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel.\n *  $channels limits the attempt (a retry sends only what failed); $createdAt keeps the lead's own time on a retry. */\nfunction wb_forward_lead(string $form, array $data, array $channels = ['telegram', 'webhook'], string $createdAt = ''): array {\n",
+    "/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel. */\nfunction wb_forward_lead(string $form, array $data): array {\n"
+   ],
+   [
+    "  if (in_array('telegram', $channels, true) && $i['telegramToken'] !== '' && $i['telegramChat'] !== '' && preg_match('/^\\d+:[\\w-]{20,}$/', $i['telegramToken'])) {\n",
+    "  if ($i['telegramToken'] !== '' && $i['telegramChat'] !== '' && preg_match('/^\\d+:[\\w-]{20,}$/', $i['telegramToken'])) {\n"
+   ],
+   [
+    "  if (in_array('webhook', $channels, true) && preg_match('~^https://\\S+$~', $i['webhookUrl']) && wb_is_safe_webhook_url($i['webhookUrl'])) {\n    $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => $createdAt !== '' ? $createdAt : gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json') ? 'ok' : 'failed';\n",
+    "  if (preg_match('~^https://\\S+$~', $i['webhookUrl']) && wb_is_safe_webhook_url($i['webhookUrl'])) {\n    $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json') ? 'ok' : 'failed';\n"
+   ],
+   [
+    "  return array_intersect_key($res, array_flip($channels));\n",
+    "  return $res;\n"
+   ],
+   [
+    "function wb_notify_lead(array $form, array $data, array $channels = ['email', 'telegram', 'webhook'], string $createdAt = ''): array {\n",
+    "function wb_notify_lead(array $form, array $data): array {\n"
+   ],
+   [
+    "  if ($to !== '' && in_array('email', $channels, true)) {\n",
+    "  if ($to !== '') {\n"
+   ],
+   [
+    "  $out = in_array('email', $channels, true) ? ['email' => $email] : [];\n  return $out + wb_forward_lead((string)$form['id'], $data, array_values(array_intersect(['telegram', 'webhook'], $channels)), $createdAt);\n}\n\n/** Retry the owner notification of a stored lead: only the channels that failed are sent again; delivered ones stay as\n *  they are, so nobody gets a message twice. Returns the new status per channel (null: nothing to retry). */\nfunction wb_retry_lead_notify(array $lead, ?array $form): ?array {\n  $prev = is_array($lead['notify'] ?? null) ? $lead['notify'] : [];\n  $failed = array_keys(array_filter($prev, fn($v) => $v === 'failed'));\n  if (!$failed || !$form) return null;\n  try { $again = wb_notify_lead($form, $lead['data'] ?? [], $failed, (string)($lead['createdAt'] ?? '')); }\n  catch (Throwable $e) { $again = array_fill_keys($failed, 'failed'); }\n  return array_replace($prev, array_intersect_key($again, array_flip($failed)));\n",
+    "  return ['email' => $email] + wb_forward_lead((string)$form['id'], $data);\n"
+   ]
+  ],
+  "php:admin/index.php": [
+   [
+    "$I18N['en'] += ['notify_retry' => 'Retry sending', 'notify_retry_ok' => 'Notification sent again: delivered.', 'notify_retry_failed' => 'Notification still not delivered. Check Integrations and the form e-mail, then retry.', 'notify_retry_none' => 'Nothing to retry for this request.', 'notify_retry_rate' => 'Too many retries. Try again in an hour.'];\n$I18N['ru'] += ['notify_retry' => 'Повторить отправку', 'notify_retry_ok' => 'Уведомление отправлено повторно: доставлено.', 'notify_retry_failed' => 'Уведомление снова не доставлено. Проверьте «Интеграции» и почту формы и повторите.', 'notify_retry_none' => 'По этой заявке повторять нечего.', 'notify_retry_rate' => 'Слишком много повторов. Попробуйте через час.'];\n",
+    ""
+   ],
+   [
+    "      redirect('p=leads');\n    case 'lead_retry':\n      // Only channels marked \"Not delivered\" are sent again; rate-limited per user; backup + change log via write().\n      if (!wb_store()->hit('retry:' . ($user['login'] ?? '?'), 3600, 30)) { $_SESSION['flash'] = tr('notify_retry_rate'); redirect('p=leads'); }\n      $retryLead = null;\n      foreach (wb_store()->leads() as $l) if ($l['id'] === post('id')) $retryLead = $l;\n      $retryForm = null;\n      if ($retryLead) foreach ((wb_json('forms.json') ?? []) as $f) if ($f['id'] === $retryLead['form']) $retryForm = $f;\n      $retried = $retryLead ? wb_retry_lead_notify($retryLead, $retryForm) : null;\n      if ($retried === null) { $_SESSION['flash'] = tr('notify_retry_none'); redirect('p=leads'); }\n      write('lead notify retry', function () use ($retryLead, $retried) { wb_store()->setLeadNotify($retryLead['id'], $retried); $_POST['_detail'] = $retryLead['id'] . ' → ' . json_encode($retried); });\n      $_SESSION['flash'] = tr(wb_notify_summary($retried) === 'failed' ? 'notify_retry_failed' : 'notify_retry_ok');\n",
+    ""
+   ],
+   [
+    "      $retry = $summary === 'failed' ? '<form method=\"post\" action=\"?p=lead_retry\" class=\"inline\">' . csrf_field() . '<input type=\"hidden\" name=\"id\" value=\"' . wb_e($l['id']) . '\"><button style=\"margin:0\" data-notify-retry>' . tr('notify_retry') . '</button></form>' : '';\n      $notifyCell = '<td title=\"' . wb_e($channels) . '\">' . ($summary === '' ? '—' : wb_e(tr('notify_' . $summary))) . ($retry !== '' ? '<br>' . $retry : '') . '</td>';\n",
+    "      $notifyCell = '<td title=\"' . wb_e($channels) . '\">' . ($summary === '' ? '—' : wb_e(tr('notify_' . $summary))) . '</td>';\n"
+   ]
+  ],
+  "php-update:admin/index.php": [
+   [
+    "$I18N['en'] += ['notify_retry' => 'Retry sending', 'notify_retry_ok' => 'Notification sent again: delivered.', 'notify_retry_failed' => 'Notification still not delivered. Check Integrations and the form e-mail, then retry.', 'notify_retry_none' => 'Nothing to retry for this request.', 'notify_retry_rate' => 'Too many retries. Try again in an hour.'];\n$I18N['ru'] += ['notify_retry' => 'Повторить отправку', 'notify_retry_ok' => 'Уведомление отправлено повторно: доставлено.', 'notify_retry_failed' => 'Уведомление снова не доставлено. Проверьте «Интеграции» и почту формы и повторите.', 'notify_retry_none' => 'По этой заявке повторять нечего.', 'notify_retry_rate' => 'Слишком много повторов. Попробуйте через час.'];\n",
+    ""
+   ],
+   [
+    "      redirect('p=leads');\n    case 'lead_retry':\n      // Only channels marked \"Not delivered\" are sent again; rate-limited per user; backup + change log via write().\n      if (!wb_store()->hit('retry:' . ($user['login'] ?? '?'), 3600, 30)) { $_SESSION['flash'] = tr('notify_retry_rate'); redirect('p=leads'); }\n      $retryLead = null;\n      foreach (wb_store()->leads() as $l) if ($l['id'] === post('id')) $retryLead = $l;\n      $retryForm = null;\n      if ($retryLead) foreach ((wb_json('forms.json') ?? []) as $f) if ($f['id'] === $retryLead['form']) $retryForm = $f;\n      $retried = $retryLead ? wb_retry_lead_notify($retryLead, $retryForm) : null;\n      if ($retried === null) { $_SESSION['flash'] = tr('notify_retry_none'); redirect('p=leads'); }\n      write('lead notify retry', function () use ($retryLead, $retried) { wb_store()->setLeadNotify($retryLead['id'], $retried); $_POST['_detail'] = $retryLead['id'] . ' → ' . json_encode($retried); });\n      $_SESSION['flash'] = tr(wb_notify_summary($retried) === 'failed' ? 'notify_retry_failed' : 'notify_retry_ok');\n",
+    ""
+   ],
+   [
+    "      $retry = $summary === 'failed' ? '<form method=\"post\" action=\"?p=lead_retry\" class=\"inline\">' . csrf_field() . '<input type=\"hidden\" name=\"id\" value=\"' . wb_e($l['id']) . '\"><button style=\"margin:0\" data-notify-retry>' . tr('notify_retry') . '</button></form>' : '';\n      $notifyCell = '<td title=\"' . wb_e($channels) . '\">' . ($summary === '' ? '—' : wb_e(tr('notify_' . $summary))) . ($retry !== '' ? '<br>' . $retry : '') . '</td>';\n",
+    "      $notifyCell = '<td title=\"' . wb_e($channels) . '\">' . ($summary === '' ? '—' : wb_e(tr('notify_' . $summary))) . '</td>';\n"
+   ]
+  ],
+  "next:lib/leads.ts": [
+   [
+    "export type NotifyChannel = keyof LeadNotify;\nconst ALL_CHANNELS: NotifyChannel[] = ['email', 'telegram', 'webhook'];\n\n/** Forward to Telegram and/or webhook; never blocks or fails the visitor's request. `channels` limits a retry. */\nexport async function forwardLead(site: Site, lead: Lead, channels: NotifyChannel[] = ['telegram', 'webhook']): Promise<{ telegram: NotifyState; webhook: NotifyState }> {\n",
+    "/** Forward to Telegram and/or webhook; never blocks or fails the visitor's request. */\nexport async function forwardLead(site: Site, lead: Lead): Promise<{ telegram: NotifyState; webhook: NotifyState }> {\n"
+   ],
+   [
+    "  if (channels.includes('telegram') && /^\\d+:[\\w-]{20,}$/.test(i.telegramToken) && i.telegramChat) {\n",
+    "  if (/^\\d+:[\\w-]{20,}$/.test(i.telegramToken) && i.telegramChat) {\n"
+   ],
+   [
+    "  if (channels.includes('webhook') && /^https:\\/\\/\\S+$/.test(i.webhookUrl) && await isSafeWebhookUrl(i.webhookUrl)) {\n",
+    "  if (/^https:\\/\\/\\S+$/.test(i.webhookUrl) && await isSafeWebhookUrl(i.webhookUrl)) {\n"
+   ],
+   [
+    "/** Resend e-mail API (fixed address: the key is never sent anywhere else). */\nexport const RESEND_API = 'https://api.resend.com/emails';\nconst EMAIL = /^[^\\s@<>\",;]+@[^\\s@<>\",;]+\\.[^\\s@<>\",;]+$/;\n\n",
+    ""
+   ],
+   [
+    " * Mail transport settings, only from the server environment (never from the site, /admin or the code):\n * RESEND_API_KEY and RESEND_FROM — an address on a domain verified in Resend, optionally \"Name <address>\".\n * Without both, e-mail notifications are honestly reported as \"Not delivered\".\n",
+    " * Notify the owner about a stored lead. The Next.js export has no mail transport: a form with notifyEmail\n * is reported as 'failed' for e-mail (shown in /admin) — use Telegram or a webhook (e.g. to a mail service).\n"
+   ],
+   [
+    "export function resendConfig(env: NodeJS.ProcessEnv = process.env): { key: string; from: string } | null {\n  const key = (env.RESEND_API_KEY ?? '').trim();\n  const from = (env.RESEND_FROM ?? '').trim();\n  const addr = /^[^<>\\r\\n]{0,80}<([^<>]+)>$/.exec(from)?.[1] ?? from;\n  return /^[\\x21-\\x7e]{8,200}$/.test(key) && EMAIL.test(addr) && !/[\\r\\n]/.test(from) ? { key, from } : null;\n}\n\n/** E-mail the lead to the form's notifyEmail through Resend. 'ok' = accepted by Resend, not read by the owner. */\nexport async function emailLead(site: Site, lead: Lead, to: string): Promise<NotifyState> {\n  const cfg = resendConfig();\n  if (!cfg || !EMAIL.test(to)) return 'failed';\n  const labels = formLabels(site, lead.form, site.meta.defaultLocale);\n  const text = Object.entries(lead.data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${labels[k] ?? k}: ${String(v).replace(/[\\r\\n]+/g, ' ')}`).join('\\n');\n  try {\n    const r = await fetch(RESEND_API, {\n      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10_000),\n      headers: { Authorization: `Bearer ${cfg.key}`, 'Content-Type': 'application/json' },\n      body: JSON.stringify({ from: cfg.from, to: [to], subject: `New request: ${site.meta.name}`.slice(0, 200), text: `${text}\\n\\n${lead.createdAt}` }),\n    });\n    return r.ok ? 'ok' : 'failed';\n  } catch { return 'failed'; }\n}\n\nasync function deliver(site: Site, lead: Lead, channels: NotifyChannel[]): Promise<Partial<LeadNotify>> {\n  const form = site.forms.find((f) => f.id === lead.form);\n  const out: Partial<LeadNotify> = {};\n  if (channels.includes('email')) out.email = form?.notifyEmail ? await emailLead(site, lead, form.notifyEmail) : 'off';\n  const rest = channels.filter((c): c is 'telegram' | 'webhook' => c !== 'email');\n  if (rest.length) {\n    let f: { telegram: NotifyState; webhook: NotifyState };\n    try { f = await forwardLead(site, lead, rest); } catch { f = { telegram: 'failed', webhook: 'failed' }; }\n    for (const c of rest) out[c] = f[c];\n  }\n  return out;\n}\n\n/** Notify the owner about a stored lead: e-mail through Resend (server environment) + Telegram/webhook. */\n",
+    ""
+   ],
+   [
+    "  return await deliver(site, lead, ALL_CHANNELS) as LeadNotify;\n",
+    "  const form = site.forms.find((f) => f.id === lead.form);\n  const email: NotifyState = form?.notifyEmail ? 'failed' : 'off';\n  try { return { email, ...(await forwardLead(site, lead)) }; } catch { return { email, telegram: 'failed', webhook: 'failed' }; }\n"
+   ],
+   [
+    "\n/**\n * Retry a stored lead's notification: only channels marked 'failed' are sent again, delivered ones stay as they\n * are (nobody gets a message twice). Returns the statuses to merge, or null when there is nothing to retry.\n */\nexport async function retryNotify(site: Site, lead: Lead): Promise<Partial<LeadNotify> | null> {\n  const failed = ALL_CHANNELS.filter((c) => lead.notify?.[c] === 'failed');\n  return failed.length ? deliver(site, lead, failed) : null;\n}\n",
+    ""
+   ]
+  ],
+  "next:app/(admin)/admin/page.tsx": [
+   [
+    "const RETRY: Record<string, string> = {\n  ok: T('Notification sent again: delivered.', 'Уведомление отправлено повторно: доставлено.'),\n  failed: T('Notification still not delivered. Check Integrations, the form e-mail and RESEND_API_KEY / RESEND_FROM on the server, then retry.', 'Уведомление снова не доставлено. Проверьте «Интеграции», почту формы и RESEND_API_KEY / RESEND_FROM на сервере и повторите.'),\n  none: T('Nothing to retry for this request.', 'По этой заявке повторять нечего.'),\n  rate: T('Too many retries. Try again in an hour.', 'Слишком много повторов. Попробуйте через час.'),\n};\n",
+    ""
+   ],
+   [
+    "          {RETRY[one(sp.retry)] ? <p className=\"flash\" role=\"status\">{RETRY[one(sp.retry)]}</p> : null}\n",
+    ""
+   ],
+   [
+    "                <td title={l.notify ? Object.entries(l.notify).map(([c, v]) => `${c}: ${NOTIFY[v]}`).join(', ') : ''}>{notifySummary(l.notify) ? NOTIFY[notifySummary(l.notify)] : '—'}{notifySummary(l.notify) === 'failed' ? <form action={A.retryLeadNotify}><input type=\"hidden\" name=\"id\" value={l.id} /><button className=\"small\" data-notify-retry>{T('Retry sending', 'Повторить отправку')}</button></form> : null}</td>\n",
+    "                <td title={l.notify ? Object.entries(l.notify).map(([c, v]) => `${c}: ${NOTIFY[v]}`).join(', ') : ''}>{notifySummary(l.notify) ? NOTIFY[notifySummary(l.notify)] : '—'}</td>\n"
+   ]
+  ],
+  "next:app/(admin)/admin/actions.ts": [
+   [
+    "import { forwardLead, integrations, LEAD_STATUSES, readAllLeads, retryNotify, updateLead, type Lead } from '@/lib/leads';\n",
+    "import { forwardLead, integrations, LEAD_STATUSES, updateLead, type Lead } from '@/lib/leads';\n"
+   ],
+   [
+    "/** Send a lead's notification again: only the channels marked \"Not delivered\"; rate-limited per user; logged. */\nexport async function retryLeadNotify(fd: FormData) {\n  const u = await need();\n  if (!rateLimit(`retry:${u.login}`, 30, 3_600_000)) redirect('/admin?p=leads&retry=rate');\n  const id = s(fd, 'id');\n  const lead = (await readAllLeads()).find((l) => l.id === id);\n  const again = lead ? await retryNotify(await getSite(), lead) : null;\n  if (!lead || !again) redirect('/admin?p=leads&retry=none');\n  await updateLead(id, (l) => ({ ...l, notify: { email: 'off', telegram: 'off', webhook: 'off', ...l.notify, ...again } }));\n  await log(u.login, 'lead notify retry', `${id} → ${JSON.stringify(again)}`);\n  redirect(`/admin?p=leads&retry=${Object.values(again).includes('failed') ? 'failed' : 'ok'}`);\n}\n\n",
+    ""
+   ]
+  ],
+  "next:README.md": [
+   [
+    "- Leads (`data/leads.json`), runtime edits and users are stored in `data/` (or `WB_DATA_DIR`). Hosting needs a persistent disk (VPS, Docker volume): on read-only or serverless hosting (e.g. Vercel) new leads are lost. Back up `data/` regularly.\n- Notifications: Telegram and/or webhook (set in /admin → Integrations) and e-mail through Resend: set `RESEND_API_KEY` and `RESEND_FROM` (an address on a domain verified in Resend) in the server environment, never in files. Without them a form with notifyEmail shows the e-mail notification as \"Not delivered\" in /admin; the lead itself is always saved. \"Retry sending\" in /admin sends only the channels that were not delivered.\n",
+    "- Leads (`data/leads.json`), runtime edits and users are stored in `data/` (or `WB_DATA_DIR`). Hosting needs a persistent disk (VPS, Docker volume): on read-only or serverless hosting (e.g. Vercel) new leads are lost. Back up `data/` regularly.\n- Notifications: Telegram and/or webhook (set in /admin → Integrations). This export has no mail transport: a form with notifyEmail shows the e-mail notification as \"Not delivered\" in /admin; the lead itself is always saved.\n"
+   ]
+  ]
+ }
+}

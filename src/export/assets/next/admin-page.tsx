@@ -17,6 +17,12 @@ const RU = CONFIG.adminLocale === 'ru';
 const NOTIFY: Record<string, string> = { ok: RU ? 'Отправлено' : 'Sent', failed: RU ? 'Не доставлено' : 'Not delivered', off: RU ? 'Не настроено' : 'Not set up' };
 const NOTIFY_BANNER = (n: number) => (RU ? `Уведомление не доставлено по заявкам: ${n}. Заявки сохранены здесь; проверьте «Интеграции» и почту формы.` : `Notification not delivered for ${n} request(s). The requests are saved here; check Integrations and the form e-mail.`);
 const T = (en: string, ru: string) => (RU ? ru : en);
+const RETRY: Record<string, string> = {
+  ok: T('Notification sent again: delivered.', 'Уведомление отправлено повторно: доставлено.'),
+  failed: T('Notification still not delivered. Check Integrations, the form e-mail and RESEND_API_KEY / RESEND_FROM on the server, then retry.', 'Уведомление снова не доставлено. Проверьте «Интеграции», почту формы и RESEND_API_KEY / RESEND_FROM на сервере и повторите.'),
+  none: T('Nothing to retry for this request.', 'По этой заявке повторять нечего.'),
+  rate: T('Too many retries. Try again in an hour.', 'Слишком много повторов. Попробуйте через час.'),
+};
 const STATUS: Record<string, string> = { new: T('New', 'Новая'), in_progress: T('In progress', 'В работе'), paid: T('Paid', 'Оплачен'), shipped: T('Shipped', 'Отправлен'), done: T('Done', 'Выполнена'), cancelled: T('Cancelled', 'Отменена') };
 const NAV: Record<string, string[]> = {
   catalog: ['dashboard', 'collections', 'leads', 'pages', 'seo', 'integrations', 'users', 'backups', 'log'],
@@ -215,6 +221,7 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
       const labels = Object.fromEntries(site.forms.map((f) => [f.id, formLabels(site, f.id, RU ? 'ru' : 'en')]));
       return shell(LABEL.leads!, (
         <>
+          {RETRY[one(sp.retry)] ? <p className="flash" role="status">{RETRY[one(sp.retry)]}</p> : null}
           {failed ? <p className="card" role="status" style={{ borderColor: '#B91C1C' }}>{NOTIFY_BANNER(failed)}</p> : null}
           <p><a className="btn" href="/admin/leads.csv">{T('Export CSV', 'Выгрузить CSV')}</a> {LEAD_STATUSES.map((st) => <a key={st} className="pill" href={`/admin?p=leads&status=${st}`}>{STATUS[st]} ({leads.filter((l) => l.status === st).length})</a>)} <a className="pill" href="/admin?p=leads&notify=failed">{NOTIFY.failed} ({failed})</a></p>
           <table><thead><tr><th>Date</th><th>Form</th><th>Data</th><th>{T('Status', 'Статус')}</th><th>{T('Notification', 'Уведомление')}</th><th /></tr></thead><tbody>
@@ -223,7 +230,7 @@ export default async function Admin({ searchParams }: { searchParams: SP }) {
                 <td>{l.createdAt.slice(0, 16).replace('T', ' ')}</td><td>{l.form}</td>
                 <td>{Object.entries(l.data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => <div key={k}><span className="muted">{labels[l.form]?.[k] ?? k}:</span> {v}</div>)}</td>
                 <td><form action={A.leadStatus}><input type="hidden" name="id" value={l.id} /><select name="status" aria-label="Status" defaultValue={l.status}>{LEAD_STATUSES.map((st) => <option key={st} value={st}>{STATUS[st]}</option>)}</select> <button className="small">OK</button></form></td>
-                <td title={l.notify ? Object.entries(l.notify).map(([c, v]) => `${c}: ${NOTIFY[v]}`).join(', ') : ''}>{notifySummary(l.notify) ? NOTIFY[notifySummary(l.notify)] : '—'}</td>
+                <td title={l.notify ? Object.entries(l.notify).map(([c, v]) => `${c}: ${NOTIFY[v]}`).join(', ') : ''}>{notifySummary(l.notify) ? NOTIFY[notifySummary(l.notify)] : '—'}{notifySummary(l.notify) === 'failed' ? <form action={A.retryLeadNotify}><input type="hidden" name="id" value={l.id} /><button className="small" data-notify-retry>{T('Retry sending', 'Повторить отправку')}</button></form> : null}</td>
                 <td>{user!.role === 'admin' ? <form action={A.deleteLead}><input type="hidden" name="id" value={l.id} /><button className="danger">{T('Delete', 'Удалить')}</button></form> : null}</td>
               </tr>
             ))}

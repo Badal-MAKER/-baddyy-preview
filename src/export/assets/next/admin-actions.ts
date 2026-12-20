@@ -9,7 +9,7 @@ import { headers } from 'next/headers';
 import { timingSafeEqual } from 'node:crypto';
 import { applyCatalogue, backup, getSite, log, restoreBackup, saveSite, sha256, writeJson } from '@/lib/content';
 import { currentUser, endSession, hashPassword, rateLimit, saveUsers, startSession, users, verifyPassword, type Role, type User } from '@/lib/auth';
-import { forwardLead, integrations, LEAD_STATUSES, updateLead, type Lead } from '@/lib/leads';
+import { forwardLead, integrations, LEAD_STATUSES, readAllLeads, retryNotify, updateLead, type Lead } from '@/lib/leads';
 import { CONFIG } from '@/lib/config';
 import { isPublicWebhookUrl, type Site } from '@/lib/core/schema';
 
@@ -163,6 +163,19 @@ export async function leadStatus(fd: FormData) {
   await updateLead(s(fd, 'id'), (l) => ({ ...l, status }));
   await log(u.login, 'lead status', `${s(fd, 'id')} → ${status}`);
   redirect('/admin?p=leads&ok=1');
+}
+
+/** Send a lead's notification again: only the channels marked "Not delivered"; rate-limited per user; logged. */
+export async function retryLeadNotify(fd: FormData) {
+  const u = await need();
+  if (!rateLimit(`retry:${u.login}`, 30, 3_600_000)) redirect('/admin?p=leads&retry=rate');
+  const id = s(fd, 'id');
+  const lead = (await readAllLeads()).find((l) => l.id === id);
+  const again = lead ? await retryNotify(await getSite(), lead) : null;
+  if (!lead || !again) redirect('/admin?p=leads&retry=none');
+  await updateLead(id, (l) => ({ ...l, notify: { email: 'off', telegram: 'off', webhook: 'off', ...l.notify, ...again } }));
+  await log(u.login, 'lead notify retry', `${id} → ${JSON.stringify(again)}`);
+  redirect(`/admin?p=leads&retry=${Object.values(again).includes('failed') ? 'failed' : 'ok'}`);
 }
 
 export async function deleteLead(fd: FormData) {

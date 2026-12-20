@@ -14,6 +14,7 @@ import { isDataKey } from '../../src/catalogue/main-port/data-keys';
 import { exportHtml, exportNext, exportPhp, prepareExportFiles } from '../../src/export';
 import { undoPortFormScript, withoutPortForms } from './port-forms';
 import { startLangSnippets, undoSchema33, undoStartLang } from './start-lang';
+import { undoStage5 } from './stage5';
 
 const H = (x: string | Uint8Array) => createHash('sha256').update(x).digest('hex');
 const opts = { badge: false, admin: false, whiteLabel: true };
@@ -114,16 +115,18 @@ export function adapterSuite(cases: AdapterCase[]): void {
       const undone = { undone: 0 };
       const schema33 = { undone: 0 };
       const formScript = { undone: 0 };
+      const stage5 = { undone: 0 };
       for (const target of ['html', 'php', 'next'] as const) {
         const site = normalise(withoutPortForms(c.id, build()));
         const r = prepareExportFiles(site, target, { badge: false, admin: target !== 'html', random: (n) => '0'.repeat(n * 2) }, { language: 'en', qaErrors: 0 });
         // Stage 3.2g: the RU page's start-language substitution is turned back, so the pre-3.2g digest still holds
-        const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, x]) => `${p}\0${H(undoPortFormScript(c.id, undoStartLang(c.id, undoSchema33(p, x as string, schema33) as string, undone), formScript) as string)}\n`).join('');
+        const files = [...r.files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([p, x]) => `${p}\0${H(undoPortFormScript(c.id, undoStartLang(c.id, undoSchema33(p, undoStage5(target, p, x as string, stage5) as string, schema33) as string, undone), formScript) as string)}\n`).join('');
         found[target] = `${r.files.size}:${H(files)}`;
       }
       expect(found).toEqual(c.baseline);
       // forms step: the live booking branch and the note marker are the only script changes (estates engine)
       expect(formScript.undone > 0).toBe(['aura-skyline', 'solaris-riviera'].includes(c.id));
+      expect(stage5.undone).toBeGreaterThan(0); // the Stage 5 server files were present and turned back exactly
       // the RU page of each export carries the substitution (HTML and PHP here: the id-normalised Next.js fixture holds
       // no page script), and the real Next.js export below; none for a template that needs none
       const snip = startLangSnippets(c.id);
