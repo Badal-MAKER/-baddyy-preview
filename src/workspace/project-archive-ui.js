@@ -1,5 +1,6 @@
 import { g as getState, aq as notify, importPortableProject } from './core-api';
 import { ProjectArchiveError, readProjectArchive } from './project-archive.js';
+import { baseLang, localize } from '../app/i18n';
 
 const messages = {
   ru: {
@@ -19,7 +20,7 @@ const messages = {
     browser: 'This browser cannot unpack this ZIP. Extract site.json and import it separately.'
   }
 };
-const copy = () => messages[getState().lang === 'ru' ? 'ru' : 'en'];
+const copy = () => localize(getState().lang, messages[baseLang(getState().lang)]);
 
 function jsonImportButton(root) {
   const start = root.querySelector('#start-title')?.closest('section');

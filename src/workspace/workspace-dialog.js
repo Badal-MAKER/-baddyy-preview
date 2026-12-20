@@ -1,11 +1,11 @@
 import { g as getState } from './core-api';
+import { pick } from '../app/i18n';
 
 let chain = Promise.resolve();
 
 function dialogFor(message, options) {
   return new Promise(resolve => {
     const lang = getState().lang;
-    const ru = lang === 'ru';
     const dialog = document.createElement('dialog');
     dialog.className = 'baddyy-workspace-dialog baddyy-action-dialog';
     const form = document.createElement('form');
@@ -31,7 +31,7 @@ function dialogFor(message, options) {
       const cancel = document.createElement('button');
       cancel.type = 'button';
       cancel.className = 'baddyy-workspace-close';
-      cancel.textContent = ru ? 'Отмена' : 'Cancel';
+      cancel.textContent = pick(lang, 'Отмена', 'Cancel');
       cancel.addEventListener('click', () => dialog.close());
       actions.append(cancel);
     }
@@ -39,7 +39,7 @@ function dialogFor(message, options) {
     accept.type = 'submit';
     accept.value = 'accepted';
     accept.className = 'baddyy-workspace-choice';
-    accept.textContent = ru ? (options.notice ? 'Закрыть' : 'Продолжить') : (options.notice ? 'Close' : 'Continue');
+    accept.textContent = options.notice ? pick(lang, 'Закрыть', 'Close') : pick(lang, 'Продолжить', 'Continue');
     actions.append(accept);
     form.append(actions);
     dialog.append(form);

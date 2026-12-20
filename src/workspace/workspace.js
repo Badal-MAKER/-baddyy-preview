@@ -2,6 +2,7 @@ import { g as getState, ct as closeProject, aD as settings, av as plans, e as ap
 import { applyWorkspaceMode } from './workspace-mode.js';
 import { restoreProjectState, showProjectData } from './project-state.js';
 import { downloadProject } from './workspace-export.js';
+import { localize, pick } from '../app/i18n';
 
 const tabs = ['structure', 'canvas', 'panel'];
 // Same key as CATALOGUE_RETURN in catalogue-view.js (kept literal so the editor does not load the catalogue module).
@@ -73,12 +74,12 @@ function mountTools(nav) {
     if (!site || mode !== 'pro') return;
     showProjectData(projectState, lang, async patch => {
       const current = getState().site;
-      if (current?.id !== site.id) throw new Error(lang === 'ru' ? 'Открыт другой проект' : 'A different project is open');
+      if (current?.id !== site.id) throw new Error(pick(lang, 'Открыт другой проект', 'A different project is open'));
       await applySite(restoreProjectState(patch, current));
       if (patch.mode === getState().projectState.mode) await saveCurrentProject();
       else await applyWorkspaceMode(patch.mode);
       if (getState().site?.id !== site.id || getState().saving !== 'saved') {
-        throw new Error(lang === 'ru' ? 'Сохранение проекта не подтверждено. Повторите попытку.' : 'Project save could not be confirmed. Please try again.');
+        throw new Error(pick(lang, 'Сохранение проекта не подтверждено. Повторите попытку.', 'Project save could not be confirmed. Please try again.'));
       }
     });
   });
@@ -90,7 +91,7 @@ function mountTools(nav) {
       const {portableTransfer, ...native} = site;
       await api.download(api.pack('main',native,api.fromSite(native,portableTransfer),portableTransfer), verify);
     } catch (error) {
-      status.textContent = (lang === 'ru' ? 'Ошибка переноса: ' : 'Transfer error: ') + error.message;
+      status.textContent = (pick(lang, 'Ошибка переноса: ', 'Transfer error: ')) + error.message;
     }
   });
   const exportButton = add('export', async () => {
@@ -100,9 +101,9 @@ function mountTools(nav) {
       exportButton.disabled = true;
       const saved = await captureSavedExport();
       await downloadProject(saved.site, saved.lang, saved.projectState.mode, saved.projectState, saved.verify);
-      status.textContent = lang === 'ru' ? 'HTML готов к скачиванию.' : 'HTML is ready to download.';
+      status.textContent = pick(lang, 'HTML готов к скачиванию.', 'HTML is ready to download.');
     } catch (error) {
-      status.textContent = (lang === 'ru' ? 'Ошибка экспорта: ' : 'Export failed: ') + error.message;
+      status.textContent = (pick(lang, 'Ошибка экспорта: ', 'Export failed: ')) + error.message;
     } finally {
       exportButton.disabled = false;
     }
@@ -129,7 +130,7 @@ export function mountWorkspace() {
     if (!initialized.has(nav)) mountTools(nav);
     const labels = getState().lang === 'ru'
       ? {home:'На главную',catalogue:'← В каталог',language:'EN',plans:'Тарифы',data:'Данные проекта',transfer:'Перенос проекта',export:'Скачать HTML'}
-      : {home:'Home',catalogue:'← Catalogue',language:'RU',plans:'Plans',data:'Project data',transfer:'Export transfer',export:'Download HTML'};
+      : localize(getState().lang, {home:'Home',catalogue:'← Catalogue',language:'RU',plans:'Plans',data:'Project data',transfer:'Export transfer',export:'Download HTML'});
     for (const button of nav.parentElement.querySelectorAll('[data-tool-label]')) {
       const text = labels[button.dataset.toolLabel];
       if (button.dataset.toolLabel === 'data') button.hidden = getState().mode !== 'pro';

@@ -12,6 +12,7 @@ import { FOCUS_EVENT } from './focus';
 import { Picto } from './pictos';
 import { ReadinessPill } from './readiness';
 import { AiReviewHost } from './AiReview';
+import { loc, pick } from './i18n';
 
 const SHOW_PANEL = 'baddyy:show-panel';
 const phone = () => window.matchMedia('(max-width: 767px)').matches;
@@ -47,7 +48,7 @@ function Structure() {
   const [adding, setAdding] = useState(false);
   const [dialog, setDialog] = useState<PageDialog>(null);
   const page = site.pages.find((p) => p.id === pageId) ?? site.pages[0]!;
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   const row = (id: string, label: string, sub: string, hidden?: boolean, sec?: { variant: string; type: string }) => (
     <li key={id}><button type="button" onClick={() => { select(id); if (phone()) window.dispatchEvent(new Event(SHOW_PANEL)); }} className={cls('flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm transition', sectionId === id ? 'bg-indigo-600/25 text-white ring-1 ring-indigo-500/60' : 'text-slate-300 hover:bg-slate-800', hidden && 'opacity-50')}>
       {sec ? <Picto variant={sec.variant} type={sec.type} /> : null}
@@ -85,9 +86,9 @@ function Structure() {
         <p className="mb-1 text-xs font-bold uppercase tracking-wider text-slate-400">{T('Секции страницы', 'Page sections')}</p>
         <p className="mb-2 text-[11px] text-slate-400">{T('Выберите секцию, чтобы изменить её тексты, фото и видимость в «Свойствах».', 'Pick a section to edit its text, photos and visibility in Properties.')}</p>
         <ul className="space-y-1">
-          {site.layout.header ? row(site.layout.header.id, SECTIONS.header.label[lang], T('общая для всех страниц', 'shared on all pages'), false, site.layout.header) : null}
-          {page.sections.map((s) => row(s.id, SECTIONS[s.type].label[lang], `${isDemo(s) ? `⚑ ${T('демо', 'demo')} · ` : ''}${t(s.props.heading as Record<string, string>, locale) || s.variant}`, s.hidden, s))}
-          {site.layout.footer ? row(site.layout.footer.id, SECTIONS.footer.label[lang], T('общая для всех страниц', 'shared on all pages'), false, site.layout.footer) : null}
+          {site.layout.header ? row(site.layout.header.id, loc(lang, SECTIONS.header.label), T('общая для всех страниц', 'shared on all pages'), false, site.layout.header) : null}
+          {page.sections.map((s) => row(s.id, loc(lang, SECTIONS[s.type].label), `${isDemo(s) ? `⚑ ${T('демо', 'demo')} · ` : ''}${t(s.props.heading as Record<string, string>, locale) || s.variant}`, s.hidden, s))}
+          {site.layout.footer ? row(site.layout.footer.id, loc(lang, SECTIONS.footer.label), T('общая для всех страниц', 'shared on all pages'), false, site.layout.footer) : null}
         </ul>
         {page.sections.length === 0 ? <p className="mt-2 rounded-lg bg-indigo-500/10 p-3 text-xs text-indigo-100">{T('Страница пустая. Начните с секции «Первый экран» — она даёт заголовок H1 и главную кнопку.', 'This page is empty. Start with a “Hero” section — it provides the H1 and the main button.')}</p> : null}
         {pro ? <Button size="sm" className="mt-3 w-full" onClick={() => setAdding(true)}>+ {T('Добавить секцию', 'Add section')}</Button> : (
@@ -103,7 +104,7 @@ function Structure() {
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {SECTION_TYPES.filter((ty) => !(ty === 'header' && site.layout.header) && !(ty === 'footer' && site.layout.footer)).map((ty: SectionType) => (
               <li key={ty}><button type="button" className="w-full rounded-xl bg-slate-950 p-3 text-left ring-1 ring-slate-800 hover:ring-indigo-400" onClick={() => { const r = addSection(site, page.id, ty); update(r.site); select(r.id); setAdding(false); }}>
-                <span className="block text-sm font-semibold text-white">{SECTIONS[ty].label[lang]}</span><span className="text-[11px] text-slate-500">{SECTIONS[ty].category}</span>
+                <span className="block text-sm font-semibold text-white">{loc(lang, SECTIONS[ty].label)}</span><span className="text-[11px] text-slate-500">{SECTIONS[ty].category}</span>
               </button></li>
             ))}
           </ul>
@@ -129,7 +130,7 @@ export function Editor() {
   // Phones: settings open in a sheet under a live strip of the site, so every change is seen at once.
   const [sheetTall, setSheetTall] = useState(false);
   const sheet = mobileTab === 'panel';
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
 
   // On a phone the canvas starts at phone width (readable, real breakpoints); the switch stays available.
   useEffect(() => { if (window.innerWidth < 768 && getState().device === 1280) setDevice(390); }, []);
@@ -201,7 +202,7 @@ export function Editor() {
             <Button size="sm" variant="ghost" onClick={() => setMobileTab('canvas')} aria-label={T('Закрыть настройки', 'Close settings')}>✕</Button>
           </div>
           <nav className="flex gap-1 border-b border-slate-800 p-2 max-md:overflow-x-auto max-md:py-1 md:flex-wrap" aria-label="Panels">
-            {PANELS.map((p) => <button key={p.id} type="button" onClick={() => setPanel(p.id)} className={cls('shrink-0 rounded-md px-2 py-1 text-xs font-medium', panel === p.id ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white')} aria-current={panel === p.id ? 'page' : undefined}>{p[lang]}</button>)}
+            {PANELS.map((p) => <button key={p.id} type="button" onClick={() => setPanel(p.id)} className={cls('shrink-0 rounded-md px-2 py-1 text-xs font-medium', panel === p.id ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white')} aria-current={panel === p.id ? 'page' : undefined}>{loc(lang, p)}</button>)}
           </nav>
           <div className="min-h-0 flex-1 overflow-y-auto"><PanelBody panel={panel} /></div>
           <AiReviewHost />

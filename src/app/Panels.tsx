@@ -26,7 +26,7 @@ import { auditOptionsFor, exportOptionsFor, FeatureLockedError, LimitError } fro
 import { billing, captureSavedExport, getState, openLicense, openPaywall, requireFeature, rollback, saveSettings, select, setPage, snapshotNow, toast, update, useApp, setLocale } from './store';
 import { Badge, Button, copyText, Field, Gate, Input, Section, Select, Textarea, cls } from './ui';
 
-const ru = () => getState().lang === 'ru';
+const lng = () => getState().lang;
 
 export { aiConsentHost, isLocalAiHost } from '../ai/consent';
 import { isLocalAiHost } from '../ai/consent';
@@ -34,7 +34,8 @@ import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { forgetAiKey, openAi } from './ai-session';
 import { openAiReview } from './AiReview';
 import { proposeAltTexts, proposeSectionTexts, proposeSeoMeta, proposeTranslation } from '../ai/propose';
-const T = (r: string, e: string) => (ru() ? r : e);
+import { loc, pick, UI_LANG_NAMES, UI_LANGS, type UiLang } from './i18n';
+const T = (r: string, e: string) => pick(lng(), r, e);
 
 
 
@@ -159,7 +160,7 @@ export function SeoPanel() {
           <Button size="sm" variant="secondary" disabled={busy} onClick={async () => {
             setBusy(true);
             try { const client = await openAi(); if (!client) return; const origin = getState().site!; openAiReview({ title: T('SEO от ИИ — проверьте', 'SEO from AI — review'), origin, proposal: await proposeSeoMeta(client, origin, page, locale) }); }
-            catch (e) { toast(e instanceof AiError ? e.hint(ru() ? 'ru' : 'en') : (e as Error).message); } finally { setBusy(false); }
+            catch (e) { toast(e instanceof AiError ? pick(lng(), e.hint('ru'), e.hint('en')) : (e as Error).message); } finally { setBusy(false); }
           }}>✨ {busy ? '…' : T('Сгенерировать ИИ', 'Generate with AI')}</Button>
         </Gate>
       </Section>
@@ -415,7 +416,7 @@ function AdminSchemaButton() {
           const fresh = added.filter((c) => !cur.collections.some((x) => x.id === c.id));
           update({ ...cur, collections: [...cur.collections, ...fresh] });
           toast(T(`Добавлено коллекций: ${fresh.length}. Отменить — ↶`, `Collections added: ${fresh.length}. Undo with ↶`));
-        } catch (e) { toast(e instanceof AiError ? e.hint(ru() ? 'ru' : 'en') : (e as Error).message); } finally { setBusy(false); }
+        } catch (e) { toast(e instanceof AiError ? pick(lng(), e.hint('ru'), e.hint('en')) : (e as Error).message); } finally { setBusy(false); }
       }}>✨ {busy ? '…' : T('Схема разделов админки (ИИ)', 'Admin sections schema (AI)')}</Button>
     </Gate>
   );
@@ -441,7 +442,7 @@ export function AiPanel() {
     if (!client) return;
     const ctrl = new AbortController();
     setAbort(ctrl); setBusy(name); setStatus(null);
-    try { await fn(client, ctrl.signal); } catch (e) { setStatus({ ok: false, text: e instanceof AiError ? `${e.hint(ru() ? 'ru' : 'en')} (${e.message.slice(0, 120)})` : (e as Error).message }); } finally { setBusy(''); setAbort(null); }
+    try { await fn(client, ctrl.signal); } catch (e) { setStatus({ ok: false, text: e instanceof AiError ? `${pick(lng(), e.hint('ru'), e.hint('en'))} (${e.message.slice(0, 120)})` : (e as Error).message }); } finally { setBusy(''); setAbort(null); }
   };
   const section = sectionId ? findSection(site, sectionId)?.section : undefined;
   return (
@@ -523,7 +524,7 @@ export function QaPanel() {
           }}>{busy === 'f' ? '…' : T('Auto-Fix + перепроверка', 'Auto-Fix + re-check')}</Button>
           <Button size="sm" variant="ghost" disabled={!!busy} onClick={async () => { setBusy('v'); setVisual(await responsiveCheck(getState().site!.pages.map((p) => p.id))); setBusy(''); }}>{busy === 'v' ? '…' : T('Адаптив 360/768/1280', 'Responsive 360/768/1280')}</Button>
         </div>
-        {!getState().ent.can('qa.autofix') ? <p className="mt-2 text-[11px] text-slate-500">Auto-Fix: {FEATURE_LABELS['qa.autofix'][lang]} — Pro</p> : null}
+        {!getState().ent.can('qa.autofix') ? <p className="mt-2 text-[11px] text-slate-500">Auto-Fix: {loc(lang, FEATURE_LABELS['qa.autofix'])} — Pro</p> : null}
       </Section>
       {cycle ? (
         <Section title={T('Цикл перепроверки', 'Re-check cycle')}>
@@ -539,7 +540,7 @@ export function QaPanel() {
           <ul className="space-y-2">{issues.slice(0, 80).map((i, n) => (
             <li key={n} className="rounded-lg bg-slate-950/60 p-2 text-xs ring-1 ring-slate-800">
               <div className="flex items-center gap-2"><Badge tone={i.severity === 'error' ? 'red' : i.severity === 'warning' ? 'amber' : 'slate'}>{i.severity}</Badge><span className="text-slate-500">{i.category}</span>{i.fix && !i.fix.startsWith('input:') ? <Badge tone="indigo">auto-fix</Badge> : null}</div>
-              <p className="mt-1 text-slate-200">{i.message[lang]}</p>
+              <p className="mt-1 text-slate-200">{loc(lang, i.message)}</p>
               <p className="text-[10px] text-slate-500">{i.file}</p>
             </li>
           ))}</ul>
@@ -676,7 +677,7 @@ export function ExportPanel() {
   };
   const netlifyFail = (e: unknown) => {
     setNetlifyState('error');
-    setNetlifyMessage(e instanceof Error && e.name === 'NetlifyError' ? netlifyErrorText(e, lang === 'ru') : (e as Error).message);
+    setNetlifyMessage(e instanceof Error && e.name === 'NetlifyError' ? pick(lang, netlifyErrorText(e, true), netlifyErrorText(e, false)) : (e as Error).message);
   };
   useEffect(() => {
     let live = true;
@@ -896,7 +897,7 @@ export function PublishPanel() {
       </Section>
       {guide && plan ? (
         <>
-          {guide.warning ? <p className="mx-4 mt-3 rounded-lg bg-amber-500/10 p-3 text-xs text-amber-200">{guide.warning[lang]}</p> : null}
+          {guide.warning ? <p className="mx-4 mt-3 rounded-lg bg-amber-500/10 p-3 text-xs text-amber-200">{loc(lang, guide.warning)}</p> : null}
           <Section title={T('DNS-записи', 'DNS records')} actions={<Button size="sm" variant="secondary" onClick={async () => { setDns(await verifyDnsPlan(platform.http, check.apex, plan)); }}>{T('Проверить DNS', 'Check DNS')}</Button>}>
             <table className="w-full text-left text-xs"><thead className="text-slate-500"><tr><th className="py-1">Type</th><th>Name</th><th>Value</th><th /></tr></thead>
               <tbody>{plan.records.map((r, i) => { const st = dns?.[i]; return <tr key={i} className="border-t border-slate-800 text-slate-200"><td className="py-1.5">{r.type}</td><td>{r.name}</td><td className="font-mono">{r.value}</td><td>{st ? <Badge tone={st.status === 'ok' ? 'green' : st.status === 'missing' ? 'amber' : 'red'}>{st.status}</Badge> : null}</td></tr>; })}</tbody>
@@ -910,7 +911,7 @@ export function PublishPanel() {
             {https ? <pre className="mt-2 whitespace-pre-wrap rounded bg-slate-950 p-2 text-[11px] text-slate-300">{https}</pre> : null}
           </Section>
           <Section title={T('Шаги', 'Steps')}>
-            <ol className="list-decimal space-y-2 pl-5 text-xs text-slate-200">{guide.steps.map((s, i) => <li key={i}>{s[lang]}</li>)}</ol>
+            <ol className="list-decimal space-y-2 pl-5 text-xs text-slate-200">{guide.steps.map((s, i) => <li key={i}>{loc(lang, s)}</li>)}</ol>
             {guide.snippets.map((s) => <div key={s.file} className="mt-3"><div className="flex items-center justify-between"><p className="text-[11px] text-slate-400">{s.file}</p><Button size="sm" variant="ghost" onClick={() => copyText(s.code)}>Copy</Button></div><pre className="max-h-64 overflow-auto rounded bg-slate-950 p-2 text-[10px] leading-snug text-slate-300">{s.code}</pre></div>)}
           </Section>
         </>
@@ -947,7 +948,7 @@ export function SettingsPanel() {
         <ul className="space-y-1">{snapshots.map((s) => <li key={s.id} className="flex items-center justify-between gap-2 text-xs text-slate-300"><span>{new Date(s.at).toLocaleString()} · {s.label}</span><Button size="sm" variant="ghost" onClick={() => rollback(s.id)}>{T('Откатить', 'Restore')}</Button></li>)}</ul>
       </Section>
       <Section title={T('Тариф', 'Plan')}>
-        <p className="text-sm text-slate-200">{PLANS.find((p) => p.id === ent.plan)?.name[lang]} {ent.expiresAt && ent.active ? <span className="text-xs text-slate-400">· {new Date(ent.expiresAt).toLocaleDateString()}</span> : null}</p>
+        <p className="text-sm text-slate-200">{loc(lang, PLANS.find((p) => p.id === ent.plan)?.name)} {ent.expiresAt && ent.active ? <span className="text-xs text-slate-400">· {new Date(ent.expiresAt).toLocaleDateString()}</span> : null}</p>
         <div className="mt-2 flex flex-wrap gap-2">
           <Button size="sm" onClick={() => openPaywall()}>{T('Тарифы', 'Plans')}</Button>
           <Button size="sm" variant="secondary" onClick={async () => { const ok = await billing?.restore().catch(() => false); toast(ok ? T('Покупки восстановлены', 'Purchases restored') : T('Активных покупок не найдено', 'No active purchases found')); }}>{T('Восстановить покупки', 'Restore Purchases')}</Button>
@@ -961,7 +962,7 @@ export function SettingsPanel() {
           <Button size="sm" variant="ghost" onClick={() => setLegal('notices')}>{T('Лицензии открытого ПО', 'Open-source licences')}</Button>
         </div>
         {legal ? <LegalDoc doc={legal} onClose={() => setLegal(null)} /> : null}
-        <Field label={T('Язык интерфейса', 'Interface language')}>{(id) => <Select id={id} value={lang} onChange={(e) => void saveSettings({ lang: e.target.value as 'ru' | 'en' })}><option value="ru">Русский</option><option value="en">English</option></Select>}</Field>
+        <Field label={T('Язык интерфейса', 'Interface language')}>{(id) => <Select id={id} value={lang} onChange={(e) => void saveSettings({ lang: e.target.value as UiLang })}>{UI_LANGS.map((l) => <option key={l} value={l} lang={l}>{UI_LANG_NAMES[l]}</option>)}</Select>}</Field>
       </Section>
     </div>
   );

@@ -236,7 +236,9 @@ if (root) {
     const labels = copy[state.lang === 'ru' ? 'ru' : 'en'];
     // Язык страницы и заголовок вкладки следуют языку интерфейса (Google читает lang и title после отрисовки).
     const lang = state.lang === 'ru' ? 'ru' : 'en';
-    if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
+    // The catalogue is in Russian or English; the editor (Stage 7.2) is also in Indonesian and Chinese.
+    const pageLang = state.site ? state.lang : lang;
+    if (document.documentElement.lang !== pageLang) document.documentElement.lang = pageLang;
     const n = templates.length;
     const word = { one: 'шаблон', few: 'шаблона', many: 'шаблонов' }[new Intl.PluralRules('ru').select(n)] || 'шаблонов';
     const title = lang === 'ru' ? `Конструктор сайтов Baddy site builder: ${n} ${word} и экспорт в ZIP` : `Baddy site builder: ${n} website templates, ZIP export`;

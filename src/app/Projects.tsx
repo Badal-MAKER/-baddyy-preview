@@ -12,6 +12,7 @@ import { BaddyyFooter, StorageNotice } from '../workspace/site-footer.js';
 import { chooseEditableProject, displacedBy, readOnlyProject, createFromTemplate, createFromTemplateWithBusiness, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, refreshProjects, requireFeature, setPreferences, toast, useApp } from './store';
 import { Badge, Button, Field, Modal, Textarea, cls } from './ui';
 import { TemplateDemo } from './TemplatePreview';
+import { baseLang, loc, pick } from './i18n';
 
 /** Как домашний экран main (`NE`): старт, проекты, каталог BaddyyCatalogue из слоя main (src/workspace). */
 export function Projects() {
@@ -25,7 +26,7 @@ export function Projects() {
   const platform = useApp((s) => s.platform);
   const storageUnavailable = useApp((s) => s.storageUnavailable);
   const [aiOpen, setAiOpen] = useState(false);
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   const locales = lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'];
   return (
     <div className="min-h-dvh bg-slate-950 text-slate-100">
@@ -33,7 +34,7 @@ export function Projects() {
         <img src="./icon.svg" alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
         <p className="baddyy-site-name whitespace-nowrap text-base font-bold sm:text-lg">Baddy site builder</p>
         <span className="flex-1" />
-        <span className="hidden sm:inline-flex"><Badge tone={ent.active ? 'green' : 'slate'}>{PLANS.find((p) => p.id === ent.plan)?.name[lang]}</Badge></span>
+        <span className="hidden sm:inline-flex"><Badge tone={ent.active ? 'green' : 'slate'}>{loc(lang, PLANS.find((p) => p.id === ent.plan)?.name)}</Badge></span>
         <Button size="sm" variant="secondary" onClick={() => openPaywall()}>{T('Тарифы', 'Plans')}</Button>
         {platform?.supportsLicenseKeys ? <Button size="sm" variant="ghost" onClick={() => openLicense(true)}>{T('Ключ', 'Key')}</Button> : null}
         <Button size="sm" variant="ghost" onClick={() => void setPreferences({ lang: lang === 'ru' ? 'en' : 'ru' })} aria-label="Language">{lang === 'ru' ? 'EN' : 'RU'}</Button>
@@ -49,7 +50,7 @@ export function Projects() {
                 <span className="block text-lg font-semibold">{T('Выбрать шаблон', 'Choose a template')}</span>
                 <span className="mt-1 block text-sm text-indigo-100">{T(`${TEMPLATES.length} шаблонов в 13 нишах, демо до создания проекта`, `${TEMPLATES.length} templates in 13 niches, demo before you start`)}</span>
               </button>
-              <button type="button" onClick={() => void createProject(emptyCanvas(locales, lang === 'ru' ? 'Мой сайт' : 'My website'))} className="rounded-xl bg-slate-900 p-4 text-left text-white ring-1 ring-slate-600 transition hover:ring-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300">
+              <button type="button" onClick={() => void createProject(emptyCanvas(locales, pick(lang, 'Мой сайт', 'My website')))} className="rounded-xl bg-slate-900 p-4 text-left text-white ring-1 ring-slate-600 transition hover:ring-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300">
                 <span className="block text-lg font-semibold">{T('Создать с нуля', 'Create from scratch')}</span>
                 <span className="mt-1 block text-sm text-slate-300">{T('Пустой холст: одна страница, остальные добавляете сами', 'Empty canvas: one page, add the rest as you go')}</span>
               </button>
@@ -82,7 +83,7 @@ export function Projects() {
                 <li key={p.id} className="rounded-xl bg-slate-900 p-4 ring-1 ring-slate-800">
                   <button type="button" className="w-full text-left" onClick={() => void openProject(p.id)}>
                     <p className="font-semibold text-white">{p.name}</p>
-                    <p className="text-xs text-slate-400">{TEMPLATES.find((t) => t.id === p.templateId)?.name[lang] ?? (catalogueReady ? p.templateId : '')} · {new Date(p.updatedAt).toLocaleString()}</p>
+                    <p className="text-xs text-slate-400">{loc(lang, TEMPLATES.find((t) => t.id === p.templateId)?.name) ?? (catalogueReady ? p.templateId : '')} · {new Date(p.updatedAt).toLocaleString()}</p>
                   </button>
                   <div className="mt-3 flex gap-2">
                     {readOnlyProject(p.id) && <Button size="sm" variant="secondary" onClick={() => void chooseEditableProject(p.id)}
@@ -125,7 +126,7 @@ function AiBrief({ onClose }: { onClose: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [abort, setAbort] = useState<AbortController | null>(null);
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   return (
     <Modal title={T('Сайт по описанию', 'Site from a description')} onClose={onClose}>
       <Field label={T('Опишите компанию, услуги, аудиторию и цель сайта', 'Describe the company, services, audience and the goal of the site')} hint={`${T('ИИ-сервер', 'AI server')}: ${ai.baseUrl} · ${ai.model || T('модель не выбрана — откройте проект → ИИ', 'no model — open a project → AI')}`}>
@@ -141,9 +142,9 @@ function AiBrief({ onClose }: { onClose: () => void }) {
           setBusy(true); setAbort(ctrl);
           try {
             const { generateSiteFromBrief } = await import('../ai/tasks');
-            const site = await generateSiteFromBrief(client, brief, { locale: lang === 'ru' ? 'ru' : 'en', locales: lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'], signal: ctrl.signal });
+            const site = await generateSiteFromBrief(client, brief, { locale: baseLang(lang), locales: lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'], signal: ctrl.signal });
             if (!ctrl.signal.aborted && await createProject(site)) onClose();
-          } catch (e) { setError(e instanceof AiError ? e.hint(lang) : (e as Error).message); } finally { setBusy(false); setAbort(null); }
+          } catch (e) { setError(e instanceof AiError ? pick(lang, e.hint('ru'), e.hint('en')) : (e as Error).message); } finally { setBusy(false); setAbort(null); }
         }}>{busy ? T('Генерация… (до пары минут)', 'Generating… (up to a couple of minutes)') : T('Создать сайт', 'Create site')}</Button>
         <Button variant="ghost" data-ai-cancel={abort ? '' : undefined} onClick={() => { if (abort) abort.abort(); else onClose(); }}>{abort ? T('Остановить', 'Stop') : T('Отмена', 'Cancel')}</Button>
       </div>

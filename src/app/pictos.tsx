@@ -1,3 +1,4 @@
+import { pick, type UiLang } from './i18n';
 /**
  * Tiny layout schematics: shown next to every section in Structure and on the layout picker, so people
  * recognise a block by its shape instead of a technical name. Shapes are drawn on a 48×30 grid.
@@ -93,10 +94,10 @@ export function pictoKey(variant: string, type: string): string {
 }
 
 /** Human name of a layout. A template's own layout is named as such. */
-export function layoutName(variant: string, lang: 'ru' | 'en'): string {
+export function layoutName(variant: string, lang: UiLang): string {
   const n = NAMES[variant];
-  if (n) return lang === 'ru' ? n[0] : n[1];
-  return lang === 'ru' ? 'Раскладка шаблона' : 'Template layout';
+  if (n) return pick(lang, n[0], n[1]);
+  return pick(lang, 'Раскладка шаблона', 'Template layout');
 }
 
 export function Picto({ variant, type, className }: { variant: string; type: string; className?: string }) {

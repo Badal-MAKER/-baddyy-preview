@@ -9,6 +9,7 @@ import { kitBrand, kitFor, kitState } from '../catalogue/estates/kit';
 import { requestFocus } from './focus';
 import { select, setPanel, useApp } from './store';
 import { cls } from './ui';
+import { pick, type UiLang } from './i18n';
 
 export interface ReadyItem { id: string; done: boolean; label: string; detail?: string; go: () => void }
 
@@ -56,8 +57,8 @@ function photos(site: Site): Photo[] {
   return out;
 }
 
-export function readiness(site: Site, locale: string, lang: 'ru' | 'en'): ReadyItem[] {
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+export function readiness(site: Site, locale: string, lang: UiLang): ReadyItem[] {
+  const T = (r: string, e: string) => pick(lang, r, e);
   const orig = templateTexts(site);
   const mine = (v: unknown) => { const s = t(v as Record<string, string>, locale)?.trim() ?? ''; return s.length > 0 && !orig.has(s); };
   const items: ReadyItem[] = [];
@@ -110,7 +111,7 @@ export function ReadinessCard() {
   const items = useReadiness();
   const done = items.filter((i) => i.done).length;
   const pct = Math.round((done / Math.max(1, items.length)) * 100);
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   return (
     <section className="mb-4 rounded-xl bg-slate-800/50 p-3 ring-1 ring-slate-800" aria-labelledby="wb-ready-h">
       <div className="mb-2 flex items-baseline justify-between gap-2">
@@ -142,9 +143,9 @@ export function ReadinessPill({ onOpen }: { onOpen: () => void }) {
   const items = useReadiness();
   const pct = Math.round((items.filter((i) => i.done).length / Math.max(1, items.length)) * 100);
   return (
-    <button type="button" onClick={onOpen} className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-200 ring-1 ring-slate-800 hover:bg-slate-800" title={lang === 'ru' ? 'Что ещё сделать своим' : 'What is left to make your own'}>
+    <button type="button" onClick={onOpen} className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-200 ring-1 ring-slate-800 hover:bg-slate-800" title={pick(lang, 'Что ещё сделать своим', 'What is left to make your own')}>
       <span aria-hidden="true" className="relative h-1.5 w-10 overflow-hidden rounded-full" style={{ background: '#cbd5e1' }}><span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${pct}%`, background: '#10b981' }} /></span>
-      {lang === 'ru' ? 'Готовность' : 'Ready'} {pct}%
+      {pick(lang, 'Готовность', 'Ready')} {pct}%
     </button>
   );
 }

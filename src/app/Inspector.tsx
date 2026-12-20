@@ -17,27 +17,28 @@ import { fieldOrder, orderFields, unusedFields } from './field-probe';
 import { KitEditor } from './KitEditor';
 import { kitFor } from '../catalogue/estates/kit';
 import { readSectionBg, writeSectionBg, type SectionBgV2 } from '../export/section-bg';
+import { loc, pick, type UiLang } from './i18n';
 
 /** Every photo of the selected section (path + readable name), so one photo can trade places with another. */
 type SectionPhoto = { path: string; label: string };
 const PhotosCtx = createContext<{ photos: SectionPhoto[]; swap: (a: string, b: string) => void } | null>(null);
 
-function sectionPhotos(fields: FieldDef[], props: Record<string, unknown>, lang: 'ru' | 'en'): SectionPhoto[] {
+function sectionPhotos(fields: FieldDef[], props: Record<string, unknown>, lang: UiLang): SectionPhoto[] {
   const out: SectionPhoto[] = [];
   for (const f of fields) {
-    if (f.kind === 'image') out.push({ path: f.key, label: f.label[lang].replace(/\s*\([^)]*\)/g, '') });
+    if (f.kind === 'image') out.push({ path: f.key, label: loc(lang, f.label).replace(/\s*\([^)]*\)/g, '') });
     if (f.kind === 'list') {
       const list = Array.isArray(props[f.key]) ? (props[f.key] as unknown[]) : [];
       const subs = (f.item ?? []).filter((x) => x.kind === 'image');
-      const name = f.label[lang].replace(/\s*\([^)]*\)/g, '');
-      list.forEach((_, i) => subs.forEach((sub) => out.push({ path: `${f.key}.${i}.${sub.key}`, label: `${name} ${i + 1}${subs.length > 1 ? ` · ${sub.label[lang]}` : ''}` })));
+      const name = loc(lang, f.label).replace(/\s*\([^)]*\)/g, '');
+      list.forEach((_, i) => subs.forEach((sub) => out.push({ path: `${f.key}.${i}.${sub.key}`, label: `${name} ${i + 1}${subs.length > 1 ? ` · ${loc(lang, sub.label)}` : ''}` })));
     }
   }
   return out;
 }
 
 /** «⇄ Поменять местами»: the two photos (with their alt text and crop) trade places; texts stay where they are. */
-function SwapPhoto({ path, lang }: { path?: string; lang: 'ru' | 'en' }) {
+function SwapPhoto({ path, lang }: { path?: string; lang: UiLang }) {
   const ctx = useContext(PhotosCtx);
   if (!ctx || !path) return null;
   const others = ctx.photos.filter((p) => p.path !== path);
@@ -45,9 +46,9 @@ function SwapPhoto({ path, lang }: { path?: string; lang: 'ru' | 'en' }) {
   return (
     <label className="mb-2 flex items-center gap-2 text-xs text-slate-300">
       <span aria-hidden="true">⇄</span>
-      <select className="min-w-0 flex-1 rounded-lg bg-slate-900 px-2 py-1.5 text-xs ring-1 ring-slate-800" value="" aria-label={lang === 'ru' ? 'Поменять это фото местами с другим фото секции' : 'Swap this photo with another photo of the section'}
+      <select className="min-w-0 flex-1 rounded-lg bg-slate-900 px-2 py-1.5 text-xs ring-1 ring-slate-800" value="" aria-label={pick(lang, 'Поменять это фото местами с другим фото секции', 'Swap this photo with another photo of the section')}
         onChange={(e) => { if (e.target.value) ctx.swap(path, e.target.value); }}>
-        <option value="">{lang === 'ru' ? 'Поменять местами с…' : 'Swap places with…'}</option>
+        <option value="">{pick(lang, 'Поменять местами с…', 'Swap places with…')}</option>
         {others.map((o) => <option key={o.path} value={o.path}>{o.label}</option>)}
       </select>
     </label>
@@ -59,11 +60,11 @@ const probeCache = new Map<string, Set<string>>();
 const orderCache = new Map<string, string[]>();
 
 /** A Simple-start control that lives in Flexible editing (free): visible, one tap switches the mode and shows it. */
-function Locked({ text, lang }: { text: string; lang: 'ru' | 'en' }) {
+function Locked({ text, lang }: { text: string; lang: UiLang }) {
   return (
     <button type="button" onClick={goFlexible} className="mb-2 flex w-full items-center justify-between gap-2 rounded-lg border border-dashed border-slate-700 px-3 py-2 text-left text-xs text-slate-400 hover:border-indigo-400 hover:text-slate-200"
-      title={lang === 'ru' ? 'Откроется в режиме «Гибкая настройка» (бесплатно)' : 'Opens in Flexible editing (free)'}>
-      <span>{text}</span><span className="shrink-0 text-[11px] text-indigo-300">{lang === 'ru' ? 'Открыть →' : 'Open →'}</span>
+      title={pick(lang, 'Откроется в режиме «Гибкая настройка» (бесплатно)', 'Opens in Flexible editing (free)')}>
+      <span>{text}</span><span className="shrink-0 text-[11px] text-indigo-300">{pick(lang, 'Открыть →', 'Open →')}</span>
     </button>
   );
 }
@@ -71,11 +72,11 @@ function Locked({ text, lang }: { text: string; lang: 'ru' | 'en' }) {
 function lt(v: unknown, locale: string): string { return isObj(v) && typeof v[locale] === 'string' ? (v[locale] as string) : ''; }
 
 /** Pick a photo file and return it as a data URL (phone photos up to 20 MB; they are re-encoded on save). */
-async function pickImage(lang: 'ru' | 'en'): Promise<{ dataUrl: string; name: string; svg: boolean } | null> {
+async function pickImage(lang: UiLang): Promise<{ dataUrl: string; name: string; svg: boolean } | null> {
   const st = getState();
   const f = await st.platform!.pickFile(['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml', '.png', '.jpg', '.jpeg', '.webp', '.svg']);
   if (!f) return null;
-  if (f.bytes.length > 20 * 1024 * 1024) { await workspaceDialog(lang === 'ru' ? 'Фото больше 20 МБ. Выберите файл поменьше.' : 'The photo is over 20 MB. Choose a smaller file.', { notice: true }); return null; }
+  if (f.bytes.length > 20 * 1024 * 1024) { await workspaceDialog(pick(lang, 'Фото больше 20 МБ. Выберите файл поменьше.', 'The photo is over 20 MB. Choose a smaller file.'), { notice: true }); return null; }
   const mime = f.mime.startsWith('image/') ? f.mime : 'image/jpeg';
   let bin = '';
   for (let i = 0; i < f.bytes.length; i += 0x8000) bin += String.fromCharCode(...f.bytes.subarray(i, i + 0x8000));
@@ -111,8 +112,8 @@ async function saveImage(dataUrl: string, name: string): Promise<{ src: string; 
 type Img = Record<string, unknown>;
 
 /** Photo field: preview with focal point, replace (with crop), crop, remove, fill / whole photo, alt text. */
-export function ImageField({ label, value, onChange, site, locale, lang, pro, path, reset }: { label: string; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean; path?: string; /** Kit photo slots: the button brings back the template photo instead of removing it. */ reset?: string }) {
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+export function ImageField({ label, value, onChange, site, locale, lang, pro, path, reset }: { label: string; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: UiLang; pro: boolean; path?: string; /** Kit photo slots: the button brings back the template photo instead of removing it. */ reset?: string }) {
+  const T = (r: string, e: string) => pick(lang, r, e);
   const img = isObj(value) ? (value as Img) : null;
   const [crop, setCrop] = useState<{ src: string; name: string; fresh: boolean } | null>(null);
   let thumb = '';
@@ -155,7 +156,7 @@ export function ImageField({ label, value, onChange, site, locale, lang, pro, pa
       ) : null}
       <p className="mb-2 text-[11px] text-slate-400">{T('JPG, PNG, WebP или SVG до 20 МБ. После выбора фото откроется кадрирование под размер блока.', 'JPG, PNG, WebP or SVG up to 20 MB. After you pick a photo, cropping opens at the block’s proportions.')}</p>
       {img ? <SwapPhoto path={path} lang={lang} /> : null}
-      {img ? <Field label={lang === 'ru' ? 'Alt-описание (для Google и незрячих)' : 'Alt text (Google & screen readers)'} count={{ n: lt(img.alt, locale).length, max: 125 }}>{(id) => <Input id={id} value={lt(img.alt, locale)} onChange={(e) => onChange({ ...img, alt: { ...(isObj(img.alt) ? img.alt : {}), [locale]: e.target.value } })} />}</Field> : null}
+      {img ? <Field label={pick(lang, 'Alt-описание (для Google и незрячих)', 'Alt text (Google & screen readers)')} count={{ n: lt(img.alt, locale).length, max: 125 }}>{(id) => <Input id={id} value={lt(img.alt, locale)} onChange={(e) => onChange({ ...img, alt: { ...(isObj(img.alt) ? img.alt : {}), [locale]: e.target.value } })} />}</Field> : null}
       {img && pro ? <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={img.priority === true} onChange={(e) => onChange({ ...img, priority: e.target.checked })} />LCP: fetchpriority=high</label> : null}
       {crop ? (
         <CropDialog src={crop.src} slotAspect={aspect} lang={lang} onClose={() => setCrop(null)}
@@ -186,16 +187,16 @@ const EXAMPLE: Record<string, [string, string]> = {
 const SHORT_KEYS = new Set(['heading', 'heading2', 'title', 'logoText', 'eyebrow', 'name']);
 
 /** A warning when a short text will not sit well on a phone screen (≈360 px). */
-function phoneWarn(key: string, v: string, lang: 'ru' | 'en'): string | undefined {
+function phoneWarn(key: string, v: string, lang: UiLang): string | undefined {
   if (!SHORT_KEYS.has(key) || !v) return undefined;
   const longest = Math.max(...v.split(/\s+/).map((w) => w.length));
-  if (longest > 14) return lang === 'ru' ? 'Длинное слово может не поместиться в строку на телефоне.' : 'A long word may not fit on one line on phones.';
-  if (key.startsWith('heading') && v.length > 70) return lang === 'ru' ? 'На телефоне такой заголовок займёт много строк — короче читается лучше.' : 'On phones this heading takes many lines; shorter reads better.';
+  if (longest > 14) return pick(lang, 'Длинное слово может не поместиться в строку на телефоне.', 'A long word may not fit on one line on phones.');
+  if (key.startsWith('heading') && v.length > 70) return pick(lang, 'На телефоне такой заголовок займёт много строк — короче читается лучше.', 'On phones this heading takes many lines; shorter reads better.');
   return undefined;
 }
 
-export function FieldEditor({ def, value, onChange, site, locale, lang, pro, path }: { def: FieldDef; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean; path?: string }) {
-  const label = def.label[lang];
+export function FieldEditor({ def, value, onChange, site, locale, lang, pro, path }: { def: FieldDef; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: UiLang; pro: boolean; path?: string }) {
+  const label = loc(lang, def.label);
   if (def.pro && !pro) return null;
   switch (def.kind) {
     case 'text':
@@ -203,7 +204,7 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
       const v = lt(value, locale);
       const max = def.max ?? REC[def.key];
       const ex = EXAMPLE[def.key];
-      const placeholder = ex ? (lang === 'ru' ? ex[0] : ex[1]) : undefined;
+      const placeholder = ex ? pick(lang, ex[0], ex[1]) : undefined;
       return (
         <Field label={label} path={path} count={max ? { n: v.length, max } : undefined} warn={phoneWarn(def.key, v, lang)}>
           {(id) => def.kind === 'text'
@@ -232,15 +233,15 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
       return (
         <fieldset className="mb-3 rounded-lg border border-slate-800 p-3" data-wb-path={path} data-wb-label={label}>
           <legend className="px-1 text-xs font-semibold text-slate-300">🔘 {label}</legend>
-          <Field label={lang === 'ru' ? 'Текст на кнопке' : 'Button text'} count={{ n: lt(l.label, locale).length, max: 40 }}>{(id) => <Input id={id} value={lt(l.label, locale)} placeholder={lang === 'ru' ? 'Например: Записаться' : 'e.g. Book now'} onChange={(e) => onChange({ ...l, label: { ...(isObj(l.label) ? l.label : {}), [locale]: e.target.value } })} />}</Field>
-          <Field label={lang === 'ru' ? 'Куда ведёт' : 'Destination'}>{(id) => (
+          <Field label={pick(lang, 'Текст на кнопке', 'Button text')} count={{ n: lt(l.label, locale).length, max: 40 }}>{(id) => <Input id={id} value={lt(l.label, locale)} placeholder={pick(lang, 'Например: Записаться', 'e.g. Book now')} onChange={(e) => onChange({ ...l, label: { ...(isObj(l.label) ? l.label : {}), [locale]: e.target.value } })} />}</Field>
+          <Field label={pick(lang, 'Куда ведёт', 'Destination')}>{(id) => (
             <>
               <Input id={id} list={`${id}-pages`} value={hrefVal} onChange={(e) => onChange({ ...l, href: e.target.value })} placeholder="/contact, #section, https://…, mailto:, tel:" />
               <datalist id={`${id}-pages`}>{suggestions.map((p) => <option key={p} value={p} />)}</datalist>
-              {unsafeHref ? <p className="mt-1 text-[11px] text-rose-300" role="alert">{lang === 'ru' ? 'Небезопасная ссылка (javascript:/data:) будет заменена на #.' : 'Unsafe link scheme (javascript:/data:) will be replaced with #.'}</p> : null}
+              {unsafeHref ? <p className="mt-1 text-[11px] text-rose-300" role="alert">{pick(lang, 'Небезопасная ссылка (javascript:/data:) будет заменена на #.', 'Unsafe link scheme (javascript:/data:) will be replaced with #.')}</p> : null}
             </>
           )}</Field>
-          {pro ? <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={l.external === true} onChange={(e) => onChange({ ...l, external: e.target.checked })} />{lang === 'ru' ? 'Открывать в новой вкладке' : 'Open in a new tab'}</label> : null}
+          {pro ? <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="accent-indigo-500" checked={l.external === true} onChange={(e) => onChange({ ...l, external: e.target.checked })} />{pick(lang, 'Открывать в новой вкладке', 'Open in a new tab')}</label> : null}
         </fieldset>
       );
     }
@@ -257,9 +258,9 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
               <summary className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-xs text-slate-300">
                 <span className="truncate">{i + 1}. {lt(isObj(item) ? (item.title ?? item.name ?? item.q ?? item.label ?? item.question ?? item.value ?? item.quote) : null, locale) || '—'}</span>
                 <span className="flex gap-1">
-                  <Button size="sm" variant="ghost" aria-label={lang === 'ru' ? 'Выше' : 'Move up'} title={lang === 'ru' ? 'Выше' : 'Move up'} disabled={i === 0} onClick={(e) => { e.preventDefault(); const n = [...list]; [n[i - 1], n[i]] = [n[i]!, n[i - 1]!]; onChange(n); }}>↑</Button>
-                  <Button size="sm" variant="ghost" aria-label={lang === 'ru' ? 'Ниже' : 'Move down'} title={lang === 'ru' ? 'Ниже' : 'Move down'} disabled={i === list.length - 1} onClick={(e) => { e.preventDefault(); const n = [...list]; [n[i], n[i + 1]] = [n[i + 1]!, n[i]!]; onChange(n); }}>↓</Button>
-                  <Button size="sm" variant="ghost" aria-label={lang === 'ru' ? 'Удалить пункт' : 'Delete item'} title={lang === 'ru' ? 'Удалить пункт' : 'Delete item'} onClick={(e) => { e.preventDefault(); onChange(list.filter((_, j) => j !== i)); }}>✕</Button>
+                  <Button size="sm" variant="ghost" aria-label={pick(lang, 'Выше', 'Move up')} title={pick(lang, 'Выше', 'Move up')} disabled={i === 0} onClick={(e) => { e.preventDefault(); const n = [...list]; [n[i - 1], n[i]] = [n[i]!, n[i - 1]!]; onChange(n); }}>↑</Button>
+                  <Button size="sm" variant="ghost" aria-label={pick(lang, 'Ниже', 'Move down')} title={pick(lang, 'Ниже', 'Move down')} disabled={i === list.length - 1} onClick={(e) => { e.preventDefault(); const n = [...list]; [n[i], n[i + 1]] = [n[i + 1]!, n[i]!]; onChange(n); }}>↓</Button>
+                  <Button size="sm" variant="ghost" aria-label={pick(lang, 'Удалить пункт', 'Delete item')} title={pick(lang, 'Удалить пункт', 'Delete item')} onClick={(e) => { e.preventDefault(); onChange(list.filter((_, j) => j !== i)); }}>✕</Button>
                 </span>
               </summary>
               <div className="px-3 pb-2">
@@ -267,7 +268,7 @@ export function FieldEditor({ def, value, onChange, site, locale, lang, pro, pat
               </div>
             </details>
           ))}
-          <Button size="sm" variant="secondary" disabled={list.length >= max} onClick={() => onChange([...list, structuredClone(isObj(list[list.length - 1]) ? list[list.length - 1] : {})])}>+ {lang === 'ru' ? 'Добавить' : 'Add'}</Button>
+          <Button size="sm" variant="secondary" disabled={list.length >= max} onClick={() => onChange([...list, structuredClone(isObj(list[list.length - 1]) ? list[list.length - 1] : {})])}>+ {pick(lang, 'Добавить', 'Add')}</Button>
         </fieldset>
       );
     }
@@ -289,9 +290,9 @@ const KIND_DEF: Record<BlockKind, FieldDef> = {
 };
 
 /** Columns & blocks: the columns are the grid positions; blocks move inside a column and between columns. */
-function BlocksEditor({ label, value, onChange, site, locale, lang, pro }: { label: string; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: 'ru' | 'en'; pro: boolean }) {
+function BlocksEditor({ label, value, onChange, site, locale, lang, pro }: { label: string; value: unknown; onChange: (v: unknown) => void; site: Site; locale: string; lang: UiLang; pro: boolean }) {
   const cols = readColumns({ cols: value });
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   const L = (text: string) => Object.fromEntries(site.meta.locales.map((l) => [l, text]));
   const fresh = (kind: BlockKind): Block => {
     if (kind === 'image') return { kind, image: { src: '/assets/img/wb-abstract-1.svg', width: 1600, height: 1000, alt: {} } };
@@ -397,7 +398,7 @@ export function Inspector() {
     if (crumb?.path !== path) setCrumb({ sec: s.id, path, label: f.getAttribute('data-wb-label') ?? '' });
     highlightOnCanvas(`${s.id}|${path}`);
   };
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+  const T = (r: string, e: string) => pick(lang, r, e);
   const myNotes = notes.filter((n) => n.path.includes(s.id) || (found.loc.where === 'page' && n.path.startsWith(`pages.${found.loc.pageIndex}.sections.${found.loc.index}`)));
 
   return (
@@ -405,11 +406,11 @@ export function Inspector() {
       <nav aria-label={T('Где вы сейчас', 'Where you are')} className="flex flex-wrap items-center gap-1 border-b border-slate-800 px-4 pt-3 text-[11px] text-slate-400">
         <button type="button" className="rounded px-1 hover:bg-slate-800 hover:text-white" onClick={() => select(null)} title={T('Все секции страницы', 'All sections of the page')}>{found.loc.where === 'layout' ? T('Все страницы', 'All pages') : (lt(pageOf.title, locale) || T('Главная', 'Home'))}</button>
         <span aria-hidden="true">›</span>
-        <button type="button" className={cls('rounded px-1 hover:bg-slate-800 hover:text-white', !crumb && 'font-semibold text-slate-200')} onClick={(e) => { setCrumb(null); (e.currentTarget.closest('.overflow-y-auto') as HTMLElement | null)?.scrollTo({ top: 0, behavior: 'smooth' }); }}>{meta.label[lang]}</button>
+        <button type="button" className={cls('rounded px-1 hover:bg-slate-800 hover:text-white', !crumb && 'font-semibold text-slate-200')} onClick={(e) => { setCrumb(null); (e.currentTarget.closest('.overflow-y-auto') as HTMLElement | null)?.scrollTo({ top: 0, behavior: 'smooth' }); }}>{loc(lang, meta.label)}</button>
         {crumb?.label ? <><span aria-hidden="true">›</span><span className="max-w-[45%] truncate font-semibold text-slate-200" aria-current="location">{crumb.label}</span></> : null}
       </nav>
       <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
-        <div className="flex min-w-0 items-center gap-2"><Picto variant={s.variant} type={s.type} /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white">{meta.label[lang]}</p><p className="text-[11px] text-slate-500">{found.loc.where === 'layout' ? T('Общая для всех страниц', 'Shared on all pages') : pro ? `${s.type} · ${s.id}` : T('Секция страницы', 'Page section')}</p></div></div>
+        <div className="flex min-w-0 items-center gap-2"><Picto variant={s.variant} type={s.type} /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white">{loc(lang, meta.label)}</p><p className="text-[11px] text-slate-500">{found.loc.where === 'layout' ? T('Общая для всех страниц', 'Shared on all pages') : pro ? `${s.type} · ${s.id}` : T('Секция страницы', 'Page section')}</p></div></div>
         {found.loc.where === 'page' ? (
           <div className="flex shrink-0 gap-1">
             <Button size="sm" variant="ghost" aria-label={T('Секцию выше', 'Move section up')} title={T('Секцию выше', 'Move section up')} onClick={() => update(moveSection(site, s.id, -1))}>↑</Button>
@@ -425,13 +426,13 @@ export function Inspector() {
         ) : null}
       </div>
       {isDemo(s) ? (
-        <div role="note" aria-label={lang === 'ru' ? 'Демоданные' : 'Demo data'} className="border-b border-slate-800 bg-amber-500/10 px-4 py-3">
-          <p className="text-xs text-amber-200">{lang === 'ru' ? 'Здесь вымышленные примеры (цифры, отзывы или клиенты из шаблона). Замените их своими. Пока пометка стоит, «Проверка» предупреждает, а на холсте видна метка; на сайт она не попадает.' : 'This holds invented examples (figures, reviews or clients from the template). Replace them with your own. While marked, QA warns and the canvas shows a label; the published site never does.'}</p>
-          <Button size="sm" variant="secondary" className="mt-2" onClick={() => update(confirmDemo(getState().site!, s.id))}>{lang === 'ru' ? 'Это мои данные' : 'These are my data'}</Button>
+        <div role="note" aria-label={pick(lang, 'Демоданные', 'Demo data')} className="border-b border-slate-800 bg-amber-500/10 px-4 py-3">
+          <p className="text-xs text-amber-200">{pick(lang, 'Здесь вымышленные примеры (цифры, отзывы или клиенты из шаблона). Замените их своими. Пока пометка стоит, «Проверка» предупреждает, а на холсте видна метка; на сайт она не попадает.', 'This holds invented examples (figures, reviews or clients from the template). Replace them with your own. While marked, QA warns and the canvas shows a label; the published site never does.')}</p>
+          <Button size="sm" variant="secondary" className="mt-2" onClick={() => update(confirmDemo(getState().site!, s.id))}>{pick(lang, 'Это мои данные', 'These are my data')}</Button>
         </div>
       ) : null}
       {myNotes.length ? <div className="space-y-1 border-b border-slate-800 px-4 py-3">{myNotes.slice(0, 6).map((n, i) => <p key={i} className={cls('text-[11px]', n.level === 'fixed' ? 'text-emerald-300' : 'text-amber-300')}>{n.level === 'fixed' ? '✓' : '!'} {n.message}</p>)}</div> : null}
-      <Group title={lang === 'ru' ? 'Содержимое' : 'Content'}>
+      <Group title={pick(lang, 'Содержимое', 'Content')}>
         <p className="mb-3 text-[11px] text-slate-400 max-md:hidden">{T('Поля идут в том же порядке, что на странице. Наведите на поле — на холсте подсветится то, что оно меняет. Текст можно править и прямо на холсте.', 'Fields follow the order of the page. Hover a field and the canvas outlines what it changes. You can also edit text right on the canvas.')}</p>
         {layouts.length > 1 ? (pro ? (
           <div className="mb-3">
@@ -456,14 +457,14 @@ export function Inspector() {
           {fields.map((f) => <FieldEditor key={f.key} path={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
         </PhotosCtx.Provider>
       </Group>
-      <Group title={lang === 'ru' ? 'Оформление' : 'Style'}>
+      <Group title={pick(lang, 'Оформление', 'Style')}>
         {(() => {
           const bg2 = readSectionBg(s);
           const hasBg2 = Boolean(bg2.bgColor || bg2.bgGradient || bg2.bgImage?.src);
           const setBg2 = (next: SectionBgV2 | null) => set({ attrs: { ...s.attrs, data: writeSectionBg(s, next) } });
           return (
             <>
-              <Field label={lang === 'ru' ? 'Фон' : 'Background'}>{(id) => <Select id={id} value={s.style.background} onChange={(e) => set({ style: { ...s.style, background: e.target.value as Section['style']['background'] }, attrs: { ...s.attrs, data: writeSectionBg(s, null) } })}>{BG.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>
+              <Field label={pick(lang, 'Фон', 'Background')}>{(id) => <Select id={id} value={s.style.background} onChange={(e) => set({ style: { ...s.style, background: e.target.value as Section['style']['background'] }, attrs: { ...s.attrs, data: writeSectionBg(s, null) } })}>{BG.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>
               <div className="mb-3 rounded-lg border border-slate-800/80 bg-slate-950/50 p-2.5">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold text-slate-300">{T('Фон секции v2', 'Section background v2')}</span>
@@ -535,25 +536,25 @@ export function Inspector() {
             </>
           );
         })()}
-        {pro && meta.columns[1] > 1 && s.type !== 'columns' ? <Field label={`${lang === 'ru' ? 'Колонки на десктопе' : 'Desktop columns'}: ${s.style.columns}`} hint={lang === 'ru' ? 'На телефонах сетка автоматически перестраивается в 1–2 колонки.' : 'On phones the grid collapses to 1–2 columns automatically.'}>{(id) => <input id={id} type="range" className="w-full accent-indigo-500" min={pro ? 1 : meta.columns[0]} max={pro ? 6 : meta.columns[1]} value={s.style.columns} onChange={(e) => set({ style: { ...s.style, columns: Number(e.target.value) } })} />}</Field> : null}
+        {pro && meta.columns[1] > 1 && s.type !== 'columns' ? <Field label={`${pick(lang, 'Колонки на десктопе', 'Desktop columns')}: ${s.style.columns}`} hint={pick(lang, 'На телефонах сетка автоматически перестраивается в 1–2 колонки.', 'On phones the grid collapses to 1–2 columns automatically.')}>{(id) => <input id={id} type="range" className="w-full accent-indigo-500" min={pro ? 1 : meta.columns[0]} max={pro ? 6 : meta.columns[1]} value={s.style.columns} onChange={(e) => set({ style: { ...s.style, columns: Number(e.target.value) } })} />}</Field> : null}
         {pro ? (
           <>
-            <Field label={lang === 'ru' ? 'Вертикальные отступы' : 'Vertical padding'}>{(id) => <Select id={id} value={s.style.paddingY} onChange={(e) => set({ style: { ...s.style, paddingY: e.target.value as Section['style']['paddingY'] } })}>{PAD.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>
-            <Field label={lang === 'ru' ? 'Выравнивание' : 'Alignment'}>{(id) => <Select id={id} value={s.style.align} onChange={(e) => set({ style: { ...s.style, align: e.target.value as 'left' | 'center' } })}><option value="left">{T('По левому краю', 'Left')}</option><option value="center">{T('По центру', 'Centre')}</option></Select>}</Field>
-            <Field label={lang === 'ru' ? 'Уровень заголовка' : 'Heading level'}>{(id) => <Select id={id} value={String(s.style.headingLevel ?? '')} onChange={(e) => set({ style: { ...s.style, headingLevel: e.target.value ? (Number(e.target.value) as 1 | 2 | 3) : undefined } })}><option value="">{T('Автоматически', 'Automatic')}</option><option value="1">H1</option><option value="2">H2</option><option value="3">H3</option></Select>}</Field>
+            <Field label={pick(lang, 'Вертикальные отступы', 'Vertical padding')}>{(id) => <Select id={id} value={s.style.paddingY} onChange={(e) => set({ style: { ...s.style, paddingY: e.target.value as Section['style']['paddingY'] } })}>{PAD.map(([b, ru, en]) => <option key={b} value={b}>{T(ru, en)}</option>)}</Select>}</Field>
+            <Field label={pick(lang, 'Выравнивание', 'Alignment')}>{(id) => <Select id={id} value={s.style.align} onChange={(e) => set({ style: { ...s.style, align: e.target.value as 'left' | 'center' } })}><option value="left">{T('По левому краю', 'Left')}</option><option value="center">{T('По центру', 'Centre')}</option></Select>}</Field>
+            <Field label={pick(lang, 'Уровень заголовка', 'Heading level')}>{(id) => <Select id={id} value={String(s.style.headingLevel ?? '')} onChange={(e) => set({ style: { ...s.style, headingLevel: e.target.value ? (Number(e.target.value) as 1 | 2 | 3) : undefined } })}><option value="">{T('Автоматически', 'Automatic')}</option><option value="1">H1</option><option value="2">H2</option><option value="3">H3</option></Select>}</Field>
           </>
         ) : null}
-        <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={s.hidden} onChange={(e) => set({ hidden: e.target.checked })} />{lang === 'ru' ? 'Скрыть секцию' : 'Hide section'}</label>
+        <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={s.hidden} onChange={(e) => set({ hidden: e.target.checked })} />{pick(lang, 'Скрыть секцию', 'Hide section')}</label>
         <p className="mb-3 mt-1 text-[11px] text-slate-400">{T('Скрытая секция остаётся в проекте, но не попадает на сайт. Снимите галочку, чтобы вернуть.', 'A hidden section stays in the project but is left off the site. Untick to bring it back.')}</p>
         {!pro ? <div className="mt-3"><Locked lang={lang} text={T('Отступы, выравнивание, колонки, уровень заголовка', 'Spacing, alignment, columns, heading level')} /><Locked lang={lang} text={T('Скрыть секцию только на телефоне', 'Hide the section on phones only')} /></div> : null}
-        {pro ? <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={!!s.style.responsive?.phone?.hidden} onChange={(e) => set({ style: { ...s.style, responsive: { ...s.style.responsive, phone: { ...s.style.responsive?.phone, hidden: e.target.checked || undefined } } } })} />{lang === 'ru' ? 'Скрыть на телефоне' : 'Hide on phones'}</label> : null}
+        {pro ? <label className="flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" className="h-4 w-4 accent-indigo-500" checked={!!s.style.responsive?.phone?.hidden} onChange={(e) => set({ style: { ...s.style, responsive: { ...s.style.responsive, phone: { ...s.style.responsive?.phone, hidden: e.target.checked || undefined } } } })} />{pick(lang, 'Скрыть на телефоне', 'Hide on phones')}</label> : null}
       </Group>
       {pro ? (
-        <Group title={lang === 'ru' ? 'Атрибуты (Профи)' : 'Attributes (Pro)'}>
+        <Group title={pick(lang, 'Атрибуты (Профи)', 'Attributes (Pro)')}>
           <Field label="id (anchor)" hint="#id">{(id) => <Input id={id} value={s.attrs.id ?? ''} onChange={(e) => set({ attrs: { ...s.attrs, id: e.target.value.replace(/[^A-Za-z0-9_-]/g, '') || undefined } })} />}</Field>
           <Field label="class">{(id) => <Input id={id} value={s.attrs.className} onChange={(e) => set({ attrs: { ...s.attrs, className: e.target.value } })} placeholder="e.g. scroll-mt-24" />}</Field>
           <Field label="data-* (key=value per line)">{(id) => <Textarea id={id} value={Object.entries(s.attrs.data).map(([k, v]) => `${k}=${v}`).join('\n')} onChange={(e) => set({ attrs: { ...s.attrs, data: Object.fromEntries(e.target.value.split('\n').map((l) => l.split('=')).filter(([k]) => k && /^[a-z][a-z0-9-]*$/.test(k.trim())).map(([k, ...v]) => [k!.trim(), v.join('=').trim()])) } })} />}</Field>
-          <Field label="JSON" hint={lang === 'ru' ? 'Изменения применяются только после проверки схемой.' : 'Applied only after schema validation.'}>{(id) => (
+          <Field label="JSON" hint={pick(lang, 'Изменения применяются только после проверки схемой.', 'Applied only after schema validation.')}>{(id) => (
             <>
               <Textarea id={id} className="font-mono text-[11px]" rows={10} value={json?.id === s.id ? json.text : JSON.stringify(s, null, 2)} onChange={(e) => setJson({ id: s.id, text: e.target.value })} />
               {json?.error ? <p className="mt-1 text-[11px] text-rose-300" role="alert">{json.error}</p> : null}
@@ -563,7 +564,7 @@ export function Inspector() {
                   if (!r.success) { setJson({ ...json!, error: r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ') }); return; }
                   update(replaceSection(getState().site!, s.id, r.data)); setJson(null);
                 } catch (e) { setJson({ ...json!, error: (e as Error).message }); }
-              }}>{lang === 'ru' ? 'Применить JSON' : 'Apply JSON'}</Button>
+              }}>{pick(lang, 'Применить JSON', 'Apply JSON')}</Button>
             </>
           )}</Field>
         </Group>
@@ -576,16 +577,16 @@ const BG: [string, string, string][] = [['background', 'Основной фон'
 const PAD: [string, string, string][] = [['none', 'Без отступов', 'None'], ['sm', 'Маленькие', 'Small'], ['md', 'Средние', 'Medium'], ['lg', 'Большие', 'Large'], ['xl', 'Очень большие', 'Extra large']];
 
 /** Layout ids are technical (`split`, `fieldstand-exhibits`); the template's own layout is named as such. */
-function variantName(v: string, current: string, lang: 'ru' | 'en'): string {
+function variantName(v: string, current: string, lang: UiLang): string {
   const own = /-/.test(v) && v !== 'default';
   const name = v.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
-  if (own && v === current) return lang === 'ru' ? `${name} — раскладка шаблона` : `${name} — template layout`;
+  if (own && v === current) return pick(lang, `${name} — раскладка шаблона`, `${name} — template layout`);
   return name;
 }
 
 /** First thing people see in Properties: where each kind of change lives, in both modes. */
-function EditGuide({ lang, pro }: { lang: 'ru' | 'en'; pro: boolean }) {
-  const T = (r: string, e: string) => (lang === 'ru' ? r : e);
+function EditGuide({ lang, pro }: { lang: UiLang; pro: boolean }) {
+  const T = (r: string, e: string) => pick(lang, r, e);
   const steps: [string, string, string][] = [
     ['✏️', T('Текст', 'Text'), T('Нажмите на любой текст на холсте и печатайте. Готово — нажмите в стороне. Справа подсветится поле этого текста.', 'Tap any text on the canvas and type. Tap elsewhere when done. Its field lights up in the panel.')],
     ['🧰', T('Панель у секции', 'Section toolbar'), T('У выбранной секции на холсте появляется панель: настройки, выше и ниже, скрыть.', 'A selected section gets a toolbar on the canvas: settings, up and down, hide.')],
