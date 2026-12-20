@@ -163,8 +163,26 @@ try {
     assert.ok(bytes.length > 100 && !bytes.includes(Buffer.from(KEY)), name + ' holds no key');
   }
 
-  // 5. Forget key: the key and the consent are gone; the next AI action asks again.
+  // 6.4: a cloud preset for another service never receives the key entered for this one.
+  const other = [];
+  await context.route('https://api.openai.com/**', route => { other.push(route.request().url()); return route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ data: [{ id: 'x' }] }) }); });
   await tab('AI');
+  const address = page.getByLabel('Address (OpenAI-compatible)');
+  const keyInput = page.getByLabel('API key (if required)');
+  await page.locator('[data-ai-preset="openai"]').click();
+  assert.equal(await address.inputValue(), 'https://api.openai.com/v1');
+  await page.locator('[data-ai-key-host]').waitFor();
+  await page.locator('[data-ai-cloud-note]').getByText('CORS', { exact: false }).waitFor();
+  assert.equal(await keyInput.inputValue(), '', 'the other service does not show the saved key');
+  await page.getByRole('button', { name: 'Check connection' }).click();
+  await page.getByText('entered for another service', { exact: false }).waitFor();
+  assert.equal(other.length, 0, 'no request with the key to another service');
+  await address.fill(AI);
+  await page.locator('[data-ai-key-host]').waitFor({ state: 'detached' });
+  assert.equal(await keyInput.inputValue(), KEY);
+  await page.getByLabel('Model').fill('smoke-model');
+
+  // 5. Forget key: the key and the consent are gone; the next AI action asks again.
   await page.locator('[data-ai-forget]').click();
   assert.equal(await page.getByLabel('API key (if required)').inputValue(), '');
   await page.waitForTimeout(300);
@@ -175,7 +193,7 @@ try {
   await dialog.getByRole('button', { name: 'Cancel' }).click();
   assert.equal(chats.length, 5);
   assert.deepEqual(errors, []);
-  console.log('AI safety verified in ' + (process.argv[2] || 'chromium') + ': consent, review before apply, one undo step, stale proposal refused, cancel, key only in device settings, forget key');
+  console.log('AI safety verified in ' + (process.argv[2] || 'chromium') + ': consent, review before apply, one undo step, stale proposal refused, cancel, injected links flagged, key only in device settings and only for its service, forget key');
 } finally {
   await browser?.close();
   server.kill();

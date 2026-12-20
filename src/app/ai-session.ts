@@ -26,6 +26,6 @@ export async function openAi(): Promise<AiClient | null> {
 
 /** Forget the key and every consent on this device. */
 export async function forgetAiKey(): Promise<void> {
-  const { apiKey: _key, consentedHost: _host, ...rest } = getState().ai;
+  const { apiKey: _key, keyHost: _keyHost, consentedHost: _host, ...rest } = getState().ai;
   await saveSettings({ ai: rest });
 }
