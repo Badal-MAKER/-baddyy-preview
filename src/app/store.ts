@@ -3,7 +3,7 @@
  * auto-save + auto-backup snapshots, editing mode and entitlements (single source of truth).
  */
 import { useSyncExternalStore } from 'react';
-import { AI_PRESETS, type AiConfig } from '../ai/client';
+import { AI_PRESETS, bindAiKey, type AiConfig } from '../ai/client';
 import { BillingService, entitlementsFor, FREE_STATE, requiredTier, type Entitlements, type Feature } from '../billing';
 import {
   addSnapshot, applyGuardrails, blankTemplate, emptyCanvas, History, migrateTemplateSite, restoreSnapshot, TEMPLATES, uid,
@@ -138,7 +138,7 @@ export async function boot(): Promise<void> {
     preferencesLoaded = true;
     set({
       ent, lang: settings.lang ?? state.lang,
-      ai: { ...state.ai, baseUrl: platform.aiHint, ...(settings.ai ?? {}) },
+      ai: bindAiKey({ ...state.ai, baseUrl: platform.aiHint, ...(settings.ai ?? {}) }),
       mode: settings.mode === 'pro' ? 'pro' : 'beginner',
     });
   }

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FOCUS_EVENT, peekFocus, revealPath } from './focus';
 import {
-  AiClient, AiError, AI_PRESETS, generateAdminSchema, MAX_TRANSLATION_REQUESTS, translationPlan, langName,
+  AiClient, AiError, AI_CLOUD_PRESETS, AI_PRESETS, aiHost, generateAdminSchema, MAX_TRANSLATION_REQUESTS, translationPlan, langName,
 } from '../ai';
 import { FEATURE_LABELS, PLANS } from '../billing';
 import {
@@ -425,6 +425,8 @@ function AdminSchemaButton() {
 
 export function AiPanel() {
   const ai = useApp((s) => s.ai);
+  const cloud = AI_CLOUD_PRESETS.find((p) => aiHost(p.baseUrl) === aiHost(ai.baseUrl));
+  const keyElsewhere = !!ai.apiKey && !!ai.keyHost && ai.keyHost !== aiHost(ai.baseUrl);
   const site = useApp((s) => s.site)!;
   const sectionId = useApp((s) => s.sectionId);
   const locale = useApp((s) => s.locale);
@@ -445,11 +447,15 @@ export function AiPanel() {
   return (
     <div>
       {abort ? <div className="sticky top-0 z-10 mb-3 flex items-center justify-between gap-2 rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-200" role="status"><span>{T('ИИ работает…', 'AI is working…')}{status?.ok ? ` ${status.text}` : ''}</span><Button size="sm" variant="secondary" data-ai-cancel onClick={() => abort.abort()}>{T('Отменить', 'Cancel')}</Button></div> : null}
-      <Section title={T('Локальный ИИ-сервер', 'Local AI server')}>
+      <Section title={T('ИИ-сервер: локальный или облачный', 'AI server: local or cloud')}>
         <div className="mb-3 flex flex-wrap gap-2">{AI_PRESETS.map((p) => <Button key={p.id} size="sm" variant="secondary" onClick={() => void saveSettings({ ai: { ...ai, baseUrl: p.baseUrl } })}>{p.label}</Button>)}</div>
+        <p className="mb-1 text-xs text-slate-400">{T('Облачный сервис со своим ключом:', 'Cloud service with your own key:')}</p>
+        <div className="mb-2 flex flex-wrap gap-2" data-ai-cloud>{AI_CLOUD_PRESETS.map((p) => <Button key={p.id} size="sm" variant="secondary" data-ai-preset={p.id} onClick={() => void saveSettings({ ai: { ...ai, baseUrl: p.baseUrl, model: '' } })}>{p.label}</Button>)}</div>
+        {cloud ? <p className="mb-3 text-xs text-slate-400" data-ai-cloud-note>{T('Ключ получите в кабинете сервиса', 'Get a key in the service console')}: <a className="text-indigo-300 underline" href={cloud.keys} target="_blank" rel="noreferrer noopener">{new URL(cloud.keys).host}</a>. {T('Оплата — по тарифу сервиса, напрямую ему. В браузере облачный ИИ работает, только если сервис разрешает запросы с сайтов (CORS); в приложении Baddyy для компьютера и телефона такого ограничения нет.', 'You pay the service directly at its rates. In a browser a cloud AI works only if the service allows requests from web pages (CORS); the Baddyy desktop and mobile apps have no such limit.')}</p> : null}
         <Field label={T('Адрес (OpenAI-совместимый)', 'Address (OpenAI-compatible)')} hint={T('Телефон: укажите IP компьютера в Wi-Fi, например http://192.168.1.10:11434/v1', 'Phone: use the PC’s Wi-Fi IP, e.g. http://192.168.1.10:11434/v1')}>{(id) => <Input id={id} value={ai.baseUrl} onChange={(e) => void saveSettings({ ai: { ...ai, baseUrl: e.target.value } })} />}</Field>
         {!isLocalAiHost(ai.baseUrl) ? <p className="mb-3 rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-200" role="alert">{T('Этот адрес не локальный: тексты вашего сайта будут отправляться на сторонний сервер. Убедитесь, что доверяете ему и что это допускают его условия.', 'This address is not local: your site texts will be sent to a third-party server. Make sure you trust it and its terms allow this.')}</p> : null}
-        <Field label={T('API-ключ (если нужен)', 'API key (if required)')} hint={T('Хранится только на этом устройстве: не попадает в проект, экспорт и файл переноса.', 'Kept on this device only: never in the project, exports or transfer files.')}>{(id) => <Input id={id} type="password" autoComplete="off" value={ai.apiKey ?? ''} onChange={(e) => void saveSettings({ ai: { ...ai, apiKey: e.target.value } })} />}</Field>
+        <Field label={T('API-ключ (если нужен)', 'API key (if required)')} hint={T('Хранится только на этом устройстве: не попадает в проект, экспорт и файл переноса.', 'Kept on this device only: never in the project, exports or transfer files.')}>{(id) => <Input id={id} type="password" autoComplete="off" value={keyElsewhere ? '' : ai.apiKey ?? ''} onChange={(e) => void saveSettings({ ai: { ...ai, apiKey: e.target.value, keyHost: aiHost(ai.baseUrl) || undefined } })} />}</Field>
+        {keyElsewhere ? <p className="mb-3 rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-200" role="alert" data-ai-key-host>{T(`Сохранённый ключ введён для ${ai.keyHost} и на этот адрес не отправляется. Введите ключ для этого сервиса.`, `The saved key was entered for ${ai.keyHost} and is not sent to this address. Enter a key for this service.`)}</p> : null}
         {ai.apiKey || ai.consentedHost ? <Button size="sm" variant="secondary" className="mb-3" data-ai-forget onClick={() => void forgetAiKey().then(() => toast(T('Ключ и разрешения на отправку удалены с устройства', 'Key and send permissions removed from this device')))}>{T('Забыть ключ', 'Forget key')}</Button> : null}
         <Button size="sm" disabled={!!busy} onClick={() => run('check', async (client) => { const r = await client.check(); setStatus({ ok: true, text: `${r.server} · ${r.models.length} ${T('моделей', 'models')} · ${r.latencyMs} ms`, models: r.models }); if (!ai.model && r.models[0]) void saveSettings({ ai: { ...ai, model: r.models[0] } }); })}>{busy === 'check' ? '…' : T('Проверить подключение', 'Check connection')}</Button>
         {status ? <p className={cls('mt-3 rounded-lg px-3 py-2 text-xs', status.ok ? 'bg-emerald-500/10 text-emerald-200' : 'bg-rose-500/10 text-rose-200')} role="status">{status.ok ? '● ' : '○ '}{status.text}</p> : null}

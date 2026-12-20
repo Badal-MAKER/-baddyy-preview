@@ -4,7 +4,7 @@
  * Fails closed: site texts never reach a non-local server the user has not agreed to, requests and answers are
  * size-limited, and the key is never sent across a redirect.
  */
-import { aiConsentHost } from './consent';
+import { aiConsentHost, isLocalAiHost } from './consent';
 
 /** Upper bound of one request's text (prompt + site data); bigger jobs must be split by the caller. */
 export const MAX_INPUT_CHARS = 48_000;
@@ -18,6 +18,8 @@ export interface AiConfig {
   baseUrl: string;
   model: string;
   apiKey?: string;
+  /** Stage 6.4 — the host the key was entered for: the key is never sent to any other host. */
+  keyHost?: string;
   timeoutMs?: number;
   temperature?: number;
   /** Non-local server the user explicitly agreed to send site texts to (Apple 5.1.2(i)). */
@@ -32,7 +34,28 @@ export const AI_PRESETS = [
   { id: 'llamacpp', label: 'llama.cpp server', baseUrl: 'http://localhost:8080/v1' },
 ] as const;
 
-export type AiErrorCode = 'invalid_url' | 'offline' | 'timeout' | 'aborted' | 'unauthorized' | 'model_not_found' | 'http' | 'bad_response' | 'no_model' | 'consent' | 'too_large';
+/**
+ * Stage 6.4 — cloud services with an OpenAI-compatible API, bring your own key (BYOK). In a browser a service works only
+ * if it allows requests from web pages (CORS); the desktop and mobile apps are not limited by CORS. Model names change:
+ * "Check connection" lists what the key can use.
+ */
+export const AI_CLOUD_PRESETS = [
+  { id: 'openai', label: 'OpenAI', baseUrl: 'https://api.openai.com/v1', keys: 'https://platform.openai.com/api-keys' },
+  { id: 'openrouter', label: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', keys: 'https://openrouter.ai/keys' },
+  { id: 'mistral', label: 'Mistral', baseUrl: 'https://api.mistral.ai/v1', keys: 'https://console.mistral.ai/api-keys' },
+  { id: 'groq', label: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', keys: 'https://console.groq.com/keys' },
+  { id: 'anthropic', label: 'Anthropic (OpenAI-compatible)', baseUrl: 'https://api.anthropic.com/v1', keys: 'https://console.anthropic.com/settings/keys' },
+] as const;
+
+/** host[:port] of an AI address, '' if it is not a valid address. */
+export function aiHost(url: string): string {
+  try { return new URL(normalizeBaseUrl(url)).host; } catch { return ''; }
+}
+
+/** A key saved before keys were bound to a host belongs to the address it was saved with. */
+export const bindAiKey = (ai: AiConfig): AiConfig => (ai.apiKey && !ai.keyHost ? { ...ai, keyHost: aiHost(ai.baseUrl) || undefined } : ai);
+
+export type AiErrorCode = 'invalid_url' | 'offline' | 'timeout' | 'aborted' | 'unauthorized' | 'model_not_found' | 'http' | 'bad_response' | 'no_model' | 'consent' | 'too_large' | 'insecure' | 'key_host' | 'blocked';
 
 const HINTS: Record<AiErrorCode, { ru: string; en: string }> = {
   invalid_url: { ru: 'Адрес сервера указан неверно. Пример: http://localhost:11434/v1', en: 'Invalid server address. Example: http://localhost:11434/v1' },
@@ -48,6 +71,9 @@ const HINTS: Record<AiErrorCode, { ru: string; en: string }> = {
   bad_response: { ru: 'Сервер вернул непонятный ответ. Убедитесь, что адрес заканчивается на /v1.', en: 'Unexpected response. Make sure the address ends with /v1.' },
   no_model: { ru: 'Не выбрана модель.', en: 'No model selected.' },
   consent: { ru: 'Тексты сайта не отправлены: вы не разрешили отправку на этот сторонний сервер.', en: 'Site texts were not sent: you have not allowed this third-party server.' },
+  insecure: { ru: 'Ключ не отправляется по незащищённому http на сторонний сервер. Укажите адрес с https://.', en: 'The key is never sent over plain http to a third-party server. Use an https:// address.' },
+  key_host: { ru: 'Ключ введён для другого сервиса и сюда не отправляется. Введите ключ для этого адреса.', en: 'The key was entered for another service and is not sent here. Enter a key for this address.' },
+  blocked: { ru: 'Сервис не ответил браузеру. Облачный ИИ работает в браузере, только если сервис разрешает запросы с сайтов (CORS). Используйте приложение Baddyy для компьютера или телефона, другой сервис или локальный сервер (Ollama, LM Studio).', en: 'The service did not answer the browser. A cloud AI works in a browser only if the service allows requests from web pages (CORS). Use the Baddyy desktop or mobile app, another service or a local server (Ollama, LM Studio).' },
   too_large: { ru: 'Слишком большой запрос к ИИ. Выберите одну секцию или страницу, либо разбейте задачу.', en: 'The AI request is too large. Choose one section or page, or split the task.' },
 };
 
@@ -83,9 +109,19 @@ export class AiClient {
 
   get base(): string { return normalizeBaseUrl(this.config.baseUrl); }
 
+  /**
+   * Stage 6.4 — the key goes only to the host it was entered for, and never over plain http to a non-local host.
+   * Checked before every request, so a changed address can never receive a key meant for another service.
+   */
   private headers(): Record<string, string> {
     const h: Record<string, string> = { 'Content-Type': 'application/json', Accept: 'application/json' };
-    if (this.config.apiKey) h.Authorization = `Bearer ${this.config.apiKey}`;
+    const key = this.config.apiKey?.trim();
+    if (key) {
+      const u = new URL(this.base);
+      if (this.config.keyHost && this.config.keyHost !== u.host) throw new AiError('key_host', `key for ${this.config.keyHost}, not ${u.host}`);
+      if (u.protocol !== 'https:' && !isLocalAiHost(this.base)) throw new AiError('insecure', `http ${u.host}`);
+      h.Authorization = `Bearer ${key}`;
+    }
     return h;
   }
 
@@ -101,7 +137,8 @@ export class AiClient {
     } catch (e) {
       if (timedOut) throw new AiError('timeout', `timeout after ${timeoutMs} ms`);
       if (signal?.aborted) throw new AiError('aborted', 'aborted');
-      throw new AiError('offline', (e as Error)?.message || 'network error');
+      // A third-party server that does not answer the browser is most often CORS, not a stopped local server.
+      throw new AiError(isLocalAiHost(url) ? 'offline' : 'blocked', (e as Error)?.message || 'network error');
     } finally {
       clearTimeout(timer);
       signal?.removeEventListener('abort', onAbort);
