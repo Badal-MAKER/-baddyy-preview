@@ -100,6 +100,10 @@ jobs:
       - run: node scripts/netlify-publish-smoke.mjs ${{ matrix.browser }}
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+      # Этап 4.3: режимы отдельно от тарифов, отмена/повтор, резервная копия и откат, устройства предпросмотра, редактор на телефоне.
+      - run: node scripts/editor-safety-smoke.mjs ${{ matrix.browser }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
       # Шаг 4: фото по требованию — главная без фото шаблонов и в бюджете, все шаблоны собираются с настоящими фото.
       - run: node scripts/lazy-photos-smoke.mjs ${{ matrix.browser }}
         env:
