@@ -6,7 +6,7 @@ import { useSyncExternalStore } from 'react';
 import { AI_PRESETS, type AiConfig } from '../ai/client';
 import { BillingService, entitlementsFor, FREE_STATE, requiredTier, type Entitlements, type Feature } from '../billing';
 import {
-  addSnapshot, applyGuardrails, blankTemplate, History, migrateTemplateSite, restoreSnapshot, TEMPLATES, uid,
+  addSnapshot, applyGuardrails, blankTemplate, emptyCanvas, History, migrateTemplateSite, restoreSnapshot, TEMPLATES, uid,
   type GuardNote, type Mode, type Site, type Snapshot,
 } from '../core';
 import { createPlatform, type Platform, type ProjectMeta } from '../platform';
@@ -18,6 +18,7 @@ import { materializeProjectState, readProjectRecord as readStoredProject, readPr
 import { isProjectTransfer, readProjectTransfer, type EditableSite } from './project-transfer';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { assertPhotosLoaded, ensurePhotos, recordTemplateId } from '../catalogue/photo-loader';
+import { describeTransfer, transferBusinessCore } from './business-core';
 import { afterFirstScreen, loadCatalogue, needsCatalogueFirst } from './catalogue-loader';
 
 export type { ProjectMeta } from '../platform';
@@ -52,13 +53,15 @@ export interface AppState {
   licenseOpen: boolean;
   ai: AiConfig;
   toast: string | null;
+  /** Stage 4: the report of a business-data transfer, shown in the editor until dismissed. */
+  transferReport: string[] | null;
 }
 
 let state: AppState = {
   ready: false, catalogue: false, platform: null, lang: detectLang(), screen: 'projects', projects: [], editableSelection: [], storageUnavailable: false, site: null, projectState: null, mode: 'beginner',
   pageId: '', sectionId: null, locale: 'en', panel: 'inspector', device: 1280, notes: [], snapshots: [], saving: 'idle', saveError: null,
   ent: entitlementsFor(FREE_STATE), paywall: { open: false }, licenseOpen: false,
-  ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null,
+  ai: { baseUrl: AI_PRESETS[0].baseUrl, model: '', timeoutMs: 180_000 }, toast: null, transferReport: null,
 };
 const listeners = new Set<() => void>();
 let history: History | null = null;
@@ -270,6 +273,41 @@ export async function chooseEditableProject(id: string) {
   }
 }
 
+/**
+ * Stage 4 — Universal Business Data: a NEW project from `templateId` that takes the company core of the existing
+ * project `fromId` (name, contacts, logo, social profiles, optionally the palette, request settings, integrations,
+ * domain, /admin). The source project is not changed. The editor then shows what moved and what the template shows.
+ */
+export async function createFromTemplateWithBusiness(templateId: string, fromId: string, opts: { palette?: boolean } = {}): Promise<boolean> {
+  await loadCatalogue();
+  await pendingWrites;
+  const ru = state.lang === 'ru';
+  try {
+    const {projectStore, storage} = state.platform!;
+    const raw = projectStore ? (await projectStore.loadProject(fromId)).body : await storage.get(KEY.project(fromId));
+    if (raw === null) { toast(ru ? 'Проект с данными компании не найден' : 'The project with the company data was not found'); return false; }
+    await ensurePhotos(recordTemplateId(raw));
+    const { site: from } = migrateTemplateSite(readStoredProject(raw, fromId, state.mode).site);
+    const tpl = TEMPLATES.find((t) => t.id === templateId) ?? (await import('../core/templates/library')).templateById(templateId);
+    if (!tpl) { toast(ru ? 'Шаблон не найден' : 'Template not found'); return false; }
+    await ensurePhotos(tpl.id);
+    // The source as it was created (demo values that are not company data): catalogue template, starter skeleton or
+    // empty canvas (its name depends on the interface language at creation, so both are known demo values).
+    const sourceTemplate = TEMPLATES.find((t) => t.id === from.meta.templateId);
+    const sourceDefault = sourceTemplate ? sourceTemplate.build({ locales: from.meta.locales })
+      : from.meta.templateId === 'blank' ? blankTemplate(from.meta.locales)
+      : from.meta.templateId === 'scratch' ? [emptyCanvas(from.meta.locales, 'My website'), emptyCanvas(from.meta.locales, 'Мой сайт')]
+      : undefined;
+    const locales = ru ? ['ru', 'en'] : ['en', 'ru'];
+    const { site, report } = transferBusinessCore(from, tpl.build({ locales }), { palette: opts.palette, sourceDefault });
+    if (!await createProject(site)) return false;
+    set({ transferReport: describeTransfer(report, ru) });
+    return true;
+  } catch (e) { toast((ru ? 'Не удалось перенести данные компании: ' : 'Could not carry over the company data: ') + (e as Error).message); return false; }
+}
+
+export function dismissTransferReport() { set({ transferReport: null }); }
+
 export async function openProject(id: string) {
   await loadCatalogue();
   await pendingWrites;
@@ -299,7 +337,7 @@ export async function openProject(id: string) {
     projectSession = {id,body:raw,snapshots:stored.snapshots};
     history = new History(record.site);
     if (upgrade.status === 'migrated') history.push(site);
-    set({ site, mode: record.mode, screen: 'editor', pageId: site.pages[0]!.id, sectionId: null, locale: site.meta.defaultLocale, snapshots, notes: [], saving: 'saved', saveError:null });
+    set({ site, mode: record.mode, screen: 'editor', pageId: site.pages[0]!.id, sectionId: null, locale: site.meta.defaultLocale, snapshots, notes: [], saving: 'saved', saveError:null, transferReport: null });
     const ru = state.lang === 'ru';
     if (upgrade.status === 'migrated') toast(ru ? `Шаблон обновлён до версии ${upgrade.to}; ваши правки сохранены (отменить — Undo). ${upgrade.applied.join(' ')}` : `Template upgraded to version ${upgrade.to}; your edits are kept (Undo reverts). ${upgrade.applied.join(' ')}`);
     else if (upgrade.status === 'newer') toast(ru ? `Сайт создан в более новой версии шаблона (${upgrade.from}); открыт без изменений.` : `The site was made with a newer template version (${upgrade.from}); opened unchanged.`);

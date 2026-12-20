@@ -167,6 +167,7 @@ export function SeoPanel() {
         <Field label="E-mail">{(id) => <Input id={id} type="email" value={site.seo.organization.email} onChange={(e) => update({ ...site, seo: { ...site.seo, organization: { ...site.seo.organization, email: e.target.value } } })} />}</Field>
         <Field label={T('Телефон', 'Phone')}>{(id) => <Input id={id} value={site.seo.organization.phone} onChange={(e) => update({ ...site, seo: { ...site.seo, organization: { ...site.seo.organization, phone: e.target.value } } })} />}</Field>
         <Field label={T('Адрес', 'Address')}>{(id) => <Input id={id} value={site.seo.organization.address} onChange={(e) => update({ ...site, seo: { ...site.seo, organization: { ...site.seo.organization, address: e.target.value } } })} />}</Field>
+        <SocialProfiles />
         <Field label="Open Graph image" hint="/assets/… or https://…">{(id) => <Input id={id} value={site.seo.ogImage} onChange={(e) => update({ ...site, seo: { ...site.seo, ogImage: e.target.value } })} />}</Field>
       </Section>
     </div>
@@ -174,6 +175,27 @@ export function SeoPanel() {
 }
 
 // ------------------------------------------------------------------ Data: collections, forms, admin, integrations
+
+/** Stage 4 — Universal Business Data: social profiles (schema.org sameAs). Only https:// addresses are kept. */
+function SocialProfiles() {
+  const site = useApp((s) => s.site)!;
+  const saved = site.seo.organization.sameAs.join('\n');
+  const [draft, setDraft] = useState(saved);
+  const [seen, setSeen] = useState(saved);
+  if (seen !== saved) { setSeen(saved); setDraft(saved); } // undo / another tab changed the profiles
+  const commit = () => {
+    const lines = draft.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const kept = [...new Set(lines.filter((l) => { try { const u = new URL(l); return u.protocol === 'https:' && !!u.hostname.includes('.'); } catch { return false; } }))];
+    if (kept.length !== lines.length) toast(T('Сохранены только ссылки, начинающиеся с https://', 'Only links starting with https:// were kept'));
+    if (kept.join('\n') !== saved) update({ ...site, seo: { ...site.seo, organization: { ...site.seo.organization, sameAs: kept } } });
+    else setDraft(saved);
+  };
+  return (
+    <Field label={T('Соцсети и профили компании', 'Social and company profiles')} hint={T('По одной ссылке https:// в строке. Попадают в разметку для поисковиков (schema.org sameAs).', 'One https:// link per line. Used in search markup (schema.org sameAs).')}>
+      {(id) => <Textarea id={id} value={draft} placeholder="https://www.instagram.com/…" onChange={(e) => setDraft(e.target.value)} onBlur={commit} />}
+    </Field>
+  );
+}
 
 export function DataPanel() {
   const site = useApp((s) => s.site)!;

@@ -92,6 +92,10 @@ jobs:
       - run: node scripts/trade-desk-smoke.mjs ${{ matrix.browser }}
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+      # Этап 4.1: данные компании переносятся в новый проект из другого шаблона, исходный проект не меняется.
+      - run: node scripts/business-data-smoke.mjs ${{ matrix.browser }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
       # Шаг 4: фото по требованию — главная без фото шаблонов и в бюджете, все шаблоны собираются с настоящими фото.
       - run: node scripts/lazy-photos-smoke.mjs ${{ matrix.browser }}
         env:

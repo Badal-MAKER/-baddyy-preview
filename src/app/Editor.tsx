@@ -4,7 +4,7 @@ import { addPage, addSection, duplicatePage, isDemo, movePage, SECTIONS, SECTION
 import { Canvas } from './Canvas';
 import { Inspector } from './Inspector';
 import { AiPanel, DataPanel, ExportPanel, PublishPanel, QaPanel, SeoPanel, SettingsPanel, ThemePanel } from './Panels';
-import { canRedo, canUndo, closeProject, downloadRecoveryCopy, flushSave, getState, goFlexible, redo, select, setDevice, setLocale, setMode, setPage, setPanel, undo, update, useApp, type Panel } from './store';
+import { canRedo, canUndo, closeProject, dismissTransferReport, downloadRecoveryCopy, flushSave, getState, goFlexible, redo, select, setDevice, setLocale, setMode, setPage, setPanel, undo, update, useApp, type Panel } from './store';
 import { Badge, Button, Modal, cls } from './ui';
 import { PageDialogs, type PageDialog } from './PageDialogs';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
@@ -123,6 +123,7 @@ export function Editor() {
   const saving = useApp((s) => s.saving);
   const saveError = useApp((s) => s.saveError);
   const pageId = useApp((s) => s.pageId);
+  const transferReport = useApp((s) => s.transferReport);
   const [mobileTab, setMobileTab] = useState<'canvas' | 'structure' | 'panel'>('canvas');
   // Phones: settings open in a sheet under a live strip of the site, so every change is seen at once.
   const [sheetTall, setSheetTall] = useState(false);
@@ -182,6 +183,12 @@ export function Editor() {
         <Button size="sm" variant="ghost" onClick={redo} disabled={!canRedo()} aria-label={T('Повторить', 'Redo')}>↷</Button>
         <Button size="sm" className="max-md:hidden" onClick={() => { setPanel('export'); setMobileTab('panel'); }}>{T('Экспорт', 'Export')}</Button>
       </header>
+      {transferReport ? (
+        <div role="status" data-transfer-report="" className="flex items-start gap-3 border-b border-slate-800 bg-indigo-500/10 px-3 py-2 text-xs text-slate-200">
+          <div className="min-w-0 flex-1 space-y-0.5"><p className="font-semibold">{T('Данные компании перенесены в новый проект', 'Company data carried into the new project')}</p>{transferReport.map((line) => <p key={line}>{line}</p>)}</div>
+          <Button size="sm" variant="ghost" onClick={dismissTransferReport}>{T('Понятно', 'Got it')}</Button>
+        </div>
+      ) : null}
       <div className={cls('flex min-h-0 flex-1', sheet && 'max-md:flex-col')}>
         <aside className={cls('min-h-0 w-full shrink-0 overflow-y-auto border-r border-slate-800 bg-slate-900/40 md:block md:w-64 md:overflow-hidden', mobileTab === 'structure' ? 'block' : 'hidden')}><Structure /></aside>
         <main className={cls('min-w-0 flex-1 md:block', mobileTab === 'canvas' || sheet ? 'block' : 'hidden', sheet && (sheetTall ? 'max-md:h-[12%] max-md:flex-none' : 'max-md:h-[30%] max-md:flex-none'))}><Canvas sheet={sheet && phone()} /></main>

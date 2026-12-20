@@ -8,7 +8,7 @@ import { blankTemplate, emptyCanvas, TEMPLATES, type TemplateInfo } from '../cor
 import { BaddyyCatalogue, useCatalogueRoute } from '../workspace/catalogue-view.js';
 import { DeleteProjectButton } from '../workspace/delete-project-button.js';
 import { BaddyyFooter, StorageNotice } from '../workspace/site-footer.js';
-import { chooseEditableProject, displacedBy, readOnlyProject, createFromTemplate, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, refreshProjects, requireFeature, setPreferences, toast, useApp } from './store';
+import { chooseEditableProject, displacedBy, readOnlyProject, createFromTemplate, createFromTemplateWithBusiness, createProject, deleteProject, duplicateProject, getState, importProject, openLicense, openPaywall, openProject, refreshProjects, requireFeature, setPreferences, toast, useApp } from './store';
 import { Badge, Button, Field, Modal, Textarea, cls } from './ui';
 import { TemplateDemo } from './TemplatePreview';
 
@@ -100,7 +100,7 @@ export function Projects() {
           </section>
         ) : null}
         {catalogueReady ? <BaddyyCatalogue runtime={React} jsx={jsxRuntime} route={catalogueRoute} templates={TEMPLATES} niches={NICHES} lang={lang} projects={projects}
-          openProject={openProject} createProject={createFromTemplate} Demo={TemplateDemo} /> : <div className="baddyy-catalogue-pending" aria-busy="true" />}
+          openProject={openProject} createProject={(templateId: string, carry?: { from: string; palette: boolean }) => carry?.from ? createFromTemplateWithBusiness(templateId, carry.from, { palette: carry.palette }) : createFromTemplate(templateId)} Demo={TemplateDemo} projectLimit={ent.limits.projects} /> : <div className="baddyy-catalogue-pending" aria-busy="true" />}
       </main>
       {__WB_SHELL__ === 'web' && catalogueReady ? <BaddyyFooter runtime={React} jsx={jsxRuntime} lang={lang} route={catalogueRoute} niches={NICHES} templates={TEMPLATES} /> : null}
       {__WB_SHELL__ === 'web' && !catalogueRoute.demo ? <StorageNotice runtime={React} jsx={jsxRuntime} lang={lang} /> : null}
