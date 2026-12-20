@@ -1,9 +1,11 @@
 /** Classic hosting export: HTML pages as PHP + SQLite (JSON fallback) + secured forms + optional /admin. */
+import { strToU8 } from 'fflate';
 import { escapeHtml, phpString, renderDocument, seoTitle, serializeSite, t, type Page, type Site } from '../core';
 import { SECTIONS } from '../core';
 import ADMIN_PHP from './assets/php/admin.php?raw';
 import BOOTSTRAP_PHP from './assets/php/bootstrap.php?raw';
 import PREFLIGHT_PHP from './assets/php/preflight.php?raw';
+import APPLY_UPDATE_PHP from './assets/php/apply-update.php?raw';
 import FORM_PHP from './assets/php/form.php?raw';
 import SITEMAP_PHP from './assets/php/sitemap.php?raw';
 import {
@@ -172,32 +174,73 @@ export function exportPhp(site: Site, opts: ExportOptions): ExportResult {
   };
 }
 
+/** PHP server core (bootstrap, /admin, API, update tools). Same major = compatible update; see inc/preflight.php. */
+export const PHP_CORE_VERSION = '1.1.0';
+
 export function addPhpDeployment(files: FileMap, site: Site): void {
   const path = 'data/deployment.json';
   files.set('inc/preflight.php', PREFLIGHT_PHP);
+  files.set('inc/apply-update.php', APPLY_UPDATE_PHP);
   files.set(path, JSON.stringify({
-    schema: 1, projectId: site.id,
+    schema: 1, core: PHP_CORE_VERSION, projectId: site.id,
     files: [...files.keys(), path].filter((name) => name !== 'data/config.php').sort(),
   }, null, 2));
+}
+
+/** Last step of a PHP archive: SHA-256 of the bytes in the ZIP (strings are stored as UTF-8), so the update check
+ * can tell files changed on the server from files the previous build installed. */
+export function sealPhpDeployment(files: FileMap): void {
+  const path = 'data/deployment.json';
+  const inventory = JSON.parse(String(files.get(path))) as { files: string[] };
+  const sha256 = Object.fromEntries(inventory.files.filter((name) => name !== path).map((name) => {
+    const body = files.get(name);
+    if (body === undefined) throw new Error(`Deployment inventory lists a missing file: ${name}`);
+    return [name, sha256Bytes(typeof body === 'string' ? strToU8(body) : body)];
+  }));
+  files.set(path, JSON.stringify({ ...inventory, sha256 }, null, 2));
 }
 
 export function phpUpdateFiles(files: FileMap): void {
   files.delete('data/config.php');
   files.set('README.md', `# PHP site update
 
-Apply only to an existing PHP site generated from this same project.
-Extract to staging and run php inc/preflight.php /path/to/live.
-Stop on a project, schema or storage mismatch. Pause writes, back up the site,
-and apply the update to a copy. Review obsoleteGeneratedFiles and quarantine
-obsolete generated files on that copy. Review old routes and admin files
-manually if the live installation predates the deployment inventory.
-Validate the staged tree before switching the document root.
-Keep data/config.php, the database or JSON store, and backups on the server.
+Apply only to an existing PHP site generated from this same project. Updates
+are applied from the command line (SSH or the host's terminal); there is no
+upload form in /admin.
+
+1. Extract this archive to a staging directory next to the live site.
+2. Check: php inc/preflight.php /path/to/live
+   It stops on a different project, storage schema or server core version
+   (a new major version needs a migration, an older build is refused), and
+   lists files changed on the server since the last build (SHA-256 checksums
+   in data/deployment.json), files to create or replace, and
+   obsoleteGeneratedFiles.
+3. Pause writes (maintenance window), then apply:
+   php inc/apply-update.php /path/to/live
+   Before writing it backs up the database (data/backups/*.bak) and every file
+   it replaces (data/backups/update-<time>/files/). Each file is written
+   atomically and checked; on any error the previous files are restored
+   automatically and the command exits with code 1.
+   Files changed on the server are never overwritten silently: the update
+   stops (exit code 2) and lists them. --keep-modified keeps changed assets
+   as they are (changed PHP pages and core files under inc/, admin/, api/ and
+   data/ always stop the update); --overwrite-modified replaces them (their
+   copies stay in the update backup). A site exported before checksums
+   existed needs --accept-unverified after you compare it with your last
+   export.
+4. Reload the PHP workers (for example, PHP-FPM or Apache with mod_php) to
+   clear OPcache and load the new build.
+
+Manual rollback: copy data/backups/update-<time>/files/ back over the site,
+delete the files listed as "created" in data/backups/update-<time>/update.json,
+and restore the database backup it names (in /admin, Backups, or copy it over
+data/site.sqlite or data/store.json while writes are paused).
+Review obsoleteGeneratedFiles and quarantine obsolete generated files; they
+are not deleted. Keep data/config.php, the database or JSON store, and
+backups on the server: the update never writes them.
 The update replaces data/build-config.php with the settings of the new build.
 On older installs this file takes precedence over the generated settings in
 data/config.php. Credentials and live overrides stay on the server.
-Reload the PHP workers (for example, PHP-FPM or Apache with mod_php) after
-extraction to clear OPcache and load the new build.
 This updates generated pages, assets and form definitions. Live collection items
 and content overrides remain in the existing store. Perform schema and backend
 migrations separately from a verified backup. Enable the included Apache
@@ -247,8 +290,11 @@ ${cols && locs ? `  RewriteRule ^(${locs})/(${cols})/([a-z0-9-]+)/?$ $1/$2/item.
 
 /** Small synchronous SHA-256 (setup token hash) — avoids async WebCrypto in the export pipeline. */
 export function sha256(msg: string): string {
+  return sha256Bytes(new TextEncoder().encode(msg));
+}
+
+export function sha256Bytes(bytes: Uint8Array): string {
   const K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
-  const bytes = new TextEncoder().encode(msg);
   const len = bytes.length;
   const padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
   padded.set(bytes);

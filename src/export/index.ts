@@ -5,7 +5,7 @@
 import { findWithdrawn, WithdrawnMaterialError, type Site } from '../core';
 import { exportHtml } from './html';
 import { exportNext } from './next';
-import { addPhpDeployment, exportPhp, phpUpdateFiles } from './php';
+import { addPhpDeployment, exportPhp, phpUpdateFiles, sealPhpDeployment } from './php';
 import { addExportPassport, type ExportPassportOptions } from './passport';
 import { sanitizeFileName, type ExportOptions, type ExportResult, type ExportTarget } from './files';
 import { zipFiles } from './zip';
@@ -85,6 +85,7 @@ export function prepareExportFiles(
   }
   if (target === 'php') addPhpDeployment(r.files, site);
   addExportPassport(r.files, { ...passport, target });
+  if (target === 'php') sealPhpDeployment(r.files);
   return r;
 }
 

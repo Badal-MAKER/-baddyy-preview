@@ -2,8 +2,8 @@
 // Usage: node scripts/source-server-smoke.mjs php [--json | --sprint]
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { execFileSync, spawn } from 'node:child_process';
-import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -198,7 +198,35 @@ try {
       await writeFile(siteFile,JSON.stringify({...JSON.parse(oldSite),id:'wrong-project'}));
       assert.throws(check,/different project/);
       await writeFile(siteFile,oldSite);
-      await cp(payload, cwd, { recursive: true });
+      assert.equal(plan.core.compatible,true);
+      assert.deepEqual([plan.conflicts,plan.modifiedByOwner],[[],[]]);
+      // A server core of another major version is refused before anything is written.
+      const updateManifest = join(payload,'data/deployment.json');
+      const shipped = await readFile(updateManifest,'utf8');
+      await writeFile(updateManifest,JSON.stringify({...JSON.parse(shipped),core:'2.0.0'}));
+      assert.throws(check,/Incompatible server core/);
+      await writeFile(updateManifest,shipped);
+      const applyUpdate = (...flags) => {
+        const r = spawnSync('php',[...phpOptions,join(payload,'inc/apply-update.php'),cwd,...flags],{encoding:'utf8'});
+        return {code:r.status,report:JSON.parse(r.stdout)};
+      };
+      // A page changed on the live server is never overwritten: the update stops and lists it.
+      const page = join(cwd,'index.php');
+      const ownerPage = await readFile(page,'utf8');
+      await writeFile(page,ownerPage+'<!-- owner edit -->');
+      assert.deepEqual(check().coreConflicts,['index.php']);
+      const refused = applyUpdate('--keep-modified');
+      assert.equal(refused.code,2);
+      assert.match(refused.report.error,/index\.php/);
+      assert.match(await readFile(page,'utf8'),/owner edit/);
+      assert.equal(await readFile(siteFile,'utf8'),oldSite);
+      await writeFile(page,ownerPage);
+      const applied = applyUpdate();
+      assert.equal(applied.code,0,JSON.stringify(applied.report));
+      assert.equal(applied.report.applied,true);
+      assert.match(applied.report.database,/before-update/);
+      assert.equal(await readFile(join(cwd,applied.report.backup,'files/data/site.json'),'utf8'),oldSite);
+      assert.deepEqual(check().replace,[]);
       assert.equal(await readFile(config, 'utf8'), legacyConfig);
       assert.deepEqual(await readFile(store), dbBefore);
       assert.deepEqual(await readFile(backupPath), backupBefore);
