@@ -11,6 +11,7 @@ import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { FOCUS_EVENT } from './focus';
 import { Picto } from './pictos';
 import { ReadinessPill } from './readiness';
+import { AiReviewHost } from './AiReview';
 
 const SHOW_PANEL = 'baddyy:show-panel';
 const phone = () => window.matchMedia('(max-width: 767px)').matches;
@@ -203,6 +204,7 @@ export function Editor() {
             {PANELS.map((p) => <button key={p.id} type="button" onClick={() => setPanel(p.id)} className={cls('shrink-0 rounded-md px-2 py-1 text-xs font-medium', panel === p.id ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white')} aria-current={panel === p.id ? 'page' : undefined}>{p[lang]}</button>)}
           </nav>
           <div className="min-h-0 flex-1 overflow-y-auto"><PanelBody panel={panel} /></div>
+          <AiReviewHost />
         </aside>
       </div>
       <nav className="grid grid-cols-3 border-t border-slate-800 bg-slate-900 md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }} aria-label="Editor">

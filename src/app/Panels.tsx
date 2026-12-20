@@ -2,12 +2,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FOCUS_EVENT, peekFocus, revealPath } from './focus';
 import {
-  AiClient, AiError, AI_PRESETS, generateAdminSchema, MAX_TRANSLATION_REQUESTS, translationPlan, generateAltTexts, generateSectionTexts, generateSeoMeta, langName, translateSite,
+  AiClient, AiError, AI_PRESETS, generateAdminSchema, MAX_TRANSLATION_REQUESTS, translationPlan, langName,
 } from '../ai';
 import { FEATURE_LABELS, PLANS } from '../billing';
 import {
   addLocale, applyPreset, contrast, findSection, findWithdrawn, replaceWithdrawn, type WithdrawnHit, FONT_STACKS, removeLocale, serializeSite, seoTitle, setTheme, t, THEME_PRESETS, themeContrastIssues,
-  updatePage, updateSection, type AdminPreset, type FontId, type Site,
+  updatePage, type AdminPreset, type FontId, type Site,
   templateById, templateExports,
 } from '../core';
 import { exportZip, passportCopy, type ExportTarget } from '../export';
@@ -32,6 +32,8 @@ export { aiConsentHost, isLocalAiHost } from '../ai/consent';
 import { isLocalAiHost } from '../ai/consent';
 import { workspaceDialog } from '../workspace/workspace-dialog.js';
 import { forgetAiKey, openAi } from './ai-session';
+import { openAiReview } from './AiReview';
+import { proposeAltTexts, proposeSectionTexts, proposeSeoMeta, proposeTranslation } from '../ai/propose';
 const T = (r: string, e: string) => (ru() ? r : e);
 
 
@@ -156,7 +158,7 @@ export function SeoPanel() {
         <Gate feature="ai.basic">
           <Button size="sm" variant="secondary" disabled={busy} onClick={async () => {
             setBusy(true);
-            try { const client = await openAi(); if (!client) return; const m = await generateSeoMeta(client, site, page, locale); const cur = getState().site!; update(updatePage(cur, page.id, { title: { ...page.title, [locale]: m.title }, description: { ...page.description, [locale]: m.description } })); }
+            try { const client = await openAi(); if (!client) return; const origin = getState().site!; openAiReview({ title: T('SEO от ИИ — проверьте', 'SEO from AI — review'), origin, proposal: await proposeSeoMeta(client, origin, page, locale) }); }
             catch (e) { toast(e instanceof AiError ? e.hint(ru() ? 'ru' : 'en') : (e as Error).message); } finally { setBusy(false); }
           }}>✨ {busy ? '…' : T('Сгенерировать ИИ', 'Generate with AI')}</Button>
         </Gate>
@@ -404,8 +406,15 @@ function AdminSchemaButton() {
           if (!client) return;
           const cols = await generateAdminSchema(client, site, site.meta.name);
           const existing = new Set(site.collections.map((c) => c.id));
-          update({ ...site, collections: [...site.collections, ...cols.filter((c) => !existing.has(c.id))] });
-          toast(T(`Добавлено коллекций: ${cols.filter((c) => !existing.has(c.id)).length}`, `Collections added: ${cols.filter((c) => !existing.has(c.id)).length}`));
+          const added = cols.filter((c) => !existing.has(c.id));
+          if (!added.length) { toast(T('ИИ не предложил новых коллекций', 'The AI proposed no new collections')); return; }
+          // Review first: what will be added, with its fields; nothing existing is changed.
+          const list = added.map((c) => `${c.id} (${c.fields.map((f) => f.key).join(', ')})`).join('; ');
+          if (!await workspaceDialog(T(`ИИ предлагает добавить коллекции: ${list}. Существующие не меняются. Добавить?`, `The AI proposes these collections: ${list}. Existing ones are not changed. Add them?`))) return;
+          const cur = getState().site!;
+          const fresh = added.filter((c) => !cur.collections.some((x) => x.id === c.id));
+          update({ ...cur, collections: [...cur.collections, ...fresh] });
+          toast(T(`Добавлено коллекций: ${fresh.length}. Отменить — ↶`, `Collections added: ${fresh.length}. Undo with ↶`));
         } catch (e) { toast(e instanceof AiError ? e.hint(ru() ? 'ru' : 'en') : (e as Error).message); } finally { setBusy(false); }
       }}>✨ {busy ? '…' : T('Схема разделов админки (ИИ)', 'Admin sections schema (AI)')}</Button>
     </Gate>
@@ -451,10 +460,10 @@ export function AiPanel() {
           {section ? (
             <>
               <Field label={T('Задание (необязательно)', 'Instruction (optional)')}>{(id) => <Textarea id={id} value={instruction} onChange={(e) => setInstruction(e.target.value)} placeholder={T('Короче, деловой тон, упор на сроки…', 'Shorter, business tone, focus on lead times…')} />}</Field>
-              <Button size="sm" disabled={!!busy} onClick={() => run('texts', async (client, signal) => { const props = await generateSectionTexts(client, site, section, locale, instruction, signal); update(updateSection(getState().site!, section.id, { props })); toast(T('Тексты обновлены — проверьте их', 'Texts updated — please review')); })}>✨ {busy === 'texts' ? '…' : T('Переписать тексты', 'Rewrite texts')}</Button>
+              <Button size="sm" disabled={!!busy} onClick={() => run('texts', async (client, signal) => { const origin = getState().site!; openAiReview({ title: T('Новые тексты секции — проверьте', 'New section texts — review'), origin, proposal: await proposeSectionTexts(client, origin, section, locale, instruction, signal) }); })}>✨ {busy === 'texts' ? '…' : T('Переписать тексты', 'Rewrite texts')}</Button>
             </>
           ) : <p className="text-xs text-slate-500">{T('Выберите секцию на холсте.', 'Select a section on the canvas.')}</p>}
-          <Button size="sm" variant="secondary" className="mt-2" disabled={!!busy} onClick={() => run('alt', async (client, signal) => { update(await generateAltTexts(client, getState().site!, locale, signal)); toast(T('Alt-описания добавлены', 'Alt texts added')); })}>✨ {busy === 'alt' ? '…' : T('Заполнить alt у всех изображений', 'Fill alt texts for all images')}</Button>
+          <Button size="sm" variant="secondary" className="mt-2" disabled={!!busy} onClick={() => run('alt', async (client, signal) => { const origin = getState().site!; openAiReview({ title: T('Alt-описания от ИИ — проверьте', 'Alt texts from AI — review'), origin, proposal: await proposeAltTexts(client, origin, locale, signal) }); })}>✨ {busy === 'alt' ? '…' : T('Заполнить alt у всех изображений', 'Fill alt texts for all images')}</Button>
         </Gate>
       </Section>
       <Section title={T('Перевод всего сайта', 'Translate the whole site')}>
@@ -468,8 +477,9 @@ export function AiPanel() {
             if (plan.requests > MAX_TRANSLATION_REQUESTS) { setStatus({ ok: false, text: T(`Слишком большой перевод: ${plan.requests} запросов (не больше ${MAX_TRANSLATION_REQUESTS}).`, `Translation too large: ${plan.requests} requests (at most ${MAX_TRANSLATION_REQUESTS}).`) }); return; }
             if (!await workspaceDialog(T(`Перевод отправит ${plan.texts} текстов (~${plan.chars} символов) за ${plan.requests} запросов к ИИ. Начать?`, `The translation sends ${plan.texts} texts (~${plan.chars} characters) in ${plan.requests} AI requests. Start?`))) return;
             await run('translate', async (client, signal) => {
-            update(await translateSite(client, getState().site!, site.meta.defaultLocale, target, { signal, onProgress: (d, n) => setStatus({ ok: true, text: `${d}/${n}` }) }));
-            setLocale(target); toast(T('Перевод готов — проверьте ключевые страницы', 'Translation done — review key pages'));
+            const origin = getState().site!;
+            const proposal = await proposeTranslation(client, origin, site.meta.defaultLocale, target, { signal, onProgress: (d, n) => setStatus({ ok: true, text: `${d}/${n}` }) });
+            openAiReview({ title: T(`Перевод на ${langName(target)} — проверьте`, `Translation into ${langName(target)} — review`), origin, proposal, onApplied: () => setLocale(target) });
             });
           }}>✨ {busy === 'translate' ? '…' : T('Перевести', 'Translate')}</Button>
         </Gate>
