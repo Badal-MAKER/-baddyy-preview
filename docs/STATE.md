@@ -457,8 +457,9 @@ HANDOVER §3 п. 6: «AI Assistant: независимые провайдеры,
 - **`npm audit` → 0:** `@capacitor/cli` 8 тянул `tar` 7.5 (high: выход симлинков за каталог, подделка PAX-заголовков). `overrides.tar ^8.1.10`; CLI вызывает только `tar.extract({file, cwd})` — распаковка его шаблонов на tar 8 проверена.
 - **Линтер без предупреждений:** `TemplatePreview` — загрузка фото демо по id шаблона намеренная (родитель может передавать новый объект того же шаблона), исключение `exhaustive-deps` задокументировано.
 - Проверки: vitest 106 файлов / 4268 passed / 6 skipped, typecheck/lint — 0 ошибок, 0 предупреждений. Экспорт не менялся: эталоны и `src/core/*` — 0 diff.
+- Merge: PR #107 → `dc839dc` (merge commit), PR Run — 6/6 с первого раза; post-merge Run #352 — 19/19.
 
-## Stage 7.1 — базовые замеры (ветка `feat/7.1-benchmarks`, от 7.0)
+## Stage 7.1 — базовые замеры (ветка `feat/7.1-benchmarks`, перенесена на `source` после merge 7.0)
 - Новый `scripts/benchmark-smoke.mjs` (PR-CI, `transfer-smoke · chromium`, артефакт `benchmark-report`):
   - лабораторные LCP / CLS / оценка INP и вес HTML-экспорта первого шаблона каждой из 13 ниш — телефон (медленный 4G, CPU ×4) и ПК;
   - WCAG 2.1 AA (axe-core 4.14, devDependency): эти сайты, стартовый экран, каталог, редактор и все 9 панелей;
