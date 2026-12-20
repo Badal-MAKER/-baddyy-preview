@@ -22,15 +22,16 @@ let browser;
 let server;
 try {
   const vite = await createViteServer({ server: { middlewareMode: true, ws: false, watch: null }, appType: 'custom' });
-  let bytes, update;
+  let bytes, update, secrets;
   try {
     await vite.ssrLoadModule('/src/catalogue/index.ts');
     const { blankTemplate, templateById } = await vite.ssrLoadModule('/src/core/index.ts');
     const { exportZip } = await vite.ssrLoadModule('/src/export/index.ts');
     const { verifyProjectExport } = await vite.ssrLoadModule('/src/export/archive-validation.js');
     const site = sprint ? templateById('sprint').build({ locales: ['en', 'ru'] }) : blankTemplate(['en', 'ru']);
-    const options = { badge: false, admin: target === 'php' };
-    bytes = exportZip(site, target, options).zip;
+    // The SPRINT flagship runs with its live /admin on both servers.
+    const options = { badge: false, admin: target === 'php' || sprint };
+    ({ zip: bytes, secrets } = exportZip(site, target, options));
     await verifyProjectExport(bytes, { target, update: false });
     const corrupt = bytes.slice();
     corrupt[0] = 0;
@@ -111,6 +112,47 @@ try {
     await verifyShop(client);
     assert.deepEqual(errors,[]);
     console.log(target+' SPRINT production shop and checkout verified');
+    if (target === 'next') {
+      // Flagship: a text edited in the live /admin is on the public site at once and after a restart (persistent data).
+      const token = secrets.find(secret => secret.label === '/admin setup token')?.value;
+      assert.ok(token);
+      const admin = await browser.newPage({locale:'en-US'});
+      assert.equal((await admin.goto(address + '/admin'))?.status(), 200);
+      await admin.locator('input[name="token"]').fill(token);
+      await admin.locator('input[name="login"]').fill('flagship-admin');
+      await admin.locator('input[name="password"]').fill('flagship-password-1');
+      await admin.locator('form button').click();
+      await admin.locator('input[name="token"]').waitFor({ state: 'detached' });
+      await admin.goto(address + '/admin?p=pages');
+      await admin.locator('form:has(input[name^="t|"])').waitFor();
+      const home = await (await fetch(address + '/')).text();
+      const fields = admin.locator('input[name^="t|"][name$="|en"]');
+      let field, before;
+      for (let i = 0; i < await fields.count() && !field; i++) {
+        const value = await fields.nth(i).inputValue();
+        if (/^[^<>&"']{4,80}$/.test(value) && home.includes(value)) [field, before] = [fields.nth(i), value];
+      }
+      assert.ok(field, 'an English text field of the home page shown on the site');
+      const marker = 'Flagship edit ' + Date.now().toString(36);
+      assert.ok(!home.includes(marker));
+      await field.fill(marker);
+      await Promise.all([admin.waitForURL(url => url.searchParams.get('ok') === '1'), admin.locator('form:has(input[name^="t|"]) button').last().click()]);
+      const shown = async () => (await (await fetch(address + '/')).text()).includes(marker);
+      assert.ok(await shown(), 'the /admin edit is visible on the site');
+      assert.ok((await readFile(join(cwd, 'data/content.json'), 'utf8')).includes(marker), 'saved to the persistent data directory');
+      assert.ok(!(await readFile(join(cwd, 'content/site.json'), 'utf8')).includes(marker), 'the shipped seed stays as exported');
+      await admin.close();
+      const restarted = once(server, 'exit');
+      server.kill();
+      await restarted;
+      await startServer();
+      assert.ok(await shown(), 'the /admin edit survives a restart');
+      // Every place that showed the old text now shows the edit (rendered HTML and the React payload alike).
+      const count = (text, part) => text.split(part).length - 1;
+      const after = await (await fetch(address + '/')).text();
+      assert.equal(count(after, before), count(home, before) - count(after, marker), 'the edit replaced the old text');
+      console.log(target + ' SPRINT flagship: /admin edit visible on the site and after a restart');
+    }
     await client.close();
   } else {
     for (const path of ['/', '/ru/', '/contact/']) {
