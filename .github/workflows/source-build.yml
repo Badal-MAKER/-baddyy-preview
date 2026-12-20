@@ -108,6 +108,18 @@ jobs:
       - run: node scripts/ai-safety-smoke.mjs ${{ matrix.browser }}
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+      # Этап 7.1: базовые замеры — лабораторные CWV и WCAG 2.1 AA сайтов по нишам, WCAG редактора, первая минута.
+      # Только Chromium: замедление сети и процессора задаётся через CDP.
+      - if: matrix.browser == 'chromium'
+        run: node scripts/benchmark-smoke.mjs .e2e/benchmark.json
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+      - if: always() && matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-report
+          path: .e2e/benchmark.json
+          if-no-files-found: ignore
       # Шаг 4: фото по требованию — главная без фото шаблонов и в бюджете, все шаблоны собираются с настоящими фото.
       - run: node scripts/lazy-photos-smoke.mjs ${{ matrix.browser }}
         env:
