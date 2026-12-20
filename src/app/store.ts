@@ -88,7 +88,7 @@ export function useApp<T>(sel: (s: AppState) => T): T {
   return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => sel(state), () => sel(state));
 }
 
-const KEY = { index: 'projects-index', project: (id: string) => `project-${id}`, snaps: (id: string) => `snapshots-${id}`, settings: 'settings', billing: 'billing-state', license: 'license-key' };
+const KEY = { index: 'projects-index', project: (id: string) => `project-${id}`, snaps: (id: string) => `snapshots-${id}`, settings: 'settings', billing: 'billing-state', license: 'license-key', netlify: (id: string) => `netlify-${id}` };
 
 export function toast(msg: string) {
   set({ toast: msg });
@@ -358,6 +358,8 @@ export async function deleteProject(id: string) {
     await platform.storage.remove(KEY.snaps(id));
     await writeIndex(state.projects.filter((p) => p.id !== id));
   }
+  // The remembered Netlify site link (Stage 4.2, no secrets) goes with the project; the Netlify site itself stays in the user's account.
+  await platform.storage.remove(KEY.netlify(id)).catch(() => undefined);
 }
 
 export async function duplicateProject(id: string) {
