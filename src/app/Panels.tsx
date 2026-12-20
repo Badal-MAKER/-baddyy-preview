@@ -14,7 +14,7 @@ import { exportZip, passportCopy, type ExportTarget } from '../export';
 import { exportDoctor, formFacts, sortDoctor, type DoctorItem } from '../catalogue/capabilities/export-doctor';
 import { checkSiteJSON, verifyProjectExport } from '../export/archive-validation.js';
 import { prepareProjectHTMLFile } from '../export/standalone-html.js';
-import { checkDomain, checkHttps, dnsPlan, HOSTING_TARGETS, isIPv4, publishGuide, verifyDnsPlan, type HostingId, type RecordStatus } from '../publish';
+import { checkDomain, checkHttps, dnsPlan, HOSTING_TARGETS, isIPv4, NETLIFY_KEY, NETLIFY_TOKEN_PAGE, netlifyDeployZip, netlifyErrorText, netlifyPublish, parseNetlifySite, publishGuide, verifyDnsPlan, type HostingId, type NetlifySite, type NetlifyState, type RecordStatus } from '../publish';
 import { autoFix, runQaCycle, audit, type CycleResult, type Report } from '../qa';
 import { responsiveCheck } from './Canvas';
 import { buildProjectTransfer } from './project-transfer';
@@ -581,7 +581,7 @@ export function ExportPanel() {
   const lang = useApp((s) => s.lang);
   const ent = useApp((s) => s.ent);
   const platform = useApp((s) => s.platform)!;
-  const [busy, setBusy] = useState<ExportTarget | 'project' | 'standalone' | null>(null);
+  const [busy, setBusy] = useState<ExportTarget | 'project' | 'standalone' | 'netlify' | null>(null);
   const [secrets, setSecrets] = useState<{ label: string; value: string }[]>([]);
   const [lastQa, setLastQa] = useState<Report | null>(null);
   const targets: { id: ExportTarget; feature: 'export.html' | 'export.php' | 'export.next'; title: string; desc: string }[] = [
@@ -599,37 +599,93 @@ export function ExportPanel() {
     for (const t of ['html', 'php', 'next'] as const) out[t] = sortDoctor(exportDoctor(site, t, auditOptionsFor(site, ent, t), facts));
     return out;
   }, [site, ent]);
+  /** The export check shared by the ZIP download and the one-click publish: plan, Export Doctor, QA, archive validation. */
+  async function checkedExport(id: ExportTarget, update: boolean, publish: boolean) {
+    const saved = await captureSavedExport();
+    let opts;
+    try { opts = exportOptionsFor(saved.site, getState().ent, id); } catch (e) {
+      if (e instanceof LimitError) { openPaywall(); toast(T(`Тариф позволяет языков: ${e.limit}. Удалите лишние языки или смените тариф.`, `Your plan allows ${e.limit} languages. Remove some or upgrade.`)); return null; }
+      if (e instanceof FeatureLockedError) { openPaywall(e.feature); return null; }
+      throw e;
+    }
+    const qa = audit(saved.site, id, opts);
+    setLastQa(qa);
+    const critical = exportDoctor(saved.site, id, opts).filter((d) => d.level === 'critical');
+    const qaReason = qa.errors > 0 ? [T(`QA нашёл ошибок: ${qa.errors} (рекомендуем сначала «Проверка» → Auto-Fix).`, `QA found ${qa.errors} errors (we recommend QA → Auto-Fix first).`)] : [];
+    if (publish && critical.length) {
+      // A live site must not mislead visitors: critical Export Doctor items block the one-click publish (the ZIP download only asks).
+      await workspaceDialog(`${critical.map((d) => T(d.ru, d.en)).join(' ')} ${T('Исправьте это перед публикацией.', 'Fix this before publishing.')}`, { notice: true });
+      return null;
+    }
+    // One confirmation for everything that would make the published site mislead or fail (Export Doctor + QA).
+    const reasons = [...critical.map((d) => T(d.ru, d.en)), ...qaReason];
+    if (reasons.length && !await workspaceDialog(`${reasons.join(' ')} ${publish ? T('Опубликовать всё равно?', 'Publish anyway?') : T('Экспортировать всё равно?', 'Export anyway?')}`)) return null;
+    const z = exportZip(saved.site, id, opts, { language: lang, qaErrors: qa.errors, update });
+    await verifyProjectExport(z.zip, { target: id, update });
+    await saved.verify();
+    return { saved, z };
+  }
   async function run(id: ExportTarget, feature: 'export.html' | 'export.php' | 'export.next', update = false) {
     if (withdrawn.length) { toast(T('Сначала замените материалы снятого шаблона (см. выше)', 'Replace the withdrawn template material first (see above)')); return; }
     if (!supported.includes(id)) { toast(T('Этот шаблон не поддерживает этот формат экспорта — выберите PHP или HTML.', 'This template does not support this export format — choose PHP or HTML.')); return; }
     if (busy || !requireFeature(feature)) return;
     setBusy(id);
     try {
-      const saved = await captureSavedExport();
-      let opts;
-      try { opts = exportOptionsFor(saved.site, getState().ent, id); } catch (e) {
-        if (e instanceof LimitError) { openPaywall(); toast(T(`Тариф позволяет языков: ${e.limit}. Удалите лишние языки или смените тариф.`, `Your plan allows ${e.limit} languages. Remove some or upgrade.`)); return; }
-        if (e instanceof FeatureLockedError) { openPaywall(e.feature); return; }
-        throw e;
-      }
-      const qa = audit(saved.site, id, opts);
-      setLastQa(qa);
-      // One confirmation for everything that would make the published site mislead or fail (Export Doctor + QA).
-      const critical = exportDoctor(saved.site, id, opts).filter((d) => d.level === 'critical');
-      const reasons = [
-        ...critical.map((d) => T(d.ru, d.en)),
-        ...(qa.errors > 0 ? [T(`QA нашёл ошибок: ${qa.errors} (рекомендуем сначала «Проверка» → Auto-Fix).`, `QA found ${qa.errors} errors (we recommend QA → Auto-Fix first).`)] : []),
-      ];
-      if (reasons.length && !await workspaceDialog(`${reasons.join(' ')} ${T('Экспортировать всё равно?', 'Export anyway?')}`)) return;
-      const z = exportZip(saved.site, id, opts, { language: lang, qaErrors: qa.errors, update });
-      await verifyProjectExport(z.zip, { target: id, update });
-      await saved.verify();
+      const checked = await checkedExport(id, update, false);
+      if (!checked) return;
+      const { saved, z } = checked;
       const r = await platform.saveFile(z.fileName, z.zip, 'application/zip');
       setSecrets(z.secrets);
       if (r.how !== 'cancelled' && getState().site === saved.site) await snapshotNow(`export-${id}`);
       toast(r.how === 'cancelled' ? T('Отменено', 'Cancelled') : r.how === 'share' ? T('ZIP передан в окно «Поделиться»', 'ZIP handed to the share sheet') : r.how === 'file' ? `${T('Сохранено', 'Saved')}: ${r.path}` : T('ZIP скачан', 'ZIP downloaded'));
     } catch (e) { toast((e as Error).message); } finally { setBusy(null); }
   }
+  // Stage 4.2: one-click static publish of the checked HTML export to the user's own Netlify account.
+  const [netlifySite, setNetlifySite] = useState<NetlifySite | null>(null);
+  const [netlifyToken, setNetlifyToken] = useState(''); // memory only: never stored, cleared after a successful publish
+  const [netlifyState, setNetlifyState] = useState<NetlifyState | 'error' | null>(null);
+  const [netlifyMessage, setNetlifyMessage] = useState('');
+  useEffect(() => {
+    let live = true;
+    void platform.storage.get(NETLIFY_KEY(site.id)).then((raw) => { if (live) setNetlifySite(parseNetlifySite(raw)); }, () => undefined);
+    return () => { live = false; };
+  }, [platform, site.id]);
+  async function publishNetlify() {
+    if (withdrawn.length) { toast(T('Сначала замените материалы снятого шаблона (см. выше)', 'Replace the withdrawn template material first (see above)')); return; }
+    if (busy || !netlifyToken.trim() || !requireFeature('export.html')) return;
+    setBusy('netlify');
+    setNetlifyMessage('');
+    setNetlifyState(null);
+    try {
+      const checked = await checkedExport('html', false, true);
+      if (!checked) return;
+      const { saved, z } = checked;
+      const projectId = saved.site.id;
+      const result = await netlifyPublish(netlifyDeployZip(z.files), netlifyToken, { http: platform.http, siteId: netlifySite?.siteId, onState: setNetlifyState });
+      const remembered: NetlifySite = { siteId: result.siteId, url: result.url, adminUrl: result.adminUrl };
+      await platform.storage.set(NETLIFY_KEY(projectId), JSON.stringify(remembered));
+      if (getState().site?.id === projectId) setNetlifySite(remembered);
+      setNetlifyToken('');
+      if (getState().site === saved.site) await snapshotNow('publish-netlify');
+      setNetlifyMessage(`${T('Сайт опубликован', 'Site published')}: ${result.url}`);
+    } catch (e) {
+      setNetlifyState('error');
+      setNetlifyMessage(e instanceof Error && e.name === 'NetlifyError' ? netlifyErrorText(e, lang === 'ru') : (e as Error).message);
+    } finally { setBusy(null); }
+  }
+  async function unlinkNetlify() {
+    await platform.storage.remove(NETLIFY_KEY(site.id));
+    setNetlifySite(null);
+    setNetlifyState(null);
+    setNetlifyMessage('');
+  }
+  const netlifyStateText: Record<NetlifyState, string> = {
+    checking: T('Проверяем сайт Netlify…', 'Checking the Netlify site…'),
+    'creating-site': T('Создаём сайт в вашем аккаунте Netlify…', 'Creating a site in your Netlify account…'),
+    uploading: T('Загружаем проверенный архив…', 'Uploading the checked archive…'),
+    processing: T('Netlify публикует сайт…', 'Netlify is publishing the site…'),
+    ready: T('Готово', 'Done'),
+  };
   async function saveStandaloneHTML() {
     if (busy || !requireFeature('export.html')) return;
     setBusy('standalone');
@@ -691,6 +747,24 @@ export function ExportPanel() {
         </div>
         {!ent.can('branding.remove') ? <p className="mt-3 text-[11px] text-slate-500">{T('Бесплатный тариф добавляет пометку «Built with Baddy site builder». Pro и выше — без пометки.', 'The free plan adds a "Built with Baddy site builder" badge. Pro and above remove it.')}</p> : null}
         {site.admin.enabled && !ent.can('admin') ? <p className="mt-1 text-[11px] text-amber-300">{T('/admin включится в экспорт после перехода на Pro.', '/admin is included once you are on Pro.')}</p> : null}
+      </Section>
+      <Section title={T('Публикация в один клик — Netlify', 'One-click publish — Netlify')}>
+        <div data-netlify-publish className="space-y-2 text-xs text-slate-300">
+          <p>{T('Публикует проверенный HTML-экспорт (те же проверки, что перед скачиванием ZIP) на вашем собственном аккаунте Netlify. Сайт принадлежит вам; условия и лимиты — по тарифу Netlify.', 'Publishes the checked HTML export (the same checks as before a ZIP download) to your own Netlify account. The site is yours; Netlify’s plan terms and limits apply.')}</p>
+          {netlifySite ? (
+            <p data-netlify-site>{T('Сайт проекта', 'Project site')}: <a className="text-indigo-300 underline" href={netlifySite.url} target="_blank" rel="noopener noreferrer">{netlifySite.url}</a> — {T('публикация обновит этот сайт.', 'publishing updates this site.')} <button type="button" className="underline" disabled={!!busy} onClick={unlinkNetlify}>{T('Отвязать', 'Unlink')}</button></p>
+          ) : null}
+          <Field label={T('Токен доступа Netlify', 'Netlify access token')} hint={T('Создайте личный токен в Netlify (User settings → Applications → Personal access tokens), лучше со сроком действия. Токен нужен только для этой публикации: мы не сохраняем его и не передаём никому, кроме Netlify. Пароль от Netlify не нужен.', 'Create a personal access token in Netlify (User settings → Applications → Personal access tokens), preferably with an expiry date. It is used only for this publish: we do not store it or send it anywhere but Netlify. Your Netlify password is never needed.')}>
+            {(id) => <Input id={id} type="password" autoComplete="off" spellCheck={false} value={netlifyToken} onChange={(e) => setNetlifyToken(e.target.value)} placeholder="nfp_…" />}
+          </Field>
+          <p><a className="text-indigo-300 underline" href={NETLIFY_TOKEN_PAGE} target="_blank" rel="noopener noreferrer">{T('Открыть страницу токенов Netlify', 'Open the Netlify token page')}</a></p>
+          <Button size="sm" disabled={!!busy || withdrawn.length > 0 || !supported.includes('html') || !netlifyToken.trim()} onClick={publishNetlify}>{busy === 'netlify' ? '…' : ent.can('export.html') ? (netlifySite ? T('Обновить сайт на Netlify', 'Update the site on Netlify') : T('Опубликовать на Netlify', 'Publish to Netlify')) : `🔒 ${T('Открыть', 'Unlock')}`}</Button>
+          <p role="status" aria-live="polite" data-netlify-status={netlifyState ?? ''} className={netlifyState === 'error' ? 'text-rose-300' : 'text-slate-300'}>
+            {netlifyState && netlifyState !== 'error' && netlifyState !== 'ready' ? netlifyStateText[netlifyState] : netlifyMessage}
+            {netlifyState === 'ready' && netlifySite ? <> — <a className="text-indigo-300 underline" href={netlifySite.url} target="_blank" rel="noopener noreferrer">{T('Открыть сайт', 'Open the site')}</a></> : null}
+          </p>
+          <p className="text-[11px] text-slate-500">{T('Cloudflare Pages: из браузера в один клик не поддерживается (API Cloudflare не принимает запросы со страниц сайтов). Скачайте HTML ZIP выше и загрузите его в панели Cloudflare: Workers & Pages → Create → Pages → Upload assets.', 'Cloudflare Pages: one click from the browser is not supported (the Cloudflare API does not accept requests from web pages). Download the HTML ZIP above and upload it in the Cloudflare dashboard: Workers & Pages → Create → Pages → Upload assets.')}</p>
+        </div>
       </Section>
       {lastQa ? <Section title="QA"><p className="text-sm">{lastQa.ready ? <Badge tone="green">✓ 0 {T('ошибок', 'errors')}</Badge> : <Badge tone="amber">{lastQa.errors} {T('ошибок — откройте «Проверка»', 'errors — open QA')}</Badge>}</p></Section> : null}
       {secrets.length ? (

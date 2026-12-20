@@ -96,6 +96,10 @@ jobs:
       - run: node scripts/business-data-smoke.mjs ${{ matrix.browser }}
         env:
           NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
+      # Этап 4.2: публикация в один клик на Netlify (API имитируется): проверенный HTML-экспорт, токен не сохраняется.
+      - run: node scripts/netlify-publish-smoke.mjs ${{ matrix.browser }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/.e2e/playwright/node_modules
       # Шаг 4: фото по требованию — главная без фото шаблонов и в бюджете, все шаблоны собираются с настоящими фото.
       - run: node scripts/lazy-photos-smoke.mjs ${{ matrix.browser }}
         env:
