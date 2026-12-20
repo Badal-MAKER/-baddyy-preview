@@ -8,7 +8,6 @@
  */
 import { renderDocument, type Site } from '../../core';
 import { allPages, type ExportTarget } from '../../export/files';
-import { UNIVERSAL_NEXT_IDS } from '../universal-next';
 
 export type DoctorLevel = 'critical' | 'warn' | 'info';
 
@@ -44,9 +43,19 @@ export const EXPORT_DELIVERY = {
   nextDynamic: { storage: 'single-process-disk', admin: 'next', email: 'none' },
 } as const;
 
-/** Templates whose Next.js export serves pages pre-rendered at export time (universal adapter), not live site.json. */
+/**
+ * Templates whose Next.js export serves pages pre-rendered at export time (`universal-next.ts`), not live site.json.
+ * A copy of UNIVERSAL_NEXT_IDS kept here so the editor does not load the template specs at start-up;
+ * tests/export-doctor.test.ts fails if the two lists differ.
+ */
+export const PRERENDERED_NEXT_IDS: ReadonlySet<string> = new Set([
+  'aether-peak', 'archive-objects', 'arcline', 'aura-skyline', 'aurelia-medical', 'azulejo-mar', 'botanical-alchemy',
+  'chroma-live', 'crumb-field', 'forma-atelier', 'forma-homes', 'koji', 'lumin-dental', 'medcore-tech', 'mono-volt',
+  'neo-labs', 'nova-pulse-landing', 'prism-flow', 'soiree-atelier', 'sola-quarter', 'solaris-riviera', 'solis-med',
+  'solstice-pulse', 'urbankey', 'valmont-palace', 'vector-b2b', 'vela-nila', 'vibe-cart',
+]);
 export const nextPagesOf = (templateId: string | undefined): 'react' | 'prerendered' =>
-  templateId && UNIVERSAL_NEXT_IDS.has(templateId) ? 'prerendered' : 'react';
+  templateId && PRERENDERED_NEXT_IDS.has(templateId) ? 'prerendered' : 'react';
 
 export interface FormFacts {
   /** Forms rendered as engine forms (`data-wb-form`, sent by site.js). */

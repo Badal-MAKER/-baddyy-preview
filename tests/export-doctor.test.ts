@@ -5,7 +5,8 @@ import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import { TEMPLATES, templateExports, type Site, type TemplateInfo } from '../src/core';
 import '../src/catalogue';
-import { exportDoctor, formFacts, nextPagesOf, type DoctorCode } from '../src/catalogue/capabilities/export-doctor';
+import { exportDoctor, formFacts, nextPagesOf, PRERENDERED_NEXT_IDS, type DoctorCode } from '../src/catalogue/capabilities/export-doctor';
+import { UNIVERSAL_NEXT_IDS } from '../src/catalogue/universal-next';
 import { describeTemplate } from '../src/catalogue/capabilities/manifest';
 import { exportSite, SITE_JS, type ExportOptions } from '../src/export';
 // @ts-expect-error -- plain ESM build script without type declarations
@@ -82,6 +83,10 @@ function engineSite(change: (s: Site) => void = () => {}): Site {
 }
 
 describe('Export Doctor — cases', () => {
+  it('the pre-rendered list equals UNIVERSAL_NEXT_IDS of the Next.js adapter', () => {
+    expect([...PRERENDERED_NEXT_IDS].sort()).toEqual([...UNIVERSAL_NEXT_IDS].sort());
+  });
+
   it('fixtures exist', () => {
     expect(engineTemplate && leadTemplate && universal).toBeTruthy();
   });
