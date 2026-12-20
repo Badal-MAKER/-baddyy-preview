@@ -2,7 +2,8 @@
 import * as React from 'react';
 import { useState } from 'react';
 import * as jsxRuntime from 'react/jsx-runtime';
-import { AiClient, AiError } from '../ai/client';
+import { AiError } from '../ai/client';
+import { openAi } from './ai-session';
 import { PLANS } from '../billing';
 import { blankTemplate, emptyCanvas, TEMPLATES, type TemplateInfo } from '../core';
 import { BaddyyCatalogue, useCatalogueRoute } from '../workspace/catalogue-view.js';
@@ -123,6 +124,7 @@ function AiBrief({ onClose }: { onClose: () => void }) {
   const [brief, setBrief] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [abort, setAbort] = useState<AbortController | null>(null);
   const T = (r: string, e: string) => (lang === 'ru' ? r : e);
   return (
     <Modal title={T('Сайт по описанию', 'Site from a description')} onClose={onClose}>
@@ -132,14 +134,18 @@ function AiBrief({ onClose }: { onClose: () => void }) {
       {error ? <p className="mb-3 rounded-lg bg-rose-500/10 p-3 text-sm text-rose-200" role="alert">{error}</p> : null}
       <div className="flex gap-2">
         <Button disabled={busy || brief.trim().length < 20 || !ai.model} onClick={async () => {
-          setBusy(true); setError('');
+          setError('');
+          const client = await openAi();
+          if (!client) return;
+          const ctrl = new AbortController();
+          setBusy(true); setAbort(ctrl);
           try {
             const { generateSiteFromBrief } = await import('../ai/tasks');
-            const site = await generateSiteFromBrief(new AiClient(ai, getState().platform!.http), brief, { locale: lang === 'ru' ? 'ru' : 'en', locales: lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'] });
-            if (await createProject(site)) onClose();
-          } catch (e) { setError(e instanceof AiError ? e.hint(lang) : (e as Error).message); } finally { setBusy(false); }
+            const site = await generateSiteFromBrief(client, brief, { locale: lang === 'ru' ? 'ru' : 'en', locales: lang === 'ru' ? ['ru', 'en'] : ['en', 'ru'], signal: ctrl.signal });
+            if (!ctrl.signal.aborted && await createProject(site)) onClose();
+          } catch (e) { setError(e instanceof AiError ? e.hint(lang) : (e as Error).message); } finally { setBusy(false); setAbort(null); }
         }}>{busy ? T('Генерация… (до пары минут)', 'Generating… (up to a couple of minutes)') : T('Создать сайт', 'Create site')}</Button>
-        <Button variant="ghost" onClick={onClose}>{T('Отмена', 'Cancel')}</Button>
+        <Button variant="ghost" data-ai-cancel={abort ? '' : undefined} onClick={() => { if (abort) abort.abort(); else onClose(); }}>{abort ? T('Остановить', 'Stop') : T('Отмена', 'Cancel')}</Button>
       </div>
       <p className={cls('mt-3 text-[11px] text-slate-500')}>{T('Результат всегда проверяется схемой site.json и Design Guardrails; недопустимые секции отбрасываются.', 'The result is always validated by the site.json schema and Design Guardrails; invalid sections are dropped.')}</p>
     </Modal>
