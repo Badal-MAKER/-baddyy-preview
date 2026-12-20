@@ -105,6 +105,105 @@ export async function netlifyPublish(zip: Uint8Array, rawToken: string, opts: Ne
   return { ...site, url: site.url || deploy.ssl_url || '', deployId: deploy.id, deployUrl: deploy.deploy_ssl_url || deploy.ssl_url || site.url };
 }
 
+// ---- Stage 7.3 — staging: a draft deploy to check first, then promote it; roll back to the version before. ----
+
+export interface NetlifyDraft extends NetlifySite {
+  deployId: string;
+  /** Private-looking but unlisted address of the draft (`<deploy>--<site>.netlify.app`); the live site is unchanged. */
+  previewUrl: string;
+}
+
+const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const bytesOf = (v: string | Uint8Array) => (typeof v === 'string' ? new TextEncoder().encode(v) : v);
+
+/** The public files of the checked HTML export with their SHA-1 (Netlify's file digest). */
+export async function netlifyDigest(files: FileMap): Promise<Map<string, { sha: string; body: Uint8Array }>> {
+  const out = new Map<string, { sha: string; body: Uint8Array }>();
+  for (const [path, v] of files) {
+    if (NOT_PUBLIC.has(path)) continue;
+    const body = bytesOf(v);
+    out.set(path, { sha: hex(await crypto.subtle.digest('SHA-1', body as BufferSource)), body });
+  }
+  if (!out.has('index.html')) throw new NetlifyError('no-index');
+  return out;
+}
+
+const filePath = (path: string) => '/' + path.split('/').map(encodeURIComponent).join('/');
+
+async function ensureSite(http: FetchLike, token: string, siteId: string | undefined, onState: (s: NetlifyState) => void): Promise<NetlifySite> {
+  if (siteId) {
+    onState('checking');
+    if (!/^[\w-]{1,64}$/.test(siteId)) throw new NetlifyError('site-missing');
+    return siteOf(await call<ApiSite>(http, token, `/sites/${siteId}`));
+  }
+  onState('creating-site');
+  return siteOf(await call<ApiSite>(http, token, '/sites', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }));
+}
+
+/**
+ * Upload the export as a Netlify draft deploy (file digest; only files Netlify does not already have are sent)
+ * and wait until the draft is ready. The live site keeps serving its current version.
+ */
+export async function netlifyStage(files: FileMap, rawToken: string, opts: NetlifyOptions): Promise<NetlifyDraft> {
+  const token = cleanToken(rawToken);
+  const { http, onState = () => undefined, pollMs = 2000, timeoutMs = 180_000, sleep = wait } = opts;
+  const digest = await netlifyDigest(files);
+  const site = await ensureSite(http, token, opts.siteId, onState);
+  onState('uploading');
+  const manifest = Object.fromEntries([...digest].map(([path, f]) => ['/' + path, f.sha])); // keys as paths; the upload URL is encoded
+  let deploy = await call<ApiDeploy & { required?: string[] }>(http, token, `/sites/${site.siteId}/deploys`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files: manifest, draft: true }) });
+  if (!/^[\w-]{1,64}$/.test(deploy.id)) throw new NetlifyError('server');
+  const required = new Set(deploy.required ?? []);
+  for (const [path, f] of digest) {
+    if (!required.delete(f.sha)) continue; // one upload per distinct content
+    await call<unknown>(http, token, `/deploys/${deploy.id}/files${filePath(path)}`, { method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' }, body: f.body as BodyInit });
+  }
+  if (required.size) throw new NetlifyError('deploy-failed', undefined, 'Netlify asked for files that are not in the export');
+  onState('processing');
+  for (let waited = 0; ; waited += pollMs) {
+    deploy = await call<ApiDeploy>(http, token, `/sites/${site.siteId}/deploys/${deploy.id}`);
+    if (deploy.state === 'ready') break;
+    if (deploy.state === 'error') throw new NetlifyError('deploy-failed', undefined, deploy.error_message?.slice(0, 300));
+    if (waited >= timeoutMs) throw new NetlifyError('timeout');
+    await sleep(pollMs);
+  }
+  onState('ready');
+  return { ...site, deployId: deploy.id, previewUrl: deploy.deploy_ssl_url || '' };
+}
+
+/**
+ * Make a ready deploy (a draft, or an earlier live version) the live site. Returns the deploy that was live before,
+ * so the change can be rolled back with the same call.
+ */
+export async function netlifyPromote(rawToken: string, siteId: string, deployId: string, opts: Pick<NetlifyOptions, 'http'>): Promise<{ site: NetlifySite; previousDeployId: string | null }> {
+  const token = cleanToken(rawToken);
+  if (!/^[\w-]{1,64}$/.test(siteId)) throw new NetlifyError('site-missing');
+  if (!/^[\w-]{1,64}$/.test(deployId)) throw new NetlifyError('deploy-failed');
+  const before = await call<ApiSite & { published_deploy?: { id?: string } }>(opts.http, token, `/sites/${siteId}`);
+  const previous = before.published_deploy?.id;
+  await call<unknown>(opts.http, token, `/sites/${siteId}/deploys/${deployId}/restore`, { method: 'POST' });
+  return { site: siteOf(before), previousDeployId: previous && previous !== deployId && /^[\w-]{1,64}$/.test(previous) ? previous : null };
+}
+
+/** Remembered staging state of a project (no secrets): the draft waiting for review and the version to roll back to. */
+export const NETLIFY_STAGE_KEY = (projectId: string) => `netlify-stage-${projectId}`;
+export interface NetlifyStageMemo { siteId: string; draft?: { deployId: string; previewUrl: string; at: number }; previous?: { deployId: string; at: number } }
+
+export function parseStageMemo(raw: string | null): NetlifyStageMemo | null {
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(raw) as Partial<NetlifyStageMemo>;
+    const id = (x: unknown): x is string => typeof x === 'string' && /^[\w-]{1,64}$/.test(x);
+    if (!id(v.siteId)) return null;
+    const memo: NetlifyStageMemo = { siteId: v.siteId };
+    const d = v.draft;
+    if (d && id(d.deployId) && typeof d.previewUrl === 'string' && /^https:\/\//.test(d.previewUrl) && Number.isFinite(d.at)) memo.draft = { deployId: d.deployId, previewUrl: d.previewUrl, at: d.at };
+    const p = v.previous;
+    if (p && id(p.deployId) && Number.isFinite(p.at)) memo.previous = { deployId: p.deployId, at: p.at };
+    return memo;
+  } catch { return null; }
+}
+
 /** Plain-language EN/RU message for every failure; never contains the token. */
 export function netlifyErrorText(e: unknown, ru: boolean): string {
   const code = e instanceof NetlifyError ? e.code : 'network';
