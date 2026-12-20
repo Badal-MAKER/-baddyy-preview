@@ -39,8 +39,8 @@ export interface DoctorOptions {
 export const EXPORT_DELIVERY = {
   html: { storage: 'static-edge', admin: 'none', email: 'endpoint-or-mailto' },
   php: { storage: 'php-sqlite', admin: 'php', email: 'php-mail' },
-  nextStatic: { storage: 'single-process-disk', admin: 'none', email: 'none' },
-  nextDynamic: { storage: 'single-process-disk', admin: 'next', email: 'none' },
+  nextStatic: { storage: 'single-process-disk', admin: 'none', email: 'resend-env' },
+  nextDynamic: { storage: 'single-process-disk', admin: 'next', email: 'resend-env' },
 } as const;
 
 /**
@@ -166,8 +166,8 @@ export function exportDoctor(site: Site, target: ExportTarget, opts: DoctorOptio
     `Requests are saved to data/leads.json, but this export has no /admin to read them. ${adminTip.en}`,
     `Заявки сохраняются в data/leads.json, но в этом экспорте нет /admin, чтобы их читать. ${adminTip.ru}`);
   if (notify.length) add('next.mail', 'warn', notify,
-    `The Next.js export sends no e-mail: for form ${list(notify)} /admin will show the e-mail as "Not delivered" (the request itself is saved). Use Telegram or a webhook (/admin → Integrations & analytics) or the PHP export.`,
-    `Next.js-экспорт не отправляет письма: по форме ${list(notify)} /admin покажет email как «Не доставлено» (сама заявка сохранится). Подключите Telegram или webhook (/admin → «Интеграции и аналитика») или выберите PHP-экспорт.`);
+    `The Next.js export sends e-mail only through Resend: for form ${list(notify)} set RESEND_API_KEY and RESEND_FROM (an address on a domain verified in Resend) in the server environment. Without them /admin shows the e-mail as "Not delivered" (the request itself is saved) and "Retry sending" works once they are set. Telegram or a webhook (/admin → Integrations & analytics) need no mail service.`,
+    `Next.js-экспорт отправляет письма только через Resend: для формы ${list(notify)} задайте на сервере переменные окружения RESEND_API_KEY и RESEND_FROM (адрес на домене, подтверждённом в Resend). Без них /admin покажет email как «Не доставлено» (сама заявка сохранится), а «Повторить отправку» сработает, когда переменные заданы. Telegram или webhook (/admin → «Интеграции и аналитика») работают без почтового сервиса.`);
   if (opts.admin && nextPagesOf(site.meta.templateId) === 'prerendered') add('next.prerendered', 'warn', [],
     'This template is exported as ready-made pages: /admin cannot change their texts or SEO — edit them in the editor and export again. Requests, users and backups in /admin work.',
     'Этот шаблон экспортируется готовыми страницами: /admin не меняет их тексты и SEO — правьте в редакторе и экспортируйте заново. Заявки, пользователи и резервные копии в /admin работают.');

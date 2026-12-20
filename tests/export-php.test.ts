@@ -335,7 +335,7 @@ describe.runIf(hasPhp)('PHP export: lead contract v1 — retry key and notificat
     expect(leads).toMatch(/Notification not delivered for \d+ request\(s\)/);
     expect(leads).toContain('<th>Notification</th>');
     expect(leads).toContain('>Sent</td>');
-    expect(leads).toContain('>Not delivered</td>');
+    expect(leads).toMatch(/>Not delivered<br><form method="post" action="\?p=lead_retry"/);
     expect(leads).not.toContain('{&quot;crew&quot;:4}');
     const failedOnly = (await req('/admin/?p=leads&notify=failed')).text;
     expect(failedOnly).toContain('mail-fails');
@@ -346,5 +346,38 @@ describe.runIf(hasPhp)('PHP export: lead contract v1 — retry key and notificat
     expect(head.trim().endsWith('_raw')).toBe(true);
     expect(csv).toMatch(/,failed,[^\n]*mail-fails/);
     expect(csv).toMatch(/,ok,[^\n]*mail-works/);
+  });
+
+  it('"Retry sending" re-sends only what was not delivered, honestly reports the result and is logged', async () => {
+    writeFileSync(mailExit, '1');
+    expect((await send({ _key: 'retry-mail-01', notes: 'retry-me' })).status).toBe(200);
+    const page = (await req('/admin/?p=leads')).text;
+    const row = (note: string, html: string) => html.split('<tr>').find((r) => r.includes(note)) ?? '';
+    const idOf = (note: string, html: string) => /name="id" value="([a-f0-9]+)"/.exec(row(note, html))![1]!;
+    const id = idOf('retry-me', page);
+    const csrf = /name="_csrf" value="([a-f0-9]+)"/.exec(page)![1]!;
+    expect(row('retry-me', page)).toContain('data-notify-retry');
+    expect(row('mail-works', page)).not.toContain('data-notify-retry');
+    // Without the CSRF token: refused.
+    expect((await req('/admin/?p=lead_retry', { id })).status).toBe(403);
+    // Mail server still failing: honestly "still not delivered", the retry button stays.
+    expect((await req('/admin/?p=lead_retry', { _csrf: csrf, id })).status).toBe(303);
+    let after = (await req('/admin/?p=leads')).text;
+    expect(after).toContain('Notification still not delivered.');
+    expect(row('retry-me', after)).toContain('data-notify-retry');
+    // Mail server fixed: delivered, no button any more.
+    writeFileSync(mailExit, '0');
+    expect((await req('/admin/?p=lead_retry', { _csrf: csrf, id })).status).toBe(303);
+    after = (await req('/admin/?p=leads')).text;
+    expect(after).toContain('Notification sent again: delivered.');
+    expect(row('retry-me', after)).toContain('>Sent<');
+    expect(row('retry-me', after)).not.toContain('data-notify-retry');
+    // A delivered lead is never sent twice.
+    expect((await req('/admin/?p=lead_retry', { _csrf: csrf, id })).status).toBe(303);
+    expect((await req('/admin/?p=leads')).text).toContain('Nothing to retry for this request.');
+    expect((await req('/admin/?p=lead_retry', { _csrf: csrf, id: 'no-such-lead' })).status).toBe(303);
+    expect((await req('/admin/?p=leads')).text).toContain('Nothing to retry for this request.');
+    expect((await req('/admin/?p=log')).text).toContain('lead notify retry');
+    expect((await req('/admin/?p=leads_csv')).text).toMatch(/,ok,[^\n]*retry-me/);
   });
 });

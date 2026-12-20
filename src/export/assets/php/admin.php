@@ -23,6 +23,8 @@ $I18N = [
   'ru' => ['dashboard' => 'Обзор', 'pages' => 'Тексты', 'collections' => 'Контент', 'seo' => 'SEO', 'leads' => 'Заявки', 'orders' => 'Заказы', 'integrations' => 'Интеграции и аналитика', 'users' => 'Пользователи', 'backups' => 'Бэкапы', 'log' => 'Журнал изменений', 'logout' => 'Выйти', 'save' => 'Сохранить', 'login' => 'Войти', 'password' => 'Пароль', 'user' => 'Логин', 'saved' => 'Сохранено. Резервная копия создана автоматически.', 'new' => 'Создать', 'delete' => 'Удалить', 'edit' => 'Изменить', 'draft' => 'Черновик', 'published' => 'Опубликовано', 'export_csv' => 'Выгрузить CSV', 'status' => 'Статус', 'restore' => 'Восстановить', 'create_backup' => 'Создать бэкап', 'role' => 'Роль', 'categories' => 'Рубрики'],
 ];
 // Lead contract v1: notification delivery status.
+$I18N['en'] += ['notify_retry' => 'Retry sending', 'notify_retry_ok' => 'Notification sent again: delivered.', 'notify_retry_failed' => 'Notification still not delivered. Check Integrations and the form e-mail, then retry.', 'notify_retry_none' => 'Nothing to retry for this request.', 'notify_retry_rate' => 'Too many retries. Try again in an hour.'];
+$I18N['ru'] += ['notify_retry' => 'Повторить отправку', 'notify_retry_ok' => 'Уведомление отправлено повторно: доставлено.', 'notify_retry_failed' => 'Уведомление снова не доставлено. Проверьте «Интеграции» и почту формы и повторите.', 'notify_retry_none' => 'По этой заявке повторять нечего.', 'notify_retry_rate' => 'Слишком много повторов. Попробуйте через час.'];
 $I18N['en'] += ['notify' => 'Notification', 'notify_ok' => 'Sent', 'notify_failed' => 'Not delivered', 'notify_off' => 'Not set up', 'notify_banner' => 'Notification not delivered for %d request(s). The requests are saved here; check Integrations and the form e-mail.'];
 $I18N['ru'] += ['notify' => 'Уведомление', 'notify_ok' => 'Отправлено', 'notify_failed' => 'Не доставлено', 'notify_off' => 'Не настроено', 'notify_banner' => 'Уведомление не доставлено по заявкам: %d. Заявки сохранены здесь; проверьте «Интеграции» и почту формы.'];
 function tr(string $k): string { global $I18N, $L; return $I18N[$L][$k] ?? $I18N['en'][$k] ?? $k; }
@@ -177,6 +179,18 @@ if ($user && $method === 'POST') {
       redirect('p=collections&c=' . rawurlencode(post('collection')));
     case 'lead_status':
       if (isset($STATUSES[post('status')])) write('lead status', function () { wb_store()->setLeadStatus(post('id'), post('status')); $_POST['_detail'] = post('id') . ' → ' . post('status'); });
+      redirect('p=leads');
+    case 'lead_retry':
+      // Only channels marked "Not delivered" are sent again; rate-limited per user; backup + change log via write().
+      if (!wb_store()->hit('retry:' . ($user['login'] ?? '?'), 3600, 30)) { $_SESSION['flash'] = tr('notify_retry_rate'); redirect('p=leads'); }
+      $retryLead = null;
+      foreach (wb_store()->leads() as $l) if ($l['id'] === post('id')) $retryLead = $l;
+      $retryForm = null;
+      if ($retryLead) foreach ((wb_json('forms.json') ?? []) as $f) if ($f['id'] === $retryLead['form']) $retryForm = $f;
+      $retried = $retryLead ? wb_retry_lead_notify($retryLead, $retryForm) : null;
+      if ($retried === null) { $_SESSION['flash'] = tr('notify_retry_none'); redirect('p=leads'); }
+      write('lead notify retry', function () use ($retryLead, $retried) { wb_store()->setLeadNotify($retryLead['id'], $retried); $_POST['_detail'] = $retryLead['id'] . ' → ' . json_encode($retried); });
+      $_SESSION['flash'] = tr(wb_notify_summary($retried) === 'failed' ? 'notify_retry_failed' : 'notify_retry_ok');
       redirect('p=leads');
     case 'lead_delete':
       if ($isAdmin) write('lead delete', function () { wb_store()->deleteLead(post('id')); $_POST['_detail'] = post('id'); });
@@ -430,7 +444,8 @@ switch ($page) {
       echo '<tr><td>' . wb_e(substr($l['createdAt'], 0, 16)) . '</td><td>' . wb_e($l['form']) . '</td><td>';
       foreach ($l['data'] as $k => $v) if (!str_starts_with((string)$k, '_')) echo '<div><span class="muted">' . wb_e($formLabels[$l['form']][$k] ?? $k) . ':</span> ' . nl2br(wb_e($v), false) . '</div>';
       $channels = implode(', ', array_map(fn($c, $v) => $c . ': ' . tr('notify_' . $v), array_keys($l['notify'] ?? []), $l['notify'] ?? []));
-      $notifyCell = '<td title="' . wb_e($channels) . '">' . ($summary === '' ? '—' : wb_e(tr('notify_' . $summary))) . '</td>';
+      $retry = $summary === 'failed' ? '<form method="post" action="?p=lead_retry" class="inline">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><button style="margin:0" data-notify-retry>' . tr('notify_retry') . '</button></form>' : '';
+      $notifyCell = '<td title="' . wb_e($channels) . '">' . ($summary === '' ? '—' : wb_e(tr('notify_' . $summary))) . ($retry !== '' ? '<br>' . $retry : '') . '</td>';
       echo '</td><td><form method="post" action="?p=lead_status" class="inline">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><select name="status" aria-label="' . tr('status') . '" onchange="this.form.submit()">';
       foreach ($STATUSES as $k => $_) echo '<option value="' . $k . '"' . (($l['status'] ?? 'new') === $k ? ' selected' : '') . '>' . wb_e($statusLabel($k)) . '</option>';
       echo '</select></form></td>' . $notifyCell . '<td>' . ($isAdmin ? '<form method="post" action="?p=lead_delete" class="inline" data-confirm="Delete?">' . csrf_field() . '<input type="hidden" name="id" value="' . wb_e($l['id']) . '"><button class="danger" style="margin:0">' . tr('delete') . '</button></form>' : '') . '</td></tr>';

@@ -738,8 +738,9 @@ function wb_is_safe_webhook_url(string $url): bool {
   return true;
 }
 
-/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel. */
-function wb_forward_lead(string $form, array $data): array {
+/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel.
+ *  $channels limits the attempt (a retry sends only what failed); $createdAt keeps the lead's own time on a retry. */
+function wb_forward_lead(string $form, array $data, array $channels = ['telegram', 'webhook'], string $createdAt = ''): array {
   $i = wb_integrations();
   $res = ['telegram' => 'off', 'webhook' => 'off'];
   $data = array_filter($data, fn($k) => !str_starts_with((string)$k, '_'), ARRAY_FILTER_USE_KEY);
@@ -760,21 +761,21 @@ function wb_forward_lead(string $form, array $data): array {
     return (bool)preg_match('#^HTTP/\S+\s+2\d\d\b#', $http_response_header[0]);
   };
   if ($i['telegramToken'] !== '' || $i['telegramChat'] !== '') $res['telegram'] = 'failed';
-  if ($i['telegramToken'] !== '' && $i['telegramChat'] !== '' && preg_match('/^\d+:[\w-]{20,}$/', $i['telegramToken'])) {
+  if (in_array('telegram', $channels, true) && $i['telegramToken'] !== '' && $i['telegramChat'] !== '' && preg_match('/^\d+:[\w-]{20,}$/', $i['telegramToken'])) {
     $res['telegram'] = $post('https://api.telegram.org/bot' . $i['telegramToken'] . '/sendMessage', http_build_query(['chat_id' => $i['telegramChat'], 'text' => mb_substr($text, 0, 4000)]), 'application/x-www-form-urlencoded') ? 'ok' : 'failed';
   }
   if ($i['webhookUrl'] !== '') $res['webhook'] = 'failed';
-  if (preg_match('~^https://\S+$~', $i['webhookUrl']) && wb_is_safe_webhook_url($i['webhookUrl'])) {
-    $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json') ? 'ok' : 'failed';
+  if (in_array('webhook', $channels, true) && preg_match('~^https://\S+$~', $i['webhookUrl']) && wb_is_safe_webhook_url($i['webhookUrl'])) {
+    $res['webhook'] = $post($i['webhookUrl'], json_encode(['site' => wb_config('name'), 'form' => $form, 'data' => $data, 'createdAt' => $createdAt !== '' ? $createdAt : gmdate('c')], JSON_UNESCAPED_UNICODE), 'application/json') ? 'ok' : 'failed';
   }
-  return $res;
+  return array_intersect_key($res, array_flip($channels));
 }
 
 /** Notify the owner about a stored lead: e-mail (form notifyEmail) + Telegram/webhook. Returns the status per channel. */
-function wb_notify_lead(array $form, array $data): array {
+function wb_notify_lead(array $form, array $data, array $channels = ['email', 'telegram', 'webhook'], string $createdAt = ''): array {
   $email = 'off';
   $to = (string)($form['notifyEmail'] ?? '');
-  if ($to !== '') {
+  if ($to !== '' && in_array('email', $channels, true)) {
     $email = 'failed';
     if (filter_var($to, FILTER_VALIDATE_EMAIL) && function_exists('mail')) {
       $labels = wb_form_labels($form);
@@ -785,7 +786,19 @@ function wb_notify_lead(array $form, array $data): array {
       if (mail($to, '=?UTF-8?B?' . base64_encode('New request: ' . wb_config('name')) . '?=', implode("\n", $lines), 'From: noreply@' . $host . "\r\nContent-Type: text/plain; charset=UTF-8")) $email = 'ok';
     }
   }
-  return ['email' => $email] + wb_forward_lead((string)$form['id'], $data);
+  $out = in_array('email', $channels, true) ? ['email' => $email] : [];
+  return $out + wb_forward_lead((string)$form['id'], $data, array_values(array_intersect(['telegram', 'webhook'], $channels)), $createdAt);
+}
+
+/** Retry the owner notification of a stored lead: only the channels that failed are sent again; delivered ones stay as
+ *  they are, so nobody gets a message twice. Returns the new status per channel (null: nothing to retry). */
+function wb_retry_lead_notify(array $lead, ?array $form): ?array {
+  $prev = is_array($lead['notify'] ?? null) ? $lead['notify'] : [];
+  $failed = array_keys(array_filter($prev, fn($v) => $v === 'failed'));
+  if (!$failed || !$form) return null;
+  try { $again = wb_notify_lead($form, $lead['data'] ?? [], $failed, (string)($lead['createdAt'] ?? '')); }
+  catch (Throwable $e) { $again = array_fill_keys($failed, 'failed'); }
+  return array_replace($prev, array_intersect_key($again, array_flip($failed)));
 }
 
 /** Overall notification state: '' (unknown, older leads) | 'off' | 'failed' | 'ok'. */
