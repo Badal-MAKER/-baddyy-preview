@@ -10,8 +10,8 @@ const CASES: AdapterCase[] = [
       php: '33:6c10ca041977ebc38e9e319c521693c0166fc3d5085cbe9ba0e4e199345bf20c',
       next: '56:6a8a4ee61c466f8d3598916e1e8cd0e8870d5a04ff358dbc9d4c9be282cc7983',
     },
-    // The only photo of the static markup (hero-canvas) is also set by the page script (ASSETS.hero): no fixed slot (Stage 3.2c).
-    photos: [],
+    // The hero photo of the static markup is a fixed slot: the page script only lists its URL (ASSETS.hero) and never sets it.
+    photos: ['hero-canvas'],
     pages: ['home', 'catalog', 'about', 'contact', 'product'],
     textKey: 'nav_catalog',
     langButton: '[data-pf-lang="ru"]',
