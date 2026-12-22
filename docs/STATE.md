@@ -525,3 +525,8 @@ HANDOVER §3 п. 6: «AI Assistant: независимые провайдеры,
 - Исправление: `hero-canvas` добавлен в `photos` `src/catalogue/main-port/prism-flow/kit.json` (фиксированный слот, как `hero-visual` у Nova Pulse); тест `tests/main-port-adapter-prism-forma.test.ts` ожидает этот слот. `src/core/*` и golden — zero diff; дайджесты нетронутых экспортов не изменились.
 - Проверено: `npx vitest run` — 108 файлов, 4282 теста зелёные; в собранном редакторе (Гибкая настройка) нажатие на фото открывает «Свойства → Фото → Hero canvas» с «Заменить фото», тоста нет.
 - Замечено, не входит в эту задачу: в панели «Фото» у шаблонов main-port превью исходного фото пустое (путь `/assets/img/<id>-<slot>.webp` не существует; так же у Nova Pulse) — отдельная задача.
+
+## Зависимости: `plist` 5.2.2 (2026-12-22, ветка `fix/audit-plist`)
+- `npm audit` стал показывать 5 high (новая запись GHSA-rwwr-mcmf-whxp: рекурсия в разборе binary plist): `plist` 3.1.1 ← `@capacitor/cli` → `native-run`, `xcode` → `simple-plist`. Это только dev-зависимость мобильной сборки; `npm audit --omit=dev` — 0, сайт и экспорт не затронуты.
+- Исправление: `overrides.plist: ^5.2.2` (npm предлагал понизить Capacitor до 0.0.113). Проверено: `npm audit` — 0; `cap --version`, `simple-plist`, `xcode`, `native-run`, `parse`/`build` работают на Node 22. Сборка iOS/Android на настоящих SDK не запускалась.
+- Откат: `git revert -m 1 <merge-commit>` отдельным PR.
