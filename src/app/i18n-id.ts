@@ -971,4 +971,8 @@ export const UI_ID: Readonly<Record<string, string>> = {
   'Selectable cards': 'Kartu yang dapat dipilih',
   'Shop: catalogue, set builder, cart': 'Toko: katalog, perakit set, keranjang',
   'Columns & blocks': 'Kolom & blok',
+  'The last change could not be shown': 'Perubahan terakhir tidak dapat ditampilkan',
+  'The project is still here. Undo the last change and the editor opens again.': 'Proyek masih ada. Urungkan perubahan terakhir dan editor akan terbuka lagi.',
+  'Undo the change': 'Urungkan perubahan',
+  'Download a copy of the project': 'Unduh salinan proyek',
 };

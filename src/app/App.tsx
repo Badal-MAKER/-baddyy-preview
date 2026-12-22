@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { LicenseScreen } from './License';
 import { Paywall } from './Paywall';
 import { Projects } from './Projects';
 import { pageDoc } from './TemplatePreview';
 import { pick } from './i18n';
-import { boot, closeProject, downloadRecoveryCopy, readOnlyProject, useApp } from './store';
+import { Button } from './ui';
+import { boot, closeProject, downloadRecoveryCopy, getState, readOnlyProject, undo, useApp } from './store';
 
 const Editor = lazy(async () => ({ default: (await import('./Editor')).Editor }));
 
@@ -37,12 +38,29 @@ export function App() {
   }
   return (
     <>
-      {screen === 'editor' ? (readOnly ? <ReadOnlyProject /> : <Suspense><Editor /></Suspense>) : <Projects />}
+      {screen === 'editor' ? (readOnly ? <ReadOnlyProject /> : <EditorGuard><Suspense><Editor /></Suspense></EditorGuard>) : <Projects />}
       <Paywall />
       <LicenseScreen />
       {toast ? <div className="fixed bottom-20 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-slate-800 px-4 py-3 text-sm text-white shadow-2xl ring-1 ring-slate-700 md:bottom-6" role="status">{toast}</div> : null}
     </>
   );
+}
+
+/** An error while drawing the project must not leave a white page: the last change can be undone or the project closed. */
+class EditorGuard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  override render() {
+    if (!this.state.failed) return this.props.children;
+    const T = (ru: string, en: string) => pick(getState().lang, ru, en);
+    return <div role="alert" className="mx-auto flex min-h-[60dvh] max-w-md flex-col justify-center gap-3 p-6 text-slate-200">
+      <h1 className="text-lg font-semibold">{T('Не удалось показать последнее изменение', 'The last change could not be shown')}</h1>
+      <p className="text-sm">{T('Проект на месте. Отмените последнее изменение, и редактор откроется снова.', 'The project is still here. Undo the last change and the editor opens again.')}</p>
+      <Button onClick={() => { undo(); this.setState({ failed: false }); }}>{T('Отменить изменение', 'Undo the change')}</Button>
+      <Button variant="secondary" onClick={() => void downloadRecoveryCopy()}>{T('Скачать копию проекта', 'Download a copy of the project')}</Button>
+      <Button variant="secondary" onClick={() => void closeProject()}>{T('К проектам', 'Back to projects')}</Button>
+    </div>;
+  }
 }
 
 function ReadOnlyProject() {

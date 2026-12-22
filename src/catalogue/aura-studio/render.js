@@ -8,9 +8,16 @@ export function makeAuraRenderer(h, raw, styles, script, spec, rate, avgCheck, m
     const p = section.props || {};
     const site = ctx.site;
     // Редактируемый узел: data-wb-field в студии + локализованный текст.
+    // Текст, изменённый владельцем; если его нет — текст шаблона.
+    const own = (path, shown) => {
+      if (shown && typeof shown === 'object') return shown; // already the owner's prop, with all its languages
+      const value = path.split('.').reduce((at, key) => at?.[key], p)?.[ctx.locale];
+      return typeof value === 'string' ? value : shown;
+    };
     const node = (tag, path, pair, attrs = {}, ...children) =>
-      h(tag, { ...ctx.field(section, path), ...attrs }, ctx.text(section, path, t(pair)), ...children);
-    const pairOr = (key, fallback) => (p[key] !== undefined ? p[key] : fallback);
+      h(tag, { ...ctx.field(section, path), ...attrs }, ctx.text(section, path, own(path, t(pair))), ...children);
+    // A heading that holds only its eyebrow ({ eyebrow }) has no text of its own: the template's text stays.
+    const pairOr = (key, fallback) => (p[key] !== undefined && (typeof p[key] !== 'object' || Array.isArray(p[key]) || Object.values(p[key]).some((v) => typeof v === 'string')) ? p[key] : fallback);
 
     const group = (id) =>
       (site.collections.find((c) => c.id === id)?.items || [])

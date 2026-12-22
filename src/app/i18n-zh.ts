@@ -971,4 +971,8 @@ export const UI_ZH: Readonly<Record<string, string>> = {
   'Selectable cards': '可选卡片',
   'Shop: catalogue, set builder, cart': '商店：目录、套装组合、购物车',
   'Columns & blocks': '列和块',
+  'The last change could not be shown': '无法显示最近一次更改',
+  'The project is still here. Undo the last change and the editor opens again.': '项目仍然保留。撤销最近一次更改后，编辑器会重新打开。',
+  'Undo the change': '撤销更改',
+  'Download a copy of the project': '下载项目副本',
 };
