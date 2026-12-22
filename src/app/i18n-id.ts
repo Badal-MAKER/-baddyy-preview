@@ -34,6 +34,8 @@ export const UI_ID: Readonly<Record<string, string>> = {
   'Move this item one place later': 'Pindahkan item ini satu posisi lebih akhir',
   'Open page': 'Buka halaman',
   'Go and edit the page this link leads to': 'Buka dan edit halaman tujuan tautan ini',
+  'This text is part of the template and is not edited here. The texts and photos you can change are in Properties.': 'Teks ini bagian dari templat dan tidak diedit di sini. Teks dan foto yang dapat Anda ubah ada di Properti.',
+  'This is the current photo. Use Crop to choose the part to show.': 'Ini foto saat ini. Gunakan Pangkas untuk memilih bagian yang ditampilkan.',
   'This photo is part of the template design and is not edited here. The section’s text and other photos are in Properties.': 'Foto ini bagian dari desain templat dan tidak diedit di sini. Teks dan foto lain bagian ini ada di Properti.',
   'This link does not lead to a page of the site; it opens on the published site.': 'Tautan ini tidak mengarah ke halaman situs; tautan akan terbuka di situs yang dipublikasikan.',
   'Opened page “{}”. Go back from the Pages list.': 'Halaman “{}” dibuka. Kembali melalui daftar Halaman.',

@@ -312,12 +312,20 @@ if (flags.includes('--data-keys')) {
   const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const word = (v) => new RegExp(`(?<![\\p{L}\\p{N}])${reEsc(norm(v))}(?![\\p{L}\\p{N}])`, 'u');
   const seen = { en: new Map(), ru: new Map() };
+  const seenParts = { en: new Map(), ru: new Map() };
   const home = { en: [], ru: [] };
   const routeLabels = { en: new Map(), ru: new Map() };
   const dataRoutes = [];
   for (const lang of ['en', 'ru']) {
     const doc = run[lang].document;
     const collect = (r) => { for (const { el, text } of leaves(doc)) { if (el.closest('[data-lang],[data-lang-to],[data-action="language"],[data-action="lang"]')) continue; if (!seen[lang].has(text)) seen[lang].set(text, r); if (r === 'home') home[lang].push(text); } };
+    // `data:L/…` parts (see langCallBlock) also live beside other elements («Objects with<br><em>…») and in placeholders
+    const collectParts = (r) => {
+      const add = (v) => { const t = norm(v ?? ''); if (t && !seenParts[lang].has(t)) seenParts[lang].set(t, r); };
+      const walker = doc.createTreeWalker(doc.getElementById(id), 4);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) if (!inSkipped(n.parentElement)) add(n.nodeValue);
+      for (const el of doc.querySelectorAll(`#${id} [placeholder]`)) add(el.getAttribute('placeholder'));
+    };
     // navigation of page-script routes: `data-page="<id>"` buttons, `data-route="<id>"` and `#/<id>` hash links
     const routeOf = (e) => e.getAttribute('data-page') ?? e.getAttribute('data-route') ?? e.getAttribute('href')?.slice(2).split('/')[0];
     const navEls = () => [...doc.querySelectorAll(`#${id} [data-page], #${id} [data-route], #${id} a[href^="#/"]`)];
@@ -328,6 +336,7 @@ if (flags.includes('--data-keys')) {
     };
     await nav('home');
     collect('home');
+    collectParts('home');
     const rs = [...new Set(navEls().map(routeOf))].filter((r) => r && /^[\w-]+$/.test(r));
     for (const r of rs) {
       if (!dataRoutes.includes(r)) dataRoutes.push(r);
@@ -336,12 +345,15 @@ if (flags.includes('--data-keys')) {
       if (r === 'home') continue;
       await nav(r);
       collect(r);
+      collectParts(r);
     }
     await nav('home');
   }
   const pageTexts = { en: [...seen.en.keys()], ru: [...seen.ru.keys()] };
   const shown = (lang, v) => { const n = norm(v); if (!n) return null; if (seen[lang].has(n)) return seen[lang].get(n); const re = word(n); const hit = pageTexts[lang].find((t) => re.test(t)); return hit ? seen[lang].get(hit) : null; };
-  const units = dataTextUnits(blocks);
+  // `L('EN','RU')` texts that the live form patches (main-port/forms.ts) look for in the page code: they must stay as they are.
+  const patched = fs.readFileSync(path.join(root, 'src/catalogue/main-port/forms.ts'), 'utf8');
+  const units = dataTextUnits(blocks).filter((u) => !u.key.startsWith('data:L/') || !patched.includes(`L('${u.en}','${u.ru}')`));
   const kept = [];
   for (const u of units) {
     if (u.shape === 'neutral') {
@@ -350,8 +362,9 @@ if (flags.includes('--data-keys')) {
       kept.push({ k: u.key, page: seen.en.get(n), en: u.en, ru: u.ru });
       continue;
     }
-    const r = shown('en', u.en);
-    if (!r || !shown('ru', u.ru)) continue;
+    const part = u.key.startsWith('data:L/') && seenParts.ru.has(norm(u.ru)) ? seenParts.en.get(norm(u.en)) : null;
+    const r = part ?? shown('en', u.en);
+    if (!r || (!part && !shown('ru', u.ru))) continue;
     kept.push({ k: u.key, page: r, en: u.en, ru: u.ru });
   }
   // coverage of the home page's script-generated texts: a text is covered when nothing with letters is left after the

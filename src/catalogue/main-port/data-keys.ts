@@ -27,7 +27,8 @@ export type DataSyntax = 'json' | 'js';
 export type DataNode =
   | { kind: 'obj'; start: number; end: number; keys: string[]; entries: Record<string, DataNode> }
   | { kind: 'arr'; start: number; end: number; items: DataNode[] }
-  | { kind: 'str'; start: number; end: number; value: string }
+  /** `bare`: a part of a string literal (between its tags), so the offsets do not include the quotes. */
+  | { kind: 'str'; start: number; end: number; value: string; bare?: boolean }
   | { kind: 'num'; start: number; end: number; value: number }
   | { kind: 'lit'; start: number; end: number; value: boolean | null }
   | { kind: 'opaque'; start: number; end: number };
@@ -280,9 +281,55 @@ export function findDataBlocks(html: string): DataBlock[] {
       out.push({ name: named(d[1]!), syntax: 'js', start: lit.node.start, end: lit.end, root: lit.node });
     }
   }
+  const calls = langCallBlock(html);
+  if (calls) out.push(calls);
   cacheKey = html;
   cacheVal = out;
   return out;
+}
+
+const LANG_CALL_RE = /(?<![\w$.])L\((?='(?:[^'\\\n]|\\.)*',\s*'(?:[^'\\\n]|\\.)*'\))/g;
+const TAG_RE = /<\/?[a-z][^>]*>/gi;
+
+/**
+ * Texts written into the page code as `L('EN','RU')` (forma-atelier: the helper `const L=(en,ru)=>…`), as one more data
+ * block: `data:L/<the EN text as a slug>` → an EN/RU pair, `<slug>-2` for a repeated text. A text with tags
+ * (`Objects with<br><em>quiet gravity.</em>`) becomes its parts between the tags (`…/0`, `…/1`), so the tags stay
+ * the template's. Only calls with two plain string literals count; anything else is code.
+ */
+function langCallBlock(html: string): DataBlock | null {
+  if (!/\bconst L=\(en,ru\)=>/.test(html)) return null;
+  const root: Extract<DataNode, { kind: 'obj' }> = { kind: 'obj', start: 0, end: 0, keys: [], entries: {} };
+  const seen = new Map<string, number>();
+  type Str = Extract<DataNode, { kind: 'str' }>;
+  const pair = (en: Str, ru: Str): DataNode => ({ kind: 'arr', start: en.start, end: ru.end, items: [en, ru] });
+  const parts = (n: Str): { tags: string; texts: Str[] } => {
+    const src = html.slice(n.start + 1, n.end - 1);
+    const texts: Str[] = [];
+    let at = 0;
+    const add = (to: number) => { if (src.slice(at, to).trim()) texts.push({ kind: 'str', start: n.start + 1 + at, end: n.start + 1 + to, value: src.slice(at, to), bare: true }); };
+    for (const t of src.matchAll(TAG_RE)) { add(t.index!); at = t.index! + t[0].length; }
+    add(src.length);
+    return { tags: (src.match(TAG_RE) ?? []).join(''), texts };
+  };
+  for (const m of html.matchAll(LANG_CALL_RE)) {
+    const a = parseDataLiteral(html, m.index! + m[0].length);
+    const b = a && parseDataLiteral(html, a.end + /^,\s*/.exec(html.slice(a.end))![0].length);
+    if (a?.node.kind !== 'str' || b?.node.kind !== 'str') continue;
+    const slug = a.node.value.replace(TAG_RE, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 48);
+    if (!slug) continue;
+    const n = (seen.get(slug) ?? 0) + 1;
+    seen.set(slug, n);
+    const key = n === 1 ? slug : `${slug}-${n}`;
+    if (/</.test(a.node.value + b.node.value)) {
+      const en = parts(a.node), ru = parts(b.node);
+      // the parts are read from the source as is: a text with escapes stays the template's
+      if (en.tags !== ru.tags || en.texts.length !== ru.texts.length || /\\/.test(html.slice(a.node.start, b.node.end))) continue;
+      root.entries[key] = { kind: 'arr', start: a.node.start, end: b.node.end, items: [...en.texts.map((t, i) => pair(t, ru.texts[i]!)), { kind: 'opaque', start: b.node.end, end: b.node.end }] };
+    } else root.entries[key] = pair(a.node, b.node);
+    root.keys.push(key);
+  }
+  return root.keys.length ? { name: 'L', syntax: 'js', start: 0, end: 0, root } : null;
 }
 
 // ---------- keys ----------
@@ -467,11 +514,13 @@ export function applyDataEdits(html: string, edits: DataEdits): DataEditResult {
   const repl = new Map<number, { end: number; text: string; key: string }>();
   const applied = new Set<string>();
   const skipped = new Set<string>();
-  const put = (key: string, node: { start: number; end: number; value: string }, value: string) => {
+  const put = (key: string, node: { start: number; end: number; value: string; bare?: boolean }, value: string) => {
     if (value === node.value) return;
     const prev = repl.get(node.start);
     if (prev && prev.key !== key) { skipped.add(key); return; }
-    repl.set(node.start, { end: node.end, text: scriptSafeString(value), key });
+    // inside a literal the text also must not close it, whichever quotes it uses
+    const text = scriptSafeString(value);
+    repl.set(node.start, { end: node.end, text: node.bare ? text.slice(1, -1).replace(/['`]/g, (c) => `\\u00${c.charCodeAt(0).toString(16)}`) : text, key });
     applied.add(key);
   };
   for (const [key, lt] of texts) {

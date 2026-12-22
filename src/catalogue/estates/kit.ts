@@ -66,6 +66,23 @@ export interface KitHints {
   photoExt?: 'webp' | 'jpg';
 }
 
+/** Paths of the template photos of kits that do not keep them at `/assets/img/<id>-<slot>.<ext>` (main-port page copies). */
+const PHOTO_PATHS = new Map<string, (slot: string) => string | undefined>();
+export function registerKitPhotoPaths(id: string, find: (slot: string) => string | undefined): void { PHOTO_PATHS.set(id, find); }
+
+/**
+ * The path of a photo the owner chose. Before the panel knew the main-port paths, tapping the focal point of the template's
+ * own photo stored `/assets/img/<id>-<slot>.webp`, a file those templates never had: it means "the template photo".
+ */
+export function kitOwnPhotoSrc(id: string, slot: string, src: string): string {
+  return src === `/assets/img/${id}-${slot}.webp` ? PHOTO_PATHS.get(id)?.(slot) ?? src : src;
+}
+
+/** The template's own photo of a slot, as an asset path of the project; the panel shows it until the owner replaces it. */
+export function kitPhotoSrc(id: string, hints: KitHints, slot: string): string {
+  return PHOTO_PATHS.get(id)?.(slot) ?? `/assets/img/${id}-${slot}.${hints.photoExt ?? 'webp'}`;
+}
+
 export const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 export const isL = (v: unknown): v is LText => isObj(v) && Object.keys(v).length > 0 && Object.entries(v).every(([k, x]) => /^[a-z]{2,3}$/.test(k) && typeof x === 'string');
 export const pickL = (v: unknown, lang: string): unknown => (isL(v) ? v[lang] ?? v.en ?? Object.values(v)[0] : v);
@@ -81,6 +98,19 @@ export function kitOver(base: unknown, o: unknown): unknown {
 
 export function kitState(props: Record<string, unknown>): KitState {
   return isObj(props.kit) ? (props.kit as KitState) : {};
+}
+
+/** The key of a text shown on the page (the owner's or the template's); undefined when it is not one. */
+export function kitTextKey(manifest: KitManifest, kit: KitState, shown: string, locale: string): string | undefined {
+  const fold = (x: string) => x.replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+  const want = fold(shown);
+  const lang = locale === 'ru' ? 'ru' : 'en';
+  if (!want) return undefined;
+  const texts = manifest.texts.map((x) => ({ k: x.k, v: fold(kit.t?.[x.k]?.[lang] ?? x[lang]) }));
+  const hits = texts.filter((x) => x.v === want);
+  if (hits.length) return (hits.find((x) => x.k.startsWith('data:')) ?? hits[0])!.k;
+  // the page adds something around the text (quotes, a number): the longest text inside what is shown
+  return texts.filter((x) => x.v.length >= 5 && x.v.length * 2 >= want.length && want.includes(x.v)).sort((a, b) => b.v.length - a.v.length)[0]?.k;
 }
 
 const PAPER_FONTS: { heading: FontId; body: FontId } = { heading: 'system-serif', body: 'system-sans' };
@@ -122,7 +152,9 @@ export function kitThemeFontCss(hints: KitHints, theme?: Theme, rootId?: string,
 }
 
 /** Colour variables after the owner's choices, with text colours kept readable on their background. */
-export function kitColors(manifest: KitManifest, hints: KitHints, chosen: Record<string, string> = {}): Record<string, string> {
+export function kitColors(manifest: KitManifest, hints: KitHints, picked: Record<string, string> = {}): Record<string, string> {
+  // These values are written into a <style> element: a project file can come from anyone, so only #RRGGBB passes.
+  const chosen = Object.fromEntries(Object.entries(picked).filter(([, v]) => typeof v === 'string' && HEX_RE.test(v)));
   const value = (v: string) => chosen[v] ?? manifest.colors.find((c) => c.var === v)?.value ?? '#000000';
   const out: Record<string, string> = {};
   for (const c of manifest.colors) if (chosen[c.var]) out[c.var] = chosen[c.var]!.toUpperCase();
@@ -150,7 +182,10 @@ export function kitRuntime(
   const txtKeys = txtTexts.length ? Object.fromEntries(txtTexts.map((x) => [x.k, { en: x.en, ru: x.ru }])) : undefined;
   const safeLinks: Record<string, string> = {};
   for (const [k, v] of Object.entries(kit.links ?? {})) {
-    if (typeof v === 'string' && v.trim() && !/^\s*(?:javascript|data|vbscript):/i.test(v)) safeLinks[k] = v.trim();
+    if (typeof v !== 'string') continue;
+    // browsers drop control characters and line breaks inside a URL («java\nscript:»), so they go before the check
+    const href = [...v].filter((c) => c.charCodeAt(0) > 0x1f && c.charCodeAt(0) !== 0x7f).join('').trim();
+    if (href && !/^(?:javascript|data|vbscript):/i.test(href)) safeLinks[k] = href;
   }
   const runtime: Record<string, unknown> = {
     lang: opts.lang,
@@ -158,7 +193,8 @@ export function kitRuntime(
     t: kit.t ?? {},
     d: kit.d ?? {},
     photos,
-    hidden: (kit.hidden ?? []).filter((p) => p !== 'home'),
+    // page ids go into CSS selectors below: only the pages this template has
+    hidden: (kit.hidden ?? []).filter((p) => p !== 'home' && manifest.pages.some((x) => x.id === p)),
     slots: manifest.photos,
     ...(Object.keys(safeLinks).length ? { links: safeLinks } : {}),
     ...(hints.domBridge && opts.rootId ? { rootId: opts.rootId } : {}),

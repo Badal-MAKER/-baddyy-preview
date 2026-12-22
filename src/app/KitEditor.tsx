@@ -5,7 +5,7 @@
  */
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { findSection, THEME_PRESETS, updateSection, type ColorTokens, type Section } from '../core';
-import { isL, isObj, kitColors, kitOver, kitBrand, kitProgress, kitRename, kitState, type KitHints, type KitManifest, type KitState, type LText } from '../catalogue/estates/kit';
+import { isL, isObj, kitColors, kitOver, kitBrand, kitOwnPhotoSrc, kitPhotoSrc, kitProgress, kitRename, kitState, type KitHints, type KitManifest, type KitState, type LText } from '../catalogue/estates/kit';
 import { FOCUS_EVENT, PEEK_EVENT, peekFocus } from './focus';
 import { ImageField } from './Inspector';
 import { getState, toast, update, useApp } from './store';
@@ -323,10 +323,9 @@ export function KitEditor({ section, kit }: { section: Section; kit: { manifest:
           <p className="mb-3 text-[11px] text-slate-400">{T('Каждое фото заменяется везде, где шаблон его показывает. Кадр подстраивается под блок.', 'Each photo is replaced everywhere the template shows it. The crop fits the block.')}</p>
           {manifest.photos.map((name) => {
             const own = state.photos?.[name];
-            const ext = hints.photoExt ?? 'webp';
-            const value = own ? { src: own.src, focus: own.focus, alt: {} } : { src: `/assets/img/${id}-${name}.${ext}`, alt: {} };
+            const value = own ? { src: kitOwnPhotoSrc(id, name, own.src), focus: own.focus, alt: {} } : { src: kitPhotoSrc(id, hints, name), alt: {} };
             return (
-              <ImageField key={name} label={P(hints.photos?.[name], name)} value={value} site={site} locale={locale} lang={lang} pro={pro} path={`kit.photos.${name}`}
+              <ImageField slot={name.startsWith('data:') ? 'source' : 'focus'} key={name} label={P(hints.photos?.[name], name)} value={value} site={site} locale={locale} lang={lang} pro={pro} path={`kit.photos.${name}`}
                 reset={own ? T('Вернуть фото шаблона', 'Back to the template photo') : undefined}
                 onChange={(v) => save((s) => {
                   const photos = { ...(s.photos ?? {}) };

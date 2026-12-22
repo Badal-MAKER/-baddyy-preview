@@ -34,6 +34,8 @@ export const UI_ZH: Readonly<Record<string, string>> = {
   'Move this item one place later': '将此项后移一位',
   'Open page': '打开页面',
   'Go and edit the page this link leads to': '前往并编辑此链接指向的页面',
+  'This text is part of the template and is not edited here. The texts and photos you can change are in Properties.': '此文字属于模板，不在此处编辑。可修改的文字和照片在“属性”中。',
+  'This is the current photo. Use Crop to choose the part to show.': '这是当前照片。使用“裁剪”选择要显示的部分。',
   'This photo is part of the template design and is not edited here. The section’s text and other photos are in Properties.': '此照片属于模板设计，不在此处编辑。该区块的文字和其他照片在“属性”中。',
   'This link does not lead to a page of the site; it opens on the published site.': '此链接并不指向本网站的页面，将在已发布的网站上打开。',
   'Opened page “{}”. Go back from the Pages list.': '已打开页面“{}”。可通过“页面”列表返回。',
