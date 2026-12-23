@@ -1,3 +1,3 @@
-export * from './core-BiFTC_b7.js';
-import { ensurePhotos } from './core-BiFTC_b7.js';
+export * from './core-Dv-HGUbt.js';
+import { ensurePhotos } from './core-Dv-HGUbt.js';
 await ensurePhotos();
