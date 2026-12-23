@@ -31,14 +31,14 @@ describe('Export Doctor — every claim matches the real export (all visible tem
     const free = html(site, FREE);
     const pro = html(site, PRO);
     const items = exportDoctor(site, 'html', { admin: false, badge: false }, facts);
-    const fake = formsOf(items, 'html.fake-success');
+    const fake = formsOf(items, 'html.not-connected');
     const mailto = formsOf(items, 'html.mailto');
     for (const id of facts.engine) {
       const tag = tagOf(pro, id);
       expect(tag, `${id} rendered as an engine form`).toBeTruthy();
       // site.js: no action (#) and no data-wb-mailto → it shows the success message and sends nothing.
       const sendsNothing = /\saction="#"/.test(tag!) && !/\sdata-wb-mailto="[^"]+"/.test(tag!);
-      expect(fake.includes(id), `${id}: fake-success claim`).toBe(sendsNothing);
+      expect(fake.includes(id), `${id}: not-connected claim`).toBe(sendsNothing);
       expect(mailto.includes(id), `${id}: mailto claim`).toBe(/\saction="#"/.test(tag!) && /\sdata-wb-mailto="[^"]+"/.test(tag!));
     }
     // Lead-contract forms: an HTML export without an endpoint renders them with an empty data-lead-action → "not connected".
@@ -94,7 +94,7 @@ describe('Export Doctor — cases', () => {
   it('HTML: no endpoint and no e-mail is critical; e-mail → mailto; https → endpoint; http → critical', () => {
     const id = engineSite().forms[0]!.id;
     const one = (s: Site) => exportDoctor(s, 'html', { admin: false, badge: false });
-    expect(one(engineSite())).toEqual(expect.arrayContaining([expect.objectContaining({ code: 'html.fake-success', level: 'critical', forms: [id] })]));
+    expect(one(engineSite())).toEqual(expect.arrayContaining([expect.objectContaining({ code: 'html.not-connected', level: 'critical', forms: [id] })]));
     expect(codes(one(engineSite((s) => { s.seo.organization.email = 'hello@example.com'; })))).toEqual(['html.mailto']);
     expect(codes(one(engineSite((s) => { s.forms[0]!.notifyEmail = 'me@example.com'; })))).toEqual(['html.mailto']);
     const viaEndpoint = one(engineSite((s) => { s.forms[0]!.endpoint = 'https://formspree.io/f/abc'; }));
@@ -103,7 +103,7 @@ describe('Export Doctor — cases', () => {
     expect(codes(one(engineSite((s) => { s.forms[0]!.endpoint = 'http://example.com/form'; })))).toEqual(['html.endpoint-insecure']);
   });
 
-  it('HTML: the fake-success claim is what site.js really does — success shown, nothing sent', () => {
+  it('HTML: the not-connected claim is what site.js really does — the visitor is told, nothing is sent; only the builder demo shows success', () => {
     const site = engineSite();
     const id = site.forms[0]!.id;
     const page = [...exportSite(site, 'html', PRO).files].map(([, v]) => String(v)).find((v) => v.includes(`data-wb-form="${id}"`))!;
@@ -120,7 +120,10 @@ describe('Export Doctor — cases', () => {
     }
     form.dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true }));
     expect(sent).toBe(0);
-    expect(form.querySelector('.wb-form-status')!.textContent).toBe(form.getAttribute('data-wb-success'));
+    const status = form.querySelector('.wb-form-status')!;
+    expect(status.getAttribute('data-state')).toBe('error');
+    expect(status.textContent).toMatch(/^(This form is not connected|Форма не подключена)/);
+    expect(status.textContent).not.toBe(form.getAttribute('data-wb-success'));
   });
 
   it('HTML: lead-contract form without endpoint is "not connected"; Free plan note; /admin and webhook facts', () => {
@@ -130,7 +133,7 @@ describe('Export Doctor — cases', () => {
     site.integrations.webhookUrl = 'https://hooks.example.com/x';
     const items = exportDoctor(site, 'html', { admin: false, badge: true });
     expect(codes(items)).toEqual(expect.arrayContaining(['html.lead-off', 'html.pro-note', 'html.admin', 'html.webhook']));
-    expect(codes(items)).not.toContain('html.fake-success');
+    expect(codes(items)).not.toContain('html.not-connected');
   });
 
   it('PHP: no /admin, mail(), silent — from the plan and the form settings', () => {

@@ -14,6 +14,13 @@
     ru: { required: 'Заполните обязательные поля.', email: 'Введите корректный адрес эл. почты.', sending: 'Отправка…', error: 'Не удалось отправить. Попробуйте ещё раз или напишите нам на почту.' }
   };
   var t = T[lang.slice(0, 2)] || T.en;
+  // Static export with neither an endpoint nor an e-mail: nothing can be sent, so the form says so (words of lead-client.js).
+  var OFF = {
+    en: 'This form is not connected — please use the contact details on this page.',
+    ru: 'Форма не подключена — свяжитесь по контактам на странице.',
+    id: 'Formulir ini belum terhubung — silakan gunakan kontak yang tercantum di halaman ini.',
+    zh: '此表单尚未接通——请通过本页上的联系方式与我们联系。'
+  };
 
   function status(form, msg, state) {
     var el = form.querySelector('.wb-form-status');
@@ -84,7 +91,10 @@
       var to = form.getAttribute('data-wb-mailto');
       var action = form.getAttribute('action');
       if ((!action || action === '#') && to) return mailto(form, to);
-      if (!action || action === '#') return status(form, form.getAttribute('data-wb-success'), 'ok');
+      if (!action || action === '#') {
+        if (demoSearch == null) return status(form, OFF[lang.slice(0, 2)] || OFF.en, 'error');
+        return status(form, form.getAttribute('data-wb-success'), 'ok'); // the builder's demo shows the finished path
+      }
       var btn = form.querySelector('[type="submit"]');
       if (btn) btn.disabled = true;
       status(form, t.sending, '');
