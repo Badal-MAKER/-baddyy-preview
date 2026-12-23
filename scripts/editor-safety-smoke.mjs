@@ -1,6 +1,7 @@
 // Stage 4.3 — safe editing in the browser (run after npm run build): Simple start / Flexible editing are modes, not
 // plans (both free; design tokens only in Flexible editing), undo/redo, backup + rollback, preview devices and the
-// phone editor (structure, canvas, settings sheet with every panel, including export and one-click publish).
+// phone editor (structure, canvas, settings sheet with every panel, including export and one-click publish), and the
+// panel of a template whose texts and photos are drawn by its own script.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -97,8 +98,44 @@ try {
   await mobile.locator('[data-netlify-publish]').waitFor();
   const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   assert.ok(overflow <= 1, `no sideways scrolling on the phone editor (${overflow}px)`);
+  await mobile.close();
+
+  // 6. A template drawn by its own script (PRISM FLOW): a tap on a heading or a link shows its field in the panel, the
+  // photo panel shows the template photos, and the focal point keeps the photo on the page.
+  const kit = await context.newPage();
+  kit.on('pageerror', e => errors.push(e.message));
+  await kit.goto(base + '?view=templates&q=PRISM%20FLOW');
+  await kit.getByRole('button', { name: /^Use template: PRISM FLOW/i }).first().click();
+  await kit.locator('dialog[open]').getByRole('button', { name: 'Choose Simple start' }).click();
+  const page1 = kit.frameLocator('iframe[title="Canvas"]');
+  await page1.locator('h1:visible').first().click({ position: { x: 20, y: 20 } });
+  const title = kit.locator('[data-wb-path="kit.t.data:STATIC_COPY/hero-title"]').locator('input, textarea');
+  await title.waitFor();
+  await kit.waitForFunction(() => document.activeElement?.closest('[data-wb-path="kit.t.data:STATIC_COPY/hero-title"]'));
+  await title.fill('Owner heading');
+  await title.blur();
+  await page1.locator('h1:visible', { hasText: 'Owner heading' }).waitFor();
+  await page1.locator('a[data-wb-field$="cta_calc"]').first().click();
+  await kit.locator('.wb-focus-flash[data-wb-path="kit.t.cta_calc"]').waitFor();
+  // Typing on the canvas letter by letter keeps every letter (page scripts watch their own texts), and the subpage the
+  // link has opened stays open after the edit.
+  const kicker = page1.locator('[data-wb-field*="kit.t."]:not(a, a *, button, button *, img, label *):visible').first();
+  const typed = await kicker.getAttribute('data-wb-field');
+  await kicker.evaluate(e => e.click());
+  await kit.keyboard.type('Typed slowly', { delay: 40 });
+  await kicker.evaluate(e => e.blur());
+  await page1.locator(`[data-wb-field="${typed}"]`, { hasText: 'Typed slowly' }).first().waitFor();
+  await kit.getByRole('button', { name: 'Photos', exact: true }).click();
+  const slots = kit.locator('fieldset[data-wb-path^="kit.photos."]');
+  assert.equal(await slots.count(), 4);
+  assert.deepEqual(await slots.locator('button img').evaluateAll(l => Promise.all(l.map(async i => { await i.decode().catch(() => {}); return i.naturalWidth > 0; }))), [true, true, true, true], 'every slot shows its photo');
+  assert.equal(await kit.getByRole('button', { name: 'Whole photo' }).count(), 0, 'no control that a kit slot cannot keep');
+  await kit.locator('[data-wb-path="kit.photos.hero-canvas"]').getByRole('button', { name: /^Focal point/ }).click({ position: { x: 10, y: 10 } });
+  await page1.locator('img[data-wb-field$="kit.photos.hero-canvas"][style*="object-position"]').waitFor({ state: 'attached' });
+  assert.ok(await page1.locator('img[data-wb-field$="kit.photos.hero-canvas"]').evaluate(async i => { await i.decode(); return i.naturalWidth > 0; }), 'the photo stays on the page');
+
   assert.deepEqual(errors, []);
-  console.log('PASS: modes are free and separate from plans (tokens only in Flexible editing), undo/redo, backup + rollback, preview devices, phone editor with every panel');
+  console.log('PASS: modes are free and separate from plans (tokens only in Flexible editing), undo/redo, backup + rollback, preview devices, phone editor with every panel, texts and photos of a script-drawn template');
 } finally {
   await browser?.close();
   server.kill();

@@ -181,7 +181,13 @@ describe('data keys: compatible with every main-port page copy', () => {
     expect(r.applied).toHaveLength(texts.length + photos.length);
     assertScriptsIntact(html, r.html);
     const again = findDataBlocks(r.html);
+    // `data:L/…` keys are slugs of the page copy's own text (edits always start from the page copy), so an edited page
+    // names them anew: their literals are checked in place
+    const inCode = texts.map((u, i) => [u, i] as const).filter(([u]) => u.key.startsWith('data:L/'));
+    const js = (s: string) => scriptSafeString(s).slice(1, -1);
+    for (const [, i] of inCode) for (const v of [`${NASTY} ${i}`, `RU ${i} ${NASTY}`]) expect(r.html.replace(/\\u0027/g, "'").replace(/\\u0060/g, '`')).toContain(js(v));
     for (const [i, u] of texts.entries()) {
+      if (u.key.startsWith('data:L/')) continue;
       expect(resolveDataLeaf(again, u.key, 'en')!.node.value).toBe(`${NASTY} ${i}`);
       expect(resolveDataLeaf(again, u.key, 'ru')!.node.value).toBe(`RU ${i} ${NASTY}`);
     }

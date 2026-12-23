@@ -1,5 +1,6 @@
 import { buildTemplate, type ColorTokens, type RenderCtx, type Section, type Site, type VNode } from '../../core';
-import { mainPortEdits, type MainPortAdapter } from './adapter';
+import { mainPortEdits, mainPortPhotoSrc, type MainPortAdapter } from './adapter';
+import { registerKitPhotoPaths } from '../estates/kit';
 import { MAIN_PORT_SPECS, type MainPortId } from './specs';
 import { bindMainPortForms, mainPortForms } from './forms';
 import leadClient from '../lead-client.js?raw';
@@ -108,6 +109,7 @@ export function makeMainPortRenderer(
   const spec = MAIN_PORT_SPECS[id];
   const prefix = ASSET_PREFIX(id);
   const svgSpriteAsset = assets.find((a) => a.file === 'icons.svg' && a.mime === 'image/svg+xml');
+  if (adapter) registerKitPhotoPaths(id, mainPortPhotoSrc(localized, prefix, assets.map((a) => a.file)));
   const inlineSvgSprite = svgSpriteAsset ? decodeBase64Utf8(svgSpriteAsset.data).replace(/<\?xml[\s\S]*?\?>/gi, '').trim() : '';
 
   return function renderMainPortSection(section: Section, ctx: RenderCtx): VNode {

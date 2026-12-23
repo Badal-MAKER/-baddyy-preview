@@ -8,8 +8,14 @@ export function makeB2BRenderer(h, raw, styles, script, spec, rate) {
     const p = section.props || {};
     const site = ctx.site;
     const view = ctx.page.slug || '';
+    // A text the owner has changed («services.heading»); without one the template's own text is shown.
+    const own = (path, shown) => {
+      if (shown && typeof shown === 'object') return shown; // already the owner's prop, with all its languages
+      const value = path.split('.').reduce((at, key) => at?.[key], p)?.[ctx.locale];
+      return typeof value === 'string' ? value : shown;
+    };
     const node = (tag, path, pair, attrs = {}, ...children) =>
-      h(tag, { ...ctx.field(section, path), ...attrs }, ctx.text(section, path, t(pair)), ...children);
+      h(tag, { ...ctx.field(section, path), ...attrs }, ctx.text(section, path, own(path, t(pair))), ...children);
     const pairOr = (key, fallback) => (p[key] !== undefined ? p[key] : fallback);
 
     const group = (id) =>

@@ -3,12 +3,40 @@
  * click a section to select it. The iframe never navigates (links are intercepted).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { kitFor } from '../catalogue/estates/kit';
+import { kitFor, kitOwnPhotoSrc, kitPhotoSrc, kitState, kitTextKey } from '../catalogue/estates/kit';
 import { defaultAssetUrl, detailPages, getPath, setPath, t, duplicateSection, findSection, isObj, moveSection, removeSection, renderDocument, setText, updateSection, type Site } from '../core';
 import { HIGHLIGHT_EVENT, peekField, requestFocus, setSlotAspects } from './focus';
 import { siteCss } from '../export/files';
 import { getState, goFlexible, select, setLocale, setPage, setPanel, toast, update, useApp } from './store';
 import { pick, translate, type UiLang } from './i18n';
+
+/**
+ * Runs before the template's scripts: their DOM observers do not see the text being typed on the canvas. Without this some
+ * page scripts put the template text back after every letter (URBANKEY, FORMA HOMES, SOLA QUARTER re-translate each node).
+ */
+const EDITOR_HEAD_JS = `(function(){
+  var Native = window.MutationObserver; if (!Native) return;
+  function Observer(callback){
+    return new Native(function(records, self){
+      var typed = window.__wbEditing;
+      var rest = typed ? records.filter(function(r){ return !typed.contains(r.target); }) : records;
+      if (rest.length) callback.call(self, rest, self);
+    });
+  }
+  Observer.prototype = Native.prototype;
+  window.MutationObserver = Observer;
+})();`;
+
+/** One-page templates open their subpages by `#/…`: the canvas drawn again after an edit opens the subpage it was on. */
+const routeJs = (route: string) => `(function(){
+  var route = ${JSON.stringify(route).replace(/</g, '\\u003c')};
+  if (route) {
+    // set before the template starts, so it opens there by itself; this change is not a visit for its own listeners
+    window.addEventListener('hashchange', function(e){ e.stopImmediatePropagation(); }, { capture: true, once: true });
+    try { location.hash = route; } catch (e) {}
+  }
+  window.addEventListener('hashchange', function(){ parent.postMessage({ wb: 1, type: 'route', hash: location.hash }, '*'); });
+})();`;
 
 const EDITOR_JS = `
 (function(){
@@ -73,9 +101,11 @@ const EDITOR_JS = `
     // CSS such as text-transform:uppercase changes what innerText returns; editing shows the real text,
     // and leaving without a change saves nothing.
     f.style.textTransform = 'none'; f.__wbOrig = f.innerText;
-    editing = f; f.setAttribute('contenteditable', 'plaintext-only'); f.focus();
+    // Kept on the element: a template's script may drop the attribute while the text differs from the one it knows.
+    f.__wbField = f.getAttribute('data-wb-field');
+    editing = window.__wbEditing = f; f.setAttribute('contenteditable', 'plaintext-only'); f.focus();
     var r = document.createRange(); r.selectNodeContents(f); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    send({ type: 'edit-start', field: f.getAttribute('data-wb-field') });
+    send({ type: 'edit-start', field: f.__wbField });
     showEbar(f);
   }
   var hl = [];
@@ -116,15 +146,35 @@ const EDITOR_JS = `
     }
     var sec = e.target.closest('[data-wb-section]');
     if (sec) send({ type: 'select', id: sec.getAttribute('data-wb-section') });
+    // A text the page script renders is not typed on the canvas: the panel opens at its field.
+    if (sec && !f && !editing && !e.target.closest(CONTROL)) { var own = textAt(e); if (own) send({ type: 'find', id: sec.getAttribute('data-wb-section'), text: own }); }
+  }, true);
+  // The text under the pointer («Objects with» in a two-line heading); a tap beside a text is not a tap on it.
+  function textAt(e){
+    var at = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null, node = at && at.startContainer;
+    if (!node || node.nodeType !== 3 || !e.target.contains(node)) return '';
+    var line = document.createRange(); line.selectNodeContents(node);
+    var hit = Array.prototype.some.call(line.getClientRects(), function(q){ return e.clientX >= q.left - 2 && e.clientX <= q.right + 2 && e.clientY >= q.top - 2 && e.clientY <= q.bottom + 2; });
+    var own = node.nodeValue.trim();
+    return hit && own.length < 2000 ? own : '';
+  }
+  // Links and buttons keep working on the canvas (that is how a template's subpages open), and some templates stop the
+  // click before it gets here: the panel only shows the field of their text, without taking the focus.
+  var CONTROL = 'a,button,input,select,textarea,label,summary,[role=button],[role=tab]';
+  document.addEventListener('mouseup', function(e){
+    if (e.button || editing || !e.target.closest || !e.target.closest('a,button')) return;
+    var f = e.target.closest('[data-wb-field]'), sec = e.target.closest('[data-wb-section]'), own = f ? '' : textAt(e);
+    if (f && f.tagName !== 'IMG') send({ type: 'peek', field: f.getAttribute('data-wb-field') });
+    else if (sec && own) send({ type: 'find', id: sec.getAttribute('data-wb-section'), text: own, quiet: true });
   }, true);
   document.addEventListener('submit', function(e){ e.preventDefault(); }, true);
-  document.addEventListener('input', function(e){ var f = e.target.closest && e.target.closest('[data-wb-field]'); if (f) send({ type: 'text', field: f.getAttribute('data-wb-field'), value: f.innerText }); });
+  document.addEventListener('input', function(e){ var f = editing && editing.contains(e.target) ? editing : null; if (f) send({ type: 'text', field: f.__wbField, value: f.innerText }); });
   document.addEventListener('keydown', function(e){
     if (!editing) return;
     if (e.key === 'Escape' || (e.key === 'Enter' && !e.shiftKey && !/^(P|DIV|BLOCKQUOTE)$/.test(editing.tagName))) { e.preventDefault(); editing.blur(); }
   });
   document.addEventListener('focusout', function(e){
-    if (editing && e.target === editing) { var f = editing; editing = null; f.removeAttribute('contenteditable'); setTimeout(dropEbar, 150); var v = f.innerText, same = v === f.__wbOrig; f.style.textTransform = ''; send({ type: 'commit', field: f.getAttribute('data-wb-field'), value: v, same: same }); }
+    if (editing && e.target === editing) { var f = editing; editing = window.__wbEditing = null; f.removeAttribute('contenteditable'); setTimeout(dropEbar, 150); var v = f.innerText, same = v === f.__wbOrig; f.style.textTransform = ''; send({ type: 'commit', field: f.__wbField, value: v, same: same }); }
   });
   var t; window.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(function(){ send({ type: 'scroll', y: scrollY }); }, 80); });
   window.addEventListener('message', function(e){
@@ -185,8 +235,45 @@ function openPhoto(site: Site, d: { id?: string; field?: string; src?: string })
       }
     }
   }
+  // A photo the page script of a kit template renders: its slot in the Photos tab.
+  const sec = d.id ? findSection(site, d.id)?.section : undefined;
+  const kit = sec && kitFor(sec.variant);
+  if (sec && kit && src) {
+    const own = kitState(sec.props).photos ?? {};
+    const slot = kit.manifest.photos.find((name) => resolve(own[name]?.src ? kitOwnPhotoSrc(sec.variant, name, own[name].src) : kitPhotoSrc(sec.variant, kit.hints, name)) === src);
+    if (slot) { select(sec.id); requestFocus({ panel: 'inspector', path: `kit.photos.${slot}` }); return; }
+  }
   if (d.id) select(d.id);
   toast(pick(lng, 'Это фото — часть оформления шаблона, в редакторе оно не меняется. Тексты и остальные фото секции — в «Свойствах».', 'This photo is part of the template design and is not edited here. The section’s text and other photos are in Properties.'));
+}
+
+/** Where a shown text lives in the section's fields (`items.2.title`), for templates that draw it without a canvas field. */
+export function textPath(value: unknown, shown: string, locale: string, path = ''): string | undefined {
+  const fold = (x: string) => x.replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+  if (typeof value === 'string') return path && fold(value) === fold(shown) ? path : undefined;
+  if (!value || typeof value !== 'object') return undefined;
+  if (!Array.isArray(value) && typeof (value as Record<string, unknown>)[locale] === 'string') return textPath((value as Record<string, unknown>)[locale], shown, locale, path);
+  for (const [k, v] of Object.entries(value)) {
+    const hit = textPath(v, shown, locale, path ? `${path}.${k}` : k);
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+/** Shows a field in the panel; the focus stays on the canvas. */
+function peek(id: string, path: string) { select(id); setTimeout(() => peekField(path), 0); }
+
+/** A text tapped on the canvas that is not typed there: its field opens in the panel, or the person learns that it has none. */
+function findText(site: Site, id: string, text: string, locale: string, quiet: boolean) {
+  const sec = findSection(site, id)?.section;
+  if (!sec) return;
+  const kit = kitFor(sec.variant);
+  const key = kit && kitTextKey(kit.manifest, kitState(sec.props), text, locale);
+  const path = key ? `kit.t.${key}` : textPath(sec.props, text, locale);
+  if (path && quiet) { peek(id, path); return; }
+  if (path) { select(id); requestFocus({ panel: 'inspector', path }); return; }
+  const lng = getState().lang;
+  if (!quiet && /\p{L}{2}/u.test(text)) toast(pick(lng, 'Этот текст — часть шаблона, в редакторе он не меняется. Доступные тексты и фото секции — в «Свойствах».', 'This text is part of the template and is not edited here. The texts and photos you can change are in Properties.'));
 }
 
 /** What the section toolbar on the canvas may offer: shared header/footer only open settings. */
@@ -266,14 +353,22 @@ function canvasAction(act: string, id: string, field?: string) {
   if (act === 'del') { update(removeSection(site, id)); select(null); toast(pick(lng, 'Секция удалена. Вернуть — кнопка ↶.', 'Section deleted. Undo with ↶.')); }
 }
 
+/** The subpage (`#/…`) of a one-page template open on the canvas; another page or project starts at its first screen. */
+const canvasRoute = { of: '', hash: '' };
+function openRoute(siteId: string, pageId: string): string {
+  const of = `${siteId}|${pageId}`;
+  if (canvasRoute.of !== of) Object.assign(canvasRoute, { of, hash: '' });
+  return canvasRoute.hash;
+}
+
 /** Full preview HTML for a page (also used by the responsive QA check). */
-export function previewHtml(pageId: string, editable: boolean): string {
+export function previewHtml(pageId: string, editable: boolean, route = ''): string {
   const s = getState();
   const site = s.site!;
   const page = site.pages.find((p) => p.id === pageId) ?? site.pages[0]!;
   const detail = detailPages(site).find((d) => d.page.id === pageId);
   const html = renderDocument(site, detail?.page ?? page, { target: 'preview', locale: s.locale, editable, inlineCss: siteCss(site, defaultAssetUrl(site, 'preview')) + (editable ? EDITOR_CSS : '') }, detail);
-  return editable ? html.replace('</body>', `<script>${EDITOR_JS}</script></body>`) : html;
+  return editable ? html.replace(/<head[^>]*>/, (head) => `${head}<script>${EDITOR_HEAD_JS}${routeJs(route)}</script>`).replace('</body>', `<script>${EDITOR_JS}</script></body>`) : html;
 }
 
 /** `sheet`: phones with the settings sheet open — the sheet has the section controls, so the canvas toolbar stays off the narrow strip. */
@@ -300,7 +395,7 @@ export function Canvas({ sheet = false }: { sheet?: boolean } = {}) {
 
   const mode = useApp((s) => s.mode);
   const lang = useApp((s) => s.lang);
-  const html = useMemo(() => (site ? previewHtml(pageId, true) : ''), [site, pageId, locale]); // eslint-disable-line react-hooks/exhaustive-deps
+  const html = useMemo(() => (site ? previewHtml(pageId, true, openRoute(site.id, pageId)) : ''), [site, pageId, locale]); // eslint-disable-line react-hooks/exhaustive-deps
   // Green flash on what an edit changed (not for text typed on the canvas itself: the person sees it).
   const prevSite = useRef(site);
   const flash = useRef<{ ids: string[]; all: boolean } | null>(null);
@@ -338,11 +433,17 @@ export function Canvas({ sheet = false }: { sheet?: boolean } = {}) {
       if (d.type === 'act' && (d as { act?: string }).act === 'item' && d.field && st.site) moveItem(st.site, d.field, Number((d as { dir?: number }).dir) || 0);
       else if (d.type === 'act' && d.id !== undefined) canvasAction((e.data as { act: string }).act, d.id ?? '', d.field);
       else if (d.type === 'act' && d.id === undefined && d.field) canvasAction('field', '', d.field);
+      if (d.type === 'route') { const hash = String((d as { hash?: unknown }).hash ?? ''); if (/^#\/[\w\-./~%:]*$/.test(hash)) canvasRoute.hash = hash; }
       if (d.type === 'scroll') scrollY.current = d.y ?? 0;
       if (d.type === 'select' && d.id) select(d.id);
       if (d.type === 'frames') setSlotAspects((e.data as { list?: { k: string; w: number; h: number }[] }).list ?? []);
       if (d.type === 'nav' && st.site) openHref(st.site, String((d as { href?: string }).href ?? ''));
       if (d.type === 'photo' && st.site) openPhoto(st.site, d as { id?: string; field?: string; src?: string });
+      if (d.type === 'find' && d.id && st.site) findText(st.site, d.id, String((e.data as { text?: unknown }).text ?? ''), st.locale, (e.data as { quiet?: unknown }).quiet === true);
+      if (d.type === 'peek' && d.field) {
+        const [secId, path] = d.field.split('|');
+        if (secId && path) peek(secId, path);
+      }
       if (d.type === 'edit-start') {
         editing.current = true; setFrozen(html);
         const [secId, path] = (d.field ?? '').split('|');
