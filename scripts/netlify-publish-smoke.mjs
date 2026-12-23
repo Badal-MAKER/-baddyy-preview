@@ -87,7 +87,7 @@ try {
   await page.getByText('saved', { exact: true }).waitFor();
   await page.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
   await panel.waitFor();
-  assert.equal(await page.locator('[data-export-doctor="html"] [data-doctor="html.fake-success"]').count(), 1);
+  assert.equal(await page.locator('[data-export-doctor="html"] [data-doctor="html.not-connected"]').count(), 1);
   {
     await token.fill(TOKEN);
     await publish.click();
@@ -101,7 +101,7 @@ try {
     await page.getByText('saved', { exact: true }).waitFor();
     await page.getByRole('banner').getByRole('button', { name: 'Export', exact: true }).click();
     await panel.waitFor();
-    assert.equal(await page.locator('[data-doctor="html.fake-success"]').count(), 0);
+    assert.equal(await page.locator('[data-doctor="html.not-connected"]').count(), 0);
   }
 
   // 2. Publish: a new site in the user's account, the checked HTML export uploaded, the live URL shown.

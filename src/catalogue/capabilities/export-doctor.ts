@@ -13,7 +13,7 @@ export type DoctorLevel = 'critical' | 'warn' | 'info';
 
 export type DoctorCode =
   | 'forms.none' | 'forms.unrendered'
-  | 'html.fake-success' | 'html.endpoint-insecure' | 'html.endpoint' | 'html.mailto' | 'html.lead-off' | 'html.pro-note'
+  | 'html.not-connected' | 'html.endpoint-insecure' | 'html.endpoint' | 'html.mailto' | 'html.lead-off' | 'html.pro-note'
   | 'html.admin' | 'html.webhook'
   | 'php.no-admin' | 'php.mail' | 'php.silent'
   | 'next.server' | 'next.mail' | 'next.no-admin' | 'next.prerendered';
@@ -121,9 +121,9 @@ export function exportDoctor(site: Site, target: ExportTarget, opts: DoctorOptio
       else if (site.seo.organization.email || f.notifyEmail) mailto.push(id);
       else fake.push(id);
     }
-    if (fake.length) add('html.fake-success', 'critical', fake,
-      `Form ${list(fake)} has no endpoint and no e-mail: on the published site it shows "thank you" but sends nothing. Set an endpoint (Data → Lead forms), a company e-mail (SEO → Site → E-mail) or export PHP / Next.js.`,
-      `У формы ${list(fake)} нет адреса отправки и email: на опубликованном сайте она покажет «спасибо», но ничего не отправит. Укажите endpoint (Данные → Формы заявок), email компании (SEO → Сайт → E-mail) или выберите экспорт PHP / Next.js.`);
+    if (fake.length) add('html.not-connected', 'critical', fake,
+      `Form ${list(fake)} has no endpoint and no e-mail: on the published site it says "not connected" and sends nothing. Set an endpoint (Data → Lead forms), a company e-mail (SEO → Site → E-mail) or export PHP / Next.js.`,
+      `У формы ${list(fake)} нет адреса отправки и email: на опубликованном сайте она скажет «Форма не подключена» и ничего не отправит. Укажите endpoint (Данные → Формы заявок), email компании (SEO → Сайт → E-mail) или выберите экспорт PHP / Next.js.`);
     if (insecure.length) add('html.endpoint-insecure', 'critical', insecure,
       `Form ${list(insecure)} sends to an endpoint that is not HTTPS: browsers block or expose the request. Use an https:// address.`,
       `Форма ${list(insecure)} отправляет на адрес без HTTPS: браузер заблокирует запрос или передаст данные открыто. Укажите адрес https://.`);
