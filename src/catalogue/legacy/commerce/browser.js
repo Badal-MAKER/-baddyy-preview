@@ -206,7 +206,7 @@ export function runCommerce(makeState) {
             el('div','sc-swatch-grid',skin.map((colour,index)=>{
               const tone=index+1;
               const background=light.value==='studio'?colour:'color-mix(in srgb,'+colour+' 87%, #fff 13%)';
-              return node('div',{class:'sc-swatch-tile',style:'background:'+background,'aria-label':t('Skin tone','Тон кожи')+' '+tone},
+              return node('div',{class:'sc-swatch-tile',role:'img',style:'background:'+background,'aria-label':t('Skin tone','Тон кожи')+' '+tone},
                 node('span',{style:'background:'+(variant?.colour || '#A85C68')+';opacity:'+(light.value==='studio'?'.8':'.64')}));
             })),
             el('p','sc-meta',t('Illustrative swatches. Screens and lighting affect the result.','Условные свотчи. Экран и освещение влияют на передачу оттенка.')));

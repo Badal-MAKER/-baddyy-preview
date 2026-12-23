@@ -1179,7 +1179,9 @@
         scroll-behavior: auto !important;
       }
     }
-  </style>
+  /* WCAG AA contrast: darker or lighter shades of the template colours, so a changed colour keeps working */
+#nova-pulse-landing .np-chip.is-selected{background:color-mix(in srgb,var(--np-accent-1) 78%,#000)}
+</style>
 </head>
 <body>
   <div id="nova-pulse-landing" data-theme="dopamine">
@@ -1216,14 +1218,14 @@
             <button type="button" class="np-dot-btn np-dot-aurora" data-set-theme="aurora" title="Cyber Aurora"></button>
           </div>
 
-          <button type="button" class="np-lang-btn" id="np-lang-toggle" aria-label="Switch language">
+          <button type="button" class="np-lang-btn" id="np-lang-toggle" title="Switch language">
             <span id="np-lang-label">EN</span>
             <span>/</span>
             <span style="opacity:0.6" id="np-lang-alt">RU</span>
           </button>
 
-          <button type="button" class="np-cart-btn" id="np-open-cart" aria-label="Open bag">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <button type="button" class="np-cart-btn" id="np-open-cart">
+            <svg role="img" aria-label="Open bag" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             <span class="np-cart-badge" id="np-cart-count">0</span>
           </button>
 
@@ -1365,10 +1367,10 @@
                 <p class="np-sub" data-i18n="cmp_sub" data-baddy-edit="cmp-sub" data-baddy-text>Drag the traffic optimization slider to preview how Nova Pulse outperforms a standard static page.</p>
                 <div style="margin-top:20px;">
                   <div class="np-slider-label">
-                    <span data-i18n="cmp_slider_lbl">Optimization Intensity</span>
+                    <span id="np-cmp-label" data-i18n="cmp_slider_lbl">Optimization Intensity</span>
                     <span id="np-cmp-pct" style="color:var(--np-accent-2);font-family:var(--np-mono);">85%</span>
                   </div>
-                  <input type="range" min="10" max="100" value="85" class="np-range" id="np-cmp-range" />
+                  <input type="range" min="10" max="100" value="85" class="np-range" id="np-cmp-range" aria-labelledby="np-cmp-label" />
                 </div>
               </div>
 
@@ -1411,7 +1413,7 @@
               </div>
             </div>
 
-            <div class="np-tabs" role="tablist">
+            <div class="np-tabs" role="group">
               <button type="button" class="np-tab-btn is-active" data-feat-tab="design" data-i18n="ftab_design">Dopamine Design</button>
               <button type="button" class="np-tab-btn" data-feat-tab="analytics" data-i18n="ftab_analytics">Live Analytics</button>
               <button type="button" class="np-tab-btn" data-feat-tab="speed" data-i18n="ftab_speed">Offline &amp; Speed</button>
@@ -1466,24 +1468,24 @@
               <div class="np-slider-group">
                 <div>
                   <div class="np-slider-label">
-                    <span data-i18n="roi_traffic">Monthly Visitors</span>
+                    <span id="np-roi-traffic-label" data-i18n="roi_traffic">Monthly Visitors</span>
                     <span id="np-roi-traffic-val" style="color:var(--np-accent-4);font-family:var(--np-mono);">25,000</span>
                   </div>
-                  <input type="range" min="2000" max="100000" step="1000" value="25000" class="np-range" id="np-roi-traffic" />
+                  <input type="range" min="2000" max="100000" step="1000" value="25000" class="np-range" id="np-roi-traffic" aria-labelledby="np-roi-traffic-label" />
                 </div>
                 <div>
                   <div class="np-slider-label">
-                    <span data-i18n="roi_cr">Current Conversion Rate</span>
+                    <span id="np-roi-cr-label" data-i18n="roi_cr">Current Conversion Rate</span>
                     <span id="np-roi-cr-val" style="color:var(--np-accent-4);font-family:var(--np-mono);">2.0%</span>
                   </div>
-                  <input type="range" min="0.5" max="6" step="0.1" value="2.0" class="np-range" id="np-roi-cr" />
+                  <input type="range" min="0.5" max="6" step="0.1" value="2.0" class="np-range" id="np-roi-cr" aria-labelledby="np-roi-cr-label" />
                 </div>
                 <div>
                   <div class="np-slider-label">
-                    <span data-i18n="roi_aov">Average Order Value ($)</span>
+                    <span id="np-roi-aov-label" data-i18n="roi_aov">Average Order Value ($)</span>
                     <span id="np-roi-aov-val" style="color:var(--np-accent-4);font-family:var(--np-mono);">$120</span>
                   </div>
-                  <input type="range" min="20" max="500" step="10" value="120" class="np-range" id="np-roi-aov" />
+                  <input type="range" min="20" max="500" step="10" value="120" class="np-range" id="np-roi-aov" aria-labelledby="np-roi-aov-label" />
                 </div>
               </div>
 

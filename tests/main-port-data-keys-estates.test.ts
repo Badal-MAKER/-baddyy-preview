@@ -22,8 +22,8 @@ const CASES: DataKeysCase[] = [
     id: 'aura-skyline',
     siteHtml: auraHtml,
     baseline: {
-      html: '18:04e60c56463827dacb3bc9dcd5c4d9f9ebb34e237b02a40149e79f6cccdf44c8',
-      php: '29:2b48cce9c315aaa3a7c7222203f8793b07d0c723e078dc3d6caf26ecb7079d89',
+      html: '18:8d8c08d1ca4f743ace1a425bc71843aa4f677082e440d5dbc71e83a8b6740ac3',
+      php: '29:bc7ae2d781355ea1f2dd38c0bb3803d805821422dffe981ad7a99f0b381fb642',
       next: '52:52d46a4d29121a48aede1d18f23c173f18a06711dcc0fd60eef8cebfcadb5b16',
     },
     texts: 98,
@@ -39,8 +39,8 @@ const CASES: DataKeysCase[] = [
     id: 'solaris-riviera',
     siteHtml: solarisHtml,
     baseline: {
-      html: '18:ab85051ec60595043357b39e4313192e264e221e259f243accefea83c66086dc',
-      php: '29:cb7c240dff91658901aba5067a19294791c25039bfeb7350cfc65ca628d94b13',
+      html: '18:52d3383a1b24677a8f3d63e8447e96963cec25f62cff62d91f509da741866be5',
+      php: '29:bcdb44d03c3466573731e154dae17197dc240cedce3a917cb363ac4861fc0172',
       next: '52:7976a1051872d2d413f643e55862a43c92d5d55fb2249c9060651f7dbad1fd85',
     },
     texts: 89,

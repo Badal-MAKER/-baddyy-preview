@@ -19,7 +19,7 @@
   --paper: #ffffff;
 
   --copper-soft: color-mix(in oklab, var(--copper) 14%, var(--paper));
-  --copper-deep: color-mix(in oklab, var(--copper) 78%, var(--graphite));
+  --copper-deep: color-mix(in oklab, var(--copper) 72%, var(--graphite));
   --line: color-mix(in oklab, var(--graphite) 12%, transparent);
   --line-dark: color-mix(in oklab, var(--paper) 14%, transparent);
   --muted: color-mix(in oklab, var(--graphite) 62%, var(--fog));
@@ -425,6 +425,10 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
 .lang-btn{font-weight:800;font-size:13px;letter-spacing:.06em;font-family:var(--font-sans)}
 .nav a,.logo b,.logo small{white-space:nowrap}
 @media (min-width:1024px) and (max-width:1279px){.header{padding:0 20px;gap:10px}.nav{gap:0}.nav a{padding:10px 7px;font-size:13.5px}.nav a[href="#/careers"],.header .logo small{display:none}}
+/* WCAG AA contrast: darker or lighter shades of the template colours, so a changed colour keeps working */
+.cu-foot .btn-ghost{color:var(--graphite)}
+.status-pill{color:var(--paper)}
+.office .kicker{color:var(--copper)}
 </style>
 </head>
 <body>
@@ -433,7 +437,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
 <a href="#app" class="sr-only">Skip to content</a>
 
 <header class="header">
-  <a href="#/home" class="logo" aria-label="Home">
+  <a href="#/home" class="logo">
     <span class="logo-mark" aria-hidden="true"></span>
     <span><b data-bind="brand.name">ARCLINE</b><small data-bind="brand.sub">Wire &amp; cable</small></span>
   </a>
@@ -448,7 +452,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
     <a href="#/careers">Careers</a>
   </nav>
   <div class="header-actions">
-    <button type="button" class="icon-btn lang-btn" data-lang-to="ru" aria-label="Русская версия" lang="ru">RU</button>
+    <button type="button" class="icon-btn lang-btn" data-lang-to="ru" aria-label="RU — русская версия" lang="ru">RU</button>
     <button class="icon-btn" data-open="quote-sheet" aria-label="Quote list">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>
       <span class="badge" data-count></span>
@@ -482,7 +486,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
   <a href="#/products" data-tab="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Catalogue</a>
   <a href="#/quote" data-tab="quote" class="bar-quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M9 9h6M9 12h4"/></svg>Quote<span class="badge" data-count></span></a>
   <a href="#/copper" data-tab="copper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Copper</a>
-  <button data-open="menu-sheet" aria-label="All sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+  <button data-open="menu-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
 </nav>
 
 <div class="sheet-bg" data-close></div>
@@ -507,7 +511,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
 <a href="#app" class="sr-only">К содержимому</a>
 
 <header class="header">
-  <a href="#/home" class="logo" aria-label="На главную">
+  <a href="#/home" class="logo">
     <span class="logo-mark" aria-hidden="true"></span>
     <span><b data-bind="brand.name">ARCLINE</b><small data-bind="brand.sub">Провод и кабель</small></span>
   </a>
@@ -522,7 +526,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
     <a href="#/careers">Карьера</a>
   </nav>
   <div class="header-actions">
-    <button type="button" class="icon-btn lang-btn" data-lang-to="en" aria-label="English version" lang="en">EN</button>
+    <button type="button" class="icon-btn lang-btn" data-lang-to="en" aria-label="EN — English version" lang="en">EN</button>
     <button class="icon-btn" data-open="quote-sheet" aria-label="Список запроса">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>
       <span class="badge" data-count></span>
@@ -556,7 +560,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
   <a href="#/products" data-tab="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Каталог</a>
   <a href="#/quote" data-tab="quote" class="bar-quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M9 9h6M9 12h4"/></svg>Котировка<span class="badge" data-count></span></a>
   <a href="#/copper" data-tab="copper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Медь</a>
-  <button data-open="menu-sheet" aria-label="Все разделы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Меню</button>
+  <button data-open="menu-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Меню</button>
 </nav>
 
 <div class="sheet-bg" data-close></div>
@@ -1124,7 +1128,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
     <section class="section dark"><div class="wrap">
       <div class="head-row"><div style="display:flex;flex-direction:column;gap:12px"><span class="kicker">Reviews</span><h2>Built on trust</h2></div>
       <div class="car-nav"><button data-car="-1" aria-label="Previous">${I.left}</button><button data-car="1" aria-label="Next">${I.right}</button></div></div>
-      <div class="carousel" id="reviews">${S.testimonials.map((t) => `
+      <div class="carousel" id="reviews" tabindex="0">${S.testimonials.map((t) => `
         <figure class="quote-card"><blockquote>«${esc(t.quote)}»</blockquote>
         <figcaption class="who"><b>${esc(t.name)}</b><span>${esc(t.role)}, ${esc(t.company)}</span></figcaption>
         <p class="reply"><b>${esc(S.brand.name)} replied</b>${esc(t.reply)}</p></figure>`).join("")}</div>
@@ -1514,7 +1518,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
           </div>
           <label class="lbl">Needed by<div class="seg" role="group" aria-label="Urgency" id="urg">${["Today", "This week", "Planning ahead"].map((t, i) => `<button type="button" aria-pressed="${i === 1}" data-urg="${t}">${t}</button>`).join("")}</div></label>
           <label class="lbl">Comments<textarea class="input" name="msg" placeholder="Project, delivery address, special requirements"></textarea></label>
-          <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Attach a specification"><b>Attach a specification</b><span id="drop-name">PDF, XLSX, DWG up to 10 MB</span><input type="file" id="file" hidden accept=".pdf,.xlsx,.xls,.csv,.dwg,.jpg,.png"></div>
+          <div class="dropzone" id="drop" tabindex="0" role="button"><b>Attach a specification</b><span id="drop-name">PDF, XLSX, DWG up to 10 MB</span><input type="file" id="file" hidden accept=".pdf,.xlsx,.xls,.csv,.dwg,.jpg,.png"></div>
           <label class="check"><input type="checkbox" name="agree" required>I agree to the processing of my personal data</label><span class="err" id="agree-err"></span>
           <button class="btn btn-copper" type="submit">Send request</button>
         </form>
@@ -1578,7 +1582,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
       <div class="grid g2 g4">${S.careers.benefits.map((b) => `<div class="p-sec reveal"><h3>${esc(b.title)}</h3><ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
     <section class="section dark"><div class="wrap">
       <div class="head-row"><div style="display:flex;flex-direction:column;gap:12px"><span class="kicker">Team voices</span><h2>In our people’s words</h2></div><div class="car-nav"><button data-car="-1" aria-label="Previous">${I.left}</button><button data-car="1" aria-label="Next">${I.right}</button></div></div>
-      <div class="carousel" id="reviews">${S.careers.voices.map((v) => `<figure class="quote-card"><blockquote>«${esc(v.quote)}»</blockquote><figcaption class="who"><b>${esc(v.name)}</b><span>${esc(v.role)}</span></figcaption></figure>`).join("")}</div>
+      <div class="carousel" id="reviews" tabindex="0">${S.careers.voices.map((v) => `<figure class="quote-card"><blockquote>«${esc(v.quote)}»</blockquote><figcaption class="who"><b>${esc(v.name)}</b><span>${esc(v.role)}</span></figcaption></figure>`).join("")}</div>
     </div></section>
     <section class="section paper"><div class="wrap"><span class="kicker">Our way</span><h2>Values</h2>${valuesBlock()}</div></section>
     <section class="section" id="jobs"><div class="wrap">
@@ -1963,7 +1967,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
     <section class="section dark"><div class="wrap">
       <div class="head-row"><div style="display:flex;flex-direction:column;gap:12px"><span class="kicker">Отзывы</span><h2>Держится на доверии</h2></div>
       <div class="car-nav"><button data-car="-1" aria-label="Назад">${I.left}</button><button data-car="1" aria-label="Вперёд">${I.right}</button></div></div>
-      <div class="carousel" id="reviews">${S.testimonials.map((t) => `
+      <div class="carousel" id="reviews" tabindex="0">${S.testimonials.map((t) => `
         <figure class="quote-card"><blockquote>«${esc(t.quote)}»</blockquote>
         <figcaption class="who"><b>${esc(t.name)}</b><span>${esc(t.role)}, ${esc(t.company)}</span></figcaption>
         <p class="reply"><b>Ответ ${esc(S.brand.name)}</b>${esc(t.reply)}</p></figure>`).join("")}</div>
@@ -2353,7 +2357,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
           </div>
           <label class="lbl">Когда нужно<div class="seg" role="group" aria-label="Срочность" id="urg">${["Сегодня", "На неделе", "Планирую"].map((t, i) => `<button type="button" aria-pressed="${i === 1}" data-urg="${t}">${t}</button>`).join("")}</div></label>
           <label class="lbl">Комментарий<textarea class="input" name="msg" placeholder="Объект, адрес доставки, особые требования"></textarea></label>
-          <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Прикрепить спецификацию"><b>Прикрепить спецификацию</b><span id="drop-name">PDF, XLSX, DWG до 10 МБ</span><input type="file" id="file" hidden accept=".pdf,.xlsx,.xls,.csv,.dwg,.jpg,.png"></div>
+          <div class="dropzone" id="drop" tabindex="0" role="button"><b>Прикрепить спецификацию</b><span id="drop-name">PDF, XLSX, DWG до 10 МБ</span><input type="file" id="file" hidden accept=".pdf,.xlsx,.xls,.csv,.dwg,.jpg,.png"></div>
           <label class="check"><input type="checkbox" name="agree" required>Согласен на обработку персональных данных</label><span class="err" id="agree-err"></span>
           <button class="btn btn-copper" type="submit">Отправить запрос</button>
         </form>
@@ -2417,7 +2421,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
       <div class="grid g2 g4">${S.careers.benefits.map((b) => `<div class="p-sec reveal"><h3>${esc(b.title)}</h3><ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
     <section class="section dark"><div class="wrap">
       <div class="head-row"><div style="display:flex;flex-direction:column;gap:12px"><span class="kicker">Голоса команды</span><h2>Говорят сотрудники</h2></div><div class="car-nav"><button data-car="-1" aria-label="Назад">${I.left}</button><button data-car="1" aria-label="Вперёд">${I.right}</button></div></div>
-      <div class="carousel" id="reviews">${S.careers.voices.map((v) => `<figure class="quote-card"><blockquote>«${esc(v.quote)}»</blockquote><figcaption class="who"><b>${esc(v.name)}</b><span>${esc(v.role)}</span></figcaption></figure>`).join("")}</div>
+      <div class="carousel" id="reviews" tabindex="0">${S.careers.voices.map((v) => `<figure class="quote-card"><blockquote>«${esc(v.quote)}»</blockquote><figcaption class="who"><b>${esc(v.name)}</b><span>${esc(v.role)}</span></figcaption></figure>`).join("")}</div>
     </div></section>
     <section class="section paper"><div class="wrap"><span class="kicker">Наш путь</span><h2>Ценности</h2>${valuesBlock()}</div></section>
     <section class="section" id="jobs"><div class="wrap">

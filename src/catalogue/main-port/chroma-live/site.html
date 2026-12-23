@@ -174,9 +174,9 @@ h3{font-size:clamp(21px,2.4vw,32px);line-height:1.05}
 .mini-row strong{font-size:14px;letter-spacing:-.02em}
 .mini-row span{font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em}
 .track-chip{display:inline-flex;border-radius:999px;padding:6px 9px;font-family:var(--font-mono);font-size:10px;font-weight:950;letter-spacing:.06em;text-transform:uppercase}
-.track-tech{background:rgba(108,92,231,.12);color:var(--accent-violet)}
-.track-design{background:rgba(255,126,95,.14);color:#C84E35}
-.track-code{background:rgba(0,210,211,.14);color:#008789}
+.track-tech{background:rgba(108,92,231,.12);color:color-mix(in srgb,var(--accent-violet) 88%,#000)}
+.track-design{background:rgba(255,126,95,.14);color:#AD3E27}
+.track-code{background:rgba(0,210,211,.14);color:#007476}
 .track-culture{background:rgba(24,24,46,.08);color:var(--text-muted)}
 .widget-map{height:138px;border-radius:20px;background:linear-gradient(135deg,rgba(108,92,231,.12),rgba(0,210,211,.12)),#fff;border:1px solid var(--border-subtle);position:relative;overflow:hidden}
 .widget-map svg{position:absolute;inset:0;width:100%;height:100%}
@@ -343,7 +343,7 @@ body::after{background:radial-gradient(ellipse at center,rgba(255,255,255,.30),t
 .home-side{padding:26px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:19px}
 .home-side .countdown-pill{padding:10px 16px;background:#F8F7F4;border:1px solid #DEDDD7;box-shadow:0 7px 18px rgba(24,24,46,.08)}
 .home-side .pulse-dot{background:#6C5CE7;box-shadow:0 0 0 5px rgba(108,92,231,.10);animation:none}
-.home-side .countdown-text{font-family:"Arial Narrow",var(--font-sans);font-size:15px;font-weight:850;color:#6C5CE7;letter-spacing:.01em}.countdown-time{color:#00AEB0;margin-left:6px}
+.home-side .countdown-text{font-family:"Arial Narrow",var(--font-sans);font-size:15px;font-weight:850;color:#6C5CE7;letter-spacing:.01em}.countdown-time{color:#007678;margin-left:6px}
 .home-edition{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-size:25px;font-weight:950;letter-spacing:-.035em;text-transform:uppercase;margin-top:16px;transform:scaleX(.88);transform-origin:left top}
 .home-side h1{font-family:var(--font-sans);font-size:58px;font-weight:950;line-height:.99;letter-spacing:-.065em;text-transform:uppercase;width:max-content;max-width:none;transform:scaleX(.70);transform-origin:left top;margin:0 0 -2px}
 .home-title-line{display:block;white-space:nowrap}
@@ -369,7 +369,9 @@ body::after{background:radial-gradient(ellipse at center,rgba(255,255,255,.30),t
 
 /* Labels must not intercept clicks on the interactive venue zones. */
 #venue-svg text{pointer-events:none}
-.home-side,.home-side-copy{min-width:0;max-width:100%}.home-date,.home-side .lede{overflow-wrap:anywhere}</style>
+.home-side,.home-side-copy{min-width:0;max-width:100%}.home-date,.home-side .lede{overflow-wrap:anywhere}/* WCAG AA contrast: darker or lighter shades of the template colours, so a changed colour keeps working */
+.agenda-peach{color:var(--text-ink)}
+</style>
 </head>
 <body>
 <header class="floating-nav" data-baddy-section="header" data-baddy-edit="navbar">
@@ -433,7 +435,7 @@ body::after{background:radial-gradient(ellipse at center,rgba(255,255,255,.30),t
         </article>
 
         <article class="card home-speakers card-pad" data-baddy-section="featured-speakers" data-baddy-widget="featured-speakers">
-          <a href="#/speakers" class="home-speakers-link" aria-label="Explore speakers">
+          <a href="#/speakers" class="home-speakers-link" title="Explore speakers">
             <div class="home-card-heading" data-i18n="home.speakersKicker">SPEAKERS • 48+ GLOBAL VISIONARIES</div>
             <div class="speaker-mini-grid">
               <div><img class="speaker-mini-avatar" src="images/home-elena.jpg" alt="Dr. Elena Vance"><strong>Dr. Elena Vance</strong><span data-i18n="home.roleSpatial">Spatial Computing</span></div>
@@ -459,7 +461,7 @@ body::after{background:radial-gradient(ellipse at center,rgba(255,255,255,.30),t
 
           <article class="card home-map card-pad" data-baddy-widget="mini-map">
             <div class="home-card-heading" data-i18n="home.mapKicker">INTERACTIVE STAGE MAP</div>
-            <a href="#/venue" class="iso-map" aria-label="Open interactive venue map">
+            <a href="#/venue" class="iso-map" title="Open interactive venue map">
               <svg viewBox="0 0 300 170" aria-hidden="true">
                 <g stroke-linejoin="round">
                   <path d="M25 112 100 70l72 34-78 45Z" fill="#E8E4FF" stroke="#B9B3FF"/><path d="m25 112 0 18 69 39v-20Z" fill="#CFC7FF" stroke="#B9B3FF"/><path d="m94 169 78-45v-20l-78 45Z" fill="#B9B3FF" stroke="#A79DFF"/>
@@ -606,11 +608,11 @@ body::after{background:radial-gradient(ellipse at center,rgba(255,255,255,.30),t
 </footer>
 
 <nav class="mobile-bottom-nav" aria-label="Mobile navigation" data-baddy-widget="mobile-bottom-nav">
-  <button type="button" data-route-link="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.home">Home</span></button>
-  <button type="button" data-route-link="schedule" aria-label="Schedule"><svg viewBox="0 0 24 24"><path d="M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="nav.schedule">Schedule</span></button>
-  <button type="button" data-route-link="venue" aria-label="Venue map"><svg viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.venue">Venue</span></button>
-  <button type="button" data-route-link="tickets" aria-label="Tickets"><svg viewBox="0 0 24 24"><path d="M4 9V7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a2 2 0 0 0 0 6v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a2 2 0 0 0 0-6Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 7v2m0 6v2m0-6v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="nav.tickets">Tickets</span></button>
-  <button type="button" data-route-link="speakers" aria-label="Speakers"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="nav.speakers">Speakers</span></button>
+  <button type="button" data-route-link="home"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.home">Home</span></button>
+  <button type="button" data-route-link="schedule"><svg viewBox="0 0 24 24"><path d="M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="nav.schedule">Schedule</span></button>
+  <button type="button" data-route-link="venue"><svg viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.venue">Venue</span></button>
+  <button type="button" data-route-link="tickets"><svg viewBox="0 0 24 24"><path d="M4 9V7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a2 2 0 0 0 0 6v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a2 2 0 0 0 0-6Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 7v2m0 6v2m0-6v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="nav.tickets">Tickets</span></button>
+  <button type="button" data-route-link="speakers"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="nav.speakers">Speakers</span></button>
 </nav>
 
 <div class="drawer-backdrop" id="drawer-backdrop"></div>

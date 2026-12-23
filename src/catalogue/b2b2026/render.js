@@ -424,7 +424,7 @@ h('strong', null, money(row.price) + ' ' + t(sec.unitLabel))))))));
         })();
 
     const paletteStyle = '--b2b-bg:' + spec.palette.background + ';--b2b-surface:' + spec.palette.surface +
-      ';--b2b-text:' + spec.palette.text + ';--b2b-primary:' + spec.palette.primary +
+      ';--b2b-text:' + spec.palette.text + ';--b2b-primary:' + spec.palette.primary + ';--b2b-on-primary:' + spec.palette.onPrimary +
       ';--b2b-accent:' + spec.palette.accent + ';--b2b-muted:' + spec.palette.muted;
 
     return h('div', {

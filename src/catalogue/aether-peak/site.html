@@ -174,7 +174,7 @@
           </div>
           <div>
             <span data-baddy-edit="text" class="font-display font-bold text-lg sm:text-xl tracking-tight text-obsidian block leading-none">AETHER PEAK</span>
-            <span class="font-mono text-[9px] tracking-widest text-slate-400 uppercase block mt-0.5">ALPINE SYSTEMS // 3L</span>
+            <span class="font-mono text-[9px] tracking-widest text-slate-500 uppercase block mt-0.5">ALPINE SYSTEMS // 3L</span>
           </div>
         </a>
 
@@ -195,17 +195,17 @@
           <!-- Search Trigger -->
           <button onclick="openSearchModal()" aria-label="Search products" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition flex items-center gap-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <span class="hidden xl:inline text-xs font-mono text-slate-400 pr-1">Search...</span>
+            <span class="hidden xl:inline text-xs font-mono text-slate-500 pr-1">Search...</span>
           </button>
 
           <!-- Wishlist Trigger -->
-          <button onclick="toggleDrawer('wishlist')" aria-label="Wishlist" class="relative p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <button onclick="toggleDrawer('wishlist')" class="relative p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+            <svg role="img" aria-label="Wishlist" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-violetpeak text-white font-mono text-[10px] font-bold flex items-center justify-center">0</span>
           </button>
 
           <!-- Cart Trigger -->
-          <button onclick="toggleDrawer('cart')" aria-label="Bag" class="px-3.5 py-2 rounded-xl bg-limevolt hover:brightness-95 text-obsidian font-display font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
+          <button onclick="toggleDrawer('cart')" class="px-3.5 py-2 rounded-xl bg-limevolt hover:brightness-95 text-obsidian font-display font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             <span>Bag</span>
             <span id="cart-count-pill" class="px-1.5 py-0.5 rounded-md bg-obsidian text-limevolt font-mono text-xs">2</span>
@@ -453,11 +453,11 @@
               <!-- Temperature Slider -->
               <div>
                 <div class="flex justify-between font-mono text-xs mb-2">
-                  <span class="text-slate-400">AMBIENT TEMPERATURE</span>
+                  <span id="sim-temp-name" class="text-slate-400">AMBIENT TEMPERATURE</span>
                   <span id="sim-temp-val" class="text-limevolt font-bold text-sm">-12°C / 10°F</span>
                 </div>
-                <input id="sim-temp" type="range" min="-25" max="10" value="-12" oninput="updateWeatherSimulator()" class="w-full" />
-                <div class="flex justify-between font-mono text-[10px] text-slate-500 mt-1">
+                <input id="sim-temp" aria-labelledby="sim-temp-name" type="range" min="-25" max="10" value="-12" oninput="updateWeatherSimulator()" class="w-full" />
+                <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1">
                   <span>-25°C (Arctic)</span>
                   <span>-10°C (Alpine)</span>
                   <span>+10°C (Spring)</span>
@@ -467,11 +467,11 @@
               <!-- Altitude Slider -->
               <div>
                 <div class="flex justify-between font-mono text-xs mb-2">
-                  <span class="text-slate-400">SUMMIT ALTITUDE</span>
+                  <span id="sim-alt-name" class="text-slate-400">SUMMIT ALTITUDE</span>
                   <span id="sim-alt-val" class="text-violet-400 font-bold text-sm">2,850 m</span>
                 </div>
-                <input id="sim-alt" type="range" min="1500" max="4500" step="50" value="2850" oninput="updateWeatherSimulator()" class="w-full" />
-                <div class="flex justify-between font-mono text-[10px] text-slate-500 mt-1">
+                <input id="sim-alt" aria-labelledby="sim-alt-name" type="range" min="1500" max="4500" step="50" value="2850" oninput="updateWeatherSimulator()" class="w-full" />
+                <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1">
                   <span>1,500m (Treeline)</span>
                   <span>3,000m (Glacier)</span>
                   <span>4,500m (High Peak)</span>
@@ -481,11 +481,11 @@
               <!-- Wind Speed Slider -->
               <div>
                 <div class="flex justify-between font-mono text-xs mb-2">
-                  <span class="text-slate-400">RIDGE WIND SPEED</span>
+                  <span id="sim-wind-name" class="text-slate-400">RIDGE WIND SPEED</span>
                   <span id="sim-wind-val" class="text-white font-bold text-sm">32 km/h</span>
                 </div>
-                <input id="sim-wind" type="range" min="0" max="90" value="32" oninput="updateWeatherSimulator()" class="w-full" />
-                <div class="flex justify-between font-mono text-[10px] text-slate-500 mt-1">
+                <input id="sim-wind" aria-labelledby="sim-wind-name" type="range" min="0" max="90" value="32" oninput="updateWeatherSimulator()" class="w-full" />
+                <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1">
                   <span>0 km/h (Calm)</span>
                   <span>45 km/h (Gale)</span>
                   <span>90 km/h (Storm)</span>
@@ -528,7 +528,7 @@
                   <span class="text-xs text-slate-400 block">Bundle Kit Price (15% Applied)</span>
                   <div class="flex items-baseline gap-2">
                     <span id="sim-kit-total" class="font-display font-bold text-2xl text-limevolt">$1,163</span>
-                    <span id="sim-kit-orig" class="font-mono text-sm text-slate-500 line-through">$1,368</span>
+                    <span id="sim-kit-orig" class="font-mono text-sm text-slate-400 line-through">$1,368</span>
                   </div>
                 </div>
                 <button onclick="addSimulatedKitToCart()" class="px-6 py-3.5 rounded-2xl bg-limevolt hover:brightness-95 text-obsidian font-display font-bold text-sm transition flex items-center justify-center gap-2">
@@ -621,7 +621,7 @@
 
               <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between gap-3">
                 <div>
-                  <span class="text-xs text-slate-400 block">Unit Price</span>
+                  <span class="text-xs text-slate-500 block">Unit Price</span>
                   <span id="lb-prod-price" class="font-display font-bold text-2xl text-obsidian">$799</span>
                 </div>
                 <button id="lb-add-btn" onclick="quickAddProduct('summit-gtx-pro')" class="px-5 py-3 rounded-xl bg-obsidian hover:bg-violetpeak text-white font-display font-bold text-sm transition">

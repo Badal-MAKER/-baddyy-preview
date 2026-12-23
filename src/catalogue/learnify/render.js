@@ -117,7 +117,7 @@ export function createLearnifyRenderer(h, raw, css, script) {
         h('nav',{class:'lf-nav','aria-label':t('Main navigation','Главная навигация')},...nav.map(([path,en,ru])=>
           h('a',{href:ctx.href('/'+path),'aria-current':path===slug||path==='tracks'&&slug.startsWith('track-')?'page':undefined},t(en,ru)))),
         el('div','lf-search',h('input',{type:'search','data-lf-search':'','aria-label':t('Search Learnify','Поиск Learnify'),
-          placeholder:t('What do you want to learn?','Что хотите изучить?'),'aria-expanded':'false'}),
+          placeholder:t('What do you want to learn?','Что хотите изучить?')}),
           h('div',{class:'lf-results','data-lf-results':'',hidden:true},...nav.map(([path,en,ru])=>a('/'+path,t(en,ru))),
             ...items('lf-courses').map(({id,data})=>a(trackPath(id),ctx.str(data.title))),h('p',{'data-lf-no-results':'',hidden:true},t('No matches','Ничего не найдено')))),
         el('div','lf-actions',action('/login','Log In','Войти','lf-button lf-outline'),enroll))),

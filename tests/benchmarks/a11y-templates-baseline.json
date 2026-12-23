@@ -1,47 +1,17 @@
 {
   "note": "Critical/serious WCAG 2.1 AA violations per exported home page (mobile), written by scripts/benchmark-smoke.mjs --write-baseline. Counts may only go down.",
   "templates": {
-    "arcline": {
-      "color-contrast": 5,
-      "label-content-name-mismatch": 3,
-      "scrollable-region-focusable": 1
-    },
-    "prism-flow": {
-      "color-contrast": 3,
-      "label-content-name-mismatch": 1,
-      "scrollable-region-focusable": 1
-    },
-    "botanical-alchemy": {
-      "color-contrast": 14
-    },
-    "aura-skyline": {
-      "color-contrast": 6,
-      "label-content-name-mismatch": 1
-    },
-    "aura-studio": {
-      "color-contrast": 6
-    },
-    "azulejo-mar": {
-      "label-content-name-mismatch": 2
-    },
-    "aurelia-medical": {
-      "aria-hidden-focus": 2,
-      "color-contrast": 13,
-      "label-content-name-mismatch": 2
-    },
-    "nova-pulse-landing": {
-      "label-content-name-mismatch": 2,
-      "label": 1
-    },
-    "learnify": {
-      "aria-allowed-attr": 1
-    },
+    "arcline": {},
+    "prism-flow": {},
+    "botanical-alchemy": {},
+    "aura-skyline": {},
+    "aura-studio": {},
+    "azulejo-mar": {},
+    "aurelia-medical": {},
+    "nova-pulse-landing": {},
+    "learnify": {},
     "orbit-pulse-explorer": {},
-    "solstice-pulse": {
-      "color-contrast": 3,
-      "label-content-name-mismatch": 1,
-      "scrollable-region-focusable": 1
-    },
+    "solstice-pulse": {},
     "flagship-soft-structure": {},
     "session-room": {}
   }

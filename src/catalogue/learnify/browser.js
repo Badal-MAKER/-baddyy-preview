@@ -14,10 +14,9 @@ export function runLearnify() {
       results.hidden = !query;
       for (const link of resultItems) link.hidden = !query || !link.textContent.toLowerCase().includes(query);
       one('no-results').hidden = resultItems.some(link => !link.hidden);
-      search.setAttribute('aria-expanded', String(!results.hidden));
     });
     search.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { results.hidden = true; search.setAttribute('aria-expanded','false'); }
+      if (event.key === 'Escape') { results.hidden = true; }
     });
 
     for (const tab of all('level-button')) {
