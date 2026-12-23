@@ -975,4 +975,7 @@ export const UI_ZH: Readonly<Record<string, string>> = {
   'The project is still here. Undo the last change and the editor opens again.': '项目仍然保留。撤销最近一次更改后，编辑器会重新打开。',
   'Undo the change': '撤销更改',
   'Download a copy of the project': '下载项目副本',
+  'Other texts of the block': '此区块的其他文字',
+  'Identical texts on the page change together.': '页面上相同的文字会一起更改。',
+  'Show all': '全部显示',
 };

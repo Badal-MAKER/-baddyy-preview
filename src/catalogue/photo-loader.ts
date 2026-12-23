@@ -4,6 +4,7 @@
  * Сборка шаблона (`template.build`) синхронна, поэтому всё, что строит шаблон (демо, создание проекта, ИИ), сначала ждёт
  * `ensurePhotos(templateId)`.
  */
+import './core-variants';
 import photoMap from './photo-map.json';
 import { rememberAssetSource } from './asset-sources';
 
@@ -38,8 +39,12 @@ export function registerPhotoModule(key: string, load: () => Promise<void>) {
 export function registerTemplateResource(templateId: string, init: () => Promise<void>) {
   const key = `template:${templateId}`;
   templateResources.set(templateId, key);
-  loaders.set(key, init);
+  loaders.set(key, async () => { await init(); resourceReady(); });
 }
+
+let resourceReady = () => {};
+/** Runs each time a template-specific renderer has been installed. */
+export function afterTemplateResource(run: () => void) { resourceReady = run; }
 
 /** Переносит загруженные данные в объекты заглушки на месте (их могли запомнить при запуске); строки заменяются. */
 export function fillPhotos<T>(target: T, source: T): T {

@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { kitFor, kitOwnPhotoSrc, kitPhotoSrc, kitState, kitTextKey } from '../catalogue/estates/kit';
 import { defaultAssetUrl, detailPages, getPath, setPath, t, duplicateSection, findSection, isObj, moveSection, removeSection, renderDocument, setText, updateSection, type Site } from '../core';
+import { listOwnTexts } from '../catalogue/own-texts';
 import { HIGHLIGHT_EVENT, peekField, requestFocus, setSlotAspects } from './focus';
 import { siteCss } from '../export/files';
 import { getState, goFlexible, select, setLocale, setPage, setPanel, toast, update, useApp } from './store';
@@ -269,7 +270,12 @@ function findText(site: Site, id: string, text: string, locale: string, quiet: b
   if (!sec) return;
   const kit = kitFor(sec.variant);
   const key = kit && kitTextKey(kit.manifest, kitState(sec.props), text, locale);
-  const path = key ? `kit.t.${key}` : textPath(sec.props, text, locale);
+  const own = (sec.props.ownTexts ?? {}) as Record<string, Record<string, string> | undefined>;
+  const shown = (x: { key: string; text: string }) => (own[x.key]?.[locale] ?? x.text).replace(/\s+/g, ' ').trim();
+  const list = key ? [] : listOwnTexts(site, getState().pageId ?? site.pages[0]!.id, sec, locale);
+  const words = text.replace(/\s+/g, ' ').trim();
+  const mine = list.find((x) => shown(x) === words) ?? list.find((x) => shown(x).length > 3 && words.includes(shown(x)));
+  const path = key ? `kit.t.${key}` : textPath(sec.props, text, locale) ?? (mine && `ownTexts.${mine.key}`);
   if (path && quiet) { peek(id, path); return; }
   if (path) { select(id); requestFocus({ panel: 'inspector', path }); return; }
   const lng = getState().lang;

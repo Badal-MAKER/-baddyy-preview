@@ -1,3 +1,4 @@
+import './core-variants';
 import { prioritizeRecentTemplates } from './recent-templates';
 import './next-addons';
 // Каталог шаблонов 2026: пакеты шаблонов и выпуск «catalogue-five» из опубликованной сборки,
@@ -23,6 +24,8 @@ import { registerTrade, tradeDesk } from './trade';
 import { learnify, registerLearnify } from './learnify';
 import { clarityClinic, registerClarity } from './clarity';
 import { CATALOGUE_ORDER } from './order';
+import { installOwnTexts } from './own-texts';
+import { afterTemplateResource } from './photo-loader';
 import { LEGACY_LEAD } from './lead-script';
 import { BOOKING_TEMPLATES } from './booking/template.js';
 import { COLLECTION_TEMPLATES, NEXT_WAVE_TEMPLATES } from './collection/template.js';
@@ -127,6 +130,8 @@ export function installCatalogue(): void {
     const added = SECTIONS[type].variants.filter((v) => !before.get(type)!.has(v));
     if (added.length) BOUND_VARIANTS[type] = new Set([...(BOUND_VARIANTS[type] ?? []), ...added]);
   }
+  installOwnTexts();
+  afterTemplateResource(installOwnTexts); // packs loaded on demand add their layouts later
   // ARCHIVE OBJECTS is held back from the published site until the owner releases it (tests and dev still include it).
   if (import.meta.env.PROD && !import.meta.env.VITE_ARCHIVE_OBJECTS) {
     const held = list.findIndex((item) => item.id === archiveObjects.id);

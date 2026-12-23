@@ -1,4 +1,5 @@
 /** Section inspector. Beginner: content fields. Pro: + layout, grid, spacing, attributes and raw JSON. */
+import { OwnTexts } from './OwnTexts';
 import { createContext, useContext, useEffect, useState } from 'react';
 import {
   findSection, getPath, ICONS, touch, isBuiltinArt, isObj, moveSection, duplicateSection, removeSection, Section as SectionSchema, SECTIONS, selectableVariants, setPath,
@@ -458,6 +459,7 @@ export function Inspector() {
           {fields.map((f) => <FieldEditor key={f.key} path={f.key} def={f} value={s.props[f.key]} onChange={(v) => setProp(f.key, v)} site={site} locale={locale} lang={lang} pro={pro} />)}
         </PhotosCtx.Provider>
       </Group>
+      <OwnTexts key={`${s.id}|${locale}`} site={site} pageId={pageOf.id} section={s} locale={locale} lang={lang} />
       <Group title={pick(lang, 'Оформление', 'Style')}>
         {(() => {
           const bg2 = readSectionBg(s);
