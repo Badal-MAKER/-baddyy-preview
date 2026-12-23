@@ -593,3 +593,7 @@ HANDOVER §3 п. 6: «AI Assistant: независимые провайдеры,
 - Измеритель `scripts/benchmark-smoke.mjs` исправлен (раньше без CSS/JS/фото). Порог не менялся.
 - Эталоны адресно, без `GOLDEN_UPDATE`: 6 в `source-ahead.json`, 1 (FERROLINE) в `live-catalogue.json`, `live-html.json` и `live-export.json`, 9 дайджестов страниц и 2 дайджеста фото в `tests/main-port-*.test.ts`.
 - Откат: `git revert -m 1 <merge-commit>` отдельным PR в `source`.
+
+## Выпуск 2026-12-23, Run #70
+- PR #122 (скорость, FERROLINE) смержен: `7be0645`, CI `source` Run #387 — успех, Publish Run #70 — успех с первой попытки. `main` = `775b9d5`.
+- Живой сайт: 10 изменённых файлов демо совпадают с `source` побайтно; AZULEJO MAR и PRISM FLOW открываются в редакторе, все фото на месте, ошибок нет.
