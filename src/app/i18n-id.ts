@@ -975,4 +975,7 @@ export const UI_ID: Readonly<Record<string, string>> = {
   'The project is still here. Undo the last change and the editor opens again.': 'Proyek masih ada. Urungkan perubahan terakhir dan editor akan terbuka lagi.',
   'Undo the change': 'Urungkan perubahan',
   'Download a copy of the project': 'Unduh salinan proyek',
+  'Other texts of the block': 'Teks lain di blok ini',
+  'Identical texts on the page change together.': 'Teks yang sama di halaman berubah bersamaan.',
+  'Show all': 'Tampilkan semua',
 };
