@@ -1,7 +1,7 @@
 import type { RenderCtx, Section } from '../../core';
-import { kitFor, kitRuntime, kitState, registerKit, type KitHints, type KitManifest } from '../estates/kit';
+import { kitFor, kitOwnPhotoSrc, kitRuntime, kitState, registerKit, type KitHints, type KitManifest } from '../estates/kit';
 import { KIT_DOM_BRIDGE } from '../estates/kit-dom-bridge';
-import { applyDataEdits, isDataKey, sinkSafe } from './data-keys';
+import { applyDataEdits, findDataBlocks, isDataKey, resolveDataLeaf, sinkSafe } from './data-keys';
 
 /**
  * Stage 3.2 TemplateAdapter for main-port page copies (legacy-theme engine).
@@ -53,6 +53,26 @@ export function registerMainPortAdapter(id: string, manifest: KitManifest, hints
 }
 
 /**
+ * Where a slot's template photo lives (`/assets/mp/<id>/<file>`): a fixed slot is named after its file, a data slot holds
+ * the path in the page data. Looked up once per slot, when the photo panel asks for it.
+ */
+export function mainPortPhotoSrc(html: string, prefix: string, files: readonly string[]): (slot: string) => string | undefined {
+  const known = new Map<string, string | undefined>();
+  let blocks: ReturnType<typeof findDataBlocks> | undefined;
+  const find = (slot: string) => {
+    if (!isDataKey(slot)) return files.find((f) => f.replace(/\.[^.]+$/, '') === slot && /\.(?:jpe?g|png|webp|avif)$/i.test(f));
+    blocks ??= findDataBlocks(html);
+    const value = resolveDataLeaf(blocks, slot, 'en')?.node.value;
+    const name = value?.split('/').pop();
+    return files.find((f) => f === name);
+  };
+  return (slot) => {
+    if (!known.has(slot)) { const file = find(slot); known.set(slot, file && prefix + file); }
+    return known.get(slot);
+  };
+}
+
+/**
  * Some page copies switch EN/RU on their own root element (`<div id="<id>" lang>`), not on `<html>`; the Kit bridge follows
  * `<html lang>`. This mirrors the root's `lang` to `<html>` (a no-op for pages that set `<html lang>` themselves).
  */
@@ -81,7 +101,8 @@ export interface MainPortEdits {
 
 export function mainPortEdits(id: string, adapter: MainPortAdapter, section: Section, ctx: RenderCtx, body: string, prefix: string): MainPortEdits {
   const { manifest, hints } = adapter;
-  const state = kitState(section.props);
+  const saved = kitState(section.props);
+  const state = saved.photos ? { ...saved, photos: Object.fromEntries(Object.entries(saved.photos).map(([slot, p]) => [slot, p?.src ? { ...p, src: kitOwnPhotoSrc(id, slot, p.src) } : p])) } : saved;
   // Stage 3.2c data keys: texts and photos the page script keeps in its JS data are edited in the data itself (see
   // data-keys.ts); the DOM bridge gets only its own keys.
   // Each text is made safe for the place the page script puts it (Kit manifest `esc`, see sinkSafe).

@@ -242,6 +242,608 @@
    "en": "Stainless steel · acrylic",
    "ru": "Нержавеющая сталь · Акрил",
    "esc": "html"
+  },
+  {
+   "k": "data:L/add",
+   "page": "home",
+   "en": "Add +",
+   "ru": "Добавить +",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/independent-objects-copenhagen",
+   "page": "home",
+   "en": "Independent objects · Copenhagen",
+   "ru": "Независимые объекты · Копенгаген",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/objects-with-quiet-gravity/0",
+   "page": "home",
+   "en": "Objects with",
+   "ru": "Объекты с",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/objects-with-quiet-gravity/1",
+   "page": "home",
+   "en": "quiet gravity.",
+   "ru": "тихой гравитацией.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/furniture-and-light-for-spaces-that-do-not-follo",
+   "page": "home",
+   "en": "Furniture and light for spaces that do not follow the noise. Honest materials, sculptural silhouettes, produced in considered editions.",
+   "ru": "Мебель и свет для пространств вне суеты. Честные материалы, скульптурные силуэты и продуманные малые серии.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/explore-the-collection",
+   "page": "home",
+   "en": "Explore the collection",
+   "ru": "Смотреть коллекцию",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/our-philosophy",
+   "page": "home",
+   "en": "Our philosophy",
+   "ru": "Наша философия",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/drag-to-rotate",
+   "page": "home",
+   "en": "Drag to rotate",
+   "ru": "Вращайте объект",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/small-batch-production",
+   "page": "home",
+   "en": "Small batch production",
+   "ru": "Малые серии",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/honest-materials",
+   "page": "home",
+   "en": "Honest materials",
+   "ru": "Честные материалы",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/worldwide-delivery",
+   "page": "home",
+   "en": "Worldwide delivery",
+   "ru": "Доставка по миру",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/five-year-care",
+   "page": "home",
+   "en": "Five-year care",
+   "ru": "Пятилетняя забота",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/selected-objects-2026",
+   "page": "home",
+   "en": "Selected objects / 2026",
+   "ru": "Избранные объекты / 2026",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/designed-to-be-felt",
+   "page": "home",
+   "en": "Designed to be felt.",
+   "ru": "Созданы для ощущений.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/view-all-objects",
+   "page": "home",
+   "en": "View all objects",
+   "ru": "Все объекты",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/material-intelligence",
+   "page": "home",
+   "en": "Material intelligence",
+   "ru": "Разум материалов",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/less-but-alive",
+   "page": "home",
+   "en": "Less, but alive.",
+   "ru": "Меньше, но живее.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/we-leave-room-for-the-grain-the-pore-the-irregul",
+   "page": "home",
+   "en": "We leave room for the grain, the pore, the irregular edge. Our objects are not made to dominate a room, but to change how you feel inside it.",
+   "ru": "Мы оставляем место текстуре, порам и неровному краю. Наши объекты не подчиняют пространство — они меняют ваши ощущения внутри него.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/inside-the-atelier",
+   "page": "home",
+   "en": "Inside the atelier",
+   "ru": "Внутри ателье",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/a-note-from-our-founder",
+   "page": "home",
+   "en": "A note from our founder",
+   "ru": "Слова основателя",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/the-most-radical-object-is-the-one-you-never-nee",
+   "page": "home",
+   "en": "The most radical object is the one you never need to replace.",
+   "ru": "Самый радикальный объект — тот, который никогда не придётся заменять.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/private-viewings",
+   "page": "home",
+   "en": "Private viewings",
+   "ru": "Закрытые показы",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/new-objects-rarely-in-your-inbox",
+   "page": "home",
+   "en": "New objects. Rarely in your inbox.",
+   "ru": "Новые объекты. Редко — в вашей почте.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/your-email-address",
+   "page": "home",
+   "en": "Your email address",
+   "ru": "Ваш email",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/keep-me-posted",
+   "page": "home",
+   "en": "Keep me posted",
+   "ru": "Подписаться",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/demo-form-your-address-stays-in-this-browser-and",
+   "page": "home",
+   "en": "Demo form: your address stays in this browser and is not sent.",
+   "ru": "Демо-форма: адрес остаётся в браузере и никуда не отправляется.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/all-objects",
+   "page": "catalog",
+   "en": "All objects",
+   "ru": "Все объекты",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/seating",
+   "page": "catalog",
+   "en": "Seating",
+   "ru": "Сиденья",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/lighting",
+   "page": "catalog",
+   "en": "Lighting",
+   "ru": "Свет",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/tables",
+   "page": "catalog",
+   "en": "Tables",
+   "ru": "Столы",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/home",
+   "page": "catalog",
+   "en": "Home",
+   "ru": "Главная",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/collection",
+   "page": "home",
+   "en": "Collection",
+   "ru": "Коллекция",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/the-collection",
+   "page": "catalog",
+   "en": "The collection",
+   "ru": "Коллекция",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/eight-studies-in-form-material-and-daily-ritual-",
+   "page": "catalog",
+   "en": "Eight studies in form, material and daily ritual. Each object is made in a limited edition by independent European workshops.",
+   "ru": "Восемь исследований формы, материала и ежедневного ритуала. Каждый объект выпускается лимитированной серией в независимых европейских мастерских.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/search-objects",
+   "page": "catalog",
+   "en": "Search objects",
+   "ru": "Найти объект",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/search-objects-2",
+   "page": "catalog",
+   "en": "Search objects",
+   "ru": "Найти объект",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/objects",
+   "page": "home",
+   "en": "objects",
+   "ru": "объектов",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/home-2",
+   "page": "catalog",
+   "en": "Home",
+   "ru": "Главная",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/collection-2",
+   "page": "home",
+   "en": "Collection",
+   "ru": "Коллекция",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/limited-edition-made-to-order",
+   "page": "product",
+   "en": "Limited edition / Made to order",
+   "ru": "Лимитированная серия / Под заказ",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/natural",
+   "page": "product",
+   "en": "Natural",
+   "ru": "Натуральный",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/add-to-selection",
+   "page": "product",
+   "en": "Add to selection",
+   "ru": "Добавить в корзину",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/made-for-you-in-4-6-weeks",
+   "page": "product",
+   "en": "Made for you in 4–6 weeks",
+   "ru": "Изготовим для вас за 4–6 недель",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/five-year-structural-care",
+   "page": "product",
+   "en": "Five-year structural care",
+   "ru": "Пять лет гарантии на конструкцию",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/dimensions-specification",
+   "page": "product",
+   "en": "Dimensions & specification",
+   "ru": "Размеры и характеристики",
+   "esc": "plain"
+  },
+  {
+   "k": "data:L/w-72-d-76-h-78-cm-seat-height-41-cm-assembled-by",
+   "page": "product",
+   "en": "W 72 × D 76 × H 78 cm. Seat height 41 cm. Assembled by hand; natural variation in tone and texture is expected.",
+   "ru": "Ш 72 × Г 76 × В 78 см. Высота сиденья 41 см. Ручная сборка; естественные различия оттенка и фактуры являются частью дизайна.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/delivery-returns",
+   "page": "product",
+   "en": "Delivery & returns",
+   "ru": "Доставка и возврат",
+   "esc": "plain"
+  },
+  {
+   "k": "data:L/insured-delivery-is-calculated-after-your-demo-r",
+   "page": "product",
+   "en": "Insured delivery is calculated after your demo request. This template does not transmit orders or accept payments.",
+   "ru": "Застрахованная доставка рассчитывается после демо-запроса. Шаблон не отправляет заказы и не принимает оплату.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/keep-looking",
+   "page": "product",
+   "en": "Keep looking",
+   "ru": "Продолжите знакомство",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/full-collection",
+   "page": "product",
+   "en": "Full collection",
+   "ru": "Вся коллекция",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/the-atelier-est-2018",
+   "page": "story",
+   "en": "The atelier / Est. 2018",
+   "ru": "Ателье / Основано в 2018",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/slow-objects-clear-intent/0",
+   "page": "story",
+   "en": "Slow objects.",
+   "ru": "Медленные объекты.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/slow-objects-clear-intent/1",
+   "page": "story",
+   "en": "Clear intent.",
+   "ru": "Ясный замысел.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/forma-is-an-independent-furniture-atelier-workin",
+   "page": "story",
+   "en": "FORMA is an independent furniture atelier working between Copenhagen and Milan. We make fewer things, with more attention.",
+   "ru": "FORMA — независимое мебельное ателье между Копенгагеном и Миланом. Мы создаём меньше вещей, но с большим вниманием.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/we-believe-a-room-becomes-personal-not-through-m",
+   "page": "story",
+   "en": "We believe a room becomes personal not through more things, but through the right ones.",
+   "ru": "Мы верим: пространство становится личным не благодаря количеству вещей, а благодаря правильным вещам.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/our-process-starts-with-removal-we-draw-prototyp",
+   "page": "story",
+   "en": "Our process starts with removal. We draw, prototype and reduce until only the necessary gesture remains. Then we choose a material that can carry that gesture honestly for decades.",
+   "ru": "Наш процесс начинается с вычитания. Мы рисуем, создаём прототипы и упрощаем, пока не останется только необходимый жест. Затем выбираем материал, способный десятилетиями честно нести этот жест.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/every-edition-is-numbered-every-surface-can-be-r",
+   "page": "story",
+   "en": "Every edition is numbered. Every surface can be repaired. Nothing is hidden behind a disposable finish.",
+   "ru": "Каждая серия пронумерована. Каждую поверхность можно восстановить. Ничто не скрыто за одноразовой отделкой.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/material",
+   "page": "home",
+   "en": "Material",
+   "ru": "Материал",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/truth-over-polish",
+   "page": "story",
+   "en": "Truth over polish",
+   "ru": "Честность важнее глянца",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/stone-remains-stone-metal-records-touch-wood-is-",
+   "page": "story",
+   "en": "Stone remains stone. Metal records touch. Wood is allowed to deepen with time.",
+   "ru": "Камень остаётся камнем. Металл запоминает прикосновения. Дереву позволено темнеть со временем.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/making",
+   "page": "story",
+   "en": "Making",
+   "ru": "Производство",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/small-by-design",
+   "page": "story",
+   "en": "Small by design",
+   "ru": "Малое — осознанно",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/numbered-editions-let-our-workshops-protect-qual",
+   "page": "story",
+   "en": "Numbered editions let our workshops protect quality and respond without overproduction.",
+   "ru": "Нумерованные серии помогают мастерским сохранять качество и не производить лишнего.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/time",
+   "page": "story",
+   "en": "Time",
+   "ru": "Время",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/repair-not-replace",
+   "page": "story",
+   "en": "Repair, not replace",
+   "ru": "Восстановить, не заменить",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/replaceable-components-and-refinishing-support-k",
+   "page": "story",
+   "en": "Replaceable components and refinishing support keep each object in use for longer.",
+   "ru": "Сменные компоненты и восстановление отделки продлевают жизнь каждого объекта.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/come-closer",
+   "page": "contact",
+   "en": "Come closer",
+   "ru": "Давайте знакомиться",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/a-conversation-not-a-funnel/0",
+   "page": "contact",
+   "en": "A conversation,",
+   "ru": "Разговор,",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/a-conversation-not-a-funnel/1",
+   "page": "contact",
+   "en": "not a funnel.",
+   "ru": "а не воронка.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/tell-us-about-your-space-project-or-the-object-y",
+   "page": "contact",
+   "en": "Tell us about your space, project or the object you keep thinking about. Our demo team will respond right here in the interface.",
+   "ru": "Расскажите о пространстве, проекте или объекте, о котором не перестаёте думать. Демо-команда ответит прямо в интерфейсе.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/visit-the-atelier",
+   "page": "contact",
+   "en": "Visit the atelier",
+   "ru": "Прийти в ателье",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/mon-fri-10-00-17-00",
+   "page": "contact",
+   "en": "Mon–Fri, 10:00–17:00",
+   "ru": "Пн–Пт, 10:00–17:00",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/by-appointment",
+   "page": "contact",
+   "en": "By appointment",
+   "ru": "По предварительной записи",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/your-name",
+   "page": "contact",
+   "en": "Your name",
+   "ru": "Ваше имя",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/i-am-interested-in",
+   "page": "contact",
+   "en": "I am interested in",
+   "ru": "Меня интересует",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/your-message",
+   "page": "contact",
+   "en": "Your message",
+   "ru": "Ваше сообщение",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/before-you-ask",
+   "page": "contact",
+   "en": "Before you ask",
+   "ru": "Прежде чем спросить",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/can-i-see-the-objects-in-person",
+   "page": "contact",
+   "en": "Can I see the objects in person?",
+   "ru": "Можно ли увидеть объекты вживую?",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/yes-both-showrooms-offer-private-viewings-use-th",
+   "page": "contact",
+   "en": "Yes. Both showrooms offer private viewings. Use the form to create a demo appointment request.",
+   "ru": "Да. Оба шоурума проводят частные показы. Используйте форму для демо-запроса на встречу.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/do-you-work-with-interior-professionals",
+   "page": "contact",
+   "en": "Do you work with interior professionals?",
+   "ru": "Вы работаете с дизайнерами интерьера?",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/our-trade-program-supports-architects-interior-d",
+   "page": "contact",
+   "en": "Our trade program supports architects, interior designers and small hospitality projects with samples and edition planning.",
+   "ru": "Наша программа поддерживает архитекторов, дизайнеров и небольшие отельные проекты образцами и планированием серий.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/is-this-a-functioning-store",
+   "page": "contact",
+   "en": "Is this a functioning store?",
+   "ru": "Это настоящий магазин?",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/no-forma-is-a-demonstration-template-all-interac",
+   "page": "contact",
+   "en": "No. FORMA is a demonstration template. All interactions run locally; no payments, emails or orders leave your browser.",
+   "ru": "Нет. FORMA — демонстрационный шаблон. Все действия выполняются локально; оплаты, письма и заказы не покидают браузер.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/space-for-something-special",
+   "page": "home",
+   "en": "Space for something special",
+   "ru": "Место для чего-то особенного",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/your-selection-is-currently-empty",
+   "page": "home",
+   "en": "Your selection is currently empty.",
+   "ru": "Ваша корзина пока пуста.",
+   "esc": "html"
+  },
+  {
+   "k": "data:L/explore-the-collection-2",
+   "page": "home",
+   "en": "Explore the collection",
+   "ru": "Смотреть коллекцию",
+   "esc": "html"
   }
  ],
  "content": {},

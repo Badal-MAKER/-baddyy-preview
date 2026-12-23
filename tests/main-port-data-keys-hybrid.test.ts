@@ -88,15 +88,15 @@ const CASES: DataKeysCase[] = [
       php: '40:fa2a0b6e519139166e28edca7129e8c33ab582f06626d33302662e726452eb6b',
       next: '63:0f4cfb44f51456672520039affec55c921da28a6c23f5952a018b24996549980',
     },
-    texts: 17,
+    // 17 texts of the page data and 86 texts written in the page code as `L('EN','RU')` (heading, intro, forms, story…)
+    texts: 103,
     bridge: 18,
     // product photos: the script prefixes the value (`'assets/' + p.image`), so they are not offered as data slots
     photos: [],
     pages: ['home', 'catalog', 'story', 'contact', 'product'],
     colors: [],
     neutral: same('forma-atelier'),
-    // the cart button label is a literal in the card code
-    home: { total: 9, fromData: 6, neutralOnRu: 0, rest: { en: ['Add +', 'Add +', 'Add +'], ru: ['Добавить +', 'Добавить +', 'Добавить +'] } },
+    home: { total: 9, fromData: 9, neutralOnRu: 0, rest: { en: [], ru: [] } },
     ui: {
       root: '.fa-product-grid',
       title: { key: 'data:products/0/name', sel: '.fa-product-grid article:nth-of-type(1) .fa-product-name' },
