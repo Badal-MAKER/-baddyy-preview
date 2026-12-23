@@ -189,6 +189,7 @@ export const spec: B2BSpec = {
     surface: '#131A30',
     text: '#E8ECF8',
     primary: '#C6F432',
+    onPrimary: '#0B0F1E',
     accent: '#4FF0C8',
     muted: '#9AA6CF',
   },

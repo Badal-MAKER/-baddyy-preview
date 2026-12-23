@@ -395,6 +395,14 @@ body.golden .iso-map .glow{opacity:.8}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+/* WCAG AA contrast: darker or lighter shades of the template colours, so a changed colour keeps working */
+:root{--tangerine-deep:color-mix(in srgb,var(--accent-tangerine) 68%,#000);--lilac-deep:color-mix(in srgb,var(--accent-lilac) 84%,#000)}
+.btn-primary,.conflict-alert,.conflict-tag{color:#19142A}
+.tl-set.selected:not(.mint){background:color-mix(in srgb,var(--c) 72%,#000)}
+.tl-set.selected .t small{color:inherit}
+.conflict-alert .btn,.mode-toggle .is-on,.lang-btn b,.mobile-bottom-nav a[aria-current="page"],.zone-card h2{color:var(--tangerine-deep)}
+.pill-btn{background:rgba(0,0,0,.2)}
+.marquee-track span:nth-child(3n+1){color:color-mix(in srgb,var(--accent-tangerine) 90%,#000)}
 </style>
 </head>
 <body>
@@ -485,7 +493,7 @@ body.golden .iso-map .glow{opacity:.8}
       <a href="#/passes" data-route="passes" data-i18n="nav.passes">Билеты</a>
     </nav>
     <div class="nav-actions">
-      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language / Сменить язык"><b data-lang-cur>EN</b>/<span data-lang-alt>RU</span></button>
+      <button class="lang-btn" id="langBtn" type="button" title="Switch language / Сменить язык"><b data-lang-cur>EN</b>/<span data-lang-alt>RU</span></button>
       <a class="btn btn-primary nav-cta" href="#/passes" aria-label="Получить браслет" data-i18n-aria="nav.cta">
         <svg class="icon" aria-hidden="true"><use href="#i-band"/></svg><span data-i18n="nav.cta">Получить браслет</span>
       </a>
@@ -513,7 +521,7 @@ body.golden .iso-map .glow{opacity:.8}
         <a class="headliner" href="#/lineup" style="--ring:var(--accent-lilac)"><span class="ring"><img src="images/artist-4.webp" alt="Ellis Varne" width="88" height="88"></span><span>ELLIS VARNE</span></a>
         <a class="headliner" href="#/lineup" style="--ring:var(--accent-tangerine)"><span class="ring"><img src="images/artist-2.webp" alt="Kavi Rayan" width="88" height="88"></span><span>KAVI RAYAN</span></a>
         <a class="headliner" href="#/lineup" style="--ring:#BDB8C9"><span class="ring"><img src="images/artist-1.webp" alt="Amara Lux" width="88" height="88"></span><span>AMARA LUX</span></a>
-        <a class="more-bubble" href="#/lineup" aria-label="Весь лайн-ап" data-i18n-aria="hero.moreAria">+5<small data-i18n="hero.more">ЕЩЁ</small></a>
+        <a class="more-bubble" href="#/lineup">+5<small data-i18n="hero.more">ЕЩЁ</small></a>
       </div>
     </div>
 
@@ -548,7 +556,7 @@ body.golden .iso-map .glow{opacity:.8}
         <h2 data-i18n="det.title">Детектор пересечений</h2>
         <a class="pill-btn" href="#/schedule" style="display:inline-flex;align-items:center" data-i18n="det.optimize">Оптимизировать маршрут</a>
       </div>
-      <div class="mini-tl"><div class="mini-tl-inner" id="miniTimeline"></div></div>
+      <div class="mini-tl" tabindex="0"><div class="mini-tl-inner" id="miniTimeline"></div></div>
     </div>
     <div class="right">
       <a class="grounds card reveal" style="--d:4" href="#/map">
@@ -1253,7 +1261,7 @@ body.golden .iso-map .glow{opacity:.8}
         '<div class="tl-track" style="background:' + gridBg + '">';
       SETS.filter(function (s) { return s.stage === st.id; }).forEach(function (s) {
         var sel = state.myLineup.indexOf(s.id) > -1;
-        html += '<button type="button" class="tl-set' + (sel ? ' selected' : '') + (st.mint ? ' mint' : '') + (ids[s.id] ? ' is-conflict' : '') + '" data-action="toggle" data-id="' + s.id + '" aria-pressed="' + sel + '" aria-label="' + esc(t(sel ? 'remove.aria' : 'add.aria', { n: s.name })) + ', ' + fmt(s.start) + '–' + fmt(s.end) + '" style="--c:' + st.color + ';left:calc(' + pct(s.start) + '% + 3px);width:calc(' + ((s.end - s.start) / SPAN) * 100 + '% - 6px)">' +
+        html += '<button type="button" class="tl-set' + (sel ? ' selected' : '') + (st.mint ? ' mint' : '') + (ids[s.id] ? ' is-conflict' : '') + '" data-action="toggle" data-id="' + s.id + '" aria-pressed="' + sel + '" title="' + esc(t(sel ? 'remove.aria' : 'add.aria', { n: s.name })) + ', ' + fmt(s.start) + '–' + fmt(s.end) + '" style="--c:' + st.color + ';left:calc(' + pct(s.start) + '% + 3px);width:calc(' + ((s.end - s.start) / SPAN) * 100 + '% - 6px)">' +
           '<span class="conflict-tag">' + esc(t('conflict.tag')) + '</span>' +
           face(s, 40, 10) + '<span class="t"><b>' + esc(s.name) + '</b><small>' + fmt(s.start) + ' – ' + fmt(s.end) + '</small></span></button>';
       });

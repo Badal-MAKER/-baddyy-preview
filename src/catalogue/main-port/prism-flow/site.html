@@ -71,7 +71,7 @@
     @media(max-width:860px){#prism-flow .pf-detail-grid{grid-template-columns:1fr;}}
     #prism-flow .pf-variants {display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;}
     #prism-flow .pf-var-btn {padding:10px 16px;min-height:44px;border-radius:10px;border:2px solid var(--pf-border);background:#FFFFFF;font-weight:600;cursor:pointer;}
-    #prism-flow .pf-var-btn[aria-pressed="true"] {border-color:var(--pf-coral);background:#FFF1F2;color:var(--pf-coral);}
+    #prism-flow .pf-var-btn[aria-pressed="true"] {border-color:var(--pf-coral);background:#FFF1F2;color:color-mix(in srgb,var(--pf-coral) 70%,#000);}
     #prism-flow .pf-calc-card {background:var(--pf-surface);border:1px solid var(--pf-border);border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;}
     @media(max-width:820px){#prism-flow .pf-calc-card{grid-template-columns:1fr;}}
     #prism-flow .pf-calc-result {background:linear-gradient(135deg,#EFF6FF 0%,#ECFDF5 100%);border:1px solid #BFDBFE;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px;}
@@ -103,7 +103,9 @@
     #prism-flow .pf-hero>*,#prism-flow .pf-grid>*,#prism-flow .pf-detail-grid>*,#prism-flow .pf-toolbar>*{min-width:0;}
     #prism-flow .pf-card-footer{flex-wrap:wrap;}
     #prism-flow .pf-node-inspect{max-width:100%;}
-  </style>
+  /* WCAG AA contrast: darker or lighter shades of the template colours, so a changed colour keeps working */
+#prism-flow .pf-btn-primary,#prism-flow .pf-btn-primary:hover{background:var(--pf-coral);color:var(--pf-text)}
+</style>
 </head>
 <body>
 <div id="prism-flow" lang="en" data-template-version="1.1.0">
@@ -116,7 +118,7 @@
   <section class="pf-view active" id="pf-view-home" data-baddy-section="hero">
    <div class="pf-hero"><div><div class="pf-pill"><span>●</span><span data-baddy-edit="hero-eyebrow" data-baddy-text="hero-eyebrow">VISUAL WORKFLOW OS // RELEASE 4.2</span></div><h1 class="pf-h1" data-baddy-edit="hero-title" data-baddy-text="hero-title">Automate Your Creative Architecture.</h1><p class="pf-lead" data-baddy-edit="hero-subtitle" data-baddy-text="hero-subtitle">The visual workflow canvas that unites media production, client reviews, and architectural publishing in one fluid space.</p><div class="pf-hero-cta"><a href="#/catalog" class="pf-btn pf-btn-primary" data-pf-link="#/catalog" data-i18n="cta_explore" data-baddy-edit="label-cta_explore" data-baddy-text="label-cta_explore">Explore SaaS Modules</a><a href="#/about" class="pf-btn pf-btn-secondary" data-pf-link="#/about" data-i18n="cta_calc" data-baddy-edit="label-cta_calc" data-baddy-text="label-cta_calc">Calculate Team ROI</a></div></div>
    <div class="pf-hero-media-card"><div class="pf-hero-img-wrap"><img id="pf-hero-img" src="assets/hero-canvas.webp" width="1280" height="800" alt="PRISM FLOW visual automation workspace" data-baddy-edit="hero-showcase-image" data-baddy-image="hero-showcase-image" /></div><div class="pf-media-caption-bar"><div><strong data-baddy-edit="hero-card-title" data-baddy-text="hero-card-title">Client Media &amp; Video Slot</strong><div style="font-size:0.85rem;color:var(--pf-muted);" data-baddy-edit="hero-card-meta" data-baddy-text="hero-card-meta">Replaceable photo or video cover in Baddy Editor</div></div><a href="#/product/ingest-studio" class="pf-btn pf-btn-cobalt" data-pf-link="#/product/ingest-studio" data-i18n="cta_inspect" data-baddy-edit="label-cta_inspect" data-baddy-text="label-cta_inspect">Inspect Node</a></div></div></div>
-   <div class="pf-canvas-box" data-baddy-section="workflow-canvas"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;"><div><h2 style="margin:0;font-size:1.45rem;" data-baddy-edit="canvas-title" data-baddy-text="canvas-title">Interactive Pipeline Inspector</h2><p style="margin:4px 0 0;color:var(--pf-muted);" data-i18n="canvas_sub" data-baddy-edit="label-canvas_sub" data-baddy-text="label-canvas_sub">Select any pipeline stage to inspect live event payloads and latency.</p></div><span class="pf-pill" style="margin:0;" data-i18n="demo_metrics" data-baddy-edit="label-demo_metrics" data-baddy-text="label-demo_metrics">DEMO // 14ms Edge</span></div><div class="pf-nodes-row" id="pf-nodes-list"></div><pre class="pf-node-inspect" id="pf-node-payload"></pre></div>
+   <div class="pf-canvas-box" data-baddy-section="workflow-canvas"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;"><div><h2 style="margin:0;font-size:1.45rem;" data-baddy-edit="canvas-title" data-baddy-text="canvas-title">Interactive Pipeline Inspector</h2><p style="margin:4px 0 0;color:var(--pf-muted);" data-i18n="canvas_sub" data-baddy-edit="label-canvas_sub" data-baddy-text="label-canvas_sub">Select any pipeline stage to inspect live event payloads and latency.</p></div><span class="pf-pill" style="margin:0;" data-i18n="demo_metrics" data-baddy-edit="label-demo_metrics" data-baddy-text="label-demo_metrics">DEMO // 14ms Edge</span></div><div class="pf-nodes-row" id="pf-nodes-list"></div><pre class="pf-node-inspect" id="pf-node-payload" tabindex="0"></pre></div>
    <div data-baddy-section="featured-modules"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;"><h2 style="margin:0;font-size:1.6rem;" data-i18n="featured_heading" data-baddy-edit="label-featured_heading" data-baddy-text="label-featured_heading">Core Platform Modules</h2><a href="#/catalog" class="pf-btn pf-btn-secondary" data-pf-link="#/catalog" data-i18n="view_all" data-baddy-edit="label-view_all" data-baddy-text="label-view_all">View All Modules →</a></div><div class="pf-grid" id="pf-home-grid"></div></div>
   </section>
   <section class="pf-view" id="pf-view-catalog" data-baddy-section="catalog"><h1 class="pf-h1" style="font-size:2.2rem;" data-i18n="catalog_title" data-baddy-edit="label-catalog_title" data-baddy-text="label-catalog_title">SaaS Modules &amp; Cloud Connectors</h1><p class="pf-lead" data-i18n="catalog_sub" data-baddy-edit="label-catalog_sub" data-baddy-text="label-catalog_sub">Filter by pipeline layer, search capabilities, and build your monthly workspace stack.</p>
@@ -174,7 +176,7 @@
     root.querySelector('.pf-nav-links').setAttribute('aria-label',t('main_nav'));
     root.querySelector('.pf-lang-group').setAttribute('aria-label',t('language_label'));
     root.querySelector('#pf-burger-btn').setAttribute('aria-label',t('menu_label'));
-    root.querySelector('#pf-close-cart').setAttribute('aria-label',t('close_label'));root.querySelector('#pf-open-cart').setAttribute('aria-label',t('plan_bag'));
+    root.querySelector('#pf-close-cart').setAttribute('aria-label',t('close_label'));
     root.querySelector('#pf-search').placeholder=t('search_placeholder');
     root.querySelectorAll('[data-pf-message]').forEach(function(el){el.textContent=t(el.dataset.pfMessage);});
 
@@ -187,7 +189,7 @@
     for(var i=0;i<NODES.length;i++){
       var n=NODES[i],btn=document.createElement('button');btn.type='button';btn.className='pf-node-btn';btn.setAttribute('aria-pressed',n.id===state.activeNodeId?'true':'false');btn.dataset.nodeId=n.id;
       var top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;';
-      var badge=document.createElement('span');badge.style.cssText='font-weight:700;font-size:0.78rem;color:'+n.color+';';badge.textContent=t('step')+' '+n.step;top.appendChild(badge);
+      var badge=document.createElement('span');badge.style.cssText='font-weight:700;font-size:0.78rem;color:color-mix(in srgb,'+n.color+' 60%,#000);';badge.textContent=t('step')+' '+n.step;top.appendChild(badge);
       var title=document.createElement('div');title.style.cssText='font-weight:700;font-size:1rem;margin-bottom:4px;';title.textContent=n.title[state.lang];
       var sub=document.createElement('div');sub.style.cssText='font-size:0.84rem;color:var(--pf-muted);';sub.textContent=n.sub[state.lang];
       btn.appendChild(top);btn.appendChild(title);btn.appendChild(sub);list.appendChild(btn);if(n.id===state.activeNodeId)box.textContent=n.payload;

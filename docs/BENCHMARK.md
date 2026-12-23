@@ -39,15 +39,11 @@
 - **Скорость:** все 13 — в зоне «хорошо» по LCP и CLS на медленном мобильном профиле; самый тяжёлый — azulejo-mar, 159 КБ, LCP 1.9 с.
 - **Первая минута (время приложения):** стартовый экран 1.07 с, ниша 0.10 с, шаблон → редактор 1.09 с, первая правка 0.32 с; итого 2.6 с. Цель ТЗ «первые 60 секунд» остаётся на человеке — нужны реальные тесты новичков (§4).
 - **Редактор:** после исправления контраста (`main-overrides.css`: amber/emerald/indigo на светлой теме) — 0 нарушений, кроме задокументированного.
-- **Перепись всех 301 шаблона** (`node scripts/benchmark-smoke.mjs .e2e/census.json --census`, главная, телефон): **265/301 без критичных и серьёзных нарушений**.
-  - Нарушения у 36 шаблонов:
-    - color-contrast — 27 шаблонов, 219 элементов;
-    - label-content-name-mismatch — 24 шаблона, 45 элементов;
-    - scrollable-region-focusable — 4;
-    - label — 2;
-    - nested-interactive, aria-prohibited-attr, aria-hidden-focus, aria-allowed-attr — по 1.
-  - Шаблоны опубликованного каталога (`live-*`), 10: prism-beauty, vortex-labs, commerce-signal, commerce-pace, commerce-dew, commerce-hearth, commerce-supply, priboy-restaurant, clarity-clinic, learnify.
-  - Шаблоны `source-ahead`, 26: arcline, b2b-nova-flow, b2b-forgeline, gridform-energy, prism-flow, botanical-alchemy, neo-labs, vibe-cart, aether-peak, vela-nila, forma-atelier, aura-skyline, solaris-riviera, urbankey, forma-homes, sola-quarter, valmont-palace, aura-studio, mono-volt, azulejo-mar, koji, aurelia-medical, nova-pulse-landing, solstice-pulse, soiree-atelier, chroma-live.
+- **Перепись всех 301 шаблона, 2026-12-23** (`node scripts/benchmark-smoke.mjs .e2e/census.json --census`, главная, телефон, EN): **269/301 без замечаний axe**.
+  - 30 — только декоративные номера шагов «01/02/03» (`aria-hidden`, `opacity-10`, `src/core/sections/variants.ts:462`): 73 элемента. WCAG 1.4.3 не требует контраста у чистой декорации; axe их всё равно считает, поэтому в переписи они остаются, исключений в проверку не добавлено.
+  - `b2b-ferroline-systems` — 1 надпись «Illustrative case study» (контраст 2.5): реальное замечание, не исправлено — вне списка 36 шаблонов, нужно обновление его эталона.
+  - `prism-beauty` — имена 4 кнопок: файлы владельца, не тронуты.
+  - **Измеритель ошибался, исправление — отдельным PR** (`fix/benchmark-real-assets`): `benchmark-smoke.mjs` открывает экспорт из подпапки, поэтому `/assets/site.css`, `site.js` и фото дают 404. Числа выше сняты уже исправленной версией; прежняя перепись (265/301) и **таблица скорости выше — недостоверны**: с загруженными фото LCP на медленном телефоне выше порога 2500 мс у 6 из 13: arcline 4368, prism-flow 4312, aura-skyline 2976, azulejo-mar 6460, aurelia-medical 5984, solstice-pulse 3348 (лаборатория, 2026-12-23). Порог не меняем.
 
 ## Сравнительная шкала ТЗ (§4) — что уже доказано у нас и чего не хватает
 Баллы против конкурентов **не выставлены**: для этого нужны те же сценарии на их аккаунтах (вживую, вручную — `docs/OWNER-FINAL.md`).
@@ -55,7 +51,7 @@
 | Критерий (вес) | Доказательства в репозитории | Не хватает для сравнения |
 |---|---|---|
 | Редактор (15%) | Beginner/Pro, Design Guardian, Undo/Redo, история и откат, мобильный редактор (4.3, `editor-safety-smoke`); первая минута 2.6 с времени приложения | тесты новичков; те же сценарии у конкурентов |
-| Дизайн (15%) | 301 шаблон в 13 нишах, контраст темы (`themeContrastIssues`), WCAG-перепись 265/301 | слепая оценка дизайна людьми |
+| Дизайн (15%) | 301 шаблон в 13 нишах, контраст темы (`themeContrastIssues`), WCAG-перепись 269/301 (ещё 30 — только декоративные цифры) | слепая оценка дизайна людьми |
 | Владение / переносимость (15%) | экспорт HTML / PHP / Next.js, импорт обратно, перенос между вкладками и устройствами (`source-transfer-smoke`, эталоны) | проверка экспорта у конкурентов (у многих его нет) |
 | Стоимость (12%) | тарифы и права экспорта в приложении | сравнение цен на одну дату — решение владельца по тарифам |
 | Бизнес-функции (13%) | /admin (заявки, каталог, блог), формы с доставкой, почта с повтором, флагман Next Dynamic (Этап 5) | живые проверки на хостинге (OWNER-FINAL A1–A3) |

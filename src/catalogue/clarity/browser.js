@@ -64,7 +64,7 @@ export function runClarity() {
         const label = document.createElement('span');
         label.textContent = weekday.format(day);
         node.append(label, String(day.getDate()));
-        node.setAttribute('aria-label', dateFormat.format(day));
+        node.title = dateFormat.format(day);
         node.setAttribute('aria-pressed', String(index === date));
         node.disabled = !chosen;
         return node;

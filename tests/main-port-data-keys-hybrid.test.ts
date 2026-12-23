@@ -18,8 +18,8 @@ const CASES: DataKeysCase[] = [
     id: 'valmont-palace',
     siteHtml: valmontHtml,
     baseline: {
-      html: '21:f63e4b33791d6c53d3ccb242bb6afadae0a30a1d5753a52ac77a201bc4a0992c',
-      php: '32:d6245f43da855cbe65989fc1d08a6a5968c4507e7cd340c9dd2be176e0bac026',
+      html: '21:51dcf3ef31cc10760019023abab00dd4be8066401ab31ead832a2626a71cbcb0',
+      php: '32:808175296ebf9ec013795e8c53256727159b2ce9cd9ada0651b7efb7e2014abd',
       next: '55:8aeddcfd6d8953017a98a1963ad02fc37345f1d73808f78413091e11620f463f',
     },
     texts: 19,
@@ -51,8 +51,8 @@ const CASES: DataKeysCase[] = [
     id: 'prism-flow',
     siteHtml: prismHtml,
     baseline: {
-      html: '22:b9e94453127acf7e101d37d468688732fe1f8ed9719e4c4b70d631f19ac59755',
-      php: '33:6c10ca041977ebc38e9e319c521693c0166fc3d5085cbe9ba0e4e199345bf20c',
+      html: '22:cee9c1a597e648c846220a407cbae27d004e940e490edb120167f502ebef76a7',
+      php: '33:07d31fdcff888e431df10114455f641045689518dfe36a651e746344158b9e99',
       next: '56:6a8a4ee61c466f8d3598916e1e8cd0e8870d5a04ff358dbc9d4c9be282cc7983',
     },
     texts: 36,
@@ -84,8 +84,8 @@ const CASES: DataKeysCase[] = [
     id: 'forma-atelier',
     siteHtml: formaHtml,
     baseline: {
-      html: '29:78c2d4f64b117aaded0375fbd4ba1c607b4e2dc463db10d38bcff7f49e1c88bd',
-      php: '40:fa2a0b6e519139166e28edca7129e8c33ab582f06626d33302662e726452eb6b',
+      html: '29:4e1004c9874e71bcf2a98cf658b6552f10c5ac8755e5ac19e62fc2ab4cd0d8ba',
+      php: '40:d6c9c849379e3119256fb469cb689c4533cfad47e4f899e0dd5131ab2f2169ec',
       next: '63:0f4cfb44f51456672520039affec55c921da28a6c23f5952a018b24996549980',
     },
     // 17 texts of the page data and 86 texts written in the page code as `L('EN','RU')` (heading, intro, forms, story…)

@@ -424,6 +424,9 @@ main{overflow-x:clip}
 .wrap.section{padding-left:18px;padding-right:18px}
 @media (min-width:720px){.wrap.section{padding-left:32px;padding-right:32px}}
 
+/* WCAG AA contrast: darker or lighter shades of the template colours, so a changed colour keeps working */
+.ticker,.btn-red,.hanko,.badge,.add,.seg button[aria-pressed="true"],.hr.sel,.stamp.on,.stool[aria-pressed="true"],.booth[aria-pressed="true"],.date-chip[aria-pressed="true"],.date-chip[aria-pressed="true"] small,.date-chip[aria-pressed="true"] b,.night.today,.night.today .d,.night.today h3,.night.today p,.hours div.today,.hours div.today *{color:#fff}
+.kicker[style*="--red"]{color:color-mix(in srgb,var(--red) 90%,#000)!important}
 </style>
 </head>
 <body>
@@ -450,12 +453,12 @@ main{overflow-x:clip}
 
 <header class="topbar">
   <div class="wrap">
-    <a href="#/home" class="logo" aria-label="KOJI — home"><span class="hanko" aria-hidden="true" data-k="t">麹</span><b data-k="koji">KOJI</b></a>
+    <a href="#/home" class="logo"><span class="hanko" aria-hidden="true" data-k="t">麹</span><b data-k="koji">KOJI</b></a>
     <nav class="mainnav" aria-label="Main navigation">
       <a href="#/menu" data-k="menu">Menu</a><a href="#/ramen" data-k="build-a-ramen">Build a ramen</a><a href="#/sake" data-k="sake">Sake</a><a href="#/karaoke" data-k="karaoke">Karaoke</a><a href="#/nights" data-k="nights">Nights</a><a href="#/delivery" data-k="delivery">Delivery</a><a href="#/about" data-k="about">About</a><a href="#/contacts" data-k="contact">Contact</a>
     </nav>
     <div class="top-actions">
-      <button type="button" class="icon-btn lang-btn" data-lang-to="ru" aria-label="Русская версия" lang="ru">RU</button>
+      <button type="button" class="icon-btn lang-btn" data-lang-to="ru" aria-label="RU — русская версия" lang="ru">RU</button>
       <button class="icon-btn" data-open="cart" aria-label="Order"><svg class="icon"><use href="#i-bag"/></svg><span class="badge" data-count data-n="0">0</span></button>
       <a href="#/reserve" class="btn btn-red top-cta" data-k="counter-seat">Counter seat</a>
     </div>
@@ -705,12 +708,12 @@ main{overflow-x:clip}
 
 <header class="topbar">
   <div class="wrap">
-    <a href="#/home" class="logo" aria-label="KOJI — на главную"><span class="hanko" aria-hidden="true" data-k="t">麹</span><b data-k="koji">KOJI</b></a>
+    <a href="#/home" class="logo"><span class="hanko" aria-hidden="true" data-k="t">麹</span><b data-k="koji">KOJI</b></a>
     <nav class="mainnav" aria-label="Основная навигация">
       <a href="#/menu" data-k="menu">Меню</a><a href="#/ramen" data-k="build-a-ramen">Собрать рамен</a><a href="#/sake" data-k="sake">Сакэ</a><a href="#/karaoke" data-k="karaoke">Караоке</a><a href="#/nights" data-k="nights">Ночи</a><a href="#/delivery" data-k="delivery">Доставка</a><a href="#/about" data-k="about">О нас</a><a href="#/contacts" data-k="contact">Контакты</a>
     </nav>
     <div class="top-actions">
-      <button type="button" class="icon-btn lang-btn" data-lang-to="en" aria-label="English version" lang="en">EN</button>
+      <button type="button" class="icon-btn lang-btn" data-lang-to="en" aria-label="EN — English version" lang="en">EN</button>
       <button class="icon-btn" data-open="cart" aria-label="Заказ"><svg class="icon"><use href="#i-bag"/></svg><span class="badge" data-count data-n="0">0</span></button>
       <a href="#/reserve" class="btn btn-red top-cta" data-k="counter-seat">Место у стойки</a>
     </div>
@@ -1183,7 +1186,7 @@ main{overflow-x:clip}
 
   /* ---------- Dates helper ---------- */
   const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
-  const dateChips = (sel, attr) => days.map((d) => `<button type="button" class="date-chip" ${attr}="${d.toDateString()}" aria-pressed="${sel === d.toDateString()}" aria-label="${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}"><small>${dayNames[d.getDay()]}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-GB", { month: "short" }).replace(".", "")}</small></button>`).join("");
+  const dateChips = (sel, attr) => days.map((d) => `<button type="button" class="date-chip" ${attr}="${d.toDateString()}" aria-pressed="${sel === d.toDateString()}" title="${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}"><small>${dayNames[d.getDay()]}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-GB", { month: "short" }).replace(".", "")}</small></button>`).join("");
 
   /* ---------- Reserve ---------- */
   const R = { date: days[0].toDateString(), time: null, guests: 2, seats: [], booth: null };
@@ -1277,7 +1280,7 @@ main{overflow-x:clip}
 
   /* ---------- Gallery ---------- */
   const film = $("[data-film]");
-  film.innerHTML = S.gallery.map((g, i) => `<button data-gi="${i}" aria-label="Open photo: ${esc(g.alt)}"><img src="${g.src}" alt="${esc(g.alt)}" loading="lazy"><span>${String(i + 1).padStart(2, "0")} · ${esc(g.alt)}</span></button>`).join("");
+  film.innerHTML = S.gallery.map((g, i) => `<button data-gi="${i}" title="Open photo: ${esc(g.alt)}"><img src="${g.src}" alt="${esc(g.alt)}" loading="lazy"><span>${String(i + 1).padStart(2, "0")} · ${esc(g.alt)}</span></button>`).join("");
   $("[data-thumbs]").innerHTML = S.gallery.map((g, i) => `<button data-ti="${i}" class="${i === 0 ? "on" : ""}" aria-label="Go to photo ${i + 1}"><img src="${g.src}" alt="" loading="lazy"></button>`).join("");
   $("[data-thumbs]").addEventListener("click", (e) => { const b = e.target.closest("[data-ti]"); if (b) film.children[+b.dataset.ti].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); });
   film.addEventListener("scroll", () => { const c = film.scrollLeft + film.clientWidth / 2; let best = 0, bd = 1e9; [...film.children].forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } }); $$("[data-ti]").forEach((t, i) => t.classList.toggle("on", i === best)); }, { passive: true });
@@ -1511,7 +1514,7 @@ main{overflow-x:clip}
 
   /* ---------- Dates helper ---------- */
   const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
-  const dateChips = (sel, attr) => days.map((d) => `<button type="button" class="date-chip" ${attr}="${d.toDateString()}" aria-pressed="${sel === d.toDateString()}" aria-label="${d.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" })}"><small>${dayNames[d.getDay()]}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("ru-RU", { month: "short" }).replace(".", "")}</small></button>`).join("");
+  const dateChips = (sel, attr) => days.map((d) => `<button type="button" class="date-chip" ${attr}="${d.toDateString()}" aria-pressed="${sel === d.toDateString()}" title="${d.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" })}"><small>${dayNames[d.getDay()]}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("ru-RU", { month: "short" }).replace(".", "")}</small></button>`).join("");
 
   /* ---------- Reserve ---------- */
   const R = { date: days[0].toDateString(), time: null, guests: 2, seats: [], booth: null };
@@ -1605,7 +1608,7 @@ main{overflow-x:clip}
 
   /* ---------- Gallery ---------- */
   const film = $("[data-film]");
-  film.innerHTML = S.gallery.map((g, i) => `<button data-gi="${i}" aria-label="Открыть фото: ${esc(g.alt)}"><img src="${g.src}" alt="${esc(g.alt)}" loading="lazy"><span>${String(i + 1).padStart(2, "0")} · ${esc(g.alt)}</span></button>`).join("");
+  film.innerHTML = S.gallery.map((g, i) => `<button data-gi="${i}" title="Открыть фото: ${esc(g.alt)}"><img src="${g.src}" alt="${esc(g.alt)}" loading="lazy"><span>${String(i + 1).padStart(2, "0")} · ${esc(g.alt)}</span></button>`).join("");
   $("[data-thumbs]").innerHTML = S.gallery.map((g, i) => `<button data-ti="${i}" class="${i === 0 ? "on" : ""}" aria-label="Перейти к фото ${i + 1}"><img src="${g.src}" alt="" loading="lazy"></button>`).join("");
   $("[data-thumbs]").addEventListener("click", (e) => { const b = e.target.closest("[data-ti]"); if (b) film.children[+b.dataset.ti].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); });
   film.addEventListener("scroll", () => { const c = film.scrollLeft + film.clientWidth / 2; let best = 0, bd = 1e9; [...film.children].forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } }); $$("[data-ti]").forEach((t, i) => t.classList.toggle("on", i === best)); }, { passive: true });

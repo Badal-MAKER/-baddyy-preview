@@ -8,6 +8,8 @@ export interface B2BPalette {
   surface: string;
   text: string;
   primary: string;
+  /** Text on the primary colour. */
+  onPrimary: string;
   accent: string;
   muted: string;
 }

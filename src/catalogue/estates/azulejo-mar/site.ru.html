@@ -480,7 +480,7 @@ footer{overflow-x:clip}
 
 <header class="topbar">
   <div class="wrap">
-    <a href="#/home" class="logo" aria-label="AZULEJO MAR — home">
+    <a href="#/home" class="logo">
       <span class="logo-mark"><span class="tile"></span></span>
       <span class="logo-text" data-bind="brand.name">AZULEJO MAR<small data-bind="brand.city">Lisbon · Alfama</small></span>
     </a>
@@ -488,7 +488,7 @@ footer{overflow-x:clip}
       <a href="#/menu" data-k="menu">Menu</a><a href="#/catch" data-k="catch-of-the-day">Catch of the day</a><a href="#/wine" data-k="wine">Wine</a><a href="#/events" data-k="events">Events</a><a href="#/story" data-k="our-story">Our story</a><a href="#/gallery" data-k="gallery">Gallery</a><a href="#/contacts" data-k="contact">Contact</a>
     </nav>
     <div class="top-actions">
-      <button type="button" class="lang-btn" data-lang-to="ru" aria-label="Русская версия" lang="ru">RU</button>
+      <button type="button" class="lang-btn" data-lang-to="ru" aria-label="RU — русская версия" lang="ru">RU</button>
       <button class="cart-btn" data-open="cart" aria-label="My table"><svg class="icon"><use href="#i-bag"/></svg><span class="badge" data-cart-count data-n="0">0</span></button>
       <a href="#/reserve" class="btn btn-primary top-cta" data-k="book">Book</a>
     </div>
@@ -843,7 +843,7 @@ footer{overflow-x:clip}
 
 <header class="topbar">
   <div class="wrap">
-    <a href="#/home" class="logo" aria-label="AZULEJO MAR — на главную">
+    <a href="#/home" class="logo">
       <span class="logo-mark"><span class="tile"></span></span>
       <span class="logo-text" data-bind="brand.name">AZULEJO MAR<small data-bind="brand.city">Лиссабон · Алфама</small></span>
     </a>
@@ -851,7 +851,7 @@ footer{overflow-x:clip}
       <a href="#/menu" data-k="menu">Меню</a><a href="#/catch" data-k="catch-of-the-day">Улов дня</a><a href="#/wine" data-k="wine">Вино</a><a href="#/events" data-k="events">События</a><a href="#/story" data-k="our-story">История</a><a href="#/gallery" data-k="gallery">Галерея</a><a href="#/contacts" data-k="contact">Контакты</a>
     </nav>
     <div class="top-actions">
-      <button type="button" class="lang-btn" data-lang-to="en" aria-label="English version" lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang-to="en" aria-label="EN — English version" lang="en">EN</button>
       <button class="cart-btn" data-open="cart" aria-label="Мой стол"><svg class="icon"><use href="#i-bag"/></svg><span class="badge" data-cart-count data-n="0">0</span></button>
       <a href="#/reserve" class="btn btn-primary top-cta" data-k="book">Забронировать</a>
     </div>
@@ -1361,8 +1361,8 @@ footer{overflow-x:clip}
       && (!q || (m.name + m.desc + m.tags.map((t) => tagName[t]).join(" ")).toLowerCase().includes(q))
       && [...filters].every((f) => f === "chef" ? m.chef : f === "noshell" ? !m.allergens.includes("molluscs") && !m.allergens.includes("crustaceans") : m.tags.includes(f)));
     $("[data-menu-grid]").innerHTML = items.length ? items.map((m) => `
-      <article class="dish reveal in" data-dish="${m.id}" tabindex="0" role="button" aria-label="${esc(m.name)}, details">
-        <div class="dish-img"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy">${m.chef ? '<span class="chef">Chef recommends</span>' : ""}</div>
+      <article class="dish reveal in" data-dish="${m.id}">
+        <div class="dish-img" tabindex="0" role="button"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy">${m.chef ? '<span class="chef">Chef recommends</span>' : ""}</div>
         <div class="dish-body">
           <h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p>
           <div class="tags">${m.tags.map((t) => `<span class="tag">${tagName[t]}</span>`).join("")}</div>
@@ -1387,7 +1387,7 @@ footer{overflow-x:clip}
     openSheet("dish");
   }
   $("[data-menu-grid]").addEventListener("click", (e) => { if (e.target.closest("[data-add]")) return; const d = e.target.closest("[data-dish]"); if (d) openDish(d.dataset.dish); });
-  $("[data-menu-grid]").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("[data-dish]")) openDish(e.target.dataset.dish); });
+  $("[data-menu-grid]").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".dish-img")) { e.preventDefault(); openDish(e.target.closest("[data-dish]").dataset.dish); } });
 
   /* ---------- Catch ---------- */
   let fish = S.catch[0], cook = S.cookStyles[0];
@@ -1419,7 +1419,7 @@ footer{overflow-x:clip}
   const seeded = (str) => { let h = 0; for (const c of str) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
   const days = Array.from({ length: 21 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
   function renderDates() {
-    $("[data-dates]").innerHTML = days.map((d) => { const closed = !S.contacts.hours[d.getDay()].open; const key = d.toDateString(); return `<button type="button" class="date-chip" data-date="${key}" ${closed ? "disabled" : ""} aria-pressed="${R.date === key}" aria-label="${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}${closed ? ", closed" : ""}"><small>${d.toLocaleDateString("en-GB", { weekday: "short" })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-GB", { month: "short" }).replace(".", "")}</small></button>`; }).join("");
+    $("[data-dates]").innerHTML = days.map((d) => { const closed = !S.contacts.hours[d.getDay()].open; const key = d.toDateString(); return `<button type="button" class="date-chip" data-date="${key}" ${closed ? "disabled" : ""} aria-pressed="${R.date === key}" title="${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}${closed ? ", closed" : ""}"><small>${d.toLocaleDateString("en-GB", { weekday: "short" })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-GB", { month: "short" }).replace(".", "")}</small></button>`; }).join("");
   }
   function renderSlots() {
     const box = $("[data-slots]");
@@ -1448,7 +1448,7 @@ footer{overflow-x:clip}
       b.style.left = t.x + "%"; b.style.top = t.y + "%"; b.style.opacity = hidden ? ".2" : "1";
       b.disabled = busy || small || hidden;
       b.setAttribute("aria-pressed", R.table === t.id);
-      b.setAttribute("aria-label", `Table ${t.id}, ${t.seats} seats${busy ? ", taken" : small ? ", too small" : ""}`);
+      b.title = `Table ${t.id}, ${t.seats} seats${busy ? ", taken" : small ? ", too small" : ""}`;
       b.innerHTML = `${t.id}<small>${t.seats} seats</small>`;
       b.dataset.table = t.id;
       plan.appendChild(b);
@@ -1500,7 +1500,7 @@ footer{overflow-x:clip}
   const wineTypes = [["all", "All"], ["white", "White"], ["red", "Red"], ["rose", "Rosé"], ["sparkling", "Sparkling"], ["fortified", "Port"]];
   let wType = "all";
   $("[data-wine-types]").innerHTML = wineTypes.map(([id, n]) => `<button class="chip" aria-pressed="${id === "all"}" data-wtype="${id}">${n}</button>`).join("");
-  const wineCard = (w) => `<article class="wine"><span class="swatch" style="background:${wineColors[w.type]}"></span><div><h3>${w.name}</h3><p>${w.region} · ${w.notes}</p><div class="body-meter" aria-label="Body ${w.body + 1} of 3">${[0, 1, 2].map((i) => `<i class="${i <= w.body ? "on" : ""}"></i>`).join("")}</div></div><div class="w-price"><b>${cur}${w.glass}</b>glass<br>${cur}${w.bottle} bottle</div></article>`;
+  const wineCard = (w) => `<article class="wine"><span class="swatch" style="background:${wineColors[w.type]}"></span><div><h3>${w.name}</h3><p>${w.region} · ${w.notes}</p><div class="body-meter" role="img" aria-label="Body ${w.body + 1} of 3">${[0, 1, 2].map((i) => `<i class="${i <= w.body ? "on" : ""}"></i>`).join("")}</div></div><div class="w-price"><b>${cur}${w.glass}</b>glass<br>${cur}${w.bottle} bottle</div></article>`;
   function renderWines() { $("[data-wine-list]").innerHTML = S.wines.filter((w) => wType === "all" || w.type === wType).map(wineCard).join(""); }
   $("[data-wine-types]").addEventListener("click", (e) => { const b = e.target.closest("[data-wtype]"); if (!b) return; wType = b.dataset.wtype; $$("[data-wtype]").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderWines(); });
   const quiz = [
@@ -1734,8 +1734,8 @@ footer{overflow-x:clip}
       && (!q || (m.name + m.desc + m.tags.map((t) => tagName[t]).join(" ")).toLowerCase().includes(q))
       && [...filters].every((f) => f === "chef" ? m.chef : f === "noshell" ? !m.allergens.includes("моллюски") && !m.allergens.includes("ракообразные") : m.tags.includes(f)));
     $("[data-menu-grid]").innerHTML = items.length ? items.map((m) => `
-      <article class="dish reveal in" data-dish="${m.id}" tabindex="0" role="button" aria-label="${esc(m.name)}, подробнее">
-        <div class="dish-img"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy">${m.chef ? '<span class="chef">Шеф рекомендует</span>' : ""}</div>
+      <article class="dish reveal in" data-dish="${m.id}">
+        <div class="dish-img" tabindex="0" role="button"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy">${m.chef ? '<span class="chef">Шеф рекомендует</span>' : ""}</div>
         <div class="dish-body">
           <h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p>
           <div class="tags">${m.tags.map((t) => `<span class="tag">${tagName[t]}</span>`).join("")}</div>
@@ -1760,7 +1760,7 @@ footer{overflow-x:clip}
     openSheet("dish");
   }
   $("[data-menu-grid]").addEventListener("click", (e) => { if (e.target.closest("[data-add]")) return; const d = e.target.closest("[data-dish]"); if (d) openDish(d.dataset.dish); });
-  $("[data-menu-grid]").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("[data-dish]")) openDish(e.target.dataset.dish); });
+  $("[data-menu-grid]").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".dish-img")) { e.preventDefault(); openDish(e.target.closest("[data-dish]").dataset.dish); } });
 
   /* ---------- Catch ---------- */
   let fish = S.catch[0], cook = S.cookStyles[0];
@@ -1792,7 +1792,7 @@ footer{overflow-x:clip}
   const seeded = (str) => { let h = 0; for (const c of str) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
   const days = Array.from({ length: 21 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
   function renderDates() {
-    $("[data-dates]").innerHTML = days.map((d) => { const closed = !S.contacts.hours[d.getDay()].open; const key = d.toDateString(); return `<button type="button" class="date-chip" data-date="${key}" ${closed ? "disabled" : ""} aria-pressed="${R.date === key}" aria-label="${d.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" })}${closed ? ", выходной" : ""}"><small>${d.toLocaleDateString("ru-RU", { weekday: "short" })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("ru-RU", { month: "short" }).replace(".", "")}</small></button>`; }).join("");
+    $("[data-dates]").innerHTML = days.map((d) => { const closed = !S.contacts.hours[d.getDay()].open; const key = d.toDateString(); return `<button type="button" class="date-chip" data-date="${key}" ${closed ? "disabled" : ""} aria-pressed="${R.date === key}" title="${d.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" })}${closed ? ", выходной" : ""}"><small>${d.toLocaleDateString("ru-RU", { weekday: "short" })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("ru-RU", { month: "short" }).replace(".", "")}</small></button>`; }).join("");
   }
   function renderSlots() {
     const box = $("[data-slots]");
@@ -1821,7 +1821,7 @@ footer{overflow-x:clip}
       b.style.left = t.x + "%"; b.style.top = t.y + "%"; b.style.opacity = hidden ? ".2" : "1";
       b.disabled = busy || small || hidden;
       b.setAttribute("aria-pressed", R.table === t.id);
-      b.setAttribute("aria-label", `Стол ${t.id}, ${t.seats} мест${busy ? ", занят" : small ? ", мало мест" : ""}`);
+      b.title = `Стол ${t.id}, ${t.seats} мест${busy ? ", занят" : small ? ", мало мест" : ""}`;
       b.innerHTML = `${t.id}<small>${t.seats} м.</small>`;
       b.dataset.table = t.id;
       plan.appendChild(b);
@@ -1873,7 +1873,7 @@ footer{overflow-x:clip}
   const wineTypes = [["all", "Все"], ["white", "Белое"], ["red", "Красное"], ["rose", "Розовое"], ["sparkling", "Игристое"], ["fortified", "Портвейн"]];
   let wType = "all";
   $("[data-wine-types]").innerHTML = wineTypes.map(([id, n]) => `<button class="chip" aria-pressed="${id === "all"}" data-wtype="${id}">${n}</button>`).join("");
-  const wineCard = (w) => `<article class="wine"><span class="swatch" style="background:${wineColors[w.type]}"></span><div><h3>${w.name}</h3><p>${w.region} · ${w.notes}</p><div class="body-meter" aria-label="Тело ${w.body + 1} из 3">${[0, 1, 2].map((i) => `<i class="${i <= w.body ? "on" : ""}"></i>`).join("")}</div></div><div class="w-price"><b>${w.glass} ${cur}</b>бокал<br>${w.bottle} ${cur} бут.</div></article>`;
+  const wineCard = (w) => `<article class="wine"><span class="swatch" style="background:${wineColors[w.type]}"></span><div><h3>${w.name}</h3><p>${w.region} · ${w.notes}</p><div class="body-meter" role="img" aria-label="Тело ${w.body + 1} из 3">${[0, 1, 2].map((i) => `<i class="${i <= w.body ? "on" : ""}"></i>`).join("")}</div></div><div class="w-price"><b>${w.glass} ${cur}</b>бокал<br>${w.bottle} ${cur} бут.</div></article>`;
   function renderWines() { $("[data-wine-list]").innerHTML = S.wines.filter((w) => wType === "all" || w.type === wType).map(wineCard).join(""); }
   $("[data-wine-types]").addEventListener("click", (e) => { const b = e.target.closest("[data-wtype]"); if (!b) return; wType = b.dataset.wtype; $$("[data-wtype]").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderWines(); });
   const quiz = [

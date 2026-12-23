@@ -241,7 +241,11 @@
       .booking-bar, .room-grid, .feat-cols, .gal-grid { grid-template-columns: 1fr; }
       .vp-footer { padding-bottom: 110px; }
     }
-  </style>
+  /* WCAG AA contrast: darker or lighter shades of the template colours, so a changed colour keeps working */
+.btn-gold,.btn-gold:hover{color:var(--ink)}
+.btn-gold:hover{background:color-mix(in srgb,var(--gold) 85%,#fff)}
+.eyebrow,.room-card__specs{color:color-mix(in srgb,var(--gold-dark) 84%,#000)}
+</style>
 </head>
 <body>
   <!-- Baddy Section: announcement -->
@@ -262,7 +266,7 @@
         <a href="#/spa" data-route="spa" data-i18n="navSpa">Spa</a>
       </nav>
       <div class="vp-actions">
-        <button type="button" class="vp-lang" id="langBtn" aria-label="Switch language">EN / RU</button>
+        <button type="button" class="vp-lang" id="langBtn" title="Switch language">EN / RU</button>
         <button type="button" class="btn-gold" id="openBookBtn" data-i18n="bookStay">Book a stay</button>
       </div>
     </div>

@@ -793,7 +793,15 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
-  </style>
+  /* WCAG AA contrast: darker or lighter shades of the template colours, so a changed colour keeps working */
+.site-header:not(.scrolled){background:linear-gradient(rgba(0,0,0,.5),transparent)}
+.always-black{--volt-text:var(--accent-volt)}
+:root{--volt-deep:color-mix(in srgb,var(--accent-volt) 78%,#000);--volt-text:color-mix(in srgb,var(--accent-volt) 74%,#000)}
+[data-theme="dark"]{--volt-text:var(--accent-volt)}
+.lang-btn.active,.kpi-badge,.award-year{background:var(--volt-deep)}
+.case-tags,.mono-tag[style*="accent-volt"]{color:var(--volt-text)!important}
+.lang-btn{opacity:.8}
+</style>
 </head>
 <body>
   <div class="volt-reticle" id="voltReticle" aria-hidden="true"></div>
@@ -816,8 +824,8 @@
 
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria-label="attr.1">
-          <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">EN</button>
-          <button type="button" class="lang-btn" data-lang="ru" aria-label="Переключить на русский">RU</button>
+          <button type="button" class="lang-btn active" data-lang="en" aria-label="EN — switch to English">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-label="RU — переключить на русский">RU</button>
         </div>
         <button type="button" class="theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Dark mode" data-i18n-aria-label="theme.dark"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
         <a href="#/contact" class="header-cta" data-i18n="nav.contact">START A PROJECT</a>
@@ -855,7 +863,7 @@
           <div class="hero-bottom">
             <p class="hero-manifesto" data-i18n="hero.manifesto">HIGH-VOLTAGE IDENTITY SYSTEMS FOR BRANDS BUILT TO STAND ALONE</p>
             <div class="reel-controls">
-              <button type="button" class="reel-pill" id="toggleReelBtn" aria-label="Pause or play motion showreel" data-i18n-aria-label="attr.6">
+              <button type="button" class="reel-pill" id="toggleReelBtn">
                 <span class="reel-dot" aria-hidden="true"></span>
                 <span id="reelStatusText" data-i18n="hero.reelPlaying">SHOWREEL: LIVE</span>
               </button>
@@ -1037,7 +1045,7 @@
       <!-- Baddy Section: Director Talk Block -->
       <section class="talk-section" data-baddy-section="director-talk" data-baddy-widget="talk-modal">
         <div class="container talk-grid">
-          <div class="talk-box" id="openTalkModal" role="button" tabindex="0" aria-label="Play studio director conversation" data-i18n-aria-label="attr.11">
+          <div class="talk-box" id="openTalkModal" role="button" tabindex="0">
             <img src="images/interview-duo.webp" alt="Founders and creative directors in studio" data-i18n-alt="attr.12" data-baddy-image="images/interview-duo.webp" />
             <span class="talk-launch-btn" data-i18n="talk.cta">▶ PLAY STUDIO TALK</span>
           </div>
