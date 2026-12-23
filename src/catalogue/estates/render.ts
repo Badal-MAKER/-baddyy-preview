@@ -2,6 +2,7 @@ import type { VNode } from '../../core/render/vnode';
 import type { Section } from '../../core/schema';
 import type { RenderCtx } from '../../core/render/context';
 import { escapeHtml, toHtml } from '../../core/render/vnode';
+import { firstPhotoPreload } from '../first-photo';
 import { previewPhotos } from '../preview-photos';
 import { kitRuntime, kitState, type KitHints, type KitManifest } from './kit';
 import { KIT_DOM_BRIDGE } from './kit-dom-bridge';
@@ -75,6 +76,7 @@ export function makeEstateRenderer(id: string, h: unknown, raw: unknown, pages: 
       : markup;
     const extraCss = [edits?.css, oneLanguage].filter(Boolean).join('\n');
     return el('div', { id, 'data-wb-section': ctx.editable ? section.id : undefined }, [
+      firstPhotoPreload(id, ctx, state?.photos, h),
       photos.script ? el('script', {}, [trusted(photos.script)]) : null,
       style ? el('style', {}, [trusted(photos.resolve(style))]) : null,
       extraCss ? el('style', {}, [trusted(extraCss)]) : null,

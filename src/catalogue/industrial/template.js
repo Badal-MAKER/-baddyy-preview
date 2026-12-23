@@ -66,7 +66,7 @@ const s9 = L => {
     }],
     l = ['about', {
       variant: 'image-right',
-      style: rw,
+      style: Bo,
       props: {
         eyebrow: L('Illustrative case study', 'Демонстрационный кейс'),
         heading: L('Welding cell integration', 'Интеграция сварочной ячейки'),

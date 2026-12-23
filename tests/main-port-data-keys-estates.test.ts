@@ -22,9 +22,9 @@ const CASES: DataKeysCase[] = [
     id: 'aura-skyline',
     siteHtml: auraHtml,
     baseline: {
-      html: '18:8d8c08d1ca4f743ace1a425bc71843aa4f677082e440d5dbc71e83a8b6740ac3',
-      php: '29:bc7ae2d781355ea1f2dd38c0bb3803d805821422dffe981ad7a99f0b381fb642',
-      next: '52:52d46a4d29121a48aede1d18f23c173f18a06711dcc0fd60eef8cebfcadb5b16',
+      html: '18:4927b987bf2c98496c5e90279d72acc9555db74a726e059ce9b40fe49c0b8bfb',
+      php: '29:b61e624f85e8ddcfc5a86644f62898114ec210b7251e6a8816b902a54c8aa39c',
+      next: '52:fcbecf4e726e6b43b9a8c4dbffb5433f9e06f00c239e30d6ec0e846b345b8334',
     },
     texts: 98,
     photos: ['data:FALLBACK'],

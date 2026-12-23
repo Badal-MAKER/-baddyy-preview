@@ -51,9 +51,9 @@ const CASES: DataKeysCase[] = [
     id: 'prism-flow',
     siteHtml: prismHtml,
     baseline: {
-      html: '22:cee9c1a597e648c846220a407cbae27d004e940e490edb120167f502ebef76a7',
-      php: '33:07d31fdcff888e431df10114455f641045689518dfe36a651e746344158b9e99',
-      next: '56:6a8a4ee61c466f8d3598916e1e8cd0e8870d5a04ff358dbc9d4c9be282cc7983',
+      html: '22:2d37caac6b420e52c60a256fc661d3a189feceff7edbaa8823e9388380f93a33',
+      php: '33:6bffd3e99562ab697efd077812e6fa8cee5407f4b6f1734ea16df57b485a7df1',
+      next: '56:41f13732d5543b30049eede0adac6c1fc3d2319150775cbd9dbab46f87444c6a',
     },
     texts: 36,
     bridge: 50,

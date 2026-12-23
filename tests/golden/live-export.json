@@ -5534,19 +5534,19 @@
    "exports": {
     "html": {
      "files": 35,
-     "sha256": "6ec3ec21f51f44722dc206e86a78629a01831815a865f2bff5b504965dd500c2"
+     "sha256": "387ac73a1a02a0d5b653e6d7ab009ba93b705d715881639758676c5b8a0e7336"
     },
     "php": {
      "files": 47,
-     "sha256": "93f24c5358c9695f6c5a1c742cfbe530bf66e91635d28a8a88a69f3d49498d41"
+     "sha256": "229d8a2e1667266996ed1731a6e145cf540b8ab135af82f56dc9b6c3c3152e6a"
     },
     "next": {
      "files": 53,
-     "sha256": "2d922d66c737ad76562d8d2bf1f1e29df66a3a8dd18c5e0115ae4592fe9dfa4f"
+     "sha256": "0b2aca8ba333be2837da6e7264f07f6b52148c91a015441cceb030a84e8e027c"
     },
     "php-update": {
      "files": 46,
-     "sha256": "60832d3f802f768132b3a1c191a370a5452a1bd464a59bb7ec51fd891c305c33"
+     "sha256": "4d0d7599097b31169d3d3802bc6445082a48eb8e96deccba8eb2c8139b86b74b"
     }
    }
   },

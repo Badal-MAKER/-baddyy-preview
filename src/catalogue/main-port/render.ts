@@ -1,6 +1,7 @@
 import { buildTemplate, type ColorTokens, type RenderCtx, type Section, type Site, type VNode } from '../../core';
 import { mainPortEdits, mainPortPhotoSrc, type MainPortAdapter } from './adapter';
-import { registerKitPhotoPaths } from '../estates/kit';
+import { firstPhotoPreload } from '../first-photo';
+import { kitState, registerKitPhotoPaths } from '../estates/kit';
 import { MAIN_PORT_SPECS, type MainPortId } from './specs';
 import { bindMainPortForms, mainPortForms } from './forms';
 import leadClient from '../lead-client.js?raw';
@@ -145,6 +146,7 @@ export function makeMainPortRenderer(
     // Lead contract v1: mapped forms send to /admin on an exported site; nothing changes in the preview.
     const leads = bindMainPortForms(id, emit ? edits!.body : body, ctx);
     return el('div', { id, 'data-wb-section': ctx.editable ? section.id : undefined }, [
+      firstPhotoPreload(id, ctx, adapter ? kitState(section.props).photos : undefined, h),
       el('script', {}, [trusted(guardScript)]),
       styles ? el('style', {}, [trusted(resolve(styles))]) : null,
       themeCss ? el('style', {}, [trusted(themeCss)]) : null,
