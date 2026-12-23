@@ -4,7 +4,7 @@ export function renderSprint(h, raw, css, script,
   const crops = {
     olive:[190,448,149,184], orange:[346,448,145,184],
     soap:[505,448,139,184], coffee:[655,448,145,184],
-    pasta:[807,448,132,184], paper:[494,831,100,72]
+    pasta:[807,448,132,184], paper:[573,880,76,78]
   };
   const messages = [
     ['Basket is empty.','Корзина пуста.'], ['Remove','Убрать'], ['Add','Добавить'],
