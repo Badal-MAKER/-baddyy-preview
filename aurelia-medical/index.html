@@ -3195,7 +3195,7 @@ button, input, select, textarea {
       <section class="section section-alt">
         <div class="container split-grid">
           <div class="media-frame">
-            <img src="${esc(imgSrc(S.healing.img))}" alt="${esc(S.healing.imgAlt)}">
+            <img loading="lazy" src="${esc(imgSrc(S.healing.img))}" alt="${esc(S.healing.imgAlt)}">
           </div>
           <div>
             <div class="eyebrow">${esc(S.healing.eyebrow)}</div>
@@ -3233,7 +3233,7 @@ button, input, select, textarea {
           <div class="cards-grid">
             ${featured.map((c) => `
               <article class="card">
-                <img class="card-img" src="${esc(imgSrc(c.img))}" alt="${esc(c.imgAlt)}">
+                <img class="card-img" loading="lazy" src="${esc(imgSrc(c.img))}" alt="${esc(c.imgAlt)}">
                 <div class="card-body">
                   <span class="badge">${esc(S.categories[c.category] || "")}</span>
                   <h3 class="card-title">${esc(c.title)}</h3>
@@ -3263,7 +3263,7 @@ button, input, select, textarea {
             </div>
           </div>
           <div class="media-frame" style="border-color:rgba(245,244,240,0.16);">
-            <img src="${esc(imgSrc(S.globalBand.img))}" alt="${esc(S.globalBand.imgAlt)}">
+            <img loading="lazy" src="${esc(imgSrc(S.globalBand.img))}" alt="${esc(S.globalBand.imgAlt)}">
           </div>
         </div>
       </section>
@@ -3281,7 +3281,7 @@ button, input, select, textarea {
           <div class="cards-grid">
             ${S.campuses.map((cp) => `
               <article class="card">
-                <img class="card-img" src="${esc(imgSrc(cp.img))}" alt="${esc(cp.imgAlt)}">
+                <img class="card-img" loading="lazy" src="${esc(imgSrc(cp.img))}" alt="${esc(cp.imgAlt)}">
                 <div class="card-body">
                   <span class="badge badge-accent">${esc(cp.region)}</span>
                   <h3 class="card-title">${esc(cp.name)}</h3>
@@ -3309,7 +3309,7 @@ button, input, select, textarea {
             </div>
           </div>
           <div class="media-frame">
-            <img src="${esc(imgSrc(S.researchSection.img))}" alt="${esc(S.researchSection.imgAlt)}">
+            <img loading="lazy" src="${esc(imgSrc(S.researchSection.img))}" alt="${esc(S.researchSection.imgAlt)}">
           </div>
         </div>
       </section>
@@ -3432,7 +3432,7 @@ button, input, select, textarea {
         <div class="container detail-grid">
           <div>
             <div class="media-frame" style="margin-bottom:24px;">
-              <img src="${esc(imgSrc(cond.img))}" alt="${esc(cond.imgAlt)}">
+              <img loading="lazy" src="${esc(imgSrc(cond.img))}" alt="${esc(cond.imgAlt)}">
             </div>
 
             <div class="detail-panel">
@@ -3777,7 +3777,7 @@ button, input, select, textarea {
           <div class="cards-grid">
             ${S.campuses.map((cp) => `
               <article class="card">
-                <img class="card-img" src="${esc(imgSrc(cp.img))}" alt="${esc(cp.imgAlt)}">
+                <img class="card-img" loading="lazy" src="${esc(imgSrc(cp.img))}" alt="${esc(cp.imgAlt)}">
                 <div class="card-body">
                   <span class="badge badge-accent">${esc(cp.region)}</span>
                   <h3 class="card-title">${esc(cp.name)}</h3>

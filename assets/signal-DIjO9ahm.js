@@ -1,0 +1,1 @@
+import{r as o}from"./catalogue-series-CgJaKH7p.js";import"./vendor-zod-BacIF-hl.js";const t=await Promise.all([new URL("photos/5d5a98ca554a3138.webp",import.meta.url).href].map(o)),e={width:1400,height:933,data:t[0]};export{e as photo};
