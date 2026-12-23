@@ -4,7 +4,6 @@
  * Сборка шаблона (`template.build`) синхронна, поэтому всё, что строит шаблон (демо, создание проекта, ИИ), сначала ждёт
  * `ensurePhotos(templateId)`.
  */
-import './core-variants';
 import photoMap from './photo-map.json';
 import { rememberAssetSource } from './asset-sources';
 

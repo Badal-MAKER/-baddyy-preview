@@ -1,6 +1,6 @@
 // Texts a template keeps in its own code: listed, changed in one language, carried into every export; nothing changes without them.
 import { describe, expect, it } from 'vitest';
-import { renderDocument, setText, templateById, type Site } from '../src/core';
+import { renderDocument, setText, TEMPLATES, templateById, type Site } from '../src/core';
 import '../src/catalogue';
 import { listOwnTexts } from '../src/catalogue/own-texts';
 import { prepareExportFiles } from '../src/export';
@@ -49,4 +49,25 @@ describe('texts from the template code', () => {
     expect(list).not.toContain('Корзина пуста.');
     expect(list).toContain('Самое нужное');
   });
+
+  it('a changed text is missing from the PHP site only where the template itself leaves the text out (demo wording of forms)', () => {
+    const lost: string[] = [];
+    let checked = 0;
+    for (const template of TEMPLATES) {
+      const site = template.build({ locales: ['ru', 'en'] });
+      const page = site.pages[0]!;
+      const texts = page.sections.flatMap((s) => listOwnTexts(site, page.id, s, 'ru').map((x) => ({ ...x, id: s.id })));
+      if (!texts.length) continue;
+      const next = texts.reduce((at, x) => setText(at, x.id, `ownTexts.${x.key}`, 'ru', `Слово-${x.key}-`), site);
+      const index = (s: Site) => {
+        const { files } = prepareExportFiles(s, 'php', { badge: false, admin: true, random: (n) => '0'.repeat(n * 2) }, { language: 'ru', qaErrors: 0, update: false });
+        return [...files].filter(([k]) => /\.(php|html)$/.test(k)).map(([, v]) => String(v)).join('\n');
+      };
+      const [before, after] = [index(site), index(next)];
+      const inText = (html: string, text: string) => html.includes(`>${text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')}<`);
+      for (const x of texts) { checked++; if (!after.includes(`Слово-${x.key}-`) && inText(before, x.text)) lost.push(`${template.id}: ${x.text}`); }
+    }
+    expect(lost).toEqual([]);
+    expect(checked).toBeGreaterThan(500);
+  }, 120_000);
 });
