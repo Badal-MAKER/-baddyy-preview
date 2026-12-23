@@ -23624,14 +23624,14 @@
     {
      "path": "/",
      "locale": "ru",
-     "sha256": "43c0cd52adf01c14970398d2e48c6a3aabfbd9524533dd3aed29c9c7f9759a0d",
-     "bytes": 13733
+     "sha256": "d5036f7f4de1b7a8413c4a405baf587820ed513a1b33ea0c654fbd78d239d1a1",
+     "bytes": 13737
     },
     {
      "path": "/",
      "locale": "en",
-     "sha256": "85e3f3305fb073043c27633cd542d1610ffe3e5427d15b24aac34b1472eb51b3",
-     "bytes": 13839
+     "sha256": "77f2532e05eabca2cc32a1bc9eca65719386ad6f6caae171101024ae4fee9d92",
+     "bytes": 13843
     },
     {
      "path": "/solutions",
@@ -23696,14 +23696,14 @@
     {
      "path": "/case-studies",
      "locale": "ru",
-     "sha256": "59744c4d73226e56f94ecf2211caeeeafd76bbc84e4b6065c29282c6e02589a9",
-     "bytes": 7062
+     "sha256": "532d8f49da1a3632c4f95b25027656cf9a3955bffa70e0deda2bbea5be609f6a",
+     "bytes": 7066
     },
     {
      "path": "/case-studies",
      "locale": "en",
-     "sha256": "a5a5a4e082716f9e9e61adf32aa83d31c5da9096a83e8a75b1fa83a7d8988dc2",
-     "bytes": 7149
+     "sha256": "be5e49896466bd109f2f2ce45b8b8b4cf8af29dbefd236ee350fa56de48d4952",
+     "bytes": 7153
     },
     {
      "path": "/resources",

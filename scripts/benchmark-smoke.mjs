@@ -66,16 +66,22 @@ async function axe(page) {
 const blocking = (violations) => violations.filter((x) => x.impact === 'critical' || x.impact === 'serious');
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json' };
-/** Static host like a real one: index.html for folders, gzip for text, long cache for assets. */
-function staticHost(root) {
+/**
+ * Static host like a real one: index.html for folders, gzip for text, long cache for assets. Each site is served at the root
+ * of its own host name (`<template>.localhost`): exports use root paths, and from a subfolder /assets/site.css would be a 404.
+ */
+const missing = new Set();
+const assertStyled = () => assert.deepEqual([...missing].filter((x) => /\.(css|js)$/.test(x)), [], 'every page was measured with its own styles and scripts');
+function staticHost(sites) {
   return createServer((q, r) => {
+    const root = join(sites, String(q.headers.host).split('.')[0]);
     let path = decodeURIComponent(new URL(q.url, 'http://x').pathname);
     if (path.endsWith('/')) path += 'index.html';
     let file = resolve(root, '.' + path);
     if (!file.startsWith(root)) return r.writeHead(403).end();
     let body;
     try { body = readFileSync(file); } catch {
-      try { file = join(file, 'index.html'); body = readFileSync(file); } catch { return r.writeHead(404).end(); }
+      try { file = join(file, 'index.html'); body = readFileSync(file); } catch { missing.add(`${q.headers.host}${path}`); return r.writeHead(404).end(); }
     }
     const type = TYPES[extname(file)] ?? 'application/octet-stream';
     const headers = { 'Content-Type': type, 'Cache-Control': /\/assets\//.test(path) ? 'public, max-age=31536000' : 'no-cache' };
@@ -197,14 +203,14 @@ try {
   host = staticHost(root);
   host.listen(0, '127.0.0.1');
   await once(host, 'listening');
-  const siteBase = `http://127.0.0.1:${host.address().port}/`;
+  const siteUrl = (id) => `http://${id}.localhost:${host.address().port}/`;
   const baseline = WRITE_BASELINE || CENSUS ? {} : JSON.parse(readFileSync(BASELINE, 'utf8')).templates;
   if (CENSUS) {
     const rules = {};
     for (const site of report.sites) {
       const context = await browser.newContext({ viewport: PROFILES.mobile.viewport, isMobile: true, hasTouch: true, locale: 'en-US' });
       const page = await context.newPage();
-      try { await page.goto(`${siteBase}${site.id}/`, { waitUntil: 'load', timeout: 60_000 }); site.violations = await axe(page); }
+      try { await page.goto(siteUrl(site.id), { waitUntil: 'load', timeout: 60_000 }); site.violations = await axe(page); }
       catch (e) { site.error = String(e.message).slice(0, 200); }
       await context.close();
       for (const v of blocking(site.violations ?? [])) {
@@ -213,6 +219,7 @@ try {
         rules[v.id].nodes += v.nodes;
       }
     }
+    assertStyled();
     const clean = report.sites.filter((x) => x.violations && !blocking(x.violations).length).length;
     report.census = { templates: report.sites.length, clean, errors: report.sites.filter((x) => x.error).length, rules };
     mkdirSync(dirname(OUT), { recursive: true });
@@ -222,7 +229,7 @@ try {
     process.exit(0);
   }
   for (const site of report.sites) {
-    const url = `${siteBase}${site.id}/`;
+    const url = siteUrl(site.id);
     site.mobile = await measure(browser, url, 'mobile');
     // Lab timing varies between runs and machines: over a threshold, measure twice more and keep the median run.
     if (site.mobile.lcp > GOOD.lcp || site.mobile.cls > GOOD.cls) {
@@ -241,6 +248,7 @@ try {
     }
     console.log(`${site.id.padEnd(34)} mobile LCP ${String(m.lcp).padStart(5)} ms  CLS ${m.cls.toFixed(3)}  INP~${String(m.inp).padStart(3)} ms  ${String(m.kb).padStart(5)} KB  | desktop LCP ${site.desktop.lcp} ms  | WCAG ${m.violations.length ? m.violations.map((x) => `${x.id}:${x.impact}`).join(',') : 'clean'}`);
   }
+  assertStyled();
   report.failures = failures;
   if (WRITE_BASELINE) {
     const templates = Object.fromEntries(report.sites.map((x) => [x.id, Object.fromEntries(blocking(x.mobile.violations).map((v) => [v.id, v.nodes]))]));

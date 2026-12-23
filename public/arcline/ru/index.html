@@ -71,6 +71,8 @@ a { color: inherit; }
 
 main { display: block; }
 .view { animation: viewIn .5s var(--ease); }
+/* The first page is there at once; pages opened later keep the entrance. */
+html:not([data-nav]) .view { animation: none; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } }
 .section { padding: 56px 16px; display: flex; flex-direction: column; gap: 24px; }
 .section.dark { background: var(--graphite); color: var(--paper); }
@@ -583,6 +585,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
 </template>
 <script>
 (() => {
+  addEventListener("hashchange", () => { document.documentElement.dataset.nav = "1"; }, { capture: true, once: true });
   const P = "../images/";
   const DATA = { en: {
   brand: {
@@ -1787,6 +1790,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
   let current = location.hash || "#/home";
   function navigate(hash) {
     current = hash;
+    document.documentElement.dataset.nav = "1";
     try { history.pushState(null, "", hash); } catch {}
     route();
   }
@@ -2626,6 +2630,7 @@ input[type="range"] { width: 100%; accent-color: var(--copper); min-height: 44px
   let current = location.hash || "#/home";
   function navigate(hash) {
     current = hash;
+    document.documentElement.dataset.nav = "1";
     try { history.pushState(null, "", hash); } catch {}
     route();
   }

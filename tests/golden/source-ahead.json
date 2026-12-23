@@ -529,11 +529,11 @@
   },
   {
    "id": "solstice-pulse",
-   "siteEn": "892fac2a27e6989dacc878a694713b5431d7eb1c9f3f04112ade370ee06a82d3",
+   "siteEn": "7a6236b2051dbc3477f8ca07b86cc0438d5f82ffa65363022c37a74345df95b7",
    "html": [
     {
      "path": "/",
-     "sha256": "398a316f1e30c6856881df886e85e638a5513a60d902abd636e5d9cc08341051"
+     "sha256": "d0a4bc275a8313f334ac653a0e9cecee232249123e47c9cee06f7ede9710b78b"
     }
    ]
   },
@@ -563,7 +563,7 @@
    "html": [
     {
      "path": "/",
-     "sha256": "17032abf5aebbd3f65fefb4dd36b4151408ce2b91ec5e9a02bcd53d4d79c9553"
+     "sha256": "92011e4bb99386e4ac7dd1b806d5c312fdcb0695088390fbcf19cf97cf41f8c9"
     }
    ]
   },
@@ -583,27 +583,27 @@
    "html": [
     {
      "path": "/",
-     "sha256": "8394c98a38209b4f22dad4b0b24a1f36ff46f188a4f08cda74eef834440ff9d5"
+     "sha256": "f5f950d55f7e90f2bc4a9ce51a7dcb9eb3973d6a259ea7a648493c2f494ba20f"
     }
    ]
   },
   {
    "id": "aurelia-medical",
-   "siteEn": "f04ec130d8fde9965b2ce7b6117b118da8ac00d826f6dedd5dd878cdc3dc9012",
+   "siteEn": "0c689e1c942aa3b0764ba0cd0d3696f469920afafcc585d320832e6248777382",
    "html": [
     {
      "path": "/",
-     "sha256": "63875cadfa663535ff90eb2539ae889a0c777560cbd164896eae477775dc12dd"
+     "sha256": "5d6d39a790bcd7d796b670104cb8f6ec7b25d63195255a4530e5519dc7a79c4d"
     }
    ]
   },
   {
    "id": "aura-skyline",
-   "siteEn": "20d9878a187eca43ba1ecfe1f669def5456f67ddf0d5e30f181ce58c15d4be69",
+   "siteEn": "8cd370e6afa885db6acc233f416bed3c993b81f73bc8efb2f70cbdb55a7d2107",
    "html": [
     {
      "path": "/",
-     "sha256": "e3ea78d70ebd714065218aef9b2ea1f7656547317ce7c2bb5e27e4c1994f6977"
+     "sha256": "4b7de341792862c81e4012f7e972c488d11335446f371c8dffece1cef4a6bc68"
     }
    ]
   },
@@ -659,11 +659,11 @@
   },
   {
    "id": "prism-flow",
-   "siteEn": "92b82f659a6f10660870bd533555f362bf84ab19dabbe0d98d31de6d3ea35ba7",
+   "siteEn": "181ddb6bbe38aad3891d024db38f397ab53559d179a27c9ea18cb386a7cdf8ee",
    "html": [
     {
      "path": "/",
-     "sha256": "2a264043d0422b89d18530c40116efcf5aac7cef86c1902bf92fbfd0b58178e4"
+     "sha256": "bc9a72fe83aed40e48618b1b5fc99e39618bb5cfa2828b22f5c62bada7888fcb"
     }
    ]
   },
