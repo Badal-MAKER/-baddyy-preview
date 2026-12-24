@@ -27,7 +27,7 @@ export function makeRenderer(h,raw,css,script){
     const navLinks=nav.map(([slug,en,ru])=>link(slug,t(en,ru)));
     const card=x=>h('article',{class:'pb-card','data-pb-card':x.id},el('div','pb-card-image',link('product-'+x.id,img(x.image,x.title),'pb-photo'),x.needs.length?h('span',{class:'pb-tag'+(x.needs[0]==='radiance'?' pb-tag-lilac':'')},title(needs,x.needs[0])):null),
       el('div','pb-card-copy',link('product-'+x.id,x.title),h('small',null,x.summary),h('strong',null,format(x.price)),
-      h('small',{'data-pb-reason':''}),el('div','pb-card-actions',h('a',{href:url('product-'+x.id),class:'pb-primary','aria-label':t('Choose size','Выбрать объём')},t('♧  Quick Add','♧  В корзину')),
+      h('small',{'data-pb-reason':''}),el('div','pb-card-actions',h('a',{href:url('product-'+x.id),class:'pb-primary','aria-label':t('Quick Add: choose size','В корзину: выбрать объём')},t('♧  Quick Add','♧  В корзину')),
       button('♡','save',{'data-id':x.id,'aria-label':t('Save product','Сохранить товар')+': '+x.title,'aria-pressed':'false'}))));
     const grid=items=>el('div','pb-grid',items.map(card));
     const choices=(name,label,options)=>h('label',null,label,h('select',{name},
