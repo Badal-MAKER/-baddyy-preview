@@ -4,6 +4,30 @@
  "files": {
   "php:inc/bootstrap.php": [
    [
+    "    $this->db->exec('PRAGMA foreign_keys=ON;');\n    wb_sqlite_journal($this->db);\n",
+    "    $this->db->exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;');\n"
+   ],
+   [
+    "    // A fresh connection reads the committed state (WAL frames included) even while restore holds a write reservation.\n",
+    "    // A fresh connection can read committed WAL frames even while restore holds a write reservation.\n"
+   ],
+   [
+    "/**\n * True when this SQLite build is known to have the fix for the WAL-reset race, which can corrupt a database in WAL mode\n * (3.7.0–3.51.2; fixed in 3.51.3, 3.53.0 and the 3.44.6 / 3.50.7 releases; 3.52.0 was withdrawn). A distribution may have\n * patched an older version: that cannot be seen from here, so such a build counts as not fixed.\n */\nfunction wb_sqlite_wal_safe(string $version): bool {\n  if ($version === '3.52.0') return false;\n  return version_compare($version, '3.51.3', '>=') || in_array($version, ['3.44.6', '3.50.7'], true);\n}\n\n/** WAL on a fixed SQLite, the rollback journal otherwise. A database left in WAL by an earlier build is converted in place. */\nfunction wb_sqlite_journal(PDO $db): void {\n  $safe = wb_sqlite_wal_safe((string)$db->query('SELECT sqlite_version()')->fetchColumn());\n  $mode = strtolower((string)$db->query('PRAGMA journal_mode')->fetchColumn());\n  if ($mode === 'memory' || ($mode === 'wal') === $safe) return;\n  $timeout = (int)$db->query('PRAGMA busy_timeout')->fetchColumn();\n  try {\n    $db->exec('PRAGMA busy_timeout=250');\n    $db->query('PRAGMA journal_mode=' . ($safe ? 'WAL' : 'DELETE'))->fetchColumn();\n  } catch (PDOException $e) {\n    // Another request has the database open: nothing is changed or lost, the next request tries again.\n  } finally {\n    $db->exec('PRAGMA busy_timeout=' . $timeout);\n  }\n}\n\n",
+    "/** The connection version may be older even if the distribution backported the WAL fix. */\n"
+   ],
+   [
+    "  $journal = strtolower((string)$db->query('PRAGMA journal_mode')->fetchColumn());\n",
+    ""
+   ],
+   [
+    "  if (!wb_sqlite_wal_safe($version)) {\n    $warning = $journal === 'wal'\n      ? 'This SQLite version may have the WAL-reset bug and the database is still in WAL mode because it was in use. The site switches it to the rollback journal on a later request.'\n      : 'This SQLite version may have the WAL-reset bug, so the site uses the rollback journal instead of WAL. SQLite 3.51.3 or 3.53.0+ turns WAL back on.';\n",
+    "  if (version_compare($version, '3.52.0', '==')) {\n    $warning = 'SQLite 3.52.0 was withdrawn; upgrade to 3.51.3 or 3.53.0+.';\n  } elseif (version_compare($version, '3.51.3', '<') && !in_array($version, ['3.44.6', '3.50.7'], true)) {\n    $warning = 'Verify the OS WAL-reset patch for this SQLite version (3.7.0–3.51.2 without a patch are affected). Use a patched package, SQLite 3.51.3 or 3.53.0+, or configure rollback journal separately if the build is vulnerable (this runtime uses WAL).';\n"
+   ],
+   [
+    "  return ['version' => $version, 'sourceId' => $sourceId, 'journal' => $journal, 'warning' => $warning];\n",
+    "  return ['version' => $version, 'sourceId' => $sourceId, 'warning' => $warning];\n"
+   ],
+   [
     "/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel.\n *  $channels limits the attempt (a retry sends only what failed); $createdAt keeps the lead's own time on a retry. */\nfunction wb_forward_lead(string $form, array $data, array $channels = ['telegram', 'webhook'], string $createdAt = ''): array {\n",
     "/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel. */\nfunction wb_forward_lead(string $form, array $data): array {\n"
    ],
@@ -33,6 +57,30 @@
    ]
   ],
   "php-update:inc/bootstrap.php": [
+   [
+    "    $this->db->exec('PRAGMA foreign_keys=ON;');\n    wb_sqlite_journal($this->db);\n",
+    "    $this->db->exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;');\n"
+   ],
+   [
+    "    // A fresh connection reads the committed state (WAL frames included) even while restore holds a write reservation.\n",
+    "    // A fresh connection can read committed WAL frames even while restore holds a write reservation.\n"
+   ],
+   [
+    "/**\n * True when this SQLite build is known to have the fix for the WAL-reset race, which can corrupt a database in WAL mode\n * (3.7.0–3.51.2; fixed in 3.51.3, 3.53.0 and the 3.44.6 / 3.50.7 releases; 3.52.0 was withdrawn). A distribution may have\n * patched an older version: that cannot be seen from here, so such a build counts as not fixed.\n */\nfunction wb_sqlite_wal_safe(string $version): bool {\n  if ($version === '3.52.0') return false;\n  return version_compare($version, '3.51.3', '>=') || in_array($version, ['3.44.6', '3.50.7'], true);\n}\n\n/** WAL on a fixed SQLite, the rollback journal otherwise. A database left in WAL by an earlier build is converted in place. */\nfunction wb_sqlite_journal(PDO $db): void {\n  $safe = wb_sqlite_wal_safe((string)$db->query('SELECT sqlite_version()')->fetchColumn());\n  $mode = strtolower((string)$db->query('PRAGMA journal_mode')->fetchColumn());\n  if ($mode === 'memory' || ($mode === 'wal') === $safe) return;\n  $timeout = (int)$db->query('PRAGMA busy_timeout')->fetchColumn();\n  try {\n    $db->exec('PRAGMA busy_timeout=250');\n    $db->query('PRAGMA journal_mode=' . ($safe ? 'WAL' : 'DELETE'))->fetchColumn();\n  } catch (PDOException $e) {\n    // Another request has the database open: nothing is changed or lost, the next request tries again.\n  } finally {\n    $db->exec('PRAGMA busy_timeout=' . $timeout);\n  }\n}\n\n",
+    "/** The connection version may be older even if the distribution backported the WAL fix. */\n"
+   ],
+   [
+    "  $journal = strtolower((string)$db->query('PRAGMA journal_mode')->fetchColumn());\n",
+    ""
+   ],
+   [
+    "  if (!wb_sqlite_wal_safe($version)) {\n    $warning = $journal === 'wal'\n      ? 'This SQLite version may have the WAL-reset bug and the database is still in WAL mode because it was in use. The site switches it to the rollback journal on a later request.'\n      : 'This SQLite version may have the WAL-reset bug, so the site uses the rollback journal instead of WAL. SQLite 3.51.3 or 3.53.0+ turns WAL back on.';\n",
+    "  if (version_compare($version, '3.52.0', '==')) {\n    $warning = 'SQLite 3.52.0 was withdrawn; upgrade to 3.51.3 or 3.53.0+.';\n  } elseif (version_compare($version, '3.51.3', '<') && !in_array($version, ['3.44.6', '3.50.7'], true)) {\n    $warning = 'Verify the OS WAL-reset patch for this SQLite version (3.7.0–3.51.2 without a patch are affected). Use a patched package, SQLite 3.51.3 or 3.53.0+, or configure rollback journal separately if the build is vulnerable (this runtime uses WAL).';\n"
+   ],
+   [
+    "  return ['version' => $version, 'sourceId' => $sourceId, 'journal' => $journal, 'warning' => $warning];\n",
+    "  return ['version' => $version, 'sourceId' => $sourceId, 'warning' => $warning];\n"
+   ],
    [
     "/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel.\n *  $channels limits the attempt (a retry sends only what failed); $createdAt keeps the lead's own time on a retry. */\nfunction wb_forward_lead(string $form, array $data, array $channels = ['telegram', 'webhook'], string $createdAt = ''): array {\n",
     "/** Forward a lead to Telegram and/or a webhook. Failures never block the visitor. Returns 'ok' | 'failed' | 'off' per channel. */\nfunction wb_forward_lead(string $form, array $data): array {\n"
@@ -64,6 +112,10 @@
   ],
   "php:admin/index.php": [
    [
+    "      echo '<p class=\"muted\">SQLite ' . wb_e($diag['version']) . ' — ' . wb_e($diag['sourceId']) . ' — journal: ' . wb_e($diag['journal']) . '</p>';\n",
+    "      echo '<p class=\"muted\">SQLite ' . wb_e($diag['version']) . ' — ' . wb_e($diag['sourceId']) . '</p>';\n"
+   ],
+   [
     "$I18N['en'] += ['notify_retry' => 'Retry sending', 'notify_retry_ok' => 'Notification sent again: delivered.', 'notify_retry_failed' => 'Notification still not delivered. Check Integrations and the form e-mail, then retry.', 'notify_retry_none' => 'Nothing to retry for this request.', 'notify_retry_rate' => 'Too many retries. Try again in an hour.'];\n$I18N['ru'] += ['notify_retry' => 'Повторить отправку', 'notify_retry_ok' => 'Уведомление отправлено повторно: доставлено.', 'notify_retry_failed' => 'Уведомление снова не доставлено. Проверьте «Интеграции» и почту формы и повторите.', 'notify_retry_none' => 'По этой заявке повторять нечего.', 'notify_retry_rate' => 'Слишком много повторов. Попробуйте через час.'];\n",
     ""
    ],
@@ -77,6 +129,10 @@
    ]
   ],
   "php-update:admin/index.php": [
+   [
+    "      echo '<p class=\"muted\">SQLite ' . wb_e($diag['version']) . ' — ' . wb_e($diag['sourceId']) . ' — journal: ' . wb_e($diag['journal']) . '</p>';\n",
+    "      echo '<p class=\"muted\">SQLite ' . wb_e($diag['version']) . ' — ' . wb_e($diag['sourceId']) . '</p>';\n"
+   ],
    [
     "$I18N['en'] += ['notify_retry' => 'Retry sending', 'notify_retry_ok' => 'Notification sent again: delivered.', 'notify_retry_failed' => 'Notification still not delivered. Check Integrations and the form e-mail, then retry.', 'notify_retry_none' => 'Nothing to retry for this request.', 'notify_retry_rate' => 'Too many retries. Try again in an hour.'];\n$I18N['ru'] += ['notify_retry' => 'Повторить отправку', 'notify_retry_ok' => 'Уведомление отправлено повторно: доставлено.', 'notify_retry_failed' => 'Уведомление снова не доставлено. Проверьте «Интеграции» и почту формы и повторите.', 'notify_retry_none' => 'По этой заявке повторять нечего.', 'notify_retry_rate' => 'Слишком много повторов. Попробуйте через час.'];\n",
     ""

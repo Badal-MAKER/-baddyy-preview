@@ -175,7 +175,7 @@ export function exportPhp(site: Site, opts: ExportOptions): ExportResult {
 }
 
 /** PHP server core (bootstrap, /admin, API, update tools). Same major = compatible update; see inc/preflight.php. */
-export const PHP_CORE_VERSION = '1.1.0';
+export const PHP_CORE_VERSION = '1.1.1';
 
 export function addPhpDeployment(files: FileMap, site: Site): void {
   const path = 'data/deployment.json';
