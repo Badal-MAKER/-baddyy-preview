@@ -26,8 +26,7 @@ export function runPrism(){
     const textNode=(tag,copy)=>Object.assign(document.createElement(tag),{textContent:copy});
     const bagSummary=()=>{
       const bag=qs('[data-pb-bag]');
-      bag.setAttribute('aria-label',t('Bag','Корзина')+': '+countBag());
-      bag.innerHTML='<span aria-hidden="true" class="pb-bag-icon"></span><span class="pb-bag-count">'+countBag()+'</span>';
+      bag.innerHTML='<span aria-hidden="true" class="pb-bag-icon"></span><span class="pb-bag-name">'+t('Bag','Корзина')+' ('+countBag()+')</span><span aria-hidden="true" class="pb-bag-count">'+countBag()+'</span>';
       const total=qs('[data-pb-total]');
       if(total)total.textContent=state.bag.length?t('Subtotal','Товары')+' '+money(subtotal())+' · '+t('Delivery','Доставка')+' '+money(shipping())+' · '+t('Total','Итог')+' '+money(subtotal()+shipping()):t('Your bag is empty.','Корзина пуста.');
     };
