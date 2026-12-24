@@ -81,6 +81,7 @@ describe.runIf(hasPhp)('PHP backup/restore safety', () => {
       echo 'PDO sqlite_version()=' . $p->query('SELECT sqlite_version()')->fetchColumn() . PHP_EOL;
       echo 'PDO sqlite_source_id()=' . $p->query('SELECT sqlite_source_id()')->fetchColumn() . PHP_EOL;
       echo json_encode(wb_sqlite_diagnostics($p)) . PHP_EOL;
+      check($p->query('PRAGMA journal_mode=WAL')->fetchColumn() === 'wal', 'Fixture is not in WAL');
       $p->exec('PRAGMA wal_checkpoint(TRUNCATE)');
       $p->exec('PRAGMA wal_autocheckpoint=0');
       $p->exec("INSERT INTO kv VALUES ('wal-only','retained')");
@@ -100,6 +101,44 @@ describe.runIf(hasPhp)('PHP backup/restore safety', () => {
     try {
       process.stdout.write('libsqlite3-0 package: ' + execFileSync('dpkg-query', ['-W', '-f=${Version}\\n', 'libsqlite3-0'], { encoding: 'utf8' }).trim() + '\n');
     } catch { /* non-Debian hosts */ }
+  });
+
+  it('uses WAL only on an SQLite known to have the WAL-reset fix', () => {
+    php(String.raw`
+      foreach (['3.44.6', '3.50.7', '3.51.3', '3.53.0', '3.60.1'] as $v) check(wb_sqlite_wal_safe($v), 'Fixed: ' . $v);
+      foreach (['3.7.0', '3.37.2', '3.45.1', '3.50.6', '3.51.2', '3.52.0'] as $v) check(!wb_sqlite_wal_safe($v), 'Not fixed: ' . $v);
+      seed('first'); $p = conn(); $safe = wb_sqlite_wal_safe($p->query('SELECT sqlite_version()')->fetchColumn());
+      check($p->query('PRAGMA journal_mode')->fetchColumn() === ($safe ? 'wal' : 'delete'), 'Journal mode does not match the version');
+      check(wb_sqlite_diagnostics($p)['journal'] === ($safe ? 'wal' : 'delete'), 'Diagnostics journal');
+      check((wb_sqlite_diagnostics($p)['warning'] === '') === $safe, 'Diagnostics warning');
+      echo 'PASS';
+    `);
+  });
+
+  it('converts a database an earlier build left in WAL without losing rows; a busy database is kept and converted later', () => {
+    php(String.raw`
+      seed('first'); $p = conn();
+      if (wb_sqlite_wal_safe($p->query('SELECT sqlite_version()')->fetchColumn())) { echo 'PASS'; return; }
+      check($p->query('PRAGMA journal_mode=WAL')->fetchColumn() === 'wal', 'Fixture is not in WAL');
+      $p->exec('PRAGMA wal_autocheckpoint=0'); $p->exec("INSERT INTO kv VALUES ('wal-only','retained')");
+      $expected = snapshot($p); $file = wb_store()->file();
+      $p->exec('BEGIN'); $p->query('SELECT count(*) FROM kv')->fetchAll();
+      $start = microtime(true); $busy = new WbSqliteStore($file);
+      check(microtime(true) - $start < 2, 'A busy database delays the request');
+      check($p->query('PRAGMA journal_mode')->fetchColumn() === 'wal', 'Busy database was converted');
+      $busy->set('while-busy', 'ok'); check($busy->get('while-busy') === 'ok', 'Busy store does not work');
+      check((int)(new ReflectionProperty(WbSqliteStore::class, 'db'))->getValue($busy)->query('PRAGMA busy_timeout')->fetchColumn() >= 2000, 'Timeout not restored');
+      $p->exec('COMMIT'); $p->exec("DELETE FROM kv WHERE k='while-busy'"); $p = null; $busy = null;
+      // A new request: a fresh process has no other connection of this one open.
+      $code = 'define("WB_ROOT", ' . var_export(WB_ROOT, true) . '); require ' . var_export((new ReflectionFunction('wb_store'))->getFileName(), true) . '; wb_store()->overrides();';
+      (function () { $r = new ReflectionProperty(WbSqliteStore::class, 'db'); $r->setValue(wb_store(), new PDO('sqlite::memory:')); })();
+      exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>&1', $out, $status);
+      check($status === 0, 'Next request failed: ' . implode(' ', $out));
+      $p = conn(); check($p->query('PRAGMA journal_mode')->fetchColumn() === 'delete', 'Not converted on the next request');
+      clearstatcache(); check(!is_file($file . '-wal'), 'WAL file left behind');
+      check(snapshot($p) === $expected, 'Rows changed by the conversion'); check($p->query('PRAGMA integrity_check')->fetchColumn() === 'ok', 'Integrity');
+      echo 'PASS';
+    `);
   });
 
   it('restores all tables with an active reader, rejects a concurrent writer and retains source at rotation limit', () => {

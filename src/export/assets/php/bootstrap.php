@@ -79,7 +79,8 @@ final class WbSqliteStore implements WbStore {
   private PDO $db;
   public function __construct(private string $path) {
     $this->db = new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
-    $this->db->exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;');
+    $this->db->exec('PRAGMA foreign_keys=ON;');
+    wb_sqlite_journal($this->db);
     $this->db->exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)');
     $this->db->exec('CREATE TABLE IF NOT EXISTS items (id TEXT NOT NULL, collection TEXT NOT NULL, slug TEXT NOT NULL, data TEXT NOT NULL, published_at TEXT, draft INTEGER DEFAULT 0, PRIMARY KEY (collection, id))');
     $this->db->exec('CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, form TEXT, data TEXT, created_at TEXT, status TEXT DEFAULT \'new\')');
@@ -100,7 +101,7 @@ final class WbSqliteStore implements WbStore {
   }
 
   public function backupTo(string $target): void {
-    // A fresh connection can read committed WAL frames even while restore holds a write reservation.
+    // A fresh connection reads the committed state (WAL frames included) even while restore holds a write reservation.
     $reader = wb_sqlite_connection($this->path, true);
     wb_sqlite_require_vacuum($reader);
     if (wb_sqlite_schema($reader) !== self::expectedSchema()) throw new RuntimeException('Incompatible SQLite storage schema.');
@@ -407,17 +408,43 @@ function wb_catalogue_apply(): string {
 
 // ------------------------------------------------------------------ backups (auto-backup + rollback)
 
-/** The connection version may be older even if the distribution backported the WAL fix. */
+/**
+ * True when this SQLite build is known to have the fix for the WAL-reset race, which can corrupt a database in WAL mode
+ * (3.7.0–3.51.2; fixed in 3.51.3, 3.53.0 and the 3.44.6 / 3.50.7 releases; 3.52.0 was withdrawn). A distribution may have
+ * patched an older version: that cannot be seen from here, so such a build counts as not fixed.
+ */
+function wb_sqlite_wal_safe(string $version): bool {
+  if ($version === '3.52.0') return false;
+  return version_compare($version, '3.51.3', '>=') || in_array($version, ['3.44.6', '3.50.7'], true);
+}
+
+/** WAL on a fixed SQLite, the rollback journal otherwise. A database left in WAL by an earlier build is converted in place. */
+function wb_sqlite_journal(PDO $db): void {
+  $safe = wb_sqlite_wal_safe((string)$db->query('SELECT sqlite_version()')->fetchColumn());
+  $mode = strtolower((string)$db->query('PRAGMA journal_mode')->fetchColumn());
+  if ($mode === 'memory' || ($mode === 'wal') === $safe) return;
+  $timeout = (int)$db->query('PRAGMA busy_timeout')->fetchColumn();
+  try {
+    $db->exec('PRAGMA busy_timeout=250');
+    $db->query('PRAGMA journal_mode=' . ($safe ? 'WAL' : 'DELETE'))->fetchColumn();
+  } catch (PDOException $e) {
+    // Another request has the database open: nothing is changed or lost, the next request tries again.
+  } finally {
+    $db->exec('PRAGMA busy_timeout=' . $timeout);
+  }
+}
+
 function wb_sqlite_diagnostics(PDO $db): array {
   $version = (string)$db->query('SELECT sqlite_version()')->fetchColumn();
   $sourceId = (string)$db->query('SELECT sqlite_source_id()')->fetchColumn();
+  $journal = strtolower((string)$db->query('PRAGMA journal_mode')->fetchColumn());
   $warning = '';
-  if (version_compare($version, '3.52.0', '==')) {
-    $warning = 'SQLite 3.52.0 was withdrawn; upgrade to 3.51.3 or 3.53.0+.';
-  } elseif (version_compare($version, '3.51.3', '<') && !in_array($version, ['3.44.6', '3.50.7'], true)) {
-    $warning = 'Verify the OS WAL-reset patch for this SQLite version (3.7.0–3.51.2 without a patch are affected). Use a patched package, SQLite 3.51.3 or 3.53.0+, or configure rollback journal separately if the build is vulnerable (this runtime uses WAL).';
+  if (!wb_sqlite_wal_safe($version)) {
+    $warning = $journal === 'wal'
+      ? 'This SQLite version may have the WAL-reset bug and the database is still in WAL mode because it was in use. The site switches it to the rollback journal on a later request.'
+      : 'This SQLite version may have the WAL-reset bug, so the site uses the rollback journal instead of WAL. SQLite 3.51.3 or 3.53.0+ turns WAL back on.';
   }
-  return ['version' => $version, 'sourceId' => $sourceId, 'warning' => $warning];
+  return ['version' => $version, 'sourceId' => $sourceId, 'journal' => $journal, 'warning' => $warning];
 }
 
 function wb_sqlite_connection(string $file, bool $readOnly = false): PDO {

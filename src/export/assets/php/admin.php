@@ -476,7 +476,7 @@ switch ($page) {
     layout_start(tr('backups'));
     if (wb_store() instanceof WbSqliteStore) {
       $diag = wb_sqlite_diagnostics(wb_sqlite_connection(wb_store()->file(), true));
-      echo '<p class="muted">SQLite ' . wb_e($diag['version']) . ' — ' . wb_e($diag['sourceId']) . '</p>';
+      echo '<p class="muted">SQLite ' . wb_e($diag['version']) . ' — ' . wb_e($diag['sourceId']) . ' — journal: ' . wb_e($diag['journal']) . '</p>';
       if ($diag['warning'] !== '') echo '<p role="status">' . wb_e($diag['warning']) . '</p>';
     }
     echo '<form method="post" action="?p=backups">' . csrf_field() . '<button name="action" value="create">' . tr('create_backup') . '</button></form><p class="muted">A backup is made automatically before every change; the newest ' . (int)wb_config('backupsKeep', 20) . ' are kept.</p><table><tr><th>File</th><th></th></tr>';
