@@ -1,1 +1,0 @@
-import{r as o}from"./catalogue-series-qtBC9cGR.js";import"./vendor-zod-BacIF-hl.js";const t=await Promise.all([new URL("photos/e70b734bda3c5033.webm",import.meta.url).href].map(o)),e=t[0];export{e as __default};

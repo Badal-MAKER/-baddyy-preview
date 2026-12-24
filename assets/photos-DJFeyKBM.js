@@ -1,1 +1,0 @@
-import{r as o}from"./catalogue-series-qtBC9cGR.js";import"./vendor-zod-BacIF-hl.js";const t=await Promise.all([new URL("photos/850c38aaef6699f2.webp",import.meta.url).href,new URL("photos/8423f41bc05ec705.webp",import.meta.url).href].map(o)),i={iva:{width:1400,height:788,data:t[0]},meridian:{width:933,height:1400,data:t[1]}};export{i as clinicPhotos};
