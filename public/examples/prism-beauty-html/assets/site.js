@@ -1,4 +1,4 @@
-/* webstudio Baddyy — site runtime (≈2 KB, no dependencies). Forms with validation + anti-spam, menu. */
+/* Site runtime (≈2 KB, no dependencies). Forms with validation + anti-spam, menu. */
 (function () {
   'use strict';
   // The demo runs in a srcdoc frame, so its navigation query is supplied by the embedding script.
@@ -14,6 +14,13 @@
     ru: { required: 'Заполните обязательные поля.', email: 'Введите корректный адрес эл. почты.', sending: 'Отправка…', error: 'Не удалось отправить. Попробуйте ещё раз или напишите нам на почту.' }
   };
   var t = T[lang.slice(0, 2)] || T.en;
+  // Static export with neither an endpoint nor an e-mail: nothing can be sent, so the form says so (words of lead-client.js).
+  var OFF = {
+    en: 'This form is not connected — please use the contact details on this page.',
+    ru: 'Форма не подключена — свяжитесь по контактам на странице.',
+    id: 'Formulir ini belum terhubung — silakan gunakan kontak yang tercantum di halaman ini.',
+    zh: '此表单尚未接通——请通过本页上的联系方式与我们联系。'
+  };
 
   function status(form, msg, state) {
     var el = form.querySelector('.wb-form-status');
@@ -58,6 +65,21 @@
     });
   }
 
+  // Lead contract v1: a retry key per form, kept until the server confirms (a retry after a network failure is stored once).
+  function leadKey(form, clear) {
+    var f = form.querySelector('input[name="_form"]');
+    var slot = 'wb-lead-key:' + location.pathname + ':' + (f ? f.value : '');
+    try {
+      if (clear) { sessionStorage.removeItem(slot); return ''; }
+      var k = sessionStorage.getItem(slot);
+      if (!k) { k = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); sessionStorage.setItem(slot, k); }
+      return k;
+    } catch (e) {
+      if (clear) { form._wbKey = ''; return ''; }
+      return form._wbKey || (form._wbKey = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
+    }
+  }
+
   document.querySelectorAll('form[data-wb-form]').forEach(function (form) {
     var ts = form.querySelector('input[name="_ts"]');
     if (ts && ts.value === '0') ts.value = String(loaded);
@@ -69,18 +91,23 @@
       var to = form.getAttribute('data-wb-mailto');
       var action = form.getAttribute('action');
       if ((!action || action === '#') && to) return mailto(form, to);
-      if (!action || action === '#') return status(form, form.getAttribute('data-wb-success'), 'ok');
+      if (!action || action === '#') {
+        if (demoSearch == null) return status(form, OFF[lang.slice(0, 2)] || OFF.en, 'error');
+        return status(form, form.getAttribute('data-wb-success'), 'ok'); // the builder's demo shows the finished path
+      }
       var btn = form.querySelector('[type="submit"]');
       if (btn) btn.disabled = true;
       status(form, t.sending, '');
       csrf(form).then(function (token) {
         var body = new FormData(form);
+        body.append('_key', leadKey(form));
         var headers = { Accept: 'application/json', 'X-Requested-With': 'fetch' };
         if (token) headers['X-CSRF-Token'] = token;
         return fetch(action, { method: 'POST', body: body, headers: headers, credentials: 'same-origin' });
       }).then(function (r) {
         return r.json().catch(function () { return { ok: r.ok }; }).then(function (j) { if (!r.ok || j.ok === false) throw new Error(j.error || 'error'); });
       }).then(function () {
+        leadKey(form, true);
         form.reset();
         status(form, form.getAttribute('data-wb-success'), 'ok');
         form.dispatchEvent(new CustomEvent('wb:sent', { bubbles: true }));
